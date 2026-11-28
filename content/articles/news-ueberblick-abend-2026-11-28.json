@@ -1,0 +1,134 @@
+{
+  "title": "Merging-Fläche zwischen Spezialisten, Abdeckungs-Benchmark, 23.777 Rätsel",
+  "dek": "Eine Bézier-Fläche verschmilzt Spezialmodelle, DRBench Pro misst Wissensabdeckung, und 23.777 Rätsel prüfen neun Modelle.",
+  "slug": "news-ueberblick-abend-2026-11-28",
+  "section": "ueberblick",
+  "type": "news",
+  "author": "philipp-paulik",
+  "lang": "de",
+  "published": "2026-11-28T16:11:00+01:00",
+  "modified": "2026-11-28T16:11:00+01:00",
+  "tags": [
+    "Forschung",
+    "Modell-Merging",
+    "Benchmarks",
+    "Evaluation"
+  ],
+  "hero": {
+    "alt": "Drei schematische Bildkarten: ein Dreieck mit verbundenen Eckpunkten und gewölbten Flächenlinien, ein verzweigter Baum unter einer Lupe, und ein Raster aus Puzzleteilen. Themenhero ohne Zahlen und Messskala.",
+    "caption": "Drei Studien über eine durchquerbare Fläche zwischen Spezialmodellen, einen Benchmark, der Wissensabdeckung zählt, und 23.777 Rätsel mit menschlich bestätigten Antworten. Alle Werte, Bedingungen und Grenzen stehen in den Textpanels und im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: 28. November 2026, 16:04 Uhr Drei Ende November eingereichte Preprints (jeweils an den Abstract-Seiten geprüft) rücken die Geometrie hinter den Modellen in den Mittelpunkt: Eine MIT-Arbeitsgruppe spannt eine durchquerbare Fläche zwischen Spezialmodellen auf, ein Benchmark aus Zhejiang zählt, welche Wissenszweige ein Recherche-Agent tatsächlich abdeckt, und 23.777 Community-Rätsel zeigen, welche Denkaufgaben neun aktuelle Modelle teilen und welche keines löst. Alle Zahlen stammen aus den voll gelesenen Volltexten."
+    },
+    {
+      "t": "h2",
+      "x": "Modellverschmelzung als Fläche: Bézier-Mannigfaltigkeit verbindet bis zu zehn Spezialisten"
+    },
+    {
+      "t": "callout",
+      "x": "Nimbus (MIT und ICTS-TIFR) lernt eine hochdimensionale Bézier-Fläche, die N unabhängig trainierte Spezialmodelle verbindet und an jedem Eckpunkt exakt das dortige Spezialmodell rekonstruiert. Statt kombinatorisch wachsender Parameter genügen Korrekturtensoren von nur drei Interaktionsordnungen; die Kosten fallen von O(Parametersatz mal d hoch N-1) auf O(Parametersatz)."
+    },
+    {
+      "t": "p",
+      "x": "Die Konstruktion von Iyer, Harnett (beide MIT) und Chandra (ICTS-TIFR) ergänzt die lineare Mischung der N Spezialisten um gelernte Korrekturterme auf den Flächen des Simplex. Drei Entscheidungen halten das handhabbar: Interaktionen nur multilinear (jeder Mischkoeffizient kommt pro Term höchstens einmal vor), aus den Ordnungen zwei bis N werden nur die drei Ordnungen {2, N-1, N} gelernt, und pro Ordnung teilen sich alle Terme einen Tensor, was eine Permutationssymmetrie zwischen den Eckmodellen erzwingt. Damit hängt die Parameterzahl nur noch vom Parametersatz eines einzelnen Modells ab, nicht mehr von der Flächendimension. Trainiert wird in zwei Phasen: Zuerst hierarchisch von niedrigen zu hohen Ordnungen mit per Dirichlet-Verteilung gezogenen Mischgewichten, Ziel ist Kreuzentropie plus KL-Abstand zu den eingefrorenen Eckmodellen auf deren eigenen Aufgabendaten, danach werden nur noch die Gates für Teilmengen von Aufgaben kalibriert. Getestet auf ConvNeXt mit CIFAR-100-Teilmengen (N von 3 bis 10), ViT-B/32 mit CLIP-LoRA (Rang 64) auf acht Task-Arithmetic-Aufgaben und nanoGPT auf sieben Textdomänen; der Code steht laut Anhang auf GitHub, alle Experimente liefen in 10 bis 12 Stunden auf einer einzigen RTX 4090."
+    },
+    {
+      "t": "p",
+      "x": "Das zentrale Ergebnis ist die Ebenheit der Fläche: Bei ConvNeXt mit drei Spezialisten liegt die Multitask-NLL direkt neben einem Experten bei etwa 10,0 (Zufall etwa 3,4), schon ein halber Expertenabstand entlang der gelernten Fläche senkt sie auf etwa 1,0, und dort bleibt sie in einem breiten, flachen Becken über das gesamte Innere. Die naive lineare Gewichtsmittelung derselben Modelle kreuzt dagegen Barrieren und erreicht im Zentrum etwa 4,0. Bei vier Spezialisten ist das tetraedrische Volumen niedrig im Loss, begrenzt von Flächen, die je drei Spezialisten verschmelzen; drei Korrekturordnungen genügen laut den Autoren. Als Ensemble-Quelle schlägt die Fläche die Kontrolle: Gegen ein Ensemble aus gleich vielen gemeinsam auf allen Aufgaben trainierten Modellen erreicht Nimbus bei ConvNeXt (N=7), ViT-B/32 und nanoGPT auf jeder Einzelaufgabe die niedrigere NLL bei vergleichbarer oder höherer Top-3-Genauigkeit und guter Kalibrierung."
+    },
+    {
+      "t": "p",
+      "x": "Unter Störungen zieht die Fläche ihre Robustheit aus ihrer Form, nicht aus einem Trainingsziel: Gegen drei rechen- und parametergleiche Vergleiche (ein Ensemble im Nimbus-Budget, ein größeres Ensemble, das auch die Eckmodelle einrechnet, und ein einzelnes gemeinsames Modell mit doppelten Parametern und effektiv vierfacher Rechenzeit) degradieren aus der Fläche gesampelte Ensembles unter verrauschten Bildern, zufällig ersetzten Tokens und Gewichtsrauschen gleichmäßiger, mit den größten Abständen in NLL und erwartetem Kalibrierungsfehler. Sogar ASAM, das explizit flache Minima sucht, liegt hinten, obwohl Nimbus keinerlei Ebenheitsziel optimiert; auch Task Arithmetic, TIES und Fisher Merging liegen laut Supplement deutlich zurück, wobei der Aufbau der Fläche anders als diese datenfreien Verfahren die Trainingsdaten der Aufgaben nutzt. Grenzen, die die Autoren selbst nennen: Getestet ist nur das Verschmelzen innerhalb einer Modalität, ein echtes crossmodales Setting (etwa Sprache und Vision zugleich) steht aus, und eine Kerntheorie, warum oder wann sich eine solche Fläche zwischen beliebigen Modellen aufspannen lässt, fehlt noch."
+    },
+    {
+      "t": "h2",
+      "x": "44.102 Prüfpunkte: DRBench Pro misst Wissensabdeckung statt Textqualität"
+    },
+    {
+      "t": "callout",
+      "x": "Der Benchmark der Zhejiang University und Tencent baut lokale Wissensbäume aus Wikipedia, erzeugt daraus Recherchefragen und prüft Berichte an 44.102 Rubriken in 144 Fällen aus 24 Domänen, je eine Rubrik pro Relation im Baum. Die Gesamtnote ist das geometrische Mittel aus Breite und Tiefe der Abdeckung; unter 16 Agenten liegt Claude Opus 5 mit 57,04 Prozent vorn."
+    },
+    {
+      "t": "p",
+      "x": "Bestehende Deep-Research-Benchmarks bewerten vor allem die Qualität des Berichts; DRBench Pro fragt stattdessen, welche Forschungsrichtungen ein Bericht abdeckt und wie tief er in sie einsteigt. Die Pipeline erzeugt lokale Wissensbäume aus Wikipedia, sampelt Teilgraphen und generiert daraus Anfragen plus evidenzgebundene Rubriken, jede Rubrik entspricht einer Kante im Baum, sodass die Wissensstruktur selbst das Bewertungsraster bildet. Die Agenten sehen nur die Anfrage. Die Qualitätskontrolle der Generierung: Alle 144 Anfragen erreichen die Note Good bei Wert und Beantwortbarkeit, 141 bei der Domänenzuordnung (drei Medium). Ein Leckage-Audit an 24 Stichprobenfällen (einer je Domäne) fand 8 bestätigte Entity-Titel-Lecks unter 7.385 Vergleichen, keines davon im ersten Hop. Code ist laut Metadaten des Papers öffentlich (github.com/ZJU-REAL/DRBenchPro)."
+    },
+    {
+      "t": "p",
+      "x": "Die Ergebnisse über 16 Agenten: Claude Opus 5 führt mit 57,04 Prozent Gesamtabdeckung (Breite 53,09, Tiefe 61,91), gefolgt von Grok 4.5 mit 50,98; das beste spezialisierte Deep-Research-System ist o3 Deep Research mit 49,45, vor Perplexity Sonar Deep Research (46,06) und Qwen Deep Research (35,16). Bemerkenswert: Ein lokales Recherche-Framework hebt Qwen3.8 Max von 36,53 auf 47,94 und damit knapp über GPT-5.6 Sol mit nativer Websuche (47,80), aber hinter Grok 4.5 und Claude Opus 5; es ist ein anderes Setup, ein lokales Framework mit festem Budget. Weil die Gesamtnote das geometrische Mittel aus Breite und Tiefe ist, kann ein Agent ein schwaches Standbein nicht durch das andere ausgleichen. Die menschliche Konsistenzprüfung (72 Berichte von 6 Agenten über 12 Fälle) zeigt, dass das strukturierte Maß mit Expertenurteilen deutlich besser übereinstimmt als eine flache Abdeckungszählung: Kendalls Tau-b 0,751 und Spearman 0,833 gegenüber 0,508 und 0,597."
+    },
+    {
+      "t": "p",
+      "x": "Die Fallstudien des Papers zeigen, wofür das Maß taugt: Bei Lew Grade verbirgt eine ähnliche Gesamtabdeckung einen Kompromiss zwischen Breite und Tiefe, bei Temperance vertiefen Agenten entlang unterschiedlicher Wissenspfade. Ein Vorbehalt betrifft die Konstruktion: Der Benchmark wurde mit Claude Opus 4.8 gebaut, und Claude Opus 5 führt. Ein Test mit Kimi K2.6 als Konstruktionsmodell (10 Fälle, vier Modelle) ließ Claude vorn (40,20 gegen 37,63 für Grok 4.5), der Vorsprung schrumpfte aber; laut den Autoren kann die Wahl des Konstruktionsmodells weiter eine Rolle spielen."
+    },
+    {
+      "t": "h2",
+      "x": "23.777 Rätsel, 17 ungelöste: Puzzling-Bench testet querdenkerisches Schließen"
+    },
+    {
+      "t": "callout",
+      "x": "Puzzling-Bench versammelt 23.777 Rätsel aus zwölf Jahren Puzzling Stack Exchange, jedes mit der vom Autor akzeptierten Antwort. Auf dem gemeinsamen 255-Rätsel-Set erreicht GPT-6.1 Sol 74,8 Prozent, von den 193 Rätseln ohne Modellfehler löst keines der neun Modelle 17, und die zweitbeste Einzelengine steuert zum Greedy-Ensemble genau ein Rätsel bei."
+    },
+    {
+      "t": "p",
+      "x": "Der Datensatz (Sharma, UMass Amherst, und Kollegen weiterer Institutionen) nutzt den Stack-Exchange-Dump vom 30. Juni 2026: Von 30.526 Fragen bleiben nach Moderationsfiltern (2.694 geschlossen, 4.054 ohne akzeptierte Antwort, eine fehlende Antwort) 23.777 Rätsel übrig, 77,9 Prozent des Bestands. Ein Fünftel trägt Hinweise der Autoren, alle tragen Community-Tags (201 verschiedene), ein Drittel enthält Bilder. Die kurzen Referenzantworten extrahiert ein LLM aus den akzeptierten Antworten, geprüft an einer 50er-Stichprobe (46 korrekt, zwei überkorrigiert und berichtigt); die Autoren weisen selbst darauf hin, dass eine akzeptierte Antwort die Wahl des Fragestellers ist und kein Beweis, und dass etwa 5 Prozent der Rätsel mehrere gültige Lösungen zulassen, die der Scorer noch nicht anerkennt."
+    },
+    {
+      "t": "p",
+      "x": "Bewertet wird zweistufig: normalisierter Stringabgleich, dann ein LLM-Juror, denn exakter Match erkennt je nach Modell nur 45 bis 60 Prozent der korrekten Antworten. Die Juroren-Validierung ist der methodische Kern: Drei Juroren aus zwei Modellfamilien stimmen auf 1.540 bewerteten Zeilen zu 95,3 bis 96,9 Prozent überein (Kappa 0,82 bis 0,96), verschieben keinen Modellwert um mehr als 1,6 Punkte und zeigen keine Eigenfamilien-Bevorzugung (alle sechs Bias-Werte unter einem Punkt); schwache Juroren (Llama-3.1-8B, Qwen3-14B) verschieben zwar die Skala um 14 beziehungsweise 8 Punkte, aber familienübergreifend gleichmäßig. Die Wahl der Referenzantwort wirkt stärker als die Jurorenwahl, bis zu 2,8 Punkte. Auf Pilot-255 liegt GPT-6.1 Sol mit 74,8 Prozent (95-Prozent-Intervall 69,2 bis 79,6) vorn, vor Claude Opus 5.5 (66,1), Opus 4.8 (62,9), Kimi K3 (60,7) und GPT-5.6 Sol (60,0); Grok 4.7, Sonnet 5 und Sonnet 5.5 clustern bei 48 bis 51 Prozent, Haiku 4.5 bei 28,3."
+    },
+    {
+      "t": "p",
+      "x": "Die Analyse ist lehrreicher als die Tabelle: Modellfehler sind stark korreliert (wenn GPT-6.1 scheitert, scheitert Opus 5.5 zu 73 Prozent, Basisrate 28), trotzdem löst ein Orakel über alle neun 91,2 Prozent des 193er-Common-Sets, und der größte Ergänzungsbeitrag kommt vom Vorgängermodell Opus 4.8 mit 18 zusätzlichen Rätseln, während Opus 5.5 als Zweitplatziertes erst an fünfter Stelle einzieht und eines beiträgt. Der harte Kern von 17 ungelösten Rätseln (8,8 Prozent der 193) verteilt sich auf Mathematik (5), Enigmatic-Rätsel (4), Geschichten (4), Steganografie (3) und kryptische Hinweise (3), Mehrfachnennungen möglich; von 75 Rätseln mit Riddle-Tag im Set bleiben nur drei ungelöst. Auf 56 Rätseln nach dem Trainings-Cutoff von sechs der neun Modelle fallen die Werte um 6 bis 24 Punkte, doch nur die drei größten Einbrüche überschreiten zwei Standardfehler; die Autoren lesen das ausdrücklich als Diagnostik, nicht als Kontaminationsbeweis, und für drei Modelle mit späterem Cutoff gilt die Scheibe ohnehin nicht. Timeouts sind nicht zufällig verteilt: Nachgeholte Läufe senken Kimi K3 von 65,0 auf 62,9 und Grok 4.7 von 55,0 auf 50,6 Prozent. Im Bild-Piloten (100 Rätsel) kostet das Zurückhalten des Bildes Opus 5.5 rund 24 und GPT-6.1 rund 35 Punkte. Datensatz, Scoring-Pipeline und Provenienz aller Zeilen sind laut Paper öffentlich."
+    }
+  ],
+  "key_takeaways": [
+    "Nimbus spannt eine Bézier-Fläche zwischen bis zu zehn unabhängig trainierten Spezialisten: Nur drei Interaktionsordnungen genügen, die Multitask-NLL fällt nach einem halben Expertenabstand von etwa 10,0 auf etwa 1,0 (Zufall 3,4), und Ensembles aus der Fläche degradieren unter Eingabe- und Gewichtsrauschen gleichmäßiger als rechengleiche Baselines und ASAM; crossmodal und theoretisch ungeklärt.",
+    "DRBench Pro bewertet Recherche-Agenten an 44.102 evidenzgebundenen Rubriken (144 Fälle, 24 Domänen) als geometrisches Mittel aus Breite und Tiefe: Claude Opus 5 führt mit 57,04 Prozent, o3 Deep Research ist mit 49,45 das beste Spezialsystem, und ein lokales Framework hebt Qwen3.8 Max von 36,53 auf 47,94; der Benchmark wurde mit Claude Opus 4.8 gebaut, und mit einem anderen Konstruktionsmodell bleibt Claude vorn, bei kleinerem Vorsprung.",
+    "Puzzling-Bench (23.777 Community-verifizierte Rätsel): GPT-6.1 Sol erreicht 74,8 Prozent auf Pilot-255, 17 der 193 gemeinsam bearbeiteten Rätsel besiegen alle neun Modelle, ein Orakel-Ensemble kommt auf 91,2 Prozent, wobei der Vorgänger Opus 4.8 mehr Neuland beiträgt als der Zweitplatzierte; validierte Juroren verschieben keinen Wert um mehr als 1,6 Punkte."
+  ],
+  "faq": [
+    {
+      "q": "Was bedeutet die Bézier-Fläche praktisch für Modelldschungel?",
+      "a": "Wer mehrere Spezialmodelle für verschiedene Aufgaben unterhält, kann sie laut der MIT-Studie über eine einzige gelernte Fläche verbinden: Ein Mischgewicht wählt einen Punkt auf der Fläche, und das dortige Modell beherrscht die Mischung der Aufgaben, an den Eckpunkten exakt das jeweilige Spezialmodell. Der Parameteraufwand bleibt in der Größenordnung eines Einzelmodells, weil nur drei Interaktionsordnungen gelernt werden. Getestet ist das auf Bild- und Sprachmodellen kleinerer Größe; ob es auf Frontier-Modelle und über Modalitäten hinweg überträgt, ist offen, und der Aufbau braucht anders als datenfreie Merging-Verfahren die Aufgabendaten."
+    },
+    {
+      "q": "Warum ist DRBench Pro anders als bisherige Research-Benchmarks?",
+      "a": "Weil es nicht den Bericht als Text benotet, sondern die abgedeckten Wissenszweige zählt: Jede der 44.102 Rubriken entspricht einer Relation in einem aus Wikipedia gebauten Wissensbaum, und die Gesamtnote ist das geometrische Mittel aus Breite und Tiefe, sodass Lücken nicht durch Ausführlichkeit an anderer Stelle ausgeglichen werden. Die Übereinstimmung mit menschlichen Experten (Tau-b 0,751) liegt deutlich über der einer flachen Zählung. Für Anwender heißt das: Ein Deep-Research-System lässt sich jetzt daran messen, ob es systematisch recherchiert, nicht nur ob es gut schreibt."
+    },
+    {
+      "q": "Was sagen die Puzzling-Bench-Werte über die Modelle aus?",
+      "a": "Dass die Modelle hier weit auseinanderliegen: GPT-6.1 Sol löst 74,8 Prozent der 255 Piloträtsel, doch die Fehler aller neun Modelle korrelieren stark, 17 der 193 gemeinsam bearbeiteten Rätsel knackt keines, und Riddle-Rätsel sind weitgehend gelöst (nur 3 von 75 offen); im harten Kern stecken unter anderem Steganografie und kryptische Hinweise. Methodisch wichtig: Der LLM-Juror ist über drei Juroren validiert und bewegt keinen Wert um mehr als 1,6 Punkte, und die Autoren zeigen offen, dass Timeout-Zeilen nicht zufällig fehlen und langsame Modelle sonst zu gut dastehen. Ob Rätselstärke allgemeine Denkfähigkeit misst, bleibt laut den Autoren unbewiesen."
+    }
+  ],
+  "related": [
+    "satbench-benchmarks-verbraucht-unabhaengig",
+    "openai-jagged-frontier-agenten-forschungsbericht"
+  ],
+  "sources": [
+    {
+      "title": "The Marauder's Map: Bézier Manifolds Reveal Hidden Surfaces for Model Merging and Ensembling",
+      "publisher": "arXiv; Abhiram Iyer, Mark T. Harnett (MIT) und Sarthak Chandra (ICTS-TIFR)",
+      "url": "https://arxiv.org/abs/2611.33353",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+      "publisher": "arXiv; Han Huang, Yuchen Yan, Yongliang Shen u. a. (Zhejiang University und Tencent)",
+      "url": "https://arxiv.org/abs/2611.34852",
+      "accessed": "2026-11-28"
+    },
+    {
+      "title": "Puzzling-Bench: Evaluating Language Models on 23,777 Human-Written Puzzles with Community-Verified Answers",
+      "publisher": "arXiv; Abhinav Sharma (University of Massachusetts Amherst) u. a.",
+      "url": "https://arxiv.org/abs/2611.34331",
+      "accessed": "2026-11-28"
+    }
+  ],
+  "published_at": "2026-11-28T16:11:00+01:00",
+  "updated_at": "2026-11-28T16:11:00+01:00"
+}
