@@ -1,0 +1,132 @@
+{
+  "title": "Verbales Feintuning zur Laufzeit, ein Checkpoint für jede Bitbreite, Agenten im Blick des Trägers",
+  "dek": "Drei Studien am Einsatzort: Gewichts-Updates aus Feedback zur Testzeit, ein Checkpoint für 2 bis 8 Bit, und Agenten, die mit der Umgebung des Nutzers mitdenken.",
+  "slug": "news-ueberblick-abend-2026-11-29",
+  "section": "ueberblick",
+  "type": "news",
+  "author": "philipp-paulik",
+  "lang": "de",
+  "published": "2026-11-29T16:06:00+01:00",
+  "modified": "2026-11-29T16:06:00+01:00",
+  "tags": [
+    "Forschung",
+    "Agenten",
+    "Quantisierung",
+    "On-Device"
+  ],
+  "hero": {
+    "alt": "Drei schematische Bildkarten: eine Sprechblase, deren Inhalt als kleiner Baustein in ein Netz rastet, eine Leiter mit Sprossen unterschiedlicher Höhe neben einem Gewichtsblock, und eine Brille, deren Sichtstrahl auf einen Bildschirm fällt. Themenhero ohne Zahlen und Messskala.",
+    "caption": "Drei Studien über verbales Feintuning zur Testzeit, Multi-Precision-Quantisierung aus einem Checkpoint und Computer-Agenten mit First-Person-Kontext. Alle Werte, Bedingungen und Grenzen stehen in den Textpanels und im Artikel.",
+    "credit": "Eigene Illustration",
+    "ai_generated": false
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Quellenprüfung: Quellenstand: 29. November 2026, 16:01 Uhr. Drei am 25. November eingereichte Preprints (jeweils an den Abstract-Seiten geprüft) beschäftigen sich mit Modellen unmittelbar am Einsatzort: Ein Framework wandelt verbales Feedback zur Testzeit in Gewichts-Updates um, ein Quantisierungsverfahren bedient 2 bis 8 Bit aus einem einzigen Checkpoint, und ein neuer Benchmark misst, ob Computer-Agenten mitdenken, was der Nutzer gerade sieht und ändert. Alle Zahlen stammen aus den voll gelesenen Volltexten."
+    },
+    {
+      "t": "h2",
+      "x": "vSFT: Feedback nicht in den Kontext, sondern in die Gewichte"
+    },
+    {
+      "t": "callout",
+      "x": "Verbally Supervised Fine-Tuning (vSFT) schließt einen Kreis zwischen Agent und Supervisor: Der Supervisor formuliert aus gescheiterten Versuchen verbales Feedback, ein Hypernetwork (421 Millionen trainierbare Parameter, Architektur nach Doc-to-LoRA) übersetzt es in LoRA-Updates vom Rang 8 auf die MLP-Down-Projektionen des Agenten, alles zur Testzeit."
+    },
+    {
+      "t": "p",
+      "x": "Gemessen mit Qwen3-4B als Agent auf ALFWorld (Text-Haushaltsumgebung) und WebShop (simulierter Einkauf): vSFT übertrifft GRPO um 8,7 Prozentpunkte Erfolgsrate auf ALFWorld (beide Splits gemittelt) und 4,8 auf WebShop, die In-Context-Variante Reflexion um 13,9 beziehungsweise 18,2 Punkte, bei unter 4 Prozent (ALFWorld) und 10 Prozent (WebShop) des GRPO-Rollout-Budgets. Auf WebShop kommt die Basis-ReAct-Konfiguration auf 18,8 Prozent Erfolg, Reflexion auf 30,8, GRPO auf 44,2, GiGPO auf 50,0 und vSFT auf 49,0; mit dem stärkeren Supervisor Qwen-Plus für Datenerstellung und Laufzeit steigt vSFT auf 59,8. Auf ALFWorlds In-Distribution-Split liegt der Vorsprung bei 11,5 (GRPO) und 10,8 (Reflexion) Punkten."
+    },
+    {
+      "t": "p",
+      "x": "Zwei Nebenbefunde tragen das Konzept: Im ersten Versuch liegt vSFT deutlich hinter den meisten Baselines, der Gewinn entsteht über die bis zu zehn Versuche hinweg, das Verfahren verbessert sich also tatsächlich selbst statt nur stärker zu starten. Und die Wahl des Supervisors schwankt wenig: Auf WebShop liegen elf getestete Supervisor-Modelle aus vier Familien (Qwen, GPT, DeepSeek, GLM) zwischen 50,4 und 56,0 Prozent Erfolg, und der Agent als sein eigener Supervisor erreicht 49,0. Auf JSONSchemaBench prüfen die Autoren zusätzlich, dass das Hypernetwork das Verhalten besser lenkt als die In-Context-Variante, vor allem auf dem schwersten Split."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung und Grenzen: Die Autoren sehen darin einen Weg zu Agenten, die lernen, sich selbst anzupassen, statt ein angepasstes Modell zu lernen; das Hypernetwork bleibt aber eine separate Komponente, ein natives Selbst-Update nennen sie Zukunftsarbeit. Belegt ist der Ansatz an zwei Benchmarks mit einem 4B-Agenten und einem vortrainierten, nachmetatrainierten Hypernetwork; die RL-Baselines liefen unter einer eigenen Implementierung (Agent-R1), was die Vergleichswerte gegenüber den Originalpapieren verschieben kann."
+    },
+    {
+      "t": "h2",
+      "x": "Any-Rate: 2 bis 8 Bit aus einem Checkpoint, in Halbbit-Schritten"
+    },
+    {
+      "t": "callout",
+      "x": "Multi-Precision-Quantisierung liest aus einem Checkpoint je nach Budget nur die führenden Bits eines Gewichts. Any-Rate erweitert das auf halbe Bits zwischen 2 und 4: Einige Bit-Ebenen werden auf Hamming-Codewörter in 8er-Blöcken beschränkt (0,5 Bit pro Gewicht), eine Lookup-Tabelle pro Zeile wird über alle Präzisionen geteilt, und jede Präzision bekommt beim Kodieren ein eigenes Ziel."
+    },
+    {
+      "t": "p",
+      "x": "Die Ergebnisse über vier Modelle (Qwen2.5-3B, Gemma-3-4b-it, Llama-3.1-8B-Instruct, Phi-4 14B; acht Benchmarks plus WikiText-2-Perplexität, kalibriert auf C4): Bei 2 Bit hält Any-Rate 69 Prozent der FP16-Genauigkeit (1,8-fache Perplexität) und liegt auf allen vier Modellen vor jeder Vergleichsmethode; Any-Precision und AnyBCQ brechen bei 2 Bit dagegen ein. Bei 3,5 Bit erreicht es 95 Prozent der FP16-Genauigkeit, mehr als AnyBCQ und MatGPTQ (2/3/4) bei 4 Bit. Bei 3 Bit ist der Schnitt der beste, bei 4 Bit liegt es 0,7 Punkte hinter MatGPTQ (3/4/8), das dafür keinen brauchbaren 2-Bit-Modus hat. Ab 6 Bit liegen alle Verfahren über 99,5 Prozent."
+    },
+    {
+      "t": "p",
+      "x": "Praxiswerte: Alle Modi von 2 bis 8 Bit aus einem Checkpoint kosten 8,30 Bit pro Gewicht (Vergleichswert MatGPTQ 3/4/8: 8,26), die Leiter von 2 bis 4 Bit allein 4,21. Die Dekodierung läuft laut Messung etwa so schnell wie bestehende Kernel (Llama-3.1-8B, Batch 1, RTX 5070 Ti). Ein LPDDR-Energiemodell (3,7 Pikojoule pro Bit) schätzt 3 bis 27 Prozent weniger Energie, wenn jedes Verfahren den günstigsten Modus für ein Genauigkeitsziel zwischen 55 und 90 Prozent der FP16-Leistung wählt; oberhalb von 90 Prozent liegt Any-Rate etwa auf Höhe von 4-Bit-Any-Precision."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung und Grenzen: Für Geräte mit wechselnden Speicher- und Energiebudgets ist ein Checkpoint mit feiner Abstufung praktischer als mehrere Exporte; die Halbbit-Modi schließen die Genauigkeitslücken zwischen den ganzzahligen Stufen. Der Energiewert ist eine Modellschätzung, kein Messwert vom Gerät, und die Kernzahlen stammen von vier Modellen bis 14B mit einer Kalibrierung; der Code ist laut Paper öffentlich (github.com/hoonki2002/Any-Rate)."
+    },
+    {
+      "t": "h2",
+      "x": "EgoUseBench: Wenn der Agent mitdenken muss, was der Nutzer sieht"
+    },
+    {
+      "t": "callout",
+      "x": "Ego Use nennen die Autoren den Fall, dass ein Agent Aufgaben am Rechner aus dem First-Person-Blick des Nutzers heraus erdet, etwa bei der Bitte \"finde eins wie dieses\". EgoUseBench baut dafür 693 ausführbare Aufgaben aus über 74 Stunden realer First-Person-Aufzeichnungen, in drei Einstellungen: klassische Anweisung (Computer-Use), aufgezeichneter Kontext vorab (Offline) und laufende Beobachtungen mit sich ändernder Absicht (Online)."
+    },
+    {
+      "t": "p",
+      "x": "Der Hauptlauf wertet 200 Online-Aufgaben aus (142 Graft mit geänderten Anforderungen, 30 Refresh mit neuen Beobachtungen, 28 Clarify mit Rückfragen des Agenten; bis zu 20 Schritte, BrowserGym-Interface, ein Lauf pro Bedingung). Sechs Modelle: GPT-6.1 Terra führt mit 87,0 Prozent Erfolg, Gemini 3.8 Flash liegt bei 76,0, Doubao Seed 2.1 Pro bei 75,0, DeepSeek-V4.1-Flash bei 62,5, qwen3.5-27b bei 41,0 und Kimi K2.6 bei 39,0. Über alle Einstellungen liegt die Online-Erfolgsrate im Mittel 26,3 Prozent unter der klassischen Computer-Use-Einstellung; Terra etwa fällt von 94,0 (Computer-Use) auf 84,0 (Offline) und 87,0 (Online)."
+    },
+    {
+      "t": "p",
+      "x": "In der Fehleranalyse (604 Fehlläufe von vier Modellen, eingeordnet von einem Modell und einem menschlichen Prüfer) stehen zwei Fehlerbilder vorn: Agenten ordnen die Beschreibung oder den Blick dem falschen Objekt auf der Webseite zu, oder sie verfolgen ein Ziel weiter, nachdem sich die Anfrage geändert hat (bei Terra und DeepSeek 45,7 Prozent der Online-Fehler). Ein gefundener Ersatz, bei dem die überholte Auswahl stehen bleibt, kommt vor, gehört aber mit Zustandskontrolle und Verifikation nur zu 9,2 Prozent der Online-Fehler. Kostenpunkt: Online ist billiger als Offline, zwischen 16,4 und 38,0 Prozent weniger Token pro Aufgabe (Terra 433.000 auf 298.500); die Autoren sehen das im Einklang mit schrittweiser Beobachtungslieferung und komprimierter Bildhistorie. Die Aufgabenqualität wurde stichprobenartig geprüft: Zwei Prüfer akzeptierten gemeinsam 90 Prozent einer 40er-Stichprobe."
+    },
+    {
+      "t": "p",
+      "x": "Einordnung und Grenzen: Der Benchmark zeigt eine reale Lücke zwischen Demos mit First-Person-Kontext und zuverlässiger Ausführung, sobald sich Absicht und Umgebung während des Laufs ändern. Gemessen wird der finale Website-Zustand, nicht die Plausibilität des Wegs; jede Aufgabe lief nur einmal pro Bedingung, und die sechs Modelle sind eine Momentaufnahme. Die Autoren stellen EgoUseBench als kontrolliertes Testfeld für diese Art von Alignment bereit."
+    }
+  ],
+  "key_takeaways": [
+    "Feedback in die Gewichte: vSFT übersetzt verbales Supervisor-Feedback zur Testzeit in LoRA-Updates und schlägt GRPO um 8,7 Punkte auf ALFWorld und Reflexion um 18,2 auf WebShop, bei unter 4 beziehungsweise 10 Prozent des RL-Rollout-Budgets; robust über elf Fremd-Supervisoren und Selbst-Supervision.",
+    "Ein Checkpoint, viele Bitbreiten: Any-Rate hält bei 2 Bit 69 Prozent der FP16-Genauigkeit (Bestwert unter Multi-Precision-Verfahren), bei 3,5 Bit 95 Prozent; 2 bis 8 Bit kosten 8,30 Bit pro Gewicht, bis zu 27 Prozent weniger Energie laut LPDDR-Modell.",
+    "Agent mit Blick des Trägers: Auf EgoUseBench liegt die Online-Erfolgsrate im Mittel 26,3 Prozent unter klassischem Computer-Use; bestes Modell 87,0 Prozent, häufigste Fehler sind falsch geerdete Zielobjekte und das Festhalten an überholten Zielen."
+  ],
+  "faq": [
+    {
+      "q": "Ist vSFT ein Ersatz für RL-Training meiner Agenten?",
+      "a": "Kein genereller: Die Vorteile zeigen sich an einem 4B-Agenten auf zwei Benchmarks, und das Hypernetwork muss erst metatrainiert werden. Wo Rollouts teuer sind und Feedback in Sprache vorliegt, ist das Verfahren aber eine reale Option: Es erreichte die Vergleichs-RL-Werte mit einem Zehntel bis einem Fünfundzwanzigstel des Rollout-Budgets und funktionierte mit Supervisoren aus vier Modellfamilien. Im ersten Versuch liegt es hinter den Baselines; der Gewinn baut sich über bis zu zehn Versuche auf."
+    },
+    {
+      "q": "Lohnt sich Multi-Precision-Quantisierung für lokale Modelle?",
+      "a": "Wenn dasselbe Modell unter wechselnden Budgets laufen soll: Ein Checkpoint bedient 2 bis 8 Bit, die Halbbit-Stufen füllen die Genauigkeitslücken, und bei 2 Bit bricht die Qualität nicht ein (69 Prozent der FP16-Genauigkeit; Any-Precision und AnyBCQ brechen dort ein). Die Dekodierung bleibt laut Paper etwa so schnell wie bestehende Kernel. Der Energievorteil (bis 27 Prozent) ist eine Modellrechnung, kein Gerätetest; geprüft wurde an vier Modellen bis 14B."
+    },
+    {
+      "q": "Was sagt EgoUseBench über Assistenten mit Kamerakontext?",
+      "a": "Dass die Lücke zur Praxis groß ist: Sobald Beobachtungen und Absicht während der Ausführung wandern, fällt die Erfolgsrate im Mittel 26,3 Prozent unter die klassische Anweisungslage, selbst das beste Modell verliert 7 Punkte gegenüber seiner Computer-Use-Quote. Die häufigsten Fehler sind falsch geerdete Zielobjekte und das Festhalten an einem überholten Ziel."
+    }
+  ],
+  "related": [
+    "lookatmyquant-inkling-2-mini-quant",
+    "hy-mt3-gguf-lokale-uebersetzung-llama-cpp"
+  ],
+  "sources": [
+    {
+      "title": "vSFT: Learning to Verbally Tune Agents at Test Time",
+      "publisher": "arXiv; Qishuai Wen, Rui Chen, Haiwen Li, Zhiyuan Huang, Qiwen Gu, Bingjie Gao, Geng Li, Jing Tang, Xiangxiang Chu, Chun-Guang Li",
+      "url": "https://arxiv.org/abs/2611.34440",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "Any-Rate: Half-Bit Multi-Precision LLM Quantization with Coded Bit-Planes",
+      "publisher": "arXiv; Hoonki Lee, Haechan Shin, Hyuntaek Jung, Yeonu Choi, Sangyeob Kim",
+      "url": "https://arxiv.org/abs/2611.34402",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts",
+      "publisher": "arXiv; Yurun Chen, Biao Yi, Qihang Yu, Keting Yin, Shengyu Zhang",
+      "url": "https://arxiv.org/abs/2611.34466",
+      "accessed": "2026-11-29"
+    }
+  ]
+}
