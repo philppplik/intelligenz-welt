@@ -1,0 +1,93 @@
+{
+  "slug": "ocria-nano-1-dokumenten-parsing-cpu-liteparse",
+  "lang": "de",
+  "section": "tools",
+  "type": "explainer",
+  "title": "OCRia-nano-1: LlamaIndex bringt Dokumenten-Parsing mit 8,1 Millionen Parametern auf die CPU",
+  "dek": "Das winzige Modellpaket erkennt Text, Tabellen und Layout lokal auf einem einzelnen CPU-Kern, im Schnitt in 426 Millisekunden pro Seite. Es steckt im Open-Source-Parser LiteParse und soll die erste Standardrunde für große Dokumentenbestände werden.",
+  "published": "2026-11-29T08:54:00+01:00",
+  "modified": "2026-11-29T08:54:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "llamaindex",
+    "ocria",
+    "ocr",
+    "dokumenten-parsing",
+    "liteparse"
+  ],
+  "key_takeaways": [
+    "LlamaIndex hat OCRia-nano-1 veröffentlicht: 8,1 Millionen Parameter für OCR, Tabellenstruktur und Layout auf der CPU.",
+    "Sieben spezialisierte Teilmodelle arbeiten im Open-Source-Parser LiteParse zusammen, Ausgabe als Markdown oder JSON.",
+    "Auf ParseBench-2 erreicht Nano 59,2 Punkte insgesamt und 59,5 bei Tabellen, bei 426 Millisekunden pro Seite auf einem Kern.",
+    "Mit 16 Single-Core-Workern schafft Nano 27,8 Seiten pro Sekunde, doppelt so viel wie die Standard-Tesseract-Konfiguration von LiteParse.",
+    "Die Lizenz basiert auf Open RAIL-M: frei für Forschung, private Nutzung und kleine Organisationen, darüber ist für kommerziellen Einsatz eine Lizenz nötig."
+  ],
+  "hero": {
+    "alt": "Ordentlicher Stapel blanker Papierseiten unter einem leuchtend grünen Scanbalken, die Seiten verwandeln sich in transluzente leuchtende Blöcke.",
+    "caption": "OCRia-nano-1 soll die schnelle erste Runde für große Dokumentenbestände werden, bevor größere VLMs die schweren Fälle übernehmen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LlamaIndex hat mit OCRia-nano-1 ein extrem leichtgewichtiges Modellpaket für Dokumenten-Parsing veröffentlicht. Insgesamt 8,1 Millionen Parameter verteilen sich auf sieben spezialisierte Teilmodelle: einen Zeilendetektor mit rund 0,08 Millionen Parametern, einen Script-Router mit rund 0,04 Millionen, vier Texterkennungsmodelle mit 0,7 bis 1,3 Millionen und das Layout-Modell LayoutNet mit 4,3 Millionen Parametern. Das Paket läuft lokal auf CPUs und steckt in LiteParse, dem quelloffenen Parser von LlamaIndex, der Markdown oder JSON ausgibt."
+    },
+    {
+      "t": "h2",
+      "x": "Wozu ein so kleines Modell"
+    },
+    {
+      "t": "p",
+      "x": "Die Idee: Kostenlose Parser sind schnell, scheitern aber an komplexen Tabellen und Layouts, während große Vision-Language-Modelle für jede Seite zu teuer und zu langsam sind. Nano soll die Lücke schließen und laut LlamaIndex die erste Standardrunde für alle Dokumentensammlungen einer Organisation werden; die schwersten Dokumente bleiben den größeren OCRia-VLMs vorbehalten. Der Bedarf ist groß: Weltweit existieren nach Schätzung des Unternehmens mehr als 100 Billionen Dokumentseiten."
+    },
+    {
+      "t": "p",
+      "x": "LiteParse liest bei digitalen PDFs zunächst die vorhandene Textebene direkt aus der Datei. Nano springt nur dort ein, wo diese Ebene fehlt oder unlesbar ist, also bei Scans und eingebetteten Bildern. Danach rekonstruiert das Tabellen- und Layout-Modell aus Text, Position und Bildmerkmalen die Struktur der Seite."
+    },
+    {
+      "t": "h2",
+      "x": "Zahlen aus dem eigenen Test"
+    },
+    {
+      "t": "p",
+      "x": "Auf ParseBench-2 erreicht Nano 59,2 Punkte insgesamt und 59,5 bei Tabellen, bei einer durchschnittlichen Verarbeitungszeit von 426 Millisekunden pro Seite auf einem einzelnen Kern; 90 Prozent der gemessenen Seiten waren in 862 Millisekunden fertig. Mit 16 Single-Core-Workern verarbeitet Nano 27,8 Seiten pro Sekunde, das Doppelte der Standard-Tesseract-Konfiguration von LiteParse. LlamaIndex stuft Nano beim Parsen von Tabellen und Layouts als genauer ein als Marker, PP-OCRv6 tiny und Tesseract und verortet es auf einer neuen Genauigkeits-Geschwindigkeits-Pareto-Front, jeweils bezogen auf die vom Unternehmen selbst ausgewerteten leichtgewichtigen Parser. Trainiert wurde Nano durch Distillation aus dem größeren OCRia-1."
+    },
+    {
+      "t": "callout",
+      "x": "Die Gewichte stehen auf Hugging Face unter einer eigenen Lizenz auf Basis von Open RAIL-M. Laut Modellkarte sind Forschung, Lehre, Evaluation und Benchmarking sowie private Nutzung frei, ebenso die kommerzielle Nutzung durch Organisationen unter 2 Millionen US-Dollar Jahresumsatz und unter 2 Millionen Dollar Gesamtfinanzierung. Darüber braucht es eine kommerzielle Lizenz, ebenso für Dokumentenparsing-, OCR- oder Extraktionsprodukte, die mit LlamaParse oder LlamaCloud konkurrieren, unabhängig von der Firmengröße. Der Parser LiteParse selbst steht unter Apache 2.0 und ist von dieser Lizenz nicht erfasst. Maßgeblich ist der Lizenztext in der LICENSE-Datei.",
+      "title": "Lizenz beachten"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing OCRia-nano-1",
+      "publisher": "LlamaIndex",
+      "url": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1",
+      "accessed": "2026-11-29"
+    },
+    {
+      "title": "llamaindex/OCRia-nano-1 (Modellkarte und Lizenz)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/llamaindex/OCRia-nano-1",
+      "accessed": "2026-11-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist OCRia-nano-1?",
+      "a": "Ein 8,1-Millionen-Parameter-Modellpaket von LlamaIndex für OCR, Tabellenstruktur und Layout, das lokal auf CPUs läuft und in den Open-Source-Parser LiteParse integriert ist."
+    },
+    {
+      "q": "Wie schnell ist OCRia-nano-1?",
+      "a": "Laut LlamaIndex im Schnitt 426 Millisekunden pro Seite auf einem Kern und 27,8 Seiten pro Sekunde mit 16 Single-Core-Workern, doppelt so viel wie die Standard-Tesseract-Konfiguration."
+    },
+    {
+      "q": "Unter welcher Lizenz steht das Modell?",
+      "a": "Unter einer eigenen Lizenz auf Open-RAIL-M-Basis. Frei sind laut Modellkarte Forschung, private Nutzung und der kommerzielle Einsatz durch Organisationen unter 2 Millionen Dollar Jahresumsatz und Gesamtfinanzierung. Darüber braucht es eine kommerzielle Lizenz. Vor dem produktiven Einsatz ist die LICENSE-Datei maßgeblich."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-parse-3-5-offene-trainingsdaten"
+  ]
+}
