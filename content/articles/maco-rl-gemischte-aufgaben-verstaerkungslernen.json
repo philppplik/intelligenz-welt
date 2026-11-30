@@ -1,0 +1,92 @@
+{
+  "slug": "maco-rl-gemischte-aufgaben-verstaerkungslernen",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Maco-RL: Gemischtes Verstärkungslernen soll Agenten über Aufgabenbereiche hinweg skalieren",
+  "dek": "Ein neues Preprint schlägt vor, Agenten mit Reinforcement Learning gleichzeitig auf vielen Aufgabentypen zu trainieren statt nacheinander. Ein Quoten-Scheduler und eine Drei-Puffer-Stichprobe sollen die bekannten Stabilitätsprobleme lösen.",
+  "published": "2026-11-30T09:03:00+01:00",
+  "modified": "2026-11-30T09:03:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "reinforcement-learning",
+    "agenten",
+    "post-training",
+    "maco-rl",
+    "forschung"
+  ],
+  "key_takeaways": [
+    "Maco-RL trainiert eine einheitliche Policy gleichzeitig über mehrere Aufgabenbereiche hinweg, ohne separate Spezialisten und ohne Distillation.",
+    "Ein quotenbasierter Scheduler verteilt asynchrone Rollouts über die Aufgabenbereiche und balanciert so die Gradientenbeiträge.",
+    "Tri-Buffer Sampling verteilt Rechenleistung zwischen Aufgaben unterschiedlichen Beherrschungsgrads und soll zugleich Neues erkunden und Erlerntes erhalten.",
+    "Auf fünf Benchmarks steigerte Maco-RL nach Angaben der Autoren den Gesamtwert eines Qwen3.5-27B von 43,6 auf 54,2 und mit Erweiterung der Aufgaben auf 60,1 Punkte; Qwen3.8-27B erreicht 61,4.",
+    "Den Angaben zufolge übertrifft der Ansatz Single-Task-RL bei geringerem Rechenaufwand für die Policy-Updates."
+  ],
+  "hero": {
+    "alt": "Viele dünne Lichtströme in Grün, Türkis und Bernstein fließen aus verschiedenen Richtungen zusammen und münden in einen breiten, ruhigen Kanal über einer dunklen Ebene.",
+    "caption": "Symbolbild: Ströme aus verschiedenen Aufgabenbereichen laufen in einem gemeinsamen Trainingskanal zusammen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Agenten werden häufig als Spezialisten je Domäne mit Reinforcement Learning nachtrainiert und anschließend per Distillation zusammengeführt. Das Preprint zu Maco-RL, am 25. November auf arXiv eingereicht und am 26. November in einer zweiten Version aktualisiert, verfolgt den anderen Weg: gemischtes Reinforcement Learning (MixRL), bei dem eine einheitliche Policy direkt über mehrere Domänen hinweg trainiert wird, ohne separate Spezialisten und ohne eine anschließende Distillation."
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz ist attraktiv, lässt sich nach Darstellung der Autoren aber nur schwer skalieren. Sie nennen drei Herausforderungen: stabiles und effizientes Lernen über sehr unterschiedliche Aufgaben, die sinnvolle Verteilung der Rechenleistung für Rollouts und das spätere Hinzufügen neuer Domänen."
+    },
+    {
+      "t": "h2",
+      "x": "Quoten für Rollouts, drei Puffer für Stichproben"
+    },
+    {
+      "t": "p",
+      "x": "Maco-RL greift diese Probleme mit zwei Mechanismen an. Ein quotenbasierter Scheduler verteilt die asynchronen Rollouts auf die Aufgabenbereiche und stabilisiert das Training, indem er die Gradientenbeiträge der Domänen balanciert und Off-Policy-Effekte abfedert. Auf einer zweiten, orthogonalen Achse verteilt das sogenannte Tri-Buffer Sampling (TBS) die Rechenleistung zwischen Stichproben mit unterschiedlichem Beherrschungsgrad: Es soll weiter an der Leistungsgrenze explorieren und gleichzeitig bereits erworbene Fähigkeiten erhalten."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Gemessen wird der Durchschnitt über fünf Benchmarks: SWE-bench Verified, Terminal-Bench 2.1 und Claw-Anything (jeweils Pass@1), FeatureBench 1.1 (Tests Passed) und Claw-Eval (Pass^3). Nach den Angaben der Autoren steigt der Gesamtwert eines Qwen3.5-27B durch Maco-RL von 43,6 auf 54,2 Punkte und mit kontinuierlicher Erweiterung um weitere Aufgaben auf 60,1. Das liegt knapp unter dem Wert des stärkeren Qwen3.8-27B (61,4) und über dem von Qwen3.6-27B (49,8). Auf Qwen3.8-27B selbst angewandt, erreicht Maco-RL 67,0 und damit 5,7 Punkte mehr. Zudem benötige Maco-RL den Angaben zufolge weniger Rechenleistung für die Policy-Updates als getrenntes Single-Task-RL. Der Vorteil des Tri-Buffer Sampling gegenüber einem Standardverfahren ist in einem Test zumindest nicht gesichert: Bei FeatureBench lag er nach 25 Schritten 3,09 Prozentpunkte vorn, bei einem 95-Prozent-Konfidenzintervall von -2,21 bis 8,51."
+    },
+    {
+      "t": "callout",
+      "x": "Einordnung: Die Zahlen stammen aus dem Preprint selbst, ein unabhängiges Labor hat die Ergebnisse nicht wiederholt. Version 2 des Papiers erschien einen Tag nach der ersten Einreichung; Details können sich noch ändern.",
+      "title": "Methodischer Hinweis"
+    },
+    {
+      "t": "p",
+      "x": "Relevant ist die Arbeit für das Post-Training von Agenten. Die Autoren sehen in MixRL einen praktikablen und recheneffizienten Weg, allgemeine Agentenfähigkeiten auszubauen. Ob sich das in unabhängigen Replikationen und über die fünf getesteten Benchmarks hinaus bestätigt, ist offen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.34703",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Maco-RL?",
+      "a": "Maco-RL ist ein Ansatz für gemischtes Reinforcement Learning, bei dem eine einheitliche Agenten-Policy gleichzeitig über mehrere Aufgabenbereiche trainiert wird, statt separate Spezialisten zu trainieren und deren Wissen anschließend zu destillieren."
+    },
+    {
+      "q": "Wie löst Maco-RL die Stabilitätsprobleme?",
+      "a": "Ein quotenbasierter Scheduler verteilt asynchrone Rollouts so über die Domänen, dass die Gradientenbeiträge balanciert bleiben und Off-Policy-Effekte abgefedert werden. Zusätzlich verteilt Tri-Buffer Sampling die Rechenleistung zwischen Stichproben unterschiedlichen Beherrschungsgrads."
+    },
+    {
+      "q": "Welche Ergebnisse berichtet das Paper?",
+      "a": "Auf fünf Benchmarks steigerte sich ein Qwen3.5-27B von 43,6 auf 54,2 Punkte, mit kontinuierlicher Erweiterung auf 60,1; Qwen3.8-27B liegt bei 61,4. Auf Qwen3.8-27B angewandt, erreicht Maco-RL 67,0, ein Plus von 5,7 Punkten. Die Werte stammen aus dem Preprint und sind nicht unabhängig repliziert."
+    }
+  ],
+  "related": [
+    "laminar-asynchrones-rl-post-training-open-source",
+    "daisyrose-27b-radixark-rl-kleines-labor"
+  ]
+}

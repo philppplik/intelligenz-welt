@@ -1,0 +1,97 @@
+{
+  "slug": "ltx-2-5-video-weltmodell-trainium3",
+  "lang": "de",
+  "section": "modelle",
+  "type": "news",
+  "title": "LTX-2.5 auf AWS Trainium3: Zehnsekündiger Clip mit Ton in 22 bis 23 Sekunden",
+  "dek": "Ein Hugging-Face-Ingenieur hat das Video- und Audio-Modell LTX-2.5 von Lightricks auf Amazons Trainium3-Chips zum Laufen gebracht. Nach seinen Angaben entsteht ein zehnsekündiger Clip in 2048x1024 auf einem halben Server in 22 bis 23 Sekunden.",
+  "published": "2026-11-30T09:01:00+01:00",
+  "modified": "2026-11-30T09:01:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ltx-2.5",
+    "video-ki",
+    "trainium3",
+    "aws",
+    "weltmodelle"
+  ],
+  "key_takeaways": [
+    "LTX-2.5 von Lightricks erzeugt Video und Ton gemeinsam und hat rund 19 Milliarden Parameter.",
+    "Der erste lauffähige Versuch auf Trainium3 brauchte für einen Zehn-Sekunden-Clip noch 5 Minuten und 20 Sekunden.",
+    "Nach Optimierungen dauert ein Clip in 2048x1024 mit Ton nur noch 22 bis 23 Sekunden, auf 32 der 64 NeuronCores eines trn3.48xlarge-Servers.",
+    "Für CUDA fand der Autor keinen belastbaren Vergleichswert: Lightricks nennt 6,8 Sekunden für einen Zehn-Sekunden-Clip in 720p auf vier B200-GPUs, ohne Messdetails. Er verglich daher mit der LTX-API.",
+    "Lightricks bezeichnet LTX-2.5 als Weltmodell und nennt Robotik als aufkommenden Anwendungsbereich; die Beispiele im Beitrag sind Demonstrationen, keine Robotersteuerung."
+  ],
+  "hero": {
+    "alt": "Aus einem dunklen Computerchip auf spiegelnder Oberfläche steigt ein Band aus durchscheinenden Filmframes mit abstrakten Landschaften auf.",
+    "caption": "Symbolbild: Filmframes entsteigen einem Chip, LTX-2.5 generiert Video und Ton gemeinsam.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Video- und Audiomodelle brauchen erhebliche Rechenleistung, und die Frage, auf welcher Hardware sie wirtschaftlich laufen, entscheidet über ihren Einsatz. David Corvoysier von Hugging Face hat in einem Blogbeitrag vom 27. November dokumentiert, wie er LTX-2.5 von Lightricks auf Amazons Trainium3-Chips lauffähig gemacht und beschleunigt hat. LTX-2.5 erzeugt Video und Ton gemeinsam, das Modell umfasst rund 19 Milliarden Parameter und wurde auf Hugging Face zuletzt am 26. November aktualisiert."
+    },
+    {
+      "t": "p",
+      "x": "Ausgangspunkt: Das Modell läuft nicht von selbst auf den NeuronCores der Trainium-Chips. Der Transformer passt nicht auf einen einzelnen Kern, und die Diffusers-Bibliothek sieht keine Aufteilung vor. Der erste lauffähige Versuch, mit einer eigenen Aufteilung des Transformers auf vier Kerne und einigen Patches, brauchte für einen zehnsekündigen Clip noch etwa 5 Minuten und 20 Sekunden, von denen die NeuronCores nur rund 45 Sekunden tatsächlich rechneten."
+    },
+    {
+      "t": "h2",
+      "x": "Von 5 Minuten auf 22 Sekunden"
+    },
+    {
+      "t": "p",
+      "x": "Fünf Tage Optimierung später sieht die Bilanz anders aus: Ein zehnsekündiger Clip mit Ton in 2048x1024, also rund vierfacher Pixelzahl des ersten Versuchs, entsteht in 22 bis 23 Sekunden, sobald die Modelle geladen sind. Dafür arbeiten 32 der 64 NeuronCores eines trn3.48xlarge-Servers an einem einzigen Clip, die NeuronCores selbst rechnen davon etwa 15 Sekunden. Die Host-Zeit pro Clip sank von etwa 280 auf etwa 8 Sekunden. Drei Arbeitspakete machten das möglich: das Modell überhaupt auf den Kernen laufen zu lassen (Tensor-Parallelismus), es auf mehr Kerne aufzuteilen (Sequenz-Parallelismus) und das Host-System schnell genug nachzuliefern."
+    },
+    {
+      "t": "p",
+      "x": "Zum Vergleich: Für CUDA fand Corvoysier nach eigener Angabe keinen echten Referenzwert. Die einzige Zahl ist die Angabe von LTX, ein Zehn-Sekunden-Clip in 720p entstehe auf vier B200-GPUs in 6,8 Sekunden, ohne Angabe, wie gemessen wurde. Er ließ CUDA deshalb beiseite und verglich mit der Online-API von LTX, die nach LTX-Angaben einen Zehn-Sekunden-Clip in 1080p in 23,7 Sekunden erzeugt. Der Trainium3-Aufbau liege mit 22 bis 23 Sekunden bei 2048x1024, sobald die Modelle geladen sind, etwa eine Sekunde darunter. Die Zahlen stammen vom Autor beziehungsweise von LTX und sind keine unabhängige Messung; ein Prozess braucht zudem etwa drei Minuten zum Laden der Modelle."
+    },
+    {
+      "t": "h2",
+      "x": "Vom Film zum Weltmodell"
+    },
+    {
+      "t": "p",
+      "x": "Lightricks bezeichnet LTX-2.5 als Weltmodell und nennt Robotik als aufkommenden Anwendungsbereich. Roboter, Autos und Drohnen lernen aus Videos von dem, was ihre Kameras sehen, und ein Weltmodell kann nach Darstellung des Autors mehr solcher Videos erzeugen, auch von Ereignissen, die zu selten oder zu riskant zum Filmen sind. Corvoysier zeigt Beispiele: Aus der ersten Sekunde einer Kopfkamera-Aufnahme des humanoiden Roboters Fourier GR1-T2 erfindet das Modell den Rest der Szene, und bei einer Frontkamera-Fahrt durch einen Schneesturm aus dem Boreas-Datensatz wirft ein vorbeifahrender Lkw Schneematsch auf die Linse. Die Videos folgen Prompts, nicht den Befehlen eines Roboters oder Autos; für ein Training bräuchte es Generierung, die an solche Aktionen gekoppelt ist."
+    },
+    {
+      "t": "p",
+      "x": "Das Modell kommt laut Beitrag mit langen, detaillierten Prompts besser zurecht: Je ein Absatz zu Stil, Motiv, Bewegung, Kamera, Licht und Ton funktioniert gut. Die Gewichte sind offen und für lokale Ausführung gedacht, die Nutzung unterliegt der LTX-2.x Community License. Der Autor hält das Ergebnis für Entwürfe geeignet: Das Modell liegt bei Details oft daneben, sodass mehrere Versuche je Szene nötig sind, der Ton trägt nicht von Szene zu Szene, und eine Szene dauert höchstens 20 Sekunden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Taking Trainium3 to the Track: Generating Videos with LTX-2.5",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/video-trainium3",
+      "accessed": "2026-11-30"
+    },
+    {
+      "title": "Lightricks/LTX-2.5-Diffusers",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Lightricks/LTX-2.5-Diffusers",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist LTX-2.5?",
+      "a": "LTX-2.5 ist ein Modell von Lightricks mit rund 19 Milliarden Parametern, das Video und Ton gemeinsam erzeugt. Lightricks bezeichnet es als Weltmodell und nennt Robotik als aufkommenden Anwendungsbereich."
+    },
+    {
+      "q": "Wie schnell läuft LTX-2.5 auf Trainium3?",
+      "a": "Nach mehreren Optimierungen erzeugt ein halber trn3.48xlarge-Server einen zehnsekündigen Clip mit Ton in 2048x1024 in 22 bis 23 Sekunden. Der erste lauffähige Versuch hatte noch 5 Minuten und 20 Sekunden gebraucht."
+    },
+    {
+      "q": "Wie steht Trainium3 im Vergleich zu Nvidias B200 da?",
+      "a": "Ein direkter Vergleich ist nicht möglich. Für vier B200-GPUs nennt LTX 6,8 Sekunden pro Zehn-Sekunden-Clip in 720p, ohne Messdetails. Der Autor verglich deshalb mit der LTX-API (23,7 Sekunden für 1080p laut LTX) und kommt auf Trainium3 bei 2048x1024 auf 22 bis 23 Sekunden."
+    }
+  ],
+  "related": [
+    "amazon-torchneuron-trainium-pytorch",
+    "genie-4-project-genie-rollout-weltmodell"
+  ]
+}

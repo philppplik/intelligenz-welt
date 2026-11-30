@@ -1,0 +1,96 @@
+{
+  "slug": "llamacpp-amd-benchmark-dashboard-ryzen-radeon",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "title": "llama.cpp auf AMD-Hardware: Offenes Dashboard misst Leistung über Builds, Modelle und Quantisierungen",
+  "dek": "Das llama.cpp-Projekt hat ein öffentliches Benchmark-Dashboard für AMD-Hardware gestartet. Es misst wöchentlich, wie schnell aktuelle Builds lokale Modelle auf Radeon-Grafikkarten und Ryzen-Chips verarbeiten, und legt alle Rohdaten offen.",
+  "published": "2026-11-30T09:02:00+01:00",
+  "modified": "2026-11-30T09:02:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "llama.cpp",
+    "amd",
+    "benchmarks",
+    "lokale-ki",
+    "gguf"
+  ],
+  "key_takeaways": [
+    "Das neue Dashboard der ggml-Organisation misst llama.cpp-Leistung auf AMD-Hardware über Builds, Modelle und Quantisierungen hinweg.",
+    "Erfasst sind bisher die Radeon 8060S (gfx1151) und die Radeon AI Pro R9700S (gfx1201).",
+    "Gemessen werden Prompt-Verarbeitung (512 Token) und Textgenerierung (128 Token) in Token pro Sekunde, jeweils ab Kontexttiefe null.",
+    "Die Workflows laufen wöchentlich mit je zehn Wiederholungen, mit und ohne Flash Attention, alle Rohdaten liegen in einem öffentlichen Bucket.",
+    "In der Community wünscht sich ein Nutzer die Aufnahme der Radeon RX 7900 XTX; nach seiner Darstellung gibt es für diese 24-GByte-Karte keine durchgehende öffentliche llama.cpp-Basislinie."
+  ],
+  "hero": {
+    "alt": "Auf einer dunklen Platine stehen Messinstrumente und aufsteigende Balkendiagramme aus grünem Licht, verbunden durch leuchtende Leiterbahnen.",
+    "caption": "Symbolbild: Messwerte und Diagramme auf einer Platine, das Dashboard macht AMD-Leistung vergleichbar.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die ggml-Organisation hinter llama.cpp hat am 26. November ein öffentliches Benchmark-Dashboard auf Hugging Face vorgestellt. Es verfolgt die Inferenzleistung auf AMD Ryzen und Radeon über llama.cpp-Builds, Modelle und Quantisierungen hinweg, damit sich nachvollziehen lässt, wie sich lokale Inferenz mit neuen Modellen, Kerneln und Builds verändert."
+    },
+    {
+      "t": "p",
+      "x": "Erfasst sind derzeit zwei AMD-Chips: die Radeon 8060S (gfx1151) und die Radeon AI Pro R9700S (gfx1201). In der Seitenleiste wählt man Hardware, Modell und llama.cpp-Build. Drei Ansichten stehen zur Verfügung: eine Übersicht zum Vergleich von Quantisierungen, eine Build-Historie über alle aufgezeichneten Versionen und eine Kontext-Skalierung, die zeigt, wie sich der Generierungsdurchsatz mit wachsendem Kontext ändert."
+    },
+    {
+      "t": "h2",
+      "x": "Was genau gemessen wird"
+    },
+    {
+      "t": "p",
+      "x": "Das Dashboard zeigt zwei getrennte Tests in Token pro Sekunde: PP512 verarbeitet 512 Eingabe-Token ohne Generierung und zeigt, wie schnell ein Modell Prompts verarbeitet. TG128 erzeugt 128 Token und zeigt die Ausgabegeschwindigkeit. Beide Tests starten bei Kontexttiefe null, geplottet wird der Mittelwert des Durchsatzes."
+    },
+    {
+      "t": "p",
+      "x": "Gemessen werden die vorgefertigten Binärpakete, die über das Installationsprojekt llama-install.sh hinter llama.app verteilt werden. Die öffentlichen Workflows für gfx1151 und gfx1201 laufen wöchentlich und führen die Standard-Benchmarks des llama-bench-Werkzeugs mit ein- und ausgeschalteter Flash Attention aus, je Konfiguration zehn Wiederholungen. Der Modellsatz ändert sich laufend und umfasst derzeit Inkling 2 Mini, Qwen, Gemma, gpt-oss und LFM, sowohl dichte Modelle als auch Mixture-of-Experts-Architekturen. An GGUF-Formaten sind unter anderem Q4_K_M und Q8_0 sowie die höherpräzisen Formate BF16 und F16 verfügbar."
+    },
+    {
+      "t": "h2",
+      "x": "Alle Rohdaten liegen offen"
+    },
+    {
+      "t": "p",
+      "x": "Der Explorer liest direkt aus dem öffentlichen Storage Bucket ggml-org/install.sh-benches-data auf Hugging Face. Ein Link neben jedem Diagrammtitel öffnet den Ordner des jeweiligen Builds, der Hardware und des Modells, sodass sich jede Kurve bis zur einzelnen Messdatei zurückverfolgen lässt. Wer will, kann daraus eigene Auswertungen bauen oder mit einem lokalen Lauf vergleichen. Das AMD-Team hat nach Angaben der Betreiber die Testinfrastruktur bereitgestellt und beim Validieren des Aufbaus geholfen."
+    },
+    {
+      "t": "callout",
+      "x": "Einordnung: Die Daten und der Benchmark-Ablauf sind öffentlich einsehbar. Wer vor einem Modell- oder Quantisierungswechsel Vergleichswerte sucht, findet sie für die erfassten Chips, Modelle und Builds; die beiden Standardtests PP512 und TG128 bilden aber nur zwei Referenz-Arbeitslasten ab.",
+      "title": "Praxistipp"
+    },
+    {
+      "t": "p",
+      "x": "Ein Community-Kommentar fordert die Aufnahme der Radeon RX 7900 XTX (gfx1100, RDNA 3, 24 GiB). Der Nutzer schreibt, es sei die erschwingliche 24-GB-Karte, die viele Lokalinferenz-Nutzer besitzen, und für gfx1100 gebe es keine durchgehende öffentliche llama.cpp-Basislinie. Das ist seine Einschätzung, keine Angabe der Betreiber. Die Betreiber bitten ihrerseits um Rückmeldung, welche Modelle und Arbeitslasten als Nächstes aufgenommen werden sollen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "llama.cpp performance on AMD: a public benchmark dashboard",
+      "publisher": "Hugging Face Blog (ggml-org)",
+      "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was misst das neue llama.cpp-Dashboard?",
+      "a": "Es misst auf AMD-Hardware zwei Arbeitslasten in Token pro Sekunde: die Verarbeitung von 512 Eingabe-Token (PP512) und die Generierung von 128 Token (TG128), jeweils über Builds, Modelle und Quantisierungen hinweg."
+    },
+    {
+      "q": "Welche Hardware ist bisher erfasst?",
+      "a": "Die Radeon 8060S (gfx1151) und die Radeon AI Pro R9700S (gfx1201). Die öffentlichen Workflows laufen wöchentlich mit je zehn Wiederholungen pro Konfiguration."
+    },
+    {
+      "q": "Sind die Messdaten öffentlich?",
+      "a": "Laut den Betreibern sind der Benchmark-Ablauf und die Ergebnisse öffentlich. Der Explorer liest aus dem öffentlichen Hugging-Face-Bucket ggml-org/install.sh-benches-data, dessen Dateien sich für eigene Auswertungen oder Vergleiche mit lokalen Läufen nutzen lassen."
+    }
+  ],
+  "related": [
+    "llama-cpp-1-0-stabile-api-semantische-versionen",
+    "edge0-145b-laptop-lokales-modell"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "slug": "agentic-eval-aufbau-pflege-leitfaden",
+  "lang": "de",
+  "section": "tools",
+  "type": "explainer",
+  "title": "Agentische Evaluierungen bauen und pflegen: Hugging Face legt Leitfaden vor",
+  "dek": "Ein neuer Leitfaden von Hugging Face beschreibt, wie man eine Evaluation für KI-Agenten von der These bis zum veröffentlichten Score aufbaut, woran Benchmarks scheitern und was man strategisch offenlegen sollte.",
+  "published": "2026-11-30T09:04:00+01:00",
+  "modified": "2026-11-30T09:04:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "evaluierung",
+    "benchmarks",
+    "agenten",
+    "hugging-face",
+    "best-practices"
+  ],
+  "key_takeaways": [
+    "Auf dem Hugging Face Hub gibt es rund 3.500 Evaluierungs-Bestenlisten, die Zahl der Eval-Datensätze ist im vergangenen Jahr um etwa das 16-fache auf rund 17.000 gewachsen.",
+    "Der Leitfaden unterscheidet drei Epochen: Frage-Antwort-Benchmarks, agentische Benchmarks und Team- beziehungsweise Schwarm-Evaluationen.",
+    "Er führt eine Aufgabe in acht Schritten von der Behauptung bis zum berichteten Score.",
+    "Als Warnbeispiel dient OpenAIs Audit von SWE-bench Verified, das in 59,4 Prozent der 138 geprüften Aufgaben wesentliche Probleme fand.",
+    "Eine Checkliste legt fest, welche Komponenten einer Evaluation offenzulegen sind und was geschützt bleiben kann."
+  ],
+  "hero": {
+    "alt": "Eine schwebende Glas-Klemmtafel mit leuchtenden Häkchensymbolen, dahinter ein Flussdiagramm aus leuchtenden Knoten, eine Lupe prüft einen einzelnen Knoten.",
+    "caption": "Symbolbild: Eine Prüfliste und ein evaluiertes Flussdiagramm, gute Agenten-Evals brauchen Handwerk und Pflege.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Evaluierungen entscheiden darüber, welche KI-Systeme gebaut, gekauft und vertrauenswürdig befunden werden. Doch die Arbeit hinter einer belastbaren Evaluation bleibt meist unsichtbar. Ein Leitfaden von Avijit Ghosh, Ben Burtenshaw und Irene Solaiman, am 23. November auf dem Hugging Face Blog erschienen, macht diese Arbeit zum Thema: wie man eine agentische Evaluation aufbaut, woran Benchmarks scheitern und wie man sie strategisch offenlegt. Der Hub hostet nach ihren Angaben rund 3.500 Evaluierungs-Bestenlisten, und die Zahl der Eval-Datensätze ist im vergangenen Jahr um etwa das 16-fache auf rund 17.000 gewachsen."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Epochen der Evaluierung"
+    },
+    {
+      "t": "p",
+      "x": "Der Leitfaden ordnet die Entwicklung in drei Epochen. Frage-Antwort-Benchmarks wie MMLU (2020) und GPQA (2023) messen Wissen über die Antworten, die Modelle produzieren. Agentische Benchmarks wie SWE-bench und WebArena prüfen, was ein Agent in einer Umgebung tatsächlich verändert, etwa ob er ein Software-Problem löst oder eine Aufgabe auf einer Website abschließt. Jüngst kommen Evaluationen für Teams und Schwärme hinzu, die bewerten, was mehrere koordinierende Agenten gemeinsam leisten. Agentische Aufgaben verlangen laut dem Leitfaden Aufbauten, die die Umgebung berücksichtigen, in der das System arbeitet, und die Änderungen, die es dort vornimmt."
+    },
+    {
+      "t": "h2",
+      "x": "Acht Schritte von der Behauptung zum Score"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern des Leitfadens führt eine einzige Aufgabe durch acht Schritte: die Behauptung definieren, eine Ausgangsaufgabe finden, sie unverändert laufen lassen, sie anpassen, die Evaluation prüfen, die Traces lesen, den Score berichten und schließlich Modelle vergleichen. Der vollständige Durchlauf mit Befehlen steht im Anhang, am Beispiel eines Agenten in einem Physiklabor. Wiederverwendung ist dabei ausdrücklich erwünscht: Bestehende Aufgaben, Umgebungen und Werkzeuge geben einen Startpunkt, die eigene Arbeit fließt in Fachwissen und Validierung."
+    },
+    {
+      "t": "callout",
+      "x": "Warnbeispiel: OpenAIs Audit von SWE-bench Verified fand wesentliche Probleme in 59,4 Prozent der 138 untersuchten Aufgaben. Grundlage waren Aufgaben und Tests, die jeder nachlesen kann.",
+      "title": "Warum Offenheit zählt"
+    },
+    {
+      "t": "p",
+      "x": "Dass Benchmarks repariert und neu herausgegeben werden, zeigen weitere Beispiele: Die Fragen von MMLU wurden zu MMLU-Redux, und Terminal-Bench 2.0 wurde durch Community-Beiträge zu Version 2.1. Zugleich unterscheiden die Autoren Kontamination, wenn Aufgaben oder Lösungen in Trainingsdaten gelandet sind, von Sättigung, bei der ein Benchmark an Nutzen verliert. Geheime Testdaten können Kontamination verringern, garantieren aber keine Qualität und können die fachliche Prüfung erschweren; eine Studie über 60 Sprachmodell-Benchmarks fand ähnliche Sättigung bei öffentlichen und privaten. SWE-bench etwa war durch seine öffentlichen Repositories und breite Nutzung dem Training ausgesetzt: OpenAIs Audit fand, dass jedes getestete Frontier-Modell für einige Aufgaben den Referenz-Patch oder Aufgabendetails wörtlich reproduzieren konnte."
+    },
+    {
+      "t": "p",
+      "x": "Der letzte Teil beantwortet die Frage, was konkret offenzulegen ist. Eine kurze Checkliste, teils aus der umfangreicheren Agentic Benchmark Checklist abgeleitet, fragt, ob ein anderer Entwickler erkennen kann, was die Evaluation misst, welche Artefakte wiederverwendbar sind, wie ein Agent ohne Leistung und ein menschlicher Experte abschneiden, wie unsicher ein Score ist und welche Fehler bekannt sind. Ein Punkt lautet, von vornherein festzulegen, wie und wann Aufgaben erneuert werden, um Kontamination und Overfitting zu begrenzen. Der Leitfaden versteht eine Evaluation nicht als einmalige Veröffentlichung, sondern als Artefakt mit Nachleben: Wer den Bau inklusive der Fehler dokumentiert, ermöglicht anderen, Fehler zu finden, zu verbessern und wiederzuverwenden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "How to build and maintain an agentic evaluation",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/agentic-evals",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Worum geht es in dem Hugging-Face-Leitfaden?",
+      "a": "Der Leitfaden beschreibt, wie man eine agentische Evaluation aufbaut und pflegt: von der Behauptung über Aufgabenauswahl, Anpassung und Prüfung bis zum berichteten Score, und was davon strategisch offengelegt werden sollte."
+    },
+    {
+      "q": "Was ist der Unterschied zwischen Kontamination und Sättigung?",
+      "a": "Kontamination bedeutet, dass Aufgaben oder Lösungen in Trainingsdaten gelandet sind und Scores daher Vorwissen widerspiegeln können. Sättigung bedeutet, dass ein weit verbreiteter Benchmark an Nutzen verliert. Versteckte Testdaten können Kontamination mindern, verhindern laut einer Studie über 60 Benchmarks aber keine Sättigung."
+    },
+    {
+      "q": "Warum sollte man Evaluationen offenlegen?",
+      "a": "Offene Aufgaben und Tests ermöglichen öffentliche Prüfung und Reparatur. OpenAIs Audit von SWE-bench Verified fand wesentliche Probleme in 59,4 Prozent der 138 geprüften Aufgaben, ausgehend von Materialien, die für alle lesbar waren. Dieselbe Offenheit machte die Aufgaben aber auch leichter für Trainingsdaten zugänglich."
+    }
+  ],
+  "related": [
+    "os-omni-benchmark-computer-agenten-plattformluecken",
+    "satbench-benchmarks-verbraucht-unabhaengig"
+  ]
+}
