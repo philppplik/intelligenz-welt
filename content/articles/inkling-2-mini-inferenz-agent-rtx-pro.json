@@ -1,0 +1,92 @@
+{
+  "slug": "inkling-2-mini-inferenz-agent-rtx-pro",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "title": "Coding-Agent als Inferenz-Ingenieur: Inkling 2 Mini auf einer RTX PRO 6000 von 136 auf 190 Token pro Sekunde",
+  "dek": "Hugging Face hat die Inferenz von Inkling 2 Mini auf einer einzelnen RTX PRO 6000 nicht per Hand getunt, sondern einen Coding-Agenten mit festem Versuchsprotokoll arbeiten lassen. Ergebnis: 40 Prozent schnellere Generierung gegenüber der bisherigen Endpoint-Konfiguration, dokumentiert in 46 gültigen Benchmark-Läufen.",
+  "published": "2026-12-01T09:10:00+01:00",
+  "modified": "2026-12-01T09:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "inkling-2-mini",
+    "inferenz",
+    "rtx-pro-6000",
+    "vllm",
+    "optimierung"
+  ],
+  "key_takeaways": [
+    "Ein Coding-Agent mit einer festen Inferenz-Optimierungs-Skill führte auf Hugging Face Jobs 46 gültige Benchmark-Läufe durch.",
+    "Die Single-User-Generierung stieg von 136 auf 190,6 Token pro Sekunde, plus 40 Prozent gegenüber SGLang ohne Spekulation.",
+    "Der aggregierte Durchsatz bei acht Nutzern stieg von rund 570 auf 716 Token pro Sekunde, plus 26 Prozent.",
+    "Gierige Ausgaben sind mit und ohne spekulative Dekodierung byte-identisch, die Nadel-im-Heuhaufen-Prüfung besteht bis 250.000 Token.",
+    "Die Gewinner-Konfiguration läuft jetzt als Inference Endpoint mit fixiertem Image, alle Logs und Skripte sind öffentlich."
+  ],
+  "hero": {
+    "alt": "Eine dunkle Grafikkarte auf einer Werkbank, darüber schweben als Glasplatten gezeichnete Messprotokolle und eine aufsteigende Kurve aus grünem Licht.",
+    "caption": "Symbolbild: Ein Agent optimiert schrittweise die Inferenz einer Grafikkarte und dokumentiert jeden Lauf.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wie schnell lässt sich ein aktuelles offenes Modell auf einer einzelnen Workstation-Karte ausliefern, wenn man nicht selbst an den Reglern dreht, sondern einen Agenten experimentieren lässt? Niels Rogge von Hugging Face hat genau das mit Inkling 2 Mini auf einer NVIDIA RTX PRO 6000 mit 96 GByte ausprobiert und den Verlauf am 25. November dokumentiert. Inkling 2 Mini von Thinking Machines Lab ist ein geloopter Mixture-of-Experts-Transformer mit 24 physikalischen Schichten, von denen die mittleren zwölf dreimal durchlaufen werden, sodass jedes Token 48 Schichten passiert. Der Checkpoint liegt in gemischtem NVFP4 und MXFP8 vor und bringt einen DSpark-Drafter für spekulative Dekodierung mit."
+    },
+    {
+      "t": "p",
+      "x": "Das Problem: vLLM und SGLang unterstützen das Modell zwar in Nightly-Builds, die veröffentlichten Serving-Rezepte zielen aber auf B200- und GB300-Karten, nicht auf neuere Workstation-Chips, bei denen die Kernel-Kompatibilität abweichen kann. Statt Flags per Hand zu testen, bekam ein Coding-Agent eine Inferenz-Optimierungs-Skill, das Hugging-Face-CLI und Zugang zu Hugging Face Jobs, und durfte einen Nachmittag lang experimentieren."
+    },
+    {
+      "t": "h2",
+      "x": "Protokoll statt Bauchgefühl"
+    },
+    {
+      "t": "p",
+      "x": "Die Skill schreibt ein festes Versuchsprotokoll vor: Erst die Hardware vermessen und theoretische Obergrenzen schätzen. Dann immer nur eine Variable gleichzeitig ändern und jeden Kandidaten zwischen zwei Kontrollläufen prüfen. Eine Änderung wird nur behalten, wenn sie beide Kontrollen schlägt, ohne andere Metriken zu verschlechtern. Jeder Lauf landet im Protokoll, auch Rückschritte und Sackgassen. Vor dem Sieg müssen Langkontext-, Nebenläufigkeits- und Gleichheitsprüfungen bestanden werden. Die Jobs liefen auf derselben GPU wie der spätere Endpoint, für 2,75 US-Dollar pro Stunde, sodass sich die Messwerte direkt übertragen lassen."
+    },
+    {
+      "t": "h2",
+      "x": "Das Ergebnis in Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "Über 46 gültige Benchmark-Läufe stieg die Single-User-Generierung von 136 auf 190,6 Token pro Sekunde, ein Plus von 40 Prozent. Der Ausgangspunkt war die bisherige Endpoint-Konfiguration mit SGLang ohne spekulative Dekodierung. Den Sprung bringt der Wechsel auf vLLM-Nightly (136 auf 157 Token pro Sekunde) und dann DSpark mit 7 Entwurfs-Token und probabilistischem Draft-Sampling (157 auf 190,6). Gemessen wurde als Median von 12 Anfragen bei Temperatur 1,0, mit 512 Ausgabe-Token und eingeschaltetem Denkmodus. Damit liegt der Aufbau vor dem Community-Referenzwert von 167,7 Token pro Sekunde für SGLang mit DSpark auf derselben Karte. Der aggregierte Durchsatz bei acht gleichzeitigen Nutzern kletterte von rund 570 auf 716 Token pro Sekunde, plus 26 Prozent, mit vLLM-Nightly und DSpark-Spekulation. Die gierigen Ausgaben (Temperatur 0) sind in sechs geprüften Prompts mit und ohne Spekulation byte-identisch, und die Langkontext-Nadel wurde in drei von drei Tests bei rund 126.000 und bei rund 250.000 Token gefunden."
+    },
+    {
+      "t": "callout",
+      "x": "Mitnehmen für die eigene Praxis: Der Agent hat sich an ein festes Protokoll gehalten: eine Variable nach der anderen ändern, jeden Kandidaten zwischen zwei Kontrollläufen messen, Rückschritte protokollieren. Das macht die Messwerte nachvollziehbar. Die Autoren zeigen zugleich, dass der Gewinn aus dem Engine-Wechsel und der Spekulation kam und bei rund 95 Prozent der Speicherbandbreiten-Grenze endet; viele weitere Stellschrauben brachten nichts. Alle Logs, Skripte und Rohmessungen liegen im öffentlichen Repository NielsRogge/inkling-2-mini-hillclimb.",
+      "title": "Praxistipp"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewinner-Konfiguration läuft inzwischen als Inference Endpoint von einem fixierten Image-Digest. Was nicht funktioniert hat, dokumentiert der Beitrag ebenfalls, inklusive der Fallstricke beim Benchmarking selbst. Die Zahlen gelten für eine Karte, ein Modell und das beschriebene Prüfprofil und sind Herstellerangaben von Hugging Face, nicht unabhängig wiederholt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was hat Hugging Face getestet?",
+      "a": "Wie schnell sich Inkling 2 Mini auf einer einzelnen NVIDIA RTX PRO 6000 mit 96 GByte ausliefern lässt. Ein Coding-Agent mit fester Optimierungs-Skill führte dafür 46 gültige Benchmark-Läufe auf Hugging Face Jobs durch."
+    },
+    {
+      "q": "Wie groß war der Geschwindigkeitsgewinn?",
+      "a": "Die Single-User-Generierung stieg von 136 auf 190,6 Token pro Sekunde (plus 40 Prozent), der Durchsatz bei acht Nutzern von rund 570 auf 716 Token pro Sekunde (plus 26 Prozent). Ausgangspunkt war SGLang ohne spekulative Dekodierung, das Ergebnis kommt von vLLM-Nightly mit DSpark."
+    },
+    {
+      "q": "Kann man die Ergebnisse nachprüfen?",
+      "a": "Ja. Alle Logs, Skripte und Rohmessungen liegen im öffentlichen Repository NielsRogge/inkling-2-mini-hillclimb, und die Gewinner-Konfiguration läuft als Inference Endpoint mit fixiertem Image-Digest."
+    }
+  ],
+  "related": [
+    "inkling-2-mini-thinking-machines-loop-moe",
+    "lookatmyquant-inkling-2-mini-quant"
+  ]
+}

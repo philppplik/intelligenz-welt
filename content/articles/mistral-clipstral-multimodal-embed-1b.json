@@ -1,0 +1,98 @@
+{
+  "slug": "mistral-clipstral-multimodal-embed-1b",
+  "lang": "de",
+  "section": "modelle",
+  "type": "news",
+  "title": "Clipstral: Mistrals Multimodal-Embedder bringt Bilder, Videos und Text in einen gemeinsamen Raum",
+  "dek": "Mistral veröffentlicht mit Mistral Multimodal Embed, Codename Clipstral, ein offenes 1,24-Milliarden-Parameter-Modell, das Bilder, Videos und mehrsprachigen Text in denselben Embedding-Raum legt. Unter offenen Modellen bis 4 Milliarden Parameter soll es bei der Bild- und Video-Suche vorn liegen.",
+  "published": "2026-12-01T09:05:00+01:00",
+  "modified": "2026-12-01T09:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "mistral",
+    "clipstral",
+    "embeddings",
+    "multimodal",
+    "open-weights"
+  ],
+  "key_takeaways": [
+    "Clipstral bettet Bilder, Videos und mehrsprachigen Text in einen gemeinsamen 1024-dimensionalen Raum ein.",
+    "Das Modell hat 1,24 Milliarden Parameter und steht unter Apache-2.0 mit Gewichten und Code auf Hugging Face.",
+    "Bilder verarbeitet der Vision-Transformer in nativer Auflösung und Seitenverhältnis, stabil von 224 bis 1036 Pixel.",
+    "Nach Mistrals Vergleich ist Clipstral unter offenen Modellen bis 4 Milliarden Parameter der beste Bild- und Video-Retriever; das größere Qwen3-VL-Embedding-8B liegt davor.",
+    "Große Bild- und Videosammlungen lassen sich den Angaben zufolge auf einer einzigen NVIDIA H100 indexieren."
+  ],
+  "hero": {
+    "alt": "Durchscheinende Fotos, Filmstreifen und Buchseiten fließen aus drei Richtungen in einen leuchtenden kugelförmigen Raum aus grünen Punkten und Verbindungslinien.",
+    "caption": "Symbolbild: Bilder, Videos und Texte treffen in einem gemeinsamen Embedding-Raum zusammen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Mistral hat am 30. November Mistral Multimodal Embed vorgestellt, interner Codename Clipstral: ein offenes Einbettungsmodell mit 1,24 Milliarden Parametern, das Bilder, Videos und mehrsprachigen Text in einen gemeinsamen 1024-dimensionalen Raum überführt. Passende Texte und Bilder liegen dort nahe beieinander, sodass dieselben Embeddings für Textsuche in Bildern und Videos, für die visuelle Suche mit einem Bild als Anfrage, für zero-shot Klassifikation und für die Kuratierung von Datensätzen taugen, etwa Deduplizierung und das Herausfiltern falsch zugeordneter Paare."
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter der Apache-2.0-Lizenz auf Hugging Face, das Repository enthält neben den Gewichten Tokenizer, Bildverarbeitung und den kompletten Inferenzcode. Ein GitHub-Repository ergänzt eine Gradio-Demo und ein Beispiel-Notebook."
+    },
+    {
+      "t": "h2",
+      "x": "Native Auflösung, Video obendrauf, langer Text"
+    },
+    {
+      "t": "p",
+      "x": "Drei Designentscheidungen hebt Mistral hervor: Der Vision-Transformer verarbeitet jedes Bild in seiner nativen Größe und seinem Seitenverhältnis, die Genauigkeit bleibt den Angaben zufolge von 224 bis 1036 Pixel stabil. Für Videos sitzt ein schlanker räumlich-zeitlicher Encoder über dem frame-weisen Vision-Transformer, der die Patch-Token aller Frames gemeinsam betrachtet, in Training und Auswertung je 16 Frames pro Clip. Und der Text-Turm arbeitet mit einem mehrsprachigen Tokenizer mit 131.000 Einträgen ohne festes Kontextlimit. Der Video-Encoder besteht aus nur vier zusätzlichen Schichten, sodass sich große Bild- und Videosammlungen nach Mistral-Angaben auf einer einzigen NVIDIA H100 indexieren lassen."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Vergleich zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Mistral verglich Clipstral laut Hugging-Face-Modellkarte mit 13 offenen Einbettungsmodellen bis 4 Milliarden Parametern sowie mit Qwen3-VL-Embedding-8B als größerer Referenz, einheitlich zero-shot auf 37 Benchmarks: 6 für Bild-Retrieval, 18 für Bild-Klassifikation, 5 für Video-Retrieval und 8 für Video-Klassifikation. Jedes Modell wurde bei vier Auflösungen und drei Eingabe-Transformationen gemessen, pro Datensatz zählt der beste Wert. Ergebnis nach Unternehmensangaben: Unter Modellen bis 4 Milliarden Parameter ist Clipstral der beste Bild- und Video-Retriever und liegt in der Klassifikation auf Rang zwei, hinter Modellen mit 1,7- bis 2-facher Größe. Das größere Referenzmodell Qwen3-VL-Embedding-8B liegt bei der Bild- und Video-Suche vor Clipstral (Bild-Retrieval 82,7 gegenüber 80,2, Video-Retrieval 66,2 gegenüber 64,0; mittleres R@1 in Prozent)."
+    },
+    {
+      "t": "callout",
+      "x": "Einordnung: Die Benchmark-Werte stammen aus Mistrals eigener Veröffentlichung. Das einheitliche Protokoll mit identischen Auflösungen und Transformationen ist nachvollziehbar dokumentiert, eine unabhängige Wiederholung steht aber noch aus. Werte von Drittanbieter-Leaderboards sollte man abwarten, bevor man den Titel des besten offenen Retrievers vergibt.",
+      "title": "Methodischer Hinweis"
+    },
+    {
+      "t": "p",
+      "x": "Für den Praxiseinsatz relevant: Einbettungsmodelle dieser Art sind die stille Infrastruktur hinter Suche und Retrieval-Augmented-Generation. Ein Apache-2.0-Modell, das Bild, Video und mehrsprachigen Text in einem Raum vereint und auf einer einzigen GPU indexiert, senkt die Hürde für eigene multimodale Suchsysteme deutlich."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing Mistral Multimodal Embed",
+      "publisher": "Mistral AI",
+      "url": "https://mistral.ai/news/mistral-multimodal-embed",
+      "accessed": "2026-12-01"
+    },
+    {
+      "title": "mistralai/Mistral-Multimodal-Embed-1B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Clipstral?",
+      "a": "Clipstral ist der Codename von Mistral Multimodal Embed, einem offenen Einbettungsmodell mit 1,24 Milliarden Parametern. Es bildet Bilder, Videos und mehrsprachigen Text in einen gemeinsamen 1024-dimensionalen Embedding-Raum ab und steht unter Apache-2.0."
+    },
+    {
+      "q": "Wie gut ist Clipstral im Vergleich?",
+      "a": "Nach Mistrals eigenem zero-shot Vergleich auf 37 Benchmarks ist Clipstral unter offenen Modellen bis 4 Milliarden Parameter der beste Bild- und Video-Retriever und Rang zwei in der Klassifikation. Unabhängige Messungen stehen noch aus."
+    },
+    {
+      "q": "Was kostet der Betrieb?",
+      "a": "Das Modell ist kompakt: Der Video-Encoder fügt dem Vision-Transformer nur vier Schichten hinzu. Laut Mistral lassen sich große Bild- und Videosammlungen auf einer einzigen NVIDIA H100 indexieren."
+    }
+  ],
+  "related": [
+    "meituan-longcat-2-5-multimodal-agenten",
+    "kling-4-0-30-sekunden-video-omni-reference"
+  ]
+}

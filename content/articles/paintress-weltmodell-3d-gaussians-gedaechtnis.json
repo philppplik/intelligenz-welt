@@ -1,0 +1,88 @@
+{
+  "slug": "paintress-weltmodell-3d-gaussians-gedaechtnis",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Paintress: Ein Weltmodell mit Gedächtnis für das Aussehen bereits besuchter Orte",
+  "dek": "Video-Weltmodelle verändern häufig das Aussehen eines Ortes, sobald die Kamera ihn verlässt und später zurückkehrt. Ein neues Preprint koppelt deshalb ein ausführbares Code-Modell der Geometrie mit einem Gedächtnis aus 3D-Gaussians und misst den Effekt mit einem eigenen Benchmark.",
+  "published": "2026-12-01T09:15:00+01:00",
+  "modified": "2026-12-01T09:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "weltmodelle",
+    "paintress",
+    "3d-gaussians",
+    "video-generierung",
+    "forschung"
+  ],
+  "key_takeaways": [
+    "Video-Weltmodelle verändern oft das Aussehen bereits gezeigter Orte, sobald diese aus dem Kamerabild verschwinden.",
+    "Paintress koppelt einen ausführbaren geometrischen Proxy mit einem unabhängig parametrisierten Gedächtnis aus 3D-Gaussians.",
+    "Schreiben und Lesen des Gedächtnisses sind getrennt: Neue Frames aktualisieren eine rohe Karte, eine geklonte Lesekopie wird global verfeinert.",
+    "Der neue Benchmark Expedition-33 misst die Konsistenz des Aussehens über 11 Szenen, fünf Routenfamilien und drei Abwesenheitsdauern.",
+    "Über zehn Systeme und 1.650 Videos erreicht Paintress eine Detail-Erhaltung von 52,12 Prozent, das Basissystem CWM 10,91 Prozent (Bewertung durch ein Sprachmodell als Prüfer)."
+  ],
+  "hero": {
+    "alt": "Ein dunkler Raum mit einem leuchtenden Drahtgittermodell einer Landschaft, aus dem einzelne farbige Flächen wie Erinnerungsfetzen herausgelöst und in eine grüne Punktekugel übertragen werden.",
+    "caption": "Symbolbild: Ein Weltmodell speichert das Aussehen besuchter Orte in einem eigenen Gedächtnis.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Weltmodelle, die ausführbaren Code als strukturelles Gedächtnis nutzen, können sich merken, wo Dinge stehen. Was sie sich nicht merken: wie diese Dinge aussehen. Sobald die Kamera einen Ort verlässt und später zurückkehrt, rendert der Video-Generator das Aussehen gern neu, und zwar anders. Genau dieses Problem greift das arXiv-Preprint „Eidetic Code World Model“ mit dem System Paintress an."
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz kombiniert zwei Repräsentationen in einem gemeinsamen metrischen Koordinatensystem: einen ausführbaren geometrischen Proxy, der Struktur und Sichtbarkeit erzwingt, und ein unabhängig parametrisiertes Erscheinungs-Gedächtnis aus 3D-Gaussians, das die visuelle Realisierung aus den erzeugten Beobachtungen aufnimmt. Damit das Gedächtnis stabil wächst, trennt Paintress Schreiben und Lesen: Neu erzeugte Frames aktualisieren unter einer konfidenzgesteuerten Auswahl eine persistente rohe Gaussian-Karte, während eine geklonte Lesekopie global gegen das Beobachtungsarchiv verfeinert und mit Abdeckungsmasken gerendert wird, um die Generierung zu konditionieren."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Benchmark für Erinnerung"
+    },
+    {
+      "t": "p",
+      "x": "Damit Konsistenz messbar wird, führen die Autoren den Benchmark Expedition-33 ein: 11 statische Szenen, fünf Routenfamilien und Ziel-Abwesenheiten von 15, 30 und 60 Sekunden, zusammen 165 Einstellungen pro System. Die abgefragten Ziele sind auf dem Eröffnungsbild nicht zu sehen, werden während eines gemeinsamen Präfix synthetisiert und bei der Rückkehr an identischen Kamerapositionen gegen den ersten Besuch desselben Systems bewertet."
+    },
+    {
+      "t": "p",
+      "x": "Über zehn getestete Systeme und insgesamt 1.650 Videos berichtet das Paper: Paintress erreicht 0,1220 ROI-LPIPS und 0,0613 MAE bei einer Detail-Erhaltungsrate von 52,12 Prozent. Das Basissystem CWM (Code World Model) liegt bei 0,2731 beziehungsweise 0,1401 und 10,91 Prozent; das beste andere System bei der Detail-Erhaltung, AgentGarten, kommt auf 11,52 Prozent. Verglichen wird jeweils mit dem ersten Besuch desselben Systems, nicht mit einem Referenzbild. Die Detail-Erhaltung bewertet ein Sprachmodell als Prüfer (Gemini 4 Argon), nicht ein Mensch. Je niedriger LPIPS und MAE, desto näher ist die Rückkehr-Ansicht am Erstbesuch."
+    },
+    {
+      "t": "callout",
+      "x": "Einordnung: Die Zahlen stammen aus dem Preprint selbst. Die Autoren haben Benchmark und Auswertung selbst entworfen, eine unabhängige Wiederholung ist nicht Teil des Preprints. Der Benchmark prüft eng gefasst, ob ein System das selbst erzeugte Aussehen eines Ziels nach 15, 30 und 60 Sekunden Abwesenheit wiederfindet, in 11 statischen Szenen.",
+      "title": "Methodischer Hinweis"
+    },
+    {
+      "t": "p",
+      "x": "Der Entwurf trennt Geometrie und Erscheinungsbild und hält Schreib- und Lesepfad des Gedächtnisses auseinander, damit nachträgliches Glätten die laufende Fusion nicht stört. Ob der Vorsprung auf anderen Szenen, mit anderen Basismodellen und mit anderen Prüfern hält, zeigt das Preprint nicht; das müssten unabhängige Läufe klären."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Eidetic Code World Model (Paintress)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.28878",
+      "accessed": "2026-12-01"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welches Problem löst Paintress?",
+      "a": "Video-Weltmodelle verändern das Aussehen bereits besuchter Orte, sobald diese aus dem Kamerabild verschwinden. Paintress speichert das Erscheinungsbild in einem Gedächtnis aus 3D-Gaussians und hält es bei der Rückkehr der Kamera konsistent."
+    },
+    {
+      "q": "Was ist Expedition-33?",
+      "a": "Ein neuer Benchmark für die Konsistenz generierter Erscheinungsbilder: 11 statische Szenen, fünf Routenfamilien und Abwesenheiten von 15, 30 und 60 Sekunden, insgesamt 165 Einstellungen pro System."
+    },
+    {
+      "q": "Wie groß ist der Vorsprung?",
+      "a": "Über zehn Systeme und 1.650 Videos hält Paintress nach dem Preprint 52,12 Prozent der Details gegenüber 10,91 Prozent beim Basissystem CWM, bei besseren LPIPS- und MAE-Werten. Die Detail-Erhaltung bewertet ein Sprachmodell als Prüfer. Die Zahlen stammen aus dem Preprint und sind nicht unabhängig repliziert."
+    }
+  ],
+  "related": [
+    "genie-4-project-genie-rollout-weltmodell",
+    "world-labs-atlas-offen-foto-zu-welt-api"
+  ]
+}
