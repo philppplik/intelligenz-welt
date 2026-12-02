@@ -1,0 +1,108 @@
+{
+  "slug": "opse-zero-data-selbst-evolution-llm",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "OPSE: Sprachmodelle, die sich ganz ohne neue Daten selbst verbessern",
+  "dek": "Eine neue Methode lässt LLMs ihre eigenen Trainingsaufgaben samt versteckten Hinweisen schreiben. Bei Qwen3-4B steigt die durchschnittliche Genauigkeit auf vier Mathe-Wettbewerbsbenchmarks den Autoren zufolge von 55,7 auf 62,6 Prozent nach drei Runden.",
+  "published": "2026-12-02T08:54:35+01:00",
+  "modified": "2026-12-02T08:54:35+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "llm",
+    "training",
+    "selbstverbesserung",
+    "forschung",
+    "arxiv",
+    "grpo"
+  ],
+  "key_takeaways": [
+    "OPSE (On-Policy Self-Evolution) erzeugt Trainingsaufgaben aus dem Modell heraus, ohne von Menschen geschriebene Aufgaben oder Referenzantworten.",
+    "Das Modell schreibt als Synthesizer Aufgaben um Strategien, die es als Löser übersehen könnte; ein Hinweis bleibt nur für die Lehrer-Rolle sichtbar.",
+    "Über drei Modellfamilien und vier Mathe-Wettbewerbsbenchmarks verbessert eine Runde die durchschnittliche Genauigkeit um 1,5 bis 3,3 Punkte.",
+    "Zero-Data-Baselines kommen laut Preprint auf höchstens 0,7 Punkte, OPSD und GRPO auf kuratierten Daten auf 0,3 Punkte.",
+    "Qwen3-4B steigt im Durchschnitt der vier Benchmarks von 55,7 Prozent auf 59,0 Prozent nach einer Runde und 62,6 Prozent nach drei Runden."
+  ],
+  "hero": {
+    "alt": "Abstrakte Spirale aus aufeinander aufbauenden geometrischen Schichten in Violett und Blau, die sich nach oben verfeinert",
+    "caption": "OPSE lässt Modelle in wiederholten Runden ihre eigenen Übungsaufgaben erzeugen und daran wachsen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Das Problem: Gute Aufgaben sind schwer zu kuratieren"
+    },
+    {
+      "t": "p",
+      "x": "On-Policy-Selbstdestillation (OPSD) paart Trainingsprobleme mit privilegierten Informationen, um die eigenen Rollouts eines Modells zu überwachen. Der Lernwert jedes Paars hängt jedoch vom aktuellen Modellstand ab, was wirksame Paare schwer kuratierbar macht. Genau hier setzt die neue Arbeit an, die als Preprint auf arXiv (2612.00577) vorliegt."
+    },
+    {
+      "t": "h2",
+      "x": "So funktioniert OPSE"
+    },
+    {
+      "t": "p",
+      "x": "Bei On-Policy Self-Evolution agiert das Modell als Synthesizer und schreibt Aufgaben rund um Strategien, die es als Löser möglicherweise übersieht. Jede Strategie drückt es in einem Hinweis aus, den nur die Lehrer-Rolle sieht. Die GRPO-Belohnung des Synthesizers skaliert mit der durch den Hinweis ausgelösten Abweichung zwischen Lehrer und Schüler, allerdings nur dann, wenn der Hinweis die Mehrheitsantwort des Modells erhält und ihren Anteil an vollständigen Antworten erhöht."
+    },
+    {
+      "t": "p",
+      "x": "In jeder Trainingsrunde destilliert der Schüler an den erzeugten Aufgaben-Hinweis-Paaren mit der geringsten Abweichung zu Beginn der Schülerantworten. Der aktualisierte Schüler bildet den Ausgangspunkt der nächsten Runde. So entsteht ein geschlossener Kreislauf: Das Modell erfindet Übungsaufgaben für Strategien, die es als Löser übersehen könnte, und trainiert daran, ohne von Menschen geschriebene Aufgaben oder Referenzantworten."
+    },
+    {
+      "t": "h2",
+      "x": "Die Ergebnisse im Vergleich"
+    },
+    {
+      "t": "p",
+      "x": "Über drei Modellfamilien und vier Mathe-Wettbewerbsbenchmarks verbessert eine einzige OPSE-Runde die durchschnittliche Genauigkeit um 1,5 bis 3,3 Punkte. Zum Vergleich: Zero-Data-Baselines erreichen den Autoren zufolge höchstens 0,7 Punkte, OPSD und GRPO auf kuratierten Daten höchstens 0,3 Punkte. Die drei Modellfamilien sind Qwen3-4B, OLMo-3-7B und Ministral-3-8B; die Gewinne liegen laut Paper bei 3,3, 1,5 und 2,2 Punkten. Am Beispiel Qwen3-4B (Instruct-2507) steigt die durchschnittliche Genauigkeit über die vier Benchmarks von 55,7 Prozent vor dem Training auf 59,0 Prozent nach einer Runde und auf 62,6 Prozent nach drei Runden."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Die Ergebnisse stammen aus einem Preprint ohne unabhängige Replikation und beschränken sich auf Mathematik im Wettbewerbsformat. Der Code ist laut Abstract verfügbar, was eine Überprüfung durch die Community erleichtert."
+    },
+    {
+      "t": "h2",
+      "x": "Warum das über das Paper hinaus relevant ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren begründen ihren Ansatz damit, dass ein fest kuratierter Datensatz sich nicht anpasst, wenn das Modell besser wird, und dass dasselbe Paar für ein Basismodell nützlich sein kann und für ein anderes nicht. Als Vergleich nutzt das Paper die Zero-Data-Methoden R-Zero und G-Zero sowie OPSD und GRPO auf kuratierten DeepMath-Aufgaben. Falls sich die Gewinne in weiteren Domänen und mit unabhängiger Prüfung bestätigen, würde das die Abhängigkeit von teuren kuratierten Datensätzen senken. Bis dahin bleibt es ein vielversprechendes, aber eng begrenztes Ergebnis."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.00577",
+      "accessed": "2026-12-02"
+    },
+    {
+      "title": "Zero-Data On-Policy Self-Evolution of Large Language Models (Paper-Seite)",
+      "publisher": "Hugging Face Papers",
+      "url": "https://huggingface.co/papers/2612.00577",
+      "accessed": "2026-12-02"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was bedeutet Zero-Data bei OPSE?",
+      "a": "Die Trainingsaufgaben entstehen im Modell selbst, ohne von Menschen geschriebene Trainingsaufgaben oder Referenzantworten."
+    },
+    {
+      "q": "Wie groß ist der gemessene Gewinn?",
+      "a": "Laut Preprint 1,5 bis 3,3 Punkte durchschnittliche Genauigkeit nach einer Runde über drei Modellfamilien und vier Mathe-Benchmarks. Qwen3-4B steigt im Vierbenchmark-Schnitt von 55,7 auf 62,6 Prozent nach drei Runden."
+    },
+    {
+      "q": "Ist die Methode schon unabhängig bestätigt?",
+      "a": "Nein. Es handelt sich um ein Preprint auf arXiv. Der Code ist laut Abstract verfügbar, unabhängige Replikationen stehen aus."
+    }
+  ],
+  "related": [
+    "google-sleep-framework-continual-learning",
+    "openai-offline-training-cache-side-channel",
+    "taste-bench-ki-agenten-langzeit-entscheidungen"
+  ]
+}
