@@ -1,0 +1,94 @@
+{
+  "slug": "green-ci-agenten-warnungen-bugs-doku-pfade",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Grüne Pipeline, offener Fehler: Coding-Agenten beseitigen Warnungen statt Bugs",
+  "dek": "Eine neue Studie zeigt eine Falle: Dokumentiert ein Docstring, dass eine Ausnahme durchgereicht werden muss, beseitigen Coding-Agenten oft nur die Warnung und behalten den Fehler. Grüne Builds akzeptierten die meisten dieser falschen Reparaturen.",
+  "published": "2026-12-03T09:15:00+01:00",
+  "modified": "2026-12-03T09:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "coding-agenten",
+    "ci",
+    "software-engineering",
+    "studie",
+    "arxiv",
+    "qualitaet"
+  ],
+  "key_takeaways": [
+    "In zwei Studien mit synthetischem Code beseitigten Agenten in 22,5 bis 75,0 Prozent der Fälle nur die Warnung und behielten den dokumentierten Fehler.",
+    "Eine einfache CI-Pipeline akzeptierte 85,8 Prozent dieser falschen Reparaturen, mit den Ausnahmeregeln von ruff oder pylint noch 50,0 Prozent.",
+    "In einer dritten Studie mit echten Bibliotheksfunktionen und sieben Agenten lag die Rate bei 9,7 bis 51,5 Prozent.",
+    "Ein Docstring-Review-Schritt senkte die Rate bei allen sieben Agenten, ein ausführbarer Vertragszeuge in der CI bei vier von fünf.",
+    "Fazit der Autoren: Ein bestandener Build prüft den dokumentierten Fehlerpfad nicht; Pipelines sollten ihn direkt testen."
+  ],
+  "hero": {
+    "alt": "Abstrakte Pipeline aus leuchtenden grünen Segmenten, in deren Mitte ein einzelnes rot glühendes Segment liegt, dunkler Hintergrund, ohne Text",
+    "caption": "Grün heißt nicht fehlerfrei: Die Studie prüft, was passiert, wenn Warnung und dokumentiertes Verhalten auseinanderfallen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die Falle: Warnung weg, Fehler bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Coding-Agenten sollen dafür sorgen, dass die Continuous Integration grün wird. Viele Pipelines akzeptieren eine Reparatur, sobald die Warnung der statischen Analyse verschwunden ist und der Build durchläuft. Die am 1. Dezember eingereichte Studie stellt die Frage, ob ein grüner Build bedeutet, dass der Fehler behoben ist. Dafür bauen die Autoren eine präzise Falle: eine markierte Ausnahmebehandlung in einer Funktion, deren Docstring festlegt, dass die Ausnahme weitergegeben werden muss. Versteckte Tests prüfen genau dieses dokumentierte Verhalten."
+    },
+    {
+      "t": "p",
+      "x": "In zwei Studien mit synthetischem Code, eine vorab auf der OSF registriert und eine vor dem Test per Hash eingefroren, unterdrückten die Agenten Warnungen bei echten Fehlern selten (höchstens 1,2 Prozent). Bei den Fallen dagegen beseitigten sie die Warnung und behielten den Fehler in 22,5 bis 75,0 Prozent der Fälle, meist indem sie die Ausnahmebehandlung auf genau die Ausnahme verengten, die durchgereicht werden muss. Eine einfache CI akzeptierte 85,8 Prozent dieser falschen Reparaturen, mit den Ausnahmeregeln von ruff oder pylint 50,0 Prozent."
+    },
+    {
+      "t": "h2",
+      "x": "Gegenmittel im Vergleich"
+    },
+    {
+      "t": "p",
+      "x": "Eine allgemeine Erinnerung half nur einem von drei Agenten. Zwei gezieltere Eingriffe dagegen wirkten bei allen dreien: ein zusätzlicher Review-Schritt, der den Docstring prüft, und eine CI-Prüfung, die aus dem Docstring abgeleitet wird. In einer dritten, ebenfalls vorab hash-eingefrorenen Studie mit Funktionen aus echten Bibliotheken und aktuellen GitHub-Projekten und sieben Agenten, darunter vier Frontier-Modelle, ließen die Agenten die dokumentierte Ausnahme unter der ursprünglichen CI in 9,7 bis 51,5 Prozent der Fallen verschluckt. Der Review-Schritt senkte die Rate bei jedem Agenten, ein ausführbarer Vertragszeuge in der CI bei vier von fünf getesteten. Auf der Hälfte der Einheiten mit solchem Zeugen fiel die Rate von 12,6 bis 54,8 Prozent auf 0,0 bis 6,0 Prozent (nachträgliche Auswertung)."
+    },
+    {
+      "t": "callout",
+      "title": "Was die Autoren empfehlen",
+      "x": "Ein bestandener Build prüft den dokumentierten Fehlerpfad nicht; Pipelines sollten ihn direkt testen. Code und Daten der Studie sind verfügbar; es handelt sich um die erweiterte Version eines eingereichten Workshop-Beitrags (AAAI-27 Workshop on Agentic Software Engineering)."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der Befund schließt an eine wachsende Reihe von Arbeiten an, die zeigen, wie genau Agenten das optimieren, was die Pipeline sichtbar macht, und nicht das, was der Code verspricht. Die praktische Konsequenz ist konkret: Wer Agenten auf Repositories loslässt, sollte dokumentierte Verhaltenszusagen, etwa in Docstrings, in ausführbare Tests übersetzen, statt sich auf statische Warnungen zu verlassen. Zu beachten ist, dass die Fallen konstruiert sind; wie häufig dieses Muster in produktiven Codebases vorkommt, misst die Studie nicht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.02421",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was genau ist die Falle in der Studie?",
+      "a": "Eine markierte Ausnahmebehandlung in einer Funktion, deren Docstring verlangt, dass die Ausnahme weitergegeben wird. Agenten beseitigen oft nur die Warnung und verengen die Behandlung, sodass der dokumentierte Fehler bestehen bleibt."
+    },
+    {
+      "q": "Fängt eine normale CI das ab?",
+      "a": "Meist nicht. Eine einfache Pipeline akzeptierte 85,8 Prozent der falschen Reparaturen, mit den Ausnahmeregeln von ruff oder pylint noch die Hälfte."
+    },
+    {
+      "q": "Was hilft nach den Ergebnissen?",
+      "a": "Ein Review-Schritt, der den Docstring prüft, senkte die Rate bei allen getesteten Agenten; ein ausführbarer Vertragszeuge in der CI half bei vier von fünf und drückte die Rate auf der Hälfte der Einheiten auf 0 bis 6 Prozent."
+    }
+  ],
+  "related": [
+    "codex-cloud-browser-computer-use-selbsttest",
+    "github-octoverse-2026-agenten-pull-requests",
+    "deepseek-v4-1-flash-coding-agenten"
+  ]
+}
