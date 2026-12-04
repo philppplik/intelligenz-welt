@@ -1,0 +1,102 @@
+{
+  "slug": "medgemma-2-offenes-modell-medizin-tool-calling",
+  "lang": "de",
+  "section": "modelle",
+  "type": "news",
+  "title": "MedGemma 2: Googles offenes Gesundheitsmodell lernt Tool Calling für Patientenakten",
+  "dek": "Google Research stellt MedGemma 2 vor, aufgebaut auf Gemma 4. Zwei Größen, native Tool-Aufrufe und Quellenbelege sollen komplexere klinische Workflows ermöglichen. Die Leistungsangaben stammen von Google.",
+  "published": "2026-12-04T08:50:00+01:00",
+  "modified": "2026-12-04T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "google",
+    "medgemma",
+    "gemma-4",
+    "gesundheit",
+    "tool-calling",
+    "offene-modelle"
+  ],
+  "key_takeaways": [
+    "MedGemma 2 ist laut Google allgemein verfügbar und baut auf Gemma 4 auf.",
+    "Es gibt zwei Größen: ein 26-Milliarden-MoE-Modell mit 4 Milliarden aktiven Parametern pro Token und ein Effective-4B-Modell (E4B).",
+    "Neu sind natives Tool Calling, etwa für SQL- und FHIR-Abfragen auf Patientendaten, sowie Antworten mit Quellenbelegen.",
+    "Auf AgentEHR steigt der F1-Wert laut Google relativ um 31 Prozent (26B MoE) und auf mehr als das 2,5-Fache (E4B) gegenüber Gemma 4.",
+    "MedGemma wurde laut Google über 10 Millionen Mal heruntergeladen; für den Einsatz tragen Entwickler die klinische und regulatorische Verantwortung."
+  ],
+  "hero": {
+    "alt": "Abstrakte medizinische Datenlandschaft aus feinen Linien und Gitterpunkten in Blau und Weiß, in der Mitte ein leuchtendes Kreuzsymbol aus Licht, dunkler Hintergrund, ohne Text",
+    "caption": "MedGemma 2 soll Werkzeuge wie Patientenakten-Abfragen und Rechenformeln selbst aufrufen können.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was Google vorstellt"
+    },
+    {
+      "t": "p",
+      "x": "Google Research hat am 3. Dezember die allgemeine Verfügbarkeit von MedGemma 2 angekündigt, dem nach eigener Aussage leistungsfähigsten offenen Modell für Entwickler im Gesundheitsbereich. Es baut auf Gemma 4 auf und geht über die reine Frage-Antwort-Logik von MedGemma 1 hinaus: Entwickler sollen damit komplexere Workflows mit Werkzeugen bauen können. Das Modell nimmt multimodale Eingaben entgegen, die Ausgabe ist Text. Es gibt zwei Größen: ein 26-Milliarden-Parameter-MoE-Modell, das pro Token 4 Milliarden Parameter aktiviert, und ein Effective-4B-Modell (E4B)."
+    },
+    {
+      "t": "h2",
+      "x": "Tool Calling für klinische Anwendungen"
+    },
+    {
+      "t": "p",
+      "x": "Klinische KI muss auf die sich entwickelnde Krankengeschichte in elektronischen Patientenakten zugreifen und laufend aktualisierte Quellen wie Wechselwirkungsdatenbanken oder Leitlinien konsultieren. MedGemma 2 kombiniert dafür Chain-of-Thought-Reasoning mit strukturierten Funktionsaufrufen. Es kann erkennen, wann mehr Information nötig ist, das passende Werkzeug aufrufen und die Ergebnisse über mehrere Runden verarbeiten. Google sieht es als Denk- und Orchestrierungsgrundlage für klinische Agenten."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Patientenakten: Das Modell kann SQL- und FHIR-Abfragen erzeugen. Auf MedAgentBench steigt die relative Genauigkeit gegenüber Gemma 4 um 6 Prozent (26B MoE) und 9 Prozent (E4B); auf AgentEHR der F1-Wert relativ um 31 Prozent (26B MoE), beim E4B auf mehr als das 2,5-Fache.",
+        "Klinische Formeln: Das Modell schreibt Python-Code, den Entwickler in einer Sandbox ausführen und prüfen. Auf MedCalc-Bench-Verified steigt die relative Genauigkeit um 10 Prozent (26B MoE) und 56 Prozent (E4B).",
+        "Quellenbelege: MedGemma 2 soll Antworten an bereitgestellten Referenzen verankern und Passagen zitieren. Auf einem internen Benchmark verbessert sich die Grounding-Genauigkeit relativ um 5 Prozent (26B MoE) und 11 Prozent (E4B)."
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "Alle Benchmark-Werte stammen von Google und beziehen sich auf den Vergleich mit Gemma 4. Der Grounding-Test ist ein interner Benchmark. Eine unabhängige Prüfung liegt nicht vor."
+    },
+    {
+      "t": "h2",
+      "x": "Hardware und Bereitstellung"
+    },
+    {
+      "t": "p",
+      "x": "Weil das Modell offen ist, können Entwickler es dort betreiben, wo die Patientendaten verarbeitet werden: auf Servern im Krankenhaus, in privaten Clouds, auf mobilen Geräten oder auf Offline-Arbeitsplätzen. Die 26B-MoE-Variante läuft bei 16 Bit laut Google auf einer einzelnen GPU mit mindestens 80 GB, etwa einer H100 oder A100. Die E4B-Variante läuft bei 16 Bit auf einer GPU mit 24 GB; in einer gemischten 4-Bit-Version über LiteRT-LM auf Smartphones wie dem Pixel 11 Pro oder dem Samsung Galaxy S26. Unterstützt werden unter anderem Hugging Face Transformers, vLLM, Ollama, Unsloth, llama.cpp und MLX."
+    },
+    {
+      "t": "p",
+      "x": "Die Ausgangsbasis nennt Google ebenfalls: MedGemma wurde über 10 Millionen Mal von mehr als 60.000 Nutzern heruntergeladen und hat mehr als 1.000 abgeleitete Modelle hervorgebracht. Google betont zugleich, dass Entwickler selbst für klinische und regulatorische Anforderungen verantwortlich bleiben."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
+      "publisher": "Google Research Blog",
+      "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist neu an MedGemma 2?",
+      "a": "Native Tool-Aufrufe, Quellenbelege in Antworten und zwei Größen (26B MoE und E4B) auf Basis von Gemma 4."
+    },
+    {
+      "q": "Wo läuft MedGemma 2?",
+      "a": "Je nach Größe auf Krankenhaus-Servern und privaten Clouds (26B MoE) oder auf einzelnen GPUs, Workstations und Smartphones (E4B)."
+    },
+    {
+      "q": "Sind die Zahlen unabhängig geprüft?",
+      "a": "Nein. Alle Benchmark-Werte stammen von Google und vergleichen mit Gemma 4; der Grounding-Test ist ein interner Benchmark."
+    }
+  ],
+  "related": [
+    "cellgemma-deepmind-zellreaktionen-medikamente",
+    "alphagenome-2-zelltypen-varianten-vorhersage",
+    "ant-gruppe-lingsante-medizin-moe-offene-gewichte"
+  ]
+}

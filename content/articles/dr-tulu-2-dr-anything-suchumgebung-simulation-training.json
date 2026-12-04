@@ -1,0 +1,98 @@
+{
+  "slug": "dr-tulu-2-dr-anything-suchumgebung-simulation-training",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "title": "DR Tulu 2 und DR-Anything: Deep-Research-Agenten im simulierten Web trainieren",
+  "dek": "Ai2 veröffentlicht einen offenen 4-Milliarden-Parameter-Agenten für tiefe Recherche und das Framework DR-Anything, das lokale Suchumgebungen für das Reinforcement Learning baut. Die Suchkosten im Training sinken laut Ai2 von 4.548 auf 17,52 Dollar.",
+  "published": "2026-12-04T08:50:00+01:00",
+  "modified": "2026-12-04T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ai2",
+    "deep-research",
+    "agenten",
+    "reinforcement-learning",
+    "offene-modelle",
+    "training"
+  ],
+  "key_takeaways": [
+    "Ai2 veröffentlicht DR-Tulu2-4B, einen offenen Deep-Research-Agenten, sowie DR-Anything, ein Framework zum automatischen Bau simulierter Suchumgebungen.",
+    "Das Training läuft gegen eine vorab gesammelte lokale Dokumentensammlung mit BM25-Suche statt gegen kommerzielle Web-Such-APIs.",
+    "Laut Ai2 betrugen die Such-API-Kosten 17,52 Dollar in der Simulation gegenüber 4.548 Dollar im Live-Web; Rollouts warteten im Schnitt 0,8 statt 186 Sekunden auf die Suche.",
+    "Ai2 berichtet, DR-Tulu2-4B übertreffe den stärksten offenen Deep-Research-Baseline Tongyi DeepResearch mit Seitenzusammenfasser im Schnitt um 9,7 Punkte über zehn Benchmarks.",
+    "Modellgewichte, Methodik, Trainingsinfrastruktur und simulierte Umgebungen werden veröffentlicht; alle Leistungszahlen stammen von Ai2."
+  ],
+  "hero": {
+    "alt": "Abstrakte Bibliothek aus schwebenden Dokumentseiten in Türkis und Gold, die durch feine Lichtlinien zu einem kleinen zentralen Knoten verbunden sind, dunkler Hintergrund, ohne Text",
+    "caption": "DR-Anything sammelt Webseiten vorab und serviert sie dem Agenten lokal.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Das Problem: Suche als Flaschenhals"
+    },
+    {
+      "t": "p",
+      "x": "Deep-Research-Agenten beantworten Fragen in mehreren Runden aus Suchen, Lesen und Zusammenfassen. Das Reinforcement Learning dafür braucht Trainingsfragen mit Bewertungskriterien und eine Suchumgebung. Laut Ai2 wird diese Umgebung bislang meist an kommerzielle Web-Such-APIs ausgelagert. Das bringt Kosten, Ratenlimits und Abhängigkeiten, bis die APIs zum Engpass werden und nicht mehr die Trainingsrechenleistung. Ein einzelner Versuch umfasst oft mehr als 100 Suchen, ein Trainingslauf erzeugt etwa 10 Millionen Suchanfragen. Für den ursprünglichen DR Tulu beliefen sich allein die Such-API-Gebühren auf rund 5.000 Dollar pro Lauf."
+    },
+    {
+      "t": "h2",
+      "x": "Was DR-Anything baut"
+    },
+    {
+      "t": "p",
+      "x": "DR-Anything startet mit einer Dokumentensammlung und Seeds wie Namen, Fakten oder angeklickten Dokumenten. Daraus entstehen drei Bausteine: Trainingsfragen mit Referenzantwort oder Bewertungsraster, eine webähnliche Dokumentensammlung und eine Suchmaschine. Für die Sammlung erzeugt das Framework mögliche Suchanfragen je Frage, holt die zehn besten Web-Ergebnisse und fügt diese Seiten vor dem Training hinzu, damit die Umgebung nicht unrealistisch sauber ist. Als Retriever dient bewusst BM25. Ai2 schreibt, ein solcher schwächerer Retriever fördere eine stärkere Informationssuche des Agenten als ein stärkerer, der Belege leicht auffindbar macht."
+    },
+    {
+      "t": "h2",
+      "x": "Zahlen aus dem Beitrag"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Kosten: Die Such-API-Kosten betrugen laut Ai2 17,52 Dollar in der Simulation gegenüber 4.548 Dollar im Live-Web. Rollouts warteten durchschnittlich 0,8 Sekunden auf die Suche statt 186 Sekunden.",
+        "Längere Aufgaben: DR-Tulu2-4B wurde mit 128.000 Token Kontext und bis zu 150 Tool-Aufrufen pro Versuch trainiert; frühere offene Agenten nutzten laut Ai2 16.000 bis 64.000 Token.",
+        "Transfer: Nach 200 Updates erreichten in der Simulation trainierte Agenten auf BrowseComp 37,3 (Live-Web-Training: 34,4), auf FinSearchComp 53,5 (49,1) und auf FrontierScience-Research 23,7 (22,7). Im Mittel dieser drei Benchmarks sind es 38,2 gegenüber 35,4. Ai2 sieht keine Lücke zwischen Simulation und Realität.",
+        "Gesamtvergleich: DR-Tulu2-4B liegt über zehn Benchmarks im Schnitt 9,7 Punkte vor Tongyi DeepResearch mit Seitenzusammenfasser, dem stärksten offenen Baseline-Agenten, und mehr als 8 Punkte vor einem Agenten auf Basis von Nemotron 3 Super 120B-A12B."
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Alle Werte stammen aus dem Ai2-Beitrag und sind nicht unabhängig geprüft. Ai2 trainierte ausgehend von Qwen3.5-4B direkt per Reinforcement Learning ohne Distillation und bildet drei Umgebungen ab: General Web, Finance und Science. Die Kosten von 17,52 Dollar enthalten laut Diagramm die Suchen, mit denen die Umgebung gebaut wurde."
+    },
+    {
+      "t": "p",
+      "x": "Ai2 veröffentlicht die Gewichte von DR Tulu 2, die Methodik, die DR-Anything-Trainingsinfrastruktur und die simulierten Umgebungen, damit Forschende das Training reproduzieren und eigene Umgebungen bauen können. Der Beitrag ist die zweite von vier Veröffentlichungen im Rahmen der Woche „Beyond the Model“."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing DR Tulu 2: An open deep research agent trained in diverse simulated environments",
+      "publisher": "Ai2 auf dem Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/dr-tulu2",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist DR-Anything?",
+      "a": "Ein Framework von Ai2, das aus einer Dokumentensammlung und Seed-Fragen lokale Suchumgebungen mit Trainingsfragen und Bewertungskriterien baut."
+    },
+    {
+      "q": "Warum Simulation statt Live-Web?",
+      "a": "Laut Ai2 entfallen Such-API-Gebühren, Ratenlimits und Ausfälle. Die Such-API-Kosten betrugen 17,52 Dollar statt 4.548 Dollar."
+    },
+    {
+      "q": "Ist DR Tulu 2 offen?",
+      "a": "Ai2 veröffentlicht Modellgewichte, Methodik, Trainingsinfrastruktur und die simulierten Umgebungen."
+    }
+  ],
+  "related": [
+    "agentic-eval-aufbau-pflege-leitfaden",
+    "co-design-bench-coding-agenten-echte-anfragen"
+  ]
+}

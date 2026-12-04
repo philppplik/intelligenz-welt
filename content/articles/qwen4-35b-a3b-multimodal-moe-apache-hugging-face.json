@@ -1,0 +1,94 @@
+{
+  "slug": "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "title": "Qwen4-35B-A3B erscheint: multimodales MoE mit 1 Million Token und Apache-2.0-Lizenz",
+  "dek": "Das Alibaba-Qwen-Team veröffentlicht Qwen4-35B-A3B auf Hugging Face: rund 3,8 Milliarden aktive Parameter, Text, Bild und Video als Eingabe, Kontextfenster von einer Million Token. Day-0-Support in den wichtigen Laufzeiten.",
+  "published": "2026-12-04T08:50:00+01:00",
+  "modified": "2026-12-04T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "qwen",
+    "alibaba",
+    "moe",
+    "multimodal",
+    "offene-modelle",
+    "hugging-face"
+  ],
+  "key_takeaways": [
+    "Qwen4-35B-A3B ist ein nativ multimodales Mixture-of-Experts-Modell mit rund 35 Milliarden Hauptparametern und rund 3,8 Milliarden aktiven Parametern pro Token.",
+    "Es verarbeitet Text, Bild und Video als Eingabe, gibt Text aus und hat ein natives Kontextfenster von einer Million Token.",
+    "Die Lizenz ist Apache-2.0; Checkpoints gibt es als BF16, FP8, OMLX und GGUF.",
+    "Architektur: drei Gated-DeltaNet-Schichten und eine Qwen-Sparse-Attention-Schicht im Wechsel, dazu vier Residual-Streams pro Token.",
+    "Hugging Face nennt Day-0-Support in transformers, llama.cpp, vLLM, SGLang, MLX und den Inference Providers; die Leistungsangaben stammen vom Qwen-Team."
+  ],
+  "hero": {
+    "alt": "Abstraktes Netz aus vielen kleinen leuchtenden Knoten in Violett und Orange, von denen nur wenige hell aktiviert sind, dunkler Hintergrund, ohne Text",
+    "caption": "Von vielen Experten wird pro Token nur ein kleiner Teil aktiviert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Das Modell im Überblick"
+    },
+    {
+      "t": "p",
+      "x": "Das Alibaba-Qwen-Team hat Qwen4-35B-A3B auf Hugging Face veröffentlicht. Laut dem Hugging-Face-Beitrag vom 4. Dezember bringt es das nächste Architekturdesign der Qwen-Reihe nach der Vorschau in Qwen3.8-Flash-Next in die Produktion. Das Modell ist ein nativ multimodales Mixture-of-Experts-Modell mit rund 35 Milliarden Hauptparametern, rund 3,8 Milliarden aktiven Parametern pro Token und rund 20,5 Milliarden Parametern für Per-Layer-N-Gram-Embeddings, zusammen etwa 56 Milliarden. Die Modellkarte nennt die aktiven Parameter gerundet mit 3 Milliarden (A3B). Es nimmt Text, Bild und Video entgegen, gibt Text aus und hat ein natives Kontextfenster von einer Million Token. Die Lizenz ist Apache-2.0."
+    },
+    {
+      "t": "h2",
+      "x": "Was an der Architektur neu ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Text-Decoder wiederholt zehnmal dasselbe Vier-Schichten-Muster. Die ersten drei Schichten nutzen Gated DeltaNet, das beim Lesen jedes Tokens einen Speicher fester Größe aktualisiert. Die vierte nutzt Qwen Sparse Attention (QSA): Ein kleiner Indexer fasst je vier Token zu einer Gruppe zusammen und mittelt deren Keys. Für jede Anfrage wählt er bis zu 512 Gruppen; die Attention liest dann die einzelnen Token dieser Gruppen."
+    },
+    {
+      "t": "p",
+      "x": "Auch der Informationsfluss zwischen den Schichten ändert sich: Jedes Token startet mit vier Kopien seines 2.048-dimensionalen Embeddings, die zu vier Residual-Streams werden. Vor jedem Attention- oder MoE-Block mischen gelernte Gates die Streams zu einer Eingabe. Pro Token kommen acht ausgewählte Experten und ein geteilter Experte zum Einsatz; insgesamt gibt es 256 geroutete Experten."
+    },
+    {
+      "t": "callout",
+      "title": "Leistungsangaben",
+      "x": "Die Benchmark-Ergebnisse hat das Qwen-Team in der Modellkarte veröffentlicht. Hugging Face schreibt, Qwen4-35B-A3B sei dem deutlich größeren Qwen 3.8 Flash Next vergleichbar oder in einigen Aufgaben besser. Unabhängige Messungen liegen zum Redaktionsschluss nicht vor."
+    },
+    {
+      "t": "h2",
+      "x": "Einsatz und Ökosystem"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face meldet gemeinsam mit dem Qwen-Team Day-0-Support in transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, den Inference Providers und den Inference Endpoints. Checkpoints liegen als BF16, FP8, OMLX und GGUF vor. Für GGUF und OMLX gibt es einen Multi-Token-Prediction-Drafter. Der Denkaufwand lässt sich über reasoning_effort in vier Stufen einstellen (xhigh, high, low, off); Standard ist high."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/qwen4",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie groß ist Qwen4-35B-A3B?",
+      "a": "Rund 35 Milliarden Hauptparameter, rund 3,8 Milliarden aktiv pro Token und rund 20,5 Milliarden Per-Layer-N-Gram-Embedding-Parameter, zusammen etwa 56 Milliarden."
+    },
+    {
+      "q": "Unter welcher Lizenz steht das Modell?",
+      "a": "Apache-2.0, laut Hugging-Face-Beitrag."
+    },
+    {
+      "q": "Welche Eingaben unterstützt es?",
+      "a": "Text, Bild und Video, die Ausgabe ist Text. Das native Kontextfenster umfasst eine Million Token."
+    }
+  ],
+  "related": [
+    "qwen4-max-alibaba-flagship-1m-kontext",
+    "qwen-38-alibaba-proxy-schutz",
+    "hugging-face-inference-providers-openrouter-router"
+  ]
+}

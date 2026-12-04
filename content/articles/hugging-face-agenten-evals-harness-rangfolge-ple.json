@@ -1,0 +1,98 @@
+{
+  "slug": "hugging-face-agenten-evals-harness-rangfolge-ple",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "title": "Agenten-Benchmarks auf der Hugging Face Hub: Die Rangfolge hängt vom Harness ab",
+  "dek": "Hugging Face hat sechs offene Modelle auf Googles Physical-Engineering's Last Exam komplett auf der Hub-Infrastruktur getestet. Ein Lauf kostet etwa 7 bis 220 Dollar, und je nach Harness ändert sich die Rangfolge deutlich.",
+  "published": "2026-12-04T08:50:00+01:00",
+  "modified": "2026-12-04T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "hugging-face",
+    "evaluation",
+    "agenten",
+    "harness",
+    "benchmark",
+    "praxis"
+  ],
+  "key_takeaways": [
+    "Hugging Face führte einen langen Agenten-Benchmark vollständig auf der Hub-Infrastruktur aus: Aufgaben, Modelle über Inference Providers, Sandboxes über HF Jobs.",
+    "Sechs offene Modelle liefen auf den 29 Dev-Aufgaben von PLE; Hy4 mit dem Harness terminus-2 erreichte 0,349.",
+    "Die Rangfolge hängt vom Harness ab: GLM-5.3-Flash schnitt mit terminus-2 besser ab, die Inkling-Modelle mit Codex.",
+    "Ein vollständiger Lauf kostet laut Hugging Face etwa 7 bis 220 Dollar; Codex-Läufe sind deutlich teurer als terminus-2-Läufe.",
+    "Es handelt sich um Community-Ergebnisse, keine offiziellen Leaderboard-Einreichungen; die Autoren nennen eine lange Liste von Einschränkungen."
+  ],
+  "hero": {
+    "alt": "Abstrakte Darstellung mehrerer Container-Würfel in Blau und Gelb, die über feine Linien mit einer zentralen Plattform verbunden sind, dunkler Hintergrund, ohne Text",
+    "caption": "Aufgaben, Modelle und Sandboxes laufen in der Hub-Infrastruktur, der Laptop kann zubleiben.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Benchmark ohne eigenen Rechner"
+    },
+    {
+      "t": "p",
+      "x": "Moderne Agenten-Benchmarks bestehen nicht mehr aus Prompt und Antwort. Jede Aufgabe ist ein Container mit einem ganzen Projekt, ein Harness führt das Modell durch Dutzende oder Hunderte Tool-Aufrufe, und die Bewertung braucht mitunter einen eigenen Container und ein LLM als Prüfer. Hugging Face zeigt in einem Beitrag, wie sich das komplett auf der Hub-Infrastruktur betreiben lässt: Die Aufgaben liegen als geschütztes Dataset vor, die Modelle laufen über Inference Providers, das Framework Harbor startet jede Aufgabe in einer HF-Jobs-Sandbox, und jeder fertige Versuch landet als Session-Trace in einem privaten Dataset. Nach dem Start des Skripts kann der Laptop zubleiben."
+    },
+    {
+      "t": "p",
+      "x": "Getestet wurden sechs offene Modelle auf Googles Physical-Engineering's Last Exam (PLE). Drei dünne Adapter verbinden die Pieces: für Harbor-Umgebungen in HF-Jobs-Sandboxes, für Aufgaben-Images, die ein Space nicht bauen kann, und für Modelle, die aus der Sandbox heraus aufgerufen werden."
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse: Der Harness verschiebt die Rangfolge"
+    },
+    {
+      "t": "p",
+      "x": "Jeder Wert ist der Mittelwert über die 29 Dev-Aufgaben, jeweils gemittelt über drei Versuche. Hy4 mit terminus-2 kam auf 0,349, GLM-5.3-Flash mit terminus-2 auf 0,273, GLM-5.3 auf 0,266 und Inkling-2-Small mit Codex auf 0,278. Entscheidend ist der Vergleich der Harnesses: GLM-5.3-Flash schnitt mit terminus-2 deutlich besser ab als mit Codex (0,273 gegenüber 0,152), bei den beiden Inkling-Modellen war es umgekehrt. Für einige offene Modelle unterscheiden sich der beste und der schlechteste Harness laut Hugging Face um den Faktor vier. Kein einzelner Harness liefert deshalb einen fairen Vergleich über alle Modelle."
+    },
+    {
+      "t": "p",
+      "x": "Ein Grund: terminus-2 lief mit einer Obergrenze von 150 Runden. Schwächere Modelle erreichen sie oft, ohne etwas abzugeben, bei Inkling-2-Mini in 42 von 87 Versuchen, bei Hy4 in 10. Codex hat keine Rundengrenze. Auch die Varianz ist real: Die drei Versuche zu einer Aufgabe liegen mitunter zwischen 0,14 und 0,61, einzelne Versuche wären bei 29 Aufgaben also verrauscht."
+    },
+    {
+      "t": "h2",
+      "x": "Kosten"
+    },
+    {
+      "t": "p",
+      "x": "Ein vollständiger Lauf kostet laut Hugging Face etwa 7 bis 220 Dollar. Bei den reinen Modellkosten reicht die Spanne von 7 Dollar (Hy4-flash mit terminus-2) bis etwa 220 Dollar (Inkling-2-Small mit Codex). Codex ist für dasselbe Modell deutlich teurer, weil es keine Rundengrenze hat, volle Tool-Ausgaben und Bilder im Verlauf behält und viele kleine Aufrufe stellt, die jeweils den Kontext erneut senden."
+    },
+    {
+      "t": "callout",
+      "title": "Einschränkungen",
+      "x": "Die Läufe sind Community-Ergebnisse, keine offiziellen Leaderboard-Einreichungen. terminus-2 gehört nicht zu den Harnesses des Leaderboards und lief mit 150-Runden-Grenze. Codex lief mit hohem statt maximalem Denkaufwand und ohne Websuche. Die Netzwerkisolation ist bei World-Aufgaben schwächer. Die Kosten des Prüfers sind geschätzt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Evaluating agents on the Hub: a benchmark run with no machine of your own",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/agent-evals-on-the-hub",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist PLE?",
+      "a": "Googles Physical-Engineering's Last Exam, ein langer Agenten-Benchmark. Hugging Face nutzte die 29 Dev-Aufgaben mit jeweils drei Versuchen."
+    },
+    {
+      "q": "Was kostet ein Lauf?",
+      "a": "Laut Hugging Face etwa 7 bis 220 Dollar, je nach Modell und Harness."
+    },
+    {
+      "q": "Warum ist die Rangfolge nicht eindeutig?",
+      "a": "Je nach Harness schneiden Modelle sehr unterschiedlich ab; für einige offene Modelle liegen bester und schlechtester Harness laut Hugging Face um den Faktor vier auseinander."
+    }
+  ],
+  "related": [
+    "arc-prize-astra-harness-luecke",
+    "co-design-bench-coding-agenten-echte-anfragen",
+    "hugging-face-inference-providers-openrouter-router"
+  ]
+}

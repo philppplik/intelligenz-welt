@@ -1,0 +1,102 @@
+{
+  "slug": "molmo-3-offenes-vision-sprach-modell-3d-grounding",
+  "lang": "de",
+  "section": "trends",
+  "type": "news",
+  "title": "Molmo 3: Ai2 bringt 3D-Verständnis in ein offenes Vision-Sprach-Modell",
+  "dek": "Molmo 3 schätzt Abstände, Flächenorientierung und verfolgt Punkte über Kameraansichten hinweg. Ai2 veröffentlicht Gewichte, Daten und Trainingscode für die Größen 4B und 8B. Die Benchmark-Vergleiche stammen vom Hersteller.",
+  "published": "2026-12-04T08:50:00+01:00",
+  "modified": "2026-12-04T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ai2",
+    "molmo",
+    "vision-language",
+    "3d",
+    "robotik",
+    "offene-modelle"
+  ],
+  "key_takeaways": [
+    "Molmo 3 kombiniert Szenengeometrie, 3D-Grounding und räumliches Schlussfolgern in einem Modell mit offenen Gewichten, Daten und Trainingscode.",
+    "Es erscheint in den Größen 4B und 8B; trainiert wurde mit 22,32 Millionen eindeutigen Beispielen.",
+    "Laut Ai2 erreicht Molmo 3 8B auf Depth-Eval 83,0 gegenüber 62,0 bei Gemini 4 Argon.",
+    "Ohne die 2D-zu-3D-Augmentierung fiel die 3D-Detektion in einem Einzelaufgaben-Test von 67,7 auf 48,0 F1.",
+    "Als Backbone einer Vision-Language-Action-Policy erreicht Molmo 3 4B laut Ai2 vergleichbare Ergebnisse wie gleich große Qwen-Modelle auf Standard-Manipulationsbenchmarks."
+  ],
+  "hero": {
+    "alt": "Drei Drahtgitter-Würfel in Türkis, verbunden durch eine rosa gepunktete Bahn von einer sichtbaren Ecke zu einem verdeckten Punkt, dunkler Hintergrund, ohne Text",
+    "caption": "Räumliches Verständnis: wie weit entfernt ist ein Objekt, und ist ein Punkt von anderer Seite sichtbar?",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Mehr als Bilder beschreiben"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vision-Sprach-Modell kann ein Bild treffend beschreiben und trotzdem an dessen 3D-Geometrie scheitern: Wie weit ist ein Objekt entfernt, ist ein Punkt aus einem anderen Winkel sichtbar? Das betrifft laut Ai2 Anwendungen wie Robotik, Augmented Reality und 3D-Rekonstruktion. Molmo 3 soll diese Fähigkeiten bündeln. Es schätzt den Abstand zu einem Objekt, bestimmt die Orientierung einer Fläche und findet denselben Punkt in verschiedenen Kameraansichten wieder, auch wenn er verdeckt ist. Objekte aus Beschreibungen lassen sich per Punkten, Segmentierungsmasken oder 3D-Bounding-Boxes markieren."
+    },
+    {
+      "t": "p",
+      "x": "Technisch baut Molmo 3 auf der Pointing-Architektur von MolmoPoint auf, die Positionen über spezielle Token statt über als Text erzeugte Koordinaten angibt. Ai2 ergänzte eine native Segmentierung über ein Mask-Token. Das Modell kann zusätzlich Tiefenkarten als Eingabe verarbeiten und schätzt, ob ein beschriebenes Objekt überhaupt vorhanden ist; der Schwellenwert dafür ist einstellbar."
+    },
+    {
+      "t": "h2",
+      "x": "Neue Daten, neue Augmentierung"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 baute 11 neue Datensätze mit menschlicher Annotation, synthetischer Erzeugung und Kuratierung. Für DepthPoints, NormPoints und MultiViewPoints werden Beispiele aus unvollkommenen 3D-Quellen punktweise über geometrische Belege geprüft, aus mehr als 30 Quelldatensätzen. Angenommene Flächennormalen haben laut Ai2 einen mittleren Winkelfehler von 0,79 Grad gegenüber Laserscans. Eine 2D-zu-3D-Augmentierung lässt das Modell aus reinen 2D-Beispielen lernen, indem Platzhalter-3D-Werte aus dem Trainingsverlust ausgenommen werden. Ohne sie sank die 3D-Detektion im Einzelaufgaben-Test von 67,7 auf 48,0 F1."
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse laut Ai2"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Depth-Eval (Punkttiefe innerhalb Faktor 1,25, gemittelt über 17 Datensätze): Molmo 3 8B 83,0, Gemini 4 Argon 62,0.",
+        "NYUv2 (Flächenorientierung): 67,8 Prozent der Vorhersagen von Molmo 3 8B liegen innerhalb von 11,25 Grad, bei Gemini 4 Argon 55,9 Prozent.",
+        "RefDepth-Eval: Molmo 3 4B erreicht 79,9 F1, Gemini 4 Argon 64,1.",
+        "Auf Punkt-zu-Tiefe und Punkt-zu-Normale übertrifft Molmo 3 laut Ai2 geschlossene Modelle wie Gemini 4 Argon und GPT-6 Astra."
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "Alle Vergleiche stammen von Ai2. Ai2 schreibt, die Prompts und Denkeinstellungen der Vergleichsmodelle seien abgestimmt worden; elf der Benchmarks sind neu aus bestehenden 3D-Evaluationsbildern und menschlichen Annotationen gebaut. Unabhängige Messungen liegen nicht vor."
+    },
+    {
+      "t": "p",
+      "x": "Ai2 veröffentlicht Molmo 3 4B und 8B zusammen mit den Trainingsdaten und dem Trainingscode. Es ist die vierte und letzte Veröffentlichung der Woche „Beyond the Model“."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "publisher": "Ai2 auf dem Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "accessed": "2026-12-04"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche Größen gibt es?",
+      "a": "Molmo 3 4B und 8B, mit offenen Gewichten, Daten und Trainingscode."
+    },
+    {
+      "q": "Was kann Molmo 3 neu?",
+      "a": "Abstände und Flächenorientierung schätzen, Punkte über Kameraansichten wiederfinden und Objekte per Punkt, Maske oder 3D-Box markieren."
+    },
+    {
+      "q": "Sind die Benchmark-Werte unabhängig?",
+      "a": "Nein, sie stammen von Ai2, teils auf selbst gebauten Benchmarks."
+    }
+  ],
+  "related": [
+    "embo-110-millionen-seed-world-models-robotik",
+    "google-antigravity-robotik-plugin-hydrogen"
+  ]
+}
