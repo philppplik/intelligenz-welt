@@ -199,3 +199,6 @@ subprocess.check_call([sys.executable,'../tools/ticker.py',OUT])
 # Lead-Wall-Seiten (Tagesausgabe DOI -> PDF-Gate): Anmelden/Bestaetigt/Abmelden + assets/leadwall.js
 from leadwall import build_leadwall
 build_leadwall(page, OUT, BASE)
+
+# Empty ad slots + first-party loader (m.* Werbung). Invisible without an active campaign. Keep last.
+subprocess.check_call([sys.executable,'../tools/ads_slots.py',OUT])

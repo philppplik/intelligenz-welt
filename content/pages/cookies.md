@@ -19,7 +19,7 @@ Google Analytics 4 wird erst nach Ihrer freiwilligen Statistik-Einwilligung gela
 
 ## Werbung: derzeit aus
 
-Google AdSense und andere externe Werbedienste sind nicht aktiviert. Es werden keine Werbe-Cookies gesetzt und keine Google-Werbeanfragen gesendet. Die vorbereitete Werbeoption ist deshalb nicht auswählbar. Eine künftige AdSense-Integration erfordert eine gesonderte technische und datenschutzrechtliche Einrichtung. Dieser Einstellungsdialog ist keine Google-zertifizierte Consent-Plattform.
+Google AdSense und andere externe Werbedienste sind nicht aktiviert. Es werden keine Werbe-Cookies gesetzt und keine Google-Werbeanfragen gesendet. Die vorbereitete Werbeoption ist deshalb nicht auswählbar. Eine künftige AdSense-Integration erfordert eine gesonderte technische und datenschutzrechtliche Einrichtung. Dieser Einstellungsdialog ist keine Google-zertifizierte Consent-Plattform. Eigene, gekennzeichnete Direktanzeigen von unserem Werbeserver (lp.intelligenz-welt.de) setzen keine Cookies und speichern nichts in Ihrem Browser; Details in der [Datenschutzerklärung](/datenschutz/).
 
 ## Externe Angebote
 

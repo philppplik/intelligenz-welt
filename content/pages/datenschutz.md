@@ -6,7 +6,7 @@ Philipp Paulik, Mozartstraße 1, 53819 Neunkirchen-Seelscheid, E-Mail: philipp.l
 
 ## Kurzfassung
 
-Diese Website nutzt Google Analytics 4 nur nach Ihrer Statistik-Einwilligung; externe Werbedienste, externe Schriftarten und Social-Media-Plugins binden wir nicht ein. Ihre Datenschutzauswahl wird ausschließlich im lokalen Speicher Ihres Browsers und in einem technisch notwendigen First-Party-Cookie gespeichert, nicht als Tracking-Cookie. Ohne Einwilligung bleibt Statistik ausgeschaltet; externe Werbung bleibt unabhängig davon aus. Die Teilen-Schaltflächen in den Artikeln sind reine Links und übertragen keine Daten an die genannten Dienste, solange Sie sie nicht anklicken. Es gibt kein Kontaktformular und keine Konto-Registrierung auf der Website. Die freiwillige Anmeldung zur Tagesausgabe beziehungsweise zum Wochenrückblick mit E-Mail-Adresse ist unten als eigener Abschnitt beschrieben.
+Diese Website nutzt Google Analytics 4 nur nach Ihrer Statistik-Einwilligung; externe Werbenetzwerke, externe Schriftarten und Social-Media-Plugins binden wir nicht ein. Ihre Datenschutzauswahl wird ausschließlich im lokalen Speicher Ihres Browsers und in einem technisch notwendigen First-Party-Cookie gespeichert, nicht als Tracking-Cookie. Ohne Einwilligung bleibt Statistik ausgeschaltet; externe Werbung bleibt unabhängig davon aus. Die Teilen-Schaltflächen in den Artikeln sind reine Links und übertragen keine Daten an die genannten Dienste, solange Sie sie nicht anklicken. Es gibt kein Kontaktformular und keine Konto-Registrierung auf der Website. Die freiwillige Anmeldung zur Tagesausgabe beziehungsweise zum Wochenrückblick mit E-Mail-Adresse ist unten als eigener Abschnitt beschrieben.
 
 ## Datenschutzauswahl und optionale Dienste
 
@@ -49,6 +49,10 @@ Weitere Informationen der Anbieter: [Netlify-Datenschutzhinweise](https://www.ne
 ## Kontakt per E-Mail
 
 Wenn Sie uns schreiben, verarbeiten wir Ihre Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b oder f DSGVO) und löschen sie, sobald der Zweck entfällt und keine Aufbewahrungspflichten bestehen.
+
+## Eigene Anzeigenplätze (Direktwerbung)
+
+In Artikeln können wir selbst gebuchte, deutlich als „Anzeige“ gekennzeichnete Werbung einblenden. Sie wird nicht über ein Werbenetzwerk ausgespielt, sondern von unserem eigenen Werbeserver unter lp.intelligenz-welt.de (Hosting: Wasmer, Rechenzentrum in Frankreich). Beim Laden eines Artikels fragt Ihr Browser dort an, ob eine Anzeige aktiv ist. Dabei verarbeitet der Server technisch notwendig Ihre IP-Adresse und die Adresse der aufrufenden Seite, wir speichern sie nicht; der Hoster kann technisch bedingt kurzzeitig Zugriffsprotokolle führen. Es werden keine Cookies gesetzt und nichts im lokalen Speicher abgelegt, und es gibt kein Profiling und keine Weitergabe an Werbetreibende. Gezählt werden nur anonyme Tagessummen je Kampagne und Platz (Einblendungen und Klicks), ohne IP-Adresse und ohne Kennung. Ist keine Anzeige aktiv, bleibt der Platz leer und unsichtbar. Beim Klick auf eine Anzeige werden Sie über einen Zähllink unseres Servers an die Seite des Werbetreibenden weitergeleitet; dort gelten dessen Datenschutzregeln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (Finanzierung und Abrechnung redaktioneller Angebote, Messung der Auslieferung).
 
 ## Externe Links
 
