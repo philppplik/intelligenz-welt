@@ -157,7 +157,7 @@ if os.path.isfile(_g):
     if os.path.isdir(_gf):
         os.makedirs(OUT+'/guides/files',exist_ok=True)
         for _n in os.listdir(_gf):
-            if _n.endswith(('.pdf','.txt','.jpg')): shutil.copy(os.path.join(_gf,_n),OUT+'/guides/files/'+_n)
+            if _n.endswith(('.pdf','.txt','.jpg','.jpeg','.png','.webp')): shutil.copy(os.path.join(_gf,_n),OUT+'/guides/files/'+_n)
 print('IW pages',len(urls))
 # editorial articles (content/articles/*.json): rendered by tools/articles.py, see docs/EDITORIAL.md
 import subprocess,sys
