@@ -1,0 +1,106 @@
+{
+  "slug": "autofa-nvidia-fehleranalyse-agenten-benchmarks-fehlermodi",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "AutoFA: Nvidia will erklären, warum Modelle in Benchmarks scheitern, nicht nur wie oft",
+  "dek": "Das offene Toolkit AutoFA sucht in Auswertungsläufen nach wiederkehrenden Fehlermodi. Zwei Beispiele zeigen, wie daraus konkrete Maßnahmen folgen. Die Güteangaben stammen von Nvidia und beruhen auf einem einzelnen Modell.",
+  "published": "2026-12-05T08:50:00+01:00",
+  "modified": "2026-12-05T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "nvidia",
+    "autofa",
+    "evaluation",
+    "fehleranalyse",
+    "benchmarks",
+    "agenten"
+  ],
+  "key_takeaways": [
+    "AutoFA ist ein Open-Source-Toolkit von Nvidia, das über Gesamtwerte hinausgeht und wiederkehrende Fehlermodi in Auswertungsläufen findet.",
+    "Es kombiniert eine Klassifikation nach fester Taxonomie mit einer Bottom-up-Suche, die Fehlermodi als ausführbare Python-Detektoren umsetzt.",
+    "Beispiel DeepSWE: Das Erfinden einer nie genannten Regel ist die erste oder zweite häufigste Fehlerursache, etwa bei GLM-5.3 in 9 von 35 Fehlschlägen.",
+    "Auf 4.110 fehlgeschlagenen Versuchen von Nemotron 3.5 Super VL fand AutoFA laut Nvidia 31 gute Fehlermodi gegenüber einem beim Einmal-Agenten.",
+    "Die Bewertung der Detektoren beruht auf einem LLM-Richter an Stichproben; Nvidia nennt es die erste Veröffentlichung."
+  ],
+  "hero": {
+    "alt": "Abstrakte Lupe aus Licht über einem Gitter aus kleinen Punkten, einige davon rot markiert, in Grün und Rot auf dunklem Hintergrund, ohne Text",
+    "caption": "Nicht nur zählen, wie oft ein Modell scheitert, sondern nach Mustern suchen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Das Problem: Ein Wert sagt nicht, warum"
+    },
+    {
+      "t": "p",
+      "x": "Ein Evaluationswert zeigt, wie oft ein Modell scheitert, aber nicht wie oder warum. Ein Fehlschlag sieht im Gesamtwert gleich aus, ob das Modell ein Bild missverstanden hat, eine Abkürzung im Test nutzte oder durch eine falsche Referenzantwort bestraft wurde. Jeder Fall verlangt eine andere Maßnahme: bessere Trainingsdaten, ein anderes Belohnungssignal, Änderungen am Harness oder eine Korrektur des Benchmarks. Nvidia stellt dafür AutoFA vor, ein Open-Source-Toolkit für Fehleranalyse."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Beispiele aus dem Beitrag"
+    },
+    {
+      "t": "p",
+      "x": "Beim Chart-Benchmark CharXiv liest das Modell Nemotron 3.5 Super VL ein Diagramm richtig und stellt fest, dass keine Linie dauerhaft oben liegt. Dann nennt es trotzdem eine Linie, weil Benchmark-Fragen üblicherweise eine Antwort erwarten, in allen drei Versuchen. Dieser Fehlermodus erklärt laut Nvidia 26 Prozent der Fehlschläge auf BabyVision, 21 Prozent auf CharXiv und 12 Prozent auf ChartQA Pro. Nvidia vermutet, dass Trainingsdaten selten „keine“ oder „nicht erkennbar“ als Antwort enthalten, und empfiehlt Daten, die Enthaltung lehren."
+    },
+    {
+      "t": "p",
+      "x": "Beim Coding-Benchmark DeepSWE nimmt GLM-5.3 an, dass negative Positionen beim Schreiben in einem Text nicht erlaubt seien, überträgt die Regel von Arrays und löscht danach seinen eigenen Test. Dieser Fehlermodus ist die erste oder zweite häufigste Ursache für GLM-5.3 (9 von 35 Fehlschlägen), Kimi K3 (10 von 47) und Qwen 3.8 (10 von 48). Nvidia schlägt Trainingsaufgaben mit bewussten Lücken in der Spezifikation vor und dass das Löschen eines fehlgeschlagenen Tests eine Begründung verlangen und wenig oder keine RL-Belohnung bringen sollte."
+    },
+    {
+      "t": "h2",
+      "x": "So arbeitet AutoFA"
+    },
+    {
+      "t": "p",
+      "x": "AutoFA nutzt zwei Blickwinkel. Die Top-down-Klassifikation gibt jedem Fehlschlag per Agenten-Richter genau eine Hauptursache aus einer festen Taxonomie und benennt, wer schuld ist: Modell, Harness oder Aufgabe samt Bewerter. Ausgangspunkt ist die Taxonomie aus Scale AIs Arbeit „Model or Harness?“. Die Bottom-up-Suche lässt einen Coding-Agenten Spuren analysieren, Fehlermechanismen vermuten und als wiederverwendbare Python-Detektoren umsetzen. Detektoren werden an Abdeckung, Präzision und Treue bewertet, also daran, ob die markierten Versuche das behauptete Verhalten tatsächlich zeigen."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Auf vier visuellen Benchmarks beginnen laut Nvidia im Mittel 55 Prozent der Fehlschläge mit einem falsch gelesenen Bild; 8 Prozent sind Defekte bei Aufgabe oder Bewerter.",
+        "Auf BabyVision macht die Kategorie Beobachtungsfehler 89 Prozent der Fehlschläge aus. Die Bottom-up-Suche zerlegt sie in konkretere Muster, etwa erfundene Gitterstrukturen.",
+        "Auf denselben 4.110 Fehlschlägen von Nemotron 3.5 Super VL fand AutoFA 31 gute Fehlermodi gegenüber einem bei einem Coding-Agenten mit nur einem Durchgang; die Treue lag bei 78 bis 90 gegenüber 60 bis 69 Prozent."
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Die Güteangaben stammen von Nvidia und beziehen sich auf ein einzelnes Modell (Nemotron 3.5 Super VL) und vier visuelle Benchmarks. Die Treue wird von einem LLM-Richter an Stichproben geprüft. Im Gesamtlauf über alle vier Benchmarks liegen beide Verfahren laut Nvidia gleichauf (0,75 geometrisches Mittel). Es ist die erste Veröffentlichung; weitere Funktionen wie die Verknüpfung mit Trainingsdaten stehen auf der Roadmap."
+    },
+    {
+      "t": "p",
+      "x": "Zum Ausprobieren verweist Nvidia auf github.com/NVIDIA/AutoFA; man öffnet es in Claude Code oder Codex und lässt den Agenten die AGENTS.md lesen. Detektoren lassen sich über Läufe hinweg wiederverwenden, sodass sich bei einem neuen Checkpoint prüfen lässt, ob ein Fehlermodus verschwunden ist."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AutoFA: Towards Targeted AI Improvement",
+      "publisher": "Nvidia auf dem Hugging Face Blog",
+      "url": "https://huggingface.co/blog/nvidia/autofa",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Fehlermodus?",
+      "a": "Ein wiederkehrendes Muster, wie ein System über mehrere Versuche und mitunter Benchmarks hinweg scheitert, kein einzelner schlechter Antwort oder eine Benchmark-Kategorie."
+    },
+    {
+      "q": "Ist AutoFA offen?",
+      "a": "Ja, laut Nvidia ist es ein Open-Source-Toolkit; Code liegt unter github.com/NVIDIA/AutoFA."
+    },
+    {
+      "q": "Wie belastbar sind die Angaben?",
+      "a": "Sie stammen von Nvidia, beruhen auf einem Modell und vier Benchmarks, und die Treue wird per LLM-Richter an Stichproben geschätzt."
+    }
+  ],
+  "related": [
+    "agentic-eval-aufbau-pflege-leitfaden",
+    "hugging-face-agenten-evals-harness-rangfolge-ple",
+    "co-design-bench-coding-agenten-echte-anfragen"
+  ]
+}

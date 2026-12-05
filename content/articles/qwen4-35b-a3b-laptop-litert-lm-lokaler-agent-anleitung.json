@@ -1,0 +1,107 @@
+{
+  "slug": "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "title": "Qwen4-35B-A3B lokal auf dem Laptop: Anleitung für LiteRT-LM mit OpenAI-kompatiblem Server",
+  "dek": "Das LiteRT-Community-Team zeigt, wie sich Qwen4-35B-A3B mit LiteRT-LM auf Mac, Windows und Linux betreiben lässt: Installation, Hardwareempfehlung, lokaler Server auf Port 9379 und Anbindung an Agenten und Chat-Oberflächen.",
+  "published": "2026-12-05T08:50:00+01:00",
+  "modified": "2026-12-05T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "qwen4",
+    "litert-lm",
+    "lokale-ki",
+    "laptop",
+    "agenten",
+    "anleitung"
+  ],
+  "key_takeaways": [
+    "Qwen4-35B-A3B läuft laut Beitrag ab Tag 0 mit LiteRT-LM, Googles Laufzeit für lokale Sprachmodelle, als einzelne .litertlm-Datei auf Mac, Windows und Linux.",
+    "Der Standardkontext beträgt 256K Token und lässt sich bis auf 1M erhöhen; ein Kontext von 1M läuft laut Beitrag auf einem Mac mit 36 GB.",
+    "Empfohlen werden unter Windows und Linux eine GPU mit mindestens 24 GB VRAM plus 32 GB Arbeitsspeicher; nur mit CPU mindestens 32 GB RAM.",
+    "Der Befehl litert-lm serve startet einen OpenAI-kompatiblen Endpunkt unter http://localhost:9379/v1.",
+    "Die Praxisbeispiele (Coding-Agent, Bildchat) beschreiben die Autoren selbst; unabhängige Messungen enthält der Beitrag nicht."
+  ],
+  "hero": {
+    "alt": "Aufgeklapptes Notebook als abstrakte Skizze aus feinen Linien in Blau und Orange, aus dem Bildschirm steigen leuchtende Datenströme, dunkler Hintergrund, ohne Text",
+    "caption": "Ein 35-Milliarden-Parameter-Modell, das lokal auf dem eigenen Rechner läuft.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was der Beitrag zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Qwen4-35B-A3B ist ein multimodales Mixture-of-Experts-Modell des Qwen-Teams. Die LiteRT-Community beschreibt in einem Beitrag vom 4. Dezember, wie es sich mit LiteRT-LM lokal betreiben lässt. LiteRT-LM ist Googles Laufzeit für Sprachmodelle auf macOS, Windows, Linux, Android, iOS und im Web. Das Modell liegt als einzelne .litertlm-Datei im Repository litert-community/Qwen4-35B-A3B auf Hugging Face. Nach Angaben der Autoren bringt es langen Kontext, Bildverständnis und Tool Calling mit."
+    },
+    {
+      "t": "h2",
+      "x": "Hardware"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "macOS (Apple Silicon): 36 GB oder mehr einheitlicher Speicher; damit sind laut Beitrag bis zu 1M Kontext ohne Auslagern möglich.",
+        "Windows und Linux mit GPU: 24 GB oder mehr VRAM plus 32 GB oder mehr Arbeitsspeicher für 256K bis 512K Kontext; für vollen 1M-Kontext bei voller Geschwindigkeit sind 32 GB oder mehr VRAM nötig.",
+        "Nur CPU: 32 GB oder mehr RAM.",
+        "Ist der Speicher knapp, lässt sich der Standardkontext von 256K über --max-num-tokens=32768 senken."
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Installation und Start"
+    },
+    {
+      "t": "p",
+      "x": "Das Kommandozeilenwerkzeug installiert man laut Beitrag mit uv (uv tool install litert-lm-nightly) oder per pip (pip install -U litert-lm-nightly). Danach holt litert-lm run mit der Angabe --from-huggingface-repo=litert-community/Qwen4-35B-A3B das Modell und startet einen Chat; --backend=gpu und --vision-backend=gpu nutzen die Grafikkarte, mit --attachment lässt sich ein Bild anhängen. Auf Apple Silicon beschleunigt der Backend-Weg ML Drift über Metal, auf Windows und Linux über WebGPU. Auf NVIDIA-RTX-Karten gibt es mit --backend=npu einen Weg über TensorRT-RTX, der ein zusätzliches Paket (ai-edge-litert-sdk-nvidia-nightly) braucht."
+    },
+    {
+      "t": "p",
+      "x": "Weitere Schalter: --max-num-tokens setzt die Kontextlänge (Standard 262144, bis 1048576), --thinking=true oder false steuert den Denkmodus. Alle Einstellungen lassen sich in ~/.litert-lm/config.json ablegen."
+    },
+    {
+      "t": "h2",
+      "x": "Lokaler Server und Anbindung"
+    },
+    {
+      "t": "p",
+      "x": "Nach litert-lm import und litert-lm serve steht unter http://localhost:9379/v1 ein OpenAI-kompatibler Endpunkt bereit (/v1/chat/completions). Der Beitrag zeigt zwei Anbindungen: das Antigravity SDK von Google als privaten Coding-Agenten, der den Code laut Beitrag nicht von der Maschine schickt, und Open WebUI für Chat mit Bildern. Dort trägt man unter Admin Panel, Settings, Connections die lokale Adresse ein und wählt qwen4-35b-a3b."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Der Beitrag nennt keine Messwerte zur Geschwindigkeit. Aussagen wie „interaktive Geschwindigkeit“ und die beschriebenen Agenten-Aufgaben stammen aus eigenen Tests der Autoren. Die Befehle und Versionen entsprechen dem Stand des Beitrags vom 4. Dezember; der Installationsweg nutzt nächtliche (nightly) Pakete und kann sich ändern."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bringing Qwen 4 to Your Laptop: 1M Context Local Agentic Workflows with LiteRT-LM",
+      "publisher": "LiteRT Community auf dem Hugging Face Blog",
+      "url": "https://huggingface.co/blog/litert-community/qwen4-in-litertlm",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie viel Speicher braucht der volle 1M-Kontext?",
+      "a": "Laut Beitrag läuft er auf einem Mac mit 36 GB. Unter Windows und Linux braucht voller 1M-Kontext bei voller Geschwindigkeit 32 GB oder mehr VRAM."
+    },
+    {
+      "q": "Wie spreche ich das Modell aus eigenen Programmen an?",
+      "a": "Mit litert-lm serve entsteht ein OpenAI-kompatibler Endpunkt unter http://localhost:9379/v1."
+    },
+    {
+      "q": "Was tun bei knappem Speicher?",
+      "a": "Den Kontext senken, zum Beispiel mit --max-num-tokens=32768."
+    }
+  ],
+  "related": [
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+    "google-antigravity-robotik-plugin-hydrogen",
+    "llamacpp-amd-benchmark-dashboard-ryzen-radeon"
+  ]
+}

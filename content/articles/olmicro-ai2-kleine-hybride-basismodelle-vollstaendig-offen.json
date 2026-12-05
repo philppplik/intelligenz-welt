@@ -1,0 +1,107 @@
+{
+  "slug": "olmicro-ai2-kleine-hybride-basismodelle-vollstaendig-offen",
+  "lang": "de",
+  "section": "modelle",
+  "type": "news",
+  "title": "Olmicro: Ai2 veröffentlicht fünf kleine Hybridmodelle samt Daten, Code und Checkpoints",
+  "dek": "Die Olmicro-Reihe reicht von 275 Millionen bis 2,7 Milliarden Parametern, unterstützt 64K Kontext und ist als Forschungsgrundlage gedacht. Ai2 öffnet Modelle, Zwischenstände, Trainingsdaten und Code. Die Vergleichszahlen stammen von Ai2.",
+  "published": "2026-12-05T08:50:00+01:00",
+  "modified": "2026-12-05T08:50:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ai2",
+    "olmicro",
+    "hybridmodell",
+    "gated-deltanet",
+    "offene-modelle",
+    "forschung"
+  ],
+  "key_takeaways": [
+    "Olmicro besteht aus fünf offenen Basismodellen mit 275M, 450M, 810M, 1,4B und 2,7B Parametern, die mit demselben dreistufigen Rezept trainiert wurden.",
+    "Die Architektur kombiniert 80 Prozent rekurrente Gated-DeltaNet-Schichten mit 20 Prozent voller Attention und kommt ohne Positionskodierung aus.",
+    "Laut Ai2 braucht Olmicro 2.7B bei 65.536 Token rund 1,55 GiB Kontextspeicher, etwa ein Fünftel eines reinen Attention-Modells.",
+    "Olmicro 2.7B erreicht im OlmoBaseEval-Mittel 56,5 und liegt damit laut Ai2 etwa gleichauf mit SmolLM3 3B (56,7) bei weniger als der Hälfte der Trainings-Token.",
+    "Ai2 veröffentlicht alle Modelle, 1.707 Zwischen-Checkpoints, Trainingsdaten, Code und Evaluationsergebnisse."
+  ],
+  "hero": {
+    "alt": "Fünf leuchtende Stapel aus türkisen Schichten mit rosa Deckschicht in aufsteigender Größe, dunkler Hintergrund, ohne Text",
+    "caption": "Fünf Größen, ein Rezept: überwiegend rekurrente Schichten, dazwischen volle Attention.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Eine Pythia-Reihe für heutige Modelle"
+    },
+    {
+      "t": "p",
+      "x": "Modellreihen mit einheitlichem Trainingsrezept über mehrere Größen geben der Forschung ein kontrolliertes Studienobjekt. Ai2 verweist auf Pythia aus dem Jahr 2023, dessen größtes Modell bei MMLU etwa auf Zufallsniveau liegt und nur 2.048 Token Kontext verarbeitet. Olmicro soll diesen Ansatz auf eine neuere Modellgeneration übertragen und auf bescheidener Hardware studierbar sein. Es ist die erste von vier Veröffentlichungen der Woche „Beyond the Model“."
+    },
+    {
+      "t": "h2",
+      "x": "Architektur und Training"
+    },
+    {
+      "t": "p",
+      "x": "Alle fünf Modelle wiederholen einen Block aus vier rekurrenten Gated-DeltaNet-Schichten und einer Schicht voller Attention. Nur jede fünfte Schicht braucht damit einen wachsenden KV-Cache. Auf Positionskodierungen wie RoPE verzichtet Olmicro; so bleibt die Architektur über alle drei Trainingsstufen unverändert, auch bei der Verlängerung des Kontexts auf 64K."
+    },
+    {
+      "t": "p",
+      "x": "Das Vortraining umfasst je nach Größe 423 Milliarden bis 5,07 Billionen Token, dazu kommen 100 Milliarden Token Mid-Training und 100 Milliarden für die Kontextverlängerung. Das kleinste Modell trainiert laut Ai2 etwa einen Tag auf einem Acht-GPU-Knoten mit NVIDIA B300, das größte etwa eine Woche auf 16 solchen Knoten."
+    },
+    {
+      "t": "h2",
+      "x": "Zahlen laut Ai2"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "OlmoBaseEval: Olmicro 2.7B erreicht im Mittel der fünf Aufgabencluster 56,5, SmolLM3 3B kommt auf 56,7, bei 5,27 gegenüber 11,2 Billionen Trainings-Token.",
+        "Generatives QA: Olmicro 2.7B 68,6, SmolLM3 3B 67,8, Qwen2.5 3B 64,5.",
+        "Skalierung: Eine Trendlinie über die vier kleineren Modelle sagt den Wert von Olmicro 2.7B auf 0,3 Punkte genau voraus.",
+        "Kontextspeicher bei 65.536 Token: 1,55 GiB für Olmicro 2.7B, 7,50 GiB für ein vergleichbares reines Attention-Modell, 4,50 GiB für SmolLM3 3B und 7,00 GiB für Llama 3.2 3B.",
+        "Reinforcement Learning direkt auf dem Basismodell verdoppelte die Genauigkeit auf MATH-500 bei allen fünf Größen in 400 Schritten; bei 2.7B stieg sie von 37,4 auf 77,3 Prozent, auf AIME 2026 von 1,5 auf 14,5 Prozent."
+      ]
+    },
+    {
+      "t": "callout",
+      "title": "Grenzen laut Ai2",
+      "x": "Bei 32.768 Token erreichen neuere Hybrid- oder Sliding-Window-Modelle wie Qwen3.5, Gemma 4 und Granite 4.0 H laut Ai2 höhere Gesamtwerte bei ähnlichem oder geringerem Speicher. Auf Mathematik und Code liegt Olmicro hinter einigen Basismodellen, die darauf stärker trainiert wurden. Alle Werte stammen von Ai2."
+    },
+    {
+      "t": "h2",
+      "x": "Was offen ist"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 legt den gesamten Trainingsprozess offen: alle fünf Modelle, 1.707 Zwischen-Checkpoints, Trainingsdaten, Code und Evaluationsergebnisse. Die Verbesserungen am Rezept, die sich bei Olmicro bewähren, will Ai2 in kommende Olmo-Trainingsläufe übernehmen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing Olmicro: Small, efficient hybrid models built in the open",
+      "publisher": "Ai2 auf dem Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/olmicro",
+      "accessed": "2026-12-05"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche Größen hat Olmicro?",
+      "a": "275M, 450M, 810M, 1,4B und 2,7B Parameter, alle als Basismodelle mit bis zu 64K Kontext."
+    },
+    {
+      "q": "Was ist an der Architektur besonders?",
+      "a": "80 Prozent Gated-DeltaNet-Schichten und 20 Prozent volle Attention, ohne Positionskodierung. Dadurch wächst nur ein Fünftel der Schichten mit dem Kontext."
+    },
+    {
+      "q": "Was veröffentlicht Ai2?",
+      "a": "Modelle, 1.707 Zwischen-Checkpoints, Trainingsdaten, Code und Evaluationsergebnisse."
+    }
+  ],
+  "related": [
+    "dr-tulu-2-dr-anything-suchumgebung-simulation-training",
+    "molmo-3-offenes-vision-sprach-modell-3d-grounding"
+  ]
+}
