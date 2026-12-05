@@ -129,7 +129,7 @@ page('/datenschutz/','Datenschutz | Intelligenz Welt','Datenschutzerklärung',''
 urls+= [BASE+'/impressum/',BASE+'/datenschutz/']
 _b=os.path.join('..','content','branding','favicon.svg')
 if os.path.isfile(_b): shutil.copy(_b,OUT+'/favicon.svg')
-open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\nSitemap: %s/news-sitemap.xml\n'%(BASE,BASE))
+open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nDisallow: /guides/files/\nSitemap: %s/sitemap.xml\nSitemap: %s/news-sitemap.xml\n'%(BASE,BASE))
 open(OUT+'/CNAME','w').write('intelligenz-welt.de\n')
 open(OUT+'/.nojekyll','w').write('')
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s</loc><lastmod>%s</lastmod></url>'%(u,NOW.strftime('%Y-%m-%d')) for u in urls)+'</urlset>')
@@ -153,6 +153,11 @@ _g=os.path.join('src','guides.html')
 if os.path.isfile(_g):
     os.makedirs(OUT+'/guides',exist_ok=True)
     shutil.copy(_g,OUT+'/guides/index.html')
+    _gf=os.path.join('src','guides','files')
+    if os.path.isdir(_gf):
+        os.makedirs(OUT+'/guides/files',exist_ok=True)
+        for _n in os.listdir(_gf):
+            if _n.endswith(('.pdf','.txt')): shutil.copy(os.path.join(_gf,_n),OUT+'/guides/files/'+_n)
 print('IW pages',len(urls))
 # editorial articles (content/articles/*.json): rendered by tools/articles.py, see docs/EDITORIAL.md
 import subprocess,sys

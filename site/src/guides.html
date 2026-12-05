@@ -40,7 +40,7 @@ footer a{color:var(--mut)}
 <header><div class="w">
  <a class="logo" href="/"><span>Intelligenz<b>Welt</b></span></a>
  <nav class="menu"><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a><a href="/suche/">Suche</a><a href="/ueber-uns/">Über uns</a></nav>
- <span class="sp"></span><span class="badge">Bald verfügbar – noch nicht kaufbar</span>
+ <span class="sp"></span><span class="badge" id="bd">Bald verfügbar – noch nicht kaufbar</span>
 </div></header>
 <main class="w">
  <section class="hero">
@@ -51,30 +51,49 @@ footer a{color:var(--mut)}
   <article class="card">
    <div class="cover"><span class="kicker">PDF-Sammelband</span><span class="t">Alle Modell-Portraits 2026</span></div>
    <div class="body">
-    <p>Geplant: Alle 34 Modell-Steckbriefe aus dem Modell-Radar als ein PDF – Stärken, Kosten, Einsatzzwecke zum Durchblättern und Vergleichen offline.</p>
-    <ul><li>34 Portraits, Datenstand aktuell (Umfang noch offen)</li><li>Vergleichstabellen Preis &amp; Kontext</li><li>Einmal-Kauf; Updates nur falls vereinbart (Vorschlag)</li></ul>
-    <div class="row"><span class="price">9,90 € <small>geplanter Preis</small></span><button class="btn off" type="button" disabled aria-disabled="true" title="Bald verfügbar">Kaufen</button></div>
+    <p>Geplant: Alle 48 Modell-Steckbriefe aus dem Modell-Radar als ein PDF – Stärken, Kosten, Einsatzzwecke zum Durchblättern und Vergleichen offline.</p>
+    <ul><li>48 Portraits von 13 Anbietern, Datenstand 19.10.2026</li><li>Preis- und Kontext-Tabelle (46 Seiten)</li><li>Einmal-Kauf; Updates nur falls vereinbart (Vorschlag)</li></ul>
+    <div class="row"><span class="price">9,90 € <small>geplanter Preis</small></span><button class="btn off buy" data-f="iw-alle-modell-portraits-2026-testversion" type="button" disabled aria-disabled="true" title="Bald verfügbar">Kaufen</button></div>
    </div>
   </article>
   <article class="card">
    <div class="cover" style="background:linear-gradient(135deg,#0f766e,#14b8a6)"><span class="kicker">PDF-Guide</span><span class="t">KI für Hobbyisten: der Einstieg</span></div>
    <div class="body">
     <p>Geplant: Vom ersten Chatbot bis zum eigenen kleinen Projekt – welche kostenlosen Werkzeuge es gibt, was sie können und wo die Fallstricke liegen.</p>
-    <ul><li>ca. 40 Seiten, ohne Vorwissen</li><li>Schritt-für-Schritt mit Bildern</li><li>Datenschutz-Basics inklusive</li></ul>
-    <div class="row"><span class="price">4,90 € <small>geplanter Preis</small></span><button class="btn off" type="button" disabled aria-disabled="true" title="Bald verfügbar">Kaufen</button></div>
+    <ul><li>29 Seiten, ohne Vorwissen</li><li>Schritt für Schritt erklärt, mit Glossar</li><li>Datenschutz-Basics inklusive</li></ul>
+    <div class="row"><span class="price">4,90 € <small>geplanter Preis</small></span><button class="btn off buy" data-f="iw-ki-fuer-hobbyisten-testversion" type="button" disabled aria-disabled="true" title="Bald verfügbar">Kaufen</button></div>
    </div>
   </article>
   <article class="card">
    <div class="cover" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)"><span class="kicker">Sammlung</span><span class="t">Prompt-Bibliothek Alltag</span></div>
    <div class="body">
     <p>Geplante Sammlung mit 120 Prompts für Alltag, Lernen und Hobby: Texte zusammenfassen, Pläne machen, Dinge erklären lassen – kopieren, anpassen, fertig.</p>
-    <ul><li>Nach Themen sortiert</li><li>Mit kurzen Erklärungen, warum sie wirken</li><li>PDF + Textdatei</li></ul>
-    <div class="row"><span class="price">4,90 € <small>geplanter Preis</small></span><button class="btn off" type="button" disabled aria-disabled="true" title="Bald verfügbar">Kaufen</button></div>
+    <ul><li>120 Prompts in 8 Themen</li><li>Mit kurzen Erklärungen, warum sie wirken</li><li>PDF + Textdatei</li></ul>
+    <div class="row"><span class="price">4,90 € <small>geplanter Preis</small></span><button class="btn off buy" data-f="iw-prompt-bibliothek-alltag-testversion" type="button" disabled aria-disabled="true" title="Bald verfügbar">Kaufen</button></div>
    </div>
   </article>
  </div>
  <div class="note free"><b>Bleibt kostenlos:</b> Die Tagesausgabe als PDF gibt es weiterhin gratis nach E-Mail-Bestätigung (Double-Opt-In). Die Guides sind freiwillige Zusatzangebote, kein Eintrittspreis für die Seite.</div>
- <div class="note"><b>Bald verfügbar:</b> Die Kaufen-Buttons sind noch deaktiviert. Ein Kauf ist derzeit nicht möglich, es werden keine Zahlungen angenommen.</div>
+ <div class="note" id="nt"><b>Bald verfügbar:</b> Die Kaufen-Buttons sind noch deaktiviert. Ein Kauf ist derzeit nicht möglich, es werden keine Zahlungen angenommen.</div>
 </main>
+<script>
+(function(){
+if(new URLSearchParams(location.search).get('test')!=='1')return;
+var bd=document.getElementById('bd'),nt=document.getElementById('nt');
+bd.textContent='TESTMODUS – kein echter Kauf, keine Zahlung';
+nt.innerHTML='<b>Testmodus:</b> Kaufen simuliert nur einen Kauf. Es gibt keinen Zahlungsanbieter und keine Zahlung. Die Dateien sind <b>Testversionen</b> und nicht zum Verkauf oder zur Weitergabe bestimmt.';
+document.querySelectorAll('.buy').forEach(function(b){
+ b.disabled=false;b.removeAttribute('aria-disabled');b.classList.remove('off');b.style.cursor='pointer';b.title='Testkauf (simuliert)';b.textContent='Kaufen (Test)';
+ b.addEventListener('click',function(){
+  var f=b.dataset.f;
+  var d=document.createElement('div');d.style.cssText='display:flex;flex-direction:column;gap:6px;font-size:14px';
+  var a=document.createElement('a');a.className='btn';a.href='/guides/files/'+f+'.pdf';a.setAttribute('download','');a.textContent='PDF herunterladen (Testversion)';d.appendChild(a);
+  if(f.indexOf('prompt')>-1){var t=document.createElement('a');t.href='/guides/files/'+f+'.txt';t.setAttribute('download','');t.textContent='Textdatei herunterladen';d.appendChild(t);}
+  var n=document.createElement('small');n.style.color='#64748b';n.textContent='Testkauf simuliert, keine Zahlung erfolgt.';d.appendChild(n);
+  b.parentNode.replaceChild(d,b);
+ });
+});
+})();
+</script>
 <footer><div class="w"><div><b>Intelligenz Welt</b><p>KI-News, Modell-Radar und Artikel auf Deutsch.</p></div><div><b>Magazin</b><br><a href="/news/">KI-News</a><br><a href="/modelle/">Modell-Radar</a></div><div><b>Rechtliches</b><br><a href="/impressum/">Impressum</a><br><a href="/datenschutz/">Datenschutz</a></div></div></footer>
 </body></html>
