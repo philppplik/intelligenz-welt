@@ -86,6 +86,8 @@ MARKER = 'id="iw-exit"'
 
 def attach(html, path):
     """Inject the dialog before </body> on every page except the reports page itself."""
+    if path.startswith('/en/'):  # English pilot: the dialog is German-only
+        return html
     if path == REPORT_PAGE or path in NO_DIALOG or MARKER in html or '</body>' not in html:
         return html
     return html.replace('</body>', SNIPPET + '</body>', 1)
