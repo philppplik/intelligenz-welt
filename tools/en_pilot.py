@@ -31,6 +31,7 @@ def main(out):
   return '<link rel="alternate" hreflang="de" href="%s"><link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="x-default" href="%s">'%(BASE+de,BASE+e,BASE+de)
  def write(p,title,desc,inner,ld,de_url):
   h=re.sub(r'<title>.*?</title>','<title>'+E(title+' | Intelligenz Welt')+'</title>',head0,flags=re.S)
+  h=h.replace('<link rel="alternate" type="application/rss+xml" title="Intelligenz Welt" href="/feed.xml">','<link rel="alternate" type="application/rss+xml" title="Intelligenz Welt (English)" href="/en/feed.xml">',1)
   h=re.sub(r'<script type="application/ld\+json">.*?</script>','',h,flags=re.S)
   h=re.sub(r'<meta (?:name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>','',h)
   h=re.sub(r'<link rel="canonical"[^>]*>','',h)
@@ -80,12 +81,32 @@ def main(out):
      df.write_text(s)
  hub='<div class="p-topline">English pilot</div><h1>AI companies and models, with sources</h1><p class="p-lead">A small English selection of our German AI portraits. Each page is a translated and checked edition of the German original, with primary sources and clear limits. The rest of the site is in German.</p>'
  hub+='<div class="p-grid">'+''.join('<article class="p-card">%s<span class="p-type">%s</span><h2><a href="%s">%s</a></h2><p>%s</p><a class="p-link" href="%s">Read the portrait →</a></article>'%(mark(x),KIND[g][0],p,E(x['name']),E(t['summary']),p) for g,x,t,p in made)+'</div>'
- hub+='<p class="p-note">Vendor claims are not independent measurements. Source dates are shown on every page. <a href="/ki-modelle/" hreflang="de" lang="de">All portraits (German)</a></p>'
+ hub+='<p class="p-note">Vendor claims are not independent measurements. Source dates are shown on every page. <a href="/ki-modelle/" hreflang="de" lang="de">All portraits (German)</a> · <a href="/en/feed.xml">RSS feed (English)</a></p>'
  write('/en/','AI companies and models, with sources','A small English selection of Intelligenz Welt AI portraits with primary sources.',hub,{'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en','name':'AI companies and models, with sources','url':BASE+'/en/'},None)
+ # Own sitemap + feed for /en/ (plan: one sitemap and one feed per language).
+ import email.utils as _eu
+ (out/'en').mkdir(exist_ok=True)
+ urls=['/en/']+[p for *_,p in made]
+ (out/'en/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>'%(BASE,u,rev) for u in urls)+'</urlset>')
+ revdt=datetime.datetime.fromisoformat(rev+'T09:00:00+01:00')
+ items=''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><description>%s</description><pubDate>%s</pubDate><author>Philipp Paulik</author></item>'%(E(x['name']+' at a glance'),BASE+p,BASE+p,E(t['summary']+' Sources: '+', '.join(dict.fromkeys(d['sources'][k]['url'] for k in x['sources'] if k in d['sources']))),_eu.format_datetime(revdt)) for g,x,t,p in made)
+ (out/'en/feed.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Intelligenz Welt (English)</title><link>%s/en/</link><description>English pilot: curated AI company and model portraits with primary sources.</description><language>en</language>%s</channel></rss>'%(BASE,items))
+ # Keep /en/ URLs out of the German sitemap; register the English one in robots.txt.
  sp=out/'sitemap.xml'
  if sp.exists():
-  t=sp.read_text();t=re.sub(r'<url>\s*<loc>'+re.escape(BASE)+r'/en/.*?</url>','',t,flags=re.S)
-  urls=['/en/']+[p for *_,p in made]
-  t=t.replace('</urlset>',''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>'%(BASE,u,rev) for u in urls)+'</urlset>');sp.write_text(t)
+  t=sp.read_text();t=re.sub(r'<url>\s*<loc>'+re.escape(BASE)+r'/en/.*?</url>','',t,flags=re.S);sp.write_text(t)
+ rb=out/'robots.txt'
+ if rb.exists():
+  r=rb.read_text()
+  if '/en/sitemap.xml' not in r:rb.write_text(r.rstrip('\n')+'\nSitemap: %s/en/sitemap.xml\n'%BASE)
+ # llms.txt: index the English pages too (appended once, articles.py regenerates the file each build).
+ lp=out/'llms.txt'
+ if lp.exists():
+  s=lp.read_text()
+  if '## English pilot' not in s:
+   s=s.rstrip('\n')+'\n\n## English pilot\n\n- [English pilot hub](%s/en/): curated English editions of selected AI portraits\n- [English RSS feed](%s/en/feed.xml): updates to the English pages\n'%(BASE,BASE)
+   for g,x,t,p in made:
+    s+='- [%s](%s%s): %s\n'%(x['name'].replace('[','(').replace(']',')'),BASE,p,t['summary'].replace('\n',' '))
+   lp.write_text(s)
  print('en pilot: %d pages + hub'%len(made))
 if __name__=='__main__':main(sys.argv[1])
