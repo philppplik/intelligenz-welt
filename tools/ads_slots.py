@@ -37,10 +37,23 @@ def article_items(html):
     items = [(a0 + top, 'top'), (a1, 'bottom')]
     b = art.find('<div class="body">')
     start = b if b >= 0 else top
-    hs = [start + x for x in h2s(art, start, len(art))]
-    if b >= 0 and len(hs) >= 2: items.append((a0 + hs[1], 'inline'))
-    elif b < 0 and len(hs) >= 2: items.append((a0 + hs[len(hs) // 2], 'inline'))
-    elif b < 0 and len(hs) == 1 and hs[0] > top + 400: items.append((a0 + hs[0], 'inline'))
+    if b >= 0:
+        # paragraphs: inline after ~1/3, inline2 after ~2/3, inline3 late in long articles
+        end = art.find('<div class="share"', start)
+        if end < 0: end = len(art)
+        ps = [start + m.end() for m in re.finditer(r'</p>', art[start:end])]
+        n = len(ps)
+        if n >= 6:
+            items.append((a0 + ps[n // 3], 'inline'))
+            items.append((a0 + ps[(2 * n) // 3], 'inline2'))
+        elif n >= 3:
+            items.append((a0 + ps[n // 2], 'inline'))
+        if n >= 18: items.append((a0 + ps[(5 * n) // 6], 'inline3'))
+    else:
+        hs = [start + x for x in h2s(art, start, len(art))]
+        if len(hs) >= 2: items.append((a0 + hs[len(hs) // 2], 'inline'))
+        if len(hs) >= 6: items.append((a0 + hs[(3 * len(hs)) // 4], 'inline2'))
+        elif len(hs) == 1 and hs[0] > top + 400: items.append((a0 + hs[0], 'inline'))
     return items
 
 def portrait_items(html):
@@ -52,6 +65,7 @@ def portrait_items(html):
     items = [(top, 'top'), (m1, 'bottom')]
     hs = [top + x for x in h2s(html, top, m1)]
     if len(hs) >= 4: items.append((hs[len(hs) // 2], 'inline'))
+    if len(hs) >= 7: items.append((hs[(3 * len(hs)) // 4], 'inline2'))
     return items
 
 def home_items(html):
@@ -63,7 +77,10 @@ def home_items(html):
     j = html.find('<h2 class="sec" id="neueste-artikel"')
     if j > 0: items.append((j, 'inline'))
     k = html.find('<aside>', j if j > 0 else 0)
-    if 0 < k < f: items.append((k + len('<aside>'), 'sidebar'))
+    if 0 < k < f:
+        items.append((k + len('<aside>'), 'sidebar'))
+        aend = html.find('</aside>', k)
+        if 0 < aend < f: items.append((aend, 'skyscraper'))
     items.append((f, 'bottom'))
     return items
 
@@ -79,6 +96,7 @@ def listing_items(html):
     items = [(top, 'top'), (f, 'bottom')]
     hs = [x for x in h2s(html, top, f)]
     if len(hs) >= 3: items.append((top + hs[len(hs) // 2], 'inline'))
+    if len(hs) >= 5: items.append((top + hs[(3 * len(hs)) // 4], 'inline2'))
     return items
 
 def patch(html, is_home):
