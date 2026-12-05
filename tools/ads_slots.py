@@ -8,6 +8,7 @@ import pathlib, re, sys
 
 LOADER = '<script async src="https://lp.intelligenz-welt.de/_ads/serve.js"></script>'
 SLOT = '<div data-ad-slot="%s"></div>'
+RAIL = '<div class="adrail"><div class="adrail-in">%s</div></div>'
 SKIP = {'impressum', 'datenschutz', 'cookies', 'kontakt', 'korrekturen', 'abmelden', 'tagesbericht-anmelden',
         'tagesbericht-bestaetigt', 'berichte', 'suche', 'werben', 'werbung', 'transparenz', 'quellen',
         'redaktion', 'portrait-pdf', 'analysen', 'assets', 'ueber-uns', 'redakteur'}
@@ -16,7 +17,7 @@ FOOT = '<footer class="iwf"'
 def insert(html, items):
     """items: list of (pos, slotname); insert back to front."""
     for pos, name in sorted(items, reverse=True):
-        html = html[:pos] + SLOT % name + html[pos:]
+        html = html[:pos] + (RAIL % (SLOT % name) if name == 'skyscraper' else SLOT % name) + html[pos:]
     return html
 
 def h2s(html, a, b):

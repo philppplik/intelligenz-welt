@@ -52,6 +52,14 @@ table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;colo
 @media(max-width:800px){.nav{height:auto;min-height:56px;flex-wrap:wrap;gap:0 12px;padding:8px 20px}.logo{flex:none;white-space:nowrap;font-size:18px}.logo img{width:28px;height:28px}.btn{padding:6px 12px;font-size:13px}.burger{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.burger span{display:block;height:2px;background:var(--fg);border-radius:2px}.menu{order:5;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;border-top:1px solid var(--line);margin:8px -20px 0;padding:2px 20px 8px;background:#fff}.menu a.l{padding:13px 0;font-size:16px;border-bottom:1px solid var(--line)}.menu a.l:last-child{border-bottom:0}.js .menu{display:none}.js .menu.open{display:flex}}
 footer{background:var(--dark);color:#94a3b8;margin-top:80px;padding:44px 0;font-size:14px}footer a{color:#cbd5e1}footer a:hover{color:#fff}footer .c{display:flex;gap:48px;flex-wrap:wrap}footer h4{color:#fff;margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}footer a{display:block;margin:6px 0}
 .upd{font-size:13px;color:var(--mut)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22c55e;margin-right:6px}
+.xr{display:none}
+@media(min-width:801px){
+.grid:has([data-ad-slot=skyscraper][data-ad-state=shown]) .xr{display:table-row}
+.grid>aside:has([data-ad-slot=skyscraper][data-ad-state=shown]){display:flex;flex-direction:column}
+.grid>aside:has([data-ad-slot=skyscraper][data-ad-state=shown]) .xf{display:none}
+.grid>aside:has([data-ad-slot=skyscraper][data-ad-state=shown]) .adrail{flex:1 1 auto;margin-top:16px}
+.adrail-in{position:sticky;top:84px}
+}
 @media(max-width:800px){.grid>*,.cards>*{min-width:0}.tw{overflow-x:auto}body{overflow-x:hidden}.grid,.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:32px}.nav{gap:14px;overflow-x:auto}.nav a.l{white-space:nowrap}.art h1{font-size:28px}table{font-size:12px}}
 .sform{display:flex;gap:10px;margin:4px 0 6px}.sform input{flex:1;min-width:0;font:16px Inter,system-ui,sans-serif;color:var(--fg);padding:12px 16px;border:1px solid var(--line);border-radius:10px;min-height:48px;background:#fff}.sform input:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}.sstatus{font-size:14px;color:var(--mut);margin:12px 0 0;min-height:22px}.sresults{list-style:none;margin:14px 0 0;padding:0}.sresults li{padding:16px 0;border-bottom:1px solid var(--line)}.sresults a.rt{font-weight:700;font-size:18px;line-height:1.35;letter-spacing:-.01em}.sresults a.rt:hover{color:var(--ac)}.sresults p{margin:6px 0 0;color:var(--mut);font-size:14px}.sresults .sm{font-size:12px;color:var(--mut);margin-top:6px}@media(max-width:800px){.sform{flex-direction:column}.sform .btn{align-self:flex-start}}
 '''
@@ -102,10 +110,16 @@ mx=max([m['likes'] for m in models] or [1])
 def mtable(n):
     return '<div class="tw"><table><tr><th>#</th><th>Modell</th><th>Aufgabe</th><th>Likes</th><th>Downloads</th></tr>'+''.join('<tr><td>%d</td><td><a href="%s" target="_blank" rel="noopener"><b>%s</b></a></td><td>%s</td><td>%s<div class="bar"><i style="width:%d%%"></i></div></td><td>%s</td></tr>'%(i+1,m['url'],esc(m['id']),esc(m['tag'] or '–'),f"{m['likes']:,}".replace(',','.'),m['likes']*100//mx,f"{m['dl']:,}".replace(',','.')) for i,m in enumerate(models[:n]))+'</table></div>'
 upd='<span class="upd"><span class="dot"></span>Aktualisiert %s · automatisch aus %d Quellen</span>'%(NOW.strftime('%d.%m.%Y %H:%M'),len({i['src'] for i in ai}))
+def home_table():
+    parts=mtable(16).split('<tr><td>')
+    return parts[0]+''.join(('<tr class="xr"><td>' if k>=9 else '<tr><td>')+x for k,x in enumerate(parts[1:],1))
+def home_feed():
+    parts=newsli(ai,14).split('<li>')
+    return parts[0]+''.join(('<li class="xf">' if k>=7 else '<li>')+x for k,x in enumerate(parts[1:],1))
 home='''<div class="w"><div class="hero"><h1>Was in der KI-Welt gerade wirklich zählt.</h1><p>Aktuelle News zu LLMs, Agenten und Modellen, ein Live-Radar der meistdiskutierten Open-Source-Modelle und Artikel, die einordnen statt aufzuregen.</p><p style="margin-top:12px">%s</p></div>
 <div class="stats"><div class="stat"><b>%d</b><span>News im Archiv</span></div><div class="stat"><b>%d</b><span>Quellen live</span></div><div class="stat"><b>%d</b><span>Trendende Modelle</span></div></div>
 <div class="grid"><div><h2 class="sec">Modell-Radar: Trending auf Hugging Face <a href="/modelle/">Mehr →</a></h2>%s</div>
-<aside><h2 class="sec" style="margin-top:0">KI-Pulse <a href="/news/">Archiv →</a></h2>%s</aside></div></div>'''%(upd,len(ai),len({i['src'] for i in ai}),len(models),mtable(8),newsli(ai,14))
+<aside><h2 class="sec" style="margin-top:0">KI-Pulse <a href="/news/">Archiv →</a></h2>%s</aside></div></div>'''%(upd,len(ai),len({i['src'] for i in ai}),len(models),home_table(),home_feed())
 orgld={'@context':'https://schema.org','@type':'NewsMediaOrganization','name':'Intelligenz Welt','url':BASE,'logo':{'@type':'ImageObject','url':BASE+'/assets/branding/logo-512.png','width':512,'height':512},'email':'philipp.l.paulik@gmail.com'}
 siteld={'@context':'https://schema.org','@type':'WebSite','name':'Intelligenz Welt','url':BASE,'inLanguage':'de-DE','publisher':{'@type':'Organization','name':'Intelligenz Welt'}}
 urls.append(page('/','Intelligenz Welt: KI-News, Modell-Radar und Artikel','Aktuelle KI- und LLM-News auf Deutsch, Live-Radar der trendenden Open-Source-Modelle und Artikel zu Agenten, Modellen und Strategie.',home,[orgld,siteld]))
