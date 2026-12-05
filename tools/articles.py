@@ -88,7 +88,7 @@ def inline(t):
     t = re.sub(r'\[(\d+)(?:\s*(?:,|\u2013|-)\s*\d+)*\]', _cite, t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<!\*)\*([^*]+?)\*(?!\*)', r'<em>\1</em>', t)
-    t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', lambda m: '<a href="%s"%s>%s</a>' % (m.group(2), '' if m.group(2).startswith('/') else ' rel="noopener"', m.group(1)), t)
+    t = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)', lambda m: '<a href="%s"%s>%s</a>' % (m.group(2), '' if m.group(2).startswith('/') else (' rel="sponsored nofollow noopener"' if 'hol.org/go/' in m.group(2) else ' rel="noopener"'), m.group(1)), t)
     return t
 
 def load(now, reserved):
@@ -237,11 +237,15 @@ def article_page(a, arts, head, foot):
             '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s<h2>Quellen</h2><ol class="src">%s</ol>%s%s<p class="note">%s</p></article>') % (
         a['section'], SECTIONS[a['section']], E(SECTIONS[a['section']]), E(a['title']), AUTHOR_URL, a['published'], de_date(a['_pub']), modtxt, mins,
         img_rel, srcset, E(h['alt']), E(h['caption']) + (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''), facts, body_html(a), method, faq, src, more, share_block(url, a['title'], 'iw'), disclosure(h))
+    if a.get('sponsored'):
+        sp = a['sponsored']
+        body = body.replace(' Min. Lesezeit</p>', ' Min. Lesezeit</p><aside class="adnote" role="note"><strong>%s</strong> <span>%s</span> <a href="/werbung/">Mehr zur Kennzeichnung</a></aside>' % (E(sp['label']), E(sp['text'])), 1)
     body = body.replace('</p><figure>', '</p>' + share_block(url, a['title'], 'iw', True) + '<figure>', 1)
     return finalize_cites(hh + body + foot)
 
 CRCSS = 'sup.cr{font-size:.72em;line-height:0;white-space:nowrap}sup.cr a{text-decoration:none;padding:0 .12em;border-radius:3px}sup.cr a:hover,sup.cr a:focus-visible{background:#dbeafe;text-decoration:underline}.ed .src li{scroll-margin-top:90px;padding:2px 6px;margin-left:-6px;border-radius:5px}.ed .src li:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea;animation:qflash 2.2s ease-out}sup.cr a:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea}sup.cr a[id]{scroll-margin-top:120px}.ed .src .bk{margin-left:.5em;font-size:.9em;text-decoration:none;white-space:nowrap}.ed .src .bk:hover,.ed .src .bk:focus-visible{text-decoration:underline}@keyframes qflash{0%{background:#9cc4f2}100%{background:#dbeafe}}@media(prefers-reduced-motion:reduce){.ed .src li:target{animation:none}}'
 CSS = CSS.replace('</style>', CRCSS + '</style>', 1)
+CSS = CSS.replace('</style>', '.adnote{margin:14px 0;padding:10px 14px;border:1px solid #7fb0ea;background:#eff6ff;border-radius:8px;font-size:.95em;line-height:1.5}.adnote strong{text-transform:uppercase;letter-spacing:.04em;margin-right:.4em}</style>', 1)
 CSS = CSS.replace('</style>', SHARE_CSS % ('mut', 'soft', 'ac') + '</style>', 1)
 
 def meta_trunc(t, n=157):
@@ -250,7 +254,7 @@ def meta_trunc(t, n=157):
     return c + '…'
 
 def card(a):
-    return ('<a class="card" href="/artikel/%s/"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></a>' % (a['slug'], E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
+    return ('<a class="card" href="/artikel/%s/"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></a>' % (a['slug'], ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
 
 def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
     ld = ld_script({'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url, 'name': title, 'url': url, 'inLanguage': 'de-DE', 'publisher': ORG,
@@ -267,7 +271,7 @@ def redaktion_page(head, foot):
          '<h2 id="ki-einsatz">Einsatz von KI</h2><p>Artikel entstehen mit KI-Unterstützung (Recherche und Textentwurf). Themenauswahl, Quellenprüfung und Veröffentlichung verantwortet Philipp Paulik. Jeder Artikel nennt seine Quellen; Zahlen und Aussagen stammen aus diesen Quellen. Wir erfinden keine Zitate, Zahlen oder Studien und kennzeichnen Unsicherheit im Text.</p>'
          '<h2 id="bildrechte">Bilder</h2><p>Titelbilder sind entweder KI-generiert — dann im Bild mit „KI-generiert“ gekennzeichnet — oder eigene Datengrafiken der Redaktion, erkennbar am Hinweis „Eigene Grafik“. Sie sind Symbolbilder und kein offizielles Material der genannten Unternehmen. Alle Bilder haben einen Alternativtext. Eine Verlinkung mit Quellenangabe (Intelligenz Welt, intelligenz-welt.de) ist erlaubt; für weitere Nutzung bitte per E-Mail anfragen.</p>'
          '<h2>Korrekturen</h2><p>Fehler werden im Artikel korrigiert. Bei inhaltlichen Änderungen setzen wir das Aktualisierungsdatum und vermerken die Korrektur im Text. Hinweise bitte per E-Mail an die Adresse im <a href="/kontakt/">Kontakt</a>.</p>'
-         '<h2>Werbung und Unabhängigkeit</h2><p>Intelligenz Welt verkauft derzeit keine Anzeigen und nimmt keine bezahlten Beiträge an. Sollte sich das ändern, wird bezahlter Inhalt klar gekennzeichnet. Wir nehmen keine Stellung zu parteipolitischen Themen.</p></article>')
+         '<h2>Werbung und Unabhängigkeit</h2><p>Intelligenz Welt verkauft derzeit keine Anzeigen und nimmt keine bezahlten Beiträge an. Einzelne Artikel können Affiliate-Links enthalten, bei denen wir eine Provision erhalten können; sie sind am Artikelanfang und direkt am Link als Anzeige bzw. Affiliate-Link gekennzeichnet (<a href=\"/werbung/\">Werbung &amp; Affiliate</a>). Wir nehmen keine Stellung zu parteipolitischen Themen.</p></article>')
     return hh + b + foot
 
 def legal_pages(out, head, foot):

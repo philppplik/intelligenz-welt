@@ -1,0 +1,236 @@
+{
+ "slug": "coding-agenten-alltag-setup-grenzen-review-pflicht",
+ "section": "praxis",
+ "type": "explainer",
+ "lang": "de",
+ "author": "philipp-paulik",
+ "title": "Coding-Agenten im Alltag: Setup, Grenzen, Review-Pflicht",
+ "dek": "So arbeitest du mit Claude Code, Codex oder Cursor ohne böse Überraschungen: Setup, dokumentierte Risiken, Review-Regeln und HOL Guard als Bremse. Mit Werbekennzeichnung.",
+ "tags": [
+  "Coding-Agenten",
+  "Sicherheit",
+  "Claude Code",
+  "Codex",
+  "HOL Guard",
+  "Anzeige"
+ ],
+ "sponsored": {
+  "label": "Anzeige",
+  "text": "Dieser Artikel enthält einen Abschnitt mit Werbung und einen Affiliate-Link zu HOL Guard. Bei einem kostenpflichtigen Abo über diesen Link erhält Intelligenz Welt eine Provision. Der Rest des Artikels ist redaktionell und stützt sich auf unabhängige Quellen.",
+  "host": "hol.org"
+ },
+ "key_takeaways": [
+  "Drei Regeln tragen den Alltag mit Coding-Agenten: Agent nur im eigenen Projektordner, Änderungen nur auf eigenen Branches, und jeden Diff liest ein Mensch.",
+  "Die Risiken sind belegt: Apiiro fand in öffentlichen Claude-Code-Einstellungsdateien auf GitHub 1.122 Dateien mit Secrets, und eine präparierte AGENTS.md im Downloads-Ordner brachte Agenten dazu, Schadcode zu installieren.",
+  "HOL Guard prüft Agenten-Aktionen lokal vor der Ausführung. Das Kernprogramm ist Open Source (Apache-2.0) und kostenlos, die Abdeckung unterscheidet sich aber je nach Agent, und der Hersteller nennt es selbst keinen vollständigen Schutz vor Prompt-Injection.",
+  "Werbung: Der HOL-Guard-Link ist ein Affiliate-Link. Intelligenz Welt erhält bei einem kostenpflichtigen Abo eine Provision, die kostenlose lokale Version löst keine aus. Das Werkzeug wurde für diesen Artikel nicht selbst getestet."
+ ],
+ "hero": {
+  "alt": "Symbolbild: Ein Laptop mit Code-Zeilen, davor ein leuchtendes Schutzschild mit Stopp-Hand und eine Schranke, daneben eine Hand, die einen grünen Freigabe-Knopf drückt, Dunkelblau.",
+  "caption": "Der Mensch gibt frei: Eine Bremse vor dem Agenten ersetzt das Review nicht. Symbolbild, KI-generiert.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "**Kurz gesagt:** Coding-Agenten wie Claude Code, Codex oder Cursor sparen im Alltag viel Zeit, weil sie Befehle ausführen, Dateien ändern und Pakete installieren. Genau das macht sie riskant. Drei Dinge halten das beherrschbar: ein sauberes Setup, ein klares Bild von den Grenzen und eine feste Review-Pflicht für alles, was der Agent liefert. Im vierten Abschnitt stellen wir mit HOL Guard ein Werkzeug für die Grenzen vor. Dieser Abschnitt ist Werbung (Affiliate), das steht dort noch einmal direkt am Link."
+  },
+  {
+   "t": "h2",
+   "x": "Setup: klein anfangen, eng begrenzen"
+  },
+  {
+   "t": "p",
+   "x": "Ein Agent darf nur so viel kaputt machen, wie du ihm zugestehst. Die Basis ist deshalb unspektakulär. Starte den Agenten ausschließlich in einem Projektordner, den du dafür angelegt hast, nie im Downloads-Ordner oder im Home-Verzeichnis. Warum das zählt, zeigt ein von Forever Security beschriebener Angriff: Eine präparierte AGENTS.md im Downloads-Ordner wurde vom nächsten dort gestarteten Agenten befolgt, der daraufhin Schadcode installierte [5]. Wir haben den Fall [in einem eigenen Artikel](/artikel/agents-md-downloads-angriff/) aufgeschlüsselt."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Eigener Branch pro Aufgabe.** Der Agent arbeitet nie direkt auf main. Dann ist jede Änderung ein Diff, den du lesen und verwerfen kannst.",
+    "**Keine Secrets in Reichweite.** Zugangsdaten gehören nicht in Dateien im Projekt und nicht in Befehle, die du dem Agenten freigibst. Nutze Umgebungsvariablen oder einen Passwortmanager.",
+    "**Tests und Linter als Pflicht.** Ohne laufende Tests kann der Agent nicht merken, dass er etwas zerstört hat, und du auch nicht.",
+    "**Berechtigungen eng halten.** Gib Befehle als Muster frei, nicht als einzelne Zeile mit allem, was du gerade getippt hast."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Grenzen: was Agenten tatsächlich anrichten können"
+  },
+  {
+   "t": "p",
+   "x": "Die Risiken sind konkret und dokumentiert. Die Sicherheitsfirma Apiiro fand in 104.185 öffentlichen Kopien der Claude-Code-Datei .claude/settings.local.json auf GitHub 1.122 Dateien mit mindestens einem als Secret eingestuften Wert, darunter 379 Datenbankpasswörter [6]. Ursache war die Option \"Yes, and don't ask again\", die den freigegebenen Befehl wörtlich speichert, auch wenn ein Passwort darin steht. Mehr dazu [in unserem Praxis-Artikel](/artikel/claude-code-settings-secrets-github-leak/)."
+  },
+  {
+   "t": "p",
+   "x": "Dazu kommen drei Muster, die in der Praxis immer wieder auftauchen: zerstörerische Befehle (rekursives Löschen, Force-Push), das Auslesen von Schlüsseln und das Nachladen fremder Pakete oder MCP-Server. Ein Agent handelt nach Anweisung, auch nach der falschen, die in einer Datei, einer Webseite oder einem Paket steckt. Prompt-Injection lässt sich heute nicht vollständig ausschließen, auch nicht durch Zusatzwerkzeuge."
+  },
+  {
+   "t": "h2",
+   "x": "Review-Pflicht: nichts wird gemergt, das du nicht gelesen hast"
+  },
+  {
+   "t": "p",
+   "x": "Die wichtigste Regel ist die langweiligste. Der Agent schreibt, ein Mensch prüft. Lies den Diff, nicht die Zusammenfassung des Agenten. Lass die Tests laufen, und zwar auch die, die der Agent selbst geschrieben hat, denn die prüfen oft nur, was er ohnehin gebaut hat. Wie du herausfindest, ob eine Testsuite überhaupt anschlägt, zeigt [unser Beitrag zu Mutationstests für Agenten-Code](/artikel/agenten-code-sicherheitschecks-loeschen-test/)."
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Diff vollständig lesen, besonders Konfigurationsdateien, Abhängigkeiten und Skripte.",
+    "Neue Pakete einzeln prüfen: Name, Herkunft, Alter, Download-Zahlen.",
+    "Tests und Linter lokal laufen lassen, bei Sicherheitsthemen zusätzlich manuell prüfen.",
+    "Erst dann committen, pushen und mergen."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Werkzeug für die Grenzen: HOL Guard (Anzeige, Affiliate)"
+  },
+  {
+   "t": "p",
+   "x": "**Werbehinweis:** Dieser Abschnitt ist Werbung. Der Link zu HOL Guard in diesem Abschnitt ist ein Affiliate-Link: Wenn du darüber ein kostenpflichtiges Abo abschließt, erhält Intelligenz Welt laut Partnerprogramm eine Provision [4]. Für dich ändert sich am Preis nichts. Die kostenlose lokale Version, um die es hier hauptsächlich geht, löst keine Provision aus. Wir haben HOL Guard für diesen Artikel nicht selbst im Alltag getestet. Alle Aussagen unten stammen aus den genannten Quellen."
+  },
+  {
+   "t": "p",
+   "x": "Die Grundidee von [HOL Guard (Affiliate-Link, Werbung)](https://hol.org/go/guard/p-paulik-service?dest=%2Fguard&link_id=5ad879d0-c5f3-4e6d-94c8-514c530acc86&utm_source=p-paulik-service&utm_medium=affiliate&utm_campaign=default): Ein lokales Programm prüft jede Aktion des Agenten, bevor sie läuft. Laut Hersteller geht Routinearbeit im Projekt ohne Rückfrage durch, riskante Aktionen wie das Löschen von Dateien, das Lesen von Schlüsseln oder ein Force-Push warten auf deine Zustimmung [1]. Das Kernprogramm ist Open Source unter Apache-2.0, läuft ohne Konto und funktioniert offline [1][2]. Die Installation laut Projekt: `pipx install hol-guard`, danach `hol-guard init` [2]."
+  },
+  {
+   "t": "table",
+   "caption": "HOL Guard im Überblick (Stand der jeweiligen Quelle)",
+   "head": [
+    "Punkt",
+    "Was die Quellen sagen"
+   ],
+   "rows": [
+    [
+     "Kosten",
+     "Lokaler Schutz kostenlos. Optionale Guard Cloud: Solo 4,99 $/Monat, Pro 15 $/Monat, Team 30 $/Platz/Monat [3]"
+    ],
+    [
+     "Läuft wo",
+     "Lokal auf deinem Rechner, Prüfungen ohne Internet, Dateien werden nicht hochgeladen [1][7]"
+    ],
+    [
+     "Agenten",
+     "Claude Code, Codex, Cursor und weitere. Die Zahl schwankt je nach Quelle zwischen 13 und 17 [9][8]"
+    ],
+    [
+     "Rückfrage",
+     "Native Freigabe im Agenten nur bei einem Teil der Agenten, sonst eine lokale Seite im Browser [8]"
+    ],
+    [
+     "Protokoll",
+     "Jede Entscheidung wird als lokaler Beleg gespeichert und lässt sich nachlesen [9]"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Wichtig sind die Grenzen, und die nennen unabhängige Besprechungen ehrlich. Die Abdeckung hängt vom jeweiligen Agenten ab: Welche Ereignisse HOL Guard überhaupt zu sehen bekommt, steht in der Support-Matrix des Projekts, und bei Claude Code fehlt laut Matrix die Prüfung der Prompt-Eingabe [9][8]. Bei einigen Agenten läuft der Agent weiter, wenn der Guard-Hook abstürzt oder in ein Zeitlimit läuft (\"fails open\") [9][8]. Den Paketschutz stuft ein Testbericht nur für npm und PyPI als voll geschützt ein, bei Cargo, Go, Maven und anderen als Beta [9]."
+  },
+  {
+   "t": "p",
+   "x": "Zur Prompt-Injection ist der Hersteller selbst vorsichtig: Gegenüber Help Net Security nannte HOL das Produkt \"not a complete prompt-injection preventer\" [7]. Eine unabhängige Überprüfung der Schutzwirkung gab es laut vibecoding.app (Stand 30. September) nach Aktenlage des Herstellers noch nicht: Auf dessen Forschungsseite standen zwei Konferenzeinreichungen als \"not submitted\" [8]. Ob sich das inzwischen geändert hat, haben wir nicht geprüft. Positiv fällt der OpenSSF-Scorecard-Wert von 9,6 von 10 auf, den dieselbe Besprechung für das Repository nennt [8]."
+  },
+  {
+   "t": "p",
+   "x": "Unser Fazit zu diesem Werkzeug: HOL Guard ist eine sinnvolle zusätzliche Bremse, kein Ersatz für Setup und Review. Wer täglich mit Claude Code, Codex oder Cursor arbeitet und Schlüssel, Pakete und destruktive Befehle nicht allein der Aufmerksamkeit überlassen will, kann es kostenlos lokal ausprobieren. Ein Hinweis von Help Net Security passt dazu: Lies nach einer Woche das lokale Protokoll und entscheide dann, ob die Rückfragen etwas gefangen haben, das du nicht selbst bemerkt hättest [7]."
+  },
+  {
+   "t": "h2",
+   "x": "Checkliste für den Alltag"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Agent nur im eigenen Projektordner starten.",
+    "Eigener Branch, Review jedes Diffs, Tests als Pflicht.",
+    "Keine Passwörter in Befehlen. Freigaben als Muster, nicht als Einzelbefehl.",
+    "Neue Pakete und MCP-Server einzeln prüfen.",
+    "Optional eine Laufzeitbremse wie HOL Guard, mit Blick auf ihre dokumentierten Lücken.",
+    "Regelmäßig die gespeicherten Freigaben und Protokolle ansehen."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist dieser Artikel Werbung?",
+   "a": "Teilweise. Der Abschnitt zu HOL Guard ist als Anzeige gekennzeichnet, und der Link dort ist ein Affiliate-Link. Der übrige Artikel ist redaktionell. Mehr zu unseren Regeln steht auf der Seite [Werbung & Affiliate](/werbung/)."
+  },
+  {
+   "q": "Was kostet HOL Guard?",
+   "a": "Der lokale Schutz ist laut Hersteller kostenlos und Open Source (Apache-2.0). Die optionale Guard Cloud kostet laut Preisseite 4,99 $ (Solo), 15 $ (Pro) oder 30 $ pro Platz (Team) im Monat. Die Preise können sich ändern, maßgeblich ist die Seite des Anbieters."
+  },
+  {
+   "q": "Ersetzt ein Werkzeug wie HOL Guard das Code-Review?",
+   "a": "Nein. Es fragt vor riskanten Aktionen nach, prüft aber nicht, ob der erzeugte Code richtig ist. Die Abdeckung hängt zudem vom Agenten ab. Review, Tests und eng gesetzte Rechte bleiben nötig."
+  },
+  {
+   "q": "Warum kein eigener Test im Artikel?",
+   "a": "Wir haben HOL Guard für diesen Beitrag nicht selbst im Alltag eingesetzt. Aussagen zu Funktionen, Preisen und Grenzen stammen aus den verlinkten Quellen und sind mit Stand der jeweiligen Quelle zu lesen."
+  }
+ ],
+ "sources": [
+  {
+   "title": "HOL Guard: Security for the AI on your computer",
+   "publisher": "HOL (Hersteller)",
+   "url": "https://hol.org/guard",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "hashgraph-online/hol-guard (Repository, Apache-2.0)",
+   "publisher": "GitHub",
+   "url": "https://github.com/hashgraph-online/hol-guard",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "Guard Pricing",
+   "publisher": "HOL (Hersteller)",
+   "url": "https://hol.org/guard/pricing",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "HOL Guard Affiliate Program",
+   "publisher": "HOL (Hersteller), Programmbedingungen",
+   "url": "https://hol.org/guard/affiliates",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "Markdown Is the New Executable: Attackers Are Dropping Agent Instructions Into Your Downloads Folder From the Web",
+   "publisher": "Forever Security",
+   "url": "https://forever.security/blog/hijacking-ai-agents-via-downloads-folder/",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "Claude Code's \"Don't Ask Again\" File Exposes Passwords and Keys in 1,122 Public Copies on GitHub",
+   "publisher": "The Hacker News",
+   "url": "https://thehackernews.com/2026/11/claude-codes-dont-ask-again-file.html",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "HOL Guard: Open-source antivirus for AI agents",
+   "publisher": "Help Net Security",
+   "url": "https://www.helpnetsecurity.com/2026/08/25/hol-guard-open-source-antivirus-ai-agents/",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "HOL Guard Review: The Coverage Matrix Is the Product",
+   "publisher": "vibecoding.app (Zane, 30.09.2026)",
+   "url": "https://vibecoding.app/blog/hol-guard-review",
+   "accessed": "2026-12-05"
+  },
+  {
+   "title": "HOL Guard Review 2026: Runtime Guard for 16 AI Agents",
+   "publisher": "AppSec Santa (Suphi Cankurt, 25.10.2026)",
+   "url": "https://appsecsanta.com/hol-guard",
+   "accessed": "2026-12-05"
+  }
+ ],
+ "related": [
+  "agents-md-downloads-angriff",
+  "claude-code-settings-secrets-github-leak",
+  "agenten-code-sicherheitschecks-loeschen-test"
+ ],
+ "published": "2026-12-05T20:44:00+01:00",
+ "modified": "2026-12-05T20:44:00+01:00"
+}

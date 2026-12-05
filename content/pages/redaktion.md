@@ -12,7 +12,7 @@ Die [KI-News](/news/) und das Modell-Radar werden automatisch aus öffentlichen 
 
 ## Unabhängigkeit und Werbung
 
-Die Redaktion entscheidet allein über Themen und Inhalte. Bezahlte Inhalte, Affiliate-Links oder Anzeigen werden als solche gekennzeichnet und redaktionelle Inhalte nicht beeinflusst (vgl. § 6 DDG). Aktuell enthält das Angebot keine Werbung und keine Affiliate-Links.
+Die Redaktion entscheidet allein über Themen und Inhalte. Bezahlte Inhalte, Affiliate-Links oder Anzeigen werden als solche gekennzeichnet und redaktionelle Inhalte nicht beeinflusst (vgl. § 6 DDG). Einzelne Artikel können Affiliate-Links enthalten, die dann am Artikelanfang und direkt am Link als Anzeige bzw. Affiliate gekennzeichnet sind. Anzeigenflächen und Werbenetzwerke sind derzeit nicht aktiv. Details: [Werbung & Affiliate](/werbung/).
 
 ## Einsatz von KI
 
