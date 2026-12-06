@@ -30,7 +30,7 @@ def main(out):
     out = pathlib.Path(out)
     (out / 'assets').mkdir(exist_ok=True)
     (out / 'assets' / 'footer.css').write_text(CSS)
-    about = '<a href="/ueber-uns/">Über uns</a>' if (out / 'ueber-uns' / 'index.html').exists() else ''
+    about = '<a href="/ueber-uns/">Über uns</a><a href="/was-ist-intelligenz-welt/">Was ist Intelligenz Welt</a>' if (out / 'ueber-uns' / 'index.html').exists() else ''
     footer = ('<footer class="iwf"><div class="w"><div class="iwf-top"><div class="iwf-brand">'
         '<a class="iwf-logo" href="/"><img src="/assets/branding/logo.svg" alt="" width="28" height="28"><span>Intelligenz<b>Welt</b></span></a>'
         '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p></div>'

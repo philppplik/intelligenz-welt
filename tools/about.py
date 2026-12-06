@@ -56,7 +56,7 @@ def build(out):
     facts = [(n_art, 'eigene Artikel'), (n_src, 'Quellen in der News-Übersicht'), (n_co + n_mo, 'Portraits (Unternehmen und Modelle)'), ('0', 'Anzeigen und Tracker aktiv')]
     facts_html = ''.join('<div class="ab-fact"><b>%s</b><span>%s</span></div>' % (E(a), E(b)) for a, b in facts)
     title = 'Über uns: Wer wir sind und wie wir arbeiten | Intelligenz Welt'
-    desc = 'Intelligenz Welt ist ein unabhängiges deutschsprachiges KI-Magazin von Philipp Paulik: wie Artikel, News und Portraits entstehen, woher die Quellen kommen und wie wir mit KI und Werbung umgehen.'
+    desc = 'Intelligenz Welt (intelligenz-welt.de), deutschsprachiges KI-Magazin von Philipp Paulik: wie Artikel, News und Portraits entstehen, woher die Quellen kommen und wie wir mit KI und Werbung umgehen.'
     cards = [
      ('KI-News', 'Die Übersicht', 'Überschriften und Kurzteaser aus sechs öffentlichen Quellen, automatisch gesammelt, alle drei Stunden aktualisiert, immer mit Link zum Original.', '/news/', 'Zu den KI-News'),
      ('Modell-Radar', 'Was gerade Beachtung findet', 'Die meistbeachteten Modelle auf Hugging Face mit Likes, Downloads und Aufgabenbereich. Ein Stimmungsbild, kein Leistungsranking.', '/modelle/', 'Zum Modell-Radar'),
@@ -84,7 +84,7 @@ def build(out):
     faq_html = ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q), a) for q, a in FAQ)
     main = '''<main id="main"><div class="ab">
 <section class="ab-hero"><span class="kick">Über Intelligenz Welt</span><h1>Künstliche Intelligenz verständlich einordnen.</h1>
-<p class="ab-lead">Intelligenz Welt ist ein unabhängiges deutschsprachiges KI-Magazin. Wir verfolgen Modelle, Agenten, Sicherheit und die Frage, was das für Arbeit und Gesellschaft bedeutet, und sagen dabei offen, woher unsere Informationen kommen und wo KI beim Schreiben hilft.</p>
+<p class="ab-lead">Intelligenz Welt (intelligenz-welt.de), deutschsprachiges KI-Magazin. Wir verfolgen Modelle, Agenten, Sicherheit und die Frage, was das für Arbeit und Gesellschaft bedeutet, und sagen dabei offen, woher unsere Informationen kommen und wo KI beim Schreiben hilft.</p>
 <div class="ab-cta"><a class="p" href="/artikel/">Artikel lesen</a><a href="/news/">KI-News</a><a href="/transparenz/">So arbeiten wir</a></div>
 <div class="ab-facts">%(facts)s</div></section>
 
