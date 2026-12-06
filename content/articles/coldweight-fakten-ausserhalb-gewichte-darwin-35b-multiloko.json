@@ -1,0 +1,97 @@
+{
+ "slug": "coldweight-fakten-ausserhalb-gewichte-darwin-35b-multiloko",
+ "lang": "de",
+ "section": "tools",
+ "type": "news",
+ "title": "ColdWeight: Wissen aus dem Modell auslagern hebt Darwin-35B von 20 auf 56 Punkte",
+ "dek": "VIDraft lässt ein 35B-Modell Fakten aus einem externen Speicher lesen, statt sie in den Gewichten zu tragen. Auf einem koreanischen MultiLoKo-Ausschnitt steigt der Exact-Match-Wert von 20,0 auf 56,0. Die Pipeline ist proprietär und wird nicht beschrieben.",
+ "published": "2026-12-06T09:00:00+01:00",
+ "modified": "2026-12-06T09:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "coldweight",
+  "vidraft",
+  "retrieval",
+  "darwin",
+  "multiloko",
+  "offene-modelle"
+ ],
+ "key_takeaways": [
+  "ColdWeight hält das Wissen in einem externen, editierbaren Speicher; das Modell soll nur noch schlussfolgern. Es gehört nach Angabe der Autoren zur Familie der Retrieval-Verfahren.",
+  "Darwin-35B steigt auf einem Ausschnitt von MultiLoKo (Entwicklungsdaten, 250 Fragen, koreanischer Teil) von 20,0 auf 56,0 Exact-Match, ohne Änderung der Gewichte.",
+  "Bei HotpotQA mit vorgegebenen Beweissätzen steigt die Genauigkeit von 33,3 auf 74,7. Das ist ein Test mit Idealbedingungen, kein Test des Abrufs.",
+  "Die ColdWeight-Pipeline ist laut VIDraft proprietär und zum Patent angemeldet; nur das Rechenmodell ist offen.",
+  "Alle Zahlen stammen vom Hersteller und aus Entwicklungsdaten, eine unabhängige Wiederholung fehlt."
+ ],
+ "hero": {
+  "alt": "Viele kleine kristalline Glassplitter in Türkis und Eisblau kreisen auf Ringbahnen um einen kompakten leuchtenden orangen Kern, dunkler Hintergrund, ohne Text",
+  "caption": "Wissen im Orbit, das Modell im Zentrum: die Bildidee hinter ColdWeight.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Die Idee: Wissen kalt halten"
+  },
+  {
+   "t": "p",
+   "x": "Ein Sprachmodell soll mit denselben Parametern schlussfolgern und sich Fakten merken. VIDraft nennt das die Gedächtnissteuer. Laut dem Beitrag wird Wissen in den Gewichten veraltet, lässt sich nicht prüfen und nicht gezielt löschen. ColdWeight dreht das um: Die Gewichte bleiben heiß und tragen nur die Fähigkeit zum Schlussfolgern. Das Wissen bleibt kalt in einem externen Speicher und wird erst zur Frage herangezogen. Eine Änderung der Fakten ist dann eine Datenänderung, ohne Neutraining, und eine Antwort kann auf ihre Quelle verweisen."
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren nennen drei Entscheidungen: Wissen und Schlussfolgern trennen, präzise statt massenhaft Evidenz liefern und in der Sprache der Frage abrufen. In ihren Versuchen schlug eine kleine Menge gezielter Evidenz mit Platz zum Nachdenken lange Kontexte aus mehreren Passagen."
+  },
+  {
+   "t": "h2",
+   "x": "Der Versuch"
+  },
+  {
+   "t": "p",
+   "x": "Genutzt wurde Darwin-35B, ein offenes Apache-2.0-Modell mit 34,66 Milliarden Parametern in einer Mixture-of-Experts-Anordnung mit etwa 3 Milliarden aktiven pro Token und 262.144 Token Kontext. Es lief als 4-Bit-GGUF mit llama.cpp auf einer einzelnen NVIDIA-GB10-Maschine mit etwa 41 Token pro Sekunde. Jede Frage wurde zweimal gestellt, einmal ohne Hilfe (Closed-Book) und einmal mit Evidenz, die die Pipeline aus dem Speicher wählt. Dekodiert wurde greedy, bewertet per Exact-Match mit Normalisierung. Der Antwortschlüssel war weder im Speicher noch im Prompt; der Speicher entstand aus unabhängigem, öffentlichem Referenztext."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "MultiLoKo (Entwicklungsdaten, 250 Fragen, koreanischer Teil): Closed-Book 20,0, mit ColdWeight 56,0, also 36 Punkte mehr.",
+    "HotpotQA (150 Fragen, Distractor-Setting) mit vorgegebenen Beweissätzen: alle Fragen 33,3 auf 74,7; Bridge-Fragen (n=122) 27,0 auf 73,0, Vergleichsfragen (n=28) 60,7 auf 82,1.",
+    "Kernvergleich nach Größe, Closed-Book zu Fakten geliefert: Darwin-4B 8,4 zu 66,9, Darwin-35B 33,3 zu 74,7, Darwin-180B 36,0 zu 79,3."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren lesen die Bridge-Fragen als Beleg dafür, dass das Modell nicht nur abschreibt: Die Antwort steht dort in keinem Satz allein, die Genauigkeit stieg um 46 Punkte. Der 35B-Kern gilt ihnen als effizienteste Wahl, weil er 74,7 mit etwa einem Fünftel des Speichers und etwa doppelter Geschwindigkeit des 180B-Kerns erreicht."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Die Messung stammt von VIDraft selbst und nutzt öffentliche Entwicklungsdaten. Der MultiLoKo-Wert gilt nur für den koreanischen Teil mit 250 Fragen. Beim HotpotQA-Test wurden die richtigen Beweissätze vorgegeben; er zeigt, was das Modell mit guter Evidenz leistet, nicht wie gut der Abruf Evidenz findet. Wie der Abruf arbeitet, verrät der Beitrag nicht: Die Pipeline ist proprietäres Eigentum von VIDraft und zum Patent angemeldet. Veröffentlicht sind die Gewichte des Rechenmodells unter Apache 2.0, in voller Genauigkeit und als GGUF."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Stop Baking Facts into Weights: ColdWeight Takes a 35B Model from 20 to 56 Without Training",
+   "publisher": "VIDraft auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/SeaWolf-AI/stop-baking-facts-into-weights-coldweight-takes-a",
+   "accessed": "2026-12-06"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wurde das Modell nachtrainiert?",
+   "a": "Nein. Laut VIDraft bleiben die Gewichte unverändert; nur die mitgelieferte Evidenz ändert sich."
+  },
+  {
+   "q": "Ist die Methode offen?",
+   "a": "Nur das Rechenmodell. Die ColdWeight-Pipeline ist laut VIDraft proprietär und zum Patent angemeldet."
+  },
+  {
+   "q": "Wie belastbar ist der Sprung von 20 auf 56?",
+   "a": "Er stammt vom Hersteller, gilt für 250 koreanische Fragen aus Entwicklungsdaten und wurde nicht unabhängig wiederholt."
+  }
+ ],
+ "related": [
+  "satbench-benchmarks-verbraucht-unabhaengig",
+  "edge0-145b-laptop-lokales-modell"
+ ]
+}

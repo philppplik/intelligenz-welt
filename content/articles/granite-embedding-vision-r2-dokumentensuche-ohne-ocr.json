@@ -1,0 +1,123 @@
+{
+ "slug": "granite-embedding-vision-r2-dokumentensuche-ohne-ocr",
+ "lang": "de",
+ "section": "tools",
+ "type": "news",
+ "title": "Granite Embedding Vision R2: IBM durchsucht Seitenbilder ohne OCR",
+ "dek": "Das 748M-Modell kodiert Seiten als Bild und liefert einen Einzelvektor sowie Mehrfachvektoren. IBM nennt 35,3 Seiten pro Sekunde auf einer H200 und 0,721 nDCG im Mittel von acht Benchmarks. Die Vergleiche stammen von IBM selbst.",
+ "published": "2026-12-06T09:00:00+01:00",
+ "modified": "2026-12-06T09:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "ibm",
+  "granite",
+  "embeddings",
+  "dokumentensuche",
+  "retrieval",
+  "offene-modelle"
+ ],
+ "key_takeaways": [
+  "Granite Embedding Vision R2 sucht direkt in Seitenbildern, ohne OCR-Kette, und steht unter Apache 2.0.",
+  "Ein Durchlauf erzeugt einen 768-dimensionalen Einzelvektor und etwa 600 Mehrfachvektoren mit je 128 Dimensionen pro Seite.",
+  "IBM misst 35,3 Seiten pro Sekunde auf einer H200 und nennt das schneller als alle 20 anderen getesteten Retriever; die Genauigkeit liegt bei 0,721 nDCG.",
+  "Zwei Konkurrenten liegen beim Mittelwert höher oder knapp darunter: pplx-embed-v2-late-0.6b erreicht 0,753 bei 17,4 Seiten pro Sekunde, VultronRetrieverFlash 0,710 bei 17,1.",
+  "Der Mehrfachvektor-Index ist mit etwa 147 KiB pro Seite laut IBM der kleinste unter 14 verglichenen Modellen; der Vergleich ist eine Herstellermessung."
+ ],
+ "hero": {
+  "alt": "Schwebende durchsichtige leere Seiten, auf einer ein einfaches oranges Balkendiagramm, ein Lichtstrahl streift darüber, feines türkises Raster, dunkler Hintergrund, ohne lesbaren Text",
+  "caption": "Ein Lichtstrahl tastet eine Seite ab, ohne sie vorher in Text zu verwandeln.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Seiten als Bilder suchen"
+  },
+  {
+   "t": "p",
+   "x": "Die beste Antwort steckt in PDFs oft in einem Diagramm, einer Tabelle oder einem Scan. Eine Textpipeline aus OCR, Layout-Erkennung, Tabellenextraktion und Chunking macht aus dem Diagramm nur noch seine Bildunterschrift. IBM setzt mit Granite Embedding Vision R2 stattdessen auf das Seitenbild selbst. Ein einzelnes Modell mit 748 Millionen Parametern liefert dafür zwei Darstellungen in einem Durchlauf: einen Einzelvektor für schnelle, billige Suche und Mehrfachvektoren für feineren Abgleich. Die Lizenz ist Apache 2.0."
+  },
+  {
+   "t": "h2",
+   "x": "Drei Suchvarianten"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Mehrfachvektor-Suche: Etwa 600 kleine Vektoren pro Seite, bewertet mit MaxSim; Vektordatenbanken wie Milvus 3.0, Qdrant und Weaviate speichern Listen von Vektoren laut IBM nativ.",
+    "Einzelvektor-Suche: Ein 768-dimensionaler Vektor pro Seite funktioniert in jeder Vektordatenbank und braucht 1,5 KiB pro Seite.",
+    "Hybridsuche: Der Einzelvektor liefert eine Kandidatenliste, die gespeicherten Mehrfachvektoren sortieren sie neu. Das ist laut IBM der Standard und liegt im Mittel innerhalb von 0,001 an der vollständigen Mehrfachvektor-Suche."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Geschwindigkeit und Genauigkeit laut IBM"
+  },
+  {
+   "t": "p",
+   "x": "IBM verglich zwei Köpfe des Modells mit 20 neueren Retrievern unter 9 Milliarden Parametern im selben Test-Gerüst. Der Durchsatz wurde auf einer NVIDIA H200 in bf16 gemessen, inklusive Bildvorverarbeitung, mit ViDoRe v1 und v2. Der Wert von 35,3 Seiten pro Sekunde entstand mit Batchgröße 32 und FlashAttention-2. Die Genauigkeit ist das ungewichtete Mittel von acht Benchmarks: nDCG@10 für ViDoRe v3 und nDCG@5 für die übrigen sieben."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Durchsatz: 35,3 Seiten pro Sekunde bei 0,721 nDCG im Mittel. Laut IBM kodiert jedes Modell mit höherem Wert langsamer.",
+    "Nächste Konkurrenten: pplx-embed-v2-late-0.6b mit 0,753 bei 17,4 Seiten pro Sekunde, VultronRetrieverFlash mit 0,710 bei 17,1. Granite ist etwa doppelt so schnell wie beide.",
+    "Indexgröße: Etwa 147 KiB pro Seite, 2,5-mal kleiner als bei pplx-embed-v2-late-0.6b und 4,8-mal kleiner als bei VultronRetrieverFlash. Das sind nur die gespeicherten Vektoren, ohne Indexstrukturen, Metadaten und Seitenbilder.",
+    "Eine Million Seiten: etwa acht Stunden Kodierung auf einer einzelnen H100, ohne PDF-Rendering und Indexaufbau. IBM beschreibt das als Hochrechnung aus Messwerten, nicht als Lauf über eine Million Seiten.",
+    "Platz in der Gruppe: Granite liegt in der Durchschnitts-nDCG der Modelle unter 1 Milliarde Parametern an zweiter Stelle."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Für die Geschwindigkeit nennt IBM drei Gründe: Der Bildturm liest höchstens 2.880 Patches pro Seite im eigenen Seitenverhältnis, ein Window-Q-Former reduziert die visuellen Token um das Vierfache auf etwa 600 pro Seite, und der Textencoder ist ein 110-Millionen-Parameter-Kern auf ModernBERT-Basis."
+  },
+  {
+   "t": "h2",
+   "x": "Index kleiner machen"
+  },
+  {
+   "t": "p",
+   "x": "Token Pooling auf 128 Vektoren pro Seite verkleinert den Index laut IBM um 78 Prozent und erhält 98,8 Prozent der Qualität; bei 32 Vektoren sind es 94 Prozent weniger Größe und 96,1 Prozent Qualität. Das Modell wurde auf diese Kompression trainiert."
+  },
+  {
+   "t": "h2",
+   "x": "Training und Grenzen"
+  },
+  {
+   "t": "p",
+   "x": "Das Training läuft in drei Stufen: Das Textmodell lernt, Seitenbilder zu lesen, dann entstehen stärkere Lehrer-Retriever, und schließlich werden deren Rankings in beide Köpfe destilliert. Das veröffentlichte Modell erreicht 94 Prozent der Punktzahl des Lehrers (0,769) mit weniger als einem Fünftel seiner Parameter. Laut IBM wurden keine Datensätze mit Nur-Nichtkommerziell-Einschränkung genutzt."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Alle Messungen stammen von IBM. Die Vergleichsmodelle wurden im selben Gerüst getestet, aber vom Hersteller. Die Übung mit Sprachen und Scans an vier synthetischen Dokumenten nennt IBM selbst einen kleinen Plausibilitätstest, keinen Beleg für Robustheit. Für reine Textsammlungen empfiehlt IBM das kleinere Modell granite-embedding-311m-multilingual-r2. Zum Ausprobieren braucht man sentence-transformers ab Version 6."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Granite Embedding Vision R2: Fast, Flexible Visual Document Search",
+   "publisher": "IBM Granite auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/ibm-granite/granite-embedding-748m-vision-r2",
+   "accessed": "2026-12-06"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Braucht das Modell OCR?",
+   "a": "Nein. Es kodiert das Seitenbild direkt."
+  },
+  {
+   "q": "Wie groß ist der Index?",
+   "a": "Etwa 147 KiB pro Seite mit Mehrfachvektoren und 1,5 KiB pro Seite mit dem Einzelvektor, jeweils ohne Datenbank-Overhead."
+  },
+  {
+   "q": "Für welche Sammlungen eignet es sich nicht?",
+   "a": "Für reine Textsammlungen empfiehlt IBM das kleinere Modell granite-embedding-311m-multilingual-r2."
+  }
+ ],
+ "related": [
+  "llama-cpp-1-0-stabile-api-semantische-versionen",
+  "edge0-145b-laptop-lokales-modell"
+ ]
+}

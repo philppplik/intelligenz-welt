@@ -1,0 +1,123 @@
+{
+ "slug": "forge-v2-minimax-m4-agentisches-rl-clustermassstab",
+ "lang": "de",
+ "section": "news",
+ "type": "news",
+ "title": "Forge V2.0: MiniMax zeigt die RL-Infrastruktur hinter M4 im 10.000-Beschleuniger-Maßstab",
+ "dek": "MiniMax beschreibt, wie das Team agentisches Reinforcement Learning auf 3 Billionen Parameter und 1 Million Token Kontext skaliert hat: mit vorausschauender Planung, Experten-Wechsel und Fehlertoleranz. Alle Zahlen stammen vom Hersteller.",
+ "published": "2026-12-06T09:00:00+01:00",
+ "modified": "2026-12-06T09:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "minimax",
+  "forge",
+  "reinforcement-learning",
+  "agenten",
+  "infrastruktur",
+  "mopd"
+ ],
+ "key_takeaways": [
+  "Forge V2.0 ist das RL-System hinter MiniMax M4 und läuft laut MiniMax mit 3 Billionen Parametern, 1 Million Token Kontext und einem Cluster aus 10.000 Beschleunigern.",
+  "Eine vorausschauende Planung stellt Prefill- und Decode-Instanzen um, bevor die Last kippt. Das steigert den Rollout-Durchsatz laut MiniMax um 51 Prozent gegenüber einem festen Split und um 13 Prozent gegenüber reaktivem Wechsel.",
+  "Bei der Destillation von Experten werden Gewichtsunterschiede komprimiert gespeichert; sie belegen 1 bis 10 Prozent eines Checkpoints, der Wechsel dauert laut MiniMax unter 10 Sekunden.",
+  "Für Training und Rollout strebt MiniMax bitgenau gleiche Ergebnisse an. Der Effizienzwert im Vergleich zu unausgerichtetem Betrieb liegt laut Tabelle bei 95,64 Prozent Ende-zu-Ende.",
+  "Es handelt sich um einen Selbstbericht ohne unabhängige Messung; die Vergleichsbasen sind jeweils die eigenen früheren Konfigurationen."
+ ],
+ "hero": {
+  "alt": "Ein großes Gitter aus leuchtenden quadratischen Rechenknoten, verbunden durch türkise Linien, einige Knoten orange hervorgehoben, dunkler Hintergrund, ohne Text",
+  "caption": "Tausende Beschleuniger, die zwischen Rollout und Training wechseln: die Grundidee von Forge V2.0.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Was MiniMax veröffentlicht hat"
+  },
+  {
+   "t": "p",
+   "x": "MiniMax hat im Hugging-Face-Blog beschrieben, mit welchem System das Unternehmen sein Modell M4 per Reinforcement Learning (RL) nachtrainiert. Forge V2.0 baut auf dem ersten Forge auf, das nach MiniMax noch klären sollte, ob sich beliebige Agenten überhaupt trainieren lassen. Die zweite Version zielt auf Stabilität, Durchsatz und Flexibilität bei 3 Billionen Parametern, 1 Million Token Kontext und 10.000 Beschleunigern. Während der M4-Entwicklung liefen laut MiniMax täglich Dutzende Expert-RL- und MOPD-Läufe parallel auf diesem Cluster. MOPD steht für Multi-Teacher On-Policy Distillation."
+  },
+  {
+   "t": "p",
+   "x": "MiniMax schreibt außerdem, M4 setze neue Bestwerte unter den Open-Weight-Modellen bei Coding, langen Agentenaufgaben und multimodalem Schlussfolgern. Das ist eine Aussage des Herstellers, die dieser Beitrag nicht prüft; er behandelt nur die Systemseite."
+  },
+  {
+   "t": "h2",
+   "x": "Vorausschauende Planung statt Reaktion"
+  },
+  {
+   "t": "p",
+   "x": "Die Last auf den Inferenzknoten schwankt in jeder RL-Iteration stark. Neue Gewichte machen die KV-Caches ungültig, mitten in der Iteration verschiebt sich das ideale Verhältnis von Prefill zu Decode, und am Ende bremsen einzelne langsame Verläufe. MiniMax argumentiert, ein RL-Rollout sei ein geschlossenes System, bei dem die Gesamtlast bekannt ist. Deshalb sagt ein Prädiktor die Dauer von Werkzeugaufrufen und die Länge der Ausgaben voraus und meldet seine Prognosen im Produktivbetrieb alle 5 Sekunden an den Scheduler."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Der Wechsel zwischen Prefill- und Decode-Rolle dauert bei M4 laut MiniMax 5 bis 10 Sekunden.",
+    "Der effektive Rollout-Durchsatz steigt um 51 Prozent gegenüber einem festen Split und um 13 Prozent gegenüber verzögertem, reaktivem Wechsel.",
+    "Eine Fast-MegaEngine für langsame Nachzügler erreicht bei einer Akzeptanzlänge von 5 mehr als 835 Token pro Sekunde für eine einzelne Anfrage und 4.550 Token pro Sekunde bei 32 parallelen Anfragen.",
+    "Auf produktiven Agenten-Workloads kürzt das die Inferenzzeit der langen Nachzügler um etwa 60 Prozent und beschleunigt den Rollout insgesamt um das 1,2- bis 1,3-Fache."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Experten wechseln, ohne Checkpoints neu zu laden"
+  },
+  {
+   "t": "p",
+   "x": "Ein M4-MOPD-Lauf kann nach MiniMax über 40 fachspezifische Expertenmodelle gleichzeitig nutzen, um Verläufe des Schülermodells zu bewerten. Jedem Experten eine eigene Instanz zu geben, würde die meisten leer laufen lassen. Die Experten teilen sich deshalb einen Instanzpool. Weil sie alle von einem gemeinsamen Basis-Checkpoint abstammen, sind die Unterschiede klein und dünn besetzt. MiniMax speichert sie komprimiert vorab: Die Deltas brauchen 1 bis 10 Prozent eines vollständigen Checkpoints, und der Expertenwechsel am 3-Billionen-Modell dauert unter 10 Sekunden."
+  },
+  {
+   "t": "p",
+   "x": "Die 28 Experten aus dem Technikbericht bilden nach MiniMax den finalen Bestand; zuvor wurden deutlich mehr Spezialisten trainiert, ersetzt und zusammengeführt. Bei der Destillation werden über 97 Prozent der erzeugten Token zu wirksamen Gradienten-Updates. Bei einer gestuften Verlängerung des Kontexts schließt schon die Stufe mit kurzen Präfixen über 80 Prozent der Lücke zum Experten, mit 10 bis 15 Prozent der Beschleunigerstunden eines Trainings über die volle Länge (gemessen auf DeepSWE v1.1, ProgramBench und AutomationBench)."
+  },
+  {
+   "t": "h2",
+   "x": "Gleiche Zahlen in Training und Rollout"
+  },
+  {
+   "t": "p",
+   "x": "MiniMax will, dass Vorwärtsdurchläufe in Training und Rollout bitgenau übereinstimmen, damit sich keine Phantom-Fehler einschleichen. Der Preis dafür wird in einer Tabelle als Effizienzverhältnis ausgerichtet zu unausgerichtet beziffert: 87,50 Prozent im Training, 97,25 Prozent beim Rollout und 95,64 Prozent Ende-zu-Ende. Für lange Mehrrunden-Verläufe führt MiniMax außerdem Tree-MSA ein, das Verzweigungen eines Verlaufs in einen Präfixbaum verschmilzt; im späten Training auf AutomationBench läuft ein Trainingsschritt bis zu 1,77-mal schneller. Eine rollout-getriebene Lastverteilung für Experten bringt laut MiniMax rund 15 Prozent Trainingseffizienz, 18 Prozent mehr Decode-Durchsatz und 6 Prozent mehr Prefill-Durchsatz in kleinen EP-Konfigurationen."
+  },
+  {
+   "t": "h2",
+   "x": "Fehlertoleranz und AFlow"
+  },
+  {
+   "t": "p",
+   "x": "Bei Dutzenden parallelen Jobs sind Ausfälle Alltag. Asynchrone Snapshots begrenzen den Trainingsverlust auf eine Iteration. Eine abgestürzte Inferenzinstanz läuft laut MiniMax in etwa 7 Sekunden wieder, weil ein Hilfsdienst die Gewichte im Beschleunigerspeicher hält; die komplette Wiederherstellung dauert unter einer Minute. Die Agentenlogik hat MiniMax in ein eigenes Framework namens AFlow ausgelagert. Es trainierte Harnesses wie Claude Code, Codex, OpenCode und MiniMax Code und lief mit über 40 Kombinationen aus Harness und Aufgabe sowie Millionen Sandboxes im täglichen Betrieb."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Alle Werte stammen aus dem Blogbeitrag von MiniMax. Die Vergleichsbasen sind eigene frühere Konfigurationen, nicht andere Systeme. Eine unabhängige Messung oder der zugehörige Code wurden nicht geprüft. Der Beitrag nennt außerdem eine Reihe weiterer Verfahren, etwa FP4-Training und Optimierer-Einstellungen, die hier nicht behandelt werden."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4",
+   "publisher": "MiniMax auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/MiniMaxAI/forge-v2",
+   "accessed": "2026-12-06"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist Forge?",
+   "a": "Das RL-System, mit dem MiniMax Agenten und das Modell M4 per Reinforcement Learning nachtrainiert. Version 2.0 zielt laut MiniMax auf 3 Billionen Parameter und 10.000 Beschleuniger."
+  },
+  {
+   "q": "Was bedeutet MOPD?",
+   "a": "Multi-Teacher On-Policy Distillation: Ein Schülermodell erzeugt Verläufe, mehrere Fachexperten bewerten sie, und das Schülermodell lernt daraus."
+  },
+  {
+   "q": "Sind die Zahlen unabhängig geprüft?",
+   "a": "Nein. Sie stammen aus dem Beitrag von MiniMax und vergleichen jeweils mit eigenen früheren Konfigurationen."
+  }
+ ],
+ "related": [
+  "cognition-swe-2-1-rl-kimi-k3",
+  "microsoft-rocket-rl-mai-base-2",
+  "rl-nachtraining-diffusion-steering-vektoren"
+ ]
+}

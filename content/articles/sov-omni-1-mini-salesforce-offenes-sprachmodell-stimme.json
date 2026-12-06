@@ -1,0 +1,123 @@
+{
+ "slug": "sov-omni-1-mini-salesforce-offenes-sprachmodell-stimme",
+ "lang": "de",
+ "section": "modelle",
+ "type": "news",
+ "title": "SOV-Omni-1-Mini: Salesforce veröffentlicht ein offenes Sprachmodell für Voice-Agenten",
+ "dek": "Das Modell hört Sprache direkt, verbindet einen Whisper-Encoder mit Gemma 4 31B und steht unter Apache 2.0. Die Platzierungen auf Sprach-Leaderboards stammen aus der Ankündigung des Herstellers und gelten für den 3. Dezember 2026.",
+ "published": "2026-12-06T09:00:00+01:00",
+ "modified": "2026-12-06T09:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "salesforce",
+  "sprachmodell",
+  "voice-agenten",
+  "offene-modelle",
+  "gemma",
+  "benchmarks"
+ ],
+ "key_takeaways": [
+  "SOV-Omni-1-Mini ist ein Open-Weight-Modell unter Apache 2.0, das Sprache ohne Transkript verarbeitet und Antworten oder Werkzeugaufrufe als Text ausgibt.",
+  "Es kombiniert einen Whisper-large-v3-turbo-Encoder mit Gemma 4 31B und hat insgesamt 31,4 Milliarden Parameter; trainiert wurden nur rund 54 Millionen davon.",
+  "Laut Salesforce liegt es unter offenen Modellen auf Platz 1 bei τ-Voice 2.0, Audio MultiChallenge und VoiceBench sowie auf Platz 2 bei Big Bench Audio, Stand 3. Dezember 2026.",
+  "Die Gewichte brauchen in BF16 62,8 GB und passen auf eine einzelne 80-GB-GPU wie H100 oder H200.",
+  "Das Modell unterstützt bisher nur Englisch; die Rangangaben stammen vom Hersteller."
+ ],
+ "hero": {
+  "alt": "Konzentrische transparente Schallwellen in Türkis fließen von links auf eine kleine leuchtende Kugel zu, einzelne orange Akzente, dunkler Hintergrund, ohne Text",
+  "caption": "Sprache, die ohne Umweg über ein Transkript im Modell ankommt.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Ein Modell, das zuhört"
+  },
+  {
+   "t": "p",
+   "x": "Salesforce hat SOV-Omni-1-Mini vorgestellt, ein offenes Modell (Apache 2.0) für Sprachverstehen und Schlussfolgern. Es soll verstehen, was Menschen sagen, darüber nachdenken und in Echtzeit handeln. Die Ankündigung nennt zwei Einsatzarten: Sprache zu Aktion, etwa einen CRM-Eintrag per Sprachbefehl ändern, und Sprache zu Sprache, bei dem ein Text-to-Speech-Modell der eigenen Wahl die Antworten spricht. Für ein lauffähiges Voice-Agent-Gerüst liefert Salesforce eine erste Harness mit."
+  },
+  {
+   "t": "p",
+   "x": "Der Unterschied zu einer Kaskade aus Spracherkennung, Sprachmodell und Sprachausgabe liegt im Eingang: Laut Modellkarte hört das Modell Sprache direkt als kontinuierliche Audio-Embeddings, ohne Transkript dazwischen. Aus Sicht von Salesforce geht bei der Übergabe zwischen getrennten Modellen sonst Information verloren."
+  },
+  {
+   "t": "h2",
+   "x": "Technische Eckdaten"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Aufbau: Whisper-large-v3-turbo-Encoder mit LoRA, 8-faches Frame-Stacking, SwiGLU-Projektor und Gemma 4 31B als Sprachmodell.",
+    "Größe: 31,4 Milliarden Parameter inklusive Encoder und Projektor. Trainiert wurden nur etwa 54 Millionen Parameter der Audio-Schnittstelle, das Sprachmodell blieb eingefroren, damit sein Textverhalten erhalten bleibt.",
+    "Hardware: In BF16 belegen die Gewichte 62,8 GB; eine einzelne 80-GB-H100 oder H200 reicht.",
+    "Kontext: 32.000 Token. Ein einzelner Nutzerbeitrag kann laut Karte etwa 87 Minuten Audio umfassen, abzüglich Systemprompt, Werkzeugen, Verlauf und Antwort.",
+    "Sprache: bisher nur Englisch. Die Audio-Schnittstelle wurde auf akzentuiertem Englisch abgestimmt.",
+    "Optional: Ein Reasoning-Router entscheidet pro Gesprächsrunde, ob das Modell nachdenkt. Inferenz läuft mit vLLM oder Hugging Face Transformers."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Die Benchmark-Angaben"
+  },
+  {
+   "t": "p",
+   "x": "Salesforce schreibt, das Modell sei unter den offenen Modellen die Nummer 1 auf τ-Voice 2.0 und Audio MultiChallenge (beide Artificial Analysis beziehungsweise Scale) sowie auf VoiceBench und die Nummer 2 auf Big Bench Audio. Aufnahme und Platzierungen gelten für den 3. Dezember 2026."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Audio MultiChallenge: 59,69 Prozent bestandene Konversationen, Platz 1 unter offenen Modellen und Platz 5 insgesamt auf der Rangliste mit Textausgabe.",
+    "Big Bench Audio: 97,0 Prozent, Platz 2 unter offenen Modellen und Platz 11 insgesamt. Salesforce nennt als Vergleich GPT-Live-1 (Astra, medium) mit 90,1 Prozent und GPT-Realtime-2.1 (High) mit 95,8 Prozent.",
+    "τ-Voice 2.0: 44,9 Prozent gelöste Szenarien in simulierten Kundendienstgesprächen, Platz 1 unter offenen Modellen und Platz 12 insgesamt.",
+    "VoiceBench: 90,60 Punkte, Platz 1 unter offenen Modellen."
+   ]
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Alle Rangangaben stammen aus dem Blogbeitrag von Salesforce und beziehen sich auf den Stand vom 3. Dezember 2026. Die Modellkarte führt für τ-Voice zusätzlich 72,9 Prozent (Pass^1) auf der Sierra-Rangliste auf. Das ist eine andere Messung als die 44,9 Prozent auf τ-Voice 2.0 von Artificial Analysis; beide Zahlen sind nicht direkt vergleichbar. Bei Big Bench Audio nennt die Modellkarte außerdem Platz 1 unter den offenen Modellen aus den USA, der Blogbeitrag Platz 2 unter allen offenen Modellen. Eigene Messungen haben wir nicht vorgenommen."
+  },
+  {
+   "t": "h2",
+   "x": "Training für den Kundendienst"
+  },
+  {
+   "t": "p",
+   "x": "Trainiert wurde laut Modellkarte in simulierten Kundendienst-Umgebungen mit eigenen Regeln, Werkzeugen und Datenbanken, damit das Modell mehrstufige Anliegen über ein ganzes Gespräch korrekt abarbeitet. Gesprochene Kennungen wie E-Mail-Adressen, Konto-Nummern und Namen samt Korrekturen sollen zuverlässig ankommen. Entwickler können das Modell auf eigener Infrastruktur betreiben und behalten so die Kontrolle über Audiodaten und Agentenverhalten."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Welcome Salesforce SOV-Omni-1-Mini: An Open-Weight Speech Understanding & Reasoning Model",
+   "publisher": "Salesforce auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini",
+   "accessed": "2026-12-06"
+  },
+  {
+   "title": "SOV-Omni-1-Mini (Modellkarte)",
+   "publisher": "Salesforce auf Hugging Face",
+   "url": "https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini",
+   "accessed": "2026-12-06"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist SOV-Omni-1-Mini?",
+   "a": "Ein offenes Modell von Salesforce unter Apache 2.0, das gesprochene Eingaben direkt verarbeitet und Text oder Werkzeugaufrufe ausgibt."
+  },
+  {
+   "q": "Welche Hardware braucht man?",
+   "a": "Laut Modellkarte reicht eine einzelne 80-GB-GPU wie H100 oder H200; die Gewichte belegen in BF16 62,8 GB."
+  },
+  {
+   "q": "Versteht es Deutsch?",
+   "a": "Nach der Modellkarte bisher nur Englisch."
+  }
+ ],
+ "related": [
+  "gpt-6-2-astra-sol-openai-effizienz-update",
+  "tencent-hy4-flash-12b-aktiv-bueromodell"
+ ]
+}

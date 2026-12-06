@@ -1,0 +1,118 @@
+{
+ "slug": "microduck-hindernisvermeidung-sim2real-isaac-lab-newton",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "title": "Hindernisse umgehen mit Microduck: NVIDIAs Anleitung von Isaac Lab bis zum echten Roboter",
+ "dek": "Eine NVIDIA-Anleitung vom 24. November 2026 zeigt, wie ein kleiner Laufroboter mit Entfernungssensor lernt, Hindernissen auszuweichen, ohne dass seine Lauf-Policy neu trainiert wird. Der Beitrag fasst die Schritte vom Simulationstraining bis zum Test auf der Hardware zusammen.",
+ "published": "2026-12-06T09:00:00+01:00",
+ "modified": "2026-12-06T09:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "nvidia",
+  "isaac-lab",
+  "robotik",
+  "sim2real",
+  "reinforcement-learning",
+  "anleitung"
+ ],
+ "key_takeaways": [
+  "Die Anleitung trainiert einen eigenen Ausweich-Controller und lässt die Gewichte der vorhandenen Lauf-Policy eingefroren.",
+  "Als Sensor dient ein simulierter Time-of-Flight-Sensor mit 8x8-Raster, 15 Hz, 45 Grad Sichtfeld und 0,12 bis 4 m Reichweite.",
+  "Trainiert wird mit PPO über 16.384 parallele Umgebungen und 1.500 Iterationen; auf einem DGX Spark ging es laut Autoren mit 4.096 Umgebungen in etwa 6 Stunden.",
+  "Der Export liefert TorchScript und ONNX; ein Trockenlauf streamt Sensordaten, ohne Bewegungskommandos zu senden.",
+  "Der Beitrag ist ein Tutorial, kein Benchmark: Er nennt keine Erfolgsquoten für den echten Roboter."
+ ],
+ "hero": {
+  "alt": "Von oben gesehener dunkler Rasterboden mit einem kleinen leuchtenden Punktraster, türkisen Drahtgitter-Hindernissen und einer geschwungenen orangen Linie dazwischen, ohne Text",
+  "caption": "Ein Raster aus Messpunkten und ein Pfad zwischen Hindernissen.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Das Problem"
+  },
+  {
+   "t": "p",
+   "x": "Eine Lauf-Policy hält einen Roboter im Gleichgewicht, sagt ihm aber nicht, wie er um ein Hindernis herumsteuert. Die NVIDIA-Anleitung für den Laufroboter Microduck löst das mit zwei Schichten. Sie nutzt die Lauf-Policy aus dem ersten Tutorial und friert ihre Gewichte ein. Darüber trainiert sie einen separaten Ausweich-Controller auf Basis von Time-of-Flight-Sensorik (ToF). Wer mit dem Gamepad eine Richtung vorgibt, bekommt vom Controller ein angepasstes Kommando, das an die Lauf-Policy weitergeht."
+  },
+  {
+   "t": "h2",
+   "x": "Aufbau in vier Schritten"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "Umgebung: Isaac Lab, ein quelloffenes Framework zum Training von Policies in Tausenden GPU-parallelen Simulationen, liefert die Lernumgebung. Newton simuliert die Physik und die Tiefenmessung des Sensors.",
+    "Hindernisparcours: Einfache Primitive und OpenUSD-Assets aus SimReady Central auf Hugging Face bilden den Parcours. Bei jedem Reset werden Layout, Requisiten, Platzierung und Rotation neu gewürfelt.",
+    "Training: Die Navigations-Policy passt Vorwärts-, Seitwärts- und Drehkommandos mit 50 Hz an. Belohnt werden Fortschritt zum Ziel, sichere Ankunft und Bewegung um Hindernisse; bestraft werden schnelle Annäherung, abrupte Kommandowechsel, Kollisionen und Stürze.",
+    "Export und Test: Die Policy wird als TorchScript und ONNX exportiert und zuerst in einem Trockenlauf geprüft."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Der simulierte Sensor"
+  },
+  {
+   "t": "p",
+   "x": "Der Sensor ist dem VL53L5CX nachempfunden. Er misst Entfernungen auf einem 8x8-Raster mit 15 Hz, hat in der Simulation ein Sichtfeld von 45 Grad und eine Reichweite von 0,12 bis 4 m. Echte Aufnahmen bestimmten Einbauort und Bodenmesswerte in der Simulation. Beim Training kommen Rauschen, Verzögerungen und fehlende Messwerte hinzu, auch am Rand des Rasters, damit die Policy mit unvollkommenen Daten zurechtkommt."
+  },
+  {
+   "t": "p",
+   "x": "Der Akteur sieht den ToF-Verlauf sowie Körper- und Reglerzustand, die auch am echten Roboter verfügbar sind. Der Kritiker bekommt zusätzliche Simulationszustände, wird für den Einsatz aber nicht benötigt."
+  },
+  {
+   "t": "h2",
+   "x": "Training und Rechenbedarf"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Standard: PPO über 16.384 parallele Umgebungen für 1.500 Iterationen. Die Zahl der Umgebungen ist konfigurierbar und kein Mindestbedarf; weniger Umgebungen können mehr Iterationen und längere Trainingszeit bedeuten.",
+    "Kleinere Variante: Auf einem NVIDIA DGX Spark trainierten die Autoren in etwa 6 Stunden mit 4.096 Umgebungen und 3.000 PPO-Updates.",
+    "Voraussetzungen für die Simulation: ein Linux-System mit kompatibler NVIDIA-GPU und Treiber, Git mit Git LFS und der Paketmanager uv."
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Zum echten Roboter"
+  },
+  {
+   "t": "p",
+   "x": "Die Deployment-Werkzeuge laufen auf einem Laptop und senden angepasste Gamepad-Kommandos an die Lauf-Policy auf dem Roboter. Dafür muss dieselbe Lauf-Policy genutzt werden wie im Navigationstraining. Der Trockenlauf kopiert Hilfsprogramme und streamt Sensordaten, sendet aber keine Bewegungskommandos. Er sollte mit aufrecht stehendem, ruhigem Roboter laufen."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Der Beitrag ist eine Schritt-für-Schritt-Anleitung. Er nennt keine Erfolgsquoten oder Messwerte für den Einsatz auf echter Hardware, deshalb lässt sich aus ihm keine Aussage über die Zuverlässigkeit des Ausweichens ableiten. Befehle und Pfade stehen im Original; wir haben sie nicht ausgeführt."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microduck Obstacle Avoidance: A Sim2Real Workflow with Isaac Lab and Newton",
+   "publisher": "NVIDIA auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/nvidia/microduck-obstacle-avoidance",
+   "accessed": "2026-12-06"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Muss die Lauf-Policy neu trainiert werden?",
+   "a": "Nein. Ihre Gewichte bleiben eingefroren, nur der Ausweich-Controller wird trainiert."
+  },
+  {
+   "q": "Wie viele Umgebungen braucht das Training?",
+   "a": "Das Beispiel nutzt 16.384. Die Zahl ist laut Anleitung konfigurierbar; auf einem DGX Spark liefen 4.096 Umgebungen in etwa 6 Stunden."
+  },
+  {
+   "q": "Gibt es Messwerte vom echten Roboter?",
+   "a": "Der Beitrag nennt keine. Er beschreibt den Ablauf bis zum Test auf der Hardware."
+  }
+ ],
+ "related": [
+  "google-antigravity-robotik-plugin-hydrogen",
+  "microsoft-rocket-rl-mai-base-2"
+ ]
+}
