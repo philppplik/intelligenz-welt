@@ -169,7 +169,7 @@ def words(a):
     return len(re.sub(r'<[^>]+>|[*\[\]()]', ' ', txt).split())
 
 def ld_script(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-ORG = {'@type': 'NewsMediaOrganization', '@id': BASE + '/#org', 'name': 'Intelligenz Welt', 'url': BASE + '/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/branding/logo-512.png', 'width': 512, 'height': 512}, 'founder': {'@id': PID}}
+ORG = {'@type': 'NewsMediaOrganization', '@id': BASE + '/#org', 'name': 'Intelligenz Welt', 'url': BASE + '/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/branding/logo-512.png', 'width': 512, 'height': 512}, 'founder': {'@id': PID}, 'description': 'Unabhängiges deutschsprachiges KI-Magazin von Philipp Paulik: KI- und LLM-News, Live-Radar trendender Open-Source-Modelle und Artikel zu Agenten, Modellen und Strategie.', 'alternateName': ['Intelligenz-Welt', 'IW'], 'sameAs': [BASE + '/redakteur/philipp-paulik/', 'https://github.com/philppplik', 'https://x.com/philppplik']}
 
 def template(out):
     t = open(os.path.join(out, 'impressum', 'index.html'), encoding='utf-8').read()
@@ -221,6 +221,8 @@ def article_page(a, arts, head, foot):
     rel = [x for x in arts if x['slug'] in a.get('related', [])] or [x for x in arts if x['slug'] != s][:4]
     faq = ('<h2>Häufige Fragen</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q['q']), inline(q['a'])) for q in a['faq'])) if a.get('faq') else ''
     src = ''.join('<li id="q%d"><a href="%s" rel="noopener" target="_blank">%s</a> (%s%s)@@BK%d@@</li>' % (i + 1, E(x['url']), E(x['title']), E(x['publisher']), (', abgerufen %s' % E(x['accessed'])) if x.get('accessed') else '', i + 1) for i, x in enumerate(a['sources']))
+    xr = a.get('external_reading')
+    xr = ('<p class="note xr-ext">Weiterlesen (extern): <a href="%s" rel="noopener" target="_blank">%s</a> \u2013 %s</p>' % (E(xr['url']), E(xr['label']), E(xr['note']))) if xr else ''
     more = ('<h2>Weitere Artikel</h2><ul class="more">' + ''.join('<li><a href="/artikel/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel) + '</ul>') if rel else ''
     mins = max(2, round(words(a) / 200))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(a['_mod']))) if a['_mod'] != a['_pub'] else ''
@@ -234,9 +236,9 @@ def article_page(a, arts, head, foot):
     body = ('<article class="art ed"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Intelligenz Welt</a> / <a href="/thema/%s/">%s</a></nav>'
             '<span class="tag">%s</span><h1>%s</h1><p class="byline">Von <a rel="author" href="%s">Philipp Paulik</a>, Redaktion Intelligenz Welt · mit KI-Unterstützung erstellt, redaktionell verantwortet (<a href="/transparenz/">so arbeiten wir</a>) · <time datetime="%s">%s</time>%s · %d Min. Lesezeit</p>'
             '<figure><img src="%s"%s width="1600" height="900" alt="%s" fetchpriority="high" decoding="async"><figcaption>%s</figcaption></figure>'
-            '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s<h2>Quellen</h2><ol class="src">%s</ol>%s%s<p class="note">%s</p></article>') % (
+            '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s<h2>Quellen</h2><ol class="src">%s</ol>%s%s%s<p class="note">%s</p></article>') % (
         a['section'], SECTIONS[a['section']], E(SECTIONS[a['section']]), E(a['title']), AUTHOR_URL, a['published'], de_date(a['_pub']), modtxt, mins,
-        img_rel, srcset, E(h['alt']), E(h['caption']) + (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''), facts, body_html(a), method, faq, src, more, share_block(url, a['title'], 'iw'), disclosure(h))
+        img_rel, srcset, E(h['alt']), E(h['caption']) + (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''), facts, body_html(a), method, faq, src, xr, more, share_block(url, a['title'], 'iw'), disclosure(h))
     if a.get('sponsored'):
         sp = a['sponsored']
         body = body.replace(' Min. Lesezeit</p>', ' Min. Lesezeit</p><aside class="adnote" role="note"><strong>%s</strong> <span>%s</span> <a href="/werbung/">Mehr zur Kennzeichnung</a></aside>' % (E(sp['label']), E(sp['text'])), 1)

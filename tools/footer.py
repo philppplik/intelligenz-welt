@@ -35,7 +35,7 @@ def main(out):
         '<a class="iwf-logo" href="/"><img src="/assets/branding/logo.svg" alt="" width="28" height="28"><span>Intelligenz<b>Welt</b></span></a>'
         '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p></div>'
         '<div class="iwf-cols">'
-        '<div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a>%s%s<a href="/berichte/">Tagesausgabe (PDF)</a><a href="/feed.xml">RSS-Feed</a>@@PORT@@</div>'
+        '<div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a>%s%s<a href="/berichte/">Tagesausgabe (PDF)</a><a href="/feed.xml">RSS-Feed</a><a href="https://www.aibeat.dev/news/intelligenz-welt-ai-news-and-model-radar" target="_blank" rel="noopener">Empfohlen: AIBeat</a>@@PORT@@</div>'
         '<div><h4>Redaktion</h4>%s<a href="/redaktion/">Redaktion</a><a href="/transparenz/">KI-Transparenz</a><a href="/korrekturen/">Korrekturen</a><a href="/quellen/">Quellen</a></div>'
         '<div><h4>Rechtliches</h4><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/cookies/">Cookies &amp; Einstellungen</a>'
         '<button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>'

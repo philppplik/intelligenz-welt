@@ -1,97 +1,102 @@
 {
-  "slug": "pydantic-pax-terminal-coding-agent-plugins",
-  "lang": "de",
-  "section": "praxis",
-  "type": "explainer",
-  "title": "Pax: Pydantics Coding-Agent fürs Terminal, bei dem alles ein Plugin ist",
-  "dek": "Das Team hinter Pydantic AI hat mit Pax einen Terminal-Coding-Agenten veröffentlicht, bei dem der Agent selbst, Sandbox, MCP und Observability als Plugins laufen. Eigene Agenten lassen sich per --agent einhängen, die zugrunde liegende Harness-Bibliothek soll in etwa einem Monat 1.0 werden.",
-  "published": "2026-11-29T09:32:51+01:00",
-  "modified": "2026-11-29T09:32:51+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "pydantic",
-    "pax",
-    "coding-agent",
-    "terminal",
-    "open-source"
-  ],
-  "key_takeaways": [
-    "Pax ist der offizielle Terminal-Coding-Agent von Pydantic AI und baut auf dem neuen Harness SDK auf.",
-    "Alles ist ein Plugin: der Coding-Agent selbst, Sandboxes, MCP-Anbindung und Logfire-Tracing lassen sich einzeln an- und abschalten.",
-    "Mit --agent ersetzt Pax den eingebauten Agenten durch jeden beliebigen Pydantic-AI-Agenten aus dem eigenen Code.",
-    "In Pydantics eigenem Harness-Bench-SWE81-Lauf erzielte Pax knapp den höchsten Durchschnitt der vier Harnesses, die alle acht Modelle liefen, bei etwa halben Kosten gegenüber Codex auf GPT-6.2 Sol.",
-    "Achtung: Standardmäßig läuft Pax ohne Sandbox und ohne Freigabeschritt mit den Rechten des Nutzers; Absicherung muss aktiv hinzugeschaltet werden."
-  ],
-  "hero": {
-    "alt": "Abstraktes dunkles Terminal-Fenster aus Glas, in dessen Seiten kleine leuchtend grüne Modulblöcke wie Plugins andocken.",
-    "caption": "Pax versteht sich als Showcase dafür, was auf dem Pydantic AI Harness SDK möglich ist.",
-    "ai_generated": true,
-    "credit": "Intelligenz Welt (KI-generiert)"
+ "slug": "pydantic-pax-terminal-coding-agent-plugins",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "title": "Pax: Pydantics Coding-Agent fürs Terminal, bei dem alles ein Plugin ist",
+ "dek": "Das Team hinter Pydantic AI hat mit Pax einen Terminal-Coding-Agenten veröffentlicht, bei dem der Agent selbst, Sandbox, MCP und Observability als Plugins laufen. Eigene Agenten lassen sich per --agent einhängen, die zugrunde liegende Harness-Bibliothek soll in etwa einem Monat 1.0 werden.",
+ "published": "2026-11-29T09:32:51+01:00",
+ "modified": "2026-11-29T09:32:51+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "pydantic",
+  "pax",
+  "coding-agent",
+  "terminal",
+  "open-source"
+ ],
+ "key_takeaways": [
+  "Pax ist der offizielle Terminal-Coding-Agent von Pydantic AI und baut auf dem neuen Harness SDK auf.",
+  "Alles ist ein Plugin: der Coding-Agent selbst, Sandboxes, MCP-Anbindung und Logfire-Tracing lassen sich einzeln an- und abschalten.",
+  "Mit --agent ersetzt Pax den eingebauten Agenten durch jeden beliebigen Pydantic-AI-Agenten aus dem eigenen Code.",
+  "In Pydantics eigenem Harness-Bench-SWE81-Lauf erzielte Pax knapp den höchsten Durchschnitt der vier Harnesses, die alle acht Modelle liefen, bei etwa halben Kosten gegenüber Codex auf GPT-6.2 Sol.",
+  "Achtung: Standardmäßig läuft Pax ohne Sandbox und ohne Freigabeschritt mit den Rechten des Nutzers; Absicherung muss aktiv hinzugeschaltet werden."
+ ],
+ "hero": {
+  "alt": "Abstraktes dunkles Terminal-Fenster aus Glas, in dessen Seiten kleine leuchtend grüne Modulblöcke wie Plugins andocken.",
+  "caption": "Pax versteht sich als Showcase dafür, was auf dem Pydantic AI Harness SDK möglich ist.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Das Team hinter Pydantic AI hat mit Pax einen Coding-Agenten für das Terminal veröffentlicht, Paketname pydantic-ai-pax, installierbar per uv tool install. Pax ist die Terminal-Oberfläche vor Coder(), der Coding-Fähigkeit der neuen Harness-Bibliothek des Projekts. Die Anmeldung läuft über ein ChatGPT- oder GitHub-Copilot-Abo oder über eigene API-Schlüssel für OpenAI, Anthropic und andere von Pydantic AI unterstützte Anbieter."
   },
-  "body": [
-    {
-      "t": "p",
-      "x": "Das Team hinter Pydantic AI hat mit Pax einen Coding-Agenten für das Terminal veröffentlicht, Paketname pydantic-ai-pax, installierbar per uv tool install. Pax ist die Terminal-Oberfläche vor Coder(), der Coding-Fähigkeit der neuen Harness-Bibliothek des Projekts. Die Anmeldung läuft über ein ChatGPT- oder GitHub-Copilot-Abo oder über eigene API-Schlüssel für OpenAI, Anthropic und andere von Pydantic AI unterstützte Anbieter."
-    },
-    {
-      "t": "h2",
-      "x": "Alles ist ein Plugin"
-    },
-    {
-      "t": "p",
-      "x": "Der konzeptionelle Unterschied zu anderen Coding-Agenten: In Pax ist jedes Element ein Plugin, also Werkzeuge und Hooks für den Agenten plus Terminal-Bausteine wie Slash-Befehle, Statusleisten-Einträge und Logins. Über /plugins lassen sich coder, sandbox, observability für Logfire-Tracing und mcp einzeln an- und abschalten. Wer coder deaktiviert, erhält laut Dokumentation einen schlichten Chat-Client ohne Datei- und Shell-Werkzeuge. Jede Pydantic-AI-Capability funktioniert über ihren Importpfad als Plugin, und Pax kann auf Anfrage neue Plugins für sich selbst schreiben."
-    },
-    {
-      "t": "p",
-      "x": "Mit dem Schalter --agent ersetzt Pax den eingebauten Agenten durch einen beliebigen Pydantic-AI-Agenten aus der eigenen Codebasis, etwa einen firmeninternen Review-Agenten mit eigenen Werkzeugen. Damit wird Pax weniger zum abgeschlossenen Produkt als zur Laufzeitumgebung für eigene Agenten."
-    },
-    {
-      "t": "h2",
-      "x": "Harness vor 1.0"
-    },
-    {
-      "t": "p",
-      "x": "Die zugrunde liegende Harness-Bibliothek umfasst nach Projektangaben mehr als 100 wiederverwendbare Fähigkeiten, darunter Durable Execution, die Abstürze und Neustarts übersteht (in Pax selbst noch nicht enthalten), eine Workspace-API über lokale Maschinen und rund ein Dutzend Cloud- und lokale Sandboxes, Computer-Use über die nativen Werkzeuge der Anbieter und Modell-Fallback, das auch Ablehnungen abfängt. Die 1.0 soll in etwa einem Monat erscheinen, danach gilt dieselbe Versionspolitik wie bei Pydantic AI; bis dahin bittet das Team ausdrücklich um Stresstests und Rückmeldungen zur öffentlichen API."
-    },
-    {
-      "t": "p",
-      "x": "Zur Einordnung der Leistung verweist das Team auf eigene Harness-Bench-SWE81-Läufe: In Einzelläufen habe Pax den höchsten Durchschnitt der vier Harnesses erzielt, die alle acht Modelle durchliefen, knapp. Die Kosten lägen bei weniger als der Hälfte von Codex auf GPT-6.2 Sol und etwa auf Höhe von Claude Code auf Claude Opus 5.5. Es handelt sich um selbst berichtete Herstellerzahlen."
-    },
-    {
-      "t": "callout",
-      "x": "Die Dokumentation warnt unverhohlen: Pax führt Befehle aus und bearbeitet Dateien mit den Rechten des angemeldeten Nutzers, standardmäßig ohne Sandbox und ohne Freigabeschritt. Die Dokumentation rät, Pax in einem vertrauenswürdigen Projekt zu starten oder in eine Sandbox zu legen. Über /sandbox läuft eine Unterhaltung in einer Micro-VM auf dem eigenen Rechner oder in einer gehosteten Sandbox.",
-      "title": "Ohne Sandbox starten"
-    }
-  ],
-  "sources": [
-    {
-      "title": "Introducing Pax and the Pydantic AI Harness beta, on the road to 1.0",
-      "publisher": "Pydantic",
-      "url": "https://pydantic.dev/articles/pax-harness-beta",
-      "accessed": "2026-11-29"
-    },
-    {
-      "title": "Pax (Dokumentation)",
-      "publisher": "Pydantic",
-      "url": "https://pydantic.dev/docs/ai/pax/",
-      "accessed": "2026-11-29"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Was ist Pax?",
-      "a": "Der offizielle Terminal-Coding-Agent von Pydantic AI, gebaut auf dem Harness SDK. Installierbar per uv tool install pydantic-ai-pax, anmeldbar über ChatGPT- oder Copilot-Abo oder eigene API-Schlüssel."
-    },
-    {
-      "q": "Was bedeutet alles ist ein Plugin?",
-      "a": "Coding-Agent, Sandbox, MCP und Observability laufen als Plugins und lassen sich über /plugins einzeln an- und abschalten. Mit --agent lässt sich der eingebaute Agent durch einen eigenen Pydantic-AI-Agenten ersetzen."
-    },
-    {
-      "q": "Ist Pax sicher im Standard?",
-      "a": "Nein. Laut Dokumentation läuft Pax standardmäßig ohne Sandbox und ohne Freigabeschritt mit den Rechten des Nutzers. Wer Absicherung will, muss selbst eine Sandbox starten, etwa über /sandbox, oder Pax nur in vertrauenswürdigen Projekten nutzen."
-    }
-  ],
-  "related": [
-    "agenten-code-sicherheitschecks-loeschen-test"
-  ]
+  {
+   "t": "h2",
+   "x": "Alles ist ein Plugin"
+  },
+  {
+   "t": "p",
+   "x": "Der konzeptionelle Unterschied zu anderen Coding-Agenten: In Pax ist jedes Element ein Plugin, also Werkzeuge und Hooks für den Agenten plus Terminal-Bausteine wie Slash-Befehle, Statusleisten-Einträge und Logins. Über /plugins lassen sich coder, sandbox, observability für Logfire-Tracing und mcp einzeln an- und abschalten. Wer coder deaktiviert, erhält laut Dokumentation einen schlichten Chat-Client ohne Datei- und Shell-Werkzeuge. Jede Pydantic-AI-Capability funktioniert über ihren Importpfad als Plugin, und Pax kann auf Anfrage neue Plugins für sich selbst schreiben."
+  },
+  {
+   "t": "p",
+   "x": "Mit dem Schalter --agent ersetzt Pax den eingebauten Agenten durch einen beliebigen Pydantic-AI-Agenten aus der eigenen Codebasis, etwa einen firmeninternen Review-Agenten mit eigenen Werkzeugen. Damit wird Pax weniger zum abgeschlossenen Produkt als zur Laufzeitumgebung für eigene Agenten."
+  },
+  {
+   "t": "h2",
+   "x": "Harness vor 1.0"
+  },
+  {
+   "t": "p",
+   "x": "Die zugrunde liegende Harness-Bibliothek umfasst nach Projektangaben mehr als 100 wiederverwendbare Fähigkeiten, darunter Durable Execution, die Abstürze und Neustarts übersteht (in Pax selbst noch nicht enthalten), eine Workspace-API über lokale Maschinen und rund ein Dutzend Cloud- und lokale Sandboxes, Computer-Use über die nativen Werkzeuge der Anbieter und Modell-Fallback, das auch Ablehnungen abfängt. Die 1.0 soll in etwa einem Monat erscheinen, danach gilt dieselbe Versionspolitik wie bei Pydantic AI; bis dahin bittet das Team ausdrücklich um Stresstests und Rückmeldungen zur öffentlichen API."
+  },
+  {
+   "t": "p",
+   "x": "Zur Einordnung der Leistung verweist das Team auf eigene Harness-Bench-SWE81-Läufe: In Einzelläufen habe Pax den höchsten Durchschnitt der vier Harnesses erzielt, die alle acht Modelle durchliefen, knapp. Die Kosten lägen bei weniger als der Hälfte von Codex auf GPT-6.2 Sol und etwa auf Höhe von Claude Code auf Claude Opus 5.5. Es handelt sich um selbst berichtete Herstellerzahlen."
+  },
+  {
+   "t": "callout",
+   "x": "Die Dokumentation warnt unverhohlen: Pax führt Befehle aus und bearbeitet Dateien mit den Rechten des angemeldeten Nutzers, standardmäßig ohne Sandbox und ohne Freigabeschritt. Die Dokumentation rät, Pax in einem vertrauenswürdigen Projekt zu starten oder in eine Sandbox zu legen. Über /sandbox läuft eine Unterhaltung in einer Micro-VM auf dem eigenen Rechner oder in einer gehosteten Sandbox.",
+   "title": "Ohne Sandbox starten"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing Pax and the Pydantic AI Harness beta, on the road to 1.0",
+   "publisher": "Pydantic",
+   "url": "https://pydantic.dev/articles/pax-harness-beta",
+   "accessed": "2026-11-29"
+  },
+  {
+   "title": "Pax (Dokumentation)",
+   "publisher": "Pydantic",
+   "url": "https://pydantic.dev/docs/ai/pax/",
+   "accessed": "2026-11-29"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist Pax?",
+   "a": "Der offizielle Terminal-Coding-Agent von Pydantic AI, gebaut auf dem Harness SDK. Installierbar per uv tool install pydantic-ai-pax, anmeldbar über ChatGPT- oder Copilot-Abo oder eigene API-Schlüssel."
+  },
+  {
+   "q": "Was bedeutet alles ist ein Plugin?",
+   "a": "Coding-Agent, Sandbox, MCP und Observability laufen als Plugins und lassen sich über /plugins einzeln an- und abschalten. Mit --agent lässt sich der eingebaute Agent durch einen eigenen Pydantic-AI-Agenten ersetzen."
+  },
+  {
+   "q": "Ist Pax sicher im Standard?",
+   "a": "Nein. Laut Dokumentation läuft Pax standardmäßig ohne Sandbox und ohne Freigabeschritt mit den Rechten des Nutzers. Wer Absicherung will, muss selbst eine Sandbox starten, etwa über /sandbox, oder Pax nur in vertrauenswürdigen Projekten nutzen."
+  }
+ ],
+ "related": [
+  "agenten-code-sicherheitschecks-loeschen-test"
+ ],
+ "external_reading": {
+  "label": "AIBeat",
+  "url": "https://www.aibeat.dev/",
+  "note": "Verzeichnis für KI-Werkzeuge, Startups und Launches, dazu KI-News und Modell-Tracking"
+ }
 }
