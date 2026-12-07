@@ -29,14 +29,14 @@ FORM = ('<form class="lw" id="lw-form" data-ep="iwsub" method="post" novalidate>
  '<div class="lw-hp" aria-hidden="true"><label>Nicht ausfüllen<input name="website" tabindex="-1" autocomplete="off"></label></div>'
  '<label class="lw-c" for="lw-consent"><input id="lw-consent" name="consent" type="checkbox" required><span>' + CONSENT + '</span></label>'
  '<label class="lw-c" for="lw-nl"><input id="lw-nl" name="nl" type="checkbox"><span>' + CONSENT_NL + '</span></label>'
- '<button class="lw-go" type="submit">Kostenlos anmelden</button><div class="lw-msg" id="lw-msg" hidden></div>'
+ '<button class="lw-go" type="submit">Kostenlos anmelden</button><div class="lw-msg" id="lw-msg" role="status" hidden></div>'
  '<small>Nur die E-Mail-Adresse ist Pflicht. Kein Kauf, kein Preis. Keine Tracking-Pixel in unseren E-Mails. '
  'Anmeldezeitpunkt, Bestätigungszeitpunkt, Textversion und IP-Adresse werden als Einwilligungsnachweis gespeichert.</small></form>')
 
 PAGES = {
  'tagesbericht-anmelden': ('Tagesausgabe gratis erhalten', 'Anmeldung zur kostenlosen Intelligenz-Welt-Tagesausgabe als PDF. Double-Opt-In, jederzeit abbestellbar.',
   '<div class="w"><article class="art"><h1>Tagesausgabe gratis erhalten</h1>'
-  '<p>Trage deine E-Mail-Adresse ein. Du bekommst eine Bestätigungsmail. Erst nach dem Klick auf den Link in dieser Mail bist du angemeldet und kannst die aktuelle Tagesausgabe als PDF laden.</p>'
+  '<p>Neu hier? Bestätige deine E-Mail-Adresse einmal, um die aktuelle Tagesausgabe als PDF zu laden. Schon angemeldet? Fordere unten einen neuen Zugangslink an.</p>'
   + FORM + '</article></div>'),
  'tagesbericht-bestaetigt': ('Anmeldung bestätigt', 'Bestätigung der Anmeldung zur Intelligenz-Welt-Tagesausgabe.',
   '<div class="w"><article class="art"><h1 id="lw-h">Anmeldung bestätigt</h1><div class="lw" id="lw-ok" hidden>'
@@ -62,21 +62,56 @@ JS = r'''(function(){
   });
   // 2) Anmeldeformular
   var f=document.getElementById('lw-form');
-  if(f)f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('lw-msg'),b=f.querySelector('button');
+  var daily=!!f&&(f.getAttribute('data-ep')||'iwsub')==='iwsub';
+  if(daily){
+    var known=get(), first=f.querySelector('label');
+    if(known&&API){
+      var a=document.createElement('a');a.className='lw-go';a.href=API+'/api/iwpdf?k='+encodeURIComponent(known);a.textContent='Aktuelle Ausgabe herunterladen';
+      var row=document.createElement('p');row.appendChild(a);f.insertBefore(row,first);
+    }
+    var restore=document.createElement('button');restore.type='submit';restore.id='lw-restore';restore.className='lw-go';restore.textContent='Schon angemeldet? Zugangslink anfordern';
+    var restoreRow=document.createElement('p');restoreRow.appendChild(restore);f.insertBefore(restoreRow,document.getElementById('lw-msg'));
+  }
+  if(f)f.addEventListener('submit',function(e){e.preventDefault();var msg=document.getElementById('lw-msg'),b=f.querySelector('button[type=submit]:not(#lw-restore)'),recover=daily&&e.submitter===restore;
+    if(b.disabled)return;
+    function busy(value){b.disabled=value;if(restore)restore.disabled=value;}
     function show(t,err){msg.hidden=false;msg.className='lw-msg'+(err?' lw-err':'');msg.textContent=t}
     var em=f.email.value.trim();
     if(!/^\S+@\S+\.\S{2,}$/.test(em))return show('Bitte gib eine gültige E-Mail-Adresse ein.',1);
-    if(!f.consent.checked)return show('Bitte stimme der Anmeldung zur Tagesausgabe zu (Checkbox).',1);
+    if(!recover&&!f.consent.checked)return show('Bitte stimme der Anmeldung zur Tagesausgabe zu (Checkbox).',1);
     if(!API)return show('Die Anmeldung ist noch nicht freigeschaltet.',1);
-    b.disabled=true;
-    fetch(API+'/api/'+(f.getAttribute('data-ep')||'iwsub'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,consent:true,nl:!!(f.nl&&f.nl.checked),website:f.website.value})})
-      .then(function(r){return r.json()}).then(function(j){b.disabled=false;
-        if(j.ok)show('Fast geschafft: Wir haben dir eine Bestätigungsmail geschickt. Bitte klicke auf den Link darin (auch im Spam-Ordner nachsehen).');
+    busy(true);
+    fetch(API+'/api/'+(f.getAttribute('data-ep')||'iwsub'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(recover?{email:em,restore:true,website:f.website.value}:{email:em,consent:true,nl:!!(f.nl&&f.nl.checked),website:f.website.value})})
+      .then(function(r){return r.json()}).then(function(j){busy(false);
+        if(j.ok)show('Prüfe dein E-Mail-Postfach und den Spam-Ordner. Wenn ein neuer Link erforderlich ist, bekommst du ihn per E-Mail.');
         else show('Das hat nicht geklappt. Bitte prüfe die Eingaben.',1)})
-      .catch(function(){b.disabled=false;show('Verbindungsfehler. Bitte versuche es später erneut.',1)});
+      .catch(function(){busy(false);show('Verbindungsfehler. Bitte versuche es später erneut.',1)});
   });
   // 3) Bestaetigungsseite: Token kommt im URL-Fragment; nur ein aktiver Klick speichert ihn (Option B).
   if(path==='/tagesbericht-bestaetigt'){
+    var params=new URLSearchParams(location.search);
+    if(params.get('restore')==='1'){
+      var m=/^#r=([A-Za-z0-9._~-]+)$/.exec(location.hash), heading=document.getElementById('lw-h');
+      var ok=document.getElementById('lw-ok'),bad=document.getElementById('lw-bad');
+      history.replaceState(null,'',location.pathname);
+      heading.textContent='Zugang zur Tagesausgabe';
+      if(!m||!API){bad.hidden=false;return;}
+      var ctl=document.createElement('button');ctl.type='button';ctl.className='lw-go';ctl.textContent='PDF-Zugang öffnen';
+      heading.insertAdjacentElement('afterend',ctl);
+      ctl.addEventListener('click',function(){
+        ctl.disabled=true;
+        fetch(API+'/api/confirm?s=restore-iw',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:m[1]})})
+          .then(function(r){if(!r.ok)throw Error('expired');return r.json();})
+          .then(function(j){
+            if(!j.ok||typeof j.k!=='string'||!j.k)throw Error('invalid');
+            var dl=document.getElementById('lw-dl');dl.href=API+'/api/iwpdf?k='+encodeURIComponent(j.k);
+            ok.querySelector('p').textContent='Hier ist die aktuelle Tagesausgabe.';
+            document.getElementById('lw-keep').addEventListener('click',function(){set(j.k);location.href=dl.href;});
+            ctl.remove();ok.hidden=false;dl.focus();
+          }).catch(function(){ctl.remove();bad.hidden=false;});
+      });
+      return;
+    }
     var h=/[#&]k=([^&]+)/.exec(location.hash),ok=document.getElementById('lw-ok'),bad=document.getElementById('lw-bad');
     if(h&&API){var k=decodeURIComponent(h[1]);history.replaceState(null,'',location.pathname);ok.hidden=false;
       var dl=document.getElementById('lw-dl');dl.href=API+'/api/iwpdf?k='+encodeURIComponent(k);
@@ -92,7 +127,7 @@ def build_leadwall(page, OUT, BASE):
         p = os.path.join(OUT, slug, 'index.html')
         h = open(p, encoding='utf-8').read()
         h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,follow">', h, count=1)
-        h = h.replace('</body>', '<script src="/assets/leadwall.js" defer></script></body>', 1)
+        h = h.replace('</body>', '<script src="/assets/leadwall.js?v=20261207-access" defer></script></body>', 1)
         open(p, 'w', encoding='utf-8').write(h)
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     open(os.path.join(OUT, 'assets', 'leadwall.js'), 'w', encoding='utf-8').write(JS)
