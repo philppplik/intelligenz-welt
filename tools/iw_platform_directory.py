@@ -167,7 +167,7 @@ def emit(page,out,base):
             subset=[r for r in rows if r['category']==cat]
             if not subset: continue
             anchors.append(f'<a href="#{cat}">{esc(title)} · {len(subset)}</a>')
-            card_html=''.join(f'<article class="iwd-card">{marker(r,imgs)}<h3><a href="{item_path(key,r)}">{esc(r["name"])}</a></h3><p>{esc(r["summary"])}</p></article>' for r in sorted(subset,key=lambda r:r['name'].casefold()))
+            card_html=''.join(f'<article class="iwd-card">{marker(r,imgs)}<h3><a href="{item_path(key,r)}">{esc(r["name"])}</a></h3><p>{esc(r["summary"])}</p></article>' for r in subset)
             groups_html.append(f'<section class="iwd-category" id="{cat}"><h2>{esc(title)}</h2><div class="iwd-grid">{card_html}</div></section>')
         cross=f'<a href="/{sibling}/">{esc(GROUPS[sibling]["name"])}</a>' if groups[sibling] else ''
         items=[{'@type':'ListItem','position':i,'name':r['name'],'url':base+item_path(key,r)} for i,r in enumerate(rows,1)]
