@@ -23,6 +23,25 @@ DISCLOSURE = ('Transparenzhinweis: Dieser Artikel ist ein redaktioneller Beitrag
               'Die News-Übersicht auf dieser Seite wird dagegen automatisch aus öffentlichen Feeds aggregiert. '
               '<a href="/transparenz/">So arbeiten wir</a>.')
 IMG_AI_NOTE = 'Das Titelbild ist KI-generiert und im Bild entsprechend gekennzeichnet. '
+def photo_credit(d):
+    # Frei lizenziertes Foto: credit_author (+Lizenz/Quelle) statt KI-Label. Nur mit ai_generated false.
+    if d.get('ai_generated') or not d.get('credit_author'): return None
+    return {k: d.get('credit_' + k) for k in ('author', 'license', 'license_url', 'source', 'source_url', 'date')}
+def credit_html(pc):
+    h = ' · Bild: © %s, <a href="%s" rel="noopener" target="_blank">%s</a>, <a href="%s" rel="noopener" target="_blank">%s</a>' % (E(pc['author']), E(pc['license_url']), E(pc['license']), E(pc['source_url']), E(pc['source']))
+    if pc.get('date'): h += ', %s' % E(pc['date'])
+    return h
+def credit_text(pc):
+    t = '© %s, %s, %s' % (pc['author'], pc['license'], pc['source'])
+    return t + (', ' + pc['date'] if pc.get('date') else '')
+def valid_credit(d, s, where):
+    keys = ('author', 'license', 'license_url', 'source', 'source_url', 'date')
+    if not any(d.get('credit_' + k) for k in keys): return
+    if d.get('ai_generated'): err(s, where + ': credit_* nicht mit ai_generated true')
+    for k in ('author', 'license', 'license_url', 'source', 'source_url'):
+        if not d.get('credit_' + k): err(s, where + ': credit_%s fehlt' % k)
+    for k in ('license_url', 'source_url'):
+        if d.get('credit_' + k) and not str(d['credit_' + k]).startswith('https://'): err(s, where + ': credit_%s muss https sein' % k)
 def disclosure(hero):
     # KI-Hinweis nur, wenn das Titelbild tatsaechlich KI-generiert ist (hero.ai_generated).
     parts = DISCLOSURE.split('Die News-Übersicht', 1)
@@ -123,6 +142,7 @@ def load(now, reserved):
         if mod < pub: err(s, 'modified before published')
         h = a['hero']
         if not h.get('alt') or not h.get('caption'): err(s, 'hero needs alt and caption')
+        valid_credit(h, s, 'hero')
         ip = os.path.join(ROOT, 'content/images/%s.jpg' % s)
         if not os.path.exists(ip): err(s, 'missing content/images/%s.jpg' % s)
         else:
@@ -135,6 +155,7 @@ def load(now, reserved):
             if b.get('t') == 'figure':
                 if not os.path.exists(os.path.join(ROOT, 'content/images', b.get('file', ''))): err(s, 'missing figure file %s' % b.get('file'))
                 if not b.get('alt') or not b.get('caption'): err(s, 'figure needs alt and caption')
+                valid_credit(b, s, 'figure')
             elif b.get('t') not in ('p', 'h2', 'h3', 'ul', 'ol', 'quote', 'table', 'callout', 'code'): err(s, 'unknown block type %r' % b.get('t'))
         if pub > now: print('articles: skip (scheduled)', s); continue
         a['_pub'], a['_mod'] = pub, mod
@@ -160,7 +181,7 @@ def body_html(a):
         elif t == 'code': out.append('<pre><code>%s</code></pre>' % E(b['x']))
         elif t == 'figure':
             w, h = jpeg_size(os.path.join(ROOT, 'content/images', b['file']))
-            cap = E(b['caption']) + (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else '')
+            cap = E(b['caption']) + (credit_html(photo_credit(b)) if photo_credit(b) else (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else ''))
             out.append('<figure class="fig"><img src="/assets/editorial/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (E(b['file']), E(b['alt']), w, h, cap))
     return '\n'.join(out)
 
@@ -201,6 +222,13 @@ def article_page(a, arts, head, foot):
                 'creditText': credit, 'creator': {'@type': 'Organization', 'name': 'Intelligenz Welt'}, 'copyrightNotice': '© %s Intelligenz Welt' % a['published'][:4], 'license': BASE + '/redaktion/#bilder', 'acquireLicensePage': BASE + '/kontakt/'}
     if not h.get('ai_generated') and credit.startswith('Foto: '): image_ld['creator'] = {'@type': 'Person', 'name': credit[6:]}; image_ld['copyrightNotice'] = '© %s %s' % (a['published'][:4], credit[6:])
     if h.get('ai_generated'): image_ld['digitalSourceType'] = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
+    pc = photo_credit(h)
+    if pc:
+        image_ld['creator'] = {'@type': 'Person', 'name': pc['author']}
+        image_ld['creditText'] = credit_text(pc)
+        image_ld['license'] = pc['license_url']
+        image_ld['acquireLicensePage'] = pc['source_url']
+        image_ld['copyrightNotice'] = '© %s %s' % (pc.get('date') or a['published'][:4], pc['author'])
     author = {'@type': 'Person', '@id': PID, 'name': 'Philipp Paulik', 'url': AUTHOR_URL, 'sameAs': ['https://philipp-paulik.de/']}
     graph = [{'@type': TYPES[a['type']], '@id': url + '#article', 'headline': a['title'], 'description': a['dek'], 'image': [image_ld], 'datePublished': a['published'], 'dateModified': a['modified'],
               'author': author, 'publisher': ORG, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
@@ -224,6 +252,7 @@ def article_page(a, arts, head, foot):
     xr = a.get('external_reading')
     xr = ('<p class="note xr-ext">Weiterlesen (extern): <a href="%s" rel="noopener" target="_blank">%s</a> \u2013 %s</p>' % (E(xr['url']), E(xr['label']), E(xr['note']))) if xr else ''
     more = ('<h2>Weitere Artikel</h2><ul class="more">' + ''.join('<li><a href="/artikel/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel) + '</ul>') if rel else ''
+    hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''))
     mins = max(2, round(words(a) / 200))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(a['_mod']))) if a['_mod'] != a['_pub'] else ''
     srcset = ' srcset="/assets/editorial/%s-800.jpg 800w, %s 1600w" sizes="(max-width:800px) 100vw, 760px"' % (s, img_rel) if has800 else ''
@@ -238,7 +267,7 @@ def article_page(a, arts, head, foot):
             '<figure><img src="%s"%s width="1600" height="900" alt="%s" fetchpriority="high" decoding="async"><figcaption>%s</figcaption></figure>'
             '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s<h2>Quellen</h2><ol class="src">%s</ol>%s%s%s<p class="note">%s</p></article>') % (
         a['section'], SECTIONS[a['section']], E(SECTIONS[a['section']]), E(a['title']), AUTHOR_URL, a['published'], de_date(a['_pub']), modtxt, mins,
-        img_rel, srcset, E(h['alt']), E(h['caption']) + (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''), facts, body_html(a), method, faq, src, xr, more, share_block(url, a['title'], 'iw'), disclosure(h))
+        img_rel, srcset, E(h['alt']), hero_cap, facts, body_html(a), method, faq, src, xr, more, share_block(url, a['title'], 'iw'), disclosure(h))
     if a.get('sponsored'):
         sp = a['sponsored']
         body = body.replace(' Min. Lesezeit</p>', ' Min. Lesezeit</p><aside class="adnote" role="note"><strong>%s</strong> <span>%s</span> <a href="/werbung/">Mehr zur Kennzeichnung</a></aside>' % (E(sp['label']), E(sp['text'])), 1)
@@ -246,6 +275,7 @@ def article_page(a, arts, head, foot):
     return finalize_cites(hh + body + foot)
 
 CRCSS = 'sup.cr{font-size:.72em;line-height:0;white-space:nowrap}sup.cr a{text-decoration:none;padding:0 .12em;border-radius:3px}sup.cr a:hover,sup.cr a:focus-visible{background:#dbeafe;text-decoration:underline}.ed .src li{scroll-margin-top:90px;padding:2px 6px;margin-left:-6px;border-radius:5px}.ed .src li:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea;animation:qflash 2.2s ease-out}sup.cr a:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea}sup.cr a[id]{scroll-margin-top:120px}.ed .src .bk{margin-left:.5em;font-size:.9em;text-decoration:none;white-space:nowrap}.ed .src .bk:hover,.ed .src .bk:focus-visible{text-decoration:underline}@keyframes qflash{0%{background:#9cc4f2}100%{background:#dbeafe}}@media(prefers-reduced-motion:reduce){.ed .src li:target{animation:none}}'
+CSS = CSS.replace('</style>', '.ed figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style>', 1)
 CSS = CSS.replace('</style>', CRCSS + '</style>', 1)
 CSS = CSS.replace('</style>', '.adnote{margin:14px 0;padding:10px 14px;border:1px solid #7fb0ea;background:#eff6ff;border-radius:8px;font-size:.95em;line-height:1.5}.adnote strong{text-transform:uppercase;letter-spacing:.04em;margin-right:.4em}</style>', 1)
 CSS = CSS.replace('</style>', SHARE_CSS % ('mut', 'soft', 'ac') + '</style>', 1)
