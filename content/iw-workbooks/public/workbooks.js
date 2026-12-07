@@ -7,11 +7,20 @@
   const el=(tag,val)=>{const a=document.createElement(tag);if(val!==undefined)a.textContent=val;return a;};
   const slugOk=(s)=>typeof s==='string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length<=45;
   const dateOk=(s)=>typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
-  function remembered(){
-    try{
-      const k=JSON.parse(localStorage.getItem('iw-lw-k')||'null');
-      return k && k.exp>Date.now() && typeof k.k==='string' ? k.k : null;
-    }catch(_){return null}
+  function tokens(){
+    const out=[];
+    const read=(storage,key)=>{
+      try{
+        const o=JSON.parse(storage.getItem(key)||'null');
+        if(o&&o.exp>Date.now()&&typeof o.k==='string')out.push(o.k);
+      }catch(_){}
+    };
+    read(sessionStorage,'iw-wb-session-v1');
+    read(localStorage,'iw-lw-k');
+    return [...new Set(out)];
+  }
+  function keepForTab(token){
+    try{sessionStorage.setItem('iw-wb-session-v1',JSON.stringify({k:token,exp:Date.now()+3600000}));}catch(_){}
   }
   async function req(path,{token,body}={}){
     const headers={Accept:'application/json'};
@@ -46,18 +55,19 @@
     const allowed=new Set((access.workbooks||[]).map(x=>x.slug).filter(slugOk));
     const days=(access.dailyDates||[]).filter(dateOk);
     const dailyRows=days.sort().reverse().map(d=>({kind:'daily',date:d,title:'Tagesausgabe vom '+dd(d),slug:d}));
-    const books=cat.workbooks.filter(x=>allowed.has(x.slug)).map(x=>({...x,kind:x.group==='ki-benchmarks'?'analysis':x.group==='ki-modelle'?'model':x.group==='unternehmen'?'company':'workbook'}));
+    const books=cat.workbooks.filter(x=>allowed.has(x.slug)).map(x=>({...x,date:dateOk(x.published)?x.published:'2026-12-07',kind:x.group==='ki-benchmarks'?'analysis':x.group==='ki-modelle'?'model':x.group==='unternehmen'?'company':'workbook'}));
     // Keep the new collections discoverable even when the daily archive has hundreds of entries.
     const rows=[...dailyRows.slice(0,1),...books,...dailyRows.slice(1)];
     const section=get('iw-wb-library'),entry=get('iw-wb-entry');if(entry)entry.hidden=true;
     const search=get('iw-wb-search'),kind=get('iw-wb-kind'),month=get('iw-wb-month'),count=get('iw-wb-count'),results=get('iw-wb-results');
-    for(const m of [...new Set(days.map(x=>x.slice(0,7)))].sort().reverse()){
+    while(month.options.length>1)month.remove(1);
+    for(const m of [...new Set(rows.map(x=>x.date.slice(0,7)))].sort().reverse()){
       const opt=el('option',m.slice(5)+'.'+m.slice(0,4));opt.value=m;month.append(opt);
     }
     const normalized=(s)=>String(s||'').toLocaleLowerCase('de-DE').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const update=()=>{
       const q=normalized(search.value.trim()).split(/\s+/).filter(Boolean);
-      const matched=rows.filter(x=>(!kind.value||x.kind===kind.value)&&(!month.value||(x.date||'').startsWith(month.value))&&q.every(word=>normalized([x.name,x.title,x.deck,x.date,...(x.chapters||[])].join(' ')).includes(word)));
+      const matched=rows.filter(x=>(!kind.value||x.kind===kind.value)&&(!month.value||(x.date||'').startsWith(month.value))&&q.every(word=>normalized([x.name,x.title,x.deck,x.date,dd(x.date),...(x.chapters||[])].join(' ')).includes(word)));
       results.replaceChildren();
       count.textContent=matched.length===1?'1 Treffer':matched.length+' Treffer';
       if(!matched.length){results.append(el('li','Keine passenden Ausgaben. Versuch einen anderen Suchbegriff oder setz den Filter zurück.'));return;}
@@ -69,7 +79,7 @@
         }
         li.append(el('h3',row.title),el('p',row.kind==='daily'?'PDF-Tagesausgabe':row.deck));
         if(row.kind!=='daily'){
-          const a=el('a','Plattformporträt');a.href='/'+(['ki-benchmarks','ki-modelle','unternehmen'].includes(row.group)?row.group:'ki-plattformen')+'/'+row.platform+'/';li.append(a);
+          const a=el('a','Zum Porträt');a.href='/'+(['ki-benchmarks','ki-modelle','unternehmen'].includes(row.group)?row.group:'ki-plattformen')+'/'+row.platform+'/';li.append(a);
         }
         const b=el('button','PDF herunterladen');b.type='button';b.setAttribute('aria-label','PDF herunterladen: '+row.title);
         const status=el('small');status.setAttribute('role','status');
@@ -77,30 +87,20 @@
         li.append(b,status);results.append(li);
       }
     };
-    kind.addEventListener('input',()=>{
-      month.disabled=['workbook','analysis','model','company'].includes(kind.value);
-      if(month.disabled)month.value='';
-      update();
-    });
-    for(const f of [search,month])f.addEventListener('input',update);
+    for(const f of [search,month,kind])f.addEventListener('input',update);
     update();section.hidden=false;return true;
   }
   async function wireSignup(wrap){
     const slug=wrap.dataset.wbSlug,status=wrap.querySelector('[role=status]'),form=wrap.querySelector('form');
     if(!slugOk(slug))return;
-    if(slug==='archive'&&remembered()){
-      try{if(await archive(remembered()))return}catch(_){}
-    }
-    if(slug!=='archive'&&remembered()){
-      const token=remembered();
+    for(const token of tokens()){
       try{
-        const check=await req('/archive-status',{token});
-        const found=check.ok && (await check.json()).workbooks?.some(x=>x.slug===slug);
-        if(found){
+        if(slug==='archive'){if(await archive(token))return;continue;}
+        const response=await req('/archive-status',{token});
+        if(response.ok && (await response.json()).workbooks?.some(x=>x.slug===slug)){
           status.textContent='Dein bestätigter Zugang ist aktiv.';
           const b=el('button',(wrap.dataset.wbKind||'PDF')+' herunterladen');
-          b.type='button';
-          wrap.insertBefore(b,form);
+          b.type='button';wrap.insertBefore(b,form);
           bindFile(b,status,()=>file('/download?slug='+slug,token,'IW-'+slug+'.pdf'));
           return;
         }
@@ -144,7 +144,7 @@
         if(!result.ok)throw Error('Confirmation');
         if(isArchive){
           if(!result.archiveToken||!await archive(result.archiveToken))throw Error('Archive');
-          status.textContent='Dein Zugang ist bestätigt. Du kannst die Sammlung in diesem Tab nutzen.';
+          keepForTab(result.archiveToken);status.textContent='Dein Zugang ist bestätigt. Du kannst die Sammlung in diesem Tab nutzen.';
           get('iw-wb-search').focus();
         }else{
           if(!result.downloadToken)throw Error('Workbook');
