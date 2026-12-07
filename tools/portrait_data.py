@@ -38,4 +38,17 @@ def load_portraits():
                     'asset': mark['asset'],
                     'label': companies[model['company']]['name'] + ': Anbieterlogo, kein eigenständiges Modelllogo',
                 }
+    illustrations = ROOT / 'content/model-illustration-map.json'
+    if illustrations.is_file():
+        marks = json.loads(illustrations.read_text(encoding='utf-8'))
+        assets = json.loads((ROOT / 'content/portrait-logos/manifest.json').read_text(encoding='utf-8'))
+        if not set(marks).issubset({row['slug'] for row in data['models']}):
+            raise ValueError('Illustration attached to an unknown model')
+        for model in data['models']:
+            mark = marks.get(model['slug'])
+            if not mark or (model.get('logo') or {}).get('asset'):
+                continue
+            if assets.get(mark.get('asset'), {}).get('kind') != 'editorial':
+                raise ValueError('Model illustration missing from asset manifest')
+            model['logo'] = mark
     return data

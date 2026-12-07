@@ -53,6 +53,8 @@ def logo_note(x):
  if logo and not logo.get('asset'):return '<p class="p-source">'+E(logo.get('label',''))+' Monogramm-Darstellung, kein Logo-Asset übernommen.</p>'
  if not logo:return '<p class="p-source">Monogramm: kein eindeutig zugeordnetes Modelllogo in der geprüften Auswahl.</p>' if x.get('company') else ''
  asset=logo_manifest()[logo['asset']]
+ if asset.get('kind')=='editorial':
+  return '<p class="p-source">Redaktionelle Modellgrafik von Intelligenz Welt · kein Herstellerlogo.</p>'
  credit=' · '+E(asset['credit']) if asset.get('credit') else ''
  return '<p class="p-source">%s%s · <a href="%s">Logo-Quelle / Rechtehinweis</a>. Marken gehören ihren jeweiligen Inhabern. Redaktionelle Identifikation, keine Partnerschaft oder Empfehlung durch den Markeninhaber.</p>'%(E(logo['label']),credit,E(asset['source']))
 def render(site,out):
