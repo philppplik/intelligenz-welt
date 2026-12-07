@@ -19,6 +19,7 @@ class LandingTests(unittest.TestCase):
      self.assertIn('<h1>Aktuellste Übersicht zu KI in der Welt</h1>',s)
      self.assertNotIn('class="rl-tag"',s)
      self.assertIn('<h2>Dein Tagesarchiv.</h2>',s)
+     self.assertIn('href="/tagesbericht-anmelden/?d=2026-10-19"',s)
     else:
      self.assertEqual(s.count('class="rl-tag"'),4)
     self.assertTrue((Path(t)/'assets/report-preview/landing.css').is_file())
