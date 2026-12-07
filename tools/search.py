@@ -105,6 +105,15 @@ def main():
     now = int(datetime.datetime.now().timestamp())
     docs = editorial_docs(now) + news_docs()
     docs += [{'t': t, 'u': u, 'k': k, 'd': d, 'g': '', 'x': '', 'ts': 0, 'dt': ''} for t, u, k, d in PAGES]
+    from iw_platform import LAB, LAB_DESC
+    docs += [{'t': title, 'u': url, 'k': 'KI-Wissen', 'd': desc, 'g': '', 'x': '', 'ts': 0, 'dt': ''}
+             for title, url, desc in [('KI-Labor', '/ki-chat/', LAB_DESC),
+               ('KI-Rubriken', '/rubriken/', 'Modelle, Tools, Startups, Forschung, kreative Praxis und Regulierung.'),
+               ('KI-Wissen', '/wissen/', 'Ratgeber zu offenen und kostenlosen KI-Werkzeugen.')]]
+    for p in json.loads((LAB / 'pillars.json').read_text(encoding='utf-8')):
+        docs.append({'t': p['title'], 'u': '/wissen/' + p['slug'] + '/', 'k': 'KI-Wissen',
+                     'd': p['description'], 'g': p['label'], 'x': ' '.join(t for _, t in p['sections'])[:MAX_BODY],
+                     'ts': 0, 'dt': ''})
     payload = {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'docs': docs}
     with open(os.path.join(out, 'search-index.json'), 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))
