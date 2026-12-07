@@ -27,7 +27,7 @@ def card(platform, expected_group='ki-plattformen'):
     d=item
     group=d.get('group','ki-plattformen')
     is_analysis=group=='ki-benchmarks'
-    kind={'ki-benchmarks':'KI-Analyse','ki-modelle':'Modell-Dossier'}.get(group,'Workbook')
+    kind={'ki-benchmarks':'KI-Analyse','ki-modelle':'Modell-Dossier','unternehmen':'Unternehmensdossier'}.get(group,'Workbook')
     page_url='https://intelligenz-welt.de/'+group+'/'+platform+'/'
     body=f'''<section id="workbook" class="iw-wb" data-wb-api="{API}">
 <img class="iw-wb-cover" src="/assets/workbooks/{e(d['slug'])}.webp" width="424" height="600" alt="Cover: {e(d['title'])}" loading="lazy" decoding="async">
@@ -45,7 +45,7 @@ def archive_markup():
     return '''<section class="iw-wb-archive" id="iw-wb-library" hidden>
 <h2>Ausgaben und Workbooks durchsuchen</h2><div class="iw-wb-filters">
 <label>Suchbegriff<input id="iw-wb-search" type="search" placeholder="z. B. Runway oder 06.12.2026"></label>
-<label>Format<select id="iw-wb-kind"><option value="">Alle Formate</option><option value="daily">Tagesausgaben</option><option value="workbook">Workbooks</option><option value="analysis">KI-Analysen</option><option value="model">Modell-Dossiers</option></select></label>
+<label>Format<select id="iw-wb-kind"><option value="">Alle Formate</option><option value="daily">Tagesausgaben</option><option value="workbook">Workbooks</option><option value="analysis">KI-Analysen</option><option value="model">Modell-Dossiers</option><option value="company">Unternehmensdossiers</option></select></label>
 <label>Monat<select id="iw-wb-month"><option value="">Alle Monate</option></select></label></div>
 <p id="iw-wb-count" aria-live="polite"></p><ul id="iw-wb-results" class="iw-wb-results"></ul></section>'''
 def emit(page,out):
@@ -60,7 +60,7 @@ def emit(page,out):
     attrs=f'data-wb-api="{API}"'
     suffix='<link rel="stylesheet" href="/assets/workbooks/workbooks.css"><script defer src="/assets/workbooks/workbooks.js"></script>'
     page('/archiv/','Archiv: Tagesausgaben und Digital Goods | Intelligenz Welt','Frühere KI-Tagesausgaben, Plattform-Workbooks und KI-Analysen von Intelligenz Welt. Nach Stichwort, Format und Monat filtern.',
-        f'<main class="w iw-wb-page" {attrs}><h1>Archiv</h1><p>Frühere KI-Tagesausgaben, Workbooks, KI-Analysen und Modell-Dossiers. Nach der E-Mail-Bestätigung kannst du die Sammlung durchsuchen und PDFs laden.</p><div id="iw-wb-entry">{signup("archive")}</div><p><a href="/berichte/">Zur aktuellen Tagesausgabe</a></p>{archive_markup()}</main>{suffix}',
+        f'<main class="w iw-wb-page" {attrs}><h1>Archiv</h1><p>Frühere KI-Tagesausgaben, Workbooks, KI-Analysen, Modell- und Unternehmensdossiers. Nach der E-Mail-Bestätigung kannst du die Sammlung durchsuchen und PDFs laden.</p><div id="iw-wb-entry">{signup("archive")}</div><p><a href="/berichte/">Zur aktuellen Tagesausgabe</a></p>{archive_markup()}</main>{suffix}',
         {'@context':'https://schema.org','@type':'CollectionPage','name':'Archiv von Intelligenz Welt','url':'https://intelligenz-welt.de/archiv/','inLanguage':'de','isAccessibleForFree':True})
     page('/workbook-bestaetigen/','PDF-Zugang bestätigen | Intelligenz Welt','E-Mail-Bestätigung für den PDF-Zugang zu Intelligenz Welt.',
         f'<main class="w iw-wb-page" {attrs}><h1>PDF-Zugang bestätigen</h1><p id="iw-wb-confirm-status" role="status">Bestätigungslink wird geprüft.</p><button id="iw-wb-confirm" hidden>E-Mail bestätigen</button><button id="iw-wb-save" hidden>PDF herunterladen</button><p><a href="/archiv/">Zum Archiv</a></p>{archive_markup()}</main>{suffix}')

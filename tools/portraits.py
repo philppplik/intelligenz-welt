@@ -167,9 +167,9 @@ def render(site,out):
    citations=[d['sources'][k]['url'] for k in dict.fromkeys(keys)]
    company=(path('companies',co['slug']),co['name']) if g=='models' else None
    ld=portrait_schema(base,p,path(g),label,x['name'],x['summary'],g,x,published,checked,citations,company) if not technical else {'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':published,'dateModified':checked,'author':{'@type':'Person','name':'Philipp Paulik'},'citation':citations,'mainEntityOfPage':base+p}
-   if not technical and g=='models':
+   if not technical and g in ('models','companies'):
     from iw_workbooks import card as dossier
-    card_html,product=dossier(x['slug'],'ki-modelle')
+    card_html,product=dossier(x['slug'],KINDS[g][1])
     if product:
      body+=card_html
      if '@graph' in ld: ld['@graph'].append(product)
