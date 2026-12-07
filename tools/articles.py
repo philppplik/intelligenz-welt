@@ -501,7 +501,7 @@ def main():
          '<p><a href="/berichte/intelligenz-welt-tagesausgabe.pdf" download style="display:inline-block;background:var(--ac);color:#fff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:600">PDF herunterladen</a> &nbsp; <a href="/berichte/tagesausgabe.html">Druckansicht im Browser</a></p>'
          '<p>Stand der aktuellen Ausgabe: %s. Die Ausgabe wird automatisch erstellt; Beiträge entstehen mit KI-Unterstützung und werden redaktionell geprüft (<a href="/transparenz/">so arbeiten wir</a>). Schlagzeilen stammen aus öffentlichen Feeds, es werden nur Überschriften mit Quelle gezeigt.</p></article>') % stamp
     from report_landing import build as report_landing
-    b = report_landing(ROOT,out,'iw',archive_dates,'intelligenz-welt-tagesausgabe.pdf','intelligenz-welt-tagesausgabe-')
+    b = report_landing(ROOT,out,'iw',archive_dates,'intelligenz-welt-tagesausgabe.pdf','intelligenz-welt-tagesausgabe-') + '<script src="/assets/leadwall.js?v=20261207-archive" defer></script>'
     open(os.path.join(out, 'berichte', 'index.html'), 'w', encoding='utf-8').write(hh + b + foot)
     if 'berichte' not in LEGAL:
         LEGAL.append('berichte'); patch_sitemaps(out, arts, sections, now)

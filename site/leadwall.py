@@ -56,17 +56,39 @@ JS = r'''(function(){
   function get(){try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.exp>Date.now())return r.k}catch(e){}return null}
   function set(k){try{localStorage.setItem(KEY,JSON.stringify({k:k,exp:Date.now()+DAYS*864e5}))}catch(e){}}
   var path=location.pathname.replace(/\/$/,'');
+  var query=new URLSearchParams(location.search);
+  function checkedDate(d){
+    if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d))return '';
+    var day=new Date(d+'T00:00:00Z');return !isNaN(day.getTime())&&day.toISOString().slice(0,10)===d?d:'';
+  }
+  var wanted=checkedDate(query.get('d')), invalidDate=query.has('d')&&!wanted;
+  function pdf(k,d){return API+'/api/iwpdf?k='+encodeURIComponent(k)+(d?'&d='+d:'');}
+  function markDate(el,d){
+    if(!d)return;
+    var notice=document.createElement('p');notice.textContent='Gewählte Ausgabe: '+d.split('-').reverse().join('.');
+    el.prepend(notice);
+  }
+  function showUnavailable(form){
+    var box=document.createElement('p');box.setAttribute('role','status');
+    box.textContent=wanted?'Diese Ausgabe ist gerade nicht verfügbar. ':'Diese PDF-Ausgabe ist gerade nicht verfügbar. ';
+    var a=document.createElement('a');a.href='/berichte/#archiv';a.textContent='Andere Ausgabe wählen';
+    box.append(a);form.insertAdjacentElement('beforebegin',box);form.hidden=true;
+  }
+
   // 1) Report-Links: eingetragene Abonnenten gehen direkt zum PDF, alle anderen zur Anmeldung.
-  document.querySelectorAll('a[href="/tagesbericht-anmelden/"]:not(.lw-go)').forEach(function(a){
-    var k=get();a.href=(k&&API)?API+'/api/iwpdf?k='+encodeURIComponent(k):'/tagesbericht-anmelden/';
+  document.querySelectorAll('a[href="/tagesbericht-anmelden/"]:not(.lw-go),a[href^="/tagesbericht-anmelden/?d="]').forEach(function(a){
+    var k=get(), url=new URL(a.href,location.href), day=checkedDate(url.searchParams.get('d'));
+    if(k&&API&&(!url.searchParams.has('d')||day))a.href=pdf(k,day);
   });
   // 2) Anmeldeformular
   var f=document.getElementById('lw-form');
   var daily=!!f&&(f.getAttribute('data-ep')||'iwsub')==='iwsub';
+  if(daily&&(invalidDate||query.get('e')==='nopdf')){showUnavailable(f);return;}
   if(daily){
+    markDate(f,wanted);
     var known=get(), first=f.querySelector('label');
     if(known&&API){
-      var a=document.createElement('a');a.className='lw-go';a.href=API+'/api/iwpdf?k='+encodeURIComponent(known);a.textContent='Aktuelle Ausgabe herunterladen';
+      var a=document.createElement('a');a.className='lw-go';a.href=pdf(known,wanted);a.textContent=wanted?'Gewählte Ausgabe herunterladen':'Aktuelle Ausgabe herunterladen';
       var row=document.createElement('p');row.appendChild(a);f.insertBefore(row,first);
     }
     var restore=document.createElement('button');restore.type='submit';restore.id='lw-restore';restore.className='lw-go';restore.textContent='Schon angemeldet? Zugangslink anfordern';
@@ -81,7 +103,7 @@ JS = r'''(function(){
     if(!recover&&!f.consent.checked)return show('Bitte stimme der Anmeldung zur Tagesausgabe zu (Checkbox).',1);
     if(!API)return show('Die Anmeldung ist noch nicht freigeschaltet.',1);
     busy(true);
-    fetch(API+'/api/'+(f.getAttribute('data-ep')||'iwsub'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(recover?{email:em,restore:true,website:f.website.value}:{email:em,consent:true,nl:!!(f.nl&&f.nl.checked),website:f.website.value})})
+    fetch(API+'/api/'+(f.getAttribute('data-ep')||'iwsub'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(recover?{email:em,restore:true,website:f.website.value,d:wanted||undefined}:{email:em,consent:true,nl:!!(f.nl&&f.nl.checked),website:f.website.value,d:daily?(wanted||undefined):undefined})})
       .then(function(r){return r.json()}).then(function(j){busy(false);
         if(j.ok)show('Prüfe dein E-Mail-Postfach und den Spam-Ordner. Wenn ein neuer Link erforderlich ist, bekommst du ihn per E-Mail.');
         else show('Das hat nicht geklappt. Bitte prüfe die Eingaben.',1)})
@@ -95,6 +117,8 @@ JS = r'''(function(){
       var ok=document.getElementById('lw-ok'),bad=document.getElementById('lw-bad');
       history.replaceState(null,'',location.pathname);
       heading.textContent='Zugang zur Tagesausgabe';
+      var dateLabel;
+      if(wanted){dateLabel=document.createElement('div');heading.insertAdjacentElement('afterend',dateLabel);markDate(dateLabel,wanted);}
       if(!m||!API){bad.hidden=false;return;}
       var ctl=document.createElement('button');ctl.type='button';ctl.className='lw-go';ctl.textContent='PDF-Zugang öffnen';
       heading.insertAdjacentElement('afterend',ctl);
@@ -104,17 +128,20 @@ JS = r'''(function(){
           .then(function(r){if(!r.ok)throw Error('expired');return r.json();})
           .then(function(j){
             if(!j.ok||typeof j.k!=='string'||!j.k)throw Error('invalid');
-            var dl=document.getElementById('lw-dl');dl.href=API+'/api/iwpdf?k='+encodeURIComponent(j.k);
-            ok.querySelector('p').textContent='Hier ist die aktuelle Tagesausgabe.';
+            var selected=checkedDate(j.d)||wanted;
+            var dl=document.getElementById('lw-dl');dl.href=pdf(j.k,selected);
+            ok.querySelector('p').textContent=selected?'Hier ist deine gewählte Tagesausgabe.':'Hier ist die aktuelle Tagesausgabe.';
             document.getElementById('lw-keep').addEventListener('click',function(){set(j.k);location.href=dl.href;});
-            ctl.remove();ok.hidden=false;dl.focus();
+            if(dateLabel)dateLabel.remove();
+            markDate(ok,selected);ctl.remove();ok.hidden=false;dl.focus();
           }).catch(function(){ctl.remove();bad.hidden=false;});
       });
       return;
     }
-    var h=/[#&]k=([^&]+)/.exec(location.hash),ok=document.getElementById('lw-ok'),bad=document.getElementById('lw-bad');
-    if(h&&API){var k=decodeURIComponent(h[1]);history.replaceState(null,'',location.pathname);ok.hidden=false;
-      var dl=document.getElementById('lw-dl');dl.href=API+'/api/iwpdf?k='+encodeURIComponent(k);
+    var fragment=new URLSearchParams(location.hash.slice(1)), key=fragment.get('k'), day=checkedDate(fragment.get('d')), ok=document.getElementById('lw-ok'),bad=document.getElementById('lw-bad');
+    if(key&&API&&(!fragment.has('d')||day)){var k=key;history.replaceState(null,'',location.pathname);ok.hidden=false;
+      var dl=document.getElementById('lw-dl');dl.href=pdf(k,day);
+      if(day){ok.querySelector('p').textContent='Hier ist deine gewählte Tagesausgabe.';markDate(ok,day);}
       document.getElementById('lw-keep').addEventListener('click',function(){set(k);location.href=dl.href});
     }else bad.hidden=false;
   }
@@ -127,7 +154,7 @@ def build_leadwall(page, OUT, BASE):
         p = os.path.join(OUT, slug, 'index.html')
         h = open(p, encoding='utf-8').read()
         h = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex,follow">', h, count=1)
-        h = h.replace('</body>', '<script src="/assets/leadwall.js?v=20261207-access" defer></script></body>', 1)
+        h = h.replace('</body>', '<script src="/assets/leadwall.js?v=20261207-archive" defer></script></body>', 1)
         open(p, 'w', encoding='utf-8').write(h)
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     open(os.path.join(OUT, 'assets', 'leadwall.js'), 'w', encoding='utf-8').write(JS)
