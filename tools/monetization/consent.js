@@ -181,9 +181,11 @@
     }
     bindScroll(); bindClicks(); bindShares();
   }
-  function open() {
+  function open(event) {
     previousFocus = document.activeElement;
     stats.checked = !stats.disabled && permitted(); ads.checked = false;
+    var details = document.getElementById('iw-consent-details');
+    if (details) details.open = Boolean(event);
     panel.hidden = false; panel.querySelector('[data-consent="reject"]').focus();
   }
   function close() { panel.hidden = true; if (previousFocus && previousFocus.focus) previousFocus.focus(); }

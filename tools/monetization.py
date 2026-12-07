@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Final, idempotent static postprocessor. Does not load any remote resource."""
-import sys, json, pathlib, html, re, shutil
+import sys, json, pathlib, html, re, hashlib
 from urllib.parse import quote, urlparse
 from iw_ads_offer import advertiser_page
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -45,15 +45,20 @@ def validate(cfg):
         if not s.get('approved'): raise ValueError('Campaign recipient, wording and destination must be approved')
     return cfg
 
-PANEL = '''<section id="iw-consent" class="iw-consent" role="region" aria-labelledby="iw-consent-title" hidden>
-<h2 id="iw-consent-title">Deine Privatsphäre.</h2>
-<p>Du entscheidest über Statistik und Werbung. Ohne Zustimmung bleibt beides aus.</p>
-<fieldset><legend>Wofür dürfen Daten genutzt werden?</legend>
-<label><input type="checkbox" checked disabled><span><strong>Notwendig</strong><small>Seite und Datenschutzauswahl. Kein Tracking.</small></span></label>
+PANEL = '''<section id="iw-consent" class="iw-consent" role="region" aria-labelledby="iw-consent-title" aria-describedby="iw-consent-intro" hidden>
+<div class="iw-consent-head">
+<div class="iw-consent-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+<div><h2 id="iw-consent-title">Datenschutzeinstellungen</h2>
+<p id="iw-consent-intro">IW funktioniert ohne optionale Cookies. Statistik mit Google Analytics ist freiwillig. Externe Werbedienste sind aus.</p></div>
+</div>
+<div class="iw-consent-actions"><button type="button" class="iw-consent-main" data-consent="reject">Alle ablehnen</button><button type="button" class="iw-consent-main" data-consent="all">Alle akzeptieren</button></div>
+<details class="iw-consent-details" id="iw-consent-details"><summary>Einstellungen anpassen</summary>
+<fieldset><legend>Dienste im Überblick</legend>
+<label><input type="checkbox" checked disabled><span><strong>Notwendig</strong><small>Merkt sich deine Datenschutzauswahl. Kein Tracking.</small></span></label>
 <label><input type="checkbox" id="iw-statistics"><span><strong>Statistik</strong><small>Seitenaufrufe und Interaktionen. Derzeit aus.</small></span></label>
 <label><input type="checkbox" id="iw-advertising"><span><strong>Werbung</strong><small>AdSense und Werbedienste. Derzeit aus.</small></span></label>
-</fieldset><div class="iw-consent-actions"><button type="button" data-consent="reject">Alle ablehnen</button><button type="button" data-consent="all">Alle verfügbaren akzeptieren</button><button type="button" data-consent="save">Auswahl speichern</button></div>
-<p><a href="/datenschutz/">Datenschutz</a> · <a href="/cookies/">Cookies &amp; Einstellungen</a> · <a href="/impressum/">Impressum</a></p><p class="iw-muted">Ohne Auswahl bleiben Statistik und Werbung aus. Jederzeit im Footer änderbar.</p></section>'''
+</fieldset><button type="button" class="iw-consent-secondary" data-consent="save">Auswahl speichern</button></details>
+<p class="iw-consent-foot"><a href="/datenschutz/">Datenschutz</a><a href="/cookies/">Cookie-Details</a><span>Im Footer jederzeit änderbar.</span></p></section>'''
 
 def mailto(kind):
     body = 'Hallo Philipp,\n\nich interessiere mich für: '+kind+'\n\nUnternehmen / Website:\nBeworbener Artikel oder Ziel-URL:\nThema und Zielgruppe:\nGewünschter Zeitraum:\nOptionaler Budgetrahmen:\nHinweise / Kontakt:\n\nMir ist klar: Die Anfrage ist keine Buchung.\n'
@@ -76,8 +81,16 @@ GA4_DETAILS = '''<h3>Anbieter und Zweck</h3><p>Google Analytics 4 ist ein Dienst
 def main(out):
     out = pathlib.Path(out); cfg = validate(json.loads((ROOT/'content/monetization.json').read_text()))
     asset = out/'assets/monetization'; asset.mkdir(parents=True,exist_ok=True)
-    for name in ('consent.css','consent.js'): shutil.copy(ROOT/'tools/monetization'/name,asset/name)
-    shutil.copy(ROOT/'tools/iw_ads_offer.css', asset/'advertiser.css')
+    assets = {}
+    for name, src in {'consent.css': ROOT/'tools/monetization/consent.css',
+                      'consent.js': ROOT/'tools/monetization/consent.js',
+                      'advertiser.css': ROOT/'tools/iw_ads_offer.css'}.items():
+        raw = src.read_bytes()
+        stem, suffix = name.rsplit('.', 1)
+        filename = f'{stem}-{hashlib.sha256(raw).hexdigest()[:12]}.{suffix}'
+        (asset/filename).write_bytes(raw)
+        (asset/name).write_bytes(raw)  # Keep the old URL for previously cached HTML.
+        assets[name] = filename
     base = (out/'impressum/index.html').read_text()
     head = base[:base.index('</header>')+len('</header>')]
     # Preserve existing menu/search script, not the imprint body.
@@ -87,16 +100,18 @@ def main(out):
     h = re.sub(r'<title>.*?</title>','<title>Werben im KI-Magazin | Intelligenz Welt</title>',head,flags=re.S)
     h = re.sub(r'<meta (?:property="og:(?:title|description|url|type)"|name="description")[^>]*>', '', h)
     h = re.sub(r'<link rel="canonical"[^>]*>','<link rel="canonical" href="https://intelligenz-welt.de/werben/">',h)
-    h = h.replace('</head>','<meta name="description" content="Werben bei Intelligenz Welt: passende Platzierungen für KI-Produkte und Angebote, eine Anzeigenvorschau und eine unverbindliche Anfrage."><meta property="og:title" content="Werben im KI-Magazin | Intelligenz Welt"><meta property="og:url" content="https://intelligenz-welt.de/werben/"><link rel="stylesheet" href="/assets/monetization/advertiser.css"></head>')
+    h = h.replace('</head>','<meta name="description" content="Werben bei Intelligenz Welt: passende Platzierungen für KI-Produkte und Angebote, eine Anzeigenvorschau und eine unverbindliche Anfrage."><meta property="og:title" content="Werben im KI-Magazin | Intelligenz Welt"><meta property="og:url" content="https://intelligenz-welt.de/werben/"><link rel="stylesheet" href="/assets/monetization/'+assets["advertiser.css"]+'"></head>')
     (out/'werben').mkdir(exist_ok=True); (out/'werben/index.html').write_text(h+advertiser_page(out, lambda _: mailto("Kooperation"))+foot)
     # Dynamic provider wording must be reviewed with the actual provider; preparation stays literal/off.
     panel = PANEL
     active = cfg['analytics']['enabled']
+    if not active:
+        panel = panel.replace('Statistik mit Google Analytics ist freiwillig.', 'Statistik ist derzeit aus.')
     if active:
         panel = panel.replace('Statistik und Werbung sind noch nicht aktiviert.', 'Google Analytics 4 ist für freiwillige Statistik verfügbar. Werbung bleibt aus.').replace('Seitenaufrufe und Interaktionen. Derzeit aus.', 'Google Analytics 4 (Google Ireland / Google LLC): Seitenaufrufe und Interaktionen, Cookies bis 180 Tage; Datenübermittlung in die USA möglich. Nur nach Zustimmung.')
 
     config = '<script type="application/json" id="iw-monetization-config">'+json.dumps(cfg,ensure_ascii=True).replace('<','\\u003c')+'</script>'
-    extra = panel+config+'<script src="/assets/monetization/consent.js" defer></script>'
+    extra = panel+config+'<script src="/assets/monetization/'+assets['consent.js']+'" defer></script>'
     spot = ''
     for s in cfg['spots']:
         label = 'Anzeige · '+('Affiliate' if s['kind']=='affiliate' else 'Gesponsert')
@@ -107,7 +122,7 @@ def main(out):
         if 'id="iw-monetization-config"' in t or '</body>' not in t: continue
         # Printable reports deliberately do not acquire a consent UI or commercial content.
         if f.parent.name=='berichte' and f.name!='index.html': continue
-        t = t.replace('</head>','<link rel="stylesheet" href="/assets/monetization/consent.css"></head>',1)
+        t = t.replace('</head>','<link rel="stylesheet" href="/assets/monetization/'+assets['consent.css']+'"></head>',1)
         if '<a href="/kontakt/">Kontakt</a>' in t:
             t = t.replace('<a href="/kontakt/">Kontakt</a>','<a href="/kontakt/">Kontakt</a><a href="/werben/">Werben &amp; Kooperationen</a><a href="/werbung/">Werbung &amp; Affiliate</a><a href="/cookies/">Cookies &amp; Einstellungen</a><button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>',1)
         if spot and (f==out/'index.html' or f.parent.parent.name=='artikel'):
