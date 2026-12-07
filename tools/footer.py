@@ -35,13 +35,13 @@ def main(out):
         '<a class="iwf-logo" href="/"><img src="/assets/branding/logo.svg" alt="" width="28" height="28"><span>Intelligenz<b>Welt</b></span></a>'
         '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p></div>'
         '<div class="iwf-cols">'
-        '<div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a>%s%s<a href="/berichte/">Tagesausgabe (PDF)</a><a href="/embed-rss-feed/">Embed RSS Feed (DE/EN)</a><a href="https://www.aibeat.dev/news/intelligenz-welt-ai-news-and-model-radar" target="_blank" rel="noopener">Empfohlen: AIBeat</a>@@PORT@@<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a></div>'
+        '<div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a>%s%s<a href="/berichte/">Tagesausgabe (PDF)</a><a href="/embed-rss-feed/">Embed RSS Feed (DE/EN)</a><a href="https://www.aibeat.dev/news/intelligenz-welt-ai-news-and-model-radar" target="_blank" rel="noopener">Empfohlen: AIBeat</a>@@PORT@@<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a><a href="/api/">API-Dokumentation</a></div>'
         '<div><h4>Redaktion</h4>%s<a href="/redaktion/">Redaktion</a><a href="/transparenz/">KI-Transparenz</a><a href="/korrekturen/">Korrekturen</a><a href="/quellen/">Quellen</a></div>'
         '<div><h4>Rechtliches</h4><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/cookies/">Cookies &amp; Einstellungen</a>'
         '<button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>'
         '<a href="/werben/">Werben &amp; Kooperationen</a><a href="/werbung/">Werbung &amp; Affiliate</a><a href="/kontakt/">Kontakt</a></div>'
         '</div></div><div class="iwf-rule"></div><div class="iwf-bottom"><div>'
-        '<p>© %d Intelligenz Welt</p></div></div></div></footer>')
+        '<p>© %d Intelligenz Welt</p><p style="margin:6px 0 0"><b>Schwesterseite:</b> <a href="https://kifachblatt.de">KI Fachblatt (kifachblatt.de), deutschsprachiges KI-Fachmagazin</a></p></div></div></div></footer>')
     import datetime
     year = datetime.datetime.now().year
     n = 0
