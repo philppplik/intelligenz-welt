@@ -1,4 +1,5 @@
 """Public RSS documentation and script-free, build-time HTML widgets."""
+from base64 import b64encode
 from datetime import timezone
 from email.utils import parsedate_to_datetime
 from html import escape
@@ -7,6 +8,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 PATH = '/embed-rss-feed/'
+LOGO_PATH = '/assets/branding/favicon-48.png'
 FEEDS = {
     'de': ('/feed.xml', 'Deutsch', 'Aktuelle KI-Schlagzeilen mit Originalquellen sowie Beiträge von Intelligenz Welt.'),
     'en': ('/en/feed.xml', 'English', 'Selected company and model profiles in English. This feed is not a translation of the German news feed.'),
@@ -27,7 +29,7 @@ WIDGET_STYLE = """
 :root{color-scheme:light dark;--bg:#fff;--fg:#132443;--mut:#415776;--line:#dce7f3;--accent:#1258a0}
 @media(prefers-color-scheme:dark){:root{--bg:#111b2c;--fg:#eff5ff;--mut:#c1d0e7;--line:#384a64;--accent:#a9d2ff}}
 *{box-sizing:border-box}body{margin:0;padding:16px 18px;font:14px/1.5 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
-h1{font-size:19px;margin:0 0 2px;letter-spacing:-.02em}a{color:inherit;text-underline-offset:.19em;overflow-wrap:anywhere}
+header{display:flex;align-items:center;gap:10px}header img{width:32px;height:32px;flex:none}h1{font-size:19px;margin:0 0 2px;letter-spacing:-.02em}a{color:inherit;text-underline-offset:.19em;overflow-wrap:anywhere}
 a:hover,a:focus-visible{color:var(--accent)}p{margin:0}ul{list-style:none;padding:0;margin:10px 0 0}
 li{padding:10px 0;border-top:1px solid var(--line)}li a{font-weight:620}.meta{font-size:12px;color:var(--mut);margin-top:3px}
 """
@@ -76,10 +78,28 @@ def allowed(url):
         return False
 
 
+def add_channel_image(path, base):
+    raw = path.read_text(encoding='utf-8')
+    root = ElementTree.fromstring(raw)
+    channel = root.find('channel')
+    if channel is None:
+        raise ValueError(f'RSS channel missing in {path.name}')
+    if channel.find('image') is None:
+        if '</language>' not in raw:
+            raise ValueError(f'RSS language missing in {path.name}')
+        title = escape(channel.findtext('title') or 'Intelligenz Welt')
+        website = escape(channel.findtext('link') or base)
+        image = f'<image><url>{base}{LOGO_PATH}</url><title>{title}</title><link>{website}</link><width>48</width><height>48</height></image>'
+        # Keep the existing XML feed and namespace prefixes byte-for-byte, apart from the channel image.
+        path.write_text(raw.replace('</language>', '</language>'+image, 1), encoding='utf-8')
+    return root
+
+
 def write_widgets(out, base):
     out = Path(out)
+    logo = b64encode((out/LOGO_PATH.lstrip('/')).read_bytes()).decode('ascii')
     for lang, (feed, _, _) in FEEDS.items():
-        root = ElementTree.parse(out/feed.lstrip('/')).getroot()
+        root = add_channel_image(out/feed.lstrip('/'), base)
         items = []
         seen = set()
         for item in root.findall('./channel/item'):
@@ -107,8 +127,8 @@ def write_widgets(out, base):
         path.parent.mkdir(parents=True,exist_ok=True)
         page = (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                 '<meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">'
-                """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
-                f'<title>{title}</title><style>{WIDGET_STYLE}</style></head><body><main><h1>{title}</h1>'
-                f'<p class="meta"><a href="{base}{feed}" target="_blank" rel="noopener noreferrer">RSS ({lang.upper()})</a></p><ul>'
+                """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">"""
+                f'<title>{title}</title><style>{WIDGET_STYLE}</style></head><body><main><header><img src="data:image/png;base64,{logo}" alt="" width="32" height="32"><div><h1>{title}</h1>'
+                f'<p class="meta"><a href="{base}{feed}" target="_blank" rel="noopener noreferrer">RSS ({lang.upper()})</a></p></div></header><ul>'
                 +''.join(items)+'</ul></main></body></html>')
         path.write_text(page,encoding='utf-8')
