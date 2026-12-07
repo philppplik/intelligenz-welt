@@ -206,7 +206,7 @@ def emit(page,out,base):
                         f' · <a href="{esc(f["license"])}">CC BY 4.0</a> · Originalgrafik, unverändert</figcaption></figure>')
             details=''.join('<section'+(' class="iwd-panel"' if i==1 else '')+f'><h2>{q}</h2><p>{esc(row[k])}</p></section>' for i,(q,k) in enumerate(zip(labels,('detail','good_for','limits'))))
             from iw_workbooks import card as workbook_card
-            workbook, workbook_sd=workbook_card(row['slug'])
+            workbook, workbook_sd=workbook_card(row['slug'],key)
             body=(f'<main class="w iwd"><article class="art iwd-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="{index}">{esc(name)}</a></nav>'
                   +marker(row,imgs)+f'<p class="iwd-meta">{note}</p><h1>{esc(title)}</h1><p class="iwd-intro">{esc(row["summary"])}</p>'
                   f'<p class="iwd-meta"><a href="{index}#{cat}">{esc(table)}</a> · Stand <time datetime="{DATE}">7. Dezember 2026</time></p>'

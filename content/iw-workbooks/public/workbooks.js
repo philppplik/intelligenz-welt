@@ -46,7 +46,7 @@
     const allowed=new Set((access.workbooks||[]).map(x=>x.slug).filter(slugOk));
     const days=(access.dailyDates||[]).filter(dateOk);
     const dailyRows=days.sort().reverse().map(d=>({kind:'daily',date:d,title:'Tagesausgabe vom '+dd(d),slug:d}));
-    const books=cat.workbooks.filter(x=>allowed.has(x.slug)).map(x=>({...x,kind:x.group==='ki-benchmarks'?'analysis':'workbook'}));
+    const books=cat.workbooks.filter(x=>allowed.has(x.slug)).map(x=>({...x,kind:x.group==='ki-benchmarks'?'analysis':x.group==='ki-modelle'?'model':'workbook'}));
     // Keep the new collections discoverable even when the daily archive has hundreds of entries.
     const rows=[...dailyRows.slice(0,1),...books,...dailyRows.slice(1)];
     const section=get('iw-wb-library'),entry=get('iw-wb-entry');if(entry)entry.hidden=true;
@@ -69,7 +69,7 @@
         }
         li.append(el('h3',row.title),el('p',row.kind==='daily'?'PDF-Tagesausgabe':row.deck));
         if(row.kind!=='daily'){
-          const a=el('a','Plattformporträt');a.href='/'+(row.group==='ki-benchmarks'?'ki-benchmarks':'ki-plattformen')+'/'+row.platform+'/';li.append(a);
+          const a=el('a','Plattformporträt');a.href='/'+(['ki-benchmarks','ki-modelle'].includes(row.group)?row.group:'ki-plattformen')+'/'+row.platform+'/';li.append(a);
         }
         const b=el('button','PDF herunterladen');b.type='button';b.setAttribute('aria-label','PDF herunterladen: '+row.title);
         const status=el('small');status.setAttribute('role','status');
@@ -78,7 +78,7 @@
       }
     };
     kind.addEventListener('input',()=>{
-      month.disabled=kind.value==='workbook'||kind.value==='analysis';
+      month.disabled=['workbook','analysis','model'].includes(kind.value);
       if(month.disabled)month.value='';
       update();
     });
@@ -98,10 +98,10 @@
         const found=check.ok && (await check.json()).workbooks?.some(x=>x.slug===slug);
         if(found){
           status.textContent='Dein bestätigter Zugang ist aktiv.';
-          const b=el('button','Workbook herunterladen');
+          const b=el('button',(wrap.dataset.wbKind||'PDF')+' herunterladen');
           b.type='button';
           wrap.insertBefore(b,form);
-          bindFile(b,status,()=>file('/download?slug='+slug,token,'IW-Workbook-'+slug+'.pdf'));
+          bindFile(b,status,()=>file('/download?slug='+slug,token,'IW-'+slug+'.pdf'));
           return;
         }
       }catch(_){}

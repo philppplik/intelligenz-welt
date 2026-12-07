@@ -24,8 +24,6 @@ Bei einer Abmeldung wird Ihre Anmeldung sofort deaktiviert und der PDF-Zugang ge
 
 Zum Laden des PDF verwenden wir einen persönlichen Zugangslink. Wenn Sie nach der Bestätigung aktiv auf „eingetragen bleiben“ klicken, speichern wir auf Ihrem Gerät einen Anmeldestatus im lokalen Speicher (Eintrag **iw-lw-k**, 12 Monate), damit Sie die Anmeldung nicht erneut eintippen müssen. Dieser Eintrag verlässt Ihren Browser nicht und ist jederzeit über die Browserdaten löschbar; ohne Ihren Klick wird nichts gespeichert. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.
 
-<span id="workbook-zugang"></span>
-
 ## Workbooks und Archiv: PDF-Zugang
 
 Wenn Sie ein Workbook oder den Archivzugang anfordern, verarbeiten wir Ihre E-Mail-Adresse, die gewählte Ausgabe oder Zugangsart sowie Zeitpunkt und Version der Erklärung, um Ihnen den angeforderten Zugangslink zu senden und den Zugriff abzusichern. Nach Ihrer ausdrücklichen Bestätigung wird der Zugang für den angeforderten Zweck freigeschaltet. Die Anmeldung zum PDF-Zugang führt nicht zu einer Newsletter-Anmeldung. Der Versand erfolgt wie bei der Tagesausgabe über Resend. Bestätigung und geschützter Download werden über das Backend bei Vercel abgewickelt; eine Übermittlung in die USA kann dabei stattfinden. Die Authentifizierungsdaten werden nicht als URL-Parameter an den Server gesendet.

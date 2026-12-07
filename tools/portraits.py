@@ -167,6 +167,13 @@ def render(site,out):
    citations=[d['sources'][k]['url'] for k in dict.fromkeys(keys)]
    company=(path('companies',co['slug']),co['name']) if g=='models' else None
    ld=portrait_schema(base,p,path(g),label,x['name'],x['summary'],g,x,published,checked,citations,company) if not technical else {'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':published,'dateModified':checked,'author':{'@type':'Person','name':'Philipp Paulik'},'citation':citations,'mainEntityOfPage':base+p}
+   if not technical and g=='models':
+    from iw_workbooks import card as dossier
+    card_html,product=dossier(x['slug'],'ki-modelle')
+    if product:
+     body+=card_html
+     if '@graph' in ld: ld['@graph'].append(product)
+     else: ld={'@context':'https://schema.org','@graph':[ld,product]}
    if not technical: body=re.sub(r'^<div class="p-topline">.*?</div>','',body,count=1)
    page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,ld)
    urls.append(base+p);lastmod[base+p]=checked
