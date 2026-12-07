@@ -29,8 +29,13 @@ def build(root, output, key, dates, current, prefix):
                     for stale in preview_dir.glob('page-*.jpg'):stale.unlink()
                     for image in generated:shutil.copy2(image,preview_dir/image.name)
                     fresh=True
+                else:
+                    print('::warning::PDF preview renderer produced no usable pages (exit %s)' % result.returncode)
         except (OSError,subprocess.TimeoutExpired):
             print('::warning::PDF preview conversion failed; preserving the supplied snapshot')
+    if key == 'iw':
+        reason = 'current PDF missing' if not pdf.is_file() else 'renderer unavailable or failed'
+        print('report preview: generated from current PDF' if fresh else '::warning::report preview: fallback (%s)' % reason)
     images=sorted(preview_dir.glob('page-*.jpg'))[:2]
     if not images and fallback.is_dir():
         for image in sorted(fallback.glob('page-*.jpg'))[:2]:shutil.copy2(image,preview_dir/image.name)

@@ -21,6 +21,14 @@ jobs:
         run: |
           cat payload-*.b64 | base64 -d | tar xz --skip-old-files
           ls -R site | head -30
+      - name: Install report preview renderer
+        run: |
+          if ! command -v pdftoppm >/dev/null; then
+            if ! (sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils); then
+              echo "::warning::Preview renderer unavailable; retaining the labeled sample"
+            fi
+          fi
+          if command -v pdftoppm >/dev/null; then pdftoppm -v; fi
       - name: Fetch data and build
         working-directory: site
         env:
