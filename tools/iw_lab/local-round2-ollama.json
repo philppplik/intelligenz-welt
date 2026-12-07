@@ -1,0 +1,535 @@
+[
+  {
+    "slug": "ollama-windows-arm",
+    "title": "Ollama auf Windows ARM64: Snapdragon ohne x64-Umwege testen",
+    "description": "Das native ARM64-Paket auf Snapdragon prüfen, CPU, GPU und NPU auseinanderhalten und ein aussagekräftiges Testprotokoll für Windows-on-Arm anlegen.",
+    "sections": [
+      [
+        "ARM64 ist eine Architektur und noch keine Beschleunigung",
+        [
+          "Ollama bietet im offiziellen Release-Archiv ein separates Paket `ollama-windows-arm64.zip`. Als nachprüfbares Beispiel enthält Release 0.40.21 dieses Paket samt SHA-256-Prüfsumme. Wähle für eine heutige Installation einen unterstützten aktuellen Release. Das Beispiel ist ein Nachweis für die Paketart, keine Empfehlung, dauerhaft eine alte Version zu betreiben.",
+          "Unter Windows 11 kann eine x64-Anwendung auf einem ARM-Rechner emuliert laufen. Dass ein Programm startet, beweist deshalb weder nativen ARM-Code noch einen funktionierenden GPU-Pfad. NPU, integrierte GPU und CPU sind verschiedene Recheneinheiten. Die NPU-Leistung aus dem Datenblatt lässt sich nicht in Ollama-Tokens pro Sekunde umrechnen."
+        ]
+      ],
+      [
+        "Die passende Datei erkennen und Integrität prüfen",
+        [
+          "Schau unter Einstellungen → System → Info nach dem Systemtyp. Wenn dort ein ARM-basierter Prozessor steht, ist das ARM64-ZIP aus den Release-Assets die eindeutige Paketwahl für den manuellen Test. Das Windows-AMD64-ZIP ist trotz seines Namens nicht für Qualcomm-CPUs optimiert; AMD64 bezeichnet hier die x86-64-Befehlssatzarchitektur.",
+          "```powershell\nGet-FileHash .\\ollama-windows-arm64.zip -Algorithm SHA256\n```",
+          "Vergleiche den ausgegebenen Wert mit dem Wert desselben Assets auf der offiziellen Release-Seite. Entpacke erst nach dem Vergleich und lass die Begleitdateien zusammen. Übernimm nicht einzelne Dateien aus fremden Releases oder Treiberpaketen. Dieser Hash-Vergleich erkennt Abweichungen zur veröffentlichten Datei; er ersetzt keine Vertrauensprüfung der Herkunft."
+        ]
+      ],
+      [
+        "Portable CLI ohne Konflikt mit einer bestehenden Installation",
+        [
+          "Beende eine bereits laufende Ollama-App im Infobereich, bevor du den Port für einen Versionsvergleich neu belegst. Öffne PowerShell im entpackten Verzeichnis, in dem wirklich `ollama.exe` liegt. Starte die lokale CLI und verwende in einem zweiten Terminal dieselbe ausführbare Datei. So schickt nicht versehentlich ein alter Client aus dem PATH seine Anfrage an einen anderen Server.",
+          "```powershell\n.\\ollama.exe serve\n```",
+          "```powershell\n.\\ollama.exe run qwen2.5:1.5b 'Schreibe drei Sätze über die Farben einer Ampel.'\n.\\ollama.exe ps\n```",
+          "Beim ersten Aufruf muss das Modell heruntergeladen werden, falls es nicht im Modellordner liegt. Für die Statusabfrage sollte das Modell noch geladen sein. Wenn du zwischen zwei Installationen wechselst, beende die gerade getestete Instanz kontrolliert, statt unbekannte Prozesse zu schließen."
+        ]
+      ],
+      [
+        "Was du als Ergebnis notieren solltest",
+        [
+          "Halte Modelltag, Ollama-Version, Windows-Build und den Wert der Spalte `PROCESSOR` fest. `100% CPU` heißt, dass Ollama das Modell auf der CPU ausführt. Eine GPU-Angabe ist aussagekräftiger als der allgemeine Hinweis eines Installers. Daraus allein folgt allerdings keine Aussage über NPU-Einsatz oder die Leistung anderer Snapdragon-Modelle.",
+          "Miss zwei identische kurze Prompts: einmal direkt nach dem Laden, einmal bei geladenem Modell. Gib zusätzlich an, ob das Notebook am Netz oder auf Akku lief und welches Leistungsprofil gewählt war. Unterschiede zwischen Kaltstart und warmem Betrieb sind für die Nutzung aussagekräftiger als eine Behauptung, jedes ARM-Notebook erreiche eine bestimmte Geschwindigkeit."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: ARM64-Release-Asset und Prüfsumme",
+        "https://github.com/ollama/ollama/releases/expanded_assets/v0.40.21"
+      ],
+      [
+        "Ollama: Windows-Dokumentation",
+        "https://docs.ollama.com/windows"
+      ],
+      [
+        "Microsoft Learn: Windows-Emulation auf Arm",
+        "https://learn.microsoft.com/en-us/windows/arm/apps-on-arm-x86-emulation"
+      ],
+      [
+        "Ollama: Prozessor-Aufteilung anzeigen",
+        "https://docs.ollama.com/faq"
+      ],
+      [
+        "Ollama: Qwen2.5-Modellvarianten",
+        "https://ollama.com/library/qwen2.5/tags"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-linux-systemd",
+    "title": "Ollama als Linux-Dienst betreiben: systemd, Modellordner und Neustarts",
+    "description": "Eine vorhandene Ollama-Unit sauber konfigurieren, Modellablage und Dienstkonto prüfen und Änderungen kontrolliert in Betrieb nehmen.",
+    "sections": [
+      [
+        "Ein Dienst hat eine eigene Identität",
+        [
+          "Wenn Ollama als Systemdienst läuft, startet ihn systemd und nicht die Shell, in der du gerade angemeldet bist. Ein `export OLLAMA_MODELS=…` in dieser Shell ändert daher in der Regel nicht die Umgebung des bereits laufenden Daemons. Auch dein persönlicher Modellordner und der Ordner des Dienstkontos sind nicht zwangsläufig derselbe Ort.",
+          "Prüfe zunächst `systemctl cat ollama` und `systemctl show ollama -p User -p ExecStart`. Die offizielle Beispiel-Unit verwendet einen separaten Nutzer `ollama`. Maßgeblich ist aber die Unit auf deinem Rechner. Wenn dort gar keine Unit existiert, ist das kein fehlgeschlagener Neustart, sondern zuerst eine Frage der Installationsart."
+        ]
+      ],
+      [
+        "Ein kleines Drop-in statt Umbau der installierten Vorlage",
+        [
+          "Mit `sudo systemctl edit ollama.service` legst du ein Add-on für die vorhandene Unit an. So bleiben die ursprünglichen Einstellungen sichtbar und dein Override separat. Beispiel für einen Testdienst auf demselben Rechner: Die Adresse bleibt auf dem Loopback-Interface; die Modelle liegen in einem eigens vorbereiteten Pfad.",
+          "```ini\n[Service]\nEnvironment=\"OLLAMA_HOST=127.0.0.1:11434\"\nEnvironment=\"OLLAMA_MODELS=/srv/ollama/models\"\nEnvironment=\"OLLAMA_NO_CLOUD=1\"\n```",
+          "Der Pfad ist ein Beispiel. Lege ihn vor dem Neustart separat an und vergib Schreibrechte nur an das tatsächliche Dienstkonto. Bei einer separaten Platte oder Einhängung ist ein Verzeichnis, das bei fehlendem Mount versehentlich auf die Systempartition zeigt, ein realistischer Fehler. Binde den Dienst erst an einen Pfad, dessen Mount und Berechtigungen du geprüft hast."
+        ]
+      ],
+      [
+        "Änderung übernehmen, Neustart beobachten",
+        [
+          "Ein Neustart unterbricht gerade laufende Antworten. Plane ihn auf einem genutzten Rechner zwischen zwei Arbeitsphasen. Danach kontrollierst du, ob die erwartete Unit aktiv ist, der lokale Endpunkt antwortet und die Modellliste den erwarteten Stand zeigt.",
+          "```bash\nsudo systemctl daemon-reload\nsudo systemctl restart ollama.service\nsystemctl is-active ollama.service\ncurl --fail-with-body http://127.0.0.1:11434/api/tags\njournalctl -u ollama.service -n 40 --no-pager\n```",
+          "Ein Status „active“ zeigt nur, dass der Dienst aktuell läuft. Eine erst nach dem Neustart leere Modellliste kann schlicht ein neuer, leerer Modellordner sein. Lass den alten Bestand unangetastet, bis du ausgewählte Modelle aus dem neuen Verzeichnis erfolgreich geladen hast. Wenn du Daten zwischen Pfaden umziehst, halte vorher fest, welche Anwendungen und Dienste den Altpfad mitbenutzen."
+        ]
+      ],
+      [
+        "Was ein sinnvoller Betriebscheck umfasst",
+        [
+          "Führe nach Änderungen drei getrennte Checks aus: Die Dienstdatei enthält das richtige Drop-in; ein erlaubtes lokales Modell antwortet; der Port ist nicht außen erreichbar. In den Dienstlogs kannst du außerdem nach der dokumentierten Meldung zum deaktivierten Cloudmodus schauen, wenn du diese Option gesetzt hast.",
+          "Für einen Rollback reicht es häufig, das eigene Drop-in zu korrigieren oder gezielt zu entfernen und den Dienst erneut zu laden. Entferne nicht pauschal andere lokale Overrides, die dem Rechner eine andere Aufgabe geben. Halte den exakten Modelltag und die Runtime-Version getrennt von den Service-Einstellungen fest. So lässt sich eingrenzen, ob sich eine Ausgabe wegen eines Dienst- oder wegen eines Modellwechsels geändert hat."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Linux und Beispiel-Unit",
+        "https://docs.ollama.com/linux"
+      ],
+      [
+        "Ollama: systemd-Umgebung, Modellpfad und Cloudmodus",
+        "https://docs.ollama.com/faq"
+      ],
+      [
+        "systemd-Handbuch: Service-Unit",
+        "https://man7.org/linux/man-pages/man5/systemd.service.5.html"
+      ],
+      [
+        "Ollama: Lokale Modellliste",
+        "https://docs.ollama.com/api/tags"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-docker-gpu",
+    "title": "Ollama in Docker: GPU durchreichen und Modelle im Volume behalten",
+    "description": "Ollama unter Linux in Docker betreiben, NVIDIA oder AMD passend anbinden, Modell-Volume getrennt halten und den API-Port nur lokal veröffentlichen.",
+    "sections": [
+      [
+        "Wann ein Container nützt und wann er nur Aufwand ist",
+        [
+          "Ein Container hilft, Programmversion, Modellablage und Netzwerkoptionen nachvollziehbar zu trennen. Er bringt aber keine GPU-Unterstützung mit, die der Host nicht bereitstellen kann. Teste zunächst die Treiber auf dem Host und gegebenenfalls das GPU-Toolkit in Docker. Erst danach lohnt sich die Suche nach einem Ollama-spezifischen Problem.",
+          "Die Befehle hier beziehen sich auf Linux mit Docker Engine. Für Windows über WSL gelten zusätzliche Voraussetzungen und unter macOS dokumentiert Ollama keine GPU-Beschleunigung in Docker Desktop. Auf einem Apple-Silicon-Rechner mit dem Ziel GPU-Inferenz ist die native App deshalb der naheliegende erste Versuch."
+        ]
+      ],
+      [
+        "Den Datenträger vom Container trennen",
+        [
+          "Das benannte Volume `iw-ollama-data` enthält die Modellablage des Beispielcontainers. Es überdauert das gezielte Ersetzen des Containers. Eine neue Container-Instanz mit demselben Volume kann dieselben Modellpakete sehen; dieselbe Modell-ID im Dateisystem ist trotzdem noch kein Beleg dafür, dass ein anderes Image sie auf identische Weise lädt.",
+          "```bash\ndocker volume create iw-ollama-data\ndocker run -d --name iw-ollama \\\n  -p 127.0.0.1:11434:11434 \\\n  -v iw-ollama-data:/root/.ollama \\\n  -e OLLAMA_NO_CLOUD=1 \\\n  ollama/ollama\n```",
+          "Das Beispiel verwendet bewusst einen lokalen Host-Port. Prüfe bei älteren Docker-Engine-Versionen den Hinweis zur Loopback-Veröffentlichung in der Docker-Dokumentation. Wenn du nur über `docker exec` testen willst, brauchst du die Portveröffentlichung nicht. Für einen reproduzierbaren Betrieb halte statt eines still wechselnden Standard-Tags die geprüfte Image-Version oder den Image-Digest fest."
+        ]
+      ],
+      [
+        "GPU-Unterstützung am passenden Layer testen",
+        [
+          "Bei NVIDIA dokumentiert Ollama `--gpus=all` nach Einrichtung des NVIDIA Container Toolkit. Prüfe das Toolkit mit NVIDIAs offiziellem Beispiel, bevor du den Ollama-Container neu erstellst. Für AMD nennt die Ollama-Dokumentation das Image `ollama/ollama:rocm` und die Geräte `/dev/kfd` und `/dev/dri`; das ist ein anderer Pfad und kein Ersatz für passende ROCm-Treiber.",
+          "Verwende pro Test genau einen Container auf demselben Host-Port. Starte für die GPU-Variante bewusst eine neue Instanz mit der vorgesehenen Gerätezuordnung und demselben Daten-Volume. Gib nicht den gesamten Host oder pauschale Privilegien frei, um eine fehlende Gerätezuordnung zu überdecken.",
+          "```bash\ndocker exec -it iw-ollama ollama run qwen2.5:1.5b 'Was bedeutet ein Docker-Volume?'\ndocker exec iw-ollama ollama ps\ndocker logs --tail 40 iw-ollama\n```"
+        ]
+      ],
+      [
+        "Mit einem Modell- und einem Imagewechsel umgehen",
+        [
+          "Teste Upgrades zuerst mit einer kurzen, bekannten Anfrage und gegebenenfalls einem separat angelegten Test-Volume. Prüfe Startzeit, tatsächlich verwendeten Prozessor und Modellliste. Plane zurück auf das vorher festgehaltene Image, wenn das Backend auf CPU zurückfällt oder dauerhaft mehr Speicher beansprucht.",
+          "Beende einen Testcontainer bei Bedarf; lösche aber nicht das Volume, solange du die Modelle behalten willst. Ein neues Image repariert keinen fehlenden Host-Treiber und ein neues Daten-Volume keinen Netzwerkfehler. Diese Trennung spart im Betrieb typischerweise mehr Zeit als ein pauschaler Reset."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Docker auf CPU, NVIDIA und AMD",
+        "https://docs.ollama.com/docker"
+      ],
+      [
+        "NVIDIA: Container Toolkit testen",
+        "https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/sample-workload.html"
+      ],
+      [
+        "Docker: Ports lokal binden",
+        "https://docs.docker.com/engine/network/port-publishing/"
+      ],
+      [
+        "Docker: Volumes",
+        "https://docs.docker.com/engine/storage/volumes/"
+      ],
+      [
+        "Ollama: Cloudmodus und Docker auf macOS",
+        "https://docs.ollama.com/faq"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-offline-betrieb",
+    "title": "Ollama wirklich offline bereitstellen: Transfer, Modellherkunft und Abnahmetest",
+    "description": "Einen isolierten Ollama-Rechner ohne Registry-Zugriff versorgen: Modell, Laufzeit, Lizenz und Hash vorbereiten, lokal importieren und den Datenfluss prüfen.",
+    "sections": [
+      [
+        "Offlinefähig ist nicht dasselbe wie offline bereitgestellt",
+        [
+          "Ein Laptop, auf dem bereits ein Modell heruntergeladen wurde, kann häufig offline weiterarbeiten. Bei einem isolierten Rechner fällt dagegen schon die Erstinstallation anders aus: Betriebssystempakete, Laufzeit und Modellartefakte müssen vorab bereitstehen. Für diese Strecke ist ein freigegebener Übergabeprozess wichtiger als ein cleverer Workaround.",
+          "Klär vor dem Download drei Fragen: Welche CPU-Plattform hat das Ziel? Darf das Modell für den vorgesehenen Zweck genutzt und übertragen werden? Enthält das Paket alle Modellteile? Ein halber Download, ein falscher ARM-/x86-Build oder fehlende Bibliotheken lassen sich am Ziel ohne Internet nicht bequem nachladen."
+        ]
+      ],
+      [
+        "Ein nachvollziehbares Transferpaket vor der Übergabe bauen",
+        [
+          "Lade von den offiziellen Release- und Modellseiten. Speichere die Runtime-Version, den Modellanbieter, den festen Dateinamen oder die exakte Repository-Revision, Lizenzhinweise und SHA-256-Hashes in einem Manifest. Wenn im Modellrepository mehrere gleichnamige Quantisierungen liegen, verwende nicht nur einen Produktnamen als Identität.",
+          "Ein Hash dokumentiert Gleichheit mit einer bekannten Datei. Er sagt nichts über die Lizenz oder über die Sicherheit des Inhalts aus. Bei einem GGUF bleiben ein veröffentlichter Hersteller-Hash, deine eigene Prüfsumme und das Protokoll des erlaubten Transferwegs getrennte Nachweise. Kopiere keine Authentifizierungsdateien, Tokens oder kompletten Benutzerprofile vom Online-Rechner."
+        ]
+      ],
+      [
+        "Import ohne Registry auf dem Ziel",
+        [
+          "Für ein unterstütztes GGUF-Textmodell kann Ollama die lokale Datei über ein Modelfile einbinden. Halte den Dateinamen passend zum gegebenen Beispiel. Das folgende Paket arbeitet mit einer Einzeldatei; bei geteilten Gewichten müssen laut Importdokumentation alle vorgesehenen Teile vorhanden sein. Ein Modelfile mit einem Registry-Tag statt Dateipfad ist für diesen Offline-Weg ungeeignet, wenn das Modell nicht bereits vor Ort liegt.",
+          "```text\nFROM ./beispielmodell.gguf\n```",
+          "```bash\nollama create team-modell:2026-12 -f ./Modelfile\nollama run team-modell:2026-12 'Antworte mit einem Satz auf Deutsch.'\n```",
+          "Setze `OLLAMA_NO_CLOUD=1` in der Umgebung des Ollama-Servers und starte ihn nach dieser Änderung neu. Nutze eine ausschließlich lokal angebundene Oberfläche. Teste den Import nicht mit einer Datei, deren Herkunft oder Modellarchitektur du nicht kennst."
+        ]
+      ],
+      [
+        "Was bei der Abnahme geprüft werden muss",
+        [
+          "Prüfe auf dem isolierten Ziel einen Neustart, den lokalen Modellnamen und eine neue harmlose Anfrage. Lass danach kontrollieren, dass die Geräte- beziehungsweise Netzkonfiguration ausgehende Verbindungen erwartungsgemäß verhindert. Eine funktionierende Antwort bei getrennter Internetverbindung ist ein Funktionsnachweis, sagt aber alleine nicht, welche Verbindungen die gleiche Anwendung auf einem verbundenen Rechner versuchen würde.",
+          "Konfiguriere Updates, Diagnose und Backups bewusst. Eine über die Cloud synchronisierte Zwischenablage, Telemetrie einer Zusatzanwendung oder ein Online-OCR-Dienst können den gewünschten Offline-Pfad aushebeln. Teste deshalb die gesamte Strecke vom Eingabefeld bis zum Export. Plane bei Updates dieselbe Abnahme noch einmal, damit aus „offline installiert“ kein unbelegtes Daueretikett wird."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: GGUF-Import aus lokalen Dateien",
+        "https://docs.ollama.com/import"
+      ],
+      [
+        "Ollama: Lokaler Modus ohne Cloudfunktionen",
+        "https://docs.ollama.com/faq"
+      ],
+      [
+        "Ollama: Offizielle Release-Artefakte",
+        "https://github.com/ollama/ollama/releases"
+      ],
+      [
+        "Ollama: Modelfile und Modell-Lizenz",
+        "https://docs.ollama.com/modelfile"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-modelfile-gguf",
+    "title": "Ollama Modelfile: GGUF laden und ein geprüftes Profil versionieren",
+    "description": "GGUF-Quellen prüfen, ein Modelfile mit klaren Parametern anlegen und Template, Prompt und Gewichte als getrennte Änderungsebenen behandeln.",
+    "sections": [
+      [
+        "Ein Modelfile ist ein Rezept, kein Training",
+        [
+          "Ein Modelfile beschreibt, welche Gewichte Ollama lädt und mit welchen Voreinstellungen es das Modell aufruft. Legst du einen Systemtext oder einen Konfigurationswert fest, entsteht kein nachtrainiertes Modell. Das Ausgangsmodell behält seine Fähigkeiten und Fehler; das Profil macht nur einen konkreten Aufruf leichter reproduzierbar.",
+          "Für ein lokales Profil kannst du von einem bekannten Ollama-Tag ausgehen oder eine kompatible GGUF-Datei importieren. Kläre zuerst, ob du eine Variante für Chat statt für reine Textfortsetzung vor dir hast. Beide können dieselbe Größe und Architektur haben, aber im Gespräch deutlich anders reagieren."
+        ]
+      ],
+      [
+        "Eine externe GGUF-Datei bewusst auswählen",
+        [
+          "Notiere den ursprünglichen Modellanbieter, den Herausgeber der Quantisierung, Dateiname, Revision und Lizenz. Prüfe, ob die Quantisierung und Architektur zur installierten Ollama-Version passen. Bei gesplitteten Dateien gehören alle Teile zusammen; verwende einen Dateimuster-Ausdruck nur dort, wo er exakt die zugehörigen Teile erfasst.",
+          "Eine heruntergeladene GGUF-Datei wird beim Ollama-Import nicht neu quantisiert. Wenn du verschiedene Quantisierungen testen willst, verwende jeweils eigene Dateien und eindeutige Namen. Setze keine neue Lizenz in das Modelfile, die dem Ausgangsmodell widerspricht. Ein lokaler Import ist keine öffentliche Veröffentlichung und gewährt keine Rechte zur Weitergabe."
+        ]
+      ],
+      [
+        "Bau ein wiederverwendbares Profil und prüfe das Ergebnis",
+        [
+          "Leg das Modelfile neben die bekannte GGUF-Datei und richte einen knappen, gut testbaren Systemtext ein. Ein kleiner Kontextwert ist hier eine gewählte Voreinstellung, nicht die Grenze des Modells. Passe den Dateinamen an dein Artefakt an.",
+          "```text\nFROM ./modell-q4.gguf\nPARAMETER num_ctx 4096\nPARAMETER temperature 0.2\nSYSTEM Antworte auf Deutsch. Trenne überprüfbare Fakten von Annahmen.\n```",
+          "```bash\nollama create redaktion-test:v1 -f ./Modelfile\nollama show --modelfile redaktion-test:v1\nollama run redaktion-test:v1 'Nenne zwei gesicherte Unterschiede zwischen einem See und einem Fluss.'\n```",
+          "`show --modelfile` hilft bei der Fehlersuche, kann aber auf den lokalen Blob-Pfad der konkreten Installation verweisen. Für Weitergabe und Versionskontrolle speichere dein eigenes nachvollziehbares Rezept, nicht einen maschinenspezifischen Blob-Pfad. Prüfe bei Änderungen, ob wirklich die neue Versionsbezeichnung angewählt wurde."
+        ]
+      ],
+      [
+        "Template nur ändern, wenn du den Grund kennst",
+        [
+          "Ein Chat-Template ist die Verpackung für Rollen und Nachrichten. Falsche Rollenmarkierungen oder Stop-Sequenzen können dazu führen, dass ein sonst brauchbares Modell Anweisungen ignoriert, Prompt-Teile wiederholt oder zu früh abbricht. Verwende zuerst die vorgesehene Modellvorlage. Greife nur ein, wenn der Upstream eine abweichende Vorlage beschreibt und du die Rollen mit einem kleinen Test prüfen kannst.",
+          "Führe vor und nach einer Änderung mehrere identische Chats durch: eine normale Frage, eine Rückfrage mit zwei Nachrichten und eine Anfrage, bei der das Modell früh stoppen soll. Wenn alle drei unbrauchbar werden, ändere nicht gleichzeitig Template, Quantisierung und Temperatur. Trenne die Versuche, damit eine Version nachvollziehbar bleibt."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Modelfile-Referenz und Chat-Templates",
+        "https://docs.ollama.com/modelfile"
+      ],
+      [
+        "Ollama: GGUF- und Safetensors-Import",
+        "https://docs.ollama.com/import"
+      ],
+      [
+        "Ollama: Lokale CLI-Referenz",
+        "https://docs.ollama.com/cli"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-strukturierte-json-ausgaben",
+    "title": "Ollama Structured Outputs: Daten mit JSON-Schema extrahieren",
+    "description": "Ein lokales LLM soll aus einem Satz strukturierte Daten liefern? So definierst du das Format, prüfst die JSON-Antwort und verhinderst erfundene Werte.",
+    "sections": [
+      [
+        "Gültiges JSON ist nur die erste Prüfung",
+        [
+          "Ein Modell kann korrektes JSON ausgeben und trotzdem ein Datum halluzinieren. Für Anfragen, Bestandsdaten oder Meldungen brauchst du deshalb drei voneinander getrennte Checks: Der Text lässt sich parsen, das Ergebnis erfüllt das bekannte Schema und die Werte sind im Ausgangstext belegt. Ein Erfolg auf der ersten Ebene sagt nichts über die letzte.",
+          "Ollamas nativer Chat-Endpunkt nimmt im Feld `format` entweder `\"json\"` oder ein JSON-Schema entgegen. Der erste Modus ist passend, wenn du lediglich ein gültiges JSON-Objekt erwartest. Ein Schema setzt zusätzlich eine vereinbarte Struktur. Prüfe bei einem Cloud- oder OpenAI-kompatiblen Client die entsprechende Funktionsparität separat; die lokale Implementierung ist hier der Bezugspunkt."
+        ]
+      ],
+      [
+        "Ein klein gehaltenes Extraktionsformat definieren",
+        [
+          "Dieses Beispiel liest eine ausdrücklich genannte Stückzahl aus einem Aufgabentext. Wenn sie fehlt, erlaubt das Schema `null`, nicht null Stück. Die Eingabe ist absichtlich überschaubar, damit ein falscher Wert sofort auffällt. Voraussetzung: laufendes lokales Ollama und der lokal geladene Tag `qwen2.5:1.5b`.",
+          "```python\nimport json\nfrom urllib.request import Request, urlopen\n\nschema = {\"type\": \"object\", \"properties\": {\n    \"produkt\": {\"type\": \"string\"},\n    \"menge\": {\"type\": [\"integer\", \"null\"]}\n}, \"required\": [\"produkt\", \"menge\"], \"additionalProperties\": False}\nprompt = ('Extrahiere Produkt und ausdrücklich genannte Stückzahl. '\n          'Verwende null, wenn keine Anzahl genannt ist. Text: Bitte 12 Ordner bestellen.')\npayload = {\"model\": \"qwen2.5:1.5b\", \"messages\": [{\"role\": \"user\", \"content\": prompt}],\n           \"stream\": False, \"format\": schema, \"options\": {\"temperature\": 0}}\nreq = Request(\"http://127.0.0.1:11434/api/chat\", data=json.dumps(payload).encode(),\n              headers={\"Content-Type\": \"application/json\"})\nwith urlopen(req, timeout=120) as resp:\n    data = json.loads(json.load(resp)[\"message\"][\"content\"])\nif not isinstance(data, dict) or set(data) != {\"produkt\", \"menge\"}:\n    raise ValueError(\"Unerwartete Antwortstruktur\")\nif not isinstance(data[\"produkt\"], str) or data[\"menge\"] != 12 or type(data[\"menge\"]) is not int:\n    raise ValueError(\"Extraktion stimmt nicht mit dem Testsatz überein\")\nprint(data)\n```",
+          "Die `12` ist nur der Testwert des Beispiels, keine allgemeine Produktionsvalidierung. In einer Anwendung mit wechselnden Texten prüfst du Typen und erlaubte Felder mit einem vollständigen Validator und gleichst wichtige Werte mit der Quelle ab. Bei abstrakten Labels kann stattdessen eine definierte Auswahlliste plus Belegstelle helfen."
+        ]
+      ],
+      [
+        "Mit Randfällen arbeiten, nicht nur mit dem guten Beispiel",
+        [
+          "Teste „Ordner nachbestellen“ ohne Menge, „12 oder 24 Ordner“ mit Mehrdeutigkeit und „12 Ordner, davon 2 beschädigt“ mit zwei Zahlen. Beschreibe im Schema und im Prompt, welche Information gesucht ist. Wenn auch eine mehrdeutige Menge `null` ergeben soll, muss diese Regel sowohl in den Tests als auch im Anwendungsprozess auftauchen.",
+          "Eine Antwort, die nicht validiert, sollte ein nachvollziehbarer Fehlerzustand sein, kein Anlass für eine unendliche Schleife. Speichere bei Testläufen Parsing-Fehler, Schema-Verstöße und inhaltliche Fehler getrennt. Damit siehst du, ob eine engere Form, ein klarerer Prompt oder ein anderes Modell nötig ist."
+        ]
+      ],
+      [
+        "Was nicht in die Modellantwort ausgelagert werden sollte",
+        [
+          "Stückzahlen, Kundennummern und Termine solltest du nicht ungeprüft an Folgesysteme senden. Die Anwendung entscheidet, welche Felder übernommen werden und ob eine menschliche Freigabe nötig ist. Das Modell liefert einen Vorschlag; es löst durch ein formal korrektes Ergebnis keine Bestellung, Änderung oder Veröffentlichung aus.",
+          "Ein Schema mit fünf gut beschriebenen Feldern ist für einen ersten Test besser als ein großes, aus einer ganzen Datenbank abgeleitetes Objekt. Frage nur Daten ab, die für die Aufgabe erforderlich sind, und halte die Quellenstelle bei wichtigen Werten daneben."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Strukturierte Ausgaben mit JSON-Schema",
+        "https://docs.ollama.com/capabilities/structured-outputs"
+      ],
+      [
+        "Ollama: /api/chat und Optionen",
+        "https://docs.ollama.com/api/chat"
+      ],
+      [
+        "JSON Schema: Objekttyp und Eigenschaften",
+        "https://json-schema.org/understanding-json-schema/reference/object"
+      ],
+      [
+        "Ollama: Qwen2.5-Modellbibliothek",
+        "https://ollama.com/library/qwen2.5/tags"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-deutsch-testen",
+    "title": "Deutschsprachige Ollama-Modelle testen: Ein kleines Benchmark-Set für echte Aufgaben",
+    "description": "Lokale Modelle mit deutschen Aufträgen, Negativfällen und reproduzierbarer Auswertung vergleichen, statt aus allgemeinen Ranglisten auf Deutschqualität zu schließen.",
+    "sections": [
+      [
+        "Die Anforderungen als Tests formulieren",
+        [
+          "Ein Modell, das flüssig auf Deutsch schreibt, ist nicht automatisch gut bei deutschsprachigen Belegen. Trenne Sprachqualität, Anweisungstreue und Fakten. Für einen Redaktions- oder Büroassistenten sind etwa Zahlen und Quellen in einer Zusammenfassung oft wichtiger als elegante Formulierungen.",
+          "Beginne mit zwölf kurzen Aufgaben aus deiner tatsächlichen Nutzung. Verteile sie auf Zusammenfassen, Extrahieren, Umformulieren und Antworten aus einem mitgelieferten Text. Nimm mindestens zwei Fälle auf, in denen eine Auskunft nicht möglich ist, und zwei mit ähnlich aussehenden Zahlen oder Personen. Verwende selbst erstellte oder freigegebene Beispiele, keine privaten Nachrichten aus dem Arbeitsalltag."
+        ]
+      ],
+      [
+        "Ein konkreter Testfall für Zahlentreue",
+        [
+          "Beispielmaterial: „Im Oktober gingen 17 Anfragen ein, im November 21. Drei der 21 November-Anfragen kamen per E-Mail.“ Auftrag: „Nenne November-Gesamtzahl und E-Mail-Anfragen in einer Zeile. Keine zusätzliche Hochrechnung.“ Erwartet sind die Werte 21 und 3 mit eindeutigem Bezug. Eine falsche Zuordnung bleibt falsch, auch wenn beide Zahlen vorkommen.",
+          "Ein zweiter Fall prüft Nichtwissen. Wenn du im selben Text nach der Zahl im Dezember fragst, ist „nicht angegeben“ das erwartete Ergebnis. Wenn diese Aufgaben allein schon scheitern, wäre ein schönerer Prompt für den späteren Live-Einsatz keine ausreichende Qualitätskontrolle."
+        ]
+      ],
+      [
+        "Modelle fair antreten lassen",
+        [
+          "Halte Modelltag und Digest, Prompt, Systemnachricht, Antwortlänge und Backend-Optionen pro Lauf fest. Variiere jeweils nur einen Faktor. Verwende sowohl dieselben Aufgaben als auch Beispiele, die du erst nach der Abstimmung der Prompts zurückhältst. Sonst bewertest du unter Umständen nur, wie gut du ein Modell auf die Übungen eingestellt hast.",
+          "Trenne für die Bewertung korrekt/falsch von redaktionellem Eindruck. Werte eine Information, die wortwörtlich im Ergebnis stehen muss, automatisiert aus; lies sprachliche Tonalität gezielt nach. Bei einem Vergleich von zwei Modellen ist ein erster Blinddurchlauf sinnvoll, bei dem der Modellname nicht im Bewertungstext steht."
+        ]
+      ],
+      [
+        "Das Ergebnis so festhalten, dass es eine Entscheidung trägt",
+        [
+          "Notiere Erfolgsquote über alle Fälle, Fehlertypen und auffällige Beispiele, nicht nur eine Gesamtnote. Schreibe bei jedem schweren Fehler kurz auf, ob er falsche Zahlen, fehlende Belege, ignorierte Vorgaben oder lediglich Stil betraf. Dann lässt sich entscheiden, ob ein Modell für einfache Rohfassungen taugt, für die Extraktion aber ausgeschlossen werden sollte.",
+          "Wenn du Zeit misst, trenne kalte und warme Durchläufe. Die Ollama-API weist Ladedauer und eigentliche Ausgabe getrennt aus. Nutze das zur Interpretation, nicht als Ersatz für die relevante Zeit bis ein brauchbares Resultat erscheint. Behalte das Testset für Updates: Ein schnelleres Modell kann in genau den Fällen schlechter werden, die bei dir am häufigsten auftreten."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Ausgabe-, Lade- und Prompt-Metriken",
+        "https://docs.ollama.com/api/chat"
+      ],
+      [
+        "Ollama: Modell-Digests und Tags",
+        "https://docs.ollama.com/api/tags"
+      ],
+      [
+        "Ollama: Erzeugungsparameter, Kontext und Seed",
+        "https://docs.ollama.com/modelfile"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-vision-bilder",
+    "title": "Bilder lokal analysieren mit Ollama Vision: Screenshots, Grafiken und Grenzen",
+    "description": "Ein Vision-Modell mit einer PNG-Datei testen, korrekte Bildfähigkeit am Tag erkennen und zwischen Bildbeschreibung, Texterkennung und unbelegter Interpretation unterscheiden.",
+    "sections": [
+      [
+        "Der richtige Modelltag ist wichtiger als der Familienname",
+        [
+          "Ein Vision-Sprachmodell beantwortet Fragen zu einem Bild; es erzeugt nicht automatisch Bilder. In Ollamas Bibliothek akzeptiert `gemma3:4b` Bild- und Texteingaben. Die kleineren dort gelisteten Tags `gemma3:1b` und `gemma3:270m` sind reine Textvarianten. „Gemma3“ in einem Tutorial reicht als Angabe für Bildfähigkeit also nicht aus.",
+          "Plane vor dem Download Platz für das Modellpaket und Arbeitsspeicher für die Inferenz ein. Vergleiche bei unterschiedlichen Geräten erst eine einzelne kleine Bilddatei. Dass das Modell einen langen Textkontext nennt, ist keine Garantie, dass es große oder detailreiche Bilder auf schwacher Hardware zügig verarbeitet."
+        ]
+      ],
+      [
+        "Ein bewusst einfaches Testbild vorbereiten",
+        [
+          "Erzeuge selbst eine PNG-Datei mit den zwei Zahlen `21` und `17` und einem klaren Verhältnis, etwa mit zwei gezeichneten Balken. Nutze keine Kundenscreenshots. Frag einmal nach den sichtbaren Zahlen, einmal nach der Reihenfolge. Eine anschließende Frage nach einem nicht vorhandenen Datum prüft, ob das Modell bei einer nicht sichtbaren Angabe sauber aussteigt.",
+          "```bash\nollama pull gemma3:4b\nollama run gemma3:4b 'Welche zwei Zahlen sind in ./testgrafik.png sichtbar? Wenn sich etwas nicht lesen lässt, sag es.'\n```",
+          "Für native REST-Anfragen übergibst du die Bilddaten laut Ollama als Base64 in `messages[].images`; ein lokaler Dateipfad ist dort nicht dasselbe wie die Bilddaten. Ein SDK kann die Datei am Client lesen und für dich umwandeln. Schicke keine externen Bild-URLs, wenn du einen Offline-Test durchführen willst."
+        ]
+      ],
+      [
+        "Bildinhalt, extrahierter Text und Interpretation trennen",
+        [
+          "Für einen Alt-Text ist eine kurze, sachliche Beschreibung oft hilfreich, beispielsweise „Balkendiagramm mit zwei blauen Balken, links 21, rechts 17“. Ob die Werte korrekt sind, muss am Ausgangsbild geprüft werden. Soll eine Tabelle oder eine lange PDF-Seite wortgetreu erfasst werden, kann gezielte OCR die robustere erste Stufe sein.",
+          "Ein Modell kann selbstsicher eine Legende oder Farbe dazuerfinden. Frag nach konkreten sichtbaren Elementen und bitte ausdrücklich, unsichere Stellen zu benennen. Für winzige Schrift lohnt ein separat ausgeschnittener Abschnitt, dessen räumlichen Zusammenhang du in der Anfrage kurz erklärst. Prüfe dem Nutzer gezeigte Beschreibungen vor der Veröffentlichung, besonders bei Diagrammen und Produktdaten."
+        ]
+      ],
+      [
+        "Praxischeck für vertrauliche und öffentliche Bilder",
+        [
+          "Ein lokal gewähltes Modell ist nicht gleichbedeutend mit einer lokal bleibenden ganzen App. Prüfe Speicherort des Bildes, Oberfläche, Protokolle und Dateisynchronisierung, bevor du echte Screenshots einbindest. Verwende kleine, ungefährliche Beispieldateien, bis klar ist, welche Anwendung tatsächlich Daten liest.",
+          "Eine gute Abnahme trennt Lesbarkeit, Zeit und Fehler: Welche sichtbare Zahl hat das Modell richtig gelesen? Was hat es bei den nicht sichtbaren Angaben getan? Wie lange hat Bild plus Text gedauert? Damit kannst du später dieselbe Aufgabe mit einer anderen Modellvariante oder einer OCR-Stufe vergleichen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Vision-Eingabe und API-Bildformat",
+        "https://docs.ollama.com/capabilities/vision"
+      ],
+      [
+        "Ollama: Gemma3-Tags und unterstützte Eingaben",
+        "https://ollama.com/library/gemma3/tags"
+      ],
+      [
+        "Ollama: Lokale Nutzung und Cloudfunktionen",
+        "https://docs.ollama.com/faq"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-parallele-anfragen",
+    "title": "Ollama für mehrere Anfragen: Parallelität, Warteschlange und Keep-alive",
+    "description": "Lokalen Ollama-Durchsatz messen statt Anfragen stapeln. Verstehen, wann parallele Aufrufe Speicher kosten, HTTP 503 entsteht und ein schlanker Wartemodus besser ist.",
+    "sections": [
+      [
+        "Drei Stellschrauben für drei verschiedene Engpässe",
+        [
+          "Eine Warteschlange hält Anfragen zurück; sie macht den Rechner nicht schneller. Parallelität lässt ein geladenes Modell mehrere Anfragen gleichzeitig bearbeiten, kostet aber zusätzlichen Kontextspeicher. Die Anzahl geladener Modelle wiederum entscheidet darüber, ob verschiedene Modellgewichte gleichzeitig im Speicher bleiben können.",
+          "Ollama dokumentiert dafür drei getrennte Schalter: `OLLAMA_MAX_QUEUE`, `OLLAMA_NUM_PARALLEL` und `OLLAMA_MAX_LOADED_MODELS`. Standardwerte und nutzbare Parallelität variieren nach Backend, Modell und verfügbarem Speicher. Ändere nicht alle Werte zugleich. Wenn schon zwei Modelle nicht gemeinsam passen, führt ein hoher Queue-Wert vor allem dazu, dass Nutzer länger warten."
+        ]
+      ],
+      [
+        "Eine kleine Baseline aufbauen",
+        [
+          "Miss zuerst einen Modelltag und eine Anfrage gleichzeitig. Dann schicke zwei gleichlange Anfragen gleichzeitig. Erhebe für jede Anfrage Startzeit, erste Ausgabe, Abschlusszeit und Statuscode. Vergleiche die längste Wartezeit und die Zahl komplett beantworteter Anfragen pro Minute. Auf kleinen Rechnern ist ein zügiges Nacheinander oft nützlicher als ein längeres Nebeneinander.",
+          "Starte mit festen Testinputs, nicht mit privaten Protokollen. Halte die Kontextgrenze gleich und zähle separat, wann das Modell geladen werden musste. Andernfalls verwechselst du bei der Auswertung die Ladezeit mit einer wirkungslosen Tuning-Einstellung."
+        ]
+      ],
+      [
+        "Warteschlange und Keep-alive begrenzen",
+        [
+          "Für einen ausdrücklich isolierten Versuch in einer freien lokalen Shell kannst du mit sehr kleinen Werten starten. Beende vorher nur deine eigene bereits laufende Ollama-Testinstanz, wenn sie denselben Port belegt. Bei einem verwalteten Dienst konfigurierst du stattdessen dessen Umgebung.",
+          "```bash\nOLLAMA_MAX_LOADED_MODELS=1 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_QUEUE=4 ollama serve\n```",
+          "Im Chat-Request steuert `keep_alive`, wie lange ein Modell nach seiner Nutzung geladen bleibt. `0` entlädt es direkt nach dem Aufruf; für dauernd wiederkehrende kurze Requests kann das unnötige Ladezeit verursachen. Längeres Warmhalten spart Zeit, belegt aber Speicher für andere Modelle oder Anwendungen. Setze einen Wert passend zum tatsächlichen Anfrageprofil und prüfe ihn mit `ollama ps`."
+        ]
+      ],
+      [
+        "Überlast definiert behandeln",
+        [
+          "Ollama dokumentiert HTTP 503, wenn der lokale Server wegen zu vieler Anfragen keine weiteren annimmt. Lass den Client nicht immer wieder sofort dieselbe Anfrage starten. Begrenze die Zahl gleichzeitig aktiver Requests auf App-Seite, gib verständlichen Status zurück und verwende bei reinen Lese- oder Generierungsaufgaben höchstens begrenzte Wiederholungen mit Wartezeit. Interaktive Anfragen brauchen eine andere maximale Wartezeit als ein Nachtlauf.",
+          "Wenn ein Modell mit vier parallelen Anfragen dieselbe großzügige Kontextgrenze wie im Einzeltest erhält, kann der Kontextbedarf stark steigen. Ollama veranschaulicht das mit einem pro Anfrage wachsenden Budget. Setze Schritttests mit kürzeren Prompts und prüfe erst danach, ob höhere Parallelität tatsächlich mehr abgeschlossene Anfragen liefert. Ein Wert, der lediglich mehr Anfragen annimmt und selten beendet, ist kein Durchsatzgewinn."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Warteschlange, Parallelität und Modell-Cache",
+        "https://docs.ollama.com/faq"
+      ],
+      [
+        "Ollama: Chat-Metriken und keep_alive",
+        "https://docs.ollama.com/api/chat"
+      ],
+      [
+        "Ollama: Modellkontext und Speicherdruck",
+        "https://docs.ollama.com/context-length"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-temperatur-top-p",
+    "title": "Ollama-Temperatur, Top-p und Seed: Antworten gezielt variieren",
+    "description": "Sampling-Regler im lokalen Chat kontrolliert vergleichen. Mit einer Übung für sachliche, verständliche Texte und klaren Grenzen für Wiederholbarkeit.",
+    "sections": [
+      [
+        "Warum dasselbe Modell verschiedene Texte schreibt",
+        [
+          "Ein Sprachmodell bewertet in jedem Schritt mögliche nächste Tokens. Die Auswahl daraus hängt vom Sampling ab. Temperatur verändert, wie stark sich wahrscheinliche von weniger wahrscheinlichen Kandidaten absetzen. Top-p begrenzt die Auswahl anhand kumulierter Wahrscheinlichkeit, Top-k anhand einer festen maximalen Zahl von Kandidaten.",
+          "Niedrige Werte sind kein Wahrheitsmodus. Wenn das Modell den falschen Begriff besonders wahrscheinlich findet, kann niedrige Temperatur den Fehler sogar besonders zuverlässig wiederholen. Umgekehrt bedeutet mehr Vielfalt nicht automatisch bessere Kreativität. Erst eine konkrete Aufgabe gibt vor, welche Art Variation hilfreich ist."
+        ]
+      ],
+      [
+        "Wähl erst einen Basisprompt, dann genau einen Regler",
+        [
+          "Probier zunächst eine verständliche, kurze Variante für knappes Servicematerial. Beispiel: „Mach den Satz ‚Nach Eingang vollständiger Unterlagen teilen wir den Bearbeitungsstand innerhalb von drei Werktagen mit‘ verständlicher. Behalte die Bedingungen und die Zahl unverändert.“ Prüfe, ob die Frist weiterhin drei Werktage beträgt und ob der Text aus der Bedingung nicht plötzlich ein garantiertes Ergebnis macht.",
+          "Verwende denselben Chatverlauf und denselben Modelltag. In einem interaktiven Ollama-Chat kannst du die Temperatur per `/set parameter temperature 0.2` ändern. Für einen fairen Vergleich starte anschließend einen neuen Chat und wiederhole denselben Prompt mit beispielsweise `0.8`. Die Zahlen sind Versuchseinstellungen, keine allgemein richtigen Werte.",
+          "Die maximale Antwortlänge steuerst du separat, etwa über `num_predict` in den dokumentierten Modellparametern. Kürzeres Ausgabelimit macht eine Erklärung nicht automatisch verständlicher; eine zu enge Grenze kann entscheidende Voraussetzungen abschneiden."
+        ]
+      ],
+      [
+        "Ein Seed macht Versuche nachvollziehbarer, nicht absolut identisch",
+        [
+          "Ein Seed legt die Zufallsinitialisierung der Ausgabe fest. Bei ansonsten gleichen Bedingungen macht das Vergleiche nachvollziehbarer. Verlass dich aber nicht darauf, dass zwei Rechner, andere Runtime-Versionen, Quantisierungen oder geänderte Chat-Templates bytegenau denselben Text produzieren. Notiere daher die Umgebung und nicht nur die Seed-Zahl.",
+          "Wenn eine Anwendung immer genau eine feste Formel, Zahl oder Auswahl zurückgeben soll, ist ein Prüf- oder Regelmechanismus im Programm meist zuverlässiger als immer feinere Parameter. Verwende Sampling zum Steuern von Textvarianten, nicht als Ersatz für Plausibilitätskontrolle."
+        ]
+      ],
+      [
+        "Verständlich ist nicht automatisch barrierefrei",
+        [
+          "Für sachliche Umformulierungen sprich zuerst die Zielgruppe an, nenne Fachwörter, die erklärt werden sollen, und halte Zahlen sowie Bedingungen fest. Lass eine Person den neuen Text anhand des Originals prüfen. Eine maschinell vereinfachte Fassung erfüllt nicht automatisch Kriterien für Leichte Sprache, zugängliche Redaktion oder Web-Barrierefreiheit.",
+          "Bewerte drei Varianten nebeneinander nach Lesbarkeit und Bedeutung. Eine Fassung, die flüssig klingt, aber eine Voraussetzung weglässt, ist schlechter als eine etwas längere korrekte Version. Nutze das Modell zum Vorschlagen; überlass die redaktionelle Freigabe Menschen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Temperatur, Top-k, Top-p, Seed und num_predict",
+        "https://docs.ollama.com/modelfile"
+      ],
+      [
+        "Ollama: Laufzeitparameter und interaktives Setzen",
+        "https://docs.ollama.com/faq"
+      ],
+      [
+        "W3C: Verständlichkeit als Zugänglichkeitskriterium",
+        "https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html"
+      ]
+    ]
+  }
+]

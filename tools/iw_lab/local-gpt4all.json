@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "gpt4all",
+    "title": "GPT4All LocalDocs: Ein Verzeichnis als lokalen Wissensbestand nutzen",
+    "description": "Mit GPT4All einen kleinen Ordner indexieren, Fundstellen kontrollieren und lokale Embeddings von optionalen Cloud-Diensten trennen.",
+    "sections": [
+      [
+        "Der Unterschied zum gewöhnlichen Chat-Anhang",
+        [
+          "LocalDocs in GPT4All arbeitet mit benannten Sammlungen, die jeweils auf ein Verzeichnis zeigen. Die App zerlegt unterstützte Dateien in Ausschnitte, bildet Suchvektoren und reicht passende Ausschnitte als zusätzlichen Kontext an das Chatmodell. Das ist praktisch, wenn derselbe kleine Bestand mehrmals befragt wird, statt bei jeder Unterhaltung neue Dateien anzuhängen.",
+          "Diese Sammlung ist kein zuverlässiges Archivsystem. Der Chat liefert einen Such- und Entwurfszugang. Wenn ein Dokument nicht aufgenommen wurde, das Indexieren noch läuft oder die falsche Sammlung aktiv ist, kann eine flüssige Antwort trotzdem inhaltlich falsch ausfallen. Deshalb ist die Quelle wichtiger als die Formulierung."
+        ]
+      ],
+      [
+        "Eine erste Sammlung Schritt für Schritt",
+        [
+          "Lege einen eigenen Testordner statt des kompletten Dokumentenverzeichnisses an. Speichere darin je eine kleine Textdatei für einen fiktiven Projekttermin, eine Reisekostenregel und ein Gerätekürzel. Öffne LocalDocs, füge eine Sammlung hinzu und verknüpfe den Ordner. Warte für einen reproduzierbaren Test bis zum Status Ready. Aktiviere die Sammlung im Chat und stelle dann eine gezielte Frage zu genau einer Datei.",
+          "Öffne unter der Antwort Sources und kontrolliere die angezeigte Datei. Ob die Fundstelle den Satz wirklich trägt, entscheidest du am Original. Für einen Negativtest frage nach einem nicht vorhandenen Stellvertreter. Die richtige Reaktion ist „nicht gefunden“, nicht die plausibelste Person aus einer anderen Datei. Wenn Quelle und Antwort auseinanderlaufen, verkleinere die Sammlung oder präzisiere die Frage."
+        ]
+      ],
+      [
+        "Embeddings lokal halten und Dateiformate prüfen",
+        [
+          "Unter LocalDocs Settings dokumentiert GPT4All die erlaubten Dateierweiterungen und die Möglichkeit, Snippet-Länge sowie maximale Trefferzahl zu ändern. Prüfe die Liste in deiner Version. Ein PDF ohne Textebene benötigt gegebenenfalls eine separate lokale OCR-Aufbereitung; ein allgemein gültiger Qualitätswert für Tabellen oder Scans ist aus der Dateiendung nicht ableitbar.",
+          "Die Einstellung „Use Nomic Embed API“ ist in der Dokumentation standardmäßig aus und würde die Indizierung nach Aktivierung außerhalb des Geräts durchführen. Für einen lokalen Ablauf lasse sie aus und wähle zusätzlich ein lokal laufendes Chatmodell. Das sind zwei getrennte Entscheidungen: Wo werden Suchvektoren erzeugt, und wo entsteht die Antwort? Prüfe nach geänderten Einstellungen, ob du die Sammlung neu aufbauen musst."
+        ]
+      ],
+      [
+        "Der lokale Server ersetzt keine Sammlungsverwaltung",
+        [
+          "GPT4All dokumentiert eine OpenAI-kompatible lokale HTTP-API mit Standardadresse http://127.0.0.1:4891/v1. Ihre Dokumentation beschreibt die Aktivierung der LocalDocs-Sammlung über die App-Oberfläche, nicht über die API selbst. Das ist wichtig für Automatisierungen, die unterschiedliche Sammlungen dynamisch auswählen sollen; gehe nicht davon aus, dass ein reiner API-Client diese Arbeit ohne Oberfläche unterstützt.",
+          "Als Auswahlregel: Für wiederholte Recherche in wenigen gepflegten Ordnern lohnt ein Test mit LocalDocs. Wenn du Indexierung, Trefferlogik und Auswahl pro Anfrage im eigenen Code kontrollieren musst, sind eine explizite Embedding-Pipeline und eine Datenbank besser nachvollziehbar. Entscheide erst nach einer Probe mit passenden und absichtlich unpassenden Fragen."
+        ]
+      ],
+      [
+        "So erkennst du eine veraltete oder zu breite Sammlung",
+        [
+          "Erstelle zuerst zwei künstliche Fassungen derselben Notiz mit klaren Datumsständen. Frage jeweils nach einem Datum aus einer bestimmten Fassung und öffne danach die Quellenansicht. Erscheint immer dieselbe Fassung, obwohl beide für sich lesbar sind, helfen klare Dateinamen, eine schmalere Sammlung oder eine auf den Stand bezogene Frage.",
+          "Ändere danach absichtlich eine Testdatei und kontrolliere, ob die neue Angabe nach aktualisierter Indexierung erscheint. Stelle zusätzlich dieselbe Frage ohne aktivierte Sammlung. So siehst du, ob die Antwort aus dem Bestand kommt oder ob das Modell auch ohne diese Quelle eine ähnlich klingende Antwort erfindet."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "GPT4All: LocalDocs und Quellenansicht",
+        "https://docs.gpt4all.io/gpt4all_desktop/localdocs.html"
+      ],
+      [
+        "GPT4All: Lokale und externe Embedding-Einstellungen",
+        "https://docs.gpt4all.io/gpt4all_desktop/settings.html"
+      ],
+      [
+        "GPT4All: Modelle und lokale Dateien",
+        "https://docs.gpt4all.io/gpt4all_desktop/models.html"
+      ],
+      [
+        "GPT4All: HTTP-API und LocalDocs-Grenzen",
+        "https://docs.gpt4all.io/gpt4all_api_server/home.html"
+      ]
+    ]
+  }
+]

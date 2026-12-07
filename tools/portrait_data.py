@@ -22,4 +22,20 @@ def load_portraits():
                     raise ValueError(f'Portrait slug collision: {group}:{row["slug"]}')
                 reserved.add(row['slug'])
             data[group].extend(rows)
+    mapping = ROOT / 'content/portrait-logo-map.json'
+    if mapping.is_file():
+        overrides = json.loads(mapping.read_text(encoding='utf-8'))
+        assets = json.loads((ROOT / 'content/portrait-logos/manifest.json').read_text(encoding='utf-8'))
+        companies = {row['slug']: row for row in data['companies']}
+        for slug, mark in overrides.items():
+            if slug not in companies or mark.get('asset') not in assets or not mark.get('label'):
+                raise ValueError(f'Unresolved company logo: {slug}')
+            companies[slug]['logo'] = mark
+        for model in data['models']:
+            if not (model.get('logo') or {}).get('asset') and model['company'] in overrides:
+                mark = overrides[model['company']]
+                model['logo'] = {
+                    'asset': mark['asset'],
+                    'label': companies[model['company']]['name'] + ': Anbieterlogo, kein eigenständiges Modelllogo',
+                }
     return data

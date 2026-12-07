@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "llama-cpp",
+    "title": "llama.cpp: GGUF ohne Modellmanager direkt im Terminal starten",
+    "description": "Ein eigenes GGUF in llama.cpp laden, CLI und Bibliothek verstehen, einen CPU-Referenzlauf machen und GPU-Offload sichtbar überprüfen.",
+    "sections": [
+      [
+        "Wann du direkt zur Laufzeit greifen solltest",
+        [
+          "llama.cpp ist eine Inferenzlaufzeit für kompatible Modelle. Im Unterschied zu einer verwalteten Modellbibliothek kannst du ihr gezielt eine bestimmte GGUF-Datei geben und die Laufzeitparameter selbst auswählen. Das ist praktisch, wenn du eine konkrete Quantisierung vergleichen oder ein Modell mit genau dieser Datei reproduzieren willst.",
+          "Das Projekt liefert mehrere Programme. `llama cli` beziehungsweise die eigenständige `llama-cli`-Binärdatei sind für die Terminalnutzung gedacht. Der HTTP-Dienst ist ein separater Betriebsweg. Welche Verknüpfungen nach der Installation vorliegen, hängt von Release und Paket ab. Verlass dich beim Namen und bei den Flags auf die Hilfe deiner installierten Version."
+        ]
+      ],
+      [
+        "Paket und Modell getrennt wählen",
+        [
+          "Nutze die offizielle Projekt- und Release-Seite oder den offiziellen Build-Leitfaden. Wähle Paket und Backend passend zur Maschine. Ein CPU-Build reicht für den ersten Test; GPU-Abhängigkeiten lohnen sich erst, wenn die Basis streckenweise funktioniert. Prüfe bei einem fertig gepackten Build, ob du den passenden Architektur- und Backendtyp geladen hast.",
+          "Beispiel für einen bewusst kleinen Texttest: Im Repository `ggml-org/Qwen3.5-0.8B-GGUF` liegt die Datei `Qwen3.5-0.8B-Q4_0.gguf`. Speichere sie sichtbar im Arbeitsordner. Die Dateiliste führt auch Projektor-Artefakte für multimodale Nutzung. Sie sind nicht die Textmodell-Hauptdatei; für diesen reinen Textlauf lädst du keinen separaten Projektor."
+        ]
+      ],
+      [
+        "Ein klarer Referenzlauf ohne GPU-Schichten",
+        [
+          "Teste zuerst, ob eine vorher festgelegte harmlose Anfrage beantwortet wird. Die Option `-m` zeigt auf genau die lokale Datei; `--gpu-layers 0` hält Modellschichten aus dem VRAM. Die Ausgabe ist hier begrenzt. Der Einzelrunden-Modus beendet den Prozess danach, statt im Gespräch zu warten.",
+          "```bash\nllama cli -m ./Qwen3.5-0.8B-Q4_0.gguf --gpu-layers 0 \\\n  --single-turn -n 128 -p 'Erkläre in einem kurzen Satz, was ein Flussdelta ist.'\n```",
+          "Wenn dein Paket nur die eigenständige CLI liefert, versuche denselben Aufruf mit `llama-cli` statt `llama cli`. Solltest du ein älteres Beispiel mit anderen Standardwerten finden, prüfe zuerst die lokale Hilfe mit `--help`. Eine korrekt gewählte GGUF-Datei ist noch keine Garantie, dass ein deutlich älterer Build ihre Architektur oder Vorlage kennt."
+        ]
+      ],
+      [
+        "GPU-Offload sichtbar ändern statt abschätzen",
+        [
+          "Mit einem passenden GPU-Build kannst du denselben Aufruf ohne den erzwungenen CPU-Wert wiederholen oder eine kleine feste Zahl von GPU-Schichten setzen. Lies die Meldungen beim Laden: Die Zahl ausgelagerter Schichten, erfolgreiche Backend-Erkennung und tatsächlicher Speicherverbrauch sind aussagekräftiger als eine Vermutung auf Basis der Grafikkartenbezeichnung.",
+          "Notiere Runtime-Version, Modell-Dateihash, Kontext und Aufrufparameter. Ändere bei einem zweiten Versuch nur die Schichten oder nur die Quantisierung. Vergleiche Textqualität und Wartezeit getrennt. Damit liefert dir der Versuch einen brauchbaren Ausgangswert für dein Gerät statt eine pauschale Empfehlung für alle Systeme."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "llama.cpp: Projekt, Quickstart und offizielle Releases",
+        "https://github.com/ggml-org/llama.cpp"
+      ],
+      [
+        "llama.cpp: CLI-Optionen und GPU-Schichten",
+        "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/cli/README.md"
+      ],
+      [
+        "llama.cpp: CPU- und GPU-Builds",
+        "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/docs/build.md"
+      ],
+      [
+        "ggml-org: Qwen3.5-0.8B-GGUF-Originaldateiliste",
+        "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main"
+      ]
+    ]
+  },
+  {
+    "slug": "llama-cpp-server",
+    "title": "llama-server lokal starten: GGUF per OpenAI-kompatibler API ansprechen",
+    "description": "Ein GGUF mit llama.cpp als lokalen HTTP-Dienst laden, den Health-Check auswerten, einen Chat-Aufruf testen und Port, Alias und Browserzugriff richtig setzen.",
+    "sections": [
+      [
+        "Wann sich der lokale HTTP-Server lohnt",
+        [
+          "Wenn du lediglich im Terminal chatten möchtest, ist die CLI die einfachere Wahl. Für mehrere Aufrufe aus einem eigenen Programm oder zum Test eines vorhandenen OpenAI-kompatiblen Clients ist der HTTP-Server besser geeignet. Er lädt das Modell einmal und nimmt anschließend lokale Anfragen an.",
+          "„OpenAI-kompatibel“ beschreibt das Format der unterstützten Endpunkte. Ein Client kann eine bekannte Schnittstelle verwenden, ohne dass dein lokal gebundener Server Prompts an OpenAI versendet. Voraussetzung ist, dass der Client wirklich die lokale Base-URL verwendet und keinen Cloud-Fallback einschaltet."
+        ]
+      ],
+      [
+        "Mit einer festen lokalen Adresse und einem Alias starten",
+        [
+          "Nimm eine bekannte lokale GGUF-Datei und einen freien Port. `iw-lokal` ist ein selbst gewählter API-Alias, nicht die Modellfamilie. `--cors-origins localhost` beschränkt bei der dokumentierten Fassung Browserzugriffe auf dieselbe Origin. Bleib beim Test auf der Loopback-Adresse.",
+          "```bash\nllama serve -m ./Qwen3.5-0.8B-Q4_0.gguf \\\n  --host 127.0.0.1 --port 9931 --alias iw-lokal \\\n  --cors-origins localhost\n```",
+          "Wenn das Paket die Programme einzeln installiert, kann der Befehl analog `llama-server` statt `llama serve` heißen. Verwende die Hilfe der installierten Version, insbesondere wenn sie einen anderen Standardport erwartet. Weder der Alias noch eine CORS-Regel sind ein Zugriffsschutz für einen öffentlich erreichbaren Dienst."
+        ]
+      ],
+      [
+        "Readiness und eigentliche Modellantwort getrennt prüfen",
+        [
+          "Der dokumentierte `/health`-Endpunkt kann während des Ladens 503 liefern. Erst nach erfolgreichem Laden bedeutet 200, dass der Server bereit ist. `/v1/models` hilft beim Abgleich des für den Client sichtbaren Namens. Anschließend lässt sich ein Chat testen, bevor ein SDK Höflichkeit, Streaming oder Zusatzparameter einbringt.",
+          "```bash\ncurl --fail-with-body http://127.0.0.1:9931/health\ncurl --fail-with-body http://127.0.0.1:9931/v1/models\ncurl --fail-with-body http://127.0.0.1:9931/v1/chat/completions \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"iw-lokal\",\"messages\":[{\"role\":\"user\",\"content\":\"Nenne zwei Eigenschaften von Glas.\"}],\"max_tokens\":128,\"stream\":false}'\n```",
+          "Bei üblichen Chat-Completions-Objekten steht die Auswahl unter `choices`; lausche beim Streaming stattdessen auf das zum Endpunkt gehörende Ereignisformat. Der ebenfalls vorhandene native Endpunkt `/completion` verwendet ein anderes Antwortschema. Verwechsle ihn nicht mit der Chat-Route."
+        ]
+      ],
+      [
+        "Kein Tunnel und keine Werkzeuge für diesen Test",
+        [
+          "Lass Netzwerkfreigabe, Agentenmodus und optionale externe Werkzeuge aus. Ein Loopback-Server ist der passende Funktionsnachweis für eine Anwendung auf demselben Rechner. Ein öffentlicher Server ist ein eigenes Vorhaben mit Authentifizierung, TLS, Daten- und Kostenkontrolle. `/health` ist laut Projektdokumentation nicht durch einen API-Key-Check geschützt.",
+          "Notiere nach dem Test, welche App-Basisadresse du gesetzt hast, und beende den eigenen Serverprozess, wenn du ihn nicht mehr brauchst. Wenn du später eine höhere Kontextgrenze oder Parallelität ausprobierst, kontrolliere, ob die Anfragen weiter im RAM oder auf der GPU Platz haben. Der erfolgreiche Minimalaufruf sagt nur, dass die Grundstrecke funktioniert."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "llama.cpp: Server-Parameter und API-Endpunkte",
+        "https://raw.githubusercontent.com/ggml-org/llama.cpp/master/tools/server/README.md"
+      ],
+      [
+        "llama.cpp: Installation und Serverbefehle",
+        "https://github.com/ggml-org/llama.cpp"
+      ],
+      [
+        "ggml-org: Beispiel-GGUF und Modellvarianten",
+        "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/main"
+      ]
+    ]
+  }
+]

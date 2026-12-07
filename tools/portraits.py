@@ -3,6 +3,7 @@
 Usage: python3 tools/portraits.py [kfb|iw] [output-directory]
 """
 from portrait_data import load_portraits
+from iw_portrait_schema import portrait_schema
 import sys,json,re,html,os,shutil
 from pathlib import Path
 from urllib.parse import urlparse
@@ -104,7 +105,7 @@ def render(site,out):
   checks=sorted({(x.get('rich_model') or {}).get('checked') or x.get('checked') or d['reviewed'] for x in d[g]})
   stand='Quellenstand: %s.'%fmt_de(checks[0]) if len(checks)==1 else 'Prüfstand je Portrait unterschiedlich: ältester %s, neuester %s; das jeweilige Datum steht auf der Porträtseite.'%(fmt_de(checks[0]),fmt_de(checks[-1]))
   inner=('<div class="p-topline">Das KI-Verzeichnis · Quellen statt Hype</div><h1>%s</h1><p class="p-lead">%s</p>%s<p class="p-note">'+stand+' Anbieterangaben sind keine unabhängigen Messergebnisse.</p><div class="p-filter"><label>Portraits durchsuchen<input id="pq" type="search" placeholder="Name, Aufgabe oder Begriff …"></label>%s</div><p id="pcount" class="p-count" role="status">%d Portraits</p><div class="p-grid">%s</div><p id="pempty" class="p-empty" hidden>Keine passenden Portraits. Versuche einen anderen Begriff.</p><script src="/assets/portraits.js" defer></script>')%(label,intro,tabs(g),selection,len(d[g]),''.join(card(g,x) for x in d[g]))
-  page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}});urls.append(base+p);lastmod[base+p]=checks[-1]
+  page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'@id':base+p+'#collection','mainEntity':{'@type':'ItemList','numberOfItems':len(d[g]),'itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}});urls.append(base+p);lastmod[base+p]=checks[-1]
   docs.append({'t':label+' im Portrait','u':p,'k':'Verzeichnis','d':intro,'g':label,'x':intro,'ts':0,'dt':fmt_dot(d['reviewed'])})
   for x in d[g]:
    p=path(g,x['slug']);keys=list(x['sources']);body='<div class="p-topline">%s · Portrait</div><h1>%s</h1><p class="p-lead">%s</p><p class="p-stand">Quellen geprüft am %s · Redaktion: Philipp Paulik</p>'%(label,E(x['name']),E(x['summary']),fmt_de(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']))
@@ -127,7 +128,9 @@ def render(site,out):
     else:body+='<p>Für dieses Portrait ist noch kein ausreichend zugeordnetes Ergebnis erfasst. Fehlende Werte sind keine Null. Wir übernehmen keine Werte aus ähnlich benannten Modell- oder Benchmark-Versionen.</p>'
     body+='</section>'
    if g=='companies':
-    linked=[m for m in d['models'] if m['company']==x['slug']];body+='<section class="p-panel"><h2>Modelle im Verzeichnis</h2><ul>'+''.join('<li><a href="%s">%s</a> · %s</li>'%(path('models',m['slug']),E(m['name']),E(m['summary'])) for m in linked)+'</ul></section>'
+    linked=[m for m in d['models'] if m['company']==x['slug']]
+    if linked:
+     body+='<section class="p-panel"><h2>Modelle im Verzeichnis</h2><ul>'+''.join('<li><a href="%s">%s</a> · %s</li>'%(path('models',m['slug']),E(m['name']),E(m['summary'])) for m in linked)+'</ul></section>'
    body+='</div><aside>'
    if g!='benchmarks':
     facts=x['facts'] if technical or g=='models' else x['facts'][:2];body+='<section class="p-panel"><h2>Steckbrief</h2><dl class="p-facts">'
@@ -144,7 +147,13 @@ def render(site,out):
    if not technical and g=='companies' and x['slug']=='hugging-face':
     body+='<section class="p-panel"><h2>Praxis bei Intelligenz Welt</h2><p><a href="/wissen/hugging-face/">Hugging Face nutzen: Modelle, Datensätze und den Hub verstehen →</a></p></section>'
    crumb='<nav class="p-breadcrumb" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="%s">%s</a> / %s</nav>'%(path(g),label,E(x['name']))
-   page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,{'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':x.get('published','2026-10-19'),'dateModified':x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'],'author':{'@type':'Person','name':'Philipp Paulik'},'citation':[d['sources'][k]['url'] for k in dict.fromkeys(keys)],'mainEntityOfPage':base+p});urls.append(base+p);lastmod[base+p]=x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']
+   checked=x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']
+   published=x.get('published','2026-10-19')
+   citations=[d['sources'][k]['url'] for k in dict.fromkeys(keys)]
+   company=(path('companies',co['slug']),co['name']) if g=='models' else None
+   ld=portrait_schema(base,p,path(g),label,x['name'],x['summary'],g,x,published,checked,citations,company) if not technical else {'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':published,'dateModified':checked,'author':{'@type':'Person','name':'Philipp Paulik'},'citation':citations,'mainEntityOfPage':base+p}
+   page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,ld)
+   urls.append(base+p);lastmod[base+p]=checked
    docs.append({'t':x['name']+' im Portrait','u':p,'k':label,'d':x['summary'],'g':x.get('company','')+' '+label,'x':' '.join([x['detail'],x['limits']]+([x['rich_model']['answer']]+[q+' '+a for q,a in x['rich_model']['faq']] if x.get('rich_model') else [])+([x['rich']['intro']]+[a[1] for a in x['rich']['sections']]+[a[0]+' '+a[1] for a in x['rich'].get('faq',[])]+[a[0]+' '+a[1] for a in x['rich'].get('offerings',[])]+x['rich'].get('checks',[]) if x.get('rich') else [])+[f['value'] for f in x.get('facts',[])]),'ts':0,'dt':fmt_dot(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'])})
  (out/'portrait-search.json').write_text(json.dumps(docs,ensure_ascii=False))
  # Search is rebuilt earlier in both sites. Merge with deduplication, retaining existing search results.

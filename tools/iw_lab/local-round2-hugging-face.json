@@ -1,0 +1,606 @@
+[
+  {
+    "slug": "hugging-face-cli-ci",
+    "title": "Hugging Face CLI im CI: Modellrevisionen pinnen und Builds reproduzieren",
+    "description": "Mit hf download, unveränderlichen Commit-Revisionen und Artefaktprüfungen wird aus einem Notebook-Download ein nachvollziehbarer Build.",
+    "sections": [
+      [
+        "Der Unterschied zwischen „funktioniert heute“ und reproduzierbar",
+        [
+          "Ein Build, der im CI immer den Stand von main lädt, kann morgen andere Gewichte oder einen anderen Tokenizer verwenden, obwohl dein eigener Quellcode unverändert ist. Das fällt manchmal erst auf, wenn ein Qualitätsvergleich kippt. Lege deshalb Repository, Typ, vollständigen Commit-Hash, erwartete Dateien und Version der Hub-Bibliothek als Teile des Build-Vertrags fest. Ein Modellname ohne Version ist dafür zu ungenau.",
+          "Ein Team kann Tags als lesbare Release-Bezeichnung behalten. Für einen konkreten automatischen Build ist der unveränderliche Commit die bessere Referenz. Dokumentiere auch, mit welchem Programm und welcher Modellkonfiguration das Artefakt später geladen wird. Ein reproduzierbarer Download macht die Datei identisch, aber nicht die Ausgabe auf jeder Hardware bitgenau."
+        ]
+      ],
+      [
+        "Download, Prüfung und Lauf getrennt ausführen",
+        [
+          "Die aktuelle Hugging-Face-CLI heißt hf. Ihr Download-Kommando unterstützt eine Repository-ID, konkrete Dateien sowie --revision für Branch, Tag oder Commit. In einer Pipeline sollte --revision mit dem vollständigen Commit aus deinem Manifest kommen. Für Datensätze unterscheidet --repo-type dataset den Repository-Typ. Lade nicht automatisch jedes Artefakt eines umfangreichen Repos, wenn du nur eine Variante und ihren Tokenizer brauchst.",
+          "Plane die CI in drei Stufen: Beschaffung, Integritätsprüfung und Ausführung. In Stufe eins darf der Build ausgewählte Artefakte laden. Stufe zwei überprüft die erwartete Dateiliste und die im Projekt dokumentierte Prüfsumme. Stufe drei startet einen kleinen Inferenz- oder Importtest aus dem bereitgestellten Ordner. Der Test darf einen Fehler nicht durch Laden der neuesten verfügbaren Revision kaschieren."
+        ]
+      ],
+      [
+        "Cache-Treffer sind ein Bonus, keine Freigabe",
+        [
+          "Ein Cache spart Zeit und Bandbreite, beweist aber allein weder Herkunft noch Integrität. Sorge dafür, dass sich Schlüssel für die Wiederverwendung ändern, wenn sich Revision, Format oder Dateiauswahl ändern. Vermeide teilbare Caches für vertrauliche Gewichte, wenn andere oder nicht vertrauenswürdige Jobs darauf zugreifen könnten. Lege private Downloads niemals unbemerkt in öffentlich zugängliche CI-Artefakte.",
+          "Wenn die CI mehrere Plattformen baut, unterscheide zwischen plattformneutralen Modellgewichten und aufgebauten Python- oder Runtime-Abhängigkeiten. Führe für beide eigene Cache-Regeln. Bei sporadischen CI-Problemen helfen ein klarer Timeout für den Download und ein begrenzter Retry eher als ein unendlicher Fallback auf andere Versionen."
+        ]
+      ],
+      [
+        "Ein Update soll als eigene Entscheidung sichtbar werden",
+        [
+          "Lass ein Upgrade der Modellrevision über eine überprüfbare Änderung am Manifest laufen. Schick mit der Änderung die neue Revision, Änderungen der Dateien, Testvergleich und Lizenzhinweise mit. So sehen Kolleginnen und Kollegen auf einen Blick, ob nur der Download aktualisiert wurde oder sich auch das Verhalten verändert.",
+          "Tokens gehören in den geschützten Secret-Speicher des CI-Systems; nutze zum Laden privater Gewichte nur die erforderlichen Leserechte. Gib im Build-Log die Modellrevision und Dateinamen aus, nicht die Anmeldedaten. Bei fehlenden Rechten lässt du die Beschaffung mit einer klaren Meldung scheitern, statt unbeabsichtigt ein anderes Modell zu liefern."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: CLI und hf download",
+        "https://huggingface.co/docs/huggingface_hub/guides/cli"
+      ],
+      [
+        "Hugging Face: Dateien aus einer bestimmten Revision herunterladen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ],
+      [
+        "Hugging Face: Zugriffstokens in CI/CD",
+        "https://huggingface.co/docs/hub/security-tokens"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-private-repos",
+    "title": "Private Hugging-Face-Repos im Team: Rollen, Tokens und sichere Übergaben",
+    "description": "Repository-Sichtbarkeit, Organisationsrollen und Zugriffsrechte klar aufteilen. So bleibt ein Teamworkflow arbeitsfähig, ohne zu breite Tokens.",
+    "sections": [
+      [
+        "Sichtbarkeit, Mitgliedschaft und Tokens sind drei verschiedene Ebenen",
+        [
+          "Die Sichtbarkeit legt fest, wer ein Repository grundsätzlich sehen kann. Organisationsrollen steuern, welche Aktionen einzelne Mitglieder in ihrem Bereich ausführen dürfen. Ein Token stellt Zugriff für einen konkreten Client oder Prozess bereit und sollte nur die Rechte tragen, die dort gebraucht werden. Keine dieser Ebenen ersetzt die andere: Ein Token mit sehr engem Geltungsbereich macht ein versehentlich öffentliches Repository nicht privat.",
+          "Beispiel: Ein Release-Prozess muss neue Modellversionen publizieren können, ein interner Benchmark soll dasselbe Repository nur lesen. Dafür eignen sich getrennte Berechtigungen. Der Benchmark braucht weder Schreibzugriff auf Modellgewichte noch Zugriff auf andere Repositorien, und der Upload-Prozess muss nicht mit dem Token einer fachfremden Person laufen."
+        ]
+      ],
+      [
+        "Mit einer Aufgabenmatrix anfangen, nicht mit Adminrechten",
+        [
+          "Halte je Job fest, welche Aktion er ausführt, in welchem Repository und über welches Konto beziehungsweise welchen Organisationskontext. Benenne Teamrollen so konkret wie möglich: Modellstand lesen, Build bereitstellen, Metadaten pflegen, Mitglieder verwalten. Übertrage darauf die Rollen und bei Bedarf feiner eingeschränkte Tokens. Nicht jede Organisation bietet im selben Tarif dieselben Sicherheits- und Gruppenfunktionen.",
+          "Teste die Einrichtung mit zwei erlaubten und einem bewusst nicht erlaubten Vorgang. Ein Lesetoken sollte eine freigegebene Revision laden, aber nicht veröffentlichen. Zugriffe solltest du in der vorgesehenen Umgebung testen, nicht aus einer Sitzung, in der mehrere alte Logins und persönliche Tokens unbemerkt mitlaufen."
+        ]
+      ],
+      [
+        "Tokens so ausliefern, dass man sie wieder loswird",
+        [
+          "Verwende, wo möglich, feingranulare Tokens je Anwendung und beschränke sie auf die tatsächlich benötigten Repository-Ressourcen. Die offiziellen Hub-Dokumente beschreiben auch mögliche Administrationsfreigaben bei bestimmten Organisationsrichtlinien. Ein genehmigter Login allein ist dann noch kein Beleg dafür, dass der konkrete Token die gewünschte Aktion durchführen darf.",
+          "Hinterlege Tokens in einem Secret-Store und führe eine Liste ohne Geheimwerte: Zuständiger, Einsatzort, Berechtigungsumfang und Rotationsprozess. Der Tokenwert gehört nicht in eine README, ein Frontend-Bundle, Chat oder Logs. Ist ein Token versehentlich geteilt worden, beende zuerst seine Gültigkeit beim Anbieter und tausche anschließend kontrolliert die betroffenen Deployments um."
+        ]
+      ],
+      [
+        "Offboarding und Fehlerbilder trennen",
+        [
+          "Wenn jemand das Team verlässt, prüfe die persönliche Mitgliedschaft und die laufenden Jobs getrennt. Nutzte ein Job ausschließlich den Token dieser Person, kann ein harmloser Rechteentzug einen Build stoppen. Nutze schon bei der Einrichtung einen klar dokumentierten, vom Team getragenen Lebenszyklus für Dienste; vermeide geteilte persönliche Logins.",
+          "Bei Zugriffsfehlern kontrolliere zunächst Repository-ID, Sichtbarkeit, Tokenumfang und mögliche Admin-Freigaben. Gated Modelle sind eine zusätzliche Ebene und verlangen unter Umständen reguläre Freigabe für das konkrete Konto. Erweitere nicht reflexartig jedes Recht. Lass den Test lieber mit einer klaren, geheimnisfreien Meldung scheitern und korrigiere gezielt die fehlende Berechtigung."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Organisationsrollen und Zugangskontrolle",
+        "https://huggingface.co/docs/hub/organizations-security"
+      ],
+      [
+        "Hugging Face: User Access Tokens",
+        "https://huggingface.co/docs/hub/security-tokens"
+      ],
+      [
+        "Hugging Face: Gated Models",
+        "https://huggingface.co/docs/hub/models-gated"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-modell-herkunft",
+    "title": "Herkunft von Hugging-Face-Modellen prüfen: Commits, Signaturen und Prüfsummen",
+    "description": "Was ein Verified-Badge, ein Commit-Pin und eine SHA-256-Prüfsumme tatsächlich aussagen. Mit einer passenden Freigabekette für Modellartefakte.",
+    "sections": [
+      [
+        "Drei Prüfungen beantworten drei Fragen",
+        [
+          "Ein vollständiger Commit-Hash legt fest, welcher Repository-Stand gemeint ist. Eine Dateiprüfsumme zeigt, ob die Bytes mit einer bekannten Referenz übereinstimmen. Eine verifizierte Commit-Signatur weist darauf hin, dass eine gültige Signatur für den Git-Commit geprüft wurde. Die drei Ergebnisse ergänzen sich. Keines davon beweist allein Modellqualität, Sicherheit des Laufzeitcodes oder Rechte an Training und Weitergabe.",
+          "Wenn du ein Modell in eine kleine interne Suche holst, reicht „Verified“ daher nicht als Entscheidung. Du willst außerdem wissen, wem die signierende Identität zuzuordnen ist, welches Repository offiziell ist und ob du nachweislich genau die Datei geladen hast, die dieser konkrete Release vorsieht. Außerdem brauchst du einen fachlichen und einen technischen Laufzeittest."
+        ]
+      ],
+      [
+        "Vom Herausgeber zur freigegebenen Datei",
+        [
+          "Beginne bei einem Herausgeber-Link, den du unabhängig von einem Community-Upload auf seiner offiziellen Website oder Projektdokumentation nachvollziehen kannst. Halte die Repo-ID und den vollständigen Commit fest. Bei abgeleiteten Modellen dokumentiere Basismodell, Konvertierung, Version des verwendeten Werkzeugs und Herausgeber der Ableitung, soweit diese Angaben verfügbar sind. Fehlende Angaben sind ein Grund für Zurückhaltung, nicht ein Beleg für eine Manipulation.",
+          "Vergleiche bei Vorliegen einer vertrauenswürdigen Manifest- oder Prüfsummenquelle die heruntergeladenen Dateien mit genau dieser Referenz. Eine lokal selbst berechnete Prüfsumme ist wertvoll für die nächste Wiederholung. Sie sagt aber erst im Vergleich mit einem unabhängig vertrauenswürdigen erwarteten Wert etwas darüber aus, ob der erstmalige Download dem beabsichtigten Artefakt entspricht."
+        ]
+      ],
+      [
+        "Was die Hub-Anzeige zur Signatur leistet",
+        [
+          "Hugging Face dokumentiert GPG-signierte Commits und die Anzeige des Verifizierungsstatus. Nutze das Signal, um zusätzliche Nachvollziehbarkeit zu gewinnen, aber interpretiere es nicht als externe Sicherheitsprüfung. Entscheidend ist, ob der Schlüssel zu einem Herausgeber gehört, den deine Organisation für diese konkrete Veröffentlichung anerkennt. Bei wechselnden Schlüsseln muss auch die Freigabe neu geprüft werden.",
+          "Ein gesicherter Release-Prozess dokumentiert erlaubte Identitäten und erwartete Artefakte getrennt. Je nach Betriebsrisiko kann die Prüfung durch eine zweite Person sinnvoll sein. Bei nicht dokumentierten Community-Konvertierungen solltest du zunächst eine offizielle Alternative prüfen. Wenn eine Ableitung unverzichtbar ist, kann eine eigene, dokumentierte Konvertierung aus dem geprüften Original den Ablauf besser nachvollziehbar machen."
+        ]
+      ],
+      [
+        "Ein Freigabevermerk, der dem nächsten Menschen hilft",
+        [
+          "Schreibe eine kurze Zusammenfassung mit Quelle, exakter Revision, erwarteten Dateien, Prüfsummenquelle, geprüfter Lizenz, Laufzeitversion und Testresultat. Trenne technische Prüfaussagen von Annahmen. Notiere etwa „Datei stimmt mit Manifest überein“ statt „Modell ist legitim“ oder „Modell ist sicher“. Die abgelegten Gewichte ersetzen keine Prüfung von eigener Anwendung, Abhängigkeiten oder veröffentlichtem Repo-Code.",
+          "Wenn ein Wert abweicht, halte die Bereitstellung an. Der passende nächste Schritt ist, erwartete und tatsächliche Referenz zu vergleichen und die Herkunft nachzuklären. Ein unbemerkter Wechsel zur neuesten Revision kann das Symptom überdecken, macht das Ergebnis aber schlechter nachvollziehbar."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Signierte Git-Commits",
+        "https://huggingface.co/docs/hub/security-gpg"
+      ],
+      [
+        "Hugging Face: Dateien und Revisionen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ],
+      [
+        "Hugging Face: CLI und Cache-Verifikation",
+        "https://huggingface.co/docs/huggingface_hub/guides/cli"
+      ],
+      [
+        "Hugging Face: Modellkarten und Metadaten",
+        "https://huggingface.co/docs/hub/model-cards"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-safetensors",
+    "title": "SafeTensors bei Hugging Face: Gewichte laden, ohne Pickle als Standard",
+    "description": "Wie sich SafeTensors und Pickle-basierte Checkpoints unterscheiden, welche Dateien zu mehrteiligen Modellen gehören und welche Risiken bleiben.",
+    "sections": [
+      [
+        "Warum das Dateiformat bei Gewichten eine Rolle spielt",
+        [
+          "Gewichte sind Zahlen in mehrdimensionalen Feldern. Ein Container muss diese Werte zusammen mit Informationen zu Form und Datentyp speichern. SafeTensors wurde entwickelt, um Tensoren in einem einfachen Format zu speichern und effizient zu laden, ohne den allgemeinen Mechanismus der Python-Objektrekonstruktion von Pickle. Der Unterschied ist praktisch: Ein Workflow kann Gewichte als Daten behandeln, anstatt beim Laden beliebige Python-Objekte wiederherzustellen.",
+          "Das macht SafeTensors für unterstützte Modelle zur sinnvollen Standardwahl. Es bedeutet aber nicht, dass die zugehörige Anwendung und jedes weitere Artefakt der Distribution vertrauenswürdig sind. Auch Modellcode, Laufzeit, Konfigurationen und der eigene Umgang mit Eingaben bleiben Teil der Prüfung. Die Endung .safetensors ist ein guter Einstieg, nicht das Ende der Auswahl."
+        ]
+      ],
+      [
+        "Ein einzelner Dateiname ist noch kein vollständiges Modell",
+        [
+          "Öffne im Repository die Dateiübersicht. Kleine Modelle können eine einzelne Gewichtsdatei haben. Bei größeren Modellen gibt es oft mehrere Gewichts-Shards und eine Indexdatei, die Parameter ihren Dateien zuordnet. Fehlt bei der Offline-Bereitstellung ein Teil, lädt das Modell trotz vorhandener Hauptdatei nicht vollständig. Zur passenden Variante gehören außerdem je nach Modell Konfiguration, Tokenizer und gegebenenfalls weitere Begleitdateien.",
+          "Unterscheide auch SafeTensors von GGUF: SafeTensors ist ein Tensorcontainer, der beispielsweise in Transformers verwendet wird. GGUF ist für andere Laufzeiten wie llama.cpp üblich und enthält dafür passende Metadaten. Eine Umbenennung löst keine Inkompatibilität. Wenn die Oberfläche nur GGUF importiert, brauchst du ein für diese Runtime geeignetes Artefakt, nicht dieselben Bytes mit anderer Endung."
+        ]
+      ],
+      [
+        "Modelle mit mehreren Formaten bewusst auswählen",
+        [
+          "Ein Repo kann Pickle-basierte und SafeTensors-Gewichte nebeneinander anbieten. Lies die Ladeanleitung der konkreten Bibliothek und achte darauf, dass dein Workflow die beabsichtigte Variante tatsächlich verwendet. Für eine Revision sollten die zur Ausführung benötigten Dateien zusammen und eindeutig zugeordnet sein. Hänge keinen automatischen Download aus einem anderen Zweig an einen fehlgeschlagenen Test.",
+          "Die Hub-Dokumentation beschreibt Scans für Pickle-Dateien. Diese sind ein zusätzliches Signal, keine Rechtfertigung, unbekannte Checkpoints oder fremden Repo-Code ungeprüft auszuführen. Wenn ein altes Projekt nur ein Pickle-basiertes Artefakt liefert, suche zuerst nach einer offiziellen konvertierten Ausgabe oder nach einer vertrauenswürdigen Alternative."
+        ]
+      ],
+      [
+        "Ein einfacher Validierungstest vor dem Einsatz",
+        [
+          "Lade in einer getrennten Testumgebung eine konkret gepinnte Revision aus der vorgesehenen Quelle. Prüfe, ob die erwarteten Dateien geladen werden und ein kleiner, deterministisch auswertbarer Smoke-Test gelingt. Weise die Laufzeit darauf hin, dass sie lokale Dateien nutzen soll, wenn du eine Offline-Bereitstellung vorbereitest. Prüfe anschließend zusätzlich ohne Netzwerk, ob keine Begleitdatei fehlt.",
+          "Dokumentiere Format, Modellrevision und Laufzeitversion zusammen. Notiere, wenn für ein Modell benutzerdefinierter Code notwendig wäre, und entscheide darüber getrennt. So wird aus „SafeTensors heruntergeladen“ die nützlichere Aussage: bestimmte Gewichte, bekannter Herkunft, im vorgesehenen Betriebsmodus geprüft."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: SafeTensors",
+        "https://huggingface.co/docs/safetensors/index"
+      ],
+      [
+        "Hugging Face: Scans für Pickle-Dateien",
+        "https://huggingface.co/docs/hub/security-pickle"
+      ],
+      [
+        "Hugging Face: GGUF-Format",
+        "https://huggingface.co/docs/hub/gguf"
+      ],
+      [
+        "Hugging Face: Dateien und Revisionen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-regressionstests",
+    "title": "KI-Regressionstests mit Hugging Face: Modell-Updates im CI absichern",
+    "description": "Eine stabile Referenz, ein maschinenlesbarer Prüfbericht und nachvollziehbare Schwellenwerte machen Änderungen an Modellen und Prompts überprüfbar.",
+    "sections": [
+      [
+        "Vom einmaligen Vergleich zur laufenden Kontrolle",
+        [
+          "Ein Ersttest beantwortet, welches Modell heute am besten passt. Ein Regressionstest beantwortet eine andere Frage: Verschlechtert die nächste Änderung ein zuvor akzeptiertes Verhalten? Als Ausgangspunkt brauchst du eine Baseline mit genauem Modellstand, Aufgabenliste, Laufzeit, Prompt-Template und Ausgabeeinstellungen. Das gilt auch, wenn du nur ein neues Chat-Template oder eine kleinere Quantisierung auslieferst.",
+          "Ein Beispiel aus der Redaktion: Ein bestehender Workflow erzeugt Kurzbeschreibungen. Ein Rewrite klingt schöner, verwechselt aber häufiger relative Zeitpunkte mit einem echten Datum. Ein regelmäßiger Test sollte diesen fachlichen Fehler greifbar machen. Ein bloßer Mittelwert für „Textqualität“ würde den Unterschied leicht verdecken."
+        ]
+      ],
+      [
+        "Ein Testset mit harten und weichen Regeln",
+        [
+          "Trenne technische Regeln von fachlicher Güte. Ein ungültiges JSON-Schema, leere Pflichtwerte oder eine unerwartet lange Antwort kann die CI automatisch erkennen. Ob eine Zusammenfassung die Aussage verdreht, braucht oft Referenzdaten, manuelle Stichproben oder eine sorgfältig geprüfte Bewertungsmethode. Lege fest, wann ein Fehler ein Release stoppt und wann er nur zur Prüfung markiert wird.",
+          "Bilde mindestens einen typischen Fall pro Funktionsbereich ab, ergänzt um bekannte Fehlermuster. Weise jedem Fall eine stabile ID zu. Bei einem wiederentdeckten Fehler willst du den Fall markieren können, ohne einen neuen Textvergleich manuell anzulegen. Verändere das Testset getrennt vom zu prüfenden Prompt, sonst ändern sich Messinstrument und Kandidat gleichzeitig."
+        ]
+      ],
+      [
+        "Was Evaluate beitragen kann, und was du selbst entscheidest",
+        [
+          "Die Evaluate-Dokumentation zeigt Bewertungsfunktionen für bestimmte Aufgaben und die Verwendung von Evaluatoren. Verwende geeignete Metriken für das, was sie messen, zum Beispiel Übereinstimmung bei Klassifikation. Eine Textähnlichkeit kann eine Kontrollzahl sein, erkennt aber nicht zuverlässig, ob ein lebensnahes Detail sachlich stimmt. Die Akzeptanzregeln für deinen Workflow gehören in deine eigene Testkonfiguration.",
+          "Bei teilweise zufälliger Ausgabe lege vorab fest, ob du konservativ mit einem Lauf prüfst oder mehrere Durchläufe und ihre Streuung betrachtest. Speichere Modellrevision, Promptversion, Hardware, einzelne Ergebnisse und das Datum. Gerade beim Vergleich von Kandidaten mit unterschiedlichen Temperaturen hilft es, Einstellungen zu protokollieren statt zufällige Schwankungen vorschnell als Verbesserung zu verkaufen."
+        ]
+      ],
+      [
+        "Der CI-Report muss entscheidbar sein",
+        [
+          "Lass den Report pro Fall erwartetes Verhalten, tatsächlichen Status und Abweichung anzeigen, ohne personenbezogene Eingaben oder Zugangsdaten zu veröffentlichen. Ein sinnvoller Mindestbericht nennt außerdem die Anzahl getesteter Fälle und die Fehlerkategorien. Bei einem Fehler sollte niemand erst einen kompletten Notebook-Lauf reproduzieren müssen, um herauszufinden, welcher Praxisfall nicht mehr funktioniert.",
+          "Führe flotte Smoke-Tests bei kleinen Änderungen aus und umfangreichere Tests zu einem abgestimmten Zeitpunkt. Wenn ein Change die fachliche Priorität ändert, passe nicht einfach den Grenzwert nach unten an: Dokumentiere den Trade-off, lasse die Entscheidung prüfen und lege erst dann eine neue Baseline an."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Using the evaluator",
+        "https://huggingface.co/docs/evaluate/base_evaluator"
+      ],
+      [
+        "Hugging Face: Transformers Chat Templates",
+        "https://huggingface.co/docs/transformers/main/chat_templating"
+      ],
+      [
+        "Hugging Face: Modellrevisionen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-bitsandbytes",
+    "title": "Bitsandbytes für Transformers: 8-Bit, 4-Bit und NF4 praktisch einordnen",
+    "description": "Wann Bitsandbytes im Python-Workflow passt, was Speicherzahlen verbergen und welche Alternative bei einer lokalen Chat-App die bessere Wahl sein kann.",
+    "sections": [
+      [
+        "Quantisierung ist eine Entscheidung über den Workflow",
+        [
+          "Bitsandbytes lässt sich in Transformers für quantisierte Modellgewichte und bestimmte Trainingsworkflows einsetzen. Das unterscheidet sich vom Laden einer fertigen GGUF-Datei in einem dafür ausgelegten Runner. In Python kann Bitsandbytes sinnvoll sein, wenn du das Modell ohnehin über Transformers lädst, eigene Tests schreibst oder einen PEFT-Adapter trainieren willst. Für einfaches lokales Chatten kann ein passend veröffentlichtes GGUF der kleinere Einrichtungsaufwand sein.",
+          "Entscheide nicht allein nach der Bezeichnung „4-Bit“. Mit unterschiedlichen Backends und Datentypen können zwei vermeintlich gleich kleine Varianten unterschiedliche Speicher- und Qualitätsprofile haben. Teste auf dem vorgesehenen Gerät und prüfe die dokumentierten Anforderungen der eingesetzten Bitsandbytes-Version; eine Verfügbarkeit auf einer Plattform ist nicht auf alle GPU-Treiber oder Systeme übertragbar."
+        ]
+      ],
+      [
+        "8-Bit, 4-Bit und NF4 auseinanderhalten",
+        [
+          "Transformers bindet die Einstellungen über BitsAndBytesConfig ein. Die Dokumentation zeigt Optionen für 8-Bit- und 4-Bit-Ladevorgänge. NF4 ist eine 4-Bit-Quantisierungsvariante, die in der Dokumentation insbesondere für Workflows rund um quantisierte Basismodelle und Adaptertraining erläutert wird. Compute-Datentyp und Speicherung der Gewichte sind dabei unterschiedliche Stellschrauben.",
+          "Weder eine kleinere Datei noch ein geringerer Speicherbedarf garantiert eine schnellere Ausgabe. Wenn weniger Daten verschoben werden müssen, kann das helfen; wenn Laufzeit oder Hardware den Rechenpfad schlecht unterstützen, hat die Umstellung vielleicht keinen Geschwindigkeitsvorteil. Bei vielen lokalen Anwendungsfällen ist weniger VRAM-Druck das eigentliche Ziel, nicht eine abstrakte Bitzahl."
+        ]
+      ],
+      [
+        "Ein Speichervergleich mit dokumentierten Bedingungen",
+        [
+          "Starte mit einem kurzen Text, festem maximalem Ausgabebudget und derselben Modellrevision. Teste zuerst die verfügbare Referenz, dann 8-Bit und bei korrekter Unterstützung 4-Bit. Notiere, welche Teile wo geladen werden, den beobachteten Speicherbedarf und erste sowie laufende Antwortzeit. Wiederhole denselben Test mit der längeren Eingabe, die deine Anwendung tatsächlich erwartet.",
+          "Trenne das Laden des Modells von der Ausführung. Mehr Kontext, Zwischenspeicher und mehrere gleichzeitige Anfragen können während des Betriebs zusätzliche Ressourcen beanspruchen. Für einen Bericht ist „passt ohne Auslagerung beim vorgesehenen Test“ konkreter als „benötigt genau 5 GB“. Erkläre immer, auf welches Gerät sich die Messung bezieht."
+        ]
+      ],
+      [
+        "Für Training und reinen Betrieb unterschiedlich entscheiden",
+        [
+          "Bei Adaptertraining werden typischerweise zusätzliche trainierbare Parameter gelernt, während die quantisierte Basis für den gewählten Workflow geladen wird. Wer nur Inferenz braucht, muss sich mit Training und Optimierer gar nicht beschäftigen. In diesem Fall ist die kompatible und gepflegte Runtime wichtiger als die theoretisch aufwendigste Konfiguration.",
+          "Prüfe am Ende Sprache, strukturierte Ausgaben und mindestens einen schwierigen Anwendungsfall. Die Empfehlung lautet nicht pauschal „4-Bit ist ausreichend“, sondern beispielsweise: „Diese Revision mit dieser Konfiguration liefert die erwartete Qualität bei messbar weniger Speicher.“ Kannst du das nicht zeigen, ist ein kleineres Modell in einem zuverlässig funktionierenden Format oft die bessere Wahl."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Bitsandbytes-Quantisierung",
+        "https://huggingface.co/docs/transformers/main/en/quantization/bitsandbytes"
+      ],
+      [
+        "Hugging Face: LoRA und Adapter",
+        "https://huggingface.co/docs/peft/developer_guides/lora"
+      ],
+      [
+        "Hugging Face: GGUF mit llama.cpp",
+        "https://huggingface.co/docs/hub/gguf-llamacpp"
+      ],
+      [
+        "Hugging Face: Inferenzoptimierung",
+        "https://huggingface.co/docs/transformers/main/optimization_overview"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-lora-peft",
+    "title": "LoRA mit Hugging Face PEFT: Einen kleinen Adapter lokal trainieren",
+    "description": "Ein überschaubares Praxisprojekt für LoRA: synthetische Beispiele, getrennte Tests und ein Adapter, der sauber zum Basismodell passt.",
+    "sections": [
+      [
+        "Adaptertraining lohnt sich nicht für jede Aufgabe",
+        [
+          "PEFT erleichtert Verfahren, bei denen nur ein kleiner Teil zusätzlicher Parameter trainiert wird. Bei LoRA ergänzt ein Adapter ausgewählte Modellschichten; die ursprünglichen Gewichte bleiben im üblichen LoRA-Workflow eingefroren. Das kann Training und Verteilung gegenüber einem vollständigen Fine-Tuning vereinfachen. Ein Adapter ist aber kein automatischer Wissensspeicher und kein Ersatz für Quellen oder eine Suchfunktion.",
+          "Ein sinnvoller Einstieg ist eine wiederkehrende, harmlose Formatierungsaufgabe. Aus erfundenen Beschreibungen einer Stadtbibliothek soll ein Schema mit Rubrik, Wochentag und Hinweis entstehen. Ein erster Vergleich mit einem guten Prompt und wenigen Beispielen kostet wenig. Wenn der Ausgangsworkflow schon zuverlässig alle Regeln erfüllt, spart dir das den Trainings- und Wartungsaufwand."
+        ]
+      ],
+      [
+        "Synthetische Daten so bauen, dass der Test etwas aussagt",
+        [
+          "Schreibe Beispiele mit unterschiedlichen Formulierungen, fehlenden Feldern und bewusst sehr ähnlichen Rubriken. Halte die gewünschte Antwort fest, etwa ein gültiges JSON-Objekt mit null für fehlende Informationen. Trenne Familien fast identischer Vorlagen zwischen Training und Test; andernfalls kann ein Modell Formulierungen wiedererkennen, ohne die Entscheidung zu verallgemeinern.",
+          "Ein kleiner Satz wird nicht mit mehr Wiederholungen automatisch besser. Prüfe Inhalt und Qualität der Referenzen, bevor du über die Anzahl nachdenkst. Verzichte im Pilot auf echte Kundendaten. Wenn sich ein Label bei ähnlichen Fällen widerspricht, kläre die Regel zuerst. Ein Adapter lernt ein unklar beschriebenes Ziel nicht durch mehr Training zuverlässiger."
+        ]
+      ],
+      [
+        "Was PEFT beim Speichern tatsächlich ablegt",
+        [
+          "Halte Basismodell und Commit, Datenrevision, Tokenizer, Chat-Template, PEFT-Konfiguration und Trainingsparameter fest. Die offiziellen PEFT-Dokumente erklären, dass ein regulärer gespeicherter Adapter seine eigenen Gewichte und eine Adapterkonfiguration enthält, nicht automatisch das vollständige Basismodell. Ein erfolgreich gespeicherter Ordner beweist deshalb noch nicht, dass er mit jeder anderen Ausgabe derselben Modellfamilie lädt.",
+          "Teste die Ausgabe in einer frischen Laufzeit, indem du zuerst die dokumentierte Basis und danach den Adapter lädst. Miss dieselben Aufgaben auch ohne Adapter. Wenn du getrennt veröffentlichst oder verteilst, prüfe die Bedingungen für die Basis und den Adapter; ein kleinerer Download bedeutet keine eigenständige Lizenzfreigabe."
+        ]
+      ],
+      [
+        "Daran erkennst du, ob sich das Training gelohnt hat",
+        [
+          "Prüfe fachliche Richtigkeit, gültige Struktur, Umgang mit leeren Feldern und unerwünschte Nebenwirkungen außerhalb der Zielaufgabe. Wiederhole die Bewertung an zurückgehaltenen Beispielen, die keine Varianten der Trainingsvorlagen sind. Halte auch längere oder überraschend formulierte Fälle bereit. Ein kleiner Adapter kann die Zielaufgabe verbessern und zugleich andere Fähigkeiten beeinflussen.",
+          "Beende den Pilot mit einer einfachen Entscheidung: Basismodell plus Prompt beibehalten, Adapter weiter testen oder ihn ausrollen. Wenn nur ein paar Fälle schöner aussehen, fehlt die Grundlage für die Umstellung. Wenn er klar messbar hilft, veröffentliche die notwendige Basisrevision, das gewünschte Eingabeformat und die bekannten Grenzen mit."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: LoRA in PEFT",
+        "https://huggingface.co/docs/peft/developer_guides/lora"
+      ],
+      [
+        "Hugging Face: Checkpoint-Format für PEFT-Adapter",
+        "https://huggingface.co/docs/peft/developer_guides/checkpoint"
+      ],
+      [
+        "Hugging Face: Chat Templates",
+        "https://huggingface.co/docs/transformers/main/chat_templating"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-datensaetze-bereinigen",
+    "title": "Datensätze vor KI-Tests bereinigen: Felder entfernen und Text lokal maskieren",
+    "description": "Eine nachvollziehbare Pipeline für eigene synthetische Testdaten: erlaubte Felder, Platzhalter, unabhängige Prüfung und private Zwischenstände.",
+    "sections": [
+      [
+        "Weniger Felder schlagen mehr Filter",
+        [
+          "Bei einer Datenpipeline fängt Bereinigung mit Auswahl an. Für einen Test zur Klassifizierung von Supportanfragen brauchst du vielleicht den Text und ein Ziel-Label, aber keine Kontaktadresse, Kundennummer oder Anhänge. Eine Positivliste für Exportfelder ist stabiler als eine Sammlung von Spalten, die gerade herauszufiltern sind. Entferne nicht benötigte Felder, bevor du dich an den Freitext machst.",
+          "Bau den ersten Lauf mit eigenen synthetischen Beispielen auf. So kannst du Fehlerbilder kontrolliert testen: Adresse in einem Text, erfundene Telefonnummer mit abweichenden Trennzeichen, eine Nummer im Feldnamen und ein Wort wie „Kontakt“ ohne eigentlichen Datenwert. Die beabsichtigte Umwandlung sollte für jeden Fall dokumentiert sein."
+        ]
+      ],
+      [
+        "Strukturierte Felder und Freitext getrennt verarbeiten",
+        [
+          "Die Datasets-Bibliothek dokumentiert Funktionen wie remove_columns zum Entfernen von Spalten und map für eine Transformation der Beispiele. Das ist der technische Rahmen; die eigentliche Erkennungsregel musst du für deine Daten selbst definieren. Ersetze in einem kontrollierten Versuch etwa eine absichtlich synthetische Adresse wie alex@example.invalid durch den Typ-Platzhalter [E-MAIL]. Dadurch bleibt eine sprachliche Struktur erhalten, ohne den ursprünglichen Wert in das neue Exportfeld zu übernehmen.",
+          "Reguläre Ausdrücke sind nützlich für feste Muster, verfehlen aber etwa Namen, Ortsbeschreibungen oder indirekte Identifikatoren. Ein Modell kann zusätzliche Stellen markieren, kann dabei aber übersehen oder zu viel entfernen. Nutze beide Ansätze als Prüfwerkzeuge, nicht als Garantie der Anonymisierung. Je größer die Folgen eines Fehlers, desto eher braucht es restriktive Auswahl und eine unabhängige Kontrolle."
+        ]
+      ],
+      [
+        "Der bereinigte Export ist nicht der einzige Speicherort",
+        [
+          "Verhindere, dass der Rohtext in Debug-Ausgaben, Cache, Notebook-Zellen, Prüfnotizen oder temporären Dateien landet. Ablage und Berechtigungen müssen dem Stand der Daten entsprechen. Ein lokaler Transformationsschritt erspart nicht automatisch alle Übertragungen, wenn eine Erweiterung Telemetrie oder eine externe API nutzt. Prüfe die komplette Datenkette, bevor echte sensible Inhalte verarbeitet werden.",
+          "Trenne den Bereich für Rohdaten vom bereinigten Export. Gib einer späteren Auswertung nur die bereinigten, erwarteten Felder frei. Falls du Vergleichszahlen zum Ursprung brauchst, eignen sich aggregierte Fehlerzahlen häufig besser als Kopien problematischer Zeilen in Berichten. Eine separat aufbewahrte Zuordnung ist kein anonymisierter Export und muss entsprechend behandelt werden."
+        ]
+      ],
+      [
+        "Prüftests für das Team nachvollziehbar machen",
+        [
+          "Verwende ein kleines Testset mit bekannten Muss-Treffern und bewusst ähnlichen Fehlalarmen. Prüfe nach der Transformation sowohl Format als auch Inhalt. Schau stichprobenartig nach, ob wichtige Sprachmerkmale erhalten sind und ob ein ausgelassenes Muster die Ausgabe verlässt. Unterscheide in der Auswertung versehentlich erhaltene sensible Angaben von fälschlich entfernten harmlosen Wörtern.",
+          "Notiere Regelversion, Pipeline-Version und die Zahl der geprüften Beispiele. Wenn in einem neuen Datenstand unbekannte Felder erscheinen, stoppe lieber den Export, als sie einfach mitzunehmen. Bleibt ein inhaltliches Risiko unklar, verwende für den Test synthetische Daten und kläre weitere Schritte, statt das Ergebnis als anonym zu bezeichnen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Datasets transformieren und Spalten entfernen",
+        "https://huggingface.co/docs/datasets/process"
+      ],
+      [
+        "Hugging Face: Dataset Cards zur Dokumentation",
+        "https://huggingface.co/docs/hub/datasets-cards"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-transformers-js",
+    "title": "Transformers.js offline im Browser: Kleine KI ohne versteckten Modell-Download",
+    "description": "Was lokal im Tab bedeutet, welche Assets du ausliefern musst und wie du Transformers.js mit WASM oder WebGPU ohne Fremdrequests testest.",
+    "sections": [
+      [
+        "Im Browser rechnen und offline sein sind zwei Prüfungen",
+        [
+          "Transformers.js kann unterstützte Modelle im Browser ausführen. Trotzdem kann eine Anwendung zunächst aus dem Netz laden: Modell, Konfiguration, Tokenizer und Runtime-Dateien sind unterschiedliche Bestandteile. Wer mit „offline“ wirbt, muss nicht nur serverfreie Inferenz, sondern die Bereitstellung und das Startverhalten nachweisen. Ein warmer Cache kann einen fehlenden Bestandteil im ersten Test unbemerkt überdecken.",
+          "Ein guter Einstieg ist eine kleine Textklassifikation mit erfundenen Beispielen. Dazu braucht es weder ein großes Chatmodell noch WebGPU als Voraussetzung. Entscheide früh, ob der Nutzer nach einem ersten Herunterladen offline weiterarbeiten soll oder eine schon lokal installierte Anwendung ohne jeden Netzstart erwartet. Diese Ziele verlangen unterschiedliche Auslieferung."
+        ]
+      ],
+      [
+        "Lokale Ressourcen einstellen und tatsächlich mitliefern",
+        [
+          "Die Transformers.js-Dokumentation zeigt lokale Pfade für Modelle, eine Einstellung zum Unterbinden entfernter Modelle und einen Pfad für ONNX-Runtime-WASM-Dateien. Konfiguriere diese Pfade zur gewählten Bibliotheksversion. Bundles können eigene CDN- oder Asset-Standards haben. Entscheidend ist, dass die geladenen Dateien mit deiner tatsächlich gebauten Anwendung zusammenpassen, nicht nur mit dem Beispiel in der Dokumentation.",
+          "Sammle für den getesteten Modell- und Backend-Pfad alle benötigten Dateien und dokumentiere die erwartete Größe. Ergänze einen Status für Download, Initialisierung und Fehler. Wenn eine Datei fehlt, soll die Oberfläche das mitteilen und nicht still eine externe URL versuchen. Für große Artefakte empfiehlt sich ein klar benannter, bewusst gestarteter Download statt einer mehrsekündigen Überraschung beim Aufruf."
+        ]
+      ],
+      [
+        "WASM und WebGPU im Testplan unterscheiden",
+        [
+          "WebAssembly kann bei geeigneten Umgebungen einen CPU-Pfad bieten; WebGPU kann für passende Geräte und Modelle Beschleunigung bringen. Browser, Grafiktreiber, Modell und Betriebsart bestimmen die tatsächliche Unterstützung. Prüfe auf dem vorgesehenen Endgerät, welche Option verfügbar ist, statt allein vom erfolgreichen Start im eigenen Chrome auf andere Geräte zu schließen.",
+          "Wenn WebGPU fehlt, brauchst du eine klare Entscheidung: ein von dir getesteter lokaler Ersatzpfad oder eine sichtbare Nichtverfügbarkeit. Ein externer Dienst ist keine harmlose Ersatzoption für eine als lokal beschriebene Funktion. Der Nutzer sollte erkennen können, welches Backend tatsächlich rechnet und ob beim Betrieb noch Netzwerk benötigt wird."
+        ]
+      ],
+      [
+        "Kaltstart und zweiter Start getrennt verifizieren",
+        [
+          "Öffne einen frischen Browserkontext und beobachte alle Requests, während das Modell initialisiert und einen erfundenen Testtext verarbeitet wird. Prüfe, dass keine fremde Domain beteiligt ist. Für eine Offline-Web-App wiederhole den Start nach erfolgreicher lokaler Bereitstellung ohne Netz. Modellinitialisierung, Startseite, Worker und eine zweite Eingabe müssen dabei gleichermaßen funktionieren.",
+          "Warme Caches, automatische Updates oder externe Schriftdateien können zu unterschiedlichen Ergebnissen zwischen Entwicklungs- und Release-Build führen. Nenne in der Dokumentation den getesteten Browser, Geräteklasse, Backend, Modell und den nötigen Vorbereitungsschritt. „Rechnet lokal“ und „startet ohne Netz“ sind dann zwei begründete Aussagen statt einer unklaren Abkürzung."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Modelle und Laufzeitdateien lokal konfigurieren",
+        "https://huggingface.co/docs/transformers.js/custom_usage"
+      ],
+      [
+        "Hugging Face: Transformers.js mit WebGPU",
+        "https://huggingface.co/docs/transformers.js/guides/webgpu"
+      ],
+      [
+        "Hugging Face: Dateien und Revisionen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-diffusers",
+    "title": "Diffusers lokal nutzen: Bildpipeline, VRAM und reproduzierbare Bildideen",
+    "description": "Ein lokaler Einstieg in Hugging Face Diffusers für eigene Illustrationen: Workflow laden, Speicherbedarf messen und Bildvarianten nachvollziehbar testen.",
+    "sections": [
+      [
+        "Eine Diffusion-Pipeline ist mehr als ein Gewichtsfile",
+        [
+          "Diffusers ist eine Python-Bibliothek für Diffusionsmodelle. Eine Bildpipeline kombiniert je nach Architektur mehrere Komponenten, etwa Textverarbeitung, den eigentlichen Generierungsprozess und die Umwandlung in Bilddaten. Ein Dateiname allein beschreibt deshalb nicht vollständig, was zur Ausführung nötig ist. Die Ladeanleitung des gewählten Modells ist maßgeblich; ein Format aus einer anderen Oberfläche ist nicht automatisch kompatibel.",
+          "Für einen ersten Test reicht eine klar harmlose Bildidee, etwa eine stilisierte Bergstation mit orangefarbenem Dach in einem Schneetreiben. Formuliere zwei Motive mit festen Regeln und ändere erst dann systematisch Stil, Komposition oder Ausgabegröße. So ist erkennbar, welche Änderung tatsächlich einen Unterschied macht. Modelllizenz und gewünschte Nutzung der Ergebnisse solltest du separat abklären."
+        ]
+      ],
+      [
+        "Vor dem ersten Lauf Größe und Speicherbedarf sinnvoll begrenzen",
+        [
+          "Modellgröße, Bildgröße, Präzision, Batchgröße und die genutzte Hardware wirken auf den Speicherbedarf ein. Starte mit einer einzelnen Bildausgabe und einer Auflösung, die die gewählte Modellkarte empfiehlt oder im vorgesehenen Testbereich liegt. Miss Ladezeit, Generierungsdauer und Spitzenbedarf. Wenn ein Lauf nicht passt, muss es nicht bedeuten, dass der Rechner grundsätzlich ungeeignet ist.",
+          "Die Diffusers-Dokumentation beschreibt Wege zur Verringerung des Speicherdrucks, darunter verschiedene Formen des Offloadings. Dabei kann weniger GPU-Speicher gegen höhere Laufzeit und mehr RAM eingetauscht werden. Nicht jede Option passt zu jeder Pipeline, jedes Gerät oder jede Bibliotheksversion. Wähle eine dokumentierte Konfiguration und ändere erst nach einem erfolgreichen Grundtest eine Stellschraube."
+        ]
+      ],
+      [
+        "Bildvarianten kontrolliert statt zufällig vergleichen",
+        [
+          "Speichere Repo, vollständige Revision, Bibliotheksversion, verwendete Pipeline, Prompt, Bildgröße, Schritte und Seed. Für einen kleinen Vergleich halte Prompt und Seed gleich, während du nur die Variable austauschst, die untersucht werden soll. Gleiche Seeds garantieren nicht, dass unterschiedliche Hardware und Bibliotheksstände bildgenau übereinstimmen. Ziel ist eine nachvollziehbare Ausgangslage, keine absolute Gleichheit zwischen Geräten.",
+          "Beurteile die Ergebnisse bewusst nach Zweck: Ist die gewünschte Komposition erkennbar, stimmen die wichtigen Farben und gibt es sichtbare Artefakte? Für einen redaktionellen Entwurf mit Überschrift lässt du Schrift im generierten Bild möglichst weg und setzt sie später sauber im Layout. Ein reproduzierbarer Workflow enthält auch diese außerhalb des Modells getroffenen Entscheidungen."
+        ]
+      ],
+      [
+        "Lokale Verarbeitung vor produktivem Einsatz überprüfen",
+        [
+          "Lade die zur Pipeline passenden Komponenten kontrolliert vorab und teste dann an einem isolierten Standort ohne Internetzugriff. Wenn die Pipeline fehlende Dateien nachladen will, behebe die Bereitstellung und wiederhole den Test. Eine schöne Beispieldatei aus einem Online-Notebook beweist keinen Offline-Betrieb.",
+          "Stell für ein Team ein kleines Testpaket bereit: Modellrevision, Quelle, Freigabe der vorgesehenen Nutzung und die ursprünglichen Prompts für unkritische Illustrationen. Für einen neuen Stil braucht das Team anschließend nicht blind am System zu drehen, sondern baut ab einer dokumentierten Referenz weiter."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: DiffusionPipeline laden",
+        "https://huggingface.co/docs/diffusers/using-diffusers/loading"
+      ],
+      [
+        "Hugging Face: Speicherbedarf reduzieren",
+        "https://huggingface.co/docs/diffusers/optimization/memory"
+      ],
+      [
+        "Hugging Face: Seeds und Reproduzierbarkeit",
+        "https://huggingface.co/docs/diffusers/using-diffusers/reusing_seeds"
+      ],
+      [
+        "Hugging Face: Repository-Lizenzen",
+        "https://huggingface.co/docs/hub/repositories-licenses"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-sentence-transformers",
+    "title": "Sentence Transformers lokal: Semantische Suche mit einem ehrlichen Retrieval-Test",
+    "description": "Lokale semantische Suche aufbauen, Embeddings und Quellabschnitte dokumentieren und den Sucherfolg mit Recall@k und realistischen deutschen Anfragen prüfen.",
+    "sections": [
+      [
+        "Semantische Suche findet Textstellen, beantwortet aber noch keine Frage",
+        [
+          "Sentence Transformers bildet Texte als Zahlenvektoren ab. So kann eine Suche ähnlich gemeinte Texte finden, auch wenn Wörter nicht exakt übereinstimmen. Das ist bei deutschen Synonymen hilfreich: Eine Frage nach „Rechnung stornieren“ kann eine Seite über „Gutschrift“ treffen. Für IDs, Eigennamen und präzise Fachbegriffe bleibt eine Schlüsselwortsuche oft eine starke Referenz.",
+          "Denke die Suche als eigenständigen Schritt. Ein nachgelagerter Assistent kann nur auf Kontext bauen, den ihm die Suche liefert. Wenn die richtige Textstelle nie auftaucht, ist eine bessere Antwortvorlage keine zuverlässige Lösung. Miss zuerst den Abruf, dann eine mögliche Antwort darüber."
+        ]
+      ],
+      [
+        "Kleine lokale Suche aus bekannten Quellen aufsetzen",
+        [
+          "Nimm für den Anfang etwa zehn eigene oder ausdrücklich freigegebene, unkritische Dokumente. Schneide sie an natürlichen Grenzen wie Überschriften und Absätzen in Abschnitte. Behalte Quell-ID, Abschnitts-ID und, wenn sinnvoll, Titel. Sehr kleine Teile verlieren Kontext, sehr große vermischen mehrere Themen. Prüfe mit konkreten Anfragen, welche Größe für deine Texte passt.",
+          "Wähle ein für die gewünschte Sprache ausgewiesenes Embedding-Modell und lies seine Anweisungen zu Suchanfragen und Dokumenten. Die Sentence-Transformers-Dokumentation unterscheidet symmetrische und asymmetrische Suche und nennt passende Kodierungspfade. Nutze dieselbe Modellrevision und dieselben Formatregeln zum Indexaufbau und bei der Anfrage. Ein späterer Modellwechsel erfordert in der Regel einen neu berechneten Index."
+        ]
+      ],
+      [
+        "So misst du Sucherfolg, bevor du den Chat darüber baust",
+        [
+          "Formuliere Anfragen, bevor du Ergebnisse siehst, und verknüpfe sie mit einer oder mehreren relevanten Abschnitts-IDs. Teste Umschreibungen, Tippfehler, genaue Nummern und Fragen ohne dokumentierte Antwort. Für einen einfachen Test ist Recall@5 verständlich: Von den bekannten relevanten Abschnitten, wie viele erscheinen in den ersten fünf Treffern? Diese Auswertung misst Abruf, nicht Wahrheitsgehalt einer anschließend generierten Antwort.",
+          "Vergleiche die Treffer mit einer simplen Wortsuche. Wenn häufig die richtige Quelle getroffen, aber ein irrelevanter Abschnitt höher eingestuft wird, untersuche die Segmentierung oder die passende Ähnlichkeitsfunktion. Vergleiche bei Änderungen immer denselben Korpusstand und dieselben Anfragen. Sonst kann ein einzelnes überarbeitetes Dokument die ganze Verbesserung erklären."
+        ]
+      ],
+      [
+        "Ein verantwortungsvoller lokaler Betrieb",
+        [
+          "Speichere bei jeder Indexversion Korpusrevision, Embedding-Modell, Segmentierungsregeln und Bewertungsmethode. Prüfe die tatsächliche Datenkette: Dokumenteinlesung, Embeddings, Index, Suche und optionale Antwortgenerierung. Wenn ein Teil remote arbeitet, ist das Gesamtprojekt nicht vollständig offline. Getestet wird deshalb auch ohne Netzwerk, nicht nur mit lokaler UI.",
+          "Zeige Treffer mit Herkunft und mache deutlich, wenn kein brauchbarer Abschnitt gefunden wurde. So bleibt die Suche ein Werkzeug mit überprüfbaren Quellen, statt eine Oberfläche zu werden, die ungefragt eine Antwort ergänzt. Erst nach belastbarem Retrieval-Test lohnt es sich, über zusätzliche Sprachmodelle oder feinere Indizes nachzudenken."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Sentence Transformers: Semantic Search",
+        "https://www.sbert.net/examples/sentence_transformer/applications/semantic-search/README.html"
+      ],
+      [
+        "Sentence Transformers: Information Retrieval Evaluation",
+        "https://www.sbert.net/docs/package_reference/sentence_transformer/evaluation.html"
+      ],
+      [
+        "Hugging Face: Modellrevisionen beim Download",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-model-release",
+    "title": "Ein Modell auf Hugging Face veröffentlichen: Release, Modellkarte und Prüfschritte",
+    "description": "Redaktioneller und technischer Release-Plan: Modellfiles, Metadaten, nachvollziehbare Benchmarks, Review und passender Umfang für die Veröffentlichung.",
+    "sections": [
+      [
+        "Die Release-Seite muss Fragen beantworten, nicht nur Eindruck machen",
+        [
+          "Eine Modellkarte ist für ein eigenes Release der erste Ort, an dem andere den Einsatz einschätzen. Beginne mit Aufgabe, beabsichtigtem Einsatz, getesteten Sprachen und bekannten Grenzen. Schreibe direkt dazu, was tatsächlich veröffentlicht wird: ein vollständiges Modell, ein Adapter, eine Konvertierung oder nur Beispielcode. Ein Marketingname ohne diese Angaben lässt offen, was Leser überhaupt herunterladen können.",
+          "Wähle in den Hub-Metadaten nur Angaben, die zum konkreten Repo passen, etwa Aufgabenart und die tatsächlich geprüfte Lizenz. Verlinke die maßgeblichen Texte. Wenn Ergebnisse nur für kurze Eingaben auf Deutsch geprüft wurden, nenne genau diese Grenze. Ein großer Modellname und eine beeindruckende Beispielantwort sind kein Ersatz für einen dokumentierten Einsatzbereich."
+        ]
+      ],
+      [
+        "Die Dateiübersicht vor Veröffentlichung lesen wie ein Außenstehender",
+        [
+          "Stelle einen Kandidaten zunächst in der vorgesehenen privaten Prüfung bereit. Frage, ob alle benötigten Dateien vorhanden und spätere Empfänger eindeutig zur richtigen Variante geführt werden. Bei einem Adapter nenne Basis-Repo und exakte Revision; bei einer Konvertierung erkläre Herkunft und Zielruntime. Ein kurzer Ladehinweis sollte dieselben Dateinamen und Einstellungen nennen, die tatsächlich Teil des Releases sind.",
+          "Prüfe den Inhalt des Veröffentlichungsordners explizit: keine persönlichen Testdaten, Tokens, lokalen Logdateien oder unnötigen Checkpoints. Kläre Modell-, Daten- und gegebenenfalls Code-Lizenz separat. Bis zur Freigabe sollen Status und Sichtbarkeit des Repo korrekt eingerichtet sein. Ein danach sichtbares README bedeutet nicht, dass irrtümlich mit veröffentlichte Dateien harmlos sind."
+        ]
+      ],
+      [
+        "Ergebnisse veröffentlichen, die jemand nachprüfen kann",
+        [
+          "Nenne für jede Evaluation Aufgabe, Quelle, Datensatzstand, Konfiguration, Metrik und Anwendungsgrenzen. Erkläre das Fehlerbild, nicht nur die beste Zahl. Bei einem Formatierungstest ist zum Beispiel der Anteil syntaktisch korrekter Ausgaben nützlich; er beweist aber keine inhaltliche Richtigkeit. Wo möglich, stelle den Testablauf oder unkritische Beispielinputs bereit, ohne Datenrechte zu verletzen.",
+          "Lege kleine, wirklich ausführbare Beispiele bei und prüfe sie in einer frischen Umgebung. Eine gute Modellkarte verlinkt auf die zur Ausgabe passende Revision und dokumentiert spätere Änderungen. Wenn ein Test nur auf der eigenen Maschine lief, nenne die geprüften Bedingungen statt pauschal „läuft überall“ zu versprechen."
+        ]
+      ],
+      [
+        "Review und Korrekturen gehören zum Release",
+        [
+          "Nutze einen Review-Schritt, bevor du Sichtbarkeit oder Standardrevision änderst. Eine zweite Person kann das Paket gegen die Checkliste prüfen: Rechte, Dateien, lauffähiger Einstieg, Unsicherheiten und Kontakt für Fehler. Der Hub dokumentiert Pull Requests und Diskussionen als Möglichkeiten der Zusammenarbeit. Wie Freigaben intern organisiert werden, sollte das Team zusätzlich festlegen.",
+          "Veröffentliche nach dem Review eine nachvollziehbare Version. Fällt später ein fehlerhafter Benchmark oder eine falsche Datei auf, dokumentiere Korrektur und betroffene Revision, statt die frühere Aussage still zu überschreiben. Nutzer müssen entscheiden können, ob sie den alten Stand behalten, aktualisieren oder ihre eigenen Ergebnisse wiederholen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Model Cards",
+        "https://huggingface.co/docs/hub/model-cards"
+      ],
+      [
+        "Hugging Face: Pull Requests und Diskussionen",
+        "https://huggingface.co/docs/hub/repositories-pull-requests-discussions"
+      ],
+      [
+        "Hugging Face: Lizenzkennzeichnungen",
+        "https://huggingface.co/docs/hub/repositories-licenses"
+      ],
+      [
+        "Hugging Face: PEFT-Checkpoint-Format",
+        "https://huggingface.co/docs/peft/developer_guides/checkpoint"
+      ]
+    ]
+  }
+]

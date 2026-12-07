@@ -12,6 +12,10 @@ CLUSTERS = {
     'ollama': ('Ollama', 'Modelle im Terminal starten, per API einbinden und Fehler systematisch eingrenzen'),
     'lm-studio': ('LM Studio', 'Modelle auf dem Desktop laden, Dokumente offline auswerten und lokale Clients anschließen'),
     'hugging-face': ('Hugging Face', 'Modelle, Datensätze, Demos und Lizenzen einordnen, bevor du etwas herunterlädst'),
+    'llama-cpp': ('llama.cpp', 'GGUF-Modelle mit einer schlanken Kommandozeilen-Laufzeit testen'),
+    'jan': ('Jan', 'Eine Desktop-Oberfläche für lokale KI ausprobieren'),
+    'gpt4all': ('GPT4All', 'Lokale Modelle und Dokumente in einer Desktop-App nutzen'),
+    'mlx': ('MLX', 'Lokale Modelle und Quantisierung auf Apple Silicon einordnen'),
 }
 BASE_GUIDE = ('/wissen/ki-lokal/', 'Lokale KI: Der Einstieg', 'Wann lokale Modelle sinnvoll sind und worauf es bei Speicher, Laufzeit und Datenschutz ankommt')
 
@@ -32,6 +36,9 @@ def load_guides():
         if not file.exists():
             continue
         rows = json.loads(file.read_text(encoding='utf-8'))
+        extra = DATA / ('local-round2-' + key + '.json')
+        if extra.exists():
+            rows += json.loads(extra.read_text(encoding='utf-8'))
         assert rows and rows[0]['slug'] == key, key
         for row in rows:
             slug = row['slug']
@@ -139,10 +146,14 @@ def add_guides(add, groups, cards, base):
             nav = '<a href="/">Start</a>' + ''.join(f' <span aria-hidden="true">/</span> <a href="{esc(url)}">{esc(label)}</a>' for url,label in crumbs)
             article = (f'<main class="w iwl iw-local"><article class="art iwl-article iw-local-article"><nav class="iw-local-crumbs" aria-label="Brotkrumen">{nav}</nav>'
                        f'<h1>{esc(title)}</h1><p class="iw-local-deck">{esc(desc)}</p><p class="iw-local-date">Stand <time datetime="{CHECKED}">7. Dezember 2026</time></p>'
-                       + (process_diagram(key) if main else "") +
+                       + (process_diagram(key) if main and key in VISUALS else "") +
                        f'<nav class="iw-local-toc" aria-label="Inhaltsverzeichnis"><h2>Inhalt</h2><ol>{toc}</ol></nav>'
-                       f'<div class="iw-local-copy">{body}'+(shared_example(key) if main else "")+'</div>'
+                       f'<div class="iw-local-copy">{body}'+(shared_example(key) if main and key in VISUALS else "")+'</div>'
                        f'<section class="iw-local-sources"><h2>Quellen</h2><ul>{sources}</ul></section>' 
                        f'<section class="iwl-more iw-local-more"><h2>Weiterlesen</h2>{cards(recs)}</section></article></main>')
             add(link(slug),title,desc,article,crumbs+[(link(slug),title)],typ='Article',
-                extra={'headline':title,'datePublished':CHECKED,'dateModified':CHECKED,'mainEntityOfPage':base+link(slug)})
+                extra={'headline':title,'datePublished':CHECKED,'dateModified':CHECKED,
+                       'mainEntityOfPage':{'@type':'WebPage','@id':base+link(slug)},
+                       'author':{'@type':'Organization','name':'Intelligenz Welt','url':base+'/'},
+                       'isPartOf':{'@type':'CollectionPage','@id':base+'/wissen/#page','name':'KI-Wissen'},
+                       'citation':[url for _,url in row['sources']]})

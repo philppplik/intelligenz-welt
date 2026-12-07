@@ -214,4 +214,17 @@ def build_platform(page, out, base):
     sitemap=out/'sitemap.xml'; xml=sitemap.read_text(encoding='utf-8')
     additions=''.join(f'<url><loc>{base}{path}</loc><lastmod>{STAMP}</lastmod></url>' for path in paths)
     sitemap.write_text(xml.replace('</urlset>',additions+'</urlset>',1),encoding='utf-8')
+    inventory = out/'llms.txt'
+    if inventory.exists() and local_groups:
+        from iw_local import CLUSTERS
+        link_lines = [
+            '- [Lokale KI]('+base+'/wissen/ki-lokal/): Grundlagen und Übersicht aller Reihen.'
+        ] + [
+            '- ['+CLUSTERS[key][0]+']('+base+'/wissen/'+key+'/): '+description
+            for key,(_,description) in CLUSTERS.items() if key in local_groups
+        ]
+        previous = inventory.read_text(encoding='utf-8')
+        marker = '\n## Lokale KI und Praxisratgeber\n'
+        if marker not in previous:
+            inventory.write_text(previous.rstrip()+'\n'+marker+'\n'+'\n'.join(link_lines)+'\n',encoding='utf-8')
     print(f'IW platform: {len(paths)} pages')

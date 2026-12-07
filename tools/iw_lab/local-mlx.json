@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "mlx",
+    "title": "MLX und MLX LM: Sprachmodelle auf Apple Silicon im Terminal",
+    "description": "MLX, MLX LM und kompatible Modellpakete unterscheiden, ein lokales Terminalbeispiel testen und Speichergrenzen vernünftig einschätzen.",
+    "sections": [
+      [
+        "Was das Framework und das Zusatzpaket tun",
+        [
+          "MLX ist ein Framework für maschinelles Lernen, für diesen Ratgeber insbesondere auf Apple Silicon. MLX LM ist ein separates Python-Paket rund um Sprachmodelle: Es bietet Funktionen und Terminalbefehle für lokale Antworten, interaktiven Chat und weitere Aufgaben. Ein MLX-kompatibles Modellpaket ist wiederum die Datei- und Konfigurationsseite dieses Aufbaus. Eine Desktop-App kann MLX als Laufzeit anbieten, ohne dass dein eigenes Terminalprojekt ihre Einstellungen übernimmt.",
+          "Apple Silicon nutzt einen gemeinsamen Speicherbereich für CPU und GPU. Das reduziert nicht magisch den Speicherbedarf einer großen Modelldatei; Betriebssystem, Apps, Gewichte und Arbeitsdaten teilen sich weiterhin dieselbe begrenzte Kapazität. Für den ersten Lauf lohnt ein kleines Modell und eine kurze Aufgabe, statt aus der chipseitigen Beschleunigung eine Modellgröße abzuleiten."
+        ]
+      ],
+      [
+        "Ein sauberer Einstieg im Terminal",
+        [
+          "Prüfe für das Mac-Rezept die aktuellen Anforderungen der MLX-Installationsseite und verwende natives Python für Apple Silicon statt einer Rosetta-Umgebung. Lege mit python3 -m venv .venv eine getrennte Umgebung an, aktiviere sie mit source .venv/bin/activate und installiere darin mit python -m pip install mlx-lm. Eine separate Umgebung macht Vergleich und Rückkehr zu einer funktionierenden Paketversion einfacher.",
+          "Mit mlx_lm.generate --help siehst du die Optionen der installierten Version. Das Projekt dokumentiert beispielsweise das quantisierte MLX-Repository mlx-community/Llama-3.2-3B-Instruct-4bit. Für einen kleinen Funktionstest verwende mlx_lm.generate --model mlx-community/Llama-3.2-3B-Instruct-4bit --prompt \"Nenne zwei Aufgaben eines Bibliothekskatalogs.\" Der erste Aufruf über eine Repository-ID kann Modelldateien aus dem Hub laden. Prüfe Quellen und Lizenz vor dem Download."
+        ]
+      ],
+      [
+        "CLI, Python und Offlinebetrieb unterscheiden",
+        [
+          "Für eine einmalige Aufgabe eignet sich mlx_lm.generate. Ein interaktiver Chat über mlx_lm.chat hält Kontext für die Dauer der Sitzung. Im eigenen Python-Skript lädst du Modell und Tokenizer; bei Chatvarianten ist die zum Modell passende Chatvorlage wichtig. Wer sie mit einfachem Text nachbaut, kann ein anderes Verhalten beobachten, obwohl die Gewichte identisch sind.",
+          "Ein Repository-Bezeichner ist eine Download-Referenz und keine Garantie für einen strikt netzfreien Start. Für einen Offline-Einsatz bereite Paket und benötigte Modellartefakte vor, prüfe den lokalen Modellpfad und teste getrennt ohne Verbindung. Aktiviere keine Upload-Optionen, wenn du nur lokal quantisieren oder Text erzeugen willst. In beiden Fällen: Beispielbefehle mit harmlosen Prompts ausprobieren, nicht mit sensiblen Daten."
+        ]
+      ],
+      [
+        "Wann MLX statt einer Desktop-App sinnvoll ist",
+        [
+          "MLX LM ist interessant, wenn du ein reproduzierbares Terminal- oder Python-Experiment möchtest und Modell- und Paketversion explizit angeben willst. Eine Desktop-App ist der kürzere Weg, wenn du lediglich ein Modell auswählen und mit ihm schreiben möchtest. Ein Vergleich mit einer llama.cpp-Laufzeit ist nur fair, wenn Modellfamilie, Quantisierung, Aufgabe und Kontext möglichst ähnlich sind.",
+          "Notiere beim Test Start- und Antwortzeit separat. Der erste Download ist keine Inferenzmessung. Wenn kurze Prompts schnell sind, lange aber den Speicher deutlich belasten, ändere die Eingabelänge zunächst kontrolliert. Für MLX LM sind weitere Optionen zur Größe des KV-Caches und zu Verarbeitungsschritten dokumentiert; ihr Nutzen ist auf der eigenen Hardware zu prüfen."
+        ]
+      ],
+      [
+        "Ein zweiter Test für das Speicherbudget",
+        [
+          "Speichere zwei neutrale Prompts: einen Einzeiler und eine deutlich längere synthetische Vorlage. Führe beide mit demselben Modell aus und beobachte in der Aktivitätsanzeige, wie sich der Speicherdruck verhält, während andere Programme geöffnet sind. Das Ergebnis hilft zu entscheiden, ob ein kleineres Modell oder eine kürzere Eingabe die bessere Stellschraube ist.",
+          "Notiere auch, welche Pakete und Modellrevisionen dabei installiert waren. Der erste Lauf darf heruntergeladene Dateien nicht mit der Eingabeverarbeitung vermischen. Wiederhole bei einem Modellwechsel sowohl die Kurzprobe als auch den langen Prompt. Dann lässt sich eine Verbesserung im eigenen Arbeitsfall von einem bloß schnelleren Start unterscheiden."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "MLX: Installation, Plattformen und Python-Anforderungen",
+        "https://ml-explore.github.io/mlx/build/html/install.html"
+      ],
+      [
+        "MLX: Gemeinsamer CPU-/GPU-Speicher",
+        "https://ml-explore.github.io/mlx/build/html/usage/unified_memory.html"
+      ],
+      [
+        "MLX LM: Offizielles Projekt mit CLI- und Python-Beispielen",
+        "https://github.com/ml-explore/mlx-lm"
+      ],
+      [
+        "MLX Community: Beispiel-Modellpaket",
+        "https://huggingface.co/mlx-community/Llama-3.2-3B-Instruct-4bit"
+      ]
+    ]
+  }
+]

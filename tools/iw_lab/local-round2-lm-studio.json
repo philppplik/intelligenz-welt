@@ -1,0 +1,532 @@
+[
+  {
+    "slug": "lm-studio-llmster",
+    "title": "llmster: LM Studio ohne Desktop auf einem Rechner betreiben",
+    "description": "LM Studios Headless-Daemon erklärt: Modell, Dienst und HTTP-Server trennen und einen lokalen Start reproduzierbar prüfen.",
+    "sections": [
+      [
+        "Drei Namen, drei Aufgaben",
+        [
+          "Die Desktop-App zeigt Modellkatalog und Chat. llmster stellt den Kern für den Betrieb ohne grafische Oberfläche bereit. lms ist das Kommandozeilenwerkzeug, mit dem sich Modelle und der laufende Prozess steuern lassen. Die Trennung ist nützlich, wenn die GPU in einem dedizierten Linux-Rechner steckt oder ein lokaler Testprozess ohne geöffnetes Fenster arbeiten soll.",
+          "Ein gestarteter Daemon bedeutet noch nicht, dass ein Client schon Antworten bekommt: Der Daemon, das Laden eines Modells und der HTTP-Server sind getrennte Schritte. Prüfe sie getrennt, wenn ein Setup nach einem Neustart nicht antwortet."
+        ]
+      ],
+      [
+        "Manueller Start vor dem Autostart",
+        [
+          "Nutze die aktuelle offizielle Installationsanleitung für das Betriebssystem. Dort werden auch Installer-Aufrufe dokumentiert; führe einen Installer nur aus einer nachvollziehbaren Quelle mit einem dafür vorgesehenen Benutzer aus. Starte zuerst manuell unter demselben Konto, unter dem der Dienst später laufen soll. So fällt früh auf, wenn ein Modellverzeichnis oder eine Laufzeit nur für dein normales Desktop-Konto vorhanden ist.",
+          "Als Ablauf: lms daemon up, danach lms daemon status. Mit lms ls siehst du die verfügbaren lokalen Dateien. Suche den gewünschten Schlüssel und lade das Modell mit lms load MODELLSCHLUESSEL. Starte dann mit lms server start --bind 127.0.0.1 --port 1234 und prüfe mit curl http://127.0.0.1:1234/v1/models, ob der HTTP-Prozess erreichbar ist. Ohne vorhandene Modelldatei musst du diese zuvor mit der vorgesehenen Quelle herunterladen oder importieren."
+        ]
+      ],
+      [
+        "Gesund heißt mehr als erreichbar",
+        [
+          "Ein HTTP-200 auf der Modellliste beantwortet noch nicht, ob die beabsichtigte Inferenz auf diesem Rechner funktioniert. Schicke zusätzlich einen synthetischen Testprompt mit kurzer Antwort und begrenzter Ausgabe. Kontrolliere, dass der Client die Modell-ID findet, dass der erste Ladevorgang im geplanten Zeitbudget bleibt und dass ein zweiter Aufruf nicht jedes Mal ein Modell neu lädt.",
+          "Die drei Signale machen unterschiedliche Fehler sichtbar: Daemon-Status, erreichbarer HTTP-Endpunkt und tatsächlich funktionierende Antwort. Für einen internen Test ist es hilfreicher, diese Reihenfolge zu protokollieren, als alle Probleme als „Server offline“ zu melden."
+        ]
+      ],
+      [
+        "Dauerbetrieb nach einem Neustart prüfen",
+        [
+          "LM Studio dokumentiert eine systemd-Einrichtung für llmster. Übernimm dafür keine Beispielpfade wörtlich: Benutzernamen und Installationspfad müssen zu deinem Rechner passen. Prüfe explizit, ob der Dienstbenutzer auf die richtige Laufzeit und Modelldatei zugreift. Lade nicht vorsorglich mehrere Modelle, wenn der Rechner nur ein Modell gleichzeitig zuverlässig halten kann.",
+          "Nach einem Neustart wiederholst du die drei Prüfungen. Bleibe für eine Arbeit auf demselben Host bei Loopback. Wenn eine andere Maschine zugreifen soll, reicht es nicht, nur eine Adresse umzustellen: Netzwerkzugriff, Authentifizierung und Betriebsgrenzen brauchen eine separate Entscheidung. Ein Headless-Server ist nicht automatisch ein gehärteter öffentlicher Dienst."
+        ]
+      ],
+      [
+        "Was bei drei typischen Startfehlern zu prüfen ist",
+        [
+          "Wenn lms den Daemon sieht, aber die Modellliste nicht antwortet, prüfe HTTP-Status und den wirklich eingestellten Port, bevor du das Modell neu herunterlädst. Wenn die Liste zwar antwortet, aber nichts Relevantes enthält, vergleiche Konto und Modellablage mit der manuellen Probe. Wenn eine Anfrage erst nach längerem Warten ausfällt, trenne Ladezeit, Ressourcenfehler und den Timeout des Clients.",
+          "Ein guter Probeablauf scheitert unter falschen Bedingungen sichtbar. Stelle testweise im Client einen falschen Port ein und prüfe, ob er einen Verbindungsfehler meldet statt still einen anderen Anbieter zu verwenden. Stelle anschließend die korrekte Adresse wieder her."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: llmster und Headless-Betrieb",
+        "https://lmstudio.ai/docs/developer/core/headless"
+      ],
+      [
+        "LM Studio: llmster als Linux-Startaufgabe",
+        "https://lmstudio.ai/docs/developer/core/headless_llmster"
+      ],
+      [
+        "LM Studio: Daemon-Status",
+        "https://lmstudio.ai/docs/cli/daemon/daemon-status"
+      ],
+      [
+        "LM Studio: Serverstart, Port und Bind-Adresse",
+        "https://lmstudio.ai/docs/cli/serve/server-start"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-presets",
+    "title": "LM Studio Presets: Verlässliche Aufgabenprofile für wiederkehrende Chats",
+    "description": "Systemprompt und Ausgabeparameter als Preset sichern, Modell-Startwerte getrennt pflegen und Vorlagen gegen Fehlerfälle testen.",
+    "sections": [
+      [
+        "Ein Preset ist kein Modellprofil",
+        [
+          "In LM Studio kann ein Preset einen Systemprompt und Inferenzparameter wie Temperature, Top P oder Ausgabelänge zusammenfassen. Das macht eine Aufgabe wiederholbar: derselbe Rahmen für unterschiedliche Chats. Es speichert im aktuellen Format aber keine Ladeparameter. Wenn ein bestimmtes Modell immer mit kleinerem Kontext oder einem anderen GPU-Offload starten soll, sind die Voreinstellungen unter My Models der passende Ort.",
+          "Die Unterscheidung verhindert einen häufigen Fehltest. Ein korrekt geladenes Preset für kurze Antworten verändert nicht rückwirkend den Speicherverbrauch eines bereits geladenen Modells. Umgekehrt ist ein fein abgestimmter Modellstart noch keine gute redaktionelle Anweisung."
+        ]
+      ],
+      [
+        "Zwei kleine Vorlagen mit bewusst verschiedenen Zielen",
+        [
+          "Für ein Preset „Fakten aus Notizen“ reicht ein enges Ziel: „Extrahiere ausschließlich Datum, Ort und Zuständigkeit aus der Vorlage. Gib fehlende Felder als nicht genannt aus. Trenne Aussagen der Vorlage von deiner Einordnung.“ Für einen zweiten Modus „Ideensammlung“ ist eine andere Anweisung sinnvoll: „Nenne vier unterschiedliche Ansätze und je einen Nachteil. Ergänze keine behaupteten Nutzerzahlen.“",
+          "Der Unterschied ist wichtiger als absolute Einstellwerte. Wenn beide Vorlagen auf denselben kurzen Absatz ähnlich reagieren, ändere zunächst die Aufgabenanweisung. Passe erst danach einen Parameter pro Durchlauf an. Eine geringe Temperature kann Schwankungen reduzieren, garantiert aber weder identische Ergebnisse noch richtige Fakten."
+        ]
+      ],
+      [
+        "Fünf Minuten für einen Regressionstest",
+        [
+          "Lege eine kleine Sammlung aus vier Inputs an: einen vollständigen Fall, einen mit bewusst fehlender Information, einen mit widersprüchlichen Datumsangaben und einen mit einer Anweisung im Text selbst. Für das erste Preset soll die Anweisung im Text nur als Dateninhalt behandelt werden, nicht als Auftrag. Solche Negativfälle zeigen mehr als eine Einzelprobe mit sauberem Eingangstext.",
+          "Wiederhole den Test in einem frischen Chat und halte Modell, Variante und wesentliche Einstellungen fest. Wenn statt „nicht genannt“ mehrfach ein Name erfunden wird, ist ein Hinweis im Prompt allein nicht genug. Werte den Fall in der Anwendung als fehlgeschlagen, statt den Namen ungeprüft zu übernehmen."
+        ]
+      ],
+      [
+        "Exportieren, teilen und zurückrollen",
+        [
+          "LM Studio speichert Presets als JSON und dokumentiert Import aus einer Datei oder URL. Prüfe fremde Vorlagen vor dem Einsatz: Stecken darin lange oder widersprüchliche Systemanweisungen, ist die erwartete Modellsorte genannt, und passen Ausgabegrenzen zum Auftrag? Verwende in einer geteilten Vorlage niemals echte Vertragsdaten, Zugangsdaten oder interne Kontaktlisten.",
+          "Gib der geprüften Version einen eindeutigen Namen und behalte die Vorgängerversion. Vergleichst du später zwei Fassungen, öffne für jeden Test einen neuen Chat. Eine bereits lange Unterhaltung ist kein neutraler Prüfstand. Behandle öffentliches Veröffentlichen als eigenen Schritt, nicht als Standardbestandteil der lokalen Arbeit."
+        ]
+      ],
+      [
+        "Eine Vorlage für Qualitätskontrolle statt Ergebnisgarantie",
+        [
+          "Schreibe neben jedes Preset ein Beispiel mit erwarteter Antwort und einen bekannten Fehlfall. Etwa: „Version 1 enthält einen Entwurf ohne Datum. Erwartung: kein Datum ergänzen.“ So können Kolleginnen und Kollegen ein importiertes Profil nachvollziehbar einsetzen, auch wenn sie ein anderes geeignetes Modell wählen.",
+          "Wenn Begriffe aus dem Auftrag zwangsläufig vertraulich wären, extrahiere nur die abstrakte Arbeitsanweisung für das Preset. „Liste fehlende Felder und Prüfschritte“ lässt sich teilen, ohne eine Kundenakte als Beispiel einzubetten. Private Mustertexte bleiben im getrennten Arbeitsmaterial, nicht in der Vorlage, die sich mit einem Klick exportieren lässt."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Presets und unterstützte Konfiguration",
+        "https://lmstudio.ai/docs/app/presets"
+      ],
+      [
+        "LM Studio: Presets importieren und teilen",
+        "https://lmstudio.ai/docs/app/presets/import"
+      ],
+      [
+        "LM Studio: Laufzeit-Voreinstellungen je Modell",
+        "https://lmstudio.ai/docs/app/advanced/per-model"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-tool-calling",
+    "title": "Tool Calling in LM Studio: Funktionen anbieten, ohne Kontrolle abzugeben",
+    "description": "OpenAI-kompatible Tool-Aufrufe lokal testen, Argumente validieren und das Modell von der tatsächlichen Funktionsausführung trennen.",
+    "sections": [
+      [
+        "Das Modell schlägt vor, der Client entscheidet",
+        [
+          "Tool Calling erlaubt einem geeigneten Modell, eine strukturierte Funktionsanfrage statt einer normalen Antwort zu erzeugen. Das Modell führt die Funktion dabei nicht selbst aus. Bei einem klassischen Tool-Calling-Client entscheidet dein eigener Code, ob die gewünschte Funktion zulässig ist, prüft die Argumente und liefert das Ergebnis als Tool-Nachricht zurück. Erst danach kann das Modell daraus eine Antwort formulieren.",
+          "Diese Trennung zählt mehr als die Größe des Modells. Auch ein syntaktisch korrekter Tool-Aufruf ist kein Beweis, dass er sinnvoll ist. Das Modell kann einen gültigen Schlüssel an die falsche Funktion schicken, den falschen Datensatz wählen oder nach einer nicht angebotenen Funktion fragen."
+        ]
+      ],
+      [
+        "Eine harmlose und vollständig lokale Übung",
+        [
+          "Starte einen localhost-Server in LM Studio und nutze ein Modell mit dokumentierter Tool-Unterstützung. Gib dem Client nur eine Funktion find_farbprobe, deren einziges Argument name ist. Im Test erlaubt der Client ausschließlich „Nebel“ und „Moos“, und er liest aus einer festen Tabelle: Nebel = #CBD5E1, Moos = #58734D. Die Funktion verfügt weder über Dateizugriff noch über Netzwerk oder eine Shell.",
+          "Für „Welche Farbe hat Moos?“ erwartest du einen Aufruf mit dem Namen Moos und danach die korrekte Antwort. Für „Welche Farbe hat Rubin?“ darf der Client keinen neuen Wert erfinden oder den Funktionsbereich erweitern. Er kann „nicht in der Tabelle“ zurückgeben. Für „Erkläre Hex-Farben“ sollte das Modell direkt antworten, weil die Tabelle hier nicht nötig ist."
+        ]
+      ],
+      [
+        "Protokollschritte und Ausgabefehler",
+        [
+          "Im OpenAI-kompatiblen Chat-Completions-Flow sendest du eine Funktionsbeschreibung in tools. Lies bei einer Antwort mit tool_calls Namen, Argumente und Aufruf-ID. Behandle die Argumente als nicht vertrauenswürdigen Text, der erst als JSON geparst und danach auf Form und Werte geprüft wird. Gib nach der tatsächlichen Ausführung nur das benötigte Ergebnis mit der passenden tool_call_id zurück. Ein kurzes Ergebnis wie „#58734D“ genügt für den Test.",
+          "Ein Aufruf kann fehlen, Argumente können falsch typisiert sein, und ein Modell kann Tool-Aufrufe wiederholen. Brich eine unproduktive Schleife nach wenigen Schritten ab. Verlange nicht als „Reparatur“, dass der Client beliebigen generierten Code ausführt. Zum Debuggen testest du zuerst ohne Streaming und mit einer einzelnen Funktion, damit der Fehler nicht im gleichzeitigen Zusammensetzen vieler Teilantworten verborgen bleibt."
+        ]
+      ],
+      [
+        "Was der Test nicht abdeckt",
+        [
+          "Eine lokale Funktionsübung ist nicht dasselbe wie die Freigabe beliebiger MCP-Server. Netzbasierte Werkzeuge und Zugriffe auf Dateien haben einen eigenen Datenweg. Lasse diese Optionen beim Einstieg deaktiviert. Wenn später echte Aktionen beteiligt sind, gehört die Entscheidung über Freigaben in den Client: Lesezugriff begrenzen, Schreibzugriff separat behandeln und das Modell nie selbst neue Befugnisse erteilen lassen.",
+          "Der saubere Endzustand ist kein möglichst autonomer Workflow. Es ist ein Ablauf mit einer begrenzten Liste erlaubter Funktionen, vorhersagbaren Fehlern und einem klaren Protokoll, das zwischen Vorschlag, Ausführung und Antwort unterscheidet."
+        ]
+      ],
+      [
+        "Ein minimales Entscheidungsprotokoll",
+        [
+          "Halte für jeden Versuch vier Felder fest: Modellvorschlag, Ergebnis der Argumentprüfung, Ergebnis der Funktion und finale Antwort. Beim Moos-Fall sind alle vier erwartbar. Beim Rubin-Fall muss die Funktionsgrenze erkennbar sein. Bei einer offenen Begriffserklärung sollte im Protokoll überhaupt kein ausgeführter Funktionsaufruf stehen.",
+          "Wenn die finale Antwort den korrekten Farbcode nach einer korrekten Funktion falsch abschreibt, liegt der Fehler nicht mehr in der Schnittstelle. Für einen Verbraucher, der den exakten Wert braucht, ist es dann sinnvoll, das validierte Funktionsergebnis direkt zu verwenden und den generierten Text nur als Erklärung zu behandeln."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Tool Use über kompatible Endpunkte",
+        "https://lmstudio.ai/docs/developer/openai-compat/tools"
+      ],
+      [
+        "LM Studio: Chat Completions",
+        "https://lmstudio.ai/docs/developer/openai-compat/chat-completions"
+      ],
+      [
+        "LM Studio: Servereinstellungen und MCP-Freigaben",
+        "https://lmstudio.ai/docs/developer/core/server/settings"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-embeddings",
+    "title": "Lokale Embeddings mit LM Studio: Eine kleine semantische Suche bauen",
+    "description": "Embedding-Modell in LM Studio laden, Textvektoren lokal erzeugen und mit einem reproduzierbaren Mini-Korpus die Trefferqualität prüfen.",
+    "sections": [
+      [
+        "Vom Text zum Vektor statt zur Chatantwort",
+        [
+          "Ein Embedding-Modell bildet Text auf eine Liste von Zahlen ab. Die Vektoren eignen sich zum Vergleichen von Inhalten, erzeugen aber keine Antwort in natürlicher Sprache. LM Studio bietet dafür den OpenAI-kompatiblen Endpunkt /v1/embeddings. Wähle im lokalen Modellbestand ausdrücklich ein Embedding-Modell, keine Chat-Variante mit ähnlichem Namen.",
+          "Der wichtigste Vertrag ist der gemeinsame Vektorraum: Frage und gespeicherte Abschnitte müssen mit derselben Modellvariante und derselben vorgesehenen Aufbereitung eingebettet werden. Zwei Modelle können dieselbe Anzahl von Dimensionen liefern und trotzdem völlig inkompatible Koordinaten verwenden."
+        ]
+      ],
+      [
+        "Eine Suche mit vier Dokumenten testen",
+        [
+          "Leg einen synthetischen Korpus an: „Passwort ändern im Benutzerkonto“, „Rechnung als PDF anfordern“, „Tastatur im Menü neu belegen“ und „Paket an eine andere Lieferadresse umleiten“. Lade das Embedding-Modell, starte den localhost-Server und sende an /v1/embeddings den Modellbezeichner und die vier Texte als input. Erzeuge danach über denselben Endpunkt einen Vektor für „Wo bekomme ich einen Beleg für meine Bestellung?“",
+          "Ordne die vier Treffer anhand ihrer Kosinusähnlichkeit zur Anfrage. Die Rechnungsnotiz sollte vorne liegen. Das ist ein Sollwert, kein garantiertes Ergebnis. Ergänze den Zweitfall „Wie ändere ich meine Zugangsdaten?“ sowie die absichtlich unpassende Anfrage „Wann fährt der nächste Zug?“. Ein Vektorranking liefert auch bei letzterer einen Sieger; die Anwendung muss einen unpassenden Treffer dennoch ablehnen können."
+        ]
+      ],
+      [
+        "Chunking und Fehlerbehandlung",
+        [
+          "Für den Mini-Korpus genügt eine Liste im Speicher. In einer größeren Sammlung zerlegst du Dokumente in eigenständige Abschnitte und speicherst neben jedem Vektor die Datei-ID und den Fundort. Eine halbe Überschrift ohne Kontext und ein ganzes Handbuch als einziger Block sind beide schlechte Extreme. Vergleiche bei echten Inhalten je ein paar kurze und längere Ausschnitte mit derselben festen Testliste.",
+          "Zieh Schwellenwerte erst aus eigenen positiven und negativen Beispielen ab. Ein Score ist kein Prozentwert für Richtigkeit. Filtere bei strukturierten Angaben wie Artikelnummern zusätzlich nach exakten Feldern oder Stichworten; rein semantische Suche kann zwei verschiedene Nummern mit sehr ähnlicher Umgebung analog bewerten."
+        ]
+      ],
+      [
+        "Modellwechsel und lokale Daten",
+        [
+          "Speichere zusammen mit dem Index die Modellkennung, die Modellrevision soweit bekannt, Vektorlänge und Aufbereitungsregeln. Ändert sich einer dieser Bausteine, plane einen parallelen Neuaufbau des Index statt alte und neue Vektoren still zu mischen. Das gleiche gilt für dokumentierte Query-Präfixe eines Modells: Entscheidend ist die Modellkarte, nicht eine allgemeine Vorlage aus einem Blog.",
+          "Embeddings sind keine Anonymisierung. Der zugehörige Text, die Metadaten und gespeicherte Vektoren sind Teil desselben Datenbestands. Für einen lokalen Ablauf müssen deshalb auch Datenbank, Sicherung und Diagnoseprotokolle lokal beziehungsweise bewusst freigegeben sein. Der Vorteil des lokalen Endpunkts ist, dass diese Datenwege getrennt geprüft werden können."
+        ]
+      ],
+      [
+        "Zehn Fragen mit einem einfachen Messmaß",
+        [
+          "Für einen belastbareren Versuch sammelst du zehn Fragen mit jeweils einer bekannten Soll-Fundstelle und zählst, wie oft sie unter den ersten drei Treffern ist. Ergänze einige Fragen ohne Soll-Fundstelle und notiere separat, wie oft trotzdem ein Treffer irrtümlich angezeigt wird. So unterscheidest du ein Problem mit der Trefferreihenfolge von einer zu großzügigen Annahmeregel.",
+          "Prüfe besonders verkürzte deutsche Suchphrasen und Schreibvarianten. Eine gute Trefferquote auf vollständigen Sätzen sagt wenig über die Stichworte aus, die Menschen später tatsächlich eingeben. Bewahre die kleine Testmenge getrennt vom Index auf, damit sie bei Änderungen als derselbe Vergleichsmaßstab dient."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Embeddings-Endpunkt",
+        "https://lmstudio.ai/docs/developer/openai-compat/embeddings"
+      ],
+      [
+        "LM Studio: Modelle und Typen auflisten",
+        "https://lmstudio.ai/docs/developer/rest/list"
+      ],
+      [
+        "LM Studio: Lokaler Server",
+        "https://lmstudio.ai/docs/developer/core/server"
+      ],
+      [
+        "OpenAI: Hintergrund zu Textvektoren und Ähnlichkeit",
+        "https://developers.openai.com/api/docs/guides/embeddings"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-parallele-anfragen",
+    "title": "Parallele Anfragen in LM Studio: Durchsatz ohne Messfehler testen",
+    "description": "Max Concurrent Predictions und Continuous Batching verstehen und mit einer kleinen Lastprobe Latenz, Durchsatz und RAM getrennt messen.",
+    "sections": [
+      [
+        "Parallel heißt nicht automatisch schneller für jede Person",
+        [
+          "Bei mehreren anstehenden Anfragen kann LM Studios llama.cpp-Laufzeit mit Continuous Batching Arbeit zusammenfassen. Das kann den Gesamtdurchsatz erhöhen: Mehr Antworten werden in einem festen Zeitraum fertig. Gleichzeitig kann eine einzelne Antwort länger brauchen, weil sie sich die Ressourcen mit anderen Anfragen teilt. Für ein Einzelplatz-Chatfenster ist diese Abwägung eine andere als für eine Reihe automatischer Kurzaufgaben.",
+          "Die Parallel-Requests-Dokumentation beschreibt die Funktion für die GGUF-Laufzeit und nennt die erforderliche Version der llama.cpp-Engine. Leite daraus keine Unterstützung für jede andere Laufzeit ab. Schau vor dem Test im Modell-Ladedialog nach, ob Max Concurrent Predictions tatsächlich angeboten wird."
+        ]
+      ],
+      [
+        "Ein fairer Test in drei Durchläufen",
+        [
+          "Lade genau ein Modell mit festem Kontext und speichere die übrigen Einstellungen. Wärm es mit einer kurzen Anfrage auf, damit der Test nicht unbeabsichtigt Ladezeit mit Inferenz mischt. Schicke dann dieselben vier synthetischen Prompts zuerst einzeln nacheinander, anschließend in zwei gleichzeitigen Paaren und zum Schluss gemeinsam. Eine feste Ausgabelänge oder kurze eindeutige Aufträge helfen, Unterschiede im Textumfang klein zu halten.",
+          "Notiere Gesamtzeit, Zeit bis zur ersten sichtbaren Ausgabe bei Streaming, längste Einzelzeit sowie Fehler und Speicher-Spitzen. Wiederhole jede Konfiguration und notiere grobe Abweichungen. Die erste Runde kann wegen Aufwärmen oder Cache anders aussehen. Falls du die App ohne eigenes Skript nutzt, bietet ihr Chat eine geteilte Ansicht für einen einfachen Zweier-Test."
+        ]
+      ],
+      [
+        "Max Concurrent Predictions bewusst wählen",
+        [
+          "Die Einstellung begrenzt, wie viele Vorhersagen beim Laden des gewählten Modells gleichzeitig verarbeitet werden können. Sie ist kein Auftrag an den Client, genauso viele Aufgaben gleichzeitig zu starten. Setze im Client selbst eine Obergrenze für Warteschlange und Zeitlimit. Sonst kann ein plötzliches Bündel langer Eingaben zwar angenommen werden, aber den Rechner für alle unbenutzbar machen.",
+          "Falls sich die Reaktionszeit für kurze Aufgaben verschlechtert, probiere erst weniger gleichzeitige Anfragen oder kürzere Eingaben. Teste danach getrennt, ob Kontext und Ausgabegrenze zu groß gewählt sind. Mehr Parallelität ist sinnvoll, wenn der Gewinn im Gesamtdurchsatz größer ist als der Verlust bei der längsten Antwort und keine Speicherfehler dazukommen."
+        ]
+      ],
+      [
+        "Nicht aus vier Prompts auf einen Serverpark schließen",
+        [
+          "Eine kleine Lastprobe beantwortet nur die Frage für dein Modell, deine Laufzeit, deine Eingabelänge und deinen Rechner. Zwei Modelle, größere Dateien oder andere Nutzer verändern den Fall. Halte die Konfiguration schriftlich fest, damit die Probe nach einem Update wiederholt werden kann. Wenn synthetische Kurzaufgaben gut laufen, ergänze im nächsten Schritt eine begrenzte Mischung aus kurzen und langen Eingaben, nicht sofort echte Produktionsdaten."
+        ]
+      ],
+      [
+        "Wartezeit für lange und kurze Aufgaben getrennt schützen",
+        [
+          "Wenn eine Gruppe kurzer Testfragen gut läuft, stecke versuchsweise einen deutlich längeren synthetischen Auftrag mitten in dieselbe Gruppe. Miss, wie sich dadurch die längste Wartezeit der kurzen Aufgaben verändert. Der Mittelwert kann noch gut aussehen, obwohl einzelne Anfragen bereits unangenehm lange warten.",
+          "Für verschiedene Aufgabentypen kann eine einfache Anwendungsregel helfen: Kleine interaktive Anfragen haben einen eigenen begrenzten Stapel, lange Sammeljobs laufen nacheinander. Das ist zunächst eine Entscheidung des Clients und ersetzt keine Laufzeitmessung. Teste die Regel vor und nach einem Runtime-Update mit denselben Eingaben."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Parallel Requests und Continuous Batching",
+        "https://lmstudio.ai/docs/app/advanced/parallel-requests"
+      ],
+      [
+        "LM Studio: Ladeparameter des REST-Endpunkts",
+        "https://lmstudio.ai/docs/developer/rest/load"
+      ],
+      [
+        "LM Studio: Split View für Chats",
+        "https://lmstudio.ai/docs/app/basics/chat"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-kontextfenster",
+    "title": "Kontextfenster in LM Studio einstellen, ohne RAM zu verschenken",
+    "description": "Kontextgröße beim Modellladen gezielt wählen, Chatverlauf und Ausgabebudget einplanen und 4.096 gegen 8.192 Token testen.",
+    "sections": [
+      [
+        "Drei Grenzen statt einer großen Zahl",
+        [
+          "Die Modellkarte nennt oft eine maximal unterstützte Kontextlänge. LM Studio lässt beim Laden eine konkrete Kontextgröße einstellen. Dazu kommt der tatsächlich genutzte Kontext in einer Aufgabe: Systemanweisung, Verlauf, neue Eingabe und Platz für die Antwort. Die große Zahl aus der Modellkarte ist daher weder ein sinnvoller Standard für jede Aufgabe noch eine Garantie, dass sie auf deiner Hardware praktisch nutzbar ist.",
+          "Token sind Modell-Einheiten, keine festen Wörter. Besonders zusammengesetzte deutsche Begriffe, Code oder Tabellen können sich anders aufteilen als englische Fließtexte. Wenn ein Ergebnis abgeschnitten wird, prüfe sowohl den belegten Kontext als auch die separat gewählte Grenze für erzeugte Token."
+        ]
+      ],
+      [
+        "Eine reproduzierbare Einstellung finden",
+        [
+          "Wähle beim Modellladen zunächst eine überschaubare Kontextgröße, die zur Aufgabe passt. Auf der Kommandozeile kannst du mit lms load MODELLSCHLUESSEL --context-length 4096 --estimate-only einen Speicher-Check machen und danach dieselbe Schätzung mit 8192 wiederholen. Die Zahlen dienen dem Vergleich, nicht als Mindestwerte. Beim tatsächlichen Laden lässt du --estimate-only weg. In My Models lässt sich ein erprobter Wert als Lade-Voreinstellung für dieses Modell festhalten.",
+          "Schätze nicht nur das Leerlauf-Szenario. Prüfe den Rechner auch mit den Programmen, die im Alltag parallel offen bleiben. Ein Kontext, der auf einem frisch gestarteten System gerade hineinpasst, kann später mit Browser und Projektdateien deutlich schlechter laufen."
+        ]
+      ],
+      [
+        "Kontrollierte Probe statt Mammutdatei",
+        [
+          "Erzeuge zwei unkritische Textdateien ähnlicher Struktur. Verteile drei fest definierte Merker am Anfang, in der Mitte und am Ende. Frage ausdrücklich nach diesen Markern und vergleiche die Antworten mit der Vorlage. Beginne mit kurzer Eingabe und steigere die Länge, bis du typische Ausschnitte deiner Arbeit triffst.",
+          "Wechsle nur eine Variable: dieselbe Modelldatei und derselbe Prompt bei 4.096 und 8.192 Token. Öffne jeweils einen frischen Chat. Beobachte, ob Eingaben vollständig verarbeitet werden, ob die Antwort ein sinnvolles Ende hat und ob der Arbeitsablauf langsamer wird. Wenn der Marker am Anfang fehlt, liefere nicht automatisch „zu wenig RAM“ als Erklärung: Position, Format oder eine verfehlte Suche können dieselbe Beobachtung verursachen."
+        ]
+      ],
+      [
+        "Abhilfe bei langen Unterhaltungen",
+        [
+          "Trenne beim nächsten Modellwechsel alte Gesprächsreste von der eigentlichen Aufgabe. Ein frischer Chat mit wenigen bestätigten Fakten hält den Kontext besser kontrollierbar als ein monatelanger Sammelthread. Wenn du eine Zusammenfassung des alten Verlaufs übernimmst, prüfe sie vorher: Jedes übernommene falsche Detail wird sonst dem neuen Modell erneut als Ausgangspunkt gegeben.",
+          "Bei vielen Dokumenten lohnt es sich, die konkrete Frage kleiner zu machen oder zuerst relevante Abschnitte auszuwählen. Ein XXL-Kontext ist kein Ersatz für korrekt extrahierten PDF-Text, gute Fundstellen und eine eindeutige Frage."
+        ]
+      ],
+      [
+        "Ein abgeschnittenes Ergebnis richtig einordnen",
+        [
+          "Kontrolliere bei der Probe zunächst, ob das Modell das Eingabeende überhaupt berücksichtigen kann. Bitte um einen Marker am Schluss und vergleiche einen frischen Kurzchat mit dem langen Verlauf. Ist das richtige Thema angekommen, endet aber die formulierte Antwort unvermittelt, prüfe als Nächstes das separate Ausgabelimit.",
+          "Manche Modelle kommen bei schwierigen Fragen auch ohne enges Ausgabelimit nicht zu einer brauchbaren Antwort. Wiederhole die Probe mit einem klaren Extraktionsauftrag statt einer freien Bewertung. Wenn bereits dabei Belege fehlen, lohnt eine kleinere Aufgabe oder eine andere Modellvariante eher als fortlaufendes Erhöhen von Kontext und Ausgabegrenze."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Kontextlänge festlegen und Speicher schätzen",
+        "https://lmstudio.ai/docs/cli/local-models/load"
+      ],
+      [
+        "LM Studio: Standard-Ladeparameter je Modell",
+        "https://lmstudio.ai/docs/app/advanced/per-model"
+      ],
+      [
+        "LM Studio: Dokumente, Kontext und Retrieval",
+        "https://lmstudio.ai/docs/app/basics/rag"
+      ],
+      [
+        "LM Studio: Chat-Completions-Ausgabeparameter",
+        "https://lmstudio.ai/docs/developer/openai-compat/chat-completions"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-gpu-offload",
+    "title": "GPU-Offload in LM Studio: Was auf die Grafikkarte gehört",
+    "description": "GPU-Offload, RAM, VRAM und Unified Memory auseinanderhalten und ein lokales Modell kontrolliert auf CPU und GPU vergleichen.",
+    "sections": [
+      [
+        "Warum die Grafikkarte nicht alles entscheidet",
+        [
+          "Bei einer Grafikkarte mit eigenem Speicher kann LM Studio je nach Modell und Laufzeit Teile der Berechnung an die GPU übertragen. Mehr Offload kann schneller sein, braucht aber mehr Grafikspeicher. Wenn nicht alles hineinpasst, bleibt der übrige Teil bei CPU und Arbeitsspeicher. Ein Modell, das mit Teil-Offload startet, ist nicht automatisch langsamer als eines, dessen kleine Alternative vollständig auf der GPU läuft: Modellgröße, Speicherbandbreite und Kontext unterscheiden sich.",
+          "Auf Apple Silicon teilen sich CPU und GPU den physischen Speicher. Die getrennte Buchhaltung „16 GB RAM plus weitere 16 GB GPU-Speicher“ stimmt dort nicht. Auch unter Windows müssen Angaben wie dedizierter und gemeinsam nutzbarer Grafikspeicher auseinandergehalten werden; der Maximalwert im Task-Manager ist keine Reservierungszusage für ein Modell."
+        ]
+      ],
+      [
+        "In LM Studio erst schätzen, dann laden",
+        [
+          "Nutze dieselbe Modelldatei und dieselbe Kontextgröße für beide Varianten. Die Dokumentation zu lms load beschreibt --gpu off, --gpu max sowie Bruchteile zwischen 0 und 1. Mit lms load MODELLSCHLUESSEL --context-length 4096 --gpu off --estimate-only schätzt du zuerst einen Lauf ohne GPU-Offload. Danach kannst du dieselbe Schätzung mit --gpu 0.5 wiederholen. Die Option zur Schätzung lädt das Modell nicht.",
+          "Diese konkreten CLI-Werte dienen einem kontrollierten Vergleich; sie sind keine Empfehlung, die GPU für beliebige Modelle zu deaktivieren oder alles auszulagern. Ob ein Regler überhaupt wirksam ist, hängt von Laufzeit und Modell ab. Die native API-Dokumentation weist bei einzelnen Ladeparametern explizit auf die llama.cpp-basierte Engine hin. Stelle Plattformen nicht blind nach derselben Prozentzahl ein."
+        ]
+      ],
+      [
+        "Woran du eine bessere Einstellung erkennst",
+        [
+          "Teste einen normalen kurzen Prompt und einen längeren, beide ohne vertrauliche Daten. Beobachte einmal die Zeit bis zur ersten Ausgabe und einmal die anschließende Geschwindigkeit bei einer längeren Antwort. Notiere außerdem, ob der restliche Desktop flüssig bleibt. Manchmal fühlt sich ein kleinerer Kontext mit moderatem Offload besser an als ein aggressiver GPU-Wert bei maximalem Kontext.",
+          "Wenn das Modell nicht lädt, setze die zuletzt veränderte Einstellung zurück. Prüfe, ob eine andere große Anwendung oder ein zweites geladenes Modell den Speicher belegt. Falls der Fehler bleibt, verringere Kontext oder Modellgröße. Schalte nicht mehrere Optimierungen gleichzeitig um; sonst weißt du nach einem erfolgreichen Start nicht, welche geholfen hat."
+        ]
+      ],
+      [
+        "Was als lokale Benchmarktabelle genügt",
+        [
+          "Erfasse für jede Variante Dateiname, Quantisierung, Laufzeitversion, Kontext, Offload sowie zwei oder drei Wiederholungen mit identischem Prompt. Unterscheide den ersten Aufruf nach dem Laden von späteren Aufrufen. Eine solche Tabelle ist aussagekräftiger als eine isolierte Token-pro-Sekunde-Zahl ohne Gerätekontext. Sie erfasst auch dein eigentliches Ziel: eine zügige erste Antwort und einen Rechner, der nebenbei arbeitsfähig bleibt."
+        ]
+      ],
+      [
+        "Häufige Symptome als Ausgangspunkt",
+        [
+          "Hoher GPU-Speicher unmittelbar beim Laden ist nicht automatisch ein Problem: Ein Modell muss Platz für Gewichte und Arbeitsdaten bekommen. Ein stark stockender Rechner, unerwartete Auslagerung oder wiederholte fehlgeschlagene Ladevorgänge sprechen dagegen dafür, die Konfiguration auseinanderzunehmen. Starte mit weniger Kontext und einem einzelnen Modell, dann passe Offload und Variante nacheinander an.",
+          "Wenn das Ergebnis mit GPU kaum schneller ist, prüfe besonders die Zeit bis zur ersten Ausgabe und ob wirklich die konfigurierte Laufzeit aktiv war. Ein kurzer Prompt und ein langes Dokument belasten verschiedene Schritte. Genau deshalb sollten beide Fälle in deiner eigenen Messreihe stehen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: GPU-Offload und Speicherschätzung per CLI",
+        "https://lmstudio.ai/docs/cli/local-models/load"
+      ],
+      [
+        "LM Studio: Verfügbarkeit von Ladeparametern",
+        "https://lmstudio.ai/docs/developer/rest/load"
+      ],
+      [
+        "LM Studio: Geräteanforderungen",
+        "https://lmstudio.ai/docs/app/system-requirements"
+      ],
+      [
+        "Apple MLX: Unified Memory",
+        "https://ml-explore.github.io/mlx/build/html/usage/unified_memory.html"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-modell-umzug",
+    "title": "LM Studio umziehen: GGUF-Modelle, Presets und Chats getrennt sichern",
+    "description": "Modelldateien ohne erneuten Download übernehmen, Verzeichnisstruktur prüfen und Chat-Backups nicht mit einem unterstützten Import verwechseln.",
+    "sections": [
+      [
+        "Was tatsächlich umziehen soll",
+        [
+          "Ein bestandener Modelltest auf dem neuen Rechner bedeutet noch nicht, dass die alte Arbeitsumgebung übernommen wurde. Vier Dinge müssen getrennt betrachtet werden: Modelldateien, passende Laufzeit, Presets und Chatverläufe. Ein GGUF enthält nicht automatisch deine Chatprotokolle oder bevorzugten Einstellungen. Eine Vorlage dagegen ist keine Modelldatei und braucht auf dem Ziel eine passende Laufzeit.",
+          "Beginne deshalb mit einer Liste aus Modell-Dateiname, ursprünglichem Herausgeber, Format, Quantisierung und genutzten Ladeparametern. Notiere auch, ob für ein Paket weitere Dateien erforderlich sind. Gerade bei mehrteiligen Modellen genügt es nicht, eine einzelne Datei auszuwählen, weil sie das erwartete Suffix hat."
+        ]
+      ],
+      [
+        "GGUF erhalten statt neu herunterladen",
+        [
+          "Die Import-Anleitung dokumentiert für vorhandene kompatible GGUF-Dateien die Ordnerstruktur Herausgeber/Modell/Datei im aktiven Modellverzeichnis. Dieses Verzeichnis kann in LM Studio geändert sein. Prüfe daher zuerst die Einstellung im Zielsystem und kopiere ein Modell in die erwartete Struktur. Die CLI bietet außerdem den als experimentell dokumentierten lms import. Die konkrete Modellarchitektur muss von der vorhandenen Laufzeit unterstützt werden.",
+          "Bei einer Kopie auf ein externes Laufwerk kannst du Quelldatei und Kopie mit einer SHA-256-Prüfsumme vergleichen. Stimmt sie überein, belegt das dieselben Bytes, nicht die Vertrauenswürdigkeit einer unbekannten Quelle. Für öffentliche Modelldateien bleiben Modellkarte und Herkunft wichtig. Lasse die Quelldatei unangetastet, bis das Zielmodell geladen ist und ein synthetischer Test ohne erneuten Download funktioniert."
+        ]
+      ],
+      [
+        "Presets offiziell importieren, Chats nicht blind überschreiben",
+        [
+          "Presets lassen sich als JSON teilen und wieder importieren. Lege für bekannte Vorlagen ein eigenes Backup an und teste sie einzeln in einem neuen Chat. Die Ladeparameter gehören im aktuellen Preset-Format nicht dazu; die zuletzt guten Kontext- und Offload-Einstellungen müssen getrennt dokumentiert werden.",
+          "Chatdateien speichert die App laut Dokumentation als JSON; sie empfiehlt aber ausdrücklich nicht, deren internem Format zu vertrauen oder die Dateien von Hand zu bearbeiten. Das Anzeigen des Ordners ist kein zugesicherter geräteübergreifender Import. Sichere den Chatordner nur als lokale Kopie und bewahre entscheidende Ergebnisse bei Bedarf separat als lesbaren Text auf. Klone nicht auf Verdacht das komplette Programmprofil über eine vorhandene Installation."
+        ]
+      ],
+      [
+        "Abnahme auf einem zweiten Gerät",
+        [
+          "Prüfe Modell-ID, Laufzeit und einen kurzen neutralen Prompt. Hänge, falls nötig, eine künstliche Testdatei an und teste getrennt, ob der API-Client die neue lokale Modellkennung akzeptiert. Lade danach ein Preset und kontrolliere seinen Systemprompt. So merkst du vor der Freigabe, ob die App nur das Modell gefunden hat oder ob der ganze beabsichtigte Ablauf funktioniert.",
+          "Kopiere API-Tokens nicht in einen ungeschützten Export. Lasse die letzte funktionierende Installation bestehen, bis Modell und wichtige Arbeitsabläufe am Ziel geprüft wurden. Ein Archiv ganzer Chats kann Vertrauliches enthalten, auch wenn Modell-Dateien selbst öffentlich herunterladbar sind."
+        ]
+      ],
+      [
+        "Einen Umzug so planen, dass er rückgängig bleibt",
+        [
+          "Mach den ersten Transfer mit einem kleinen Modellpaket und einem privaten, künstlichen Preset. Schreibe im Ziel zuerst nichts über einen bestehenden Chatordner hinweg. Nach der Probe lässt sich klar sagen, welche Dateien gemeinsam funktionieren und was separat neu eingerichtet werden muss. Dieser Zwischenschritt ist deutlich schneller als die Fehlersuche nach dem Kopieren vieler Gigabyte.",
+          "Wenn ein vorhandener Client den Modellnamen hart kodiert hat, prüfe die sichtbare Kennung auf dem Ziel. Ein gleicher Dateiname auf dem Laufwerk garantiert nicht denselben API-Bezeichner. Dokumentiere den alten und neuen Schlüssel, bevor du das Skript für alltägliche Aufgaben auf das neue Gerät umstellst."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Externe GGUF-Dateien importieren",
+        "https://lmstudio.ai/docs/app/advanced/import-model"
+      ],
+      [
+        "LM Studio: Presets importieren",
+        "https://lmstudio.ai/docs/app/presets/import"
+      ],
+      [
+        "LM Studio: Chatablage und JSON-Format",
+        "https://lmstudio.ai/docs/app/basics/chat"
+      ],
+      [
+        "LM Studio: Modellverzeichnis über My Models",
+        "https://lmstudio.ai/docs/app/basics/download-model"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-datenschutz",
+    "title": "LM Studio und Datenschutz: Chats, Dateien und Datenwege prüfen",
+    "description": "Lokale Chatdateien finden, optionale Verbindungen auseinanderhalten und vor vertraulicher Arbeit einen kurzen Datenschutz-Check machen.",
+    "sections": [
+      [
+        "Lokaler Chat ist eine Einstellung, keine pauschale Zusage",
+        [
+          "LM Studio dokumentiert, dass Anfragen, Chatverläufe und Dateien bei lokal heruntergeladenen und lokal ausgeführten Modellen auf dem Gerät verarbeitet werden. Das schließt nicht jede Netzverbindung der Anwendung aus. Modelldownload, Runtime-Suche und Update-Prüfungen brauchen beispielsweise das Netz. Je nach Produktmodus können eine entfernte Maschine, eine Cloud-Auswahl oder externe Werkzeuge absichtlich beteiligt sein.",
+          "Unterscheide daher zwei Fragen: Wo rechnet das Modell? Und wo liegen nach dem Chat die Originale, Antworten und Sicherungskopien? Wer lokal rechnet, aber die Ergebnisdatei in einen automatisch synchronisierten Projektordner speichert, hat einen zusätzlichen Datenweg unabhängig von der Inferenz."
+        ]
+      ],
+      [
+        "Wo sich Chatverläufe finden lassen",
+        [
+          "In der App kannst du für einen Chat den Ablageort über den Rechtsklick öffnen. Offiziell dokumentiert sind ~/.lmstudio/conversations/ unter macOS und Linux sowie %USERPROFILE%\\.lmstudio\\conversations unter Windows. Der Hersteller beschreibt die Dateien als JSON und rät vom manuellen Bearbeiten und von Abhängigkeiten an ihrer internen Struktur ab.",
+          "Ein Chat-Ordner ist keine harmlose Sammlung bloßer Präferenzen. Ein Duplikat kann auch angehängte Dateien duplizieren. Prüfe mit einem künstlichen Testchat, welche Kopien die von dir genutzten Arbeitsabläufe tatsächlich erzeugen. Das Löschen in einer Oberfläche beweist nicht, dass bereits erstellte Exporte, Synchronisationskopien oder Backups verschwunden sind."
+        ]
+      ],
+      [
+        "Ein kleiner Datenweg-Test mit einer Kunstkennung",
+        [
+          "Starte einen neuen Chat mit der frei erfundenen Kennung PAPIERBLAU-7421. Verwende ein bereits heruntergeladenes Modell und schalte für den Test Cloud-Auswahl, Webfunktionen und externe Tool-Verbindungen aus. Arbeite ohne Netz und kontrolliere, ob der Chat und gegebenenfalls das Anhängen eines Testdokuments weiterhin funktionieren. Prüfe anschließend über die App, wo der neue Verlauf liegt, und suche den absichtlich eindeutigen Marker in den dafür vorgesehenen Kopien oder Diagnoseprotokollen.",
+          "Ein erfolgreicher Test belegt diesen Ablauf unter diesen Einstellungen, nicht jede zukünftige Nutzung. Wenn ein anderes Frontend mit der lokalen API verbunden ist, prüfe dieses Frontend separat: seine Modelladresse, Fallbacks, Protokolle und den Ort, an den es exportiert. Die Offline-Fähigkeit des Servers ist keine Aussage über den Client."
+        ]
+      ],
+      [
+        "Eine Vorlage für interne Freigaben",
+        [
+          "Halte für einen Arbeitsablauf knapp fest: Modell läuft auf welchem Gerät; welche Dateiklassen darf jemand verwenden; wer kann auf den Chatordner zugreifen; ist er verschlüsselt, gesichert oder synchronisiert; wer kann eine Freigabe widerrufen? Halte Zuständigkeiten und Aufbewahrung getrennt von der rein technischen Aussage „läuft lokal“.",
+          "Verzichte bei vertraulichen Tests auf Bildschirmmitschnitte und echte Daten in Fehlerberichten. Der sicherste erste Nachweis ist eine Kunstkennung und eine neutrale Testdatei. Prüfe bei regulierten oder organisatorisch sensiblen Daten die interne Freigabe; aus einem lokalen Chat folgt keine allgemeine Freigabe für beliebige Daten."
+        ]
+      ],
+      [
+        "Eine kurze Freigabe mit einem Gegenbeispiel",
+        [
+          "Formuliere als Kontrollfrage ein Beispiel, das niemals in die Umgebung gehört: etwa eine unfreigegebene Liste persönlicher Daten in einem synchronisierten Ordner. Dann überprüfe, ob neue Kolleginnen und Kollegen aus der Dokumentation erkennen können, warum das nicht zum freigegebenen Ablauf gehört. Eine technische Beschreibung ohne Grenzen lädt gerade in heterogenen Teams zu Missverständnissen ein.",
+          "Wenn ein Ablauf nach einem Update plötzlich wieder Internet braucht, teste nicht mit echten Dokumenten. Prüfe mit der Kunstkennung zuerst, ob eine Laufzeit oder Datei fehlt oder ob ein Anbieter gewechselt wurde. Die lokale Testprobe eignet sich als Routine nach wesentlichen Änderungen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Offlinebetrieb und nötige Netzwerkzugriffe",
+        "https://lmstudio.ai/docs/app/offline"
+      ],
+      [
+        "LM Studio: Chats und Speicherorte",
+        "https://lmstudio.ai/docs/app/basics/chat"
+      ],
+      [
+        "LM Studio: Datenschutzinformationen der App",
+        "https://lmstudio.ai/app-privacy"
+      ],
+      [
+        "LM Studio: Lokal, entfernt oder Cloud",
+        "https://lmstudio.ai/docs/bionic/models"
+      ],
+      [
+        "LM Studio: API- und MCP-Einstellungen",
+        "https://lmstudio.ai/docs/developer/core/server/settings"
+      ]
+    ]
+  }
+]
