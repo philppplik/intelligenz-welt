@@ -186,6 +186,9 @@ import subprocess,sys
 subprocess.check_call([sys.executable,'../tools/articles.py',OUT])
 from iw_platform_directory import emit as build_directory
 build_directory(page, OUT, BASE)
+
+# Partner API v1 (static JSON under /api/v1/ + /api/ docs; frozen format).
+subprocess.check_call([sys.executable,'../tools/api.py',OUT])
 from iw_platform import build_platform
 build_platform(page, OUT, BASE)
 subprocess.check_call([sys.executable,'../tools/search.py',OUT])
