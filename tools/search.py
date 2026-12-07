@@ -124,6 +124,8 @@ def main():
     for lp in json.loads((LAB / 'landing.json').read_text(encoding='utf-8')):
         docs.append({'t':lp['title'],'u':'/werkzeuge/'+lp['slug']+'/', 'k':'KI-Labor','d':lp['description'],
                      'g':lp['task'],'x':lp['prompt'],'ts':0,'dt':''})
+    from iw_platform_directory import search_docs as directory_search_docs
+    docs.extend(directory_search_docs())
     payload = {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'docs': docs}
     with open(os.path.join(out, 'search-index.json'), 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))

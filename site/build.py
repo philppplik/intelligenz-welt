@@ -184,6 +184,8 @@ print('IW pages',len(urls))
 # editorial articles (content/articles/*.json): rendered by tools/articles.py, see docs/EDITORIAL.md
 import subprocess,sys
 subprocess.check_call([sys.executable,'../tools/articles.py',OUT])
+from iw_platform_directory import emit as build_directory
+build_directory(page, OUT, BASE)
 from iw_platform import build_platform
 build_platform(page, OUT, BASE)
 subprocess.check_call([sys.executable,'../tools/search.py',OUT])

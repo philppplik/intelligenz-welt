@@ -53,6 +53,8 @@ def logo_note(x):
  if logo and not logo.get('asset'):return '<p class="p-source">'+E(logo.get('label',''))+' Monogramm-Darstellung, kein Logo-Asset übernommen.</p>'
  if not logo:return '<p class="p-source">Monogramm: kein eindeutig zugeordnetes Modelllogo in der geprüften Auswahl.</p>' if x.get('company') else ''
  asset=logo_manifest()[logo['asset']]
+ if asset.get('kind')=='editorial-company':
+  return '<p class="p-source">Redaktionelle Unternehmensgrafik von Intelligenz Welt · kein offizielles Unternehmenslogo.</p>'
  if asset.get('kind')=='editorial':
   return '<p class="p-source">Redaktionelle Modellgrafik von Intelligenz Welt · kein Herstellerlogo.</p>'
  credit=' · '+E(asset['credit']) if asset.get('credit') else ''
@@ -83,7 +85,8 @@ def render(site,out):
  if 'openai-blossom' in logo_manifest():css=css.replace('.p-logo-dark','.p-logo-icon img{width:56px;height:56px;object-fit:contain}.p-logo-dark',1)
  (out/'assets/portraits.css').write_text(tokens+css+COMPANY_CSS+MODEL_CSS+BUTTON_CSS);(out/'assets/portraits.js').write_text(FILTER_JS)
  def tabs(group=''):
-  return '<nav class="p-tabs" aria-label="Portrait-Bereiche">'+''.join('<a href="%s"%s>%s</a>'%(path(g),' aria-current="page"' if g==group else '',KINDS[g][0]) for g in groups)+'</nav>'
+  extra = '' if technical else '<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a>'
+  return '<nav class="p-tabs" aria-label="Portrait-Bereiche">'+''.join('<a href="%s"%s>%s</a>'%(path(g),' aria-current="page"' if g==group else '',KINDS[g][0]) for g in groups)+extra+'</nav>'
  def refs(keys):
   return '<section class="p-panel"><h2>Quellen &amp; Stand</h2><ol class="p-source">'+''.join('<li><a href="%s" rel="noopener">%s</a><br>Geprüft: %s</li>'%(E(d['sources'][k]['url']),E(d['sources'][k]['title']),d['sources'][k]['accessed']) for k in dict.fromkeys(keys))+'</ol><p class="p-source">Redaktionelle Zusammenfassung mit KI-Unterstützung, verantwortet von Philipp Paulik. Kein eigener Leistungstest. Änderbare Anbieterangaben gelten für den angegebenen Quellenstand.</p></section>'
  def page(p,title,desc,inner,ld):
