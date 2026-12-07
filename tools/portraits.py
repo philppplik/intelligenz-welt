@@ -82,14 +82,17 @@ def render(site,out):
  tokens=':root{--p-bg:var(--bg);--p-fg:var(--ink);--p-muted:var(--mute);--p-line:var(--line);--p-ac:var(--amber);--p-soft:var(--bg2)}' if technical else ':root{--p-bg:var(--bg);--p-fg:var(--fg);--p-muted:var(--mut);--p-line:var(--line);--p-ac:var(--ac);--p-soft:var(--soft)}'
  (out/'assets').mkdir(exist_ok=True);shutil.rmtree(out/'assets/portrait-logos',ignore_errors=True);shutil.copytree(ROOT/'content/portrait-logos',out/'assets/portrait-logos',dirs_exist_ok=True)
  css=CSS
+ heading_css=''
+ if not technical:
+  from iw_portrait_heading import CSS as heading_css, render as iw_heading
  if 'openai-blossom' in logo_manifest():css=css.replace('.p-logo-dark','.p-logo-icon img{width:56px;height:56px;object-fit:contain}.p-logo-dark',1)
- (out/'assets/portraits.css').write_text(tokens+css+COMPANY_CSS+MODEL_CSS+BUTTON_CSS);(out/'assets/portraits.js').write_text(FILTER_JS)
+ (out/'assets/portraits.css').write_text(tokens+css+COMPANY_CSS+MODEL_CSS+BUTTON_CSS+heading_css);(out/'assets/portraits.js').write_text(FILTER_JS)
  def tabs(group=''):
   extra = '' if technical else '<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a>'
   return '<nav class="p-tabs" aria-label="Portrait-Bereiche">'+''.join('<a href="%s"%s>%s</a>'%(path(g),' aria-current="page"' if g==group else '',KINDS[g][0]) for g in groups)+extra+'</nav>'
  def refs(keys):
   return '<section class="p-panel"><h2>Quellen &amp; Stand</h2><ol class="p-source">'+''.join('<li><a href="%s" rel="noopener">%s</a><br>Geprüft: %s</li>'%(E(d['sources'][k]['url']),E(d['sources'][k]['title']),d['sources'][k]['accessed']) for k in dict.fromkeys(keys))+'</ol><p class="p-source">Redaktionelle Zusammenfassung mit KI-Unterstützung, verantwortet von Philipp Paulik. Kein eigener Leistungstest. Änderbare Anbieterangaben gelten für den angegebenen Quellenstand.</p></section>'
- def page(p,title,desc,inner,ld):
+ def page(p,title,desc,inner,ld,overview=False):
   h=template[:template.index('<body>')]
   h=re.sub(r'<title>.*?</title>','<title>'+E(title+' | '+brand)+'</title>',h,flags=re.S)
   h=re.sub(r'<script type="application/ld\+json">.*?</script>','',h,flags=re.S)
@@ -98,7 +101,7 @@ def render(site,out):
   ldscript=json.dumps(ld,ensure_ascii=False).replace('</','<\\/')
   extra='<meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><link rel="stylesheet" href="/assets/portraits.css"><script type="application/ld+json">%s</script>'%(E(desc),base+p,E(title),E(desc),base+p,ldscript)
   h=h.replace('</head>',extra+'</head>')
-  body='<main id="main"><div class="%s portraits">%s</div></main>'%(wrap,inner)
+  body='<main id="main"><div class="%s portraits%s">%s</div></main>'%(wrap,' p-overview' if overview else '',inner)
   t=target(p);t.parent.mkdir(parents=True,exist_ok=True);t.write_text(h+shell_top+body+foot)
  def card(g,x):
   co=next((c['name'] for c in d['companies'] if c['slug']==x.get('company')),KINDS[g][0])
@@ -109,8 +112,9 @@ def render(site,out):
   selection='<label>Anbieter<select id="pc"><option value="">Alle Anbieter</option>'+''.join('<option value="%s">%s</option>'%(c['slug'],E(c['name'])) for c in d['companies'])+'</select></label>' if g=='models' else ''
   checks=sorted({(x.get('rich_model') or {}).get('checked') or x.get('checked') or d['reviewed'] for x in d[g]})
   stand='Quellenstand: %s.'%fmt_de(checks[0]) if len(checks)==1 else 'Prüfstand je Portrait unterschiedlich: ältester %s, neuester %s; das jeweilige Datum steht auf der Porträtseite.'%(fmt_de(checks[0]),fmt_de(checks[-1]))
-  inner=('<div class="p-topline">Das KI-Verzeichnis · Quellen statt Hype</div><h1>%s</h1><p class="p-lead">%s</p>%s<p class="p-note">'+stand+' Anbieterangaben sind keine unabhängigen Messergebnisse.</p><div class="p-filter"><label>Portraits durchsuchen<input id="pq" type="search" placeholder="Name, Aufgabe oder Begriff …"></label>%s</div><p id="pcount" class="p-count" role="status">%d Portraits</p><div class="p-grid">%s</div><p id="pempty" class="p-empty" hidden>Keine passenden Portraits. Versuche einen anderen Begriff.</p><script src="/assets/portraits.js" defer></script>')%(label,intro,tabs(g),selection,len(d[g]),''.join(card(g,x) for x in d[g]))
-  page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'@id':base+p+'#collection','mainEntity':{'@type':'ItemList','numberOfItems':len(d[g]),'itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}});urls.append(base+p);lastmod[base+p]=checks[-1]
+  heading = ('<div class="p-topline">Das KI-Verzeichnis · Quellen statt Hype</div><h1>%s</h1><p class="p-lead">%s</p>'%(E(label),E(intro))) if technical else iw_heading(label,intro)
+  inner=heading+('%s<p class="p-note">'+stand+' Anbieterangaben sind keine unabhängigen Messergebnisse.</p><div class="p-filter"><label>Portraits durchsuchen<input id="pq" type="search" placeholder="Name, Aufgabe oder Begriff …"></label>%s</div><p id="pcount" class="p-count" role="status">%d Portraits</p><div class="p-grid">%s</div><p id="pempty" class="p-empty" hidden>Keine passenden Portraits. Versuche einen anderen Begriff.</p><script src="/assets/portraits.js" defer></script>')%(tabs(g),selection,len(d[g]),''.join(card(g,x) for x in d[g]))
+  page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'@id':base+p+'#collection','mainEntity':{'@type':'ItemList','numberOfItems':len(d[g]),'itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}},overview=not technical);urls.append(base+p);lastmod[base+p]=checks[-1]
   docs.append({'t':label+' im Portrait','u':p,'k':'Verzeichnis','d':intro,'g':label,'x':intro,'ts':0,'dt':fmt_dot(d['reviewed'])})
   for x in d[g]:
    p=path(g,x['slug']);keys=list(x['sources']);body='<div class="p-topline">%s · Portrait</div><h1>%s</h1><p class="p-lead">%s</p><p class="p-stand">Quellen geprüft am %s · Redaktion: Philipp Paulik</p>'%(label,E(x['name']),E(x['summary']),fmt_de(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']))
@@ -157,6 +161,7 @@ def render(site,out):
    citations=[d['sources'][k]['url'] for k in dict.fromkeys(keys)]
    company=(path('companies',co['slug']),co['name']) if g=='models' else None
    ld=portrait_schema(base,p,path(g),label,x['name'],x['summary'],g,x,published,checked,citations,company) if not technical else {'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':published,'dateModified':checked,'author':{'@type':'Person','name':'Philipp Paulik'},'citation':citations,'mainEntityOfPage':base+p}
+   if not technical: body=re.sub(r'^<div class="p-topline">.*?</div>','',body,count=1)
    page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,ld)
    urls.append(base+p);lastmod[base+p]=checked
    docs.append({'t':x['name']+' im Portrait','u':p,'k':label,'d':x['summary'],'g':x.get('company','')+' '+label,'x':' '.join([x['detail'],x['limits']]+([x['rich_model']['answer']]+[q+' '+a for q,a in x['rich_model']['faq']] if x.get('rich_model') else [])+([x['rich']['intro']]+[a[1] for a in x['rich']['sections']]+[a[0]+' '+a[1] for a in x['rich'].get('faq',[])]+[a[0]+' '+a[1] for a in x['rich'].get('offerings',[])]+x['rich'].get('checks',[]) if x.get('rich') else [])+[f['value'] for f in x.get('facts',[])]),'ts':0,'dt':fmt_dot(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'])})
