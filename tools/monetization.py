@@ -46,10 +46,10 @@ def validate(cfg):
     return cfg
 
 PANEL = '''<section id="iw-consent" class="iw-consent" role="region" aria-labelledby="iw-consent-title" aria-describedby="iw-consent-intro" hidden>
+<div class="iw-consent-inner">
 <div class="iw-consent-head">
-<div class="iw-consent-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-3.5 7-10V5l-7-3-7 3v7c0 6.5 7 10 7 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
-<div><h2 id="iw-consent-title">Datenschutzeinstellungen</h2>
-<p id="iw-consent-intro">IW funktioniert ohne optionale Cookies. Statistik mit Google Analytics ist freiwillig. Externe Werbedienste sind aus.</p></div>
+<h2 id="iw-consent-title">Datenschutzeinstellungen</h2>
+<p id="iw-consent-intro">IW funktioniert ohne optionale Cookies. Statistik mit Google Analytics ist freiwillig. Externe Werbedienste sind aus.</p>
 </div>
 <div class="iw-consent-actions"><button type="button" class="iw-consent-main" data-consent="reject">Alle ablehnen</button><button type="button" class="iw-consent-main" data-consent="all">Alle akzeptieren</button></div>
 <details class="iw-consent-details" id="iw-consent-details"><summary>Einstellungen anpassen</summary>
@@ -58,7 +58,7 @@ PANEL = '''<section id="iw-consent" class="iw-consent" role="region" aria-labell
 <label><input type="checkbox" id="iw-statistics"><span><strong>Statistik</strong><small>Seitenaufrufe und Interaktionen. Derzeit aus.</small></span></label>
 <label><input type="checkbox" id="iw-advertising"><span><strong>Werbung</strong><small>AdSense und Werbedienste. Derzeit aus.</small></span></label>
 </fieldset><button type="button" class="iw-consent-secondary" data-consent="save">Auswahl speichern</button></details>
-<p class="iw-consent-foot"><a href="/datenschutz/">Datenschutz</a><a href="/cookies/">Cookie-Details</a><span>Im Footer jederzeit änderbar.</span></p></section>'''
+<p class="iw-consent-foot"><a href="/datenschutz/">Datenschutz</a><a href="/cookies/">Cookie-Details</a></p></div></section>'''
 
 def mailto(kind):
     body = 'Hallo Philipp,\n\nich interessiere mich für: '+kind+'\n\nUnternehmen / Website:\nBeworbener Artikel oder Ziel-URL:\nThema und Zielgruppe:\nGewünschter Zeitraum:\nOptionaler Budgetrahmen:\nHinweise / Kontakt:\n\nMir ist klar: Die Anfrage ist keine Buchung.\n'
