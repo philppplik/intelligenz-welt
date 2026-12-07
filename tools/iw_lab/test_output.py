@@ -25,6 +25,16 @@ news = [x.text for x in ET.parse(OUT/'news-sitemap.xml').iter('{http://www.sitem
 docs = {a['u'] for a in json.loads((OUT/'search-index.json').read_text(encoding='utf-8'))['docs']}
 home = (OUT/'index.html').read_text(encoding='utf-8')
 assert all(f'href="{r}"' in home for r in ROUTES[:3])
+# Desktop and mobile both render the same header menu. Inspect the built site,
+# including separately generated shells, without mistaking editorial links for navigation.
+for page_file in OUT.rglob('*.html'):
+    html = page_file.read_text(encoding='utf-8')
+    for shell in re.findall(r'<(header|footer)\b[^>]*>(.*?)</\1>', html, re.S|re.I):
+        for href in Check(shell[1]).get('a','href'):
+            parsed = urlsplit(href)
+            if parsed.netloc not in ('', 'intelligenz-welt.de', 'www.intelligenz-welt.de'):
+                continue
+            assert parsed.path.rstrip('/') != '/ki-chat', (page_file.relative_to(OUT), shell[0], href)
 titles = []
 for r in ROUTES:
     h=(OUT/r.strip('/')/'index.html').read_text(encoding='utf-8')

@@ -205,9 +205,9 @@ def build_platform(page, out, base):
         h=f.read_text(encoding='utf-8')
         if not nav_rx.search(h): continue
         def links(m):
-            tool = '<a class="l" href="/ki-chat/"'+(' aria-current="page"' if f.parent.name=='ki-chat' else '')+'>KI-Labor</a>'
             rub = '<a class="l" href="/rubriken/"'+(' aria-current="page"' if f.parent.name=='rubriken' else '')+'>Rubriken</a>'
-            return m[1]+m[2]+rub+tool+m[3]
+            # Keep the static demo and editorial links, but do not promote the unavailable backend in the shared menu.
+            return m[1]+m[2]+rub+m[3]
         h=nav_rx.sub(links,h,count=1)
         if style not in h: h=h.replace('</head>',style+'</head>',1)
         f.write_text(h,encoding='utf-8')
