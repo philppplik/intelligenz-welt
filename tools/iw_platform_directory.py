@@ -205,10 +205,12 @@ def emit(page,out,base):
                         f'<figcaption>{esc(f["caption"])} <a href="{esc(f["source"])}">{esc(f["credit"])}</a>'
                         f' · <a href="{esc(f["license"])}">CC BY 4.0</a> · Originalgrafik, unverändert</figcaption></figure>')
             details=''.join('<section'+(' class="iwd-panel"' if i==1 else '')+f'><h2>{q}</h2><p>{esc(row[k])}</p></section>' for i,(q,k) in enumerate(zip(labels,('detail','good_for','limits'))))
+            from iw_workbooks import card as workbook_card
+            workbook, workbook_sd=workbook_card(row['slug'])
             body=(f'<main class="w iwd"><article class="art iwd-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="{index}">{esc(name)}</a></nav>'
                   +marker(row,imgs)+f'<p class="iwd-meta">{note}</p><h1>{esc(title)}</h1><p class="iwd-intro">{esc(row["summary"])}</p>'
                   f'<p class="iwd-meta"><a href="{index}#{cat}">{esc(table)}</a> · Stand <time datetime="{DATE}">7. Dezember 2026</time></p>'
-                  +details+figure+f'<p><a href="{esc(row["official"])}">Offizielle Website von {esc(title)}</a></p>'
+                  +details+figure+workbook+f'<p><a href="{esc(row["official"])}">Offizielle Website von {esc(title)}</a></p>'
                   f'<section><h2>Quellen</h2><ul>{refs}</ul></section>'
                   +(f'<nav aria-label="Verwandte Porträts"><h2>Weitere Porträts</h2><ul>{related}</ul></nav>' if related else '')
                   +'</article></main>')
@@ -225,6 +227,7 @@ def emit(page,out,base):
               {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':label,'item':base+url}
                  for i,(label,url) in enumerate((('Intelligenz Welt','/'),(name,index),(title,p)),1)]},
             ])
+            if workbook_sd:graph['@graph'].append(workbook_sd)
             write(p,title+' im Porträt',row['summary'],body,graph)
     # Discoverable as static links from main section and the document catalogue.
     if pages:

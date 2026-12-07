@@ -20,7 +20,7 @@ STORAGE_KEY = "iw-exit-report"
 REPORT_PDF = "/tagesbericht-anmelden/"
 REPORT_PAGE = "/berichte/"
 # Lead-Wall pages: the dialog would advertise the report on its own signup flow.
-NO_DIALOG = ("/tagesbericht-anmelden/", "/tagesbericht-bestaetigt/", "/abmelden/")
+NO_DIALOG = ("/tagesbericht-anmelden/", "/tagesbericht-bestaetigt/", "/abmelden/", "/archiv/", "/workbook-bestaetigen/")
 
 SNIPPET = """<style>
 .iw-exit{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:#0b15298c}

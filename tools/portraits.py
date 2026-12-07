@@ -4,7 +4,7 @@ Usage: python3 tools/portraits.py [kfb|iw] [output-directory]
 """
 from portrait_data import load_portraits
 from iw_portrait_schema import portrait_schema
-import sys,json,re,html,os,shutil
+import sys,json,re,html,os,shutil,hashlib
 from pathlib import Path
 from urllib.parse import urlparse
 ROOT=Path(__file__).resolve().parents[1]
@@ -87,6 +87,12 @@ def render(site,out):
   from iw_portrait_heading import CSS as heading_css, render as iw_heading
  if 'openai-blossom' in logo_manifest():css=css.replace('.p-logo-dark','.p-logo-icon img{width:56px;height:56px;object-fit:contain}.p-logo-dark',1)
  (out/'assets/portraits.css').write_text(tokens+css+COMPANY_CSS+MODEL_CSS+BUTTON_CSS+heading_css);(out/'assets/portraits.js').write_text(FILTER_JS)
+ heading_link=''
+ if heading_css:
+  # Directory overviews must not depend on a pre-redesign browser-cached stylesheet.
+  heading_name='portrait-heading-'+hashlib.sha256(heading_css.encode('utf-8')).hexdigest()[:12]+'.css'
+  (out/'assets'/heading_name).write_text(heading_css,encoding='utf-8')
+  heading_link='<link rel="stylesheet" href="/assets/'+heading_name+'">'
  def tabs(group=''):
   extra = '' if technical else '<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a>'
   return '<nav class="p-tabs" aria-label="Portrait-Bereiche">'+''.join('<a href="%s"%s>%s</a>'%(path(g),' aria-current="page"' if g==group else '',KINDS[g][0]) for g in groups)+extra+'</nav>'
@@ -100,7 +106,7 @@ def render(site,out):
   h=re.sub(r'<link rel="canonical"[^>]*>','',h)
   ldscript=json.dumps(ld,ensure_ascii=False).replace('</','<\\/')
   extra='<meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><link rel="stylesheet" href="/assets/portraits.css"><script type="application/ld+json">%s</script>'%(E(desc),base+p,E(title),E(desc),base+p,ldscript)
-  h=h.replace('</head>',extra+'</head>')
+  h=h.replace('</head>',extra+(heading_link if overview else '')+'</head>')
   body='<main id="main"><div class="%s portraits%s">%s</div></main>'%(wrap,' p-overview' if overview else '',inner)
   t=target(p);t.parent.mkdir(parents=True,exist_ok=True);t.write_text(h+shell_top+body+foot)
  def card(g,x):

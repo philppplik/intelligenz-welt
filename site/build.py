@@ -186,6 +186,8 @@ import subprocess,sys
 subprocess.check_call([sys.executable,'../tools/articles.py',OUT])
 from iw_platform_directory import emit as build_directory
 build_directory(page, OUT, BASE)
+from iw_workbooks import emit as build_workbooks
+build_workbooks(page, OUT)
 
 # Partner API v1 (static JSON under /api/v1/ + /api/ docs; frozen format).
 subprocess.check_call([sys.executable,'../tools/api.py',OUT])
@@ -231,8 +233,15 @@ subprocess.check_call([sys.executable,'../tools/ticker.py',OUT])
 from leadwall import build_leadwall
 build_leadwall(page, OUT, BASE)
 
+# Shared Portraits disclosure, after all public header variants have been emitted.
+from iw_portrait_nav import apply as apply_portrait_nav
+apply_portrait_nav(OUT)
+
 # Empty ad slots + first-party loader (m.* Werbung). Invisible without an active campaign. Keep last.
 subprocess.check_call([sys.executable,'../tools/ads_slots.py',OUT])
 
 # Widgets are script-free and excluded from the site's consent and advertising passes.
 write_widgets(OUT, BASE)
+
+from iw_workbooks import protect_confirmation
+protect_confirmation(OUT)

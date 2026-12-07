@@ -24,6 +24,14 @@ Bei einer Abmeldung wird Ihre Anmeldung sofort deaktiviert und der PDF-Zugang ge
 
 Zum Laden des PDF verwenden wir einen persönlichen Zugangslink. Wenn Sie nach der Bestätigung aktiv auf „eingetragen bleiben“ klicken, speichern wir auf Ihrem Gerät einen Anmeldestatus im lokalen Speicher (Eintrag **iw-lw-k**, 12 Monate), damit Sie die Anmeldung nicht erneut eintippen müssen. Dieser Eintrag verlässt Ihren Browser nicht und ist jederzeit über die Browserdaten löschbar; ohne Ihren Klick wird nichts gespeichert. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.
 
+<span id="workbook-zugang"></span>
+
+## Workbooks und Archiv: PDF-Zugang
+
+Wenn Sie ein Workbook oder den Archivzugang anfordern, verarbeiten wir Ihre E-Mail-Adresse, die gewählte Ausgabe oder Zugangsart sowie Zeitpunkt und Version der Erklärung, um Ihnen den angeforderten Zugangslink zu senden und den Zugriff abzusichern. Nach Ihrer ausdrücklichen Bestätigung wird der Zugang für den angeforderten Zweck freigeschaltet. Die Anmeldung zum PDF-Zugang führt nicht zu einer Newsletter-Anmeldung. Der Versand erfolgt wie bei der Tagesausgabe über Resend. Bestätigung und geschützter Download werden über das Backend bei Vercel abgewickelt; eine Übermittlung in die USA kann dabei stattfinden. Die Authentifizierungsdaten werden nicht als URL-Parameter an den Server gesendet.
+
+Wer beim Tagesbericht aktiv „eingetragen bleiben“ gewählt hat, kann den bereits bestätigten Zugang auch für das Archiv verwenden. Dazu prüft unser Backend, ob der persönliche Zugang noch gültig ist. Bei einer neuen Archiv-Anmeldung verbleibt der befristete Zugang nur im geöffneten Tab. Fragen zur Verarbeitung, Widerruf und Löschanfragen können Sie per E-Mail an philipp.l.paulik@gmail.com richten.
+
 ## Hosting über GitHub Pages
 
 Die Seite wird über GitHub Pages ausgeliefert, einen Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit, aufgerufene Seite und Browserinformationen, um die Seite auszuliefern und den Betrieb abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung). Eine Übermittlung in die USA kann stattfinden. GitHub gibt an, am EU-US Data Privacy Framework teilzunehmen. Weitere Informationen finden Sie in der Datenschutzerklärung von GitHub.
