@@ -1,6 +1,8 @@
 """Static advertiser landing for Intelligenz Welt. Does not enable ads or analytics."""
 
 from html import escape
+from datetime import date
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
@@ -35,10 +37,42 @@ def _article_inventory(out):
     return len(paths)
 
 
+def _search_visibility(file=None, today=None):
+    """Render a short-lived, explicitly scoped snapshot; omit stale or invalid data."""
+    file = file or Path(__file__).resolve().parent.parent / "content" / "iw-suchsichtbarkeit.json"
+    today = today or date.today()
+    try:
+        row = json.loads(file.read_text(encoding="utf-8"))
+        if row["source"] != "google-search-console-web":
+            return ""
+        start, end, checked = (date.fromisoformat(row[k]) for k in ("from", "to", "reviewed"))
+        views, clicks = row["impressions_approx"], row["search_clicks"]
+        if (end-start).days != 27 or not start <= end <= checked <= today or (today-end).days > 45:
+            return ""
+        if any(type(n) is not int or n < 0 for n in (views, clicks)) or views == 0:
+            return ""
+    except (OSError, KeyError, TypeError, ValueError):
+        return ""
+    nice = lambda x: f"{x:,}".replace(",", ".")
+    display_date = lambda d: f"{d.day:02}.{d.month:02}.{d.year}"
+    return f'''<section class="iw-ads-visibility" aria-labelledby="iw-ads-search-proof">
+      <div>
+        <h2 id="iw-ads-search-proof">Sichtbarkeit in der Google-Suche</h2>
+        <p><time datetime="{start}">{display_date(start)}</time> bis <time datetime="{end}">{display_date(end)}</time> · 28 Tage</p>
+        <p class="iw-ads-data-source">Quelle: Google Search Console, Websuche. Das sind keine Besucherzahlen oder Anzeigenkontakte.</p>
+      </div>
+      <dl>
+        <div><dt>Google-Impressionen, gerundet</dt><dd>{nice(views)}</dd></div>
+        <div><dt>Klicks aus der Google-Suche</dt><dd>{nice(clicks)}</dd></div>
+      </dl>
+    </section>'''
+
+
 def advertiser_page(out, mailto):
     """Return a single main fragment; the caller attaches the scoped stylesheet."""
     href = escape(mailto("ad"), quote=True)
     total = _article_inventory(out)
+    visibility = _search_visibility()
     inventory = ""
     if total:
         shown = f"{total:,}".replace(",", ".")
@@ -61,18 +95,19 @@ def advertiser_page(out, mailto):
         </div>
       </div>
       <figure class="iw-ads-mock" id="iw-ads-placement">
-        <div class="iw-ads-mock-head"><span>Platzierungskonzept</span><span class="iw-ads-mock-status">Keine aktive Anzeige</span></div>
+        <div class="iw-ads-mock-head"><span>Anzeigenplatz</span></div>
         <div class="iw-ads-mock-article"><span>Redaktioneller Artikel</span><div aria-hidden="true"></div><div aria-hidden="true"></div></div>
         <div class="iw-ads-mock-card">
           <div class="iw-ads-mock-thumb" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div><span class="iw-ads-mock-label">Anzeige · Muster</span><strong>Ein Tool für deine KI-Workflows</strong><p>Kurzer Angebotstext und Link zur Zielseite.</p><span class="iw-ads-mock-link">Angebot ansehen ↗</span></div>
+          <div><span class="iw-ads-mock-label">Anzeige</span><strong>Ein Tool für deine KI-Workflows</strong><p>Kurzer Angebotstext und Link zur Zielseite.</p><span class="iw-ads-mock-link">Angebot ansehen ↗</span></div>
         </div>
-        <figcaption>So könnte ein Anzeigenplatz nach dem Artikel aussehen. Das Beispiel ist nicht buchbar.</figcaption>
+        <figcaption>Beispiel für einen Anzeigenplatz nach einem Artikel.</figcaption>
       </figure>
     </div>
   </section>
 
   <div class="iw-ads-wrap">
+    {visibility}
     <section class="iw-ads-section" aria-labelledby="iw-ads-fit">
       <h2 id="iw-ads-fit">Wann eine Kooperation passt</h2>
       <div class="iw-ads-grid iw-ads-grid-three">
