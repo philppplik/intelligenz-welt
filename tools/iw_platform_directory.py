@@ -26,7 +26,7 @@ CSS = """
 .iwd-hero h1{font-size:clamp(31px,6vw,57px);line-height:1.04;letter-spacing:-.043em;margin:0 0 12px}.iwd-hero p{margin:0;color:#d9e8fc;max-width:60ch}
 .iwd-hero-mark{align-self:center;justify-self:center;width:min(100%,160px);aspect-ratio:1;border:1px solid #6b95c1;border-radius:38% 59% 46% 65%;position:relative;rotate:-18deg}.iwd-hero-mark:after,.iwd-hero-mark:before{content:'';position:absolute;inset:14%;border:1px solid #a9e3db;border-radius:35% 54% 40% 58%;rotate:26deg}.iwd-hero-mark:after{inset:30%;border-color:#f5ae78;rotate:60deg}
 .iwd-index h2{scroll-margin-top:85px}.iwd-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:17px 0}.iwd-shortcuts a{padding:7px 12px;background:var(--soft);border-radius:8px}.iwd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.iwd-card{min-width:0;background:var(--soft);padding:16px;border-radius:12px}.iwd-card h3{line-height:1.16;font-size:19px;margin:8px 0}.iwd-card p{color:var(--mut);font-size:14px;margin:0}
-.iwd-symbol,.iwd-mark{width:128px;height:53px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;border-radius:8px;overflow:hidden}.iwd-mark{width:160px;height:64px;background:#fff;padding:9px;max-width:100%}.iwd-mark img{width:100%;height:100%;object-fit:contain}.iwd-symbol svg{display:block;width:100%;height:100%}
+.iwd-symbol,.iwd-mark{width:128px;height:53px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;border-radius:8px;overflow:hidden}.iwd-mark{width:160px;height:64px;background:#fff;padding:9px;max-width:100%}.iwd-mark-dark{background:#122540}.iwd-mark img{width:100%;height:100%;object-fit:contain}.iwd-symbol svg{display:block;width:100%;height:100%}
 .iwd-article{max-width:840px;padding-inline:0}.iwd-article h1{margin:.5em 0;letter-spacing:-.034em;overflow-wrap:anywhere}.iwd-article .iwd-intro{font-size:20px;line-height:1.5}.iwd-article .iwd-meta{color:var(--mut);font-size:13px;margin:3px 0 10px}.iwd-article a{text-decoration:underline;text-underline-offset:.18em}.iwd-article h2{margin-top:24px}.iwd-article nav{font-size:14px;color:var(--mut);margin-bottom:20px}.iwd-article .iwd-panel{background:var(--soft);border-radius:12px;padding:4px 16px 10px;margin:14px 0}.iwd-article .iwd-panel h2{margin-top:10px}
 .iwd-figure{margin:28px 0}.iwd-figure img{display:block;width:100%;height:auto;border-radius:8px}.iwd-figure figcaption{font-size:13px;color:var(--mut);margin-top:8px}.iwd-meta a,.iwd-card a,.iwd-article li a{overflow-wrap:anywhere}.iwd-category{margin:36px 0}
 .iwd-filter{margin-block:20px}.iwd-filter label{display:block;font-weight:650;margin-bottom:5px}.iwd-filter input{width:min(100%,460px);min-height:44px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit}.iwd-filter [role=status]{color:var(--mut);margin:7px 0;font-size:13px}.iwd-card[hidden],.iwd-category[hidden],.iwd-filter[hidden]{display:none}
@@ -100,7 +100,8 @@ def marker(row, logos):
     # The asset mapping is explicitly reviewed; unverified hints in data never create a logo.
     asset=logos.get(row['slug'])
     if asset:
-        return (f'<span class="iwd-mark"><img src="/assets/portrait-logos/{esc(asset["file"])}" '
+        badge=' iwd-mark-dark' if asset.get('bg')=='dark' else ''
+        return (f'<span class="iwd-mark{badge}"><img src="/assets/portrait-logos/{esc(asset["file"])}" '
                 f'alt="{esc(asset["label"])}" width="128" height="53" loading="lazy" decoding="async"></span>')
     palettes=[('#e5efff','#1e519b'),('#e5f4ed','#17624e'),('#fbefdf','#844516'),('#f0eafa','#603a95')]
     a=int(hashlib.sha256(row['slug'].encode()).hexdigest()[:4],16)
@@ -190,8 +191,10 @@ def emit(page,out,base):
             if row['slug'] in imgs:
                 img=imgs[row['slug']]
                 credit=f' · {esc(img["credit"])}' if img.get('license_url') else ''
-                license_link=f' · <a href="{esc(img["license_url"])}">CC BY 4.0</a>' if img.get('license_url') else ''
+                license_link=f' · <a href="{esc(img["license_url"])}">{esc(img.get("license_label","CC BY 4.0"))}</a>' if img.get('license_url') else ''
                 note=esc(img['label'])+credit+license_link+f' · <a href="{esc(img["source"])}">Bildquelle und Rechtehinweis</a>'
+                if img.get('trademark_notice'):
+                    note+=' · '+esc(img['trademark_notice'])
             labels=('Wie funktioniert es?','Wofür ist es geeignet?','Wo liegen die Grenzen?') if key=='ki-plattformen' else ('Was wird untersucht?','Wie liest man die Ergebnisse?','Was sagen die Ergebnisse nicht?')
             figure=''
             f=figures.get(row['slug']) if key=='ki-benchmarks' else None

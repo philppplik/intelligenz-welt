@@ -189,6 +189,8 @@ build_directory(page, OUT, BASE)
 
 # Partner API v1 (static JSON under /api/v1/ + /api/ docs; frozen format).
 subprocess.check_call([sys.executable,'../tools/api.py',OUT])
+from iw_search_focus import add as add_search_focus
+add_search_focus(OUT, ai, NOW, src_mark)
 from iw_platform import build_platform
 build_platform(page, OUT, BASE)
 subprocess.check_call([sys.executable,'../tools/search.py',OUT])
