@@ -114,6 +114,9 @@ def main():
         docs.append({'t': p['title'], 'u': '/wissen/' + p['slug'] + '/', 'k': 'KI-Wissen',
                      'd': p['description'], 'g': p['label'], 'x': ' '.join(t for _, t in p['sections'])[:MAX_BODY],
                      'ts': 0, 'dt': ''})
+    from iw_reach import TITLE, GUIDE, DESC, INTRO
+    docs.append({'t': TITLE, 'u': GUIDE, 'k': 'KI-Wissen', 'd': DESC, 'g': 'Lokale KI',
+                 'x': INTRO + ' Modellgrößen Ollama LM Studio GGUF 16 GB Arbeitsspeicher', 'ts': 0, 'dt': ''})
     from iw_local import CLUSTERS, display, link, load_guides
     for key, rows in load_guides().items():
         for row in rows:

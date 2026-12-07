@@ -175,7 +175,11 @@ def render(site,out):
      if '@graph' in ld: ld['@graph'].append(product)
      else: ld={'@context':'https://schema.org','@graph':[ld,product]}
    if not technical: body=re.sub(r'^<div class="p-topline">.*?</div>','',body,count=1)
-   page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,ld)
+   if not technical and g in ('models','companies'):
+    from iw_reach import portrait_context
+    body=portrait_context(x['slug'],body)
+   title=x.get('seo_title') if not technical else None
+   page(p,title or x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,ld)
    urls.append(base+p);lastmod[base+p]=checked
    docs.append({'t':x['name']+' im Portrait','u':p,'k':label,'d':x['summary'],'g':x.get('company','')+' '+label,'x':' '.join([x['detail'],x['limits']]+([x['rich_model']['answer']]+[q+' '+a for q,a in x['rich_model']['faq']] if x.get('rich_model') else [])+([x['rich']['intro']]+[a[1] for a in x['rich']['sections']]+[a[0]+' '+a[1] for a in x['rich'].get('faq',[])]+[a[0]+' '+a[1] for a in x['rich'].get('offerings',[])]+x['rich'].get('checks',[]) if x.get('rich') else [])+[f['value'] for f in x.get('facts',[])]),'ts':0,'dt':fmt_dot(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'])})
  (out/'portrait-search.json').write_text(json.dumps(docs,ensure_ascii=False))

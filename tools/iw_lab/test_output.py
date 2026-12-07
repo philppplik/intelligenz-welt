@@ -24,7 +24,7 @@ sitemap = [x.text for x in ET.parse(OUT/'sitemap.xml').iter('{http://www.sitemap
 news = [x.text for x in ET.parse(OUT/'news-sitemap.xml').iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
 docs = {a['u'] for a in json.loads((OUT/'search-index.json').read_text(encoding='utf-8'))['docs']}
 home = (OUT/'index.html').read_text(encoding='utf-8')
-assert all(f'href="{r}"' in home for r in ROUTES[:3])
+assert all(f'href="{r}"' in home for r in ("/rubriken/", "/wissen/", "/wissen/ki-lokal/"))
 # Desktop and mobile both render the same header menu. Inspect the built site,
 # including separately generated shells, without mistaking editorial links for navigation.
 for page_file in OUT.rglob('*.html'):

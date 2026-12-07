@@ -139,6 +139,10 @@ def add_guides(add, groups, cards, base):
                 recs += [(link(other),CLUSTERS[other][0],CLUSTERS[other][1]) for other in groups if other != key]
             if key == 'hugging-face' and main:
                 recs.append(('/unternehmen/hugging-face/', 'Hugging Face im Porträt', 'Unternehmen und Plattform redaktionell eingeordnet'))
+            if (main and key in ('ollama','lm-studio','hugging-face') or
+                    slug in ('ollama-modelle-hardware','ollama-deutsch-testen','lm-studio-kontextfenster','hugging-face-gguf')):
+                from iw_reach import GUIDE, TITLE, DESC
+                recs.insert(0, (GUIDE, TITLE, DESC))
             recs.append(BASE_GUIDE)
             crumbs = [('/wissen/','KI-Wissen'),('/wissen/ki-lokal/','Lokale KI')]
             if not main:

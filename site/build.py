@@ -200,6 +200,8 @@ subprocess.check_call([sys.executable,'../tools/search.py',OUT])
 
 # Curated versioned portraits, after editorial pages and the local search index.
 subprocess.check_call([sys.executable,'../tools/portraits.py','iw',OUT])
+from iw_reach import backlinks as add_pillar_backlinks
+add_pillar_backlinks(OUT)
 
 # English pilot (/en/): handpicked portraits, subdirectory + hreflang.
 subprocess.check_call([sys.executable,'../tools/en_pilot.py',OUT])

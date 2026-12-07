@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from articles import load, card
 from iw_local import load_guides, overview, add_guides
+from iw_reach import PILLAR, GUIDE, TITLE as RAM_TITLE, DESC as RAM_DESC, build_guide, more as reach_more
 from zoneinfo import ZoneInfo
 from datetime import datetime
 
@@ -20,7 +21,7 @@ TOPICS = [
     ('modelle-tools', 'Modelle & Tools', 'Neue Modelle, Assistenten und die Werkzeuge, die daraus entstehen.', {'modelle','tools'}, '', (('/thema/modelle/', 'Modelle'),('/thema/tools/', 'Tools'))),
     ('unternehmen', 'Unternehmen & Startups', 'Wer KI baut, finanziert und in Produkte bringt.', set(), r'\b(startup|finanzierung|übernahme|big tech|investoren|bewertung|börsengang)\w*', (('/unternehmen/', 'Unternehmens-Portraits'),)),
     ('forschung', 'Forschung', 'Studien und technische Ergebnisse, mit Fragen zur Aussagekraft.', set(), r'\b(forschung|studie|benchmark|evals?|paper|labor|universität|datensatz)\w*', (('/modelle/', 'Modell-Radar'),)),
-    ('praxis', 'Praxis & Kreativ', 'Anleitungen und Beispiele für Arbeit, Medien und Gestaltung.', {'praxis'}, r'\b(fotografie|bildgenerator|design|kreativ|workflow|videoschnitt)\w*', (('/thema/praxis/', 'Alle Praxisartikel'),('/ki-chat/', 'KI-Labor'))),
+    ('praxis', 'Praxis & Kreativ', 'Anleitungen und Beispiele für Arbeit, Medien und Gestaltung.', {'praxis'}, r'\b(fotografie|bildgenerator|design|kreativ|workflow|videoschnitt)\w*', (('/thema/praxis/', 'Alle Praxisartikel'),(PILLAR, 'KI lokal nutzen'),(GUIDE, RAM_TITLE))),
     ('politik', 'Politik & Recht', 'Regulierung, Datenschutz und die Frage, wer wofür verantwortlich ist.', set(), r'\b(regulierung|gesetz|ai act|behörde|datenschutz|urheberrecht|verordnung)\w*', (('/wissen/ki-api/', 'Datenwege bei KI-APIs'),)),
 ]
 
@@ -166,12 +167,15 @@ def build_platform(page, out, base):
         reading=''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for u,t,_ in related)
         body=(f'<main class="w iwl"><article class="art iwl-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">KI-Wissen</a></nav>'
               f'<h1>{e(p["title"])}</h1><p class="meta">Stand: <time datetime="{STAMP}">7. Dezember 2026</time></p>'
-              f'<p class="iwl-answer">{e(p["intro"])}</p>{sections}<section><h2>Quellen</h2><ul>{sources}</ul></section>'
-              + (local_overview if p['slug']=='ki-lokal' else '')
+              f'<p class="iwl-answer">{e(p["intro"])}</p>'
+              + (cards([(GUIDE, RAM_TITLE, RAM_DESC)]) if path == PILLAR else '')
+              + f'{sections}<section><h2>Quellen</h2><ul>{sources}</ul></section>'
+              + (local_overview + reach_more() if path == PILLAR else '')
               + f'<nav class="iwl-more" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>{reading}</ul></nav></article></main>')
         add(path,p['title'],p['description'],body,[('/wissen/','KI-Wissen'),(path,p['label'])],typ='Article',
             extra={'headline':p['title'],'dateModified':STAMP,'datePublished':STAMP,'mainEntityOfPage':base+path})
     add_guides(add, local_groups, cards, base)
+    build_guide(add, out, base, STAMP, cards)
     for entry in landings:
         path='/werkzeuge/'+entry['slug']+'/'
         heading=entry['title']
@@ -195,10 +199,10 @@ def build_platform(page, out, base):
     marker='<section class="lead" aria-label="Top-Story">'
     if marker not in h: raise RuntimeError('IW homepage editorial anchor missing')
     h=h.replace(marker,topic_bar()+marker,1)
-    labCard=cards([('/ki-chat/','KI ausprobieren','Zusammenfassen, erklären, entwerfen.'),('/wissen/','KI verstehen','Ratgeber mit Beispielen und Primärquellen.'),('/rubriken/','Nach Themen lesen','Modelle, Forschung, Praxis und mehr.')])
+    labCard=cards([(PILLAR,'KI lokal nutzen','Ollama, LM Studio und Hugging Face: Modelle auf dem eigenen Rechner starten.'),(GUIDE,RAM_TITLE,'Modellgrößen einschätzen und mit deutschen Prompts selbst vergleichen.'),('/wissen/','KI-Wissen','Weitere Ratgeber mit Beispielen und Primärquellen.'),('/rubriken/','Nach Themen lesen','Modelle, Forschung, Praxis und mehr.')])
     grid_marker='<div class="grid">'
     if grid_marker not in h: raise RuntimeError('IW homepage platform anchor missing')
-    hp.write_text(h.replace(grid_marker,'<section class="iwl-more" aria-labelledby="iwl-home"><h2 id="iwl-home">KI-Labor und Ratgeber</h2>'+labCard+'</section>'+grid_marker,1),encoding='utf-8')
+    hp.write_text(h.replace(grid_marker,'<section class="iwl-more" aria-labelledby="iwl-home"><h2 id="iwl-home">KI selbst ausprobieren</h2>'+labCard+'</section>'+grid_marker,1),encoding='utf-8')
     # Existing article URLs, the article sitemap and the newsroom feeds stay untouched.
     nav_rx = re.compile(r'(<nav class="menu" id="menu" aria-label="Hauptnavigation">)(.*?)(</nav>)',re.S)
     for f in out.rglob('*.html'):

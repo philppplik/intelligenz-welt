@@ -1,0 +1,77 @@
+<section id="modellwahl">
+<h2>Vier Modellpakete für den Vergleich</h2>
+<p>Starte mit <strong>Qwen3 4B in Q4_K_M und 4.096 Tokens Kontext</strong>. Funktioniert dein eigener Text damit gut, musst du nicht größer werden. Lässt das Modell wichtige Details weg, prüfe Qwen3 8B mit denselben Aufgaben. Gemma 3 4B ist die Alternative aus einer anderen Modellfamilie. Qwen3 14B ist ein Versuch für Geräte mit genug freiem Speicher, kein Startmodell.</p>
+<div class="iw16-table" role="region" aria-label="Modellpakete im Vergleich" tabindex="0">
+<table><caption>Vier lokale Ollama-Pakete. Die Größen bezeichnen das Paket auf dem Laufwerk, nicht den RAM-Verbrauch.</caption>
+<thead><tr><th scope="col">Modellpaket</th><th scope="col">Download</th><th scope="col">Lizenz</th><th scope="col">Wann ausprobieren?</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://ollama.com/library/qwen3:4b-q4_K_M">Qwen3 4B</a><br><code>qwen3:4b-q4_K_M</code></th><td>2,6 GB</td><td>Apache 2.0</td><td>Erster Versuch für kurze Texte, Briefings und strukturierte Ausgaben.</td></tr>
+<tr><th scope="row"><a href="https://ollama.com/library/qwen3:8b-q4_K_M">Qwen3 8B</a><br><code>qwen3:8b-q4_K_M</code></th><td>5,2 GB</td><td>Apache 2.0</td><td>Direkter Vergleich zum kleineren Qwen, wenn Antworttreue wichtiger als kurze Wartezeit ist.</td></tr>
+<tr><th scope="row"><a href="https://ollama.com/library/gemma3:4b-it-q4_K_M">Gemma 3 4B IT</a><br><code>gemma3:4b-it-q4_K_M</code></th><td>3,4 GB</td><td><a href="https://gemma.ai/resources/terms/">Gemma-Nutzungsbedingungen</a></td><td>Andere Modellfamilie. Unterstützt auch Bildeingaben; unser Vergleichsprotokoll nutzt nur Text.</td></tr>
+<tr><th scope="row"><a href="https://ollama.com/library/qwen3:14b-q4_K_M">Qwen3 14B</a><br><code>qwen3:14b-q4_K_M</code></th><td>9,3 GB</td><td>Apache 2.0</td><td>Erst testen, wenn die kleinen Varianten deinen Zweck nicht erfüllen und noch Speicher frei ist.</td></tr>
+</tbody></table>
+</div>
+<p class="iw16-note"><strong>Was hier belegt ist:</strong> Die konkreten Modellpakete, Downloadgrößen und Lizenzen sind dokumentiert. Die Tabelle enthält keine auf einem 16-GB-Gerät gemessenen Laufzeiten oder RAM-Spitzen. „Probieren“ heißt nicht „läuft auf jedem 16-GB-Rechner“.</p>
+</section>
+<section id="speicher">
+<h2>Was auf einem 16-GB-Rechner schnell knapp wird</h2>
+<p>Die Modellgewichte brauchen Platz, aber nicht allein: Laufzeit, Kontextcache und das Betriebssystem brauchen ebenfalls Speicher. Bei einem Rechner mit gemeinsamem Speicher teilen sich CPU und GPU diesen Vorrat. Dedizierter VRAM ist ein anderes Budget: 16 GB System-RAM machen aus einer Grafikkarte mit 4 GB nicht plötzlich eine mit 20 GB.</p>
+<p><strong>Die GB-Zahl im Download ist keine RAM-Prognose.</strong> 16 GiB aus einer Systemanzeige entsprechen rund 17,18 GB in dezimaler Schreibweise; manche Rechner stellen außerdem weniger als den nominellen Speicherausbau bereit. Vergleiche deshalb immer dieselbe Einheit und notiere den verfügbaren Speicher vor dem Start. Q4_K_M bezeichnet die Quantisierung der Modellgewichte und nicht den Speicherbedarf für deine komplette Eingabe.</p>
+<p>Wenn das Gerät stark auslagert, die Antwort stockt oder der Prozess abbricht, verringere zuerst Kontext oder Modellgröße. Schließe große andere Programme, lade nur ein Modell gleichzeitig und halte die Testbedingungen beim nächsten Durchlauf konstant.</p>
+</section>
+<section id="plattform">
+<h2>Windows, Mac und Linux: So wählst du die Laufzeit</h2>
+<ul>
+<li><strong>Windows x64:</strong> Ollama oder LM Studio. In Ollama mit <code>ollama ps</code> prüfen, ob CPU, GPU oder beide rechnen. Die im Task-Manager angezeigte GPU allein ist kein Nachweis für Modellbeschleunigung.</li>
+<li><strong>Windows 11 ARM:</strong> LM Studio dokumentiert Unterstützung für Windows auf ARM, nennt dabei Snapdragon X Elite. Prüfe bei deinem konkreten Snapdragon-Modell App, Runtime und Hardwarebeschleunigung getrennt. Wenn nur die CPU rechnet, ist der Durchlauf weiter brauchbar, aber nur als CPU-Ergebnis.</li>
+<li><strong>Mac mit Apple Silicon:</strong> Mit Ollama oder LM Studio starten, solange die dokumentierte macOS-Version passt. In der Aktivitätsanzeige Speicherbedarf, Speicherdruck und Auslagerung beobachten. Der gemeinsame Speicher steht nicht vollständig der GPU zur Verfügung.</li>
+<li><strong>Intel-Mac:</strong> LM Studio unterstützt Intel-Macs nicht. Ollamas aktuelle App erfordert macOS 14 und rechnet auf Intel nur auf der CPU. Auf einem älteren System ist <a href="/wissen/llama-cpp/">llama.cpp</a> eine mögliche Alternative, sofern der konkrete Build deine macOS-Version und CPU unterstützt.</li>
+<li><strong>Linux:</strong> Ollama oder llama.cpp bieten sich für CPU und unterstützte GPUs an. Notiere Distribution, Paketarchitektur und Treiber; x64 und ARM64 oder CPU und GPU sind nicht direkt vergleichbar.</li>
+</ul>
+<p>Für Vergleiche zwischen Apps ist <a href="https://huggingface.co/Qwen/Qwen3-4B-GGUF">derselbe Qwen3-4B-GGUF-Checkpoint</a> entscheidend. Importiere exakt dieselbe Datei und protokolliere Revision, Prüfsumme, Prompt-Template und Einstellungen. Eine Variante aus dem Ollama-Katalog ist nicht automatisch bytegleich mit einer ähnlich benannten GGUF-Datei auf Hugging Face.</p>
+</section>
+<section id="externe-messungen">
+<h2>Was andere auf 16-GB-Rechnern gemessen haben</h2>
+<p><strong>Apple-M1-System, GPU unter Linux:</strong> In <a href="https://github.com/joshuaswarren/omarchy-mlx/blob/main/docs/llamacpp-demo.md#measured-on-a-16-gb-m1-pro-base-m1-gpu">Joshua Warrens veröffentlichtem Treibervergleich</a> stieg die Ausgabe bei derselben llama.cpp-Version, demselben Qwen3.5-9B-Checkpoint (IQ2_M) und demselben 16-GB-Gerät von 0,34 auf 4,28 Tokens pro Sekunde, als der Vulkan-Treiber gewechselt wurde. Die Messung gilt für dieses Linux-Setup, nicht für Metal unter macOS. Sie illustriert, warum Chip und RAM-Zahl allein nicht reichen, um Tempo vorherzusagen.</p>
+<p>Das ist eine externe Einzelmessung, kein IW-Benchmark und keine allgemeine Leistungsprognose. Für dein Gerät ist ein eigener Test unter gleichen Bedingungen belastbarer.</p></section>
+<section id="test">
+<h2>Ein fairer Test für dein Gerät</h2>
+<p>Lade die Modelle zunächst herunter. Führe die Tests nacheinander in leeren Chats mit maximal <strong>4.096 Kontext-Tokens</strong> und <strong>256 Ausgabe-Tokens</strong> aus. Qwen-Modelle laufen für diesen Textvergleich ohne Thinking. Zeit und Treffer aus einem Thinking-Lauf separat notieren. Falls verfügbar: Temperatur 0 und Seed 42 setzen, ohne daraus identische Ergebnisse auf anderer Hardware abzuleiten.</p>
+<ol>
+<li><strong>Gerät festhalten:</strong> CPU/Chip, GPU und Treiber, Betriebssystem, App-Version, Modell-Tag, Digest und Ausgangsspeicher. Notiere Netz- oder Akkubetrieb.</li>
+<li><strong>Laden und Rechnen trennen:</strong> Der erste Durchlauf lädt das Modell; Dateicaches des Systems bleiben dabei unangetastet. Danach je Modell und Aufgabe mindestens drei Wiederholungen mit geladenem Modell machen und den Median vergleichen. Wiederholte Prompts können vom Promptcache profitieren; für einen Kaltvergleich Caching getrennt untersuchen.</li>
+<li><strong>Wartegefühl messen:</strong> Zeit vom Abschicken bis zum ersten sichtbaren Text und Gesamtdauer vergleichen. Ausgabe-Tokens pro Sekunde sind ein Zusatzwert; unterschiedlich tokenisierende Modelle können für ähnlich viel sichtbaren Text verschieden viele Tokens erzeugen.</li>
+<li><strong>Speicherspitze und Ergebnisqualität prüfen:</strong> Vor dem Lauf und währenddessen dieselbe OS-Anzeige für belegten RAM, GPU-Speicher (falls dediziert) und Swap beobachten. Eine nicht kontinuierlich gemessene Spitze als Stichprobe kennzeichnen. Danach Antworten nach den folgenden Prüfkriterien bewerten, bevor du auf Tempo schaust.</li>
+</ol>
+<h3>Drei deutsche Testaufgaben</h3>
+<p>Die Inhalte sind erfunden. Verwende für den Vergleich diese identischen Eingaben.</p>
+<details><summary>01 · Briefing verdichten</summary><p class="iw16-prompt">Fasse dieses fiktive Briefing in drei Stichpunkten zusammen. Übernimm Datum und Namen unverändert. Fehlende Angaben bitte als nicht genannt markieren. Briefing: Mira erstellt bis zum 18. März zwei Entwürfe. Jonas prüft beide am 19. März. Die Freigabe ist noch offen.</p><p><strong>Prüfen:</strong> 3 Stichpunkte; Mira, zwei Entwürfe und 18. März; Jonas und 19. März; Freigabe offen. Kein Freigabedatum ergänzen.</p></details><details><summary>02 · Fakten als JSON ausgeben</summary><p class="iw16-prompt">Lies nur diesen fiktiven Text: „Die Werkstatt Blau öffnet am 12. April. Der Eintritt kostet 8 Euro. Es gibt keine Information zur Uhrzeit.“ Antworte ausschließlich mit einem JSON-Objekt mit genau diesen Schlüsseln: `datum`, `preis_eur`, `uhrzeit`. Schreibe das Datum als Text, den Preis als Zahl und setze für eine fehlende Uhrzeit den JSON-Wert null. Keine Codezäune.</p><p><strong>Prüfen:</strong> Genau die Schlüssel datum, preis_eur und uhrzeit; „12. April“, Zahl 8 und JSON-null. Keine Vorrede, keine Codezäune.</p></details><details><summary>03 · Eine kurze Meldung schreiben</summary><p class="iw16-prompt">Schreibe aus dem folgenden fiktiven Hinweis eine sachliche Meldung auf Deutsch mit genau zwei Sätzen und höchstens 45 Wörtern. Behaupte nur, was im Hinweis steht. Hinweis: Der Stadtteiltreff Nord verlegt den Termin vom 5. auf den 12. Juni. Der Ort bleibt die Aula. Zum Grund gibt es keine Auskunft.</p><p><strong>Prüfen:</strong> Genau zwei Sätze mit höchstens 45 Wörtern; alter Termin 5. Juni, neuer Termin 12. Juni, Aula unverändert. Keinen Grund ergänzen.</p></details>
+<p>Pro Aufgabe <strong>0 bis 2 Punkte</strong>: 2 für vollständig und formgerecht, 1 für einen kleinen Fehler ohne falsche Fakten, 0 für erfundene Fakten, ausgelassene Kernangaben oder unbrauchbares Format. Maximal 6 Punkte. Beim JSON zählt nicht, ob die Ausgabe ähnlich aussieht, sondern ob sie sich korrekt parsen lässt. Prüfe nach dem Vergleich noch einen eigenen, unverfänglichen Text, damit du nicht nur diese drei Fälle optimierst.</p>
+</section>
+<section id="downloads">
+<h2>Testprotokoll und Messskript</h2>
+<p>Mit dem <a href="/assets/ki-16-gb/arbeitsblatt.html">druckbaren Arbeitsblatt</a> hältst du Hardware, Speicher und Antwortqualität fest. Die Lade- und Antwortzeiten erfasst du bei Ollama zusätzlich mit dem <a href="/assets/ki-16-gb/benchmark.py" download>lokalen Python-Messskript</a>. Das Skript benötigt keine Drittanbieterpakete und ruft nur den lokalen Ollama-Dienst auf. Lade die Modelle zuvor selbst; das Skript lädt keine Dateien aus dem Internet. Ein initiiertes Testmodell wird danach wieder aus dem Arbeitsspeicher entladen, die Modelldatei bleibt installiert.</p>
+<pre tabindex="0"><code>ollama pull qwen3:4b-q4_K_M
+ollama pull qwen3:8b-q4_K_M
+python benchmark.py qwen3:4b-q4_K_M qwen3:8b-q4_K_M</code></pre>
+<p>Je nach System heißt der Python-Befehl <code>python3</code> oder <code>py</code>. Messung aus dem Ordner der Skriptdatei starten, bei Wiederholung einen neuen Ordner mit <code>--out neuer-lauf</code> wählen. JSON enthält Antworten und Rohdaten; CSV enthält die Messwerte für eine Tabelle. Die Speicherwerte aus <code>/api/ps</code> sind Ollama-Snapshots, keine System-Peak-Werte. RAM, Auslagerung und Qualitätsprüfung ergänzt du von Hand.</p>
+</section>
+<section id="fragen">
+<h2>Häufige Fragen</h2>
+<h3>Reichen 16 GB RAM für lokale KI ohne Grafikkarte?</h3>
+<p>Für kleine, quantisierte Textmodelle kann ein CPU-Lauf sinnvoll sein. Ob das Ergebnis angenehm schnell ist, hängt von CPU, Speicherbandbreite, Kontext und Hintergrundprogrammen ab. Beginne mit einem kleinen Modell und miss einen typischen Auftrag, statt dich an der Parameterzahl zu orientieren.</p>
+<h3>Kann ich damit ganze PDFs auf einmal analysieren?</h3>
+<p>Nicht automatisch. Längere Eingaben vergrößern den Kontext und brauchen mehr Speicher und Rechenzeit. Teile umfangreiche Texte in relevante Abschnitte und lass dir Fundstellen zeigen. Das Öffnen einer Datei im Chat bedeutet nicht, dass ihr gesamter Inhalt in den Modellkontext passt.</p>
+<h3>Heißt ein lokales Modell, dass alles offline bleibt?</h3>
+<p>Beim lokalen Aufruf eines heruntergeladenen Modells kann die Inferenz offline laufen. Download, optionale Cloud-Modelle, Internetsuche, Drittanbieter-Erweiterungen und Telemetrie sind andere Funktionen. Prüfe die verwendete App und wiederhole einen unverfänglichen Prompt bei getrenntem Internet.</p>
+</section>
+<section id="quellen" class="iw-local-sources">
+<h2>Quellen und Prüfstand</h2>
+<p>Modellpakete, Plattformanforderungen und API geprüft am <time datetime="2026-12-07">7. Dezember 2026</time>.</p>
+<ul>
+<li><a href="https://ollama.com/library/qwen3/tags">Ollama: Qwen3-Tags und Quantisierungen</a> und <a href="https://ollama.com/library/gemma3/tags">Gemma-3-Tags</a></li>
+<li><a href="https://huggingface.co/Qwen/Qwen3-4B-GGUF/tree/main">Qwen: 4B-GGUF und Apache-2.0-Lizenz</a> sowie <a href="https://huggingface.co/Qwen/Qwen3-8B-GGUF/tree/main">8B-GGUF</a></li>
+<li><a href="https://docs.ollama.com/context-length">Ollama: Kontext und Auslagerung</a>, <a href="https://docs.ollama.com/api/chat">Chat-API</a> und <a href="https://docs.ollama.com/api/ps">geladene Modelle</a></li>
+<li><a href="https://docs.ollama.com/windows">Ollama für Windows</a>, <a href="https://docs.ollama.com/macos">macOS</a>, <a href="https://docs.ollama.com/linux">Linux</a> und <a href="https://lmstudio.ai/docs/app/system-requirements">LM Studio: Systemanforderungen</a></li>
+</ul>
+</section>
