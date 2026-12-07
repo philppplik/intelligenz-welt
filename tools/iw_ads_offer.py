@@ -46,10 +46,10 @@ def _search_visibility(file=None, today=None):
         if row["source"] != "google-search-console-web":
             return ""
         start, end, checked = (date.fromisoformat(row[k]) for k in ("from", "to", "reviewed"))
-        views, clicks = row["impressions_approx"], row["search_clicks"]
+        views = row["impressions_approx"]
         if (end-start).days != 27 or not start <= end <= checked <= today or (today-end).days > 45:
             return ""
-        if any(type(n) is not int or n < 0 for n in (views, clicks)) or views == 0:
+        if type(views) is not int or views <= 0:
             return ""
     except (OSError, KeyError, TypeError, ValueError):
         return ""
@@ -57,13 +57,12 @@ def _search_visibility(file=None, today=None):
     display_date = lambda d: f"{d.day:02}.{d.month:02}.{d.year}"
     return f'''<section class="iw-ads-visibility" aria-labelledby="iw-ads-search-proof">
       <div>
-        <h2 id="iw-ads-search-proof">Sichtbarkeit in der Google-Suche</h2>
-        <p><time datetime="{start}">{display_date(start)}</time> bis <time datetime="{end}">{display_date(end)}</time> · 28 Tage</p>
-        <p class="iw-ads-data-source">Quelle: Google Search Console, Websuche. Das sind keine Besucherzahlen oder Anzeigenkontakte.</p>
+        <h2 id="iw-ads-search-proof">Unsere Reichweite</h2>
+        <p>So oft erschien Intelligenz Welt in der Google-Suche.</p>
+        <p class="iw-ads-data-source"><time datetime="{start}">{display_date(start)}</time> bis <time datetime="{end}">{display_date(end)}</time> · Google Search Console</p>
       </div>
       <dl>
-        <div><dt>Google-Impressionen, gerundet</dt><dd>{nice(views)}</dd></div>
-        <div><dt>Klicks aus der Google-Suche</dt><dd>{nice(clicks)}</dd></div>
+        <div><dt>Impressionen auf Google in 28 Tagen</dt><dd>≈ {nice(views)}</dd></div>
       </dl>
     </section>'''
 
@@ -87,7 +86,7 @@ def advertiser_page(out, mailto):
   <section class="iw-ads-hero" aria-labelledby="iw-ads-title">
     <div class="iw-ads-wrap iw-ads-hero-grid">
       <div class="iw-ads-hero-copy">
-        <h1 id="iw-ads-title">Werben im KI-Magazin<span>.</span></h1>
+        <h1 id="iw-ads-title">Werben im KI-Magazin</h1>
         <p>Dein Angebot hilft Menschen, KI sinnvoll einzusetzen? Wir prüfen, ob eine klar gekennzeichnete Platzierung zu einem passenden Artikel oder zur Startseite von Intelligenz Welt passt.</p>
         <div class="iw-ads-actions">
           <a class="iw-ads-button" href="{href}">Kooperation anfragen <span aria-hidden="true">↗</span></a>
