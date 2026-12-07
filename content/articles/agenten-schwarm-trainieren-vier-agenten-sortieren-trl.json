@@ -1,0 +1,110 @@
+{
+ "slug": "agenten-schwarm-trainieren-vier-agenten-sortieren-trl",
+ "lang": "de",
+ "section": "analyse",
+ "type": "analysis",
+ "title": "Vier Agenten lernen zu reden: Ein Experiment zeigt, wann Kommunikation im Schwarm hilft",
+ "dek": "Ein Hugging-Face-Beitrag trainiert vier Agenten mit einem gemeinsamen Qwen3-0.6B, eine Sortieraufgabe nur im Team zu lösen. Der Erfolg stieg von 6,6 auf 82,3 Prozent, bei weniger Token. Die Aufgabe ist bewusst konstruiert.",
+ "published": "2026-12-07T09:20:00+01:00",
+ "modified": "2026-12-07T09:20:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "agenten",
+  "multi-agenten",
+  "trl",
+  "reinforcement-learning",
+  "qwen",
+  "experiment"
+ ],
+ "key_takeaways": [
+  "Vier Agenten mit je einer Zahl von 1 bis 99 müssen gemeinsam eine sortierte Liste liefern; ein einzelner Agent kann die Aufgabe nicht lösen.",
+  "Über 75 Trainingsschritte stieg die Erfolgsquote von 6,6 auf 82,3 Prozent (erste gegen letzte fünf Updates).",
+  "Pro Versuch sanken die Token laut Beitrag um 37,4 Prozent, von etwa 13.000 auf 8.000.",
+  "Ein unbehandeltes Team kam bei besten von 8 Versuchen auf 37,5 Prozent, mit rund 103.000 Token.",
+  "Das Experiment ist eine Lehrdemo mit konstruierter Aufgabe; die Autoren stellen die Frage, ob Kommunikation hilft oder nur mehr Rechenaufwand kostet."
+ ],
+ "hero": {
+  "alt": "Kühler hellgrauer Hintergrund, von oben gesehen vier große leuchtende Punkte in Grün, Blau, Gelb und Rosa, verbunden durch geschwungene Bögen mit kleinen wandernden Partikeln",
+  "caption": "Vier Agenten, die Nachrichten austauschen: das Versuchsaufbau-Bild des Experiments.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Die Frage hinter dem Experiment"
+  },
+  {
+   "t": "p",
+   "x": "Der Beitrag eröffnet eine Serie, die immer wieder dieselbe Frage stellt: Hilft es, wenn Agenten kommunizieren, oder geben wir nur mehr Rechenleistung aus? Im ersten Teil wird das Modell für Kommunikation durch Training erst befähigt. Der faire Vergleich laufe über ein gleiches Budget: Wenn jeder von vier Agenten ein Viertel der Token bekommt, können sie dann noch einen einzelnen Agenten schlagen, der alle ausgibt?"
+  },
+  {
+   "t": "h2",
+   "x": "Der Aufbau"
+  },
+  {
+   "t": "p",
+   "x": "Jeder Agent bekommt eine ganze Zahl von 1 bis 99. Das Team ist erfolgreich, wenn mindestens ein Agent die vollständige, richtig sortierte Liste abgibt. Ein einzelner Agent oder ein Team ohne Nachrichten kann das laut Beitrag nicht lösen, egal wie viele Wiederholungen es gibt. Die Agenten nutzen die Werkzeuge message(to, text), read_messages() und check_notifications()."
+  },
+  {
+   "t": "p",
+   "x": "Alle vier teilen sich eine Qwen3-0.6B-Policy mit getrennten Kontexten und privaten Eingaben. Die Belohnung ist der Erfolg, reduziert um bis zu 25 Prozent je nach erzeugten Team-Token (Obergrenze 36.864). Für jede Trainingsaufgabe sammelt das Team acht unabhängige Versuche; jeder Agent im Team erhält denselben Vorteilswert, auch wenn seine eigene Antwort falsch war."
+  },
+  {
+   "t": "h2",
+   "x": "Was gemessen wurde"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Über 75 Schritte stieg die Trainings-Erfolgsquote von 6,6 auf 82,3 Prozent (erste gegen letzte fünf Updates).",
+    "Bei Checkpoint 75 löste das Team 26 von 32 zurückgehaltenen Aufgaben (81,25 Prozent). Der Beitrag nennt aus dem Paper 93,2 Prozent nach 200 Updates.",
+    "Pro Versuch sanken die Token um 37,4 Prozent, von etwa 13.000 auf 8.000.",
+    "Die Broadcasts je Team stiegen von 2,38 auf 5,73, obwohl der Token-Verbrauch sank."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Die Autoren stellen zwei Zeilen gegenüber: das untrainierte Team mit bestem von 8 Versuchen (Updates 1 bis 5) bei 37,5 Prozent und rund 103.000 Token, und das trainierte Team mit einem Versuch (Updates 71 bis 75) bei 82,3 Prozent und etwa 8.000 Token. Sie nennen das selbst eine Schätzung: Beide Zeilen nutzen Trainings- statt zurückgehaltener Aufgaben, und die Updates 2 bis 5 ziehen schon aus einer leicht trainierten Policy."
+  },
+  {
+   "t": "h2",
+   "x": "Grenzen"
+  },
+  {
+   "t": "p",
+   "x": "Die Token-Effizienz wurde nur im Training gemessen; für den trainierten Checkpoint liegen laut Beitrag keine Messwerte auf zurückgehaltenen Aufgaben vor. Nach 75 Updates löst das Team die meisten Aufgaben, hat aber das sauberste Kommunikationsmuster noch nicht erreicht. Die Aufgabe ist so gebaut, dass Kommunikation zwingend nötig ist. Der Beitrag zeigt deshalb, dass Training Kommunikation hervorbringen kann, nicht, dass Schwärme allgemein besser sind. Für die Folgebeiträge kündigen die Autoren an, Bewertung und Analyse von Schwärmen zu betrachten."
+  },
+  {
+   "t": "callout",
+   "title": "Rechenaufwand",
+   "x": "Das Beispiel dauert laut Beitrag etwa fünf Stunden auf zwei H200 und kostet rund 50 Dollar. Die Walkthrough-Konfiguration nutzt TRL-Standardwerte und etwa 150 Team-Versuche je Update. Wir haben das Experiment nicht nachgebaut."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Swarms, Flocks, Gangs, Part 1: Training Four Agents to Communicate",
+   "publisher": "Hugging Face Blog",
+   "url": "https://huggingface.co/blog/training-swarms",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Welches Modell wird trainiert?",
+   "a": "Eine gemeinsame Qwen3-0.6B-Policy für alle vier Agenten, mit getrennten Kontexten."
+  },
+  {
+   "q": "Warum kann ein einzelner Agent die Aufgabe nicht lösen?",
+   "a": "Jeder Agent kennt nur seine eigene Zahl; die vollständige Liste entsteht erst durch Nachrichten."
+  },
+  {
+   "q": "Lässt sich das auf andere Aufgaben übertragen?",
+   "a": "Der Beitrag behauptet das nicht. Es ist eine konstruierte Aufgabe, die Kommunikation erzwingt."
+  }
+ ],
+ "related": [
+  "agenten-schwaerme-tempo-statt-qualitaet",
+  "society-of-ai-scientists-936-agenten"
+ ]
+}

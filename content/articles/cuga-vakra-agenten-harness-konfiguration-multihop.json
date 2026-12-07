@@ -1,0 +1,126 @@
+{
+ "slug": "cuga-vakra-agenten-harness-konfiguration-multihop",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "title": "Bessere Agenten ohne neues Modell: Was IBMs CUGA auf VAKRA am Harness ändert",
+ "dek": "IBM Research zeigt, wie sich ein Agent mit gleichem Modell durch Änderungen am Harness deutlich verbessern lässt: bei Multihop-Aufgaben von 19 auf 52,8 Prozent. Die Zahlen sind Selbstberichte aus Einzelläufen.",
+ "published": "2026-12-07T09:10:00+01:00",
+ "modified": "2026-12-07T09:10:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "ibm",
+  "cuga",
+  "vakra",
+  "agenten",
+  "harness",
+  "tool-calling"
+ ],
+ "key_takeaways": [
+  "IBM testete den offenen Agenten CUGA mit GPT-OSS-120B auf dem VAKRA-Benchmark; auf Multihop-Aufgaben stieg die Erfolgsquote von 19 auf 52,8 Prozent.",
+  "Ein Agent besteht aus Modell und Harness; das Harness bestimmt, was das Modell sieht, wie Werkzeuge aufgerufen werden und wie die Antwort entsteht.",
+  "Die größten Hebel waren laut IBM Function Calling (etwa 45 Prozent des Gewinns), ein Shortlister für Werkzeuge (30 Prozent) und eine kontrollierte Antwort-Pipeline (20 Prozent).",
+  "Der Abstand zu einem Frontier-Modell wurde kleiner, verschwand aber nicht; Kapazität 4 bleibt mit 33,4 Prozent niedrig.",
+  "Jeder Wert stammt aus einem einzelnen Lauf."
+ ],
+ "hero": {
+  "alt": "Blaupausen-Stil auf kobaltblauem Grund: weiße feine Linien zeigen ein Schaltpult mit Reglern, Kippschaltern und Drehknöpfen, verbunden mit einer kleinen abstrakten Maschine, isometrisch",
+  "caption": "Regler am Harness statt am Modell: Worauf es bei CUGA ankam.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Die Frage"
+  },
+  {
+   "t": "p",
+   "x": "Wie viel lässt sich an einem KI-Agenten verbessern, ohne das Modell zu wechseln? IBM Research hat dazu den offenen Agenten CUGA auf dem Benchmark VAKRA getestet, mit GPT-OSS-120B als Modell. Das Ergebnis laut IBM: CUGA schlägt einen ReAct-Agenten auf LangGraph mit demselben Modell in allen vier VAKRA-Fähigkeiten."
+  },
+  {
+   "t": "p",
+   "x": "Zentral ist die Trennung in Modell und Harness. Das Harness steuert, was das Modell sieht, wie der Agent Werkzeuge aufruft und wie die endgültige Antwort entsteht."
+  },
+  {
+   "t": "h2",
+   "x": "Drei Ursachen, drei Änderungen"
+  },
+  {
+   "t": "p",
+   "x": "Beim ersten Durchlauf löste CUGA nach IBMs Angaben bei einer Stichprobe 12 Prozent der Tool-Selection-Aufgaben und 19 Prozent der Multihop-Aufgaben, der Referenz-Agent 50,5 und 25,1 Prozent. IBM nennt mehrere Gründe und die jeweilige Gegenmaßnahme."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Zu viele ähnliche Werkzeuge: Ein Modell kann nicht zuverlässig aus Hunderten fast gleicher Werkzeuge wählen. Ein Shortlister reduziert den Katalog auf wenige Kandidaten. Es gibt drei Strategien: llm (Standard), embedding und hybrid.",
+    "Code-first-Ausführung: Der Agent legt sich auf eine ganze Kette von Aufrufen fest, bevor er ein Ergebnis sieht. Im Beispiel gab das erste Werkzeug einen Datensatz zurück und CUGA reichte ihn komplett weiter, statt den Ländernamen herauszulösen. Function Calling führt stattdessen einen Aufruf aus, prüft das Ergebnis und wählt dann den nächsten.",
+    "Unkontrollierte Antworten: Ein einziger kontrollierter Schritt erzeugt nun die Antwort, mit festem Ausgabeformat, deterministischer Bereinigung und Wiederholungsschranken."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Den Gewinn schätzt IBM so: etwa 45 Prozent durch Function Calling, 30 Prozent durch den Shortlister, 20 Prozent durch die Antwort-Pipeline und 5 Prozent durch kleinere Änderungen. Das ist eine Schätzung des Teams."
+  },
+  {
+   "t": "h2",
+   "x": "Ergebnisse"
+  },
+  {
+   "t": "p",
+   "x": "Die Tabelle des Beitrags vergleicht den ersten CUGA-Lauf, den LangGraph-ReAct-Agenten und die neue Version, jeweils mit GPT-OSS-120B:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Kapazität 1, BI-APIs: etwa 20 Prozent (Schätzwert), 41,9 und 47,2 Prozent",
+    "Kapazität 2, Tool Selection: 12, 50,4 und 67,9 Prozent",
+    "Kapazität 3, Multihop: 19, 27,9 und 52,8 Prozent",
+    "Kapazität 4, Multihop mit mehreren Quellen und Richtlinie: etwa 16 Prozent (Schätzwert), 18,7 und 33,4 Prozent"
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Gegenüber dem Referenz-Agenten wächst der Wert bei Multihop am stärksten (plus 24,9 Prozentpunkte), gefolgt von Tool Selection (plus 17,5) und Multihop mit Richtlinie (plus 14,7); bei BI-APIs sind es plus 5,3 Punkte. In Kapazität 4 liegt CUGA mit GPT-OSS-120B nach IBMs Angaben mit 33,4 Prozent über GPT-5.5 mit ReAct-Agent (28,8 Prozent). Alle Werte dort sind niedrig, die Aufgabe gilt als nicht gelöst. GPT-5.5 mit ReAct erreicht in den Kapazitäten 1 bis 3 50,3, 72,2 und 54,7 Prozent."
+  },
+  {
+   "t": "h2",
+   "x": "Was daraus folgt"
+  },
+  {
+   "t": "p",
+   "x": "IBM schreibt, ein besseres Harness habe den Abstand zu einem Frontier-Modell bei einem offenen Modell verkleinert, aber nicht beseitigt. Die Änderungen sind in 15 Pull Requests in cuga-agent eingeflossen. Laut Beitrag enthält der Kern von CUGA keinen Code, der speziell für VAKRA gebaut wurde, und Pull Requests laufen gegen Regressions-Splits der Benchmarks."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Alle Zahlen sind Selbstberichte von IBM Research. Jeder Wert stammt laut Beitrag aus einem einzelnen Lauf; die Werte für Kapazität 1 und 4 im ersten Durchlauf sind Schätzungen. Wir haben nichts nachgemessen und den Code nicht geprüft."
+  }
+ ],
+ "sources": [
+  {
+   "title": "CUGA: Lessons from VAKRA",
+   "publisher": "IBM Research auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist ein Harness?",
+   "a": "Der Teil des Agenten außerhalb des Modells. Er steuert laut IBM, was das Modell sieht, wie Werkzeuge aufgerufen werden und wie die Antwort entsteht."
+  },
+  {
+   "q": "Wurde das Modell verändert?",
+   "a": "Nein. Verglichen wird jeweils mit GPT-OSS-120B; geändert wurde das Harness."
+  },
+  {
+   "q": "Wie belastbar sind die Zahlen?",
+   "a": "Es sind Selbstberichte aus Einzelläufen; für zwei Fähigkeiten sind die Ausgangswerte geschätzt."
+  }
+ ],
+ "related": [
+  "coding-agenten-verhalten-143000-trajectories-studie",
+  "agenten-schwaerme-tempo-statt-qualitaet"
+ ]
+}

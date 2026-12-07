@@ -1,0 +1,116 @@
+{
+ "slug": "paddleocr-vl-1-8-dokumentenparser-benchmarks-durchsatz",
+ "lang": "de",
+ "section": "news",
+ "type": "news",
+ "title": "PaddleOCR-VL-1.8: Kompakter Dokumentenparser mit neuen Benchmark-Bestwerten laut Hersteller",
+ "dek": "PaddlePaddle veröffentlicht eine neue Version seines 0,9B-Dokumentenparsers. Sie soll fotografierte Seiten, seltene Schriften und hohe Last besser bewältigen. Alle Zahlen stammen vom Hersteller und sind nicht unabhängig geprüft.",
+ "published": "2026-12-07T09:00:00+01:00",
+ "modified": "2026-12-07T09:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "paddleocr",
+  "ocr",
+  "dokumentenparser",
+  "paddlepaddle",
+  "benchmarks",
+  "open-source"
+ ],
+ "key_takeaways": [
+  "PaddleOCR-VL-1.8 behält die Architektur von 1.5/1.6 mit 0,9B Parametern bei; laut Hersteller wurden nur die Gewichte aktualisiert.",
+  "Nach Angaben von PaddlePaddle erreicht es auf vier öffentlichen Parsing-Benchmarks den höchsten Gesamtwert unter allen verglichenen Modellen (Mittelwert 93,58), bei 4,34 Seiten pro Sekunde auf einer A100.",
+  "Auf MDPBench fällt der Wert von digitalen (93,51) zu fotografierten Seiten (90,08) um 3,43 Punkte; offene Modelle verlieren laut Beitrag im Schnitt 17,8 Prozent auf fotografierten Dokumenten.",
+  "Der Durchsatz liegt laut Hersteller 1,34- bis 1,57-mal über dem nächstschnellen System; die Layoutzeit pro Seite sinkt um etwa 52 Prozent.",
+  "Alle Werte sind Herstellerangaben aus dem Blogbeitrag; wir haben nichts nachgemessen."
+ ],
+ "hero": {
+  "alt": "Nahaufnahme eines leicht gewölbten cremefarbenen Papierbogens mit grauen, unleserlichen Textblöcken und dünnen rostorangen Rahmen über einzelnen Blöcken, warmes Licht",
+  "caption": "Layout-Rahmen auf einer Seite: Dokumentenparser müssen Struktur erkennen, nicht nur Zeichen.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Was neu ist"
+  },
+  {
+   "t": "p",
+   "x": "PaddlePaddle hat PaddleOCR-VL-1.8 veröffentlicht, die aktuelle Version seines kompakten Dokumentenparsers. Die Reihe arbeitet in zwei Stufen und nutzt ein Vision-Sprachmodell mit 0,9 Milliarden Parametern für die Erkennung. Nach Angaben des Teams zielt die neue Version auf Fehler, die bei realen Seiten übrig bleiben: falsch erkanntes Layout bei fotografierten und verformten Dokumenten, seltene Schriften und Zeichen sowie Engpässe bei hoher gleichzeitiger Last."
+  },
+  {
+   "t": "p",
+   "x": "Die Architektur entspricht laut Beitrag der von PaddleOCR-VL-1.5 und 1.6: ein Vision-Encoder mit dynamischer Auflösung nach NaViT-Art und ERNIE-4.5-0.3B mit 3D-RoPE. Tabellen werden in OTSL ausgegeben, Formeln in LaTeX. Aktualisiert wurden nur die Gewichte."
+  },
+  {
+   "t": "h2",
+   "x": "Benchmark-Angaben"
+  },
+  {
+   "t": "p",
+   "x": "Auf vier öffentlichen Parsing-Benchmarks erreicht das Modell nach Angaben von PaddlePaddle den höchsten Gesamtwert unter allen verglichenen Modellen. Verglichen wurden 11 spezialisierte OCR-Modelle und 12 allgemeine multimodale Modelle."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "OmniDocBench v1.6: 97,44",
+    "Real5-OmniDocBench: 94,67",
+    "MDPBench (17 Sprachen): 91,02",
+    "Wild-OmniDocBench: 91,18",
+    "Mittelwert der vier Benchmarks: 93,58, bei 4,34 Seiten pro Sekunde auf einer einzelnen A100"
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Auf OmniDocBench v1.6 meldet der Hersteller zudem den niedrigsten Editierabstand bei der Lesereihenfolge (0,1131). Auf MDPBench liegt das Modell nach seinen Angaben sowohl bei lateinischen (90,93) als auch bei nichtlateinischen Schriften (91,80) vorn. Der Abfall von digitalen zu fotografierten Seiten beträgt nur 3,43 Punkte (93,51 auf 90,08). Offene Modelle verlieren laut Beitrag auf MDPBench 17,8 Prozent auf fotografierten Dokumenten und 14,0 Prozent auf nichtlateinischen Schriften."
+  },
+  {
+   "t": "h2",
+   "x": "Zeichenfehler und seltene Schriften"
+  },
+  {
+   "t": "p",
+   "x": "Auf CHAOS-Bench, 500 Papierseiten mit 1.025 feinen Änderungen auf Zeichenebene, erreicht das Modell 31,41 Prozent treue Genauigkeit. Das ist laut Hersteller der Bestwert unter den spezialisierten OCR-Modellen; insgesamt liegt es hinter Claude Opus 5.5 mit 42,24. Die Halluzinationsrate sank nach Angaben des Teams um 20 Punkte (von 83,71 auf 63,32)."
+  },
+  {
+   "t": "p",
+   "x": "Für seltene Schriften nennt der Beitrag zwei eigene Tests. Bei seltenen chinesischen Zeichen (16.502 Bilder) steigt der Wert von 47,92 auf 98,91, das beste Vergleichsmodell liegt bei 48,29. Auf CMLOCRBench mit acht Minderheitensprachen kommt das Modell auf 0,868, das beste Vergleichsmodell auf 0,703. Der Anteil fehlender Zielschrift sank von 26,8 auf 2,7 Prozent. Der Beitrag nennt CMLOCRBench als noch nicht veröffentlicht, die Ergebnisse lassen sich also bislang nicht von außen nachvollziehen."
+  },
+  {
+   "t": "h2",
+   "x": "Durchsatz"
+  },
+  {
+   "t": "p",
+   "x": "Gemessen wurde Ende-zu-Ende auf einer einzelnen NVIDIA A100 mit 80 GB über die 1.651 Seiten von OmniDocBench v1.6. Das Modell braucht dafür 380,3 Sekunden bei Parallelität 160 und ist nach Angaben von PaddlePaddle 1,34- bis 1,57-mal schneller als das nächstschnellste System. Als Gründe nennt der Beitrag unter anderem zwei HTTP-Front-End-Prozesse, CUDA Graphs und eine zeitlich gestaffelte Prefill-Zulassung. Die Layoutzeit pro Seite sinkt um etwa 52 Prozent."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Alle Zahlen stammen aus dem Blogbeitrag von PaddlePaddle. Die Seitenentzerrung ist standardmäßig aus und wurde für die seitenweisen Benchmarks eingeschaltet. Eine unabhängige Nachmessung oder die Prüfung der Testsätze haben wir nicht vorgenommen. Zum Ausprobieren verweist der Beitrag auf Transformers und vLLM."
+  }
+ ],
+ "sources": [
+  {
+   "title": "PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference",
+   "publisher": "PaddlePaddle auf dem Hugging Face Blog",
+   "url": "https://huggingface.co/blog/PaddlePaddle/paddleocr-vl-18-higher-accuracy-faster-inference-b",
+   "accessed": "2026-12-07"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie groß ist das Modell?",
+   "a": "Das Erkennungsmodell hat 0,9 Milliarden Parameter. Die Architektur entspricht laut Hersteller PaddleOCR-VL-1.5/1.6, nur die Gewichte sind neu."
+  },
+  {
+   "q": "Wie schnell ist es?",
+   "a": "Laut Hersteller 4,34 Seiten pro Sekunde auf einer A100 80 GB über OmniDocBench v1.6."
+  },
+  {
+   "q": "Sind die Bestwerte unabhängig bestätigt?",
+   "a": "Nein. Sie stammen aus dem Beitrag von PaddlePaddle; eine Nachmessung liegt uns nicht vor."
+  }
+ ],
+ "related": []
+}
