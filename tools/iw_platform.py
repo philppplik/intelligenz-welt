@@ -99,7 +99,7 @@ def build_platform(page, out, base):
     opts = ''.join(f'<option value="{i}">{e(x["label"])}</option>' for i,x in enumerate(examples))
     lab = f'''<main class="w iwl"><section class="iwl-hero">
       <img src="/assets/iw-lab/lab.svg" width="600" height="420" alt="" aria-hidden="true">
-      <h1>KI ausprobieren.</h1><p>Was kommt heraus, wenn du denselben Text zusammenfassen, erklären oder neu formulieren lässt? Probier es an drei Beispielen aus.</p>
+      <h1>KI ausprobieren</h1><p>Was kommt heraus, wenn du denselben Text zusammenfassen, erklären oder neu formulieren lässt? Probier es an drei Beispielen aus.</p>
       <a class="iwl-cta" href="#beispiele">Beispiel ausprobieren ↓</a></section>
       <div class="iwl-controls" id="beispiele">
       <section class="iwl-box" aria-labelledby="iwl-in-h"><h2 id="iwl-in-h">Was soll die KI tun?</h2>
@@ -117,7 +117,7 @@ def build_platform(page, out, base):
       </section></div>
       <p class="iwl-disclaimer">Die Demo braucht kein Konto und nimmt keinen Freitext an. Sie sendet keine Beispieltexte an einen KI-Anbieter. Mehr zum <a href="/datenschutz/">Datenschutz</a>.</p>
       {preview_html}
-      <section class="iwl-more"><h2>Derselbe Text, drei verschiedene Ziele.</h2>
+      <section class="iwl-more"><h2>Derselbe Text, drei verschiedene Ziele</h2>
       <p>Eine Zusammenfassung spart Details. Eine Erklärung macht aus Fachbegriffen verständliche Bilder. Ein Entwurf nimmt dir den ersten Satz ab. Prüfe bei allen drei, ob Namen, Fristen und Aussagen zur Vorlage passen.</p>
       <p>Ein Prompt zum Mitnehmen: „Fasse den Text in drei Stichpunkten zusammen. Übernimm Zahlen und Termine exakt. Kennzeichne fehlende Informationen statt sie zu ergänzen.“</p></section>
       <section class="iwl-more"><h2>Vorlagen für deine Aufgabe</h2>{cards(lab_landings)}</section>
