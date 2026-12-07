@@ -38,6 +38,20 @@ jobs:
           python3 data.py
           python3 build.py
           touch ../data/.keep
+      - name: Render fresh Vivliostyle editions
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+        run: |
+          cli_dir="$RUNNER_TEMP/iw-vivliostyle"
+          chrome="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$chrome" ] && npm install --prefix "$cli_dir" --no-audit --no-fund @vivliostyle/cli@11.6.0; then
+            vivlio="$cli_dir/node_modules/.bin/vivliostyle"
+            # Must succeed or fall back cleanly before the mandatory private PDF gate below.
+            python3 tools/editions/daily_release.py --repo-root . --site-out site/out --cli "$vivlio" --browser "$chrome" --fallback-to-existing
+            python3 tools/editions/public_release.py --site-out site/out --cli "$vivlio" --browser "$chrome"
+          else
+            echo "::warning::Vivliostyle unavailable; keeping existing daily generation"
+          fi
       - name: Author page (Philipp Paulik)
         run: python3 authorpage/authorpage.py iw site/out --assets authorpage/assets
       - name: Exit hint (Tagesausgabe)
