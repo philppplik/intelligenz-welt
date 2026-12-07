@@ -8,7 +8,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 BASE = 'https://intelligenz-welt.de'
 OUT = Path(sys.argv[1])
-ROUTES = ('/rubriken/', '/ki-chat/', '/wissen/', '/wissen/kostenlose-ki-tools/', '/wissen/openrouter/', '/wissen/ki-lokal/')
+KINDS = ('kostenlose-ki-tools','ki-api','ki-lokal','chatgpt-alternativen','ki-prompts','ki-bildgeneratoren','ki-agenten','ki-recherche','ki-api-kosten','ki-im-buero')
+ROUTES = ('/rubriken/', '/ki-chat/', '/wissen/') + tuple('/wissen/'+k+'/' for k in KINDS) + tuple('/werkzeuge/'+k+'/' for k in ('text-zusammenfassen','text-einfach-erklaeren','e-mail-entwurf'))
 
 class Check(HTMLParser):
     def __init__(self, h):
@@ -27,6 +28,9 @@ assert all(f'href="{r}"' in home for r in ROUTES[:3])
 titles = []
 for r in ROUTES:
     h=(OUT/r.strip('/')/'index.html').read_text(encoding='utf-8')
+    if r != '/rubriken/':  # Independent editorial coverage may mention the provider.
+        product=re.search(r'<main\b.*?</main>',h,re.S)[0]
+        assert 'openrouter' not in product.lower(), r
     ch=Check(h)
     assert len(ch.members('h1')) == 1, r
     canon = [a.get('href') for a in ch.members('link') if a.get('rel')=='canonical']
@@ -41,8 +45,11 @@ for r in ROUTES:
         dest=OUT/p
         assert (dest/'index.html').exists() or dest.is_file(), (r,u)
 assert len(set(titles))==len(titles)
+assert all(f'href="/wissen/{k}/"' in (OUT/'wissen/index.html').read_text(encoding='utf-8') for k in KINDS)
+retired=(OUT/'wissen/openrouter/index.html').read_text(encoding='utf-8')
+assert 'noindex,follow' in retired and 'url=/wissen/ki-api/' in retired and BASE+'/wissen/openrouter/' not in sitemap and '/wissen/openrouter/' not in docs
 lab = (OUT/'ki-chat/index.html').read_text(encoding='utf-8')
-assert not Check(lab).members('textarea')
+assert not Check(lab).members('textarea'), 'Production default must not accept freetext'
 assert 'kein KI-Modell aufgerufen' in lab
 assert not re.search(r'fetch\(|XMLHttpRequest|sendBeacon|localStorage|openrouter.ai', (OUT/'assets/iw-lab/lab.js').read_text())
 print(f'Platform checks passed: {len(ROUTES)} routes, canonical, sitemap, search, structured data and internal links.')

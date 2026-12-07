@@ -63,3 +63,7 @@ Beim Anklicken externer Links gelten die Datenschutzbestimmungen der jeweiligen 
 Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Sie können sich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.
 
 Stand: Oktober 2026
+
+## KI-Labor
+
+Die öffentlich zugänglichen Beispieldemos arbeiten mit vorbereiteten Texten und Antworten im Browser. Dabei werden keine Texte an einen Modellanbieter übermittelt. Eine davon getrennte Live-Vorschau ist nicht allgemein freigeschaltet. Bevor eine Vorschau für echte Eingaben freigegeben wird, werden die konkreten Datenempfänger, der Zweck, die Rechtsgrundlage, etwaige Drittlandübermittlungen und Informationen zur Speicherdauer hier ergänzt.

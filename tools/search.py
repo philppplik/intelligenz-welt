@@ -114,6 +114,9 @@ def main():
         docs.append({'t': p['title'], 'u': '/wissen/' + p['slug'] + '/', 'k': 'KI-Wissen',
                      'd': p['description'], 'g': p['label'], 'x': ' '.join(t for _, t in p['sections'])[:MAX_BODY],
                      'ts': 0, 'dt': ''})
+    for lp in json.loads((LAB / 'landing.json').read_text(encoding='utf-8')):
+        docs.append({'t':lp['title'],'u':'/werkzeuge/'+lp['slug']+'/', 'k':'KI-Labor','d':lp['description'],
+                     'g':lp['task'],'x':lp['prompt'],'ts':0,'dt':''})
     payload = {'generated': datetime.datetime.now().astimezone().isoformat(timespec='seconds'), 'docs': docs}
     with open(os.path.join(out, 'search-index.json'), 'w', encoding='utf-8') as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'))

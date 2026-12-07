@@ -26,5 +26,11 @@
       status.textContent = 'Kopieren nicht verfügbar. Du kannst den Text direkt markieren.';
     }
   });
+  const preselect = new URLSearchParams(location.search).get('aufgabe');
+  if (['zusammenfassen','erklaeren','entwurf'].includes(preselect)) {
+    task.value = preselect;
+    sample.value = ({zusammenfassen:'0',erklaeren:'1',entwurf:'0'})[preselect];
+    refresh();
+  }
   run.disabled = false;
 })();

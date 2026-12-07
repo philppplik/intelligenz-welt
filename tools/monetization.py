@@ -2,6 +2,7 @@
 """Final, idempotent static postprocessor. Does not load any remote resource."""
 import sys, json, pathlib, html, re, shutil
 from urllib.parse import quote, urlparse
+from iw_ads_offer import advertiser_page
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 E = lambda text: html.escape(str(text), quote=True)
 
@@ -58,22 +59,6 @@ def mailto(kind):
     body = 'Hallo Philipp,\n\nich interessiere mich für: '+kind+'\n\nUnternehmen / Website:\nBeworbener Artikel oder Ziel-URL:\nThema und Zielgruppe:\nGewünschter Zeitraum:\nOptionaler Budgetrahmen:\nHinweise / Kontakt:\n\nMir ist klar: Die Anfrage ist keine Buchung.\n'
     return 'mailto:philipp.l.paulik@gmail.com?subject=' + quote('Werbeanfrage Intelligenz Welt: '+kind) + '&body=' + quote(body)
 
-def advertiser_page():
-    cards = ''
-    for label, title, desc in [
-        ('Anzeige · Gesponsert','Artikel bewerben','Ein klar abgegrenzter Hinweis auf einen passenden Artikel oder ein Angebot. Bezahlte Platzierung, kein Einfluss auf redaktionelle Bewertungen.'),
-        ('Anzeige · Affiliate','Affiliate-Kooperation','Passende Angebote mit transparentem Provisionshinweis direkt am Link. Keine versteckten Empfehlungen oder automatische Teilnahme an einem Netzwerk.'),
-        ('Anzeige','Dezente Display-Anzeige','Eine ruhige Platzierung außerhalb des Lesetexts. Google AdSense ist erst nach gesonderter Einrichtung, Prüfung und passender Einwilligung vorgesehen.')]:
-        cards += '<section class="iw-ad-card"><span class="iw-label">%s</span><h2>%s</h2><p>%s</p><a class="iw-button" href="%s">Format anfragen</a></section>' % (E(label),E(title),E(desc),E(mailto(title)))
-    return '''<main class="iw-ad-page"><span class="tag">Kooperationen</span><h1>Gute Inhalte.<br>Dezent sichtbar.</h1><p class="iw-lead">Werbung auf Intelligenz Welt soll zum Thema passen, klar erkennbar sein und beim Lesen nicht stören.</p><a class="iw-button primary" href="%s">Kooperation per E-Mail anfragen</a><p class="meta">Unverbindlich an philipp.l.paulik@gmail.com. Kein Formular, keine automatische Buchung.</p>
-<div class="iw-ad-grid">%s</div>
-<section class="iw-commercial"><span class="iw-label">Platzierungskonzept, keine aktive Anzeige</span><h2>Raum für einen passenden Hinweis.</h2><p>Geplant: ein abgetrennter Spot nach dem redaktionellen Inhalt, höchstens eine direkte Kampagne pro Seite. Keine Pop-ups, keine Video-Autostarts, kein Sticky-Werbebanner über dem Text.</p><p>Solange kein geprüftes Angebot vorliegt, bleibt dieser Platz in Artikeln und auf der Startseite unsichtbar.</p></section>
-<h2>Redaktion bleibt Redaktion.</h2><p>Eine bezahlte Platzierung kauft Sichtbarkeit, keine positive Bewertung. Werbung wird vor dem Inhalt mit „Anzeige“ gekennzeichnet. „Gesponsert“ oder „Affiliate“ ergänzt die Einordnung. Bei Affiliate-Links steht der Provisionshinweis direkt am Link.</p>
-<h2>So läuft eine Anfrage ab</h2><ol><li>Schick Unternehmen, Ziel-URL, Thema und gewünschten Zeitraum per Mail. Ein Budgetrahmen ist optional.</li><li>Wir prüfen, ob das Angebot zum Magazin passt, und besprechen Format, Kennzeichnung und Konditionen.</li><li>Erst eine gesonderte Vereinbarung macht daraus eine Buchung. Es gibt keine garantierte Veröffentlichung oder positive redaktionelle Bewertung.</li></ol>
-<h2>Reichweite &amp; Messung</h2><p>Wir versprechen keine erfundenen Reichweiten, Klickzahlen oder CPMs. Eine spätere Auswertung kann nur tatsächlich gemessene, freigegebene Daten abdecken. AdSense-Abrechnung und unsere eigenen Kampagnen sind getrennte Auswertungen.</p>
-<p>Aktuell sind keine Werbe- oder Statistikdienste aktiviert. <a href="/werbung/">Wie wir Werbung kennzeichnen</a> · <a href="/cookies/">Datenschutzeinstellungen</a></p><p>E-Mail: <a href="mailto:philipp.l.paulik@gmail.com">philipp.l.paulik@gmail.com</a></p></main>''' % (E(mailto('Kooperation')),cards)
-
-
 def ga4_disclosure(active):
     status = 'Google Analytics 4: Statistik mit Einwilligung' if active else 'Google Analytics 4: vorbereitet, noch nicht aktiv'
     intro = 'Die folgende Konfiguration wird nur nach Ihrer Statistik-Einwilligung eingesetzt.' if active else 'Google Analytics 4 ist ausgewählt, aber noch nicht aktiviert. Die folgenden Angaben beschreiben die vorbereitete Konfiguration, nicht eine bereits laufende Verarbeitung. Vor Aktivierung werden die tatsächlichen Kontoeinstellungen und Vertragsgrundlagen geprüft.'
@@ -92,17 +77,18 @@ def main(out):
     out = pathlib.Path(out); cfg = validate(json.loads((ROOT/'content/monetization.json').read_text()))
     asset = out/'assets/monetization'; asset.mkdir(parents=True,exist_ok=True)
     for name in ('consent.css','consent.js'): shutil.copy(ROOT/'tools/monetization'/name,asset/name)
+    shutil.copy(ROOT/'tools/iw_ads_offer.css', asset/'advertiser.css')
     base = (out/'impressum/index.html').read_text()
     head = base[:base.index('</header>')+len('</header>')]
     # Preserve existing menu/search script, not the imprint body.
     tail = base[base.index('</header>')+len('</header>'):]
     if tail.startswith('<script>'): head += tail[:tail.index('</script>')+len('</script>')]
     foot = base[base.index('<footer'):]
-    h = re.sub(r'<title>.*?</title>','<title>Werben &amp; Kooperationen | Intelligenz Welt</title>',head,flags=re.S)
+    h = re.sub(r'<title>.*?</title>','<title>Werben im KI-Magazin | Intelligenz Welt</title>',head,flags=re.S)
     h = re.sub(r'<meta (?:property="og:(?:title|description|url|type)"|name="description")[^>]*>', '', h)
     h = re.sub(r'<link rel="canonical"[^>]*>','<link rel="canonical" href="https://intelligenz-welt.de/werben/">',h)
-    h = h.replace('</head>','<meta name="description" content="Dezente Werbung und Kooperationen auf Intelligenz Welt. Formate, Kennzeichnung und unverbindliche Anfrage per E-Mail."><meta property="og:title" content="Werben &amp; Kooperationen | Intelligenz Welt"><meta property="og:url" content="https://intelligenz-welt.de/werben/"></head>')
-    (out/'werben').mkdir(exist_ok=True); (out/'werben/index.html').write_text(h+advertiser_page()+foot)
+    h = h.replace('</head>','<meta name="description" content="Werben bei Intelligenz Welt: passende Platzierungen für KI-Produkte und Angebote, eine Anzeigenvorschau und eine unverbindliche Anfrage."><meta property="og:title" content="Werben im KI-Magazin | Intelligenz Welt"><meta property="og:url" content="https://intelligenz-welt.de/werben/"><link rel="stylesheet" href="/assets/monetization/advertiser.css"></head>')
+    (out/'werben').mkdir(exist_ok=True); (out/'werben/index.html').write_text(h+advertiser_page(out, lambda _: mailto("Kooperation"))+foot)
     # Dynamic provider wording must be reviewed with the actual provider; preparation stays literal/off.
     panel = PANEL
     active = cfg['analytics']['enabled']
