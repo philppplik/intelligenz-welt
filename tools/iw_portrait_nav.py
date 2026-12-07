@@ -93,8 +93,10 @@ JS = """
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || !box.open || event.defaultPrevented) return;
     event.preventDefault();
+    // Handle the nested disclosure before the existing mobile burger's Escape.
+    event.stopPropagation();
     close(box.contains(document.activeElement));
-  });
+  }, true);
   document.addEventListener('pointerdown', event => {
     if (box.open && !box.contains(event.target)) close();
   });
@@ -159,7 +161,8 @@ def apply(out):
         rel = target.relative_to(root)
         if rel.parts[0] in ('assets', 'portrait-pdf', 'guides'):
             continue
-        route = '/' + '/'.join(rel.parts[:-1]) + '/' if len(rel.parts) > 1 else '/'
+        folder = '/'.join(rel.parts[:-1])
+        route = ('/' + folder + '/' if folder else '/') if target.name == 'index.html' else '/' + rel.as_posix()
         text = target.read_text(encoding='utf-8')
         update = add_nav(text, route)
         if text != update:
