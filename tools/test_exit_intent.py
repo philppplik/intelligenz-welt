@@ -6,7 +6,8 @@ class ExitIntentTests(unittest.TestCase):
         h='<html><body>x</body></html>'
         self.assertIn('id="iw-exit"', m.attach(h,'/'))
         self.assertIn('id="iw-exit"', m.attach(h,'/artikel/test/'))
-        self.assertEqual(m.attach(h,'/berichte/'), h)
+        for path in ('/berichte/', '/berichte', '/tagesbericht-anmelden/', '/en/', '/embed-rss-feed/de/', '/embed-rss-feed/en/'):
+            self.assertEqual(m.attach(h,path), h, path)
     def test_attach_idempotent(self):
         h=m.attach('<html><body>x</body></html>','/')
         self.assertEqual(m.attach(h,'/'), h)
@@ -36,7 +37,17 @@ class ExitIntentTests(unittest.TestCase):
     def test_never_over_menu_consent_or_modal(self):
         s=m.SNIPPET
         self.assertIn('"menu"',s); self.assertIn('"iw-consent"',s)
-        self.assertIn('body>[aria-modal=true]',s)
+        self.assertIn('dialog[open],[aria-modal=true]',s)
+    def test_report_mockup_and_conversion_copy(self):
+        s=m.SNIPPET
+        self.assertIn('aria-hidden="true"><div class="stack">',s)
+        self.assertIn('data-report-src="/assets/report-preview/breaker-thumb.jpg"',s)
+        self.assertIn('data-report-src="/assets/report-preview/breaker-thumb2.jpg"',s)
+        self.assertIn('E-Mail bestätigen, dann herunterladen. Kein Newsletter.',s)
+        self.assertNotIn('Geh noch nicht',s)
+        self.assertNotIn('https://',s)
+        self.assertIn('aria-describedby="iw-exit-txt iw-exit-fine"',s)
+        self.assertNotIn('loading="eager"',s)
     def test_no_fixed_layout_shift(self):
         self.assertIn('position:fixed',m.SNIPPET)
     def test_main_pass(self):
@@ -48,7 +59,6 @@ class ExitIntentTests(unittest.TestCase):
             (out/'index.html').write_text(page)
             (out/'artikel/x/index.html').write_text(page)
             (out/'berichte/index.html').write_text(page)
-            (out/'alt/index.html').mkdir and None
             (out/'alt').mkdir()
             (out/'alt/index.html').write_text('<html><head><meta http-equiv="refresh" content="0; url=/artikel/"></head><body>r</body></html>')
             m.main(str(out))
