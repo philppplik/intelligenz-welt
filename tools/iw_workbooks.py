@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'content/iw-workbooks'
 e=lambda s:html.escape(str(s),quote=True)
 API='https://daily-hob-newsletter.vercel.app/lw/api/iw-workbook'
-LIVE=os.environ.get('IW_WORKBOOK_ENABLE_UI','1')=='1'
+LIVE=(os.environ.get('IW_WORKBOOK_ENABLE_UI') or '1')=='1'
 def catalog():
     p=DATA/'catalog.json'
     return json.loads(p.read_text(encoding='utf-8')) if p.is_file() else []
