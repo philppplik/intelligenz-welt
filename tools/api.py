@@ -81,8 +81,13 @@ def docs_page(out, head, foot):
             '<h2>Nutzung</h2><p>Bitte Titel und Quellenangabe "Intelligenz Welt" mit Link zum Originalartikel beibehalten. Die API ist keine Lizenz zur unveränderten Vollübernahme von Texten oder Bildern. Alternativ stehen der <a href="/feed.xml">RSS-Feed</a> und das <a href="/embed-rss-feed/">Einbettungs-Widget</a> zur Verfügung. Die gleiche Schnittstelle bietet das Schwesterprojekt <a href="https://kifachblatt.de/api/">KI Fachblatt</a> an.</p></article>') % rows
     head_, foot_ = head, foot
     hh = A.head_for(head_, 'Partner-API (JSON) | Intelligenz Welt', 'Stabile JSON-Schnittstelle der Artikel von Intelligenz Welt für Partner: /api/v1/articles.json, ohne Überblicke und die fünf neuesten. Version 1 eingefroren, CORS offen.', A.BASE + '/api/', 'website', extra='<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">')
-    os.makedirs(os.path.join(out, 'api'), exist_ok=True)
-    open(os.path.join(out, 'api', 'index.html'), 'w', encoding='utf-8').write(hh + body + foot_)
+    # The v1 directory itself is a partner-facing entry point. Serve the
+    # existing docs here as well, retaining /api/ as the canonical URL.
+    for directory in (('api',), ('api', 'v1')):
+        dest = os.path.join(out, *directory)
+        os.makedirs(dest, exist_ok=True)
+        with open(os.path.join(dest, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(hh + body + foot_)
 
 def main():
     out = sys.argv[1]
