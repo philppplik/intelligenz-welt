@@ -1,0 +1,232 @@
+[
+  {
+    "slug": "lm-studio",
+    "title": "LM Studio: Lokale KI installieren und das richtige Modell finden",
+    "description": "LM Studio unter Windows, macOS und Linux einrichten: GGUF und MLX verstehen, RAM richtig einschätzen und das erste lokale Modell sinnvoll prüfen.",
+    "sections": [
+      [
+        "Was LM Studio übernimmt – und was nicht",
+        [
+          "LM Studio ist eine Desktop-App zum Herunterladen und Ausführen kompatibler KI-Modelle. Die App ist nicht selbst das Modell: Sie lädt eine Modelldatei in eine Laufzeit, stellt den Chat bereit und kann Anfragen aus anderen Programmen annehmen. Wer vom Browser-Chat wechselt, muss also zuerst ein Modell herunterladen. Danach kann der bewusst lokal konfigurierte Chat ohne Internet arbeiten.",
+          "Der Vorteil einer lokalen Installation ist nicht, dass die Antworten automatisch besser sind. Du kannst einen überschaubaren Arbeitsablauf ohne Cloud-Abhängigkeit testen und selbst bestimmen, welches Modell, welcher Kontext und welche Hardware eingesetzt werden. Dafür bist du auch für Updates, Dateiablage, Geschwindigkeit und die Qualitätskontrolle verantwortlich."
+        ]
+      ],
+      [
+        "Läuft LM Studio auf meinem Rechner?",
+        [
+          "Unter Windows unterstützt LM Studio x64 und ARM. Die Dokumentation nennt Snapdragon X Elite auf ARM und verlangt AVX2 auf x64; sie empfiehlt mindestens 16 GB RAM. Welche GPU-Beschleunigung ein konkreter ARM-Rechner bietet, ist damit nicht garantiert. Bei einer separaten Grafikkarte empfiehlt der Anbieter mindestens 4 GB dedizierten Grafikspeicher; das ist keine Zusage, dass jedes Modell vollständig hineinpasst.",
+          "Auf dem Mac braucht die App laut Hersteller Apple Silicon und macOS 14 oder neuer. Intel-Macs werden nicht unterstützt. 16 GB gemeinsamer Speicher sind empfohlen; bei 8 GB sind kleinere Modelle und ein bescheidener Kontext die sinnvollere Probe. Unter Linux wird LM Studio als AppImage für x64 und ARM64 angeboten. Wer außerhalb der dokumentierten Distributionen oder mit älterer Hardware arbeitet, sollte die Anforderungen und den Start zunächst ohne großen Modelldownload prüfen."
+        ]
+      ],
+      [
+        "Installation und erster Download",
+        [
+          "Lade die passende Version von der offiziellen Website und öffne in LM Studio die Modellsuche. Dort kannst du nach Modellname, Repository-Namen im Format Anbieter/Modell oder einer Hugging-Face-URL suchen. Wähle eine Chat- oder Instruct-Variante aus einer nachvollziehbaren Quelle. Ein Base-Modell setzt oft eher Texte fort, als eine dialogartige Aufgabe zuverlässig auszuführen.",
+          "Ein nachvollziehbares Beispiel ist das offizielle Repository Qwen/Qwen3-4B-GGUF. Q4_K_M ist eine mögliche Variante für einen Einstieg mit begrenztem Speicher. Das ist kein Ranking und keine Zusage, dass diese Datei auf jeder Hardware läuft. Prüfe Modellkarte, Variante, Dateigröße und Lizenz vor dem Download. Unter My Models kannst du laut Dokumentation das Modellverzeichnis ändern; sinnvoll, wenn das Systemlaufwerk knapp ist. Nach dem Download öffnest du den Chat und lädst das Modell über die Modellauswahl."
+        ]
+      ],
+      [
+        "GGUF, MLX und der tatsächliche Speicherbedarf",
+        [
+          "GGUF ist ein Modellformat, das LM Studio über eine llama.cpp-basierte Laufzeit unterstützt. Auf Apple Silicon stehen zusätzlich kompatible MLX-Modelle zur Verfügung. Beim Vergleich von GGUF und MLX zählt die konkrete Kombination aus Datei, Hardware und Laufzeit; aus dem Formatnamen allein lassen sich weder Tempo noch Antwortqualität ableiten. Q4 bezeichnet hier eine Quantisierung in der 4-Bit-Klasse. Weniger Präzision senkt typischerweise die Größe der Gewichte, kann aber die Qualität beeinflussen. Varianten wie Q4_K_M und Q8_0 sind daher keine unterschiedlichen Modellgenerationen.",
+          "Dateigröße auf dem Laufwerk ist nicht gleich Arbeitsspeicher beim Ausführen. Zu den Gewichten kommen unter anderem der Speicher für die Verarbeitung des Kontexts und der Laufzeit-Overhead. Auf dedizierten GPUs spielen außerdem die Aufteilung zwischen RAM und VRAM sowie der gewählte GPU-Offload eine Rolle. Wer die Kommandozeile verwendet, kann mit lms ls den lokalen Modellschlüssel finden und mit lms load MODELLSCHLUESSEL --context-length 4096 --estimate-only eine Schätzung prüfen. Die 4096 Token sind eine Testeinstellung, kein allgemeines Optimum. Die Schätzung ersetzt keinen tatsächlichen Start."
+        ]
+      ],
+      [
+        "Mit drei Testprompts statt nach Gefühl vergleichen",
+        [
+          "Nutze den gleichen kurzen Ausgangstext in drei neuen Chats und prüfe unterschiedliche Fähigkeiten: eine Zusammenfassung in zwei Sätzen; die Extraktion einer vorhandenen Nummer und eines Datums; eine Frage nach einer Information, die der Text nicht enthält. Bei der letzten Aufgabe ist eine klare Meldung wie „steht nicht im Text“ die richtige Antwort. Das ist gerade bei kleineren Modellen oft der nützlichere Test als eine allgemeine Wissensfrage.",
+          "Vergleiche bei einem Modellwechsel dieselbe Aufgabe mit gleichen Kontext- und möglichst gleichen Ausgabeeinstellungen. Notiere Dateiname, Quantisierung und ob das Modell komplett oder teilweise auf die GPU ausgelagert wurde. Wenn es zwar startet, aber stockt oder das System stark auslagert, reduziere zuerst den Kontext oder probiere ein kleineres Modell. Wenn es flott ist, aber wiederholt Fakten aus der Vorlage verändert, hilft eher ein anderes Modell oder ein engerer Auftrag als noch mehr Kontext."
+        ]
+      ],
+      [
+        "Wann ein kleineres Modell die bessere Wahl ist",
+        [
+          "Für wiederkehrende Aufgaben wie klare Stichpunkte, Betreffzeilen oder das Extrahieren weniger Felder kann ein kleines Modell besser in den Arbeitsablauf passen: Es lässt mehr Speicher für Browser und Layoutprogramme und ist schneller einsatzbereit. Bei längeren Dokumenten, komplizierten Anweisungen oder mehrstufigen Aufgaben lohnt ein Vergleich mit einem größeren Modell. Auslagern auf die CPU kann das Laden ermöglichen, beseitigt aber nicht den Zeit- und Speicherbedarf.",
+          "Wer ohne Programmieren ausprobieren will, startet mit der Desktop-App. Wer denselben Ablauf in Skripte oder einen bestehenden Client einbauen will, nutzt stattdessen den lokalen Server. Das sind zwei Zugänge zum selben Prinzip; ein Cloud-Konto ersetzt weder den Modelldownload noch die Prüfung, ob eine konkrete Antwort wirklich lokal erzeugt wurde."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Download der Desktop-App",
+        "https://lmstudio.ai/download"
+      ],
+      [
+        "LM Studio: Systemanforderungen",
+        "https://lmstudio.ai/docs/app/system-requirements"
+      ],
+      [
+        "LM Studio: Modelle suchen und herunterladen",
+        "https://lmstudio.ai/docs/app/basics/download-model"
+      ],
+      [
+        "LM Studio: Laufzeiten und MLX",
+        "https://lmstudio.ai/docs/app"
+      ],
+      [
+        "LM Studio: Kontext und Speicher vor dem Laden abschätzen",
+        "https://lmstudio.ai/docs/cli/local-models/load"
+      ],
+      [
+        "Qwen: Offizielle Modellkarte und GGUF-Varianten",
+        "https://huggingface.co/Qwen/Qwen3-4B-GGUF"
+      ],
+      [
+        "LM Studio: Offlinebetrieb",
+        "https://lmstudio.ai/docs/app/offline"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-dokumente-offline",
+    "title": "Mit LM Studio offline PDFs und Dokumente befragen",
+    "description": "So funktioniert der lokale Dokumentenchat in LM Studio. Mit RAG, einem Testdokument, Quellenprüfung und Tipps für lange PDFs und Scans.",
+    "sections": [
+      [
+        "Der Unterschied zwischen Anhängen, Suchen und Antworten",
+        [
+          "LM Studio kann PDF-, DOCX- und TXT-Dateien als zusätzlichen Kontext an einen Chat hängen. Passt der ausgelesene Text in das verfügbare Kontextfenster, kann die App den Inhalt vollständig mitgeben. Bei längeren Dokumenten sucht sie stattdessen nach passenden Ausschnitten und übergibt diese an das Sprachmodell. Dieses Zusammenspiel heißt Retrieval-Augmented Generation, kurz RAG.",
+          "Dabei sind zwei Fehlerarten möglich. Die Suche findet die richtige Textstelle nicht, obwohl sie im Dokument steht. Oder das Modell bekommt die richtige Stelle und deutet sie falsch. Ein größeres Sprachmodell kann bei einem Interpretationsfehler helfen, liefert aber keine Garantie. Bei einem Suchfehler sind der Zustand der Datei, die Frage und die Auswahl der Dokumente die besseren Hebel."
+        ]
+      ],
+      [
+        "Offline vorbereiten und wirklich offline testen",
+        [
+          "Lade ein geeignetes Chatmodell sowie die benötigten Laufzeiten, solange der Rechner online ist. Öffne danach einen neuen Chat, wähle ein lokal geladenes Modell und hänge eine unkritische Textdatei über die Dokumentenfunktion an. Nutze dabei weder Websuche noch externe Werkzeuge, eine Cloud-Auswahl oder eine Verbindung zu einem anderen Rechner. Trenne dann für einen bewussten Test die Netzwerkverbindung und wiederhole die Aufgabe. So prüfst du den tatsächlich verwendeten Ablauf, statt aus dem Produktnamen auf seinen Datenweg zu schließen.",
+          "Der Hersteller beschreibt den lokalen Dokumentenmodus als Verarbeitung auf dem Gerät. Downloads, Update-Prüfungen oder das Durchsuchen externer Modellkataloge brauchen dagegen eine Verbindung. Eine lokale Antwort ist auch kein Beleg dafür, dass Dateikopien, exportierte Chats oder Bildschirmaufnahmen nicht über ein synchronisiertes Verzeichnis auf andere Geräte gelangen. Prüfe deshalb bei sensiblen Inhalten, wo Originale und Ergebnisse abgespeichert werden."
+        ]
+      ],
+      [
+        "Die Fünf-Minuten-Übung mit einem fiktiven Projekt",
+        [
+          "Speichere folgenden Text als projekt-akazie.txt: „Projekt Akazie, Entwurf vom 03.12.2026. Abgabe: 18.12.2026. Freigabe erteilt: nein. Budgetobergrenze: 480 Euro. Eine zuständige Person ist noch nicht benannt.“ Die Daten sind frei erfunden. Hänge die Datei in einem neuen Chat an und frage: „Nenne Abgabedatum, Freigabestatus, Budget und verantwortliche Person. Zitiere für jede Antwort die kürzeste belegende Originalstelle. Wenn etwas fehlt, antworte ‚nicht genannt‘.“",
+          "Die Sollwerte sind 18.12.2026, keine Freigabe, höchstens 480 Euro und keine benannte Person. Frage anschließend nach dem Lieferort. Die erwartete Antwort ist, dass keiner genannt wird. Lege danach eine zweite Testdatei mit ausdrücklich neuerer Fassung und anderer Frist an. Frage getrennt nach der Frist je Fassung. Wenn die Antwort beide Stände vermischt, sortiere oder beschrifte die Dateien klarer, statt der automatischen Zusammenfassung zu vertrauen."
+        ]
+      ],
+      [
+        "Warum lange PDFs und Scans oft schlechter funktionieren",
+        [
+          "Ein PDF ist erstmal ein Behälter. In einer exportierten Broschüre kann der Text markierbar sein; eine eingescannte Seite kann dagegen nur aus einem Bild bestehen. Prüfe zuerst, ob du eine charakteristische Zeile im PDF suchen und kopieren kannst. Wenn das nicht funktioniert, erstelle mit einem dafür freigegebenen lokalen OCR-Werkzeug eine Textebene oder exportiere einen bereinigten Text. Überprüfe danach besonders Datumsangaben, Tabellenzellen, Dezimaltrennzeichen und ähnlich aussehende Zeichen.",
+          "Auch markierbarer Text kann beim Extrahieren Spalten vertauschen oder Tabellenwerte von ihren Überschriften trennen. Teste eine Stelle pro Seitentyp gegen das Original. Wenn das Modell den Fundort nicht verlässlich angeben kann, exportiere den relevanten Abschnitt als TXT und ergänze sichtbare Abschnittsnamen und Seitennummern. Das ist besser als eine erfundene Seitenreferenz. Bei mehreren Versionen sei im Dateinamen und in der Frage explizit: Entwurf oder Freigabe, Stand und gegebenenfalls Dokumentnummer."
+        ]
+      ],
+      [
+        "Fragen, die bessere Fundstellen liefern",
+        [
+          "Frag nicht nur „Was ist wichtig?“. Nenne Begriffe, die auch im Original vorkommen: „Welche Kündigungsfrist steht im Abschnitt Laufzeit, und gilt sie ab Zugang oder zum Ende der Laufzeit?“ Bitte um eine kurze Belegstelle und trenne einzelne Sachverhalte auf mehrere gezielte Fragen. Für eine Gesamtübersicht über eine lange Anlage sind abschnittsweise Zwischenzusammenfassungen mit anschließender Gegenprüfung oft robuster als eine einzige Frage an die gesamte Datei.",
+          "Eine künstlich erhöhte Kontextlänge ist nicht die erste Reparaturmaßnahme. Sie braucht mehr Speicher und garantiert nicht, dass die richtigen Abschnitte auffallen. Verkleinere zunächst den Suchraum: hänge nur die passende Fassung an, entferne Dopplungen, frage nach einem konkreten Begriff. Bei einer sehr kurzen, wichtigen Passage kannst du sie bewusst selbst zur Frage kopieren und prüfen, ob der Fehler bereits beim Finden oder erst beim Interpretieren entsteht."
+        ]
+      ],
+      [
+        "Wann die lokale Dokumenten-KI nützt – und wo sie endet",
+        [
+          "Gut geeignet sind ein erster Überblick, das Finden belastbarer Stichworte und ein Entwurf für eine Checkliste. Ein Modell kann aber aus einem plausiblen Vorschlag eine scheinbar feststehende Tatsache machen. Verwende Aussagen über Fristen, Summen, Zuständigkeiten und Freigaben erst nach Abgleich mit dem Original. Auch ein selbstbewusst formulierter Quellenhinweis ist keine Quelle.",
+          "Lokale Verarbeitung löst lediglich einen Teil der Datenschutzfrage. Berechtigungen auf dem Gerät, Backups, Aufbewahrung und die Freigabe vertraulicher Unterlagen bleiben eigene Entscheidungen. Wer für ein Team arbeitet, sollte den Ablauf zuerst mit künstlichen Dokumenten erproben und für sensible Bestände die intern freigegebene Umgebung verwenden."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Unterstützte Dokumente und RAG",
+        "https://lmstudio.ai/docs/app/basics/rag"
+      ],
+      [
+        "LM Studio: Was ohne Internet funktioniert",
+        "https://lmstudio.ai/docs/app/offline"
+      ],
+      [
+        "LM Studio: Datenschutzerklärung der App",
+        "https://lmstudio.ai/app-privacy"
+      ],
+      [
+        "LM Studio: Lokale, entfernte und Cloud-Modelle unterscheiden",
+        "https://lmstudio.ai/docs/bionic/models"
+      ]
+    ]
+  },
+  {
+    "slug": "lm-studio-lokale-api",
+    "title": "LM Studio als lokale API: Chat Completions auf localhost nutzen",
+    "description": "Einen lokalen LM-Studio-Server starten, die Modell-ID ermitteln und OpenAI-kompatible Clients sicher mit localhost verbinden.",
+    "sections": [
+      [
+        "Welche API für welchen Client?",
+        [
+          "Für einen vorhandenen Client mit OpenAI-kompatibler Konfiguration ist der Einstieg die Basis-URL http://127.0.0.1:1234/v1. Dieser Pfad führt nicht zu OpenAI: 127.0.0.1 ist der eigene Rechner. LM Studio nimmt die Anfrage entgegen, formatiert sie für das gewählte lokale Modell und liefert eine Antwort im kompatiblen Format. Das bedeutet nicht, dass alle Funktionen jedes Cloud-SDKs verfügbar sind oder dass kleine lokale Modelle die gleiche Qualität liefern.",
+          "Unterscheide /v1/chat/completions für verbreitete Clients von LM Studios eigener REST-API unter /api/v1/. Die native API bietet unter anderem Modellverwaltung und einen eigenen Chat-Endpunkt mit anderen Feldern. Ein Client, der die vollständige Endpunkt-URL verlangt, erhält http://127.0.0.1:1234/v1/chat/completions. Ein Client, der /chat/completions selbst anhängt, bekommt nur die Basis-URL. Andernfalls entstehen leicht doppelte Pfade wie /v1/v1/chat/completions."
+        ]
+      ],
+      [
+        "Lokalen Server starten und das Modell ermitteln",
+        [
+          "Lade ein geeignetes Chatmodell herunter und wähle es in LM Studio aus. Starte den Server im Developer-Bereich und kontrolliere Port und angezeigte Adresse. Alternativ startest du ihn mit lms server start --bind 127.0.0.1 --port 1234. Der explizite Bind-Wert beschränkt den Test auf denselben Rechner; die Nutzung im Netzwerk ist dafür nicht nötig.",
+          "Im Terminal zeigt curl http://127.0.0.1:1234/v1/models die für den Server sichtbaren Modelle. In Windows PowerShell verwende bei Bedarf curl.exe statt curl. Nutze den Wert des Felds id als Modellkennung, nicht den ausgedachten Namen aus einer Anleitung. Mit aktiviertem Just-in-Time-Laden kann die Liste laut Dokumentation auch heruntergeladene, noch nicht in den Speicher geladene Modelle enthalten. Eine sichtbare ID ist daher noch kein Beleg dafür, dass ein erstes Laden erfolgreich sein wird."
+        ]
+      ],
+      [
+        "Erste Chat-Anfrage ohne echte Nutzerdaten",
+        [
+          "Dieses Beispiel ist für Bash oder eine ähnliche Shell geschrieben. Ersetze MODELL_ID mit einer ID aus der Liste und starte den Test auf demselben Rechner. Der Satz mit dem Wort „bereit“ ist absichtlich unkritisch. Ohne aktivierte Token-Pflicht lautet der Aufruf:",
+          "curl http://127.0.0.1:1234/v1/chat/completions -H 'Content-Type: application/json' --data '{\"model\":\"MODELL_ID\",\"messages\":[{\"role\":\"user\",\"content\":\"Antworte nur mit dem Wort bereit.\"}],\"temperature\":0.2,\"max_tokens\":40}'",
+          "Eine erfolgreiche Anfrage liefert ein JSON-Objekt. Bei einer normalen Textantwort findest du den Inhalt unter choices[0].message.content. Erwarte kein exakt vorgegebenes Wort bei jedem Modell. Manche Reasoning-Modelle benötigen mehr Token, bevor sie sichtbaren Inhalt ausgeben; für diesen Verbindungstest ist ein kleines Chatmodell ohne längere Denkphase meist geeigneter. Authentifizierung kannst du prüfen, indem du sie in den Servereinstellungen einschaltest, einen eigenen Token erzeugst und denselben Aufruf mit dem Header Authorization: Bearer und deinem Token wiederholst."
+        ]
+      ],
+      [
+        "Datensparsame Einstellungen für den ersten Einsatz",
+        [
+          "Für den Test auf einem einzelnen Rechner bleiben „Serve on Local Network“, CORS und die Freigabe externer MCP-Server aus. In der Standardkonfiguration verlangt der Server laut Anbieter keinen Token. Aktiviere bei länger laufenden Setups die Token-Pflicht und lagere den Token in der Client-Konfiguration als Geheimnis, nicht in HTML, Screenshots oder einem öffentlichen Repository. Ein SDK-Platzhalter wie lm-studio ist kein Zugangsschutz; er kann ohne Token-Pflicht nur ein Pflichtfeld des SDKs erfüllen.",
+          "Die Basis-URL ist ein Sicherheitscheck: Läuft der Client in einem Container, auf einem anderen Gerät oder als Cloud-Job, bezeichnet 127.0.0.1 nicht automatisch deinen Laptop. Prüfe im Client außerdem, ob irgendein Cloud-Fallback aktiv ist, und lasse ihn für einen Offline-Ablauf aus. Ein Netzwerk- oder Browser-Client ist ein eigener Einsatzfall, kein Grund, als Abkürzung alle Schnittstellen oder CORS freizugeben. Stoppe den Server nach dem Test, wenn du ihn nicht mehr brauchst."
+        ]
+      ],
+      [
+        "Vier Fehlerbilder getrennt prüfen",
+        [
+          "Verbindung abgelehnt: Prüfe zuerst, ob der Server läuft und der Port stimmt. Pfad nicht gefunden: Prüfe, ob du den kompatiblen Pfad /v1 statt des nativen Präfixes /api/v1 verwendest und ob der Client Pfadteile doppelt anhängt. Authentifizierungsfehler: Prüfe die Token-Pflicht und den Bearer-Header; benutze keinen persönlichen Cloud-API-Schlüssel für den lokalen Test.",
+          "Modell nicht verfügbar oder sehr langsame erste Antwort: Prüfe die tatsächliche Modell-ID, den verfügbaren Speicher und ob das Modell erst beim ersten Aufruf geladen wird. Teste danach dieselbe kurze Anfrage erneut. Erst wenn die Basiskette zuverlässig läuft, ergänze Streaming, parallele Anfragen oder strukturierte Ausgabe. Für eine Fehlersuche mit Serverprotokollen verwende synthetische Prompts, weil Eingaben dort sichtbar werden können."
+        ]
+      ],
+      [
+        "Vom Funktionstest zum belastbaren Mini-Workflow",
+        [
+          "Nutze für die erste Automatisierung einen kleinen, überprüfbaren Auftrag: Aus einem synthetischen Terminhinweis Datum und Raum herausziehen. Teste auch einen Hinweis ohne Raum. Die Anwendung muss mit fehlenden Feldern umgehen können, statt einen Wert zu erfinden oder still ein Cloud-Modell aufzurufen. Wenn das Ergebnis weiterverarbeitet wird, validiere es im eigenen Code und beanspruche keine semantische Korrektheit allein deshalb, weil die Ausgabe gültiges JSON ist.",
+          "Halte fest, welches Modell, welcher Port und welche Client-Version funktioniert haben. Setze für produktiven Code klare Zeitlimits, behandle einen Verbindungsfehler als Fehler und mache die Datenroute sichtbar. Gerade diese kleinen Entscheidungen machen eine lokale Integration reproduzierbar."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "LM Studio: Lokalen API-Server starten",
+        "https://lmstudio.ai/docs/developer/core/server"
+      ],
+      [
+        "LM Studio: CLI-Optionen für den Server",
+        "https://lmstudio.ai/docs/cli/serve/server-start"
+      ],
+      [
+        "LM Studio: OpenAI-kompatible API",
+        "https://lmstudio.ai/docs/developer/openai-compat"
+      ],
+      [
+        "LM Studio: Modellliste und Just-in-Time-Laden",
+        "https://lmstudio.ai/docs/developer/openai-compat/models"
+      ],
+      [
+        "LM Studio: Chat-Completions-Parameter",
+        "https://lmstudio.ai/docs/developer/openai-compat/chat-completions"
+      ],
+      [
+        "LM Studio: Native REST-API",
+        "https://lmstudio.ai/docs/developer/rest"
+      ],
+      [
+        "LM Studio: Token-Authentifizierung",
+        "https://lmstudio.ai/docs/developer/core/authentication"
+      ],
+      [
+        "LM Studio: Servereinstellungen für Netzwerk, CORS und MCP",
+        "https://lmstudio.ai/docs/developer/core/server/settings"
+      ]
+    ]
+  }
+]

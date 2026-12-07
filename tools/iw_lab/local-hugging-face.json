@@ -1,0 +1,516 @@
+[
+  {
+    "slug": "hugging-face",
+    "title": "Hugging Face für Einsteiger: Modelle finden, ausprobieren und lokal nutzen",
+    "description": "Hugging Face erklärt: Hub, Models, Datasets und Spaces auseinanderhalten und vom Suchergebnis zum passenden lokalen oder gehosteten Modell kommen.",
+    "sections": [
+      [
+        "Hugging Face ist nicht gleich ein Chatbot",
+        [
+          "Wer auf Hugging Face „ein Modell herunterladen“ möchte, landet zunächst auf dem Hub, einer Plattform für versionierte Modelle, Datensätze und Demos. Unter Models liegen Modellartefakte wie Gewichte und Konfigurationen; Datasets bündelt Daten; Spaces sind ausführbare Anwendungen. Die drei Bereiche können aufeinander verweisen, sind aber nicht austauschbar. Eine Space-Demo gibt dir einen ersten Eindruck. Sie ist weder der Download des Modells noch ein Beleg dafür, dass es auf deinem Rechner läuft.",
+          "Ein typisches Beispiel: Du willst deutschsprachige Sitzungsnotizen strukturieren. Statt wahllos nach „KI“ zu suchen, filterst du nach Textgenerierung, suchst ein für Anweisungen trainiertes Modell und prüfst in der Modellkarte, welche Sprachen und Eingaben der Herausgeber nennt. Eine veröffentlichte Demo testest du mit erfundenen Sitzungsnotizen. Erst wenn das Ergebnis samt Grenzen überzeugt, entscheidest du, ob du ein passendes Dateiformat lokal lädst oder eine API einbindest."
+        ]
+      ],
+      [
+        "Vom Modellnamen zur richtigen Datei",
+        [
+          "Die Adresse hat meist die Form Herausgeber/Repo. Das ist präziser als der Marketingname. Prüfe, ob das Repository vom Hersteller stammt oder ob jemand Gewichte konvertiert, quantisiert oder weitertrainiert hat. Öffne zuerst die Modellkarte und dann „Files and versions“. Bei derselben Familie können ein Basismodell, eine Instruct-Ausgabe und mehrere Konvertierungen nebeneinander liegen. Die Instruct-Ausgabe ist der sinnvollere Start für Arbeitsanweisungen; das Basismodell ist nicht automatisch ein Chat-Assistent.",
+          "Die Dateien entscheiden, was du praktisch verwenden kannst: Transformers lädt ein unterstütztes Repository zusammen mit Tokenizer und Konfiguration; ein lokaler Runner wie llama.cpp kann passende GGUF-Artefakte nutzen. Prüfe bei Ollama oder LM Studio die tatsächlich unterstützte Architektur und den Importweg. Eine Dateiendung verrät nicht, ob dein Rechner genügend Speicher hat oder ob exakt diese Variante zu deiner Laufzeit passt."
+        ]
+      ],
+      [
+        "Drei Wege zum ersten Test",
+        [
+          "Spaces eignen sich für einen schnellen Eindruck ohne eigene Installation. Die Demo läuft bei ihrem Betreiber und kann wiederum externe Dienste ansprechen. Nutze nur öffentliche oder synthetische Eingaben. Wenn du später eine Integration mit wiederholbaren Anfragen brauchst, vergleiche gehostete Inference Providers. Das spart lokale Hardware, führt aber Datenübertragung und zusätzliche Kostenfragen ein.",
+          "Für dauerhaftes Offline-Arbeiten lädst du die benötigten Dateien vorab und testest anschließend mit getrennter Internetverbindung. Lokal bedeutet nicht automatisch privat: Entscheidend ist, ob der gewählte Runner und die Oberfläche ohne externe API auskommen. Die drei Wege testen unterschiedliche Dinge: Ein Space zeigt eine Benutzeroberfläche, ein API-Test misst einen gehosteten Dienst, ein lokaler Test misst deine Hardware und deinen konkreten Build."
+        ]
+      ],
+      [
+        "Das Ergebnis so festhalten, dass es später noch stimmt",
+        [
+          "Notiere bei der Auswahl vier Dinge: Repository und Revision, Lizenzquelle, Laufzeit samt Version und drei typische Aufgaben mit erwarteten Ergebnissen. Vergleiche Modelle an denselben Aufgaben statt nach Likes. Gerade bei Deutsch helfen Beispiele mit Zahlen, negierten Aussagen und langen zusammengesetzten Wörtern. Wenn das Modell später etwa ein „nicht freigegeben“ zu „freigegeben“ verdreht, war ein flüssiger Stil anfangs kein Gütekriterium.",
+          "Als Nächstes lohnt sich je nach Ziel der Deep Dive zu Modellkarten, GGUF, Offline-Downloads, Datasets, Spaces, Transformers, Nutzungsrechten, Inference-Kosten oder Modelltests. Anfänger müssen nicht erst alle Werkzeuge installieren: Die Entscheidung über Aufgabe, Dateiformat und Betriebsart kommt zuerst."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Dokumentation des Hubs",
+        "https://huggingface.co/docs/hub/index"
+      ],
+      [
+        "Hugging Face: Modellkarten",
+        "https://huggingface.co/docs/hub/model-cards"
+      ],
+      [
+        "Hugging Face: Spaces",
+        "https://huggingface.co/docs/hub/spaces-overview"
+      ],
+      [
+        "Hugging Face: Inference Providers",
+        "https://huggingface.co/docs/inference-providers/en/index"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-model-cards",
+    "title": "Hugging Face Model Cards lesen: Vom Download zur belastbaren Modellwahl",
+    "description": "So prüfst du Herausgeber, Modellvarianten, Modellkarte, Benchmarks, Dateien und Revisionen eines Hugging-Face-Repositories vor dem Download.",
+    "sections": [
+      [
+        "Die Modellkarte beantwortet nicht automatisch jede Frage",
+        [
+          "Eine Model Card ist die README des Modell-Repositories. Sie kann Einsatzzweck, Trainingsinformationen, Evaluierung und bekannte Grenzen dokumentieren. Im Kopf der README lassen sich außerdem Metadaten wie Sprache, Lizenz oder Aufgabenart hinterlegen. Solche Angaben verbessern die Auffindbarkeit, sind aber Behauptungen des Herausgebers; eine vollständig wirkende Karte ist keine unabhängige Prüfung. Wenn die Karte keine belastbare Aussage zur deutschen Sprache enthält, behandle Deutsch als offen und prüfe es selbst.",
+          "Beginne mit drei Fragen: Wer veröffentlicht das Repo? Welches Basismodell steckt darunter? Für welche Nutzung ist gerade diese Variante dokumentiert? Beim Wechsel von einem offiziellen Repo zu einem Community-Upload ändert sich diese Antwort. Ein gut gepflegter Konverter kann nützlich sein, übernimmt aber nicht automatisch die Rolle des ursprünglichen Herstellers."
+        ]
+      ],
+      [
+        "Base, Instruct, Adapter und quantisierte Varianten trennen",
+        [
+          "Ein Base-Modell setzt typischerweise Text fort; eine Instruct-Version wurde für Anweisungen und häufig auch für Nachrichtenrollen angepasst. Ein Adapter kann gegenüber dem Basismodell nur einen Teil der Parameter ergänzen oder verändern; er ist nicht zwingend eigenständig lauffähig. Eine Quantisierung verringert die Darstellung der Gewichte zur effizienteren Nutzung. Sie ist nicht dasselbe wie weiteres Training und kann die Qualität je nach Aufgabe unterschiedlich beeinflussen.",
+          "Beispiel: Repo A enthält ein Instruct-Modell des Entwicklers, Repo B bietet ein GGUF auf Basis von A an, Repo C enthält einen Adapter für das Basismodell. Ein Chat-Prototyp mit lokalem Runner kann mit B beginnen, wenn die Konvertierung nachvollziehbar ist und der Runner die Architektur versteht. Für einen eigenen Python-Workflow passt möglicherweise A. C ist erst sinnvoll, wenn du weißt, zu welcher Basis und Version der Adapter gehört."
+        ]
+      ],
+      [
+        "Benchmarks mit den eigenen Aufgaben abgleichen",
+        [
+          "Bei einer Benchmark-Zahl brauchst du Testname, Variante, Einstellungen und einen möglichst gleichen Bewertungsweg. Ein hoher Mittelwert kann Schwächen in langen deutschen Anweisungen verschleiern. Frag bei einer Tabelle: Wurde die gleiche Modellversion getestet? War das Kontextfenster vergleichbar? Stammen die Werte aus derselben Auswertung? Wenn solche Angaben fehlen, taugen die Werte als Hinweis, aber nicht als Entscheidungsgrundlage.",
+          "Für ein Team, das kurze Quellen zusammenfasst, sind drei manuell prüfbare Fälle nützlicher als eine zusätzliche Nachkommastelle im Ranking: korrekte Namen und Zahlen, keine erfundenen Zusammenhänge und sichtbarer Umgang mit fehlenden Angaben. Gib beiden Kandidaten die gleichen Texte und beurteile Fakten separat von Ton und Stil."
+        ]
+      ],
+      [
+        "Die Dateiübersicht ist der zweite Pflichtstopp",
+        [
+          "Prüfe unter „Files and versions“, ob Gewichte, Konfiguration, Tokenizer und gegebenenfalls Chat-Template zusammenpassen. Vermeide es, unbekannten Python-Code aus einem Modell-Repository ungeprüft auszuführen. Ein unterstütztes Standardmodell, dessen Gewichte in einem von der Laufzeit unterstützten SafeTensors-Format vorliegen, ist ein guter Ausgangspunkt. SafeTensors schützt dabei nicht vor jeder Gefahr im restlichen Workflow; getrennt zu prüfen sind etwa Abhängigkeiten, Code und Eingabedaten.",
+          "Für ein reproduzierbares Ergebnis halte nicht nur den Repo-Namen fest. Notiere auch die Commit-Revision und die konkrete Datei, besonders bei einem konvertierten Modell. Richte eine eigene kurze Freigabenotiz ein: Quelle und Revision, Dateityp, Lizenzfundstelle, Hardware und Prüfergebnis. Wo die Dokumentation schweigt, schreibe „nicht verifiziert“ statt „unbedenklich“."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Model Cards",
+        "https://huggingface.co/docs/hub/model-cards"
+      ],
+      [
+        "Hugging Face: Dateien und Revisionen laden",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ],
+      [
+        "Hugging Face: Sicherheitsaspekte bei Pickle",
+        "https://huggingface.co/docs/hub/security-pickle"
+      ],
+      [
+        "Hugging Face: Lizenzen in Repository-Metadaten",
+        "https://huggingface.co/docs/hub/repositories-licenses"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-datasets",
+    "title": "Hugging Face Datasets: Daten prüfen, streamen und sinnvoll einsetzen",
+    "description": "Ein Praxisleitfaden für Hugging Face Datasets: Dataset Cards prüfen, Splits und Streaming verstehen und einen nachvollziehbaren Testdatensatz aufbauen.",
+    "sections": [
+      [
+        "Ein öffentlicher Datensatz ist noch kein guter Test",
+        [
+          "Im Dataset-Bereich des Hubs findest du Datensätze für Texte, Bilder, Audio und andere Aufgaben. Eine Dataset Card beschreibt idealerweise Herkunft, Aufbau, vorgesehene Nutzung und Grenzen. Sie hilft beim Einstieg, ist aber keine Gewähr dafür, dass jede einzelne Zeile zum Zweck oder zur Lizenz passt. Schau besonders bei mehrfach gesammelten Daten nach der ursprünglichen Quelle, nicht nur nach dem letzten Upload.",
+          "Wenn du ein Modell für deutschsprachige Kundenanfragen testen willst, frage zuerst: Deckt der Datensatz echte Anliegen, Rechtschreibvarianten und unklare Anweisungen ab? Ein sauberer englischer FAQ-Datensatz hilft bei der Installation, kann aber die Qualität für deinen Fall kaum einschätzen. Baue einen kleinen, synthetischen Test daneben, um genau die Fehler abzudecken, die dich im Einsatz etwas kosten würden."
+        ]
+      ],
+      [
+        "Split, Subset und Revision richtig unterscheiden",
+        [
+          "Ein Repository kann mehrere Konfigurationen oder Teilmengen enthalten, etwa verschiedene Sprachen. Darin können Splits wie train, validation und test liegen. Eine Trainingsdatei als Test zu verwenden ist nicht dasselbe wie einen getrennten Split auszuwerten. Halte vollständige Dataset-ID, Konfiguration, Split und Revision fest. Wenn du Daten zwischen Zitaten, Varianten oder Sprachen prüfst, erkennst du so später, ob ein anderes Ergebnis vom Modell oder von einer anderen Auswahl stammt.",
+          "Für einen ersten Blick kannst du, sofern der Hub eine Vorschau für das Dataset anbietet, die Felder und Werte im Viewer prüfen. Notiere, welches Feld die Eingabe, welches die Referenz und welches nur Metadaten sind. Bei einem Relevanztest kann eine IDs-Spalte beispielsweise wichtig sein, um Varianten desselben Dokuments nicht irrtümlich auf Training und Test aufzuteilen."
+        ]
+      ],
+      [
+        "Wann Streaming den ganzen Download ersetzt",
+        [
+          "Die Datasets-Bibliothek kennt beim Laden von unterstützten Datensätzen einen Streaming-Modus. Er liefert Daten beim Durchlaufen, statt das gesamte Paket vor dem ersten Zugriff herunterzuladen. Das passt für große Datenmengen, solange dein Workflow sequenziellen Zugriff zulässt. Ein IterableDataset verhält sich nicht wie ein vollständig geladenes Dataset: Du solltest nicht voraussetzen, dass du beliebige Zeilen per Index sofort abrufen kannst.",
+          "Streaming ist kein Offline-Modus. Wenn du später ohne Internet reproduzierbar auswerten willst, plane eine lokal bereitgestellte Teilmenge oder einen vollständigen Download ein. Beim Stichprobenziehen ist ein Startsegment einer sortierten Quelle außerdem nicht automatisch repräsentativ. Halte Auswahlregeln fest und prüfe zum Beispiel, ob die Ergebnisse nur ein Thema, eine Quelle oder eine Zeitspanne abdecken."
+        ]
+      ],
+      [
+        "Eine brauchbare Datenprüfung in vier Schritten",
+        [
+          "Erstens: Nutzerziel und Datenbedarf festlegen. Zweitens: Herkunft, Recht zur Verwendung und mögliche personenbezogene Daten prüfen. Drittens: Doppelte und fehlerhafte Zeilen erkennen, aber jede Änderung als eigene Version dokumentieren. Viertens: Prüfen, ob der Testsplit wirklich unabhängig ist. Bei Supporttexten können dieselben FAQ-Antworten in vielen leicht veränderten Formulierungen vorkommen; ein exakter Textvergleich allein entdeckt diese Nähe nicht.",
+          "Das gewünschte Ergebnis ist kein großer Datensatz um seiner selbst willen, sondern ein nachvollziehbarer Test. Beim Export für Kolleginnen und Kollegen sollten sie dieselben IDs, Referenzen, Auswahlregeln und Lizenzen wiederfinden. Ist eine Freigabe offen, lass die betroffenen Daten aus dem Einsatz, statt die Unsicherheit zu übergehen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Dataset Cards",
+        "https://huggingface.co/docs/hub/datasets-cards"
+      ],
+      [
+        "Hugging Face: Dataset und IterableDataset",
+        "https://huggingface.co/docs/datasets/about_mapstyle_vs_iterable"
+      ],
+      [
+        "Hugging Face: Dateien und Revisionen herunterladen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-spaces",
+    "title": "Hugging Face Spaces: KI-Demos ausprobieren und selbst veröffentlichen",
+    "description": "Hugging Face Spaces erklärt: Demos prüfen, Gradio, Docker und statische Apps einordnen und Secrets, Kosten und Betriebsgrenzen richtig behandeln.",
+    "sections": [
+      [
+        "Ein Space zeigt eine App, nicht zwingend das Modell dahinter",
+        [
+          "Ein Space ist eine gehostete Anwendung im Hugging Face Hub. Eine Demo kann ein Modell im selben Prozess laden, einen Dienst über eine API ansprechen oder sogar einen mehrstufigen Workflow kombinieren. Die Benutzeroberfläche allein verrät das nicht. Deshalb kann die gleiche Modellfamilie in zwei Spaces unterschiedlich antworten: Der Betreiber kann andere Vorlagen, Sampling-Einstellungen, Vorverarbeitung oder Begrenzungen verwenden.",
+          "Für ein erstes Gefühl probiere eine öffentliche Demo mit erfundenen Daten aus und lies die README. Wenn der Source-Code öffentlich ist, prüfe, ob die App Aufrufe an fremde Dienste schickt und wie Eingaben behandelt werden. Auch wenn der Code nichts Offensichtliches speichert, ist eine frei zugängliche Demo nicht der richtige Ort für interne Dokumente, Kundendaten oder API-Schlüssel."
+        ]
+      ],
+      [
+        "Gradio, Docker oder statische Oberfläche?",
+        [
+          "Für einen kleinen Python-Prototyp ist Gradio naheliegend: Formulare, Buttons und Ergebnisfelder entstehen mit wenig Oberfläche. Docker gibt dir mehr Kontrolle über Abhängigkeiten, Runtime und eigene Webserver, erfordert aber Pflege für Build und Start. Ein statischer Space eignet sich für HTML, CSS und Browser-JavaScript; ohne zusätzlichen Backend-Dienst kann er keine serverseitigen Schlüssel sicher verwahren.",
+          "Ein guter erster Space kann bewusst ohne Modell starten: Zeige eine Eingabe aus frei verfügbaren Beispieltexten, die erwartete Ausgabe und die Grenzen der Funktion. Erst im zweiten Schritt bindest du das konkrete Modell ein, legst sinnvolle Größenlimits fest und misst, ob die gewünschte Demo auf der vorgesehenen CPU oder GPU zuverlässig antwortet. Eine überdimensionierte Instanz ersetzt nicht die Prüfung, ob eine kleinere Variante für die Demo reicht."
+        ]
+      ],
+      [
+        "Sichtbarkeit, Variablen und Zugang",
+        [
+          "Unterscheide öffentliche Einstellungen und Zugangsdaten. Konfigurationswerte wie ein Modellname können reguläre Variablen sein. Ein Token oder API-Key gehört in die dafür vorgesehene Secret-Verwaltung und auf die Serverseite, niemals in Git, in ein Fehlerprotokoll oder in JavaScript, das zum Browser ausgeliefert wird. Gib einem Token nur den Zugriff, den die App wirklich braucht, und widerrufe versehentlich geteilte Schlüssel beim Anbieter.",
+          "Prüfe außerdem vor dem Teilen, wer den Space nutzen und wer seinen Code sehen kann. Verlass dich nicht allein darauf, dass du einen Link nicht bekannt machst. Wenn du personenbezogene oder vertrauliche Eingaben planst, kläre die Datenverarbeitung und die tatsächlich beteiligten Dienste separat; ein Sichtbarkeitsschalter ersetzt diese Prüfung nicht."
+        ]
+      ],
+      [
+        "Wann eine Demo kein Produktionssystem ist",
+        [
+          "Kosten und Verfügbarkeit hängen unter anderem von Hardware, Laufzeit und jeweiligem Space-Setup ab. Manche Spaces können nach Inaktivität schlafen; dann wartet der erste Besucher auf den Neustart. Temporärer Speicher darf nicht ungeprüft als dauerhaft behandelt werden. Ein Fehler im Build, eine lange Downloadphase oder ein überforderter Worker sehen für den Nutzer ähnlich aus, erfordern aber ganz unterschiedliche Lösungen.",
+          "Für eine Redaktion oder ein internes Team ist der sinnvollste Start eine kleine Demo mit festen Beispielen. Prüfe Startzeit, Fehlermeldung und Datenschutztext, bevor du den Link weitergibst. Wenn der Dienst verlässlich unter Last verfügbar sein muss oder Abrechnungsrisiken hat, deklariere ihn nicht einfach als Demo mit mehr Hardware: Plane Zugang, Rate-Limits, Observability und ein Ausfallverhalten bewusst."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Spaces im Überblick",
+        "https://huggingface.co/docs/hub/spaces-overview"
+      ],
+      [
+        "Hugging Face: Variablen und Secrets",
+        "https://huggingface.co/docs/hub/spaces-overview#managing-secrets-and-environment-variables"
+      ],
+      [
+        "Hugging Face: Docker Spaces",
+        "https://huggingface.co/docs/hub/spaces-sdks-docker"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-gguf",
+    "title": "GGUF auf Hugging Face: Quantisierung und Dateiauswahl für lokale KI",
+    "description": "Welche GGUF-Datei passt zu RAM, VRAM und Aufgabe? So liest du Varianten wie Q4_K_M ein und prüfst den lokalen Betrieb mit kompatiblen Laufzeiten.",
+    "sections": [
+      [
+        "GGUF ist das Paketformat, nicht das Modell",
+        [
+          "GGUF verpackt Gewichte und Metadaten in einem Format, das unter anderem llama.cpp verwendet. Ein Repo mit GGUF-Dateien kann mehrere Konvertierungen desselben Modells sammeln. Die kleinere Datei ist deshalb nicht automatisch ein anderes trainiertes Modell. Häufig ist sie dieselbe Modellversion mit anders repräsentierten Gewichten. Das spart Speicher, kann je nach Aufgabe aber messbar an Leistung kosten.",
+          "Beim Einstieg genügt es, drei Ebenen auseinanderzuhalten: ursprüngliche Modellversion, konkretes GGUF-Artefakt und Runtime-Version. Wenn eine Variante falsch antwortet, kann die Quantisierung eine Rolle spielen. Ebenso gut kann das Chat-Template fehlen oder die lokale Software die Architektur nur unvollständig unterstützen. Das Ergebnis lässt sich nur sinnvoll vergleichen, wenn diese Ebenen dokumentiert sind."
+        ]
+      ],
+      [
+        "Was Q4_K_M, Q5_K_M und Q8 für die Auswahl bedeuten",
+        [
+          "Bezeichnungen wie Q4_K_M oder Q5_K_M stehen für Quantisierungsvarianten, nicht für eine garantierte Qualität oder eine einfache Anzahl von Bits für jeden einzelnen Modellparameter. Ein kleineres Artefakt eignet sich oft als erster Kandidat, wenn der Arbeitsspeicher knapp ist. Eine größere Quantisierung kann näher an der ursprünglichen Ausgabe liegen. Ob sie sich lohnt, zeigen konkrete Aufgaben besser als der Dateiname.",
+          "Praxisbeispiel: Nimm ein Instruct-Modell derselben Revision und vergleiche zwei unterstützte Größen mit identischen deutschen Prompts. Lass es Zahlen aus einem kurzen Text übernehmen, ein schlichtes JSON-Objekt erzeugen und eine mehrdeutige Fragenstellung erkennen. Miss außerdem Antwortzeit und prüfe, ob die Maschine beim Wechsel in andere Anwendungen noch flüssig bleibt. Damit wird aus „läuft“ ein belastbarer Vergleich."
+        ]
+      ],
+      [
+        "Warum eine 5-GB-Datei nicht nur 5 GB Arbeitsspeicher braucht",
+        [
+          "Die Dateigröße hilft, den Download einzuschätzen; sie ist keine zuverlässige Obergrenze für den Speicher im Betrieb. Kontext, Zwischenspeicher für Aufmerksamkeit, parallele Anfragen, Laufzeit und Umgebung können den Bedarf erhöhen. CPU- und GPU-Speicher sind dabei nicht beliebig austauschbar. Je nach Runner und Gerät können Modellteile auf der GPU liegen, während andere auf der CPU verbleiben, was die Geschwindigkeit verändert.",
+          "Statt ein größeres Modell sofort mit maximalem Kontext zu testen, beginne mit kurzen Eingaben und einem moderaten Kontextlimit. Erhöhe es schrittweise und beobachte den realen Speicherverbrauch. Stellst du fest, dass während der Ausgabe massiv ausgelagert wird, hilft der Wechsel auf ein kleineres Modell oft mehr als ein weiteres Nachjustieren am Prompt."
+        ]
+      ],
+      [
+        "Sicher herunterladen und den richtigen Runner verwenden",
+        [
+          "Suche nach dem Herausgeber der Konvertierung, dem passenden Basismodell und der angegebenen Lizenz. Wenn es modellabhängige Begleitdateien oder spezielle Anforderungen gibt, prüfe sie mit der jeweiligen Runtime-Dokumentation. Ein reines Textmodell übernimmt keine Bildaufgaben, nur weil die Anwendungsoberfläche einen Upload-Knopf zeigt. Ebenso lässt sich nicht jedes GGUF-Artefakt in jedem lokalen Runner gleich importieren.",
+          "Notiere vor dem produktiven Einsatz Repo, Commit und Dateiname zusammen mit Runtime-Version, Kontextlimit und Messergebnissen. Schöne Antworten aus einer Online-Demo belegen weder, dass dieselbe Variante lokal läuft, noch dass du die Lizenz zum Verteilen eines eigenen Pakets hast."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: GGUF-Format und Varianten",
+        "https://huggingface.co/docs/hub/gguf"
+      ],
+      [
+        "Hugging Face: GGUF mit llama.cpp verwenden",
+        "https://huggingface.co/docs/hub/gguf-llamacpp"
+      ],
+      [
+        "Hugging Face: Offline-Dateien und Revisionen",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ],
+      [
+        "Hugging Face: Überblick zur Inferenzoptimierung",
+        "https://huggingface.co/docs/transformers/main/optimization_overview"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-transformers",
+    "title": "Hugging Face Transformers: Modelle in Python lokal und reproduzierbar ausführen",
+    "description": "Transformers für den Einstieg: Modellklasse, Tokenizer, Chat-Template und lokale Dateien zusammensetzen, ohne Hardwareaufwand oder Offline-Modus zu unterschätzen.",
+    "sections": [
+      [
+        "Transformers oder ein einfacher lokaler Runner?",
+        [
+          "Hugging Face Transformers ist eine Python-Bibliothek, nicht die Modellplattform selbst. Mit ihr kannst du unterstützte Modelle laden und per Code ausführen. Für einen reinen Chat-Test ist ein grafischer lokaler Runner häufig schneller eingerichtet. Transformers lohnt sich, wenn du mehrere Texte im selben Workflow verarbeiten, Ergebnisse automatisiert prüfen oder bewusst Eingaben und Modellparameter kontrollieren willst.",
+          "Installiere Pakete in einer eigenen Python-Umgebung und befolge die aktuelle Installationsanleitung für die konkret eingesetzte Plattform. Dass Python startet, sagt noch nichts darüber aus, welcher Rechentreiber verfügbar ist oder ob Modell und Bibliotheksversion zusammenpassen. Für die erste erfolgreiche Ausführung ist ein kleines, dokumentiertes Modell meist die bessere Wahl als die größte Variante deiner Wunschfamilie."
+        ]
+      ],
+      [
+        "Pipeline, Modell und Tokenizer auseinanderhalten",
+        [
+          "Eine Pipeline setzt mehrere Schritte für einen Aufgabentyp zusammen, etwa Texteingabe, Tokenisierung, Modellausführung und Ausgabe. Das ist bequem für einen Prototyp. Wer genauer steuern will, lädt Modell und Tokenizer passend zur Architektur getrennt. Nimm sie möglichst aus derselben Modellrevision; ein anderes Vokabular oder inkompatible Special Tokens können die Ausgabe verändern, auch wenn Modell und Python-Skript technisch ohne Fehler starten.",
+          "Bei Chatmodellen übersetzt ein Chat-Template die Rollen wie system, user und assistant in das erwartete Eingabeformat. Die Template-Dokumentation empfiehlt, sich an das für das Modell passende Format zu halten. Frag bei plötzlich schlechten Resultaten daher nicht nur, ob der Prompt gut ist: Prüfe zuerst, ob du das Chat-Template und die richtigen Optionen für die Ausgabe des nächsten Turns verwendest."
+        ]
+      ],
+      [
+        "Was du für einen wiederholbaren Lauf festhältst",
+        [
+          "Notiere Repo und Commit, Python- und Bibliotheksversionen, Gerät, Datenformat der Gewichte, Ausgabebudget und Decoding-Einstellungen. Setze für einen ersten Vergleich ein explizites Ausgabelimit und dieselbe Vorlage. Eine feste Zufallsinitialisierung allein garantiert keine bitgenauen Ergebnisse über Hardware, Bibliotheken oder verschiedene Modellrevisionen hinweg.",
+          "Ein Minimaltest kann drei harmlose Eingaben nutzen: einen erklärenden Satz, eine Liste mit Zahlen und eine Frage mit fehlender Information. Prüfe getrennt, ob die Methode technisch läuft, ob die Antwort am Prompt bleibt und ob Fehler wie eine fehlende Datei ordentlich abgefangen werden. Wer nur das erste schöne Ergebnis in einen Screenshot packt, testet weder Qualität noch Integration."
+        ]
+      ],
+      [
+        "Eigene Hardware, Offline-Betrieb und fremder Code",
+        [
+          "Ein lokaler Workflow kann vorhandene Dateien verwenden. Lade dafür alle benötigten Artefakte vorab und prüfe die Ausführung in einer getrennten, netzlosen Phase. Beim Übergang in eine Umgebung ohne Netz fallen fehlende Tokenizer-Dateien, Lizenzen und Paketabhängigkeiten eher auf als im normalen Onlinebetrieb.",
+          "Manche Modell-Repositories setzen benutzerdefinierten Code voraus. Aktiviere die Ausführung von fremdem Repo-Code nicht reflexartig, sondern prüfe Herkunft, Revision und Code oder wähle ein standardmäßig unterstütztes Modell. Verfügbarkeit ist kein Vertrauen. Gibt es keine passende Standardalternative, isoliere ein solches Projekt technisch; vertrauliche Daten und unnötige Berechtigungen gehören nicht in die Versuchsumgebung."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Transformers installieren und offline nutzen",
+        "https://huggingface.co/docs/transformers/main/en/installation"
+      ],
+      [
+        "Hugging Face: Chat Templates",
+        "https://huggingface.co/docs/transformers/main/chat_templating"
+      ],
+      [
+        "Hugging Face: Revisionen laden",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ],
+      [
+        "Hugging Face: Inferenzoptimierung",
+        "https://huggingface.co/docs/transformers/main/optimization_overview"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-offline",
+    "title": "Hugging-Face-Modelle herunterladen und offline nutzen: Dateien, Cache, Revisionen",
+    "description": "Vom Hub zum Offline-Test: Einzeldatei oder Repository laden, Revision festhalten und lokale Modelle ohne versteckte Nachladeversuche prüfen.",
+    "sections": [
+      [
+        "Einzelne Datei oder genau definierter Snapshot?",
+        [
+          "Beginne mit deiner Laufzeit. Ein kompatibler lokaler Runner braucht möglicherweise nur eine bestimmte GGUF-Datei für ein Textmodell. Ein Workflow in Transformers benötigt häufig mehrere zusammengehörende Artefakte wie Gewichte, Konfiguration und Tokenizer. Für eine Einzeldatei dokumentiert huggingface_hub die Funktion hf_hub_download; für einen vollständigen oder gefilterten Repository-Stand gibt es snapshot_download. Der Download aller Quantisierungen eines Repos ist selten nötig.",
+          "Für den Transfer auf einen zweiten Rechner ist ein klar bezeichneter, vorab geprüfter Ordner oft praktischer als ein zufällig gewachsener Cache. Er enthält die erwarteten Dateien und eine kurze Notiz: Quelle, Revision, Runtime-Version und die zur Nutzung passende Lizenz. Den eigentlichen Test führst du anhand dieses Ordners durch, nicht anhand eines Modellnamens, der beim nächsten Start aus dem Netz ergänzt werden könnte."
+        ]
+      ],
+      [
+        "Revision und Cache bewusst nutzen",
+        [
+          "Hub-Repositories haben eine Versionshistorie. Ein Branch kann auf neuere Dateien zeigen; zur Wiederholung eines bekannten Builds ist eine Commit-Revision stabiler. Halte den Commit bereits beim Download fest. Bei einem Vergleich von zwei Quantisierungen derselben Familie lohnt sich zusätzlich der Dateiname, damit ein kleinerer Download nicht später mit einem anderen Artefakt verwechselt wird.",
+          "Der Hugging-Face-Cache kann Dateien zwischen Aufrufen wiederverwenden. Sein genauer Standort lässt sich über dokumentierte Umgebungsvariablen beeinflussen. Plane auf einer kleinen SSD nicht nur die Dateigröße der Zielvariante ein, sondern auch bereits geladene Versionen, und prüfe vor dem Aufräumen, ob andere lokale Projekte denselben Cache nutzen. Eine Kopie in einem getrennten Ordner kann den Transfer vereinfachen, braucht aber gegebenenfalls zusätzlichen Speicher."
+        ]
+      ],
+      [
+        "Offline ist eine eigene Testphase",
+        [
+          "Der schnelle Weg: Installiere Abhängigkeiten und lade die festgelegten Modelle ins Staging. Starte dann die Anwendung mit dem lokalen Modellpfad und einem Testprompt, während der Zielrechner tatsächlich keine Internetverbindung hat. Verwende keine vertraulichen Daten, solange irgendein Fallback auf einen Cloud-Dienst denkbar ist. Prüfe bei einer RAG-Anwendung auch Embeddings, Indizierung und Dokumentkonvertierung: Eine lokale Chat-Antwort beweist noch nicht, dass die ganze Kette lokal läuft.",
+          "Bei kompatiblen Hugging-Face-Clients verhindert HF_HUB_OFFLINE laut Dokumentation Netzwerkaufrufe der Hub-Bibliothek; vorhandene Dateien müssen dann lokal verfügbar sein. Für viele Ladefunktionen in Transformers gibt es außerdem local_files_only. Beides ersetzt keinen Netzwerktest eines Gesamtprogramms. Eine Erweiterung oder ein eigener Prozess kann unabhängig davon versuchen, einen anderen Anbieter zu kontaktieren."
+        ]
+      ],
+      [
+        "Was tun, wenn der isolierte Start scheitert?",
+        [
+          "Unterscheide fehlende Dateien von inkompatiblen Dateien. Fehlt etwa der Tokenizer, überprüfe die Dateiliste und die gewählte Filterung. Scheitert der Lauf mit einer Architektur- oder Versionsmeldung, teste mit einem von der Runtime ausdrücklich unterstützten Modell und prüfe die Mindestversion. Bei gated Modellen erfolgt die reguläre Freigabe und Authentifizierung in der Downloadphase, nicht durch einen Umweg im Offline-Betrieb.",
+          "Für den späteren Betrieb reicht ein einmaliger Erfolg nicht ganz. Wiederhole einen sauberen Neustart ohne Netz und ohne den ursprünglichen persönlichen Cache. Stimmen Dateien, Revision und Prompt-Ergebnisse, eignet sich der Ordner als Grundlage für eine dokumentierte lokale Installation."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Download einzelner Dateien und Snapshots",
+        "https://huggingface.co/docs/huggingface_hub/guides/download"
+      ],
+      [
+        "Hugging Face: Cache und HF_HUB_OFFLINE",
+        "https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables"
+      ],
+      [
+        "Hugging Face: Transformers offline",
+        "https://huggingface.co/docs/transformers/main/en/installation"
+      ],
+      [
+        "Hugging Face: Gated Models",
+        "https://huggingface.co/docs/hub/models-gated"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-lizenzen",
+    "title": "Hugging Face: Modelllizenzen, kommerzielle Nutzung und gated Modelle prüfen",
+    "description": "Was bedeutet öffentlich, gated oder Open Weights? Eine Prüfliste für Modellgewichte, Code und Datensätze, wenn du ein Modell einsetzen oder weitergeben willst.",
+    "sections": [
+      [
+        "Downloadbar ist nicht dasselbe wie frei verwendbar",
+        [
+          "Ein sichtbares Repository beantwortet die Frage, ob du dessen Seite öffnen kannst. Es sagt nicht zuverlässig, welche Nutzungsrechte du an den Dateien hast. Ein Lizenzlabel erleichtert Suche und Einordnung. Maßgeblich für eine Nutzung sind die tatsächlich auf deine Variante anwendbaren Texte und Bedingungen. Ist eine Auskunft widersprüchlich oder fehlt eine Lizenz, solltest du nicht davon ausgehen, dass eine Weitergabe oder kommerzielle Verwendung zulässig ist.",
+          "Auch „Open Weights“ ist keine konkrete Lizenz. Die Gewichte können veröffentlicht sein und dennoch Bedingungen zur Verteilung, zum Einsatz oder zur Namensnennung haben. Umgekehrt bedeutet eine frei lizenzierte Bibliothek nicht, dass alle damit geladenen Modelle unter derselben Lizenz stehen. Halte fest, ob du nur intern testest, ein Produkt damit betreibst oder das Modell an Dritte auslieferst. Das sind unterschiedliche Szenarien."
+        ]
+      ],
+      [
+        "Die vier richtigen Stellen für deine Prüfung",
+        [
+          "Prüfe erstens das konkrete Repository und die zugehörigen Lizenzdateien, zweitens das vom Uploader genannte Basismodell, drittens getrennte Lizenzen für Code und Daten und viertens besondere Bedingungen des genutzten Hosting-Dienstes. Ein zusätzlicher Vertrag oder eine Acceptable-Use-Regel kann neben der Lizenz stehen. Bei einem Community-Umbau oder GGUF-Upload solltest du klären, wie die Variante vom Ursprungsmodell abgeleitet ist und welche Rechte beziehungsweise Pflichten weiter gelten.",
+          "Eine gute Freigabenotiz enthält die Repo-ID samt Commit, Link zur maßgeblichen Lizenz, konkrete beabsichtigte Nutzung und offene Fragen. Falls ein Produkt Daten oder Modellpakete an Kunden ausliefert, dokumentiere auch etwaige Hinweise und Lizenztexte, die mitgegeben werden müssen. Diese Prüfliste ersetzt keine Rechtsberatung, hilft aber, die richtigen Fundstellen und Entscheidungen festzuhalten."
+        ]
+      ],
+      [
+        "Was gated bedeutet und wie der Zugriff zustande kommt",
+        [
+          "Ein gated Modell erfordert eine Zugriffsanfrage. Je nach Konfiguration ist die Freigabe automatisch oder wird manuell erteilt. Der Herausgeber kann weitere Angaben abfragen. Die Hub-Dokumentation erklärt, dass unter anderem Benutzername und E-Mail-Adresse beim Anfragen weitergegeben werden können; prüfe, welche Details der konkrete Dialog nennt.",
+          "Fordere den Zugriff über die Modellseite nach den dort genannten Bedingungen an. Verwende anschließend bei einem unterstützten Download einen Token für ein Konto, dessen Zugriff tatsächlich genehmigt ist. Bewahre ihn getrennt von Quellcode, Screenshots und Modellen auf. Ein fehlgeschlagener Download kann mit fehlender Autorisierung, ausstehender Freigabe oder fehlenden Token-Rechten zusammenhängen. Die Lösung liegt in der regulären Zugriffsprüfung, nicht darin, die Sperre zu umgehen."
+        ]
+      ],
+      [
+        "Zwei Beispiele aus dem Alltag",
+        [
+          "Du nutzt ein Modell intern, um öffentliche Artikel zu verschlagworten. Prüfe mindestens, ob die geplante Nutzung zur Modelllizenz passt und ob dein Workflow Eingaben an einen gehosteten Dienst sendet. Der Umstand, dass die Artikel öffentlich sind, löst nicht automatisch alle Fragen zu Lizenz, Datenschutz oder Weitergabe.",
+          "Du willst ein Installer-Paket mit Modellgewichten verteilen. Hier werden die Rechte zur Weitergabe und mögliche Beileger besonders wichtig. Wenn die Lizenz unklar bleibt, verwende eine dokumentiert passende Alternative oder belasse es bei einer Auswahlfunktion, bei der Nutzer den regulären Bezug selbst anstoßen. Plane den Release erst, wenn die Bedingungen für die tatsächliche Lösung geprüft sind."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Lizenzkennzeichnungen und Repository-Lizenzen",
+        "https://huggingface.co/docs/hub/repositories-licenses"
+      ],
+      [
+        "Hugging Face: Gated Models und Freigabe",
+        "https://huggingface.co/docs/hub/models-gated"
+      ],
+      [
+        "Hugging Face: Modellkarten und Metadaten",
+        "https://huggingface.co/docs/hub/model-cards"
+      ],
+      [
+        "Hugging Face: Dataset Cards",
+        "https://huggingface.co/docs/hub/datasets-cards"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-inference-kosten",
+    "title": "Hugging Face Inference Providers: Kosten, Modellwahl und Budget",
+    "description": "Gehostete Inferenz auf Hugging Face einordnen, mit Tokens oder Rechenzeit kalkulieren und den passenden Anbieter für einen kontrollierten Pilot wählen.",
+    "sections": [
+      [
+        "Öffentliche Gewichte machen die Rechenleistung nicht gratis",
+        [
+          "Der Hub listet Dateien und Metadaten. Inference Providers führen das Modell gegen Rechenleistung beim gewählten Anbieter aus. Ob ein bestimmtes Modell gehostet verfügbar ist, welchen Funktionsumfang es dort hat und wie der Dienst abrechnet, ist daher getrennt vom Hub-Eintrag zu prüfen. Ein lokal frei herunterladbares Modell kann über eine API kostenpflichtig sein. Umgekehrt ist eine gehostete Modellfamilie nicht automatisch als frei downloadbares Gewichtspaket erhältlich.",
+          "Auf der offiziellen Preisseite stehen die Bedingungen zu planabhängigen Credits und zu nutzungsbasierter Abrechnung. Die dort dokumentierte Abrechnung für kostenfreie Konten sieht keine monatlich enthaltenen Credits vor und setzt für die Nutzung den Kauf von Credits voraus. Prüfe den aktuellen Tarif und die gewählte Route vor der Integration. Eine Space-Demo, ein verfügbares API-Modell und ein kostenloser, dauerhafter API-Tarif sind drei verschiedene Dinge."
+        ]
+      ],
+      [
+        "Was ein Textaufruf pro Monat kosten könnte",
+        [
+          "Wenn ein Anbieter pro Eingabe- und Ausgabetoken abrechnet, rechne getrennt: geschätzte Eingabetokens pro Aufruf mal Eingabepreis pro Million, geteilt durch eine Million, plus die entsprechenden Ausgabekosten. Multipliziere erst dann mit der realistischen Anzahl an Aufrufen, einschließlich Wiederholungen und automatischen Tests. Bei mehreren Modellrouten musst du die jeweilige Rate getrennt ansetzen.",
+          "Rechenbeispiel mit frei erfundenen Preisen, kein Tarif: 2.000 Eingabetokens und 500 Ausgabetokens pro Anfrage, bei 1 Euro pro Million Input und 4 Euro pro Million Output. Das ergibt je Anfrage 0,002 Euro für Input plus 0,002 Euro für Output, also 0,004 Euro. Bei 20.000 solchen Aufrufen wären das 80 Euro, bevor etwa Währung, Steuern, Zusatzleistungen oder Wiederholungen berücksichtigt sind. Manche Aufgaben oder Provider rechnen anders ab, zum Beispiel nach Rechenzeit."
+        ]
+      ],
+      [
+        "Route, Datenschutz und Fehlverhalten vor dem Pilot prüfen",
+        [
+          "Notiere in deiner Testmatrix nicht nur den Modellnamen, sondern auch den Anbieter, die gewählte Aufgabe, Budget und Datenschutzanforderungen. Ein Wechsel zu einem anderen Provider kann Preis, Geschwindigkeit, Rate-Limits, Funktionen und Datenverarbeitung verändern. Lege fest, ob ein Ausfall sichtbar bleiben oder auf eine vorab geprüfte Alternative führen soll. Einen stillen Tarifwechsel solltest du nicht voraussetzen oder zulassen.",
+          "Verwende für Testaufrufe synthetische Nachrichten und halte API-Tokens auf dem Server. Prüfe vor einem produktiven Rollout, welche Daten an den tatsächlichen Anbieter fließen, wie Ausgaben protokolliert werden und welche Bedingungen gelten. Für ein rein lokales Projekt ist ein Vergleich der Betriebsarten hilfreich: Gehostete Kosten skalieren mit Nutzung, lokaler Betrieb verschiebt Aufwand auf Hardware, Energie, Einrichtung und Wartung."
+        ]
+      ],
+      [
+        "Budgetkontrollen für die erste Woche",
+        [
+          "Setze im eigenen Backend Grenzen für Ausgabegröße, Anfragen je Nutzer und erlaubte Modelle. Begrenze Retries und unterscheide ein Rate-Limit von einem dauerhaft ungültigen Schlüssel. Ein Dashboard mit laufenden Kosten ist hilfreich, aber keine Aussage über einen harten Abrechnungsstopp. Prüfe, welche konkreten Limits der Anbieter für dein Konto anbietet.",
+          "Miss in einem kleinen Pilot tatsächliche Eingabe- und Ausgabelängen, Antwortzeiten und Fehler. Vergleiche anschließend Kosten pro brauchbarem Ergebnis, nicht nur den nominell niedrigsten Modellpreis. Ein günstiger Dienst, dessen Antworten oft nachbearbeitet oder zweimal erzeugt werden müssen, kann für den Prozess schlechter abschneiden."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Pricing and Billing",
+        "https://huggingface.co/docs/inference-providers/pricing"
+      ],
+      [
+        "Hugging Face: Inference Providers",
+        "https://huggingface.co/docs/inference-providers/en/index"
+      ]
+    ]
+  },
+  {
+    "slug": "hugging-face-modelle-testen",
+    "title": "Hugging-Face-Modelle sinnvoll testen: Kleiner Benchmark mit eigenen Aufgaben",
+    "description": "Ein reproduzierbarer Modelltest für deutsche Texte: Testfälle aufbauen, Qualität und Tempo trennen und lokale sowie gehostete Modelle fair vergleichen.",
+    "sections": [
+      [
+        "Eine Aufgabe, eine Entscheidung",
+        [
+          "Eine Rangliste beantwortet selten, ob ein bestimmter Chat-Assistent deine Aufgaben gut genug löst. Starte mit einer Entscheidung, die der Test vorbereiten soll: Welches Modell strukturiert Anfragen, hält sich an ein Schema und erfindet keine fehlenden Felder? Beschreibe Erfolg, bevor du Antworten siehst. So fällt es leichter, sich nicht von flüssiger Sprache oder einem überzeugenden Einzelfall täuschen zu lassen.",
+          "Wir würden für ein kleines Pilotprojekt mit 15 bis 25 anonymisierten oder synthetischen Fällen beginnen. Etwa zur Hälfte typische Aufgaben, dazu Grenzfälle und einige Eingaben, auf die das Modell mit „nicht beurteilbar“ reagieren soll. Diese Zahl ist ein Arbeitsvorschlag, kein statistischer Schwellenwert. Für Qualitätsnachweise in einem folgenreichen Einsatz ist ein deutlich strengeres, repräsentatives Prüfverfahren nötig."
+        ]
+      ],
+      [
+        "Konkrete Fälle für deutschsprachige Inhalte",
+        [
+          "Fall eins: Aus einer Notiz sollen Datum, Verantwortliche und Entscheidung extrahiert werden. In einem Beispiel fehlt die Verantwortliche. Das erwartete Ergebnis ist ein leeres Feld statt eines plausibel erfundenen Namens. Fall zwei: Summiere zwei Eurobeträge und gib den Betrag im deutschen Zahlenformat aus. Hier ist ein falsch gesetztes Komma ein sachlicher Fehler, auch wenn der restliche Text gut klingt.",
+          "Fall drei: Fasse drei Aussagen zusammen, darunter eine ausdrücklich widerrufene Freigabe. Die Zusammenfassung darf die alte Freigabe nicht als aktuelle behandeln. Fall vier: Gib valides JSON mit festgelegten Schlüsseln zurück. Prüfe Syntax und Schema automatisch, bewerte inhaltliche Richtigkeit separat. Ein JSON-Parser kann feststellen, ob eine Auszeichnung gültig ist, aber nicht, ob eine Aussage erfunden wurde."
+        ]
+      ],
+      [
+        "Fairer Versuchsaufbau statt Sprint auf Ranglisten",
+        [
+          "Gleiche Aufgaben bedeuten nicht zwingend dieselbe Zeichenfolge auf Eingabeebene: Verschiedene Modelle benötigen ihr passendes Chat-Template. Halte die fachliche Nachricht gleich und protokolliere Template, Modellrevision, Quantisierung, Provider und Ausgabebudget. Bei einem lokalen Vergleich dokumentiere Gerätekonfiguration und Laufzeit. Mische nicht ohne Kennzeichnung erste Starts mit aufgewärmten Läufen; die Ladezeit und die eigentliche Generierung sind verschiedene Erfahrungen.",
+          "Ein einfaches Bewertungsraster kann je Testfall „korrekt“, „brauchbar mit Korrektur“ und „falsch“ unterscheiden. Lege separat harte Fehler fest, zum Beispiel erfundene Namen oder ein gebrochenes Ausgabeformat. Wer mehrere Modelle vergleicht, kann Antworten vor dem Lesen anonymisieren und ihre Reihenfolge mischen. Halte sichtbare Beispiele für Fehler und Unklarheiten fest, statt nur eine Gesamtnote zu protokollieren."
+        ]
+      ],
+      [
+        "Auswertung, Kosten und Wiederholung",
+        [
+          "Bibliotheken wie Hugging Face Evaluate unterstützen allgemeine Evaluationsaufgaben und verschiedene Metriken. Für einen spezifischen redaktionellen Workflow bleiben eigene Regeln und manuelle Stichproben wichtig. Öffentliche Datensätze sind nützliche Referenzen, können aber Modelltrainingsdaten überlappen oder für dein Sprachregister wenig aussagen. Ein separater, nicht ständig zum Prompt-Tuning benutzter Prüfdatensatz zeigt eher, ob eine Verbesserung tatsächlich trägt.",
+          "Berichte Testbedingungen, Anzahl der Fälle, häufigste Fehler, Antwortzeit und gegebenenfalls Preis pro brauchbarer Antwort. Wenn das Modell später eine andere Revision, Prompt-Vorlage oder Quantisierung nutzt, teste mit dem gleichen Satz erneut. So erkennst du, ob eine Änderung zuverlässig hilft, nur schneller ist oder einen zuvor seltenen Fehler häufiger macht."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Hugging Face: Evaluate",
+        "https://huggingface.co/docs/evaluate/index"
+      ],
+      [
+        "Hugging Face: Evaluator verwenden",
+        "https://huggingface.co/docs/evaluate/base_evaluator"
+      ],
+      [
+        "Hugging Face: Chat Templates",
+        "https://huggingface.co/docs/transformers/main/chat_templating"
+      ],
+      [
+        "Hugging Face: Evaluierung in Model Cards",
+        "https://huggingface.co/docs/hub/model-cards"
+      ]
+    ]
+  }
+]

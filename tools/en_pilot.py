@@ -3,6 +3,7 @@
 Usage: python3 tools/en_pilot.py [output-directory]
 Runs after tools/portraits.py. Stdlib only. Only German pages that have an English
 counterpart get hreflang; nothing is auto-translated and nothing else changes."""
+from portrait_data import load_portraits
 import sys,json,re,html
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -18,7 +19,7 @@ def mark(x):
  if not lg or not lg.get('asset'):return P.portrait_mark(x,True)
  en=dict(x);en['logo']=dict(lg,label=LOGO_EN[lg['label']]);return P.portrait_mark(en,True)
 def main(out):
- out=Path(out);d=json.loads((ROOT/'content/portraits.json').read_text());en=json.loads((ROOT/'content/en/pilot.json').read_text())
+ out=Path(out);d=load_portraits();en=json.loads((ROOT/'content/en/pilot.json').read_text())
  titles=en['source_titles'];rev=en['reviewed']
  template=(out/'impressum/index.html').read_text()
  i=template.index('</header>')+9

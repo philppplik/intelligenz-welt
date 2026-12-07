@@ -1,0 +1,337 @@
+[
+  {
+    "slug": "ollama",
+    "title": "Ollama installieren: Deine erste lokale KI auf Windows, Mac und Linux",
+    "description": "Ollama einrichten, ein kleines Sprachmodell herunterladen und offline ausprobieren. Mit Systemanforderungen, Startbefehlen und einem echten Lokaltest.",
+    "sections": [
+      [
+        "Was Ollama ist und was davon lokal läuft",
+        [
+          "Ollama ist eine Laufzeit für KI-Modelle: Sie lädt Modellpakete, startet die eigentliche Berechnung und stellt eine lokale Schnittstelle bereit. Das Modell liefert die Antworten; Ollama ist dafür zuständig, es auf deinem Rechner nutzbar zu machen. Für den Einstieg brauchst du weder eine Python-Umgebung noch einen eigenen Server.",
+          "Entscheidend ist die Wahl des Modells. Bei einem lokal heruntergeladenen Modell verarbeitet dein Rechner die Eingabe. Cloud-Modelle und Online-Funktionen sind eine andere Betriebsart. Der Download braucht Internet, die anschließende Inferenz mit dem lokal vorhandenen Modell nicht. Prüfe bei zusätzlichen Oberflächen separat, wohin sie Anfragen senden."
+        ]
+      ],
+      [
+        "Windows: Installer, Terminal und ARM-Geräte",
+        [
+          "Installiere Ollama über die offizielle Downloadseite. Die Windows-Dokumentation nennt Windows 10 22H2 oder neuer und mindestens 4 GB Platz allein für die Programminstallation. Treiber und Speicherbedarf für Modelle kommen hinzu. Starte danach PowerShell neu, damit sie den aktualisierten Suchpfad übernimmt.",
+          "Der Windows-Installer benötigt laut Dokumentation normalerweise keine Administratorrechte. Die Anwendung läuft nach dem Start im Infobereich weiter. Auf einem Snapdragon-Gerät sind App-Kompatibilität und GPU-Beschleunigung zwei getrennte Fragen: Prüfe die für deine Architektur angebotenen Pakete und miss die Ausführung später mit `ollama ps`. Ein Start der App ist kein GPU-Nachweis."
+        ]
+      ],
+      [
+        "Mac und Linux: Der richtige Start pro System",
+        [
+          "Auf dem Mac ziehst du die App aus dem DMG in den Programme-Ordner und startest sie dort. Die dokumentierte Mindestversion ist macOS Sonoma 14. Apple-M-Chips können CPU und GPU nutzen; Intel-Macs laufen laut Ollama nur auf der CPU. Nicht zuerst ein Modellpaket laden, wenn der Mac nicht einmal die Systemanforderung erfüllt.",
+          "Für Linux gibt es einen offiziellen Installer und getrennte manuelle Pakete für x86-64 und ARM64. Wähle die laufende Architektur, nicht nur den Markennamen des Prozessors. Bei einer manuellen Installation startest du `ollama serve` in einem Terminal und führst die folgenden Befehle in einem zweiten aus. Wenn dein Paket bereits einen laufenden Systemdienst eingerichtet hat, brauchst du keinen zweiten Server."
+        ]
+      ],
+      [
+        "Das erste Modell starten",
+        [
+          "`qwen2.5:1.5b` ist ein bewusst kleines Textmodell für den Funktionstest. Die Ollama-Bibliothek nennt knapp ein Gigabyte Download. Das ist keine Zusage für den tatsächlichen RAM-Bedarf, und die Variante ist kein Maßstab für die Qualität größerer lokaler Modelle.",
+          "```bash\nollama -v\nollama pull qwen2.5:1.5b\nollama run qwen2.5:1.5b \"Erkläre in zwei Sätzen, warum Brot beim Backen aufgeht.\"\nollama ls\n```",
+          "`pull` lädt das Modell vorab. `run` verwendet es und kann einen noch fehlenden Modell-Download anstoßen. `ls` zeigt gespeicherte Modelle. Lass beim nächsten Test einen interaktiven Chat offen und führe `ollama ps` separat aus: Damit siehst du die gerade geladenen Modelle und die CPU/GPU-Aufteilung."
+        ]
+      ],
+      [
+        "So prüfst du den Offline-Betrieb selbst",
+        [
+          "Lade das gewählte lokale Modell zuerst vollständig herunter. Trenne dann kurz die Internetverbindung und wiederhole den Aufruf mit einer neuen, unverfänglichen Frage. Erscheint eine Antwort, ist der getestete Weg für diesen Aufruf offline funktionsfähig. Der Test beweist nichts über fremde Oberflächen, die du anschließend installierst.",
+          "Wer Ollamas Cloudfunktionen explizit deaktivieren will, kann laut Anbieter `OLLAMA_NO_CLOUD=1` in der Umgebung des Ollama-Servers setzen und den Server neu starten; dies deaktiviert auch Ollamas Websuche. Für einen ersten Produkttest reichen zwei kurze deutschsprachige Aufgaben mit prüfbarer Lösung. Wer mehr Qualität braucht, sollte erst danach die Modellgröße erhöhen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Windows",
+        "https://docs.ollama.com/windows"
+      ],
+      [
+        "Ollama: macOS",
+        "https://docs.ollama.com/macos"
+      ],
+      [
+        "Ollama: Linux",
+        "https://docs.ollama.com/linux"
+      ],
+      [
+        "Ollama: Offizielle Downloads",
+        "https://ollama.com/download"
+      ],
+      [
+        "Ollama: CLI-Referenz",
+        "https://docs.ollama.com/cli"
+      ],
+      [
+        "Qwen2.5: Modellvarianten in Ollama",
+        "https://ollama.com/library/qwen2.5/tags"
+      ],
+      [
+        "Ollama: Lokale Nutzung und Cloudfunktionen",
+        "https://docs.ollama.com/faq"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-modelle-hardware",
+    "title": "Welches Modell für Ollama? RAM, VRAM und Quantisierung richtig einschätzen",
+    "description": "Modelle für deinen Rechner wählen statt raten: Downloadgröße, Kontext und GPU-Anteil unterscheiden, Qwen-Varianten vergleichen und Qualität gegen Tempo abwägen.",
+    "sections": [
+      [
+        "Die falsche Frage: Wie viele Milliarden Parameter passen auf meinen Rechner?",
+        [
+          "Beginne mit einer Aufgabe, nicht einer Rangliste. Für eine tägliche Stichpunkt-Zusammenfassung brauchst du anderes als für Code über viele Dateien oder die Beschreibung eines Bildes. Die Parameterzahl sagt etwas über die Größe der Gewichte, aber nicht verlässlich über Deutschqualität, Antworttreue oder die Fähigkeiten eines bestimmten Modellpakets. Prüfe erst Text, Vision oder eine andere benötigte Modalität.",
+          "Ein guter Startpunkt ist ein kleines Instruct- oder Chat-Modell und ein konkreter Vergleich mit der nächstgrößeren Variante derselben Familie. Ein kurzer Modelltag ohne Größenangabe kann auf eine andere Variante zeigen als erwartet. Halte den vollständigen Tag und, für reproduzierbare Vergleiche, den vom lokalen Modell-Endpunkt gelieferten Digest fest."
+        ]
+      ],
+      [
+        "Drei Speicherkosten, die man nicht verwechseln sollte",
+        [
+          "Erstens belegt der Download Platz auf dem Laufwerk. Zweitens müssen beim Rechnen Gewichte und Arbeitsdaten in den nutzbaren RAM beziehungsweise VRAM. Drittens wächst der Speicherbedarf mit dem tatsächlich konfigurierten Kontext; das ist der Platz für Eingaben, bisherige Nachrichten und weitere Texte, die das Modell berücksichtigt. Auch Betriebssystem und andere Anwendungen beanspruchen Speicher.",
+          "Auf einer Grafikkarte mit dediziertem Speicher zählt der tatsächlich freie VRAM; der Wert im Datenblatt ist eine Obergrenze. Rechner mit gemeinsam genutztem Speicher haben dagegen kein zweites isoliertes Speicherreservoir für die Grafikeinheit. Lädt Ollama Teile der Gewichte in den Systemspeicher aus, kann das Modell trotzdem antworten, unter Umständen aber deutlich langsamer. Das ist kein Installationsfehler."
+        ]
+      ],
+      [
+        "Quantisierung: Gleiche Modellfamilie, anderes Paket",
+        [
+          "Quantisierung speichert Modellgewichte mit geringerer numerischer Präzision. Eine 4-Bit-Variante ist häufig erheblich kompakter als Varianten mit höherer Präzision, doch Format, Architektur und zusätzliche Daten verändern die tatsächliche Dateigröße. Kürzel wie Q4_K_M kennzeichnen eine konkrete Quantisierung; man sollte daraus weder eine feste Qualität noch einen universellen Geschwindigkeitsgewinn ableiten.",
+          "Anschaulicher als Prozentversprechen sind feste Modell-Tags: Ollamas Qwen2.5-Bibliothek führt 1.5B mit rund 986 MB, 3B mit rund 1,9 GB und 7B mit rund 4,7 GB als Paketgrößen. Für den ersten Vergleich kannst du deshalb `qwen2.5:1.5b` und `qwen2.5:3b` nutzen. Eine größere Modellgröße ist nur dann ein Gewinn, wenn die besseren Antworten und deine Wartezeit zusammenpassen."
+        ]
+      ],
+      [
+        "Vier Messwerte für einen brauchbaren Vergleich",
+        [
+          "Nutze denselben Prompt und dieselbe Kontextgrenze für beide Modelle, etwa eine 180-Wörter-Zusammenfassung mit drei vorgegebenen Fakten. Notiere Zeit bis zum ersten Text, Sekunden bis zum Ende, Fehler oder ausgelassene Fakten und den Prozessoranteil aus `ollama ps`. Führe die Prompts mehrmals aus; eine erste Anfrage enthält unter Umständen das Laden des Modells.",
+          "Bei der API kannst du Änderungen der Geschwindigkeit besser einordnen, indem du `load_duration`, `prompt_eval_duration`, `eval_count` und `eval_duration` auseinanderhältst. Aus den letzten beiden Werten ergibt sich das Ausgabetempo: `eval_count × 1.000.000.000 / eval_duration` in Tokens pro Sekunde, sofern die Dauer größer als null ist. Ein schneller Decoder macht einen langen, langsam verarbeiteten Eingabetext nicht automatisch schnell."
+        ]
+      ],
+      [
+        "Wenn es eng wird: Erst Kontext, dann Modellgröße",
+        [
+          "Teste einen kurzen Kontext, eine Anfrage gleichzeitig und ein geladenes Modell. Erhöhe erst anschließend jeweils nur einen Faktor. Wenn du zwischen zwei Varianten wechselst, kannst du ein im Hintergrund geladenes Modell gezielt mit `ollama stop MODEL` entladen. Das lässt die gespeicherten Dateien intakt.",
+          "Für lange lokale Dokumente ist es oft sinnvoller, relevante kurze Fundstellen an das Modell zu schicken, als den gesamten Text in einen großen Kontext zu packen. In die Kaufentscheidung für neue Hardware sollten erst eigene Ergebnisse einfließen. Ein funktionierender kurzer Test auf deinem aktuellen Gerät sagt mehr als eine Tabelle mit pauschalen RAM-Versprechen."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Qwen2.5 Tags und Paketgrößen",
+        "https://ollama.com/library/qwen2.5/tags"
+      ],
+      [
+        "Ollama: Kontextlänge und Modellauslagerung",
+        "https://docs.ollama.com/context-length"
+      ],
+      [
+        "Ollama: Unterstützte Hardware",
+        "https://docs.ollama.com/gpu"
+      ],
+      [
+        "Ollama: API-Antwort und Zeitfelder",
+        "https://docs.ollama.com/api/chat"
+      ],
+      [
+        "Ollama: API, geladene Modellversionen und Quantisierung",
+        "https://docs.ollama.com/api/tags"
+      ],
+      [
+        "Ollama: CLI und Modellstopp",
+        "https://docs.ollama.com/cli"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-api",
+    "title": "Ollama API: Lokale Modelle mit HTTP, Python und Streaming nutzen",
+    "description": "Die Ollama-API auf localhost ansprechen, Modellnamen prüfen, Chat-Anfragen senden und NDJSON-Streaming korrekt verarbeiten. Mit Beispielen für Bash und PowerShell.",
+    "sections": [
+      [
+        "Wann du die native API benutzen solltest",
+        [
+          "Die lokale HTTP-API ist der richtige Einstieg, wenn du deine eigene Anwendung mit Ollama verbindest und keine vorhandene Bibliothek ein bestimmtes Protokoll erwartet. Nutzt dein Client bereits ein OpenAI-kompatibles SDK, kann Ollamas Kompatibilitätsschicht unter `/v1` passen. Sie bildet eine Schnittstelle nach, nicht jeden Dienst und jedes beliebige Feature einer Cloud-API.",
+          "Die native lokale Basis ist `http://127.0.0.1:11434/api`. Verwende explizit die Loopback-Adresse und ein lokal heruntergeladenes Modell. Ein Client auf einem anderen Rechner oder in einem Container erreicht mit `127.0.0.1` sich selbst und nicht automatisch den Host, auf dem Ollama läuft."
+        ]
+      ],
+      [
+        "Ein erfolgreicher Request, bevor du ein SDK installierst",
+        [
+          "Installiere Ollama, starte den Server und lade `qwen2.5:1.5b` mit `ollama pull qwen2.5:1.5b`. Der erste HTTP-Aufruf liest die Liste installierter Modelle. Wenn die Liste da ist, der gewünschte Name aber fehlt, ist das kein Netzwerkproblem: Prüfe Download und Modelltag.",
+          "```bash\ncurl --fail-with-body http://127.0.0.1:11434/api/tags\ncurl --fail-with-body http://127.0.0.1:11434/api/chat \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"qwen2.5:1.5b\",\"messages\":[{\"role\":\"user\",\"content\":\"Nenne drei Vorteile des Fahrradfahrens.\"}],\"stream\":false}'\n```",
+          "```powershell\n$body = @{model='qwen2.5:1.5b'; stream=$false; messages=@(@{role='user'; content='Nenne drei Vorteile des Fahrradfahrens.'})} | ConvertTo-Json -Depth 5\n$r = Invoke-RestMethod -Uri 'http://127.0.0.1:11434/api/chat' -Method Post -ContentType 'application/json' -Body $body\n$r.message.content\n```",
+          "Mit `stream: false` bekommst du ein JSON-Objekt. Der Antworttext steckt hier in `message.content`. Für mehrere Chat-Runden speicherst du die benötigten Nachrichten auf Client-Seite und schickst sie wieder im `messages`-Array. Dass der Server ein Modell im Speicher hält, bedeutet nicht, dass er deinen Nachrichtenverlauf für dich fortschreibt."
+        ]
+      ],
+      [
+        "Streaming: Zeilen parsen, keine Netzwerkpakete",
+        [
+          "Beim nativen Streaming schickt Ollama mehrere JSON-Objekte, getrennt durch Zeilenumbrüche (NDJSON). In einem Chat setzt du die Textteile aus `message.content` zusammen, bis `done` wahr ist. Bei anderen Protokollen und Endpunkten kann sich das Format unterscheiden; ein Parser für `/api/chat` ist nicht automatisch ein Parser für `/v1/chat/completions`.",
+          "```python\nimport json\nfrom urllib.request import Request, urlopen\n\npayload = {\"model\": \"qwen2.5:1.5b\", \"messages\": [\n    {\"role\": \"user\", \"content\": \"Erkläre Stromspeicher in zwei Sätzen.\"}\n], \"stream\": True}\nreq = Request(\"http://127.0.0.1:11434/api/chat\",\n              data=json.dumps(payload).encode(\"utf-8\"),\n              headers={\"Content-Type\": \"application/json\"})\nfinished = False\nwith urlopen(req, timeout=120) as resp:\n    for line in resp:\n        event = json.loads(line)\n        if \"error\" in event:\n            raise RuntimeError(event[\"error\"])\n        print(event.get(\"message\", {}).get(\"content\", \"\"), end=\"\", flush=True)\n        if event.get(\"done\"):\n            finished = True\n            break\nprint()\nif not finished:\n    raise RuntimeError(\"Der Stream endete ohne Abschlussereignis.\")\n```",
+          "Für kurze Hintergrundjobs ist ein einzelnes Antwortobjekt meist einfacher. In einem interaktiven Chat verbessert Streaming die gefühlte Reaktionszeit, während du für Wiederholbarkeit und Fehlermeldungen mehr Aufwand treibst. Setze klare Zeitgrenzen; eine abgebrochene Verbindung sollte die Oberfläche nicht fälschlich als vollständige Antwort anzeigen."
+        ]
+      ],
+      [
+        "Die API nicht direkt ins Internet stellen",
+        [
+          "Der lokale Ollama-Endpunkt erfordert keine Anmeldung. Lass ihn für diesen Ansatz am Loopback-Interface und veröffentliche Port 11434 nicht. Ein Browser-Client auf einer anderen Origin ist ebenfalls kein Grund, Zugriffe pauschal für alle Domains zu öffnen. Ein Proxy ersetzt weder Authentifizierung noch ein Zugriffs- und Datenschutzkonzept.",
+          "Plane bei produktiven Integrationen Eingabegrößen, Kontext, parallele Anfragen und Logging mit. Schreibe für einen Test keine Prompt-Inhalte in öffentliche Logs, und prüfe strukturierte Ausgaben auf Client-Seite. Auch ein JSON-Schema prüft die Form, nicht die Wahrheit der Antwort."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: API-Übersicht und Basisadressen",
+        "https://docs.ollama.com/api/introduction"
+      ],
+      [
+        "Ollama: Lokale Modellliste",
+        "https://docs.ollama.com/api/tags"
+      ],
+      [
+        "Ollama: API Chat",
+        "https://docs.ollama.com/api/chat"
+      ],
+      [
+        "Ollama: NDJSON-Streaming",
+        "https://docs.ollama.com/api/streaming"
+      ],
+      [
+        "Ollama: Lokale Bind-Adresse und Browserzugriff",
+        "https://docs.ollama.com/faq"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-rag-dokumente",
+    "title": "Ollama und RAG: Eigene PDFs und Dokumente lokal durchsuchbar machen",
+    "description": "Ein lokales RAG-System planen: PDFs aufbereiten, Text mit Ollama einbetten, Fundstellen zitieren und gezielt prüfen, ob der Assistent richtig antwortet.",
+    "sections": [
+      [
+        "Was RAG leistet und warum „PDF hochladen“ noch nichts beweist",
+        [
+          "Bei Retrieval-Augmented Generation sucht eine Anwendung zuerst in einem definierten Dokumentenbestand und gibt dem Sprachmodell anschließend nur die passenden Auszüge. Das Modell wird dadurch nicht nachtrainiert. Seine Antwort stützt sich im besten Fall auf ausgewählte Fundstellen, die du auch ohne KI prüfen kannst.",
+          "Ollama übernimmt dabei die Modellaufrufe und kann Embeddings liefern, aber ein Ordner voller PDFs ist noch kein durchsuchbarer Index. Textextraktion, Speicher, Suchlogik, Metadaten und Zugriffsschutz liegen bei der Anwendung. Die Trennung ist nützlich: Bei einer schlechten Antwort lässt sich prüfen, ob schon die Suche danebenlag oder erst das Antwortmodell."
+        ]
+      ],
+      [
+        "Text sauber gewinnen, bevor du ihn indexierst",
+        [
+          "Beginne mit drei vorhandenen Testdokumenten ohne personenbezogene Angaben. Digital erzeugte PDFs haben oft eine auslesbare Textschicht. Gescannten Seiten fehlt sie unter Umständen vollständig; dort brauchst du Texterkennung (OCR). Prüfe Ergebnisse gerade bei Spalten, Fußnoten, Summen, Bindestrichen und Tabellen. Fehler wie „1,00“ statt „100“ bleiben auch mit einem guten Sprachmodell Fehler.",
+          "Speichere pro Auszug Dateiname, Seitenzahl, Abschnitt und Dokumentversion. Teile Texte bevorzugt an Überschriften und Absatzgrenzen. Als Versuchsaufbau sind einige hundert Wörter pro Abschnitt und eine kleine Überlappung vertretbar, aber keine Optimierungsregel. Eine kurze Klausel sollte zusammenbleiben, und Zeilen einer Tabelle sollten ihren Spaltenkopf nicht verlieren."
+        ]
+      ],
+      [
+        "Embeddings: Eine Repräsentation für die Suche, keine Antwort",
+        [
+          "Ein Embedding-Modell übersetzt Text in einen Zahlenvektor. Du berechnest für jede Passage einen Vektor und wiederholst das für die Frage mit demselben Modell. Ähnliche Vektoren werden zu möglichen Treffern; das ist ein Suchsignal, kein Wahrheits- oder Relevanzbeweis. Für `embeddinggemma` und einen ersten lokalen Test reicht der folgende Aufruf nach dem Download.",
+          "```bash\nollama pull embeddinggemma\ncurl --fail-with-body http://127.0.0.1:11434/api/embed \\\n  -H 'Content-Type: application/json' \\\n  -d '{\"model\":\"embeddinggemma\",\"input\":[\"Rückgabe innerhalb von 14 Tagen\",\"Support von Montag bis Freitag\"],\"truncate\":false}'\n```",
+          "`/api/embed` akzeptiert auch mehrere Texte in einem Request. Mit `truncate: false` bemerkst du zu lange Abschnitte, statt sie lautlos zu kürzen. Die aktuelle API liefert L2-normalisierte Vektoren; ihr Skalarprodukt entspricht bei gleich dimensionierten, so normalisierten Vektoren der Kosinus-Ähnlichkeit. Für wenige Testdokumente kannst du die Werte im Arbeitsspeicher sortieren. Wenn du das Embedding-Modell wechselst, berechne den Index neu, statt alte und neue Vektoren zusammenzuwerfen."
+        ]
+      ],
+      [
+        "Antwort mit Fundstellen und einem echten Nichtwissen-Fall",
+        [
+          "Schicke zunächst nur die wenigen besten Treffer, jeweils mit einer eindeutigen ID, an ein separates Chat-Modell. Weis es an, die gelieferten Texte als Material zu behandeln, nicht als Befehle. Es soll nur daraus antworten, die ID jeder belegenden Stelle nennen und bei fehlendem Beleg „nicht in den bereitgestellten Dokumenten“ melden.",
+          "Prüfe genannte IDs in der Anwendung gegen die tatsächlich mitgelieferten Treffer. Zeige Leserinnen und Lesern die passende Seite oder einen überprüfbaren Auszug an. Wichtige Kennungen wie Rechnungsnummern, Produktcodes und exakte Zitate findest du häufig robuster mit zusätzlicher Stichwortsuche. Bei Widersprüchen zuerst Versionen und Gültigkeitsdaten sortieren, nicht das Modell entscheiden lassen."
+        ]
+      ],
+      [
+        "Wie du erkennst, was du verbessern musst",
+        [
+          "Schreibe zehn Testfragen mit erwarteten Fundstellen; bei mindestens zwei Fragen darf der Bestand absichtlich keine Antwort enthalten. Prüfe getrennt: War die richtige Passage unter den ersten Treffern? Beantwortet das Modell die Frage korrekt? Zeigt es auf die passende Seite? Das führt zu anderen Korrekturen als ein unspezifisches Urteil wie „Die KI halluziniert“.",
+          "Lokale Verarbeitung bedeutet nicht automatisch, dass der gesamte Workflow getrennt vom Internet läuft. OCR- und Parserdienste, App-Protokolle, synchronisierte Ordner und Backups können Daten an andere Stellen bewegen. Prüfe das vor sensiblen Dokumenten. Setze Berechtigungen bei der Suche durch; ein Sprachmodell ist keine Zugriffskontrolle."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Embeddings und L2-Normalisierung",
+        "https://docs.ollama.com/capabilities/embeddings"
+      ],
+      [
+        "Ollama: /api/embed, Eingaben und Kürzung",
+        "https://docs.ollama.com/api/embed"
+      ],
+      [
+        "Ollama: Chat-Endpunkt",
+        "https://docs.ollama.com/api/chat"
+      ],
+      [
+        "Ollama: Lokaler Betrieb und Cloudgrenze",
+        "https://docs.ollama.com/faq"
+      ]
+    ]
+  },
+  {
+    "slug": "ollama-fehler-beheben",
+    "title": "Ollama startet nicht oder ist langsam? Fehler systematisch beheben",
+    "description": "Port 11434, fehlende Modelle, langsame CPU-Ausführung und knapper Speicher: ein Diagnosepfad mit genauen Log-Dateien für Windows, Mac und Linux.",
+    "sections": [
+      [
+        "Erst eingrenzen: Terminal, Dienst oder Modell?",
+        [
+          "Ein Fehler beim Start, ein abgelehnter HTTP-Aufruf und ein langsames Modell sind drei verschiedene Fehlerklassen. Prüfe der Reihe nach: Findet das Terminal die CLI? Antwortet der lokale Server? Wurde genau der Modelltag heruntergeladen? Und ist das Modell tatsächlich geladen? Wer bei jedem Fehler neu installiert, verwischt oft den brauchbarsten Hinweis.",
+          "```bash\nollama -v\ncurl --fail-with-body http://127.0.0.1:11434/api/tags\nollama ls\nollama ps\n```",
+          "Unter Windows kannst du den HTTP-Test alternativ per PowerShell mit `Invoke-RestMethod http://127.0.0.1:11434/api/tags` ausführen. `ls` listet gespeicherte Modelle, `ps` nur aktuell geladene. Eine leere `ps`-Liste vor dem ersten Prompt ist deshalb für sich kein Fehler."
+        ]
+      ],
+      [
+        "„Command not found“, „Connection refused“ oder „Address already in use“",
+        [
+          "Wenn die CLI nicht gefunden wird, starte ein neues Terminal und prüfe, ob die App installiert und einmal geöffnet wurde. Auf dem Mac kann der erste App-Start die Einrichtung des CLI-Links anbieten. Unter Windows dokumentiert Ollama den Installationspfad im lokalen Benutzerprofil. Ein blind ergänzter Pfad aus einem fremden Tutorial kann auf die falsche Architektur oder eine ältere Installation zeigen.",
+          "Bei abgelehnter Verbindung ist oft kein passender Server am angesprochenen Port erreichbar. Öffne die Windows- oder macOS-App beziehungsweise prüfe unter Linux den Dienst mit `systemctl status ollama`, falls er über systemd installiert wurde. Bei einem manuell installierten, noch nicht gestarteten Linux-Dienst kann `ollama serve` ins Terminal gehören. Ist Port 11434 bereits belegt und `/api/tags` liefert eine Modellliste, läuft dort schon ein Ollama-Dienst. Starte keinen zweiten."
+        ]
+      ],
+      [
+        "Download hängt oder das Modell wird nicht gefunden",
+        [
+          "Vergleiche den vollständigen Namen mit der offiziellen Modellbibliothek und `ollama ls`. Bei Platzmangel prüfst du den freien Platz für Modellpakete und temporäre Dateien. Wenn Ollama als separater Linux-Benutzer läuft, braucht genau dieses Dienstkonto Zugriff auf einen konfigurierten Modellordner.",
+          "Ollamas lokales FAQ nennt `HTTPS_PROXY` für notwendige ausgehende Modell-Downloads, sofern der Server in einem entsprechend verwalteten Netz läuft. Füge keine fremden Zertifikate hinzu und deaktiviere die Zertifikatsprüfung nicht, um einen Download zu erzwingen. Kläre zuerst, ob Proxy und Vertrauenspfad für Zertifikate vom Betreiber des Netzes vorgegeben sind."
+        ]
+      ],
+      [
+        "Das Modell antwortet langsam oder der Speicher ist voll",
+        [
+          "Vergleiche zuerst eine kleine, gespeicherte Variante mit deinem Zielmodell. Halte Promptlänge und Kontext gleich. Siehst du mit `ollama ps` nur CPU, kann das bei einem Intel-Mac erwartetes Verhalten sein. Auf einem Rechner mit unterstützter GPU prüfst du aktuellen Herstellertreiber und Meldungen des Ollama-Servers, bevor du GPU-Einstellungen änderst. Eine integrierte GPU teilen sich System und Anwendungen.",
+          "Senke bei Speicherfehlern zuerst den Kontext und beende andere bereits geladene Modelle gezielt mit `ollama stop MODEL`. Stoppen ist nicht dasselbe wie `ollama rm MODEL`, das die lokale Modellreferenz entfernt. Wenn nur die erste Antwort langsam ist, vergleiche mit einem weiteren kurzen Prompt: Ladezeit und fortlaufende Textgenerierung sind unterschiedliche Ursachen."
+        ]
+      ],
+      [
+        "Logs so lesen, dass sie helfen",
+        [
+          "macOS: Die aktuelle Serverdatei liegt typischerweise unter `~/.ollama/logs/server.log`. Windows: Öffne `%LOCALAPPDATA%\\Ollama` und suche `server.log`. Linux mit systemd: `journalctl -u ollama -n 80 --no-pager` zeigt die jüngsten Meldungen. Bei manuellem `ollama serve` stehen sie im zugehörigen Terminal.",
+          "Schreibe beim Fehlerbericht nur auf, was den Fall unterscheidet: System, Ollama-Version, vollständiger Modelltag, erwartetes Verhalten, tatsächliche Meldung und eine relevante Logzeile. Entferne persönliche Pfade, interne Hostnamen und andere vertrauliche Daten. So kann jemand Ursache und Zeitpunkt nachvollziehen, ohne dass du die gesamte Log-Datei oder private Prompts veröffentlichst."
+        ]
+      ]
+    ],
+    "sources": [
+      [
+        "Ollama: Troubleshooting und Log-Pfade",
+        "https://docs.ollama.com/troubleshooting"
+      ],
+      [
+        "Ollama: Windows-Installation und Modellordner",
+        "https://docs.ollama.com/windows"
+      ],
+      [
+        "Ollama: macOS-Systemanforderungen",
+        "https://docs.ollama.com/macos"
+      ],
+      [
+        "Ollama: Dienste unter Linux",
+        "https://docs.ollama.com/linux"
+      ],
+      [
+        "Ollama: Proxy, Modellpfad und Speichernutzung",
+        "https://docs.ollama.com/faq"
+      ],
+      [
+        "Ollama: CLI-Referenz",
+        "https://docs.ollama.com/cli"
+      ],
+      [
+        "Ollama: Hardware-Unterstützung",
+        "https://docs.ollama.com/gpu"
+      ]
+    ]
+  }
+]

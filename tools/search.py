@@ -114,6 +114,13 @@ def main():
         docs.append({'t': p['title'], 'u': '/wissen/' + p['slug'] + '/', 'k': 'KI-Wissen',
                      'd': p['description'], 'g': p['label'], 'x': ' '.join(t for _, t in p['sections'])[:MAX_BODY],
                      'ts': 0, 'dt': ''})
+    from iw_local import CLUSTERS, display, link, load_guides
+    for key, rows in load_guides().items():
+        for row in rows:
+            text = ' '.join(text for _, paras in row['sections'] for text in paras)
+            docs.append({'t': display(row['title']), 'u': link(row['slug']), 'k': 'KI-Wissen',
+                         'd': row['description'], 'g': CLUSTERS[key][0], 'x': text[:MAX_BODY],
+                         'ts': 0, 'dt': ''})
     for lp in json.loads((LAB / 'landing.json').read_text(encoding='utf-8')):
         docs.append({'t':lp['title'],'u':'/werkzeuge/'+lp['slug']+'/', 'k':'KI-Labor','d':lp['description'],
                      'g':lp['task'],'x':lp['prompt'],'ts':0,'dt':''})

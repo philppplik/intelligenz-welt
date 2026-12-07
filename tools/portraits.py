@@ -2,6 +2,7 @@
 """Versioned, sourced portraits. Stdlib only. No network calls during rendering.
 Usage: python3 tools/portraits.py [kfb|iw] [output-directory]
 """
+from portrait_data import load_portraits
 import sys,json,re,html,os,shutil
 from pathlib import Path
 from urllib.parse import urlparse
@@ -51,9 +52,10 @@ def logo_note(x):
  if logo and not logo.get('asset'):return '<p class="p-source">'+E(logo.get('label',''))+' Monogramm-Darstellung, kein Logo-Asset übernommen.</p>'
  if not logo:return '<p class="p-source">Monogramm: kein eindeutig zugeordnetes Modelllogo in der geprüften Auswahl.</p>' if x.get('company') else ''
  asset=logo_manifest()[logo['asset']]
- return '<p class="p-source">%s · <a href="%s">Logo-Quelle / Rechtehinweis</a>. Marken gehören ihren jeweiligen Inhabern. Redaktionelle Identifikation, keine Partnerschaft oder Empfehlung durch den Markeninhaber.</p>'%(E(logo['label']),E(asset['source']))
+ credit=' · '+E(asset['credit']) if asset.get('credit') else ''
+ return '<p class="p-source">%s%s · <a href="%s">Logo-Quelle / Rechtehinweis</a>. Marken gehören ihren jeweiligen Inhabern. Redaktionelle Identifikation, keine Partnerschaft oder Empfehlung durch den Markeninhaber.</p>'%(E(logo['label']),credit,E(asset['source']))
 def render(site,out):
- d=json.loads((ROOT/'content/portraits.json').read_text());validate(d)
+ d=load_portraits();validate(d)
  from portrait_pdf import export as export_pdf, BUTTON_CSS
  from model_rich import render as rich_model, CSS as MODEL_CSS
  from portrait_snapshots import archive
@@ -95,14 +97,14 @@ def render(site,out):
  def card(g,x):
   co=next((c['name'] for c in d['companies'] if c['slug']==x.get('company')),KINDS[g][0])
   return '<article class="p-card" data-portrait data-company="%s">%s<span class="p-type">%s</span><h2><a href="%s">%s</a></h2><p>%s</p><a class="p-link" href="%s">Portrait lesen →</a></article>'%(E(x.get('company','')),portrait_mark(x),E(co),path(g,x['slug']),E(x['name']),E(x['summary']),path(g,x['slug']))
- docs=[];urls=[]
+ docs=[];urls=[];lastmod={}
  for g in groups:
   label=KINDS[g][0];p=path(g);intro={'companies':'Wer entwickelt KI? Unternehmen und Forschungseinheiten, ihre Modelle und ihre Schwerpunkte.','models':'Konkrete KI-Modelle statt bloßer Produktnamen: Aufgaben, Zugang und Grenzen, mit Quellen.','benchmarks':'Was misst ein Benchmark, und was nicht? Methoden und Grenzen verständlich erklärt.'}[g]
   selection='<label>Anbieter<select id="pc"><option value="">Alle Anbieter</option>'+''.join('<option value="%s">%s</option>'%(c['slug'],E(c['name'])) for c in d['companies'])+'</select></label>' if g=='models' else ''
   checks=sorted({(x.get('rich_model') or {}).get('checked') or x.get('checked') or d['reviewed'] for x in d[g]})
   stand='Quellenstand: %s.'%fmt_de(checks[0]) if len(checks)==1 else 'Prüfstand je Portrait unterschiedlich: ältester %s, neuester %s; das jeweilige Datum steht auf der Porträtseite.'%(fmt_de(checks[0]),fmt_de(checks[-1]))
   inner=('<div class="p-topline">Das KI-Verzeichnis · Quellen statt Hype</div><h1>%s</h1><p class="p-lead">%s</p>%s<p class="p-note">'+stand+' Anbieterangaben sind keine unabhängigen Messergebnisse.</p><div class="p-filter"><label>Portraits durchsuchen<input id="pq" type="search" placeholder="Name, Aufgabe oder Begriff …"></label>%s</div><p id="pcount" class="p-count" role="status">%d Portraits</p><div class="p-grid">%s</div><p id="pempty" class="p-empty" hidden>Keine passenden Portraits. Versuche einen anderen Begriff.</p><script src="/assets/portraits.js" defer></script>')%(label,intro,tabs(g),selection,len(d[g]),''.join(card(g,x) for x in d[g]))
-  page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}});urls.append(base+p)
+  page(p,label+' im Portrait',intro,inner,{'@context':'https://schema.org','@type':'CollectionPage','name':label,'url':base+p,'mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':base+path(g,x['slug']),'name':x['name']} for i,x in enumerate(d[g])]}});urls.append(base+p);lastmod[base+p]=checks[-1]
   docs.append({'t':label+' im Portrait','u':p,'k':'Verzeichnis','d':intro,'g':label,'x':intro,'ts':0,'dt':fmt_dot(d['reviewed'])})
   for x in d[g]:
    p=path(g,x['slug']);keys=list(x['sources']);body='<div class="p-topline">%s · Portrait</div><h1>%s</h1><p class="p-lead">%s</p><p class="p-stand">Quellen geprüft am %s · Redaktion: Philipp Paulik</p>'%(label,E(x['name']),E(x['summary']),fmt_de(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']))
@@ -139,8 +141,10 @@ def render(site,out):
    if g in ('models','companies'):
     exports=export_pdf(ROOT,out,site,g,x,body,portrait_mark(x,True),logo_note(x),base+p,x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'],css+COMPANY_CSS+MODEL_CSS)
     body=body.replace('<div class="p-layout">',exports+'<div class="p-layout">',1) if '<div class="p-layout">' in body else body.replace('<section class="mr">',exports+'<section class="mr">',1) if '<section class="mr">' in body else body.replace('<section class="co-rich">',exports+'<section class="co-rich">',1)
+   if not technical and g=='companies' and x['slug']=='hugging-face':
+    body+='<section class="p-panel"><h2>Praxis bei Intelligenz Welt</h2><p><a href="/wissen/hugging-face/">Hugging Face nutzen: Modelle, Datensätze und den Hub verstehen →</a></p></section>'
    crumb='<nav class="p-breadcrumb" aria-label="Brotkrumen"><a href="/">Start</a> / <a href="%s">%s</a> / %s</nav>'%(path(g),label,E(x['name']))
-   page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,{'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':x.get('published','2026-10-19'),'dateModified':x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'],'author':{'@type':'Person','name':'Philipp Paulik'},'citation':[d['sources'][k]['url'] for k in dict.fromkeys(keys)],'mainEntityOfPage':base+p});urls.append(base+p)
+   page(p,x['name']+(' erklärt: API, Kontext, Preise & Grenzen' if x.get('rich_model') else ' im Portrait'),x['summary'],crumb+tabs(g)+portrait_mark(x,True)+logo_note(x)+body,{'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':x.get('published','2026-10-19'),'dateModified':x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'],'author':{'@type':'Person','name':'Philipp Paulik'},'citation':[d['sources'][k]['url'] for k in dict.fromkeys(keys)],'mainEntityOfPage':base+p});urls.append(base+p);lastmod[base+p]=x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']
    docs.append({'t':x['name']+' im Portrait','u':p,'k':label,'d':x['summary'],'g':x.get('company','')+' '+label,'x':' '.join([x['detail'],x['limits']]+([x['rich_model']['answer']]+[q+' '+a for q,a in x['rich_model']['faq']] if x.get('rich_model') else [])+([x['rich']['intro']]+[a[1] for a in x['rich']['sections']]+[a[0]+' '+a[1] for a in x['rich'].get('faq',[])]+[a[0]+' '+a[1] for a in x['rich'].get('offerings',[])]+x['rich'].get('checks',[]) if x.get('rich') else [])+[f['value'] for f in x.get('facts',[])]),'ts':0,'dt':fmt_dot(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed'])})
  (out/'portrait-search.json').write_text(json.dumps(docs,ensure_ascii=False))
  # Search is rebuilt earlier in both sites. Merge with deduplication, retaining existing search results.
@@ -151,7 +155,7 @@ def render(site,out):
  sp=out/'sitemap.xml'
  if sp.exists():
   text=sp.read_text();text=re.sub(r'<url>\s*<loc>'+re.escape(base)+r'/(?:unternehmen|ki-modelle|benchmarks)(?:/|<).*?</url>','',text,flags=re.S)
-  text=text.replace('</urlset>',''.join('<url><loc>'+u+'</loc><lastmod>'+d['reviewed']+'</lastmod></url>' for u in urls)+'</urlset>');sp.write_text(text)
+  text=text.replace('</urlset>',''.join('<url><loc>'+u+'</loc><lastmod>'+lastmod[u]+'</lastmod></url>' for u in urls)+'</urlset>');sp.write_text(text)
  # Portrait link in every header, footer; home teaser uses only static internal links.
  for f in out.rglob('*.html'):
   if any(p in ('content','tools','site','authorpage') for p in f.relative_to(out).parts):continue

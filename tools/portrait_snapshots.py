@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Immutable, content-addressed editorial snapshots. Network refresh is explicit."""
+from portrait_data import load_portraits
 from pathlib import Path
 import json,hashlib,datetime,urllib.request,argparse
 ROOT=Path(__file__).resolve().parents[1]
@@ -23,4 +24,4 @@ def refresh():
 if __name__=='__main__':
  a=argparse.ArgumentParser();a.add_argument('--refresh-github',action='store_true');args=a.parse_args()
  if args.refresh_github:refresh()
- else:archive(json.loads((ROOT/'content/portraits.json').read_text()))
+ else:archive(load_portraits())

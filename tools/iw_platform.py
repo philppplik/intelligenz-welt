@@ -1,4 +1,5 @@
 """Static German editorial entry points. The demo never sends inputs or calls a model."""
+import hashlib
 import html
 import json
 import os
@@ -7,6 +8,7 @@ import shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 from articles import load, card
+from iw_local import load_guides, overview, add_guides
 from zoneinfo import ZoneInfo
 from datetime import datetime
 
@@ -74,7 +76,8 @@ def build_platform(page, out, base):
     dst = out / 'assets' / 'iw-lab'
     dst.mkdir(parents=True, exist_ok=True)
     for name in ('lab.css','lab.js','preview.js','lab.svg'): shutil.copyfile(LAB / name, dst / name)
-    style = '<link rel="stylesheet" href="/assets/iw-lab/lab.css">'
+    style_version = hashlib.sha256((LAB/'lab.css').read_bytes()).hexdigest()[:12]
+    style = f'<link rel="stylesheet" href="/assets/iw-lab/lab.css?v={style_version}">'
     paths = []
     def add(path, title, desc, body, crumbs, typ='WebPage', extra=None):
         target = out / path.strip('/') / 'index.html'
@@ -90,6 +93,8 @@ def build_platform(page, out, base):
         paths.append(path)
     pillars = json.loads((LAB / 'pillars.json').read_text(encoding='utf-8'))
     assert len(pillars)==10 and len({p['slug'] for p in pillars})==10
+    local_groups = load_guides()
+    local_overview = overview(local_groups, cards)
     p_links = [('/wissen/'+p['slug']+'/',p['label'],p['description']) for p in pillars]
     launch_links=[x for x in p_links if x[0] in ('/wissen/kostenlose-ki-tools/','/wissen/ki-prompts/','/wissen/ki-lokal/')]
     preview_html=preview()
@@ -141,13 +146,13 @@ def build_platform(page, out, base):
         '<main class="w iwl"><div class="hero"><h1>Rubriken</h1><p>Von der Modellankündigung bis zum Einsatz im Alltag. Fünf Themen, um die richtigen Beiträge schneller zu finden.</p></div>'
         + topic_bar()+''.join(t_html)+'</main>',[('/rubriken/','Rubriken')],typ='CollectionPage')
     add('/wissen/','KI-Wissen: praktische Ratgeber für Alltag, Arbeit und Technik',
-        'Zehn KI-Ratgeber mit Praxisbeispielen und Primärquellen: kostenlose Tools, Prompts, Recherche, Bildgeneratoren, Agenten und API-Kosten.',
+        'KI-Ratgeber mit Praxisbeispielen und Primärquellen: kostenlose Tools, Prompts, Recherche, lokale KI und API-Kosten.',
         '<main class="w iwl"><div class="hero"><h1>KI-Wissen</h1><p>Erst verstehen, dann ausprobieren. Die Ratgeber helfen dir, das richtige Werkzeug zu wählen und Kosten und Datenwege zu prüfen.</p></div>'
         + ''.join('<section class="iwl-more"><h2>'+e(group)+'</h2>'+cards([x for x in p_links if x[0].strip('/').split('/')[-1] in slugs])+'</section>' for group,slugs in (
             ('Anfangen', {'kostenlose-ki-tools','chatgpt-alternativen','ki-prompts'}),
             ('Im Alltag anwenden', {'ki-bildgeneratoren','ki-recherche','ki-im-buero','ki-agenten'}),
             ('Technik und Kosten verstehen', {'ki-lokal','ki-api','ki-api-kosten'})))
-        +'</main>',[('/wissen/','KI-Wissen')],typ='CollectionPage')
+        +local_overview+'</main>',[('/wissen/','KI-Wissen')],typ='CollectionPage')
     for p in pillars:
         path='/wissen/'+p['slug']+'/'
         sections=''.join(f'<section id="abschnitt-{i}"><h2>{e(h)}</h2><p>{e(t)}</p></section>' for i,(h,t) in enumerate(p['sections'],1))
@@ -162,9 +167,11 @@ def build_platform(page, out, base):
         body=(f'<main class="w iwl"><article class="art iwl-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">KI-Wissen</a></nav>'
               f'<h1>{e(p["title"])}</h1><p class="meta">Stand: <time datetime="{STAMP}">7. Dezember 2026</time></p>'
               f'<p class="iwl-answer">{e(p["intro"])}</p>{sections}<section><h2>Quellen</h2><ul>{sources}</ul></section>'
-              f'<nav class="iwl-more" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>{reading}</ul></nav></article></main>')
+              + (local_overview if p['slug']=='ki-lokal' else '')
+              + f'<nav class="iwl-more" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>{reading}</ul></nav></article></main>')
         add(path,p['title'],p['description'],body,[('/wissen/','KI-Wissen'),(path,p['label'])],typ='Article',
             extra={'headline':p['title'],'dateModified':STAMP,'datePublished':STAMP,'mainEntityOfPage':base+path})
+    add_guides(add, local_groups, cards, base)
     for entry in landings:
         path='/werkzeuge/'+entry['slug']+'/'
         heading=entry['title']

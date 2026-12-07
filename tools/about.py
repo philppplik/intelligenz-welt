@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Expanded About page (/ueber-uns/). Stdlib only, no network. Post-build step: reuses the
 site shell of the generated page and replaces its <article>. Usage: python3 tools/about.py <out>"""
+from portrait_data import load_portraits
 import sys, json, re, html
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,7 +50,7 @@ FAQ = [
 
 def build(out):
     out = Path(out); f = out / 'ueber-uns' / 'index.html'; t = f.read_text()
-    d = json.loads((ROOT / 'content/portraits.json').read_text())
+    d = load_portraits()
     n_art = len(list((ROOT / 'content/articles').glob('*.json')))
     n_co, n_mo = len(d['companies']), len(d['models'])
     n_src = 6
