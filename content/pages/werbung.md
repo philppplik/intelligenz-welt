@@ -1,7 +1,9 @@
 <!-- desc: Wie Intelligenz Welt bezahlte Inhalte, Affiliate-Links und Werbung trennt und kennzeichnet. -->
 # Werbung & Affiliate: klar getrennt
 
-Wir bereiten Möglichkeiten vor, Intelligenz Welt durch passende Werbung zu finanzieren. Google AdSense, Werbenetzwerke und Anzeigenflächen sind nicht aktiviert. Einzelne Artikel können Affiliate-Links direkter Partnerprogramme enthalten; sie sind am Artikelanfang und direkt am Link gekennzeichnet. Ein erster Affiliate-Link steht im Artikel [Coding-Agenten im Alltag](/artikel/coding-agenten-alltag-setup-grenzen-review-pflicht/) (HOL Guard, Provision bei kostenpflichtigem Abo).
+Sie möchten bei Intelligenz Welt werben? Auf [Werben im KI-Magazin](/werben/) finden Sie eine Platzierungsvorschau, passende Formate und eine unverbindliche Anfragemöglichkeit.
+
+Hier erklären wir, wie wir Werbung und Redaktion trennen. Google AdSense und Werbenetzwerke sind nicht aktiviert. Direkt gebuchte Anzeigen werden eigenständig verwaltet; ungebuchte Plätze bleiben leer. Einzelne Artikel können gekennzeichnete Affiliate-Links enthalten. Ein Beispiel ist [Coding-Agenten im Alltag](/artikel/coding-agenten-alltag-setup-grenzen-review-pflicht/) (HOL Guard, Provision bei kostenpflichtigem Abo).
 
 ## Anzeige
 

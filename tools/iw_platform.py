@@ -1,9 +1,11 @@
 """Static German editorial entry points. The demo never sends inputs or calls a model."""
 import html
 import json
+import os
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urlsplit
 from articles import load, card
 from zoneinfo import ZoneInfo
 from datetime import datetime
@@ -17,7 +19,7 @@ TOPICS = [
     ('unternehmen', 'Unternehmen & Startups', 'Wer KI baut, finanziert und in Produkte bringt.', set(), r'\b(startup|finanzierung|übernahme|big tech|investoren|bewertung|börsengang)\w*', (('/unternehmen/', 'Unternehmens-Portraits'),)),
     ('forschung', 'Forschung', 'Studien und technische Ergebnisse, mit Fragen zur Aussagekraft.', set(), r'\b(forschung|studie|benchmark|evals?|paper|labor|universität|datensatz)\w*', (('/modelle/', 'Modell-Radar'),)),
     ('praxis', 'Praxis & Kreativ', 'Anleitungen und Beispiele für Arbeit, Medien und Gestaltung.', {'praxis'}, r'\b(fotografie|bildgenerator|design|kreativ|workflow|videoschnitt)\w*', (('/thema/praxis/', 'Alle Praxisartikel'),('/ki-chat/', 'KI-Labor'))),
-    ('politik', 'Politik & Recht', 'Regulierung, Datenschutz und die Frage, wer wofür verantwortlich ist.', set(), r'\b(regulierung|gesetz|ai act|behörde|datenschutz|urheberrecht|verordnung)\w*', (('/wissen/openrouter/', 'Datenwege bei OpenRouter'),)),
+    ('politik', 'Politik & Recht', 'Regulierung, Datenschutz und die Frage, wer wofür verantwortlich ist.', set(), r'\b(regulierung|gesetz|ai act|behörde|datenschutz|urheberrecht|verordnung)\w*', (('/wissen/ki-api/', 'Datenwege bei KI-APIs'),)),
 ]
 
 def e(s): return html.escape(str(s), quote=True)
@@ -44,11 +46,34 @@ def classify(article, topic):
     key = ' '.join((article['title'],article['dek'],*article.get('tags',[]))).lower()
     return bool(pattern and re.search(pattern,key))
 
+def preview():
+    configured=json.loads((LAB/'preview.json').read_text(encoding='utf-8'))['origin']
+    origin=(os.environ.get('IW_FREE_AI_DEV_ORIGIN') or configured).strip()
+    if not origin: return ''
+    u=urlsplit(origin)
+    dev = bool(os.environ.get('IW_FREE_AI_DEV_ORIGIN'))
+    # Only a deployed IW preview host can become a public data destination in a build.
+    cloud = u.scheme=='https' and re.fullmatch(r'iw-ki-[a-z0-9-]+[.]wasmer[.]app', u.hostname or '') and u.port is None
+    local = dev and u.scheme=='http' and u.hostname in ('localhost','127.0.0.1') and u.port is not None
+    if u.username or u.password or u.path or u.query or u.fragment or not (cloud or local): raise ValueError('Invalid IW preview origin')
+    return f'''<section class="iwl-box iwl-preview" id="iwl-preview" data-origin="{e(origin)}" aria-labelledby="iwl-preview-heading">
+    <h2 id="iwl-preview-heading">Live-Vorschau mit Zugangscode</h2>
+    <p>Bei „Antwort erzeugen“ wird der eingegebene Text zur Verarbeitung an den Modellanbieter übermittelt. Verwende nur Beispieldaten oder nicht vertrauliche Texte ohne persönliche Angaben. <a href="/datenschutz/#ki-labor">Informationen zur Verarbeitung</a></p>
+    <form id="iwl-preview-form" autocomplete="off"><fieldset>
+      <label for="iwl-preview-code">Zugangscode</label><input id="iwl-preview-code" type="password" maxlength="160" required autocomplete="off" spellcheck="false">
+      <label for="iwl-preview-task">Aufgabe</label><select id="iwl-preview-task"><option value="zusammenfassen">Text zusammenfassen</option><option value="erklaeren">Einfach erklären</option><option value="entwurf">Entwurf schreiben</option></select>
+      <label for="iwl-preview-prompt">Beispieltext</label><textarea id="iwl-preview-prompt" rows="5" maxlength="7000" required aria-describedby="iwl-preview-status"></textarea>
+      <label class="iwl-check"><input id="iwl-preview-ack" type="checkbox" required> Ich sende keinen vertraulichen Text und keine personenbezogenen Daten.</label>
+      <button id="iwl-preview-submit" type="submit" disabled>Antwort erzeugen</button>
+    </fieldset></form>
+    <p role="status" id="iwl-preview-status">Verfügbarkeit wird geprüft …</p><div class="iwl-out" id="iwl-preview-result" aria-live="polite"></div></section>
+    <script src="/assets/iw-lab/preview.js" defer></script>'''
+
 def build_platform(page, out, base):
     out = Path(out)
     dst = out / 'assets' / 'iw-lab'
     dst.mkdir(parents=True, exist_ok=True)
-    for name in ('lab.css','lab.js','lab.svg'): shutil.copyfile(LAB / name, dst / name)
+    for name in ('lab.css','lab.js','preview.js','lab.svg'): shutil.copyfile(LAB / name, dst / name)
     style = '<link rel="stylesheet" href="/assets/iw-lab/lab.css">'
     paths = []
     def add(path, title, desc, body, crumbs, typ='WebPage', extra=None):
@@ -64,8 +89,12 @@ def build_platform(page, out, base):
         target.write_text(text.replace('</head>',style+'</head>',1),encoding='utf-8')
         paths.append(path)
     pillars = json.loads((LAB / 'pillars.json').read_text(encoding='utf-8'))
-    assert {p['slug'] for p in pillars} == {'kostenlose-ki-tools','openrouter','ki-lokal'}
+    assert len(pillars)==10 and len({p['slug'] for p in pillars})==10
     p_links = [('/wissen/'+p['slug']+'/',p['label'],p['description']) for p in pillars]
+    launch_links=[x for x in p_links if x[0] in ('/wissen/kostenlose-ki-tools/','/wissen/ki-prompts/','/wissen/ki-lokal/')]
+    preview_html=preview()
+    landings=json.loads((LAB/'landing.json').read_text(encoding='utf-8'))
+    lab_landings=[('/werkzeuge/'+x['slug']+'/',x['title'],x['description']) for x in landings]
     examples = json.loads((LAB/'examples.json').read_text(encoding='utf-8'))
     opts = ''.join(f'<option value="{i}">{e(x["label"])}</option>' for i,x in enumerate(examples))
     lab = f'''<main class="w iwl"><section class="iwl-hero">
@@ -87,10 +116,12 @@ def build_platform(page, out, base):
       <noscript><p>Beispiel: Dienstag Entwürfe ansehen, bis Mittwoch Rückmeldung geben, Donnerstag entscheiden.</p></noscript>
       </section></div>
       <p class="iwl-disclaimer">Die Demo braucht kein Konto und nimmt keinen Freitext an. Sie sendet keine Beispieltexte an einen KI-Anbieter. Mehr zum <a href="/datenschutz/">Datenschutz</a>.</p>
+      {preview_html}
       <section class="iwl-more"><h2>Derselbe Text, drei verschiedene Ziele.</h2>
       <p>Eine Zusammenfassung spart Details. Eine Erklärung macht aus Fachbegriffen verständliche Bilder. Ein Entwurf nimmt dir den ersten Satz ab. Prüfe bei allen drei, ob Namen, Fristen und Aussagen zur Vorlage passen.</p>
       <p>Ein Prompt zum Mitnehmen: „Fasse den Text in drei Stichpunkten zusammen. Übernimm Zahlen und Termine exakt. Kennzeichne fehlende Informationen statt sie zu ergänzen.“</p></section>
-      <section class="iwl-more"><h2>Finde einen passenden Einstieg</h2>{cards(p_links)}</section></main>
+      <section class="iwl-more"><h2>Vorlagen für deine Aufgabe</h2>{cards(lab_landings)}</section>
+      <section class="iwl-more"><h2>Finde einen passenden Einstieg</h2>{cards(launch_links)}</section></main>
       <script id="iwl-examples" type="application/json">{json_script(examples)}</script><script src="/assets/iw-lab/lab.js" defer></script>'''
     add('/ki-chat/','KI-Chat ausprobieren: kostenlose Beispieldemo auf Deutsch',LAB_DESC,lab,[('/ki-chat/','KI-Labor')])
     arts = load(datetime.now(ZoneInfo('Europe/Berlin')), set())
@@ -109,15 +140,24 @@ def build_platform(page, out, base):
         'Finde KI-Artikel nach Thema: Modelle und Tools, Unternehmen und Startups, Forschung, kreative Praxis sowie Politik und Recht.',
         '<main class="w iwl"><div class="hero"><h1>Rubriken</h1><p>Von der Modellankündigung bis zum Einsatz im Alltag. Fünf Themen, um die richtigen Beiträge schneller zu finden.</p></div>'
         + topic_bar()+''.join(t_html)+'</main>',[('/rubriken/','Rubriken')],typ='CollectionPage')
-    add('/wissen/','KI-Wissen: kostenlose Tools, OpenRouter und lokale KI',
-        'Verständliche KI-Ratgeber mit Beispielen und weiterführenden Quellen: kostenlose Tools, OpenRouter und Modelle direkt auf deinem Rechner.',
+    add('/wissen/','KI-Wissen: praktische Ratgeber für Alltag, Arbeit und Technik',
+        'Zehn KI-Ratgeber mit Praxisbeispielen und Primärquellen: kostenlose Tools, Prompts, Recherche, Bildgeneratoren, Agenten und API-Kosten.',
         '<main class="w iwl"><div class="hero"><h1>KI-Wissen</h1><p>Erst verstehen, dann ausprobieren. Die Ratgeber helfen dir, das richtige Werkzeug zu wählen und Kosten und Datenwege zu prüfen.</p></div>'
-        +cards(p_links)+'</main>',[('/wissen/','KI-Wissen')],typ='CollectionPage')
+        + ''.join('<section class="iwl-more"><h2>'+e(group)+'</h2>'+cards([x for x in p_links if x[0].strip('/').split('/')[-1] in slugs])+'</section>' for group,slugs in (
+            ('Anfangen', {'kostenlose-ki-tools','chatgpt-alternativen','ki-prompts'}),
+            ('Im Alltag anwenden', {'ki-bildgeneratoren','ki-recherche','ki-im-buero','ki-agenten'}),
+            ('Technik und Kosten verstehen', {'ki-lokal','ki-api','ki-api-kosten'})))
+        +'</main>',[('/wissen/','KI-Wissen')],typ='CollectionPage')
     for p in pillars:
         path='/wissen/'+p['slug']+'/'
         sections=''.join(f'<section id="abschnitt-{i}"><h2>{e(h)}</h2><p>{e(t)}</p></section>' for i,(h,t) in enumerate(p['sections'],1))
         sources=''.join(f'<li><a href="{e(url)}">{e(label)}</a></li>' for label,url in p['sources'] if url.startswith(('https://','/')))
-        related=[x for x in p_links if x[0]!=path]+[('/ki-chat/','Zum KI-Labor','Vergleiche drei Antworten an einem Beispiel.')]
+        group={'kostenlose-ki-tools':('chatgpt-alternativen','ki-prompts'),'ki-api':('ki-api-kosten','ki-lokal'),
+               'ki-lokal':('ki-api','kostenlose-ki-tools'),'chatgpt-alternativen':('kostenlose-ki-tools','ki-prompts'),
+               'ki-prompts':('ki-im-buero','ki-recherche'),'ki-bildgeneratoren':('ki-prompts','kostenlose-ki-tools'),
+               'ki-agenten':('ki-api','ki-im-buero'),'ki-recherche':('ki-prompts','ki-im-buero'),
+               'ki-api-kosten':('ki-api','ki-lokal'),'ki-im-buero':('ki-prompts','ki-agenten')}
+        related=[x for x in p_links if x[0].strip('/').split('/')[-1] in group[p['slug']]]+[('/ki-chat/','Zum KI-Labor','Vergleiche drei Antworten an einem Beispiel.')]
         reading=''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for u,t,_ in related)
         body=(f'<main class="w iwl"><article class="art iwl-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">KI-Wissen</a></nav>'
               f'<h1>{e(p["title"])}</h1><p class="meta">Stand: <time datetime="{STAMP}">7. Dezember 2026</time></p>'
@@ -125,6 +165,25 @@ def build_platform(page, out, base):
               f'<nav class="iwl-more" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>{reading}</ul></nav></article></main>')
         add(path,p['title'],p['description'],body,[('/wissen/','KI-Wissen'),(path,p['label'])],typ='Article',
             extra={'headline':p['title'],'dateModified':STAMP,'datePublished':STAMP,'mainEntityOfPage':base+path})
+    for entry in landings:
+        path='/werkzeuge/'+entry['slug']+'/'
+        heading=entry['title']
+        task='/ki-chat/?aufgabe='+entry['task']+'#beispiele'
+        details=''.join(f'<section><h2>{e(h)}</h2><p>{e(t)}</p></section>' for h,t in entry['checks'])
+        body=(f'<main class="w iwl"><article class="art iwl-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/ki-chat/">KI-Labor</a></nav>'
+              f'<h1>{e(heading)}</h1><p class="iwl-answer">{e(entry["intro"])}</p>'
+              f'<p><a class="btn" href="{e(task)}">Beispieldemo ausprobieren</a></p>'
+              f'<section><h2>Prompt zum Kopieren</h2><blockquote>{e(entry["prompt"])}</blockquote></section>'
+              f'<section><h2>Vorher und nachher</h2><h3>Ausgangstext</h3><div class="iwl-sample">{e(entry["source"])}</div>'
+              f'<h3>Eine mögliche Antwort</h3><div class="iwl-out">{e(entry["example"])}</div><p>Vorbereitetes Beispiel, keine Live-Modellausgabe.</p></section>{details}'
+              f'<p><a href="/wissen/{e(entry["pillar"])}/">Im passenden KI-Ratgeber weiterlesen</a>.</p></article></main>')
+        add(path,heading,entry['description'],body,[('/ki-chat/','KI-Labor'),(path,heading)])
+    old=out/'wissen'/'openrouter'/'index.html'
+    old.parent.mkdir(parents=True,exist_ok=True)
+    old.write_text('<!doctype html><html lang="de"><head><meta charset="utf-8"><title>KI-API-Ratgeber verschoben</title>'
+                   '<link rel="canonical" href="'+base+'/wissen/ki-api/"><meta name="robots" content="noindex,follow">'
+                   '<meta http-equiv="refresh" content="0;url=/wissen/ki-api/"></head>'
+                   '<body><p>Weiter zum <a href="/wissen/ki-api/">KI-API-Ratgeber</a>.</p></body></html>',encoding='utf-8')
     hp=out/'index.html'; h=hp.read_text(encoding='utf-8')
     marker='<section class="lead" aria-label="Top-Story">'
     if marker not in h: raise RuntimeError('IW homepage editorial anchor missing')

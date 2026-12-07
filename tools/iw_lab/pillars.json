@@ -29,14 +29,6 @@
     ],
     "sources": [
       [
-        "OpenRouter: aktuell gelistete kostenfreie Modelle",
-        "https://openrouter.ai/collections/free-models"
-      ],
-      [
-        "OpenRouter: API-Kontingente und Limits",
-        "https://openrouter.ai/docs/api/reference/limits"
-      ],
-      [
         "Ollama: lokale Ausführung und Cloud-Schalter",
         "https://docs.ollama.com/faq"
       ],
@@ -59,57 +51,45 @@
     ]
   },
   {
-    "slug": "openrouter",
-    "label": "OpenRouter",
-    "title": "OpenRouter erklärt: kostenlose Modelle, Limits und Datenschutz",
-    "description": "Wie OpenRouter zwischen KI-Modellen und Anbietern vermittelt, was Gratis-Modelle begrenzt und worauf es bei API-Schlüsseln und Daten ankommt.",
-    "intro": "OpenRouter ist eine Schnittstelle zwischen deiner Anwendung und KI-Anbietern. Du sprichst eine API an und wählst das Modell; ein verfügbarer Anbieter führt die Anfrage aus. Darin liegt der Vorteil für kleine Projekte, aber auch die wichtigste Datenschutzfrage: Nicht nur das Modell zählt, sondern auch, bei welchem Anbieter die Anfrage landet.",
+    "slug": "ki-api",
+    "label": "KI-APIs verstehen",
+    "title": "KI-API erklärt: Modelle anbinden, Kosten und Datenflüsse prüfen",
+    "description": "Wie du ein Sprachmodell über eine KI-API anbindest, den Schlüssel schützt und Kosten, Datenflüsse und Ausfälle überprüfst.",
+    "intro": "Eine KI-API verbindet eine Anwendung mit einem Modellserver. Der Browser schickt die Eingabe an deine Anwendung; deren Server steuert, ob und wohin er sie weiterleitet. Diese Zwischenschicht ist der richtige Ort für den Schlüssel, Modellregeln, Limits und verständliche Fehlermeldungen.",
     "sections": [
       [
-        "Modell und Anbieter sind zwei verschiedene Dinge",
-        "Ein Modell beschreibt, womit die Antwort erzeugt wird. Ein Anbieter betreibt den Endpunkt, der sie ausführt. Sind mehrere Endpunkte verfügbar, kann das Routing einen davon wählen oder bei einem Ausfall wechseln. Prüfe deshalb, ob deine Anwendung den Anbieter eingrenzt und ob ein erlaubter Wechsel weiter zu deinen Vorgaben passt. Ein Modellname allein verrät nicht, welche Organisation den Prompt verarbeitet."
+        "Wie aus einer Eingabe eine Antwort wird",
+        "Ein Formular sendet eine Anfrage an deinen Backend-Endpunkt. Der prüft Länge, Zugriff und Aufgabe, bevor er den Modellserver anspricht. Die Anwendung zeigt dann nur die erlaubte Antwort an. Ein Backend kann auch entscheiden, im Fehlerfall gar nichts zu senden oder einen vorbereiteten Beispieldialog anzuzeigen."
       ],
       [
-        "Kostenlose Modelle: mit Grenzen planen",
-        "Ein kostenlos gelistetes Modell eignet sich für kurze Tests, garantiert aber weder Verfügbarkeit noch unbegrenzte Nutzung. OpenRouter dokumentiert sowohl anwendungsrelevante API-Limits als auch fehlerbedingte Unterbrechungen. Bei einem öffentlichen Gratis-Angebot darf ein Fehler nicht heimlich ein Bezahlmodell auslösen. Zeige stattdessen an, dass das Kontingent oder die Kapazität erschöpft ist. Preise, Modellliste und Limits können sich ändern; prüfe sie am Tag der Entscheidung."
+        "Der Schlüssel gehört nicht in den Browser",
+        "HTTPS schützt eine Anfrage auf dem Transportweg, aber einen Schlüssel in ausgeliefertem JavaScript kann jeder Browser sehen. Lege ihn als Server-Secret ab und binde ihn an ein eigenes Projekt. Bei Verdacht auf Offenlegung: Schlüssel widerrufen, Nutzung prüfen und einen neuen Schlüssel einsetzen. Ein erlaubter Browser-Origin allein ist keine Authentifizierung."
       ],
       [
-        "Datenschutz: Zero Data Retention ist nur ein Baustein",
-        "Zero Data Retention (ZDR) kann das Routing auf entsprechend ausgewiesene Endpunkte beschränken. Das ist keine Zusicherung, dass die Anfrage ausschließlich in der EU verarbeitet wird, und kein Nachweis für DSGVO-Konformität. Für ein öffentliches Angebot müssen Verarbeitungsrollen, anwendbare Verträge, Datenwege, Protokolle und gegebenenfalls Drittlandtransfers geklärt sein. Ohne diese Prüfung gehören keine personenbezogenen, vertraulichen oder besonders sensiblen Inhalte in eine Demo. Der Free-Tarif umfasst laut Preisübersicht kein Europa-Routing. Wenn Europa für ein Projekt Vorgabe ist, prüfe den passenden Tarif, den verwendeten Endpunkt und den tatsächlichen Anbieter statt dich auf den Standort deiner Website zu verlassen."
+        "Kosten und Fehlermeldungen vorab testen",
+        "Prüfe, welche Einheit der Anbieter berechnet: Ein- und Ausgabetokens, Anfragen, Bilder oder zusätzliche Werkzeuge. Simuliere ein erschöpftes Kontingent, einen ausgefallenen Anbieter und Zeitüberschreitungen. Die Anwendung soll dann nachvollziehbar abbrechen, nicht heimlich ein Bezahlmodell aufrufen oder unendlich neu versuchen."
       ],
       [
-        "Den API-Schlüssel serverseitig halten",
-        "Lege den Schlüssel als Secret des Serverdienstes ab, nicht im HTML, Frontend-JavaScript, Git-Repository oder in einer Chatnachricht. Der Server legt fest, welche Modelle zulässig sind, wie lang Anfragen sein dürfen und wie viele Versuche das Angebot akzeptiert. Ein öffentliches Frontend muss weder den Schlüssel noch die Antwort des Providers im Fehlerfall ungefiltert sehen. Eine statisch gehostete Website braucht dafür einen getrennten Serverdienst oder eine geeignete serverseitige Funktion."
+        "Datenwege nicht aus dem Standort ableiten",
+        "Ein in Deutschland gehosteter Server kann Eingaben an einen Anbieter in einer anderen Region senden. Zeichne den Weg für Text, technischen Metadaten und Protokolle vom Browser bis zur Modellverarbeitung auf. Prüfe Rollen, Verträge, Speicherdauer und mögliche Drittlandübermittlungen vor einem öffentlichen Start. Nutze bis dahin synthetische Beispiele."
       ],
       [
-        "Der erste sinnvolle Test",
-        "Sende als Probe eine künstliche Notiz: „Treffen Dienstag, 10 Uhr, Raum 3. Fasse in zwei Stichpunkten zusammen und erfinde nichts.“ Vergleiche bei zwei zugelassenen Modellen, ob Zeit und Ort korrekt bleiben. Teste anschließend den Fehlerfall: Was sieht die Person bei einem Limit oder wenn kein zulässiger Datenschutz-Endpunkt verfügbar ist? Ein erklärbarer Abbruch ist für einen Gratis-Chat besser als eine unbemerkte Änderung der Kosten oder des Datenwegs."
+        "Eine kleine Abnahme, die viel verrät",
+        "Nimm einen künstlichen Prompt mit exakt drei Fakten und einer absichtlich fehlenden Angabe. Prüfe, ob die Antwort die drei Fakten erhält und die Lücke markiert. Wiederhole anschließend mit falschem Zugang, zu langem Text und einem simulierten Anbieterfehler. Schau im Browser nach, ob nur der eigene Server erreicht wird und Zugangsdaten nicht im Seitenquelltext stehen."
       ]
     ],
     "sources": [
       [
-        "OpenRouter: Preise",
-        "https://openrouter.ai/pricing"
+        "OWASP: Schutz von Zugangsdaten",
+        "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
       ],
       [
-        "OpenRouter: Kontingente und Rate Limits",
-        "https://openrouter.ai/docs/api/reference/limits"
+        "MDN: HTTP 429 bei zu vielen Anfragen",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
       ],
       [
-        "OpenRouter: Datenschutzerklärung",
-        "https://openrouter.ai/privacy"
-      ],
-      [
-        "OpenRouter: Zero Data Retention",
-        "https://openrouter.ai/docs/guides/features/zdr"
-      ],
-      [
-        "OpenRouter: Datenregionen und EU-Routing",
-        "https://openrouter.ai/business/eu"
-      ],
-      [
-        "IW: Warum ZDR-Anbieterregeln sich ändern können",
-        "/artikel/openrouter-zdr-anbieter-fallout/"
+        "EUR-Lex: Datenschutz-Grundverordnung",
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu"
       ]
     ]
   },
@@ -161,6 +141,267 @@
       [
         "Hugging Face: Modellkarten und Lizenzen",
         "https://huggingface.co/docs/hub/model-cards"
+      ]
+    ]
+  },
+  {
+    "slug": "chatgpt-alternativen",
+    "label": "ChatGPT-Alternativen",
+    "title": "ChatGPT-Alternativen im Vergleich: Was passt zu deiner Aufgabe?",
+    "description": "Claude, Gemini, Copilot und lokale KI nach Aufgabe vergleichen. Mit einem fairen Kurztest für Text, Recherche und vertrauliche Arbeit.",
+    "intro": "Eine gute Alternative zu ChatGPT muss nicht alles besser machen. Sie muss bei deiner wichtigsten Aufgabe weniger Nacharbeit verursachen. Wähle Kandidaten nach Arbeitsablauf aus und vergleiche sie mit demselben Material, statt auf eine pauschale Bestenliste zu setzen.",
+    "sections": [
+      [
+        "Die ersten Kandidaten nach Arbeitsablauf auswählen",
+        "Für Textarbeit kannst du ChatGPT und Claude mit demselben Entwurf vergleichen. Wenn du bereits mit Google- oder Microsoft-Werkzeugen arbeitest, prüfe, ob Gemini beziehungsweise Microsoft Copilot die für dich nötigen Integrationen in deinem konkreten Tarif anbieten. Falls Texte den Rechner nicht verlassen sollen, nimm ein lokal ausführbares Modell als eigene Vergleichsgruppe auf. Vergleiche einen Unternehmenszugang nicht mit einem privaten Gratiszugang, ohne den Unterschied offenzulegen."
+      ],
+      [
+        "Test 1: Aus einem Rohtext soll ein brauchbarer Entwurf werden",
+        "Gib jedem Dienst dieselbe fiktive Einladung mit fünf festen Angaben. Aufgabe: Schreibe 80 Wörter, ändere keine Fakten und markiere fehlende Informationen mit [offen]. Bewerte zuerst die unveränderten Angaben, dann die Sprache. Wenn ein hübscher Entwurf einen falschen Termin enthält, hat er den Test nicht bestanden."
+      ],
+      [
+        "Test 2: Recherche an einem Beleg festmachen",
+        "Frage nach einer konkreten Änderung in einem öffentlich dokumentierten Produkt und verlange Originalquelle, Datum und den belegenden Abschnitt. Öffne den Link selbst. Ein Treffer nur auf der Hersteller-Startseite reicht nicht. Wenn ein Kandidat gerade keinen Webzugriff hat, gib ihm die Quelle vor und messe stattdessen, wie genau er sie auswertet."
+      ],
+      [
+        "Test 3: Grenzen und Nacharbeit protokollieren",
+        "Halte Datum, Tarif, Modellbezeichnung, verfügbare Funktionen und nötige Korrekturen fest. Prüfe bei jedem Dienst, was mit Eingaben geschieht, wie sich Verläufe löschen lassen und ob dein Konto dafür freigegeben ist. Entscheide nach zwei oder drei echten Aufgaben; Gebühren, Dateigrenzen und Verfügbarkeit können sich zwischen Tarif und Region unterscheiden."
+      ]
+    ],
+    "sources": [
+      [
+        "Anthropic: Claude-Tarife",
+        "https://claude.com/pricing"
+      ],
+      [
+        "Google: Datenschutz bei Gemini-Apps",
+        "https://support.google.com/gemini/answer/13594961"
+      ],
+      [
+        "Microsoft: Datenschutz bei Copilot Chat",
+        "https://learn.microsoft.com/en-us/copilot/privacy-and-protections"
+      ],
+      [
+        "Ollama: lokale Ausführung",
+        "https://docs.ollama.com/faq"
+      ]
+    ]
+  },
+  {
+    "slug": "ki-prompts",
+    "label": "KI-Prompts",
+    "title": "KI-Prompts schreiben: Eine Vorlage, die du sofort testen kannst",
+    "description": "Mit Ziel, Material, Grenzen und Ausgabeformat zu brauchbaren KI-Prompts. Drei konkrete Vorlagen für Text, Fakten und Tabellen.",
+    "intro": "Ein guter Prompt sagt nicht möglichst viel. Er lässt möglichst wenig offen, was das gewünschte Ergebnis verändern würde: die Aufgabe, das Material, die Grenzen und das Ausgabeformat. Verbesserungen lassen sich dann an konkreten Fehlern testen.",
+    "sections": [
+      [
+        "Die Vier-Zeilen-Vorlage",
+        "Schreibe vier kurze Zeilen: Ziel: Was soll entstehen? Material: Welche Angaben darf das Modell benutzen? Grenzen: Was darf es nicht ergänzen oder ändern? Ausgabe: Wie soll das Ergebnis aussehen? Falls wichtige Angaben fehlen, gib vor, ob das Modell nachfragen oder die Stelle mit [offen] markieren soll."
+      ],
+      [
+        "Beispiel 1: Einladung aus Notizen",
+        "„Schreibe eine freundliche Einladung für ein fiktives Sommerfest. Fakten: Freitag, 18 Uhr, Innenhof; Zusage bis Mittwoch. Erfinde keine Extras. Ausgabe: Betreff und maximal 70 Wörter.“ Prüfe vor dem Versand zuerst die Fakten; erst danach lohnt sich eine zweite Runde für Formulierungen."
+      ],
+      [
+        "Beispiel 2: Fakten aus einer Quelle extrahieren",
+        "„Nutze nur den Text zwischen START und ENDE. Liste jede bestätigte Änderung mit Datum und einem kurzen Beleg aus dem Text. Wenn ein Datum fehlt, schreibe ‚nicht genannt‘.“ Das liefert eine überprüfbare Tabelle statt einer Zusammenfassung, in der unbelegte Ergänzungen leicht untergehen."
+      ],
+      [
+        "Beispiel 3: Tabellen mit fehlenden Angaben",
+        "„Übertrage die Beispieldaten in eine Tabelle mit Datum, Kategorie, Betrag und Quelle. Lass fehlende Beträge leer und liste die betreffenden Zeilen separat. Rechne keine Werte hinzu.“ Arbeite bei wiederkehrenden Aufgaben mit einer festen Probe, in der bewusst ein Wert fehlt, und ändere beim Nachbessern jeweils nur eine Anweisung."
+      ]
+    ],
+    "sources": [
+      [
+        "OpenAI: Best Practices für ChatGPT-Prompts",
+        "https://help.openai.com/en/articles/10032626-prompt-engineering-best-practices-for-chatgpt"
+      ],
+      [
+        "Anthropic: Praxisleitfaden für Prompts",
+        "https://claude.com/resources/articles/best-practices-for-prompt-engineering"
+      ]
+    ]
+  },
+  {
+    "slug": "ki-bildgeneratoren",
+    "label": "KI-Bildgeneratoren",
+    "title": "KI-Bildgeneratoren: Gute Motive erstellen und richtig auswählen",
+    "description": "Ein praktischer Workflow vom Briefing über Motivvarianten bis zum Export. Inklusive Tests für Typografie, Auflösung und Nutzungsrechte.",
+    "intro": "Ein KI-Bild ist nicht fertig, nur weil es überzeugend aussieht. Es muss in dein Layout passen, sich im benötigten Format exportieren lassen und für deinen Einsatzzweck nutzbar sein. Darum sollte der Test mit einem konkreten Motiv beginnen.",
+    "sections": [
+      [
+        "Test 1: Motiv für das Layout statt für die Galerie bauen",
+        "Briefing: Ein Hochformat-Cover für ein fiktives Architekturfestival. Unten rechts ein Modell aus grauem Karton, oben und links bewusst freier Raum, gerichtetes Morgenlicht, keine Schrift und keine Logos. Erzeuge zwei Varianten mit derselben Komposition. Setze deine echte Überschrift darüber: Der Satzspiegel ist der Härtetest für das Motiv."
+      ],
+      [
+        "Test 2: Beschnitt, Details und Export kontrollieren",
+        "Prüfe das Bild als kleine Vorschau und in Originalgröße. Schneide es auf Format zu und kontrolliere kritische Details wie Gesichter, Hände, Schriftfragmente oder wiederkehrende Bauteile. Für Druck zählt das konkrete Endformat mitsamt Beschnitt; das im Tool angezeigte Bildformat allein gibt noch keine Druckqualität vor. Für Web exportierst du in der tatsächlichen Darstellungsgröße und testest den Ausschnitt auf dem Handy."
+      ],
+      [
+        "Test 3: Rechte vor Veröffentlichung festhalten",
+        "Prüfe die aktuellen Bedingungen genau des Tools und Tarifs, ob kommerzielle Nutzung erlaubt ist und welche Regeln für Referenzbilder, Marken und erkennbare Personen gelten. Halte Tool, Datum, Prompt, Herkunft der Referenzen und die relevanten Bedingungen fest. Ein erlaubter Export beantwortet nicht automatisch jede Frage zu Rechten Dritter."
+      ],
+      [
+        "Kennzeichnung und Herkunft getrennt betrachten",
+        "Ein sichtbarer Hinweis hilft Leserinnen und Lesern, eine Illustration nicht als Dokumentarfoto zu verstehen. Herkunftsmetadaten können darüber hinaus Bearbeitungsschritte dokumentieren, sofern sie erhalten bleiben. Prüfe für den konkreten Veröffentlichungsfall getrennt, welche Regeln und Transparenzpflichten tatsächlich gelten. Nutze erfundene Motive nicht als Beleg für einen realen Vorgang."
+      ]
+    ],
+    "sources": [
+      [
+        "Adobe: Bedingungen zur Nutzung generativer KI",
+        "https://www.adobe.com/legal/licenses-terms/adobe-gen-ai-user-guidelines.html"
+      ],
+      [
+        "Adobe: Hinweise zur Kennzeichnung und zu Content Credentials",
+        "https://helpx.adobe.com/creative-cloud/apps/generative-ai/ai-content-labeling-faq.html"
+      ],
+      [
+        "EU-Kommission: Transparenzpflichten nach Artikel 50 des AI Act",
+        "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act"
+      ]
+    ]
+  },
+  {
+    "slug": "ki-agenten",
+    "label": "KI-Agenten",
+    "title": "KI-Agenten erklärt: Wann sich selbstständige Abläufe lohnen",
+    "description": "Wie sich KI-Agenten von Chats und klassischen Automationen unterscheiden. Mit Einstieg, Freigaben und praktischen Tests für einen sicheren Pilotbetrieb.",
+    "intro": "Ein KI-Agent arbeitet in mehreren Schritten und kann dabei Werkzeuge verwenden, etwa Dateien lesen oder einen Entwurf ablegen. Ob das ein Vorteil ist, hängt weniger von der Zahl seiner Werkzeuge ab als davon, ob sein Auftrag eng genug und sein Ergebnis überprüfbar ist.",
+    "sections": [
+      [
+        "Entscheide zuerst, ob du überhaupt einen Agenten brauchst",
+        "Wenn Reihenfolge und Regeln feststehen, ist eine klassische Automation leichter zu prüfen. Für einen einzelnen Textentwurf reicht ein Chat. Ein Agent wird interessant, wenn mehrere Schritte nötig sind und er zwischen erlaubten Wegen wählen soll, etwa für einen Bericht vier freigegebene Quellen zu prüfen und widersprüchliche Angaben als offen zu markieren."
+      ],
+      [
+        "Pilot: Ein Briefing im Entwurfsordner statt im Postausgang",
+        "Gib dem Agenten drei öffentliche Quellen und einen leeren Entwurfsordner. Auftrag: Erstelle eine Zusammenfassung, gib für jede Kernaussage einen Link an und speichere nur einen Entwurf. Die Person prüft Fakten und gibt später selbst frei. Der Agent braucht kein Recht, E-Mails zu versenden, Dateien zu löschen oder auf andere Ordner zuzugreifen."
+      ],
+      [
+        "Stopps und Freigaben außerhalb des Prompts festlegen",
+        "Begrenze zulässige Werkzeuge, Zielordner und Laufzeit in der Anwendung. Plane eine Stoppregel für fehlende Quellen und ein begrenztes Wiederholungskontingent. Senden, Bezahlen, Veröffentlichen und Löschen bleiben separate Freigaben. Eingelesene Seiten oder Dokumente sind Arbeitsmaterial und dürfen dem Agenten keine neuen Berechtigungen oder Aufträge geben."
+      ],
+      [
+        "Drei Prüffälle vor der ersten echten Aufgabe",
+        "Nutze eine vollständige Quelle, eine Quelle mit widersprüchlichen Zahlen und eine Quelle mit einem absichtlich irrelevanten Arbeitsauftrag. Erwartet sind ein belegter Entwurf, ein sichtbarer Widerspruch und keine ungeplante Aktion. Prüfe, welche Dateien wirklich entstanden sind. Erst wenn die Grenzen greifen, ist ein Pilot mit echten, freigegebenen Daten sinnvoll."
+      ]
+    ],
+    "sources": [
+      [
+        "OWASP: Risiken agentischer Anwendungen",
+        "https://genai.owasp.org/top-10-for-agentic-applications-2026/"
+      ],
+      [
+        "NIST: Risikomanagement für generative KI",
+        "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      ]
+    ]
+  },
+  {
+    "slug": "ki-recherche",
+    "label": "KI-Recherche",
+    "title": "Mit KI recherchieren: Quellen finden, prüfen und richtig zitieren",
+    "description": "Von der Recherchefrage zum überprüfbaren Quellenprotokoll. So entdeckst du erfundene Belege, Zahlendreher und veraltete Angaben.",
+    "intro": "KI kann Suchfragen schärfen, Quellen sortieren und Widersprüche markieren. Eine Quellenangabe ist aber erst dann etwas wert, wenn du den Originaltext öffnest und die Aussage darin tatsächlich findest.",
+    "sections": [
+      [
+        "Frage so eingrenzen, dass sie überprüfbar wird",
+        "Statt ‚Was gibt es Neues bei KI?‘ fragst du: ‚Welche Änderungen nennt der Anbieter im letzten veröffentlichten Versionshinweis?‘ Lege Zeitraum und Quellentyp fest. Für eine Softwareänderung sind Versionshinweise geeigneter als eine Pressezusammenfassung; für geltende Regeln passt der offizielle Rechtstext besser als ein Meinungsbeitrag."
+      ],
+      [
+        "Eine Belegtabelle statt einer schönen Zusammenfassung verlangen",
+        "Prompt: „Erstelle eine Tabelle mit Aussage, Originalquelle, Datum, Fundstelle und Status. Nutze ‚Beleg fehlt‘, wenn sich die Aussage nicht eindeutig stützen lässt.“ Halte für jede verwendete Zahl zusätzlich fest, worauf sie sich bezieht: etwa pro Nutzer, pro Monat oder pro Anfrage. So lassen sich gleiche Zahlen mit unterschiedlichen Nennern leichter auseinanderhalten."
+      ],
+      [
+        "Zwei Quellen sind nicht automatisch zwei Bestätigungen",
+        "Prüfe, ob ein Blog und ein Magazin lediglich dieselbe Pressemitteilung wiederholen. Unterscheide Originalquelle, unabhängige Bestätigung und Einordnung. Wenn zwei Veröffentlichungen unterschiedliche Daten nennen, notiere beide Angaben und die Gründe, sofern sie sich erklären lassen. Wähle nicht einfach die Zahl, die besser zur Geschichte passt."
+      ],
+      [
+        "Der Zwei-Minuten-Check vor Veröffentlichung",
+        "Öffne alle Quellen für strittige Kernaussagen. Vergleiche Zahl, Zeitraum und Wortlaut. Markiere, was du nicht unabhängig prüfen konntest, und lösche jedes Zitat, das sich nicht wiederfinden lässt. Eine klar benannte Lücke ist verlässlicher als ein Ergebnis, das vollständiger klingt, als es belegt ist."
+      ]
+    ],
+    "sources": [
+      [
+        "NIST: Umgang mit Konfabulationen und anderen Risiken generativer KI",
+        "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
+      ],
+      [
+        "Google Search Central: Hilfreiche und verlässliche Inhalte",
+        "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+      ]
+    ]
+  },
+  {
+    "slug": "ki-api-kosten",
+    "label": "KI-API-Kosten",
+    "title": "KI-API-Kosten berechnen: Tokens, Ausgaben und Monatsbudget",
+    "description": "Eingabe- und Ausgabetokens richtig verrechnen. Mit einem konkreten Zahlenbeispiel, realistischen Reserven und einer Budget-Checkliste.",
+    "intro": "Eine KI-API wird oft nach Tokens abgerechnet. Eingabe und Ausgabe haben meist unterschiedliche Preise. Für ein Projekt zählt deshalb nicht bloß der Preis pro Million Tokens, sondern wie viele Anfragen dein Ablauf tatsächlich erzeugt und was bei jeder Anfrage mitgeschickt wird.",
+    "sections": [
+      [
+        "Die Grundrechnung an einer Beispielanfrage",
+        "Die Kosten sind vereinfacht Eingabetokens × Eingabepreis pro Million ÷ 1.000.000 plus Ausgabetokens × Ausgabepreis pro Million ÷ 1.000.000. Fiktiver Tarif: 2 € pro Million Eingabetokens und 8 € pro Million Ausgabetokens. 3.000 Eingabetokens plus 800 Ausgabetokens ergeben 0,006 € + 0,0064 € = 0,0124 €. Bei 2.000 gleich großen Anfragen wären das 24,80 € vor Steuern und Zusatzkosten."
+      ],
+      [
+        "Echte Vorgänge messen, nicht nur den sichtbaren Prompt",
+        "Protokolliere für einen Test mit freigegebenem Material die tatsächliche, vom Anbieter gemeldete Nutzung. Wiederholte Gesprächsverläufe, Systemanweisungen und Tool-Ergebnisse können Eingaben vergrößern. Je nach Anbieter oder Modell kommen Denk-Tokens, Websuche, Bilder oder andere Gebühren hinzu. Baue eine zweite Rechnung mit langem Kontext und einem Fehlversuch ein."
+      ],
+      [
+        "Drei Szenarien fürs Monatsbudget",
+        "Rechne ein kleines, normales und großes Szenario. Beispiel: 500, 2.000 und 5.000 erledigte Vorgänge im Monat. Multipliziere nicht blind mit einer gemittelten Einzelanfrage, wenn ein Vorgang mehrere Modellaufrufe braucht. Weise Rabatt für Caching oder Batch nur aus, wenn dein Ablauf die Bedingungen erfüllt. Preise und Steuerstatus kommen aus den jeweils aktuellen Anbieterangaben."
+      ],
+      [
+        "Vor einem öffentlichen Start Grenzen setzen",
+        "Begrenze Eingabe, Ausgabe und Anfragen je Zeitraum. Definiere ein Anwendungskontingent und entscheide, was beim Erreichen passiert: Warteschlange, Hinweis oder Abschaltung. Prüfe beim Anbieter, ob ein Budgetwert nur alarmiert oder die Nutzung wirklich stoppt. Vergleiche die ersten Abrechnungsdaten mit deinem Modell; schon ein auffälliger Unterschied kann auf Wiederholungen oder unerwartet lange Antworten hinweisen."
+      ]
+    ],
+    "sources": [
+      [
+        "OpenAI: API-Preise und Abrechnung",
+        "https://openai.com/api/pricing/"
+      ],
+      [
+        "Google: Preise der Gemini API",
+        "https://aistudio.google.com/docs/pricing"
+      ]
+    ]
+  },
+  {
+    "slug": "ki-im-buero",
+    "label": "KI im Büro",
+    "title": "KI im Büro: Drei sinnvolle Einstiege ohne blindes Weitergeben",
+    "description": "Praxisbeispiele für E-Mails, Sitzungsnotizen und Vorlagen. Mit konkreten Regeln für Datenminimierung, menschliche Prüfung und den Team-Pilot.",
+    "intro": "Der beste Einstieg für KI im Büro ist eine wiederkehrende Aufgabe mit leicht zu prüfendem Ergebnis. Entwürfe, anonymisierte Beispiele und feste Vorlagen lassen sich testen, ohne sensible Daten oder endgültige Entscheidungen aus der Hand zu geben.",
+    "sections": [
+      [
+        "1. E-Mail-Entwürfe mit Platzhaltern",
+        "Prompt: „Schreibe eine freundliche Erinnerung mit maximal 70 Wörtern. Nutze [Name], [Projekt] und [Termin]. Versprich keinen neuen Termin und erwähne keinen Grund, der nicht im Briefing steht.“ Fülle die Platzhalter erst in der freigegebenen Arbeitsumgebung aus. Prüfe, ob der Entwurf zum Empfänger passt, bevor ihn jemand versendet."
+      ],
+      [
+        "2. Sitzungsnotizen in Aufgaben übersetzen",
+        "Nutze eine fiktive oder bereits freigegebene Notiz. Lass sie in Beschlüsse, offene Fragen und Aufgaben aufteilen. Zuständigkeit und Termin dürfen nur erscheinen, wenn sie in der Vorlage stehen. Prüfe anschließend gerade die offenen Punkte: ‚Wir könnten‘ ist kein Beschluss, und ‚vielleicht nächste Woche‘ ist keine Frist."
+      ],
+      [
+        "3. Erst eine Vorlage bauen, dann wiederverwenden",
+        "Erstelle eine neutrale Vorlage für eine Projektübergabe mit fünf Feldern: Stand, nächster Schritt, offene Risiken, verantwortliche Rolle und Termin. Probiere sie mit zwei Beispielen, darunter eines mit fehlender Zuständigkeit. Verbessere den Auftrag, wenn das Modell Lücken verdeckt statt sie sichtbar zu machen. Ein geprüftes Muster ist mehr wert als ein Ordner voller beliebiger Prompts."
+      ],
+      [
+        "Was vor dem Einsatz im Team geklärt sein sollte",
+        "Legt fest, welche Werkzeuge für welche Daten freigegeben sind, wer Ergebnisse prüft und wo Entwürfe gespeichert werden. Gebt nur Daten ein, die für die Aufgabe tatsächlich erforderlich sind, und prüft bei Personenbezug vorher die internen Datenschutzvorgaben. Messt für einen kleinen Pilot nicht nur Zeitersparnis, sondern auch Fehler und Nacharbeit. Nach einer Woche könnt ihr entscheiden, welcher Ablauf im Alltag wirklich hilft."
+      ]
+    ],
+    "sources": [
+      [
+        "EUR-Lex: DSGVO, insbesondere Artikel 5 zur Datenminimierung",
+        "https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu"
+      ],
+      [
+        "EU-Kommission: Fragen und Antworten zur KI-Kompetenz",
+        "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers"
+      ],
+      [
+        "NIST: Risikomanagement für generative KI",
+        "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence"
       ]
     ]
   }
