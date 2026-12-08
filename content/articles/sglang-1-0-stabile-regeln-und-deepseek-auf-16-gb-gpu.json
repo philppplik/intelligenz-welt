@@ -1,0 +1,113 @@
+{
+ "slug": "sglang-1-0-stabile-regeln-und-deepseek-auf-16-gb-gpu",
+ "lang": "de",
+ "section": "tools",
+ "type": "explainer",
+ "title": "SGLang 1.0: Stabilitätsversprechen, neuer Router und DeepSeek auf einer 16-GB-Karte",
+ "dek": "Das offene Inference-Framework SGLang ist in Version 1.0 erschienen: Entfernte Optionen und still ignorierte Einstellungen sind Geschichte, ein Rust-Router übernimmt, und Paged Experts lässt ein 167-GB-Modell auf einer Gaming-GPU laufen.",
+ "published": "2026-12-08T09:20:00+01:00",
+ "modified": "2026-12-08T09:20:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "sglang",
+  "lmsys",
+  "inference",
+  "open-source",
+  "deepseek",
+  "lokale-ki"
+ ],
+ "key_takeaways": [
+  "SGLang v1.0.0 ist am 4. Dezember 2026 erschienen. Das Open-Source-Framework für Sprach-, Multimodal- und Diffusionsmodelle läuft nach Angaben des Teams produktiv auf Hunderttausenden GPUs.",
+  "Ab 1.0 gilt: Dokumentierte Optionen werden nicht mehr ohne vorherige Verwarnung entfernt oder umbenannt, und Einstellungen, die SGLang nicht erfüllen kann, werden abgelehnt statt still geändert.",
+  "sgl-router 0.1.0, in Rust geschrieben, ersetzt das entfernte sgl-model-gateway; TLS-Terminierung und Rate-Limiting fehlen dem Router noch.",
+  "Paged Experts lagert Modell-Experten auf RAM und SSD aus: Laut den Release Notes läuft DeepSeek-V4-Flash, ein 167-GB-Checkpoint, mit etwa 14 Token pro Sekunde auf einer RTX 5070 Ti mit 16 GB und 62 GB RAM.",
+  "Version 1.0 umfasst 1.835 Pull Requests von 418 Mitwirkenden und zwölf neue Modelle, darunter Kimi-K3.1-Pro und ERNIE-5.5-Flash."
+ ],
+ "hero": {
+  "alt": "Abstrakte isometrische Illustration: eine Grafikkarte mit drei gestapelten durchscheinenden Schichten als Zwischenspeicher, dazu Kupferleiterbahnen und ein kleines SSD-Modul, Graphit und Smaragdgrün mit Kupferakzenten",
+  "caption": "Symbolbild: SGLang 1.0 stapelt Speicher clever: GPU, RAM und SSD als Ebenen für große Modelle.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "SGLang ist eines der verbreiteten offenen Werkzeuge, um KI-Modelle auf eigener Hardware oder in der Cloud auszuführen. Am 4. Dezember 2026 hat das Team unter dem Dach der gemeinnützigen LMSYS Org die Version 1.0.0 veröffentlicht, mehr als 150 Releases nach dem ersten PyPI-Paket vom Januar 2024. Zum Anlass hat LMSYS im November das SGLang Consortium gegründet, dem unter anderem NVIDIA, AMD, Intel, Google, Meta, Thinking Machines Lab, Cloudflare, Modal und RadixArk angehören."
+  },
+  {
+   "t": "h2",
+   "x": "Was die Versionsnummer 1.0 verspricht"
+  },
+  {
+   "t": "p",
+   "x": "Bisher galt Tempo vor Stabilität: Neue Modelle wurden oft am Tag ihres Erscheinens unterstützt, dafür änderten sich Kommandozeilenschalter im Lauf der Zeit. Damit ist Schluss. Veraltete Optionen sind entfernt; wer sie nutzt, erhält beim Start einen Fehler, der den Ersatz nennt oder mitteilt, dass die Option wirkungslos war und entfallen kann. Einstellungen, die SGLang bislang still angepasst oder ignoriert hat, führen nun zu einem Abbruch beim Start oder zu einer 4xx-Antwort. Für die 1.x-Linie gilt laut Blogbeitrag: Kein dokumentierter Schalter, keine Umgebungsvariable, keine HTTP-Route und keine Engine-Schnittstelle wird entfernt oder umbenannt, ohne dass eine frühere 1.x-Version sie vorher mit Warnung als veraltet markiert hat. Experimentelle Funktionen werden ausgewiesen; eine ausformulierte Kompatibilitätsrichtlinie soll folgen."
+  },
+  {
+   "t": "h2",
+   "x": "Neuer Router, experimenteller Rust-Stack"
+  },
+  {
+   "t": "p",
+   "x": "Strukturell wichtigste Änderung: sgl-router 0.1.0, in Rust geschrieben und mit cachebewusstem Routing für mehrstufigen Agenten-Verkehr, ersetzt das aus dem Repository entfernte sgl-model-gateway. Wer bislang TLS-Terminierung oder Rate-Limiting über das Gateway bezog, braucht vorerst eine andere Komponente, denn beides beherrscht der neue Router noch nicht. Ebenfalls experimentell ist ein Rust-Serving-Stack: Der Server sglang-server bedient unter anderem die OpenAI-kompatiblen Chat- und Completions-Routen, /v1/responses, die Anthropic Messages API, Embeddings und Rerank. Dazu kommen zwölf neu unterstützte Modelle, darunter Kimi-K3.1-Pro und ERNIE-5.5-Flash, sowie Unterstützung für Cambricon-MLUs."
+  },
+  {
+   "t": "h2",
+   "x": "Paged Experts: 167 GB Modell auf 16 GB Grafikkarte"
+  },
+  {
+   "t": "p",
+   "x": "Die auffälligste Neuerung betrifft den heimischen Schreibtisch. Paged Experts lagert die Experten großer Mixture-of-Experts-Modelle über drei Ebenen aus: Grafikspeicher als schneller Zwischenspeicher, Arbeitsspeicher für zuletzt genutzte Teile und neu in 1.0 ein NVMe-Laufwerk für den Rest. Laut den Release Notes läuft so DeepSeek-V4-Flash, ein Checkpoint von 167 GB, mit etwa 14 Token pro Sekunde auf einer einzelnen RTX 5070 Ti mit 16 GB Grafikspeicher und 62 GB RAM. Das Modell hat laut Codedtrip 284 Milliarden Parameter, nutzt aber pro Schritt nur rund 13 Milliarden davon; im Grafikspeicher liegen dabei jeweils 8 von 256 Experten pro Schicht. Beim Mathematiktest GSM8K habe der Aufbau 97,5 Prozent von 200 Aufgaben korrekt gelöst, berichtet Codedtrip."
+  },
+  {
+   "t": "h2",
+   "x": "Die Kompromisse"
+  },
+  {
+   "t": "p",
+   "x": "Codedtrip weist auf die Grenzen hin: Der Kontext ist in dieser Konfiguration auf 4.096 Token begrenzt, das Modell bearbeitet nur eine Anfrage gleichzeitig, und der Cache für wiederkehrende Anfrageanfänge ist deaktiviert. Bis zum ersten Wort vergehen bei einer Anfrage mit etwa 1.500 Token rund 8,5 bis 8,9 Sekunden, weil das System in der Zeit etwa 93 GB von der SSD liest; ohne sehr schnelles Laufwerk lassen sich die Werte nicht wiederholen. Paged Experts funktioniert nur mit einer einzelnen Grafikkarte, ohne spekulatives Dekodieren, und die Laufwerksebene nur auf x86-64-Rechnern; für Macs gelten die Ergebnisse den Autoren zufolge nicht. Alle Messwerte stammen von den SGLang-Entwicklern selbst."
+  },
+  {
+   "t": "h2",
+   "x": "Installation und Upgrade-Fallen"
+  },
+  {
+   "t": "p",
+   "x": "Installiert wird mit uv pip install -U sglang==1.0.0.* oder als Docker-Image lmsysorg/sglang:v1.0.0; auf NVIDIA-Karten sind ein CUDA-13-Treiber und das CUDA-Toolkit 13.0 oder neuer nötig, Images für AMD, Intel und Arm sind in den Release Notes verlinkt. Wer von der 0.5-Reihe kommt, sollte drei Dinge prüfen: Entfernte Optionen ersetzen, der Fehler beim Start nennt den Ersatz; für Admin-Routen wie Gewichts-Updates oder LoRA-Laden ist künftig ein eigener --admin-api-key nötig; und Nutzer des alten Gateways müssen auf sgl-router umziehen. SGLang steht unter Apache 2.0 und ist kostenlos."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Announcing SGLang v1.0",
+   "publisher": "LMSYS Org (Blog)",
+   "url": "https://www.lmsys.org/blog/2026-12-04-sglang-v1",
+   "accessed": "2026-12-08"
+  },
+  {
+   "title": "SGLang v1.0.0 Release Notes",
+   "publisher": "SGLang Project (GitHub)",
+   "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+   "accessed": "2026-12-08"
+  },
+  {
+   "title": "SGLang 1.0 bringt riesiges DeepSeek auf einer Gaming-GPU mit 16 GB Speicher zum Laufen",
+   "publisher": "Codedtrip",
+   "url": "https://codedtrip.com/de/blog/sglang-deepseek-gaming-gpu-16-gb",
+   "accessed": "2026-12-08"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ändert sich für bestehende SGLang-Installationen?",
+   "a": "Entfernte Optionen müssen ersetzt werden, der Startfehler nennt den Ersatz. Admin-Routen erfordern künftig einen eigenen Admin-Schlüssel, und das alte sgl-model-gateway ist durch sgl-router ersetzt, dem noch TLS-Terminierung und Rate-Limiting fehlen."
+  },
+  {
+   "q": "Läuft DeepSeek damit auf jeder 16-GB-Karte?",
+   "a": "Nicht automatisch. Die gezeigten Werte stammen von einem Aufbau mit RTX 5070 Ti, 62 GB RAM und schnellem NVMe-Laufwerk und nur auf x86-64-Systemen; schwächere Komponenten können deutlich schlechter abschneiden."
+  },
+  {
+   "q": "Ist SGLang kostenlos?",
+   "a": "Ja. SGLang ist Open Source unter der Apache-2.0-Lizenz und erfordert kein Konto."
+  }
+ ],
+ "related": []
+}
