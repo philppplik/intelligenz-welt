@@ -1,0 +1,93 @@
+{
+  "slug": "srla-kleines-modell-denkt-grosses-modell-beraet-api-kosten",
+  "lang": "de",
+  "section": "praxis",
+  "type": "analysis",
+  "title": "SRLA: Ein kleines Modell denkt, GPT-5.4 gibt nur bei Bedarf Rat und senkt die API-Kosten stark",
+  "dek": "Forscher der University at Albany und von IBM lassen ein 9-Milliarden-Modell lokal rechnen und holen sich nur bei wahrscheinlichen Fehlern Hilfe von GPT-5.4. Nach Autorenangaben sinken die externen Kosten um bis zu 94 Prozent.",
+  "published": "2026-12-08T23:58:00+01:00",
+  "modified": "2026-12-08T23:58:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Inferenzkosten",
+    "Reasoning",
+    "Qwen",
+    "GPT-5.4",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "SRLA lässt Qwen3.5-9B lokal lösen und fragt GPT-5.4 nur, wenn ein Bewerter einen Fehler im Lösungsweg vermutet.",
+    "Nach Angaben der Autoren sinken die externen API-Kosten pro Aufgabe um bis zu 92 Prozent bei Mathematik und 94 Prozent bei Code.",
+    "Auf vier von fünf Mathe-Benchmarks erreicht oder übertrifft SRLA die Genauigkeit von GPT-5.4 allein, bei MinervaMath liegt es zurück.",
+    "Der Berater bekommt Aufgabe, Lösungsweg und die auffälligste Stelle und liefert gezieltes Feedback, das das kleine Modell zur Überarbeitung nutzt.",
+    "Alle Werte stammen aus dem Preprint der Autoren und sind nicht unabhängig nachgemessen."
+  ],
+  "hero": {
+    "alt": "Eine kleine kupferfarbene Leuchtmaschine auf einer Steinplattform im Vordergrund, verbunden über einen dünnen Lichtfaden mit einem fernen, hohen Kristallturm im violetten Dunst",
+    "caption": "Wenig Kontakt zum großen Modell: Das kleine Modell holt sich nur gezielt Rat.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Große Sprachmodelle lösen schwierige Aufgaben zuverlässig, aber jede Anfrage kostet. Kleine Modelle laufen billig vor Ort, machen bei langen Rechenketten aber mehr Fehler. Ein Team der University at Albany und von IBM Research schlägt mit SRLA einen Mittelweg vor, veröffentlicht am 4. Dezember 2026 als Preprint auf arXiv. Der Titel fasst die Idee zusammen: Das kleine Modell denkt, das große gibt Rat."
+    },
+    {
+      "t": "h2",
+      "x": "Wie SRLA arbeitet"
+    },
+    {
+      "t": "p",
+      "x": "Das kleine Modell, im Test Qwen3.5-9B, löst die Aufgabe zunächst allein. Ein leichter Zusatz namens Chunk-level Guided Scoring bewertet die Zwischenschritte ohne Kenntnis der richtigen Antwort und markiert den unsichersten Abschnitt. Dieser Bewerter ist ein Adapter, der mit Präferenzoptimierung (DPO) auf der Korrektheit einzelner Abschnitte trainiert wurde. Schlägt er an, bekommt der Berater, im Test GPT-5.4, die Aufgabe, den ganzen Lösungsweg und die problematische Stelle. Er liefert eine strukturierte Diagnose mit gezieltem Feedback, mit dem das kleine Modell seine Lösung überarbeitet. Sonst bleibt alles lokal."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen sagen"
+    },
+    {
+      "t": "p",
+      "x": "Geprüft wurde auf fünf Mathematik-Benchmarks und sechs Code-Benchmarks. Bei AIME 2024 kommt SRLA nach den Autoren auf 80,0 Prozent und liegt damit 3,3 Punkte über GPT-5.4, bei Kosten von 0,0014 statt 0,0144 Dollar pro Aufgabe. Bei AIME 2025 und 2026 stehen 63,3 und 80,0 Prozent gegen 53,3 und 60,0 Prozent für GPT-5.4. Bei MinervaMath liegt SRLA mit 71,32 Prozent hinter GPT-5.4 mit 76,5 Prozent, die Kosten sinken dort von 0,0047 auf 0,0004 Dollar. Bei Code erreicht SRLA auf HumanEval 98,1 Prozent gegenüber 94,5 Prozent für GPT-5.4."
+    },
+    {
+      "t": "p",
+      "x": "Wie oft der Berater gefragt wird, hängt von der Aufgabe ab. Laut Anhang liegen die Abrufquoten bei Mathematik zwischen 9,56 und 57,50 Prozent, bei Code zwischen 3,05 und 66,67 Prozent."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Alle Zahlen stammen von den Autoren selbst und gelten für ein Paar aus Qwen3.5-9B und GPT-5.4 sowie für die gewählten Benchmarks. Preise für die API können sich ändern und verschieben die Kostenersparnis. Der Preprint ist nicht begutachtet. Bei AIME 2025 erzielten Varianten mit immer eingeschaltetem Rat oder entropiebasierter Steuerung höhere Genauigkeit als SRLA, bei höheren Kosten."
+    },
+    {
+      "t": "h2",
+      "x": "Warum das interessant ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz verknüpft zwei bekannte Ideen: Kaskaden, die je nach Aufgabe ein stärkeres Modell wählen, und Verfeinerung durch Kritik. Als eigenen Beitrag nennen die Autoren, dass der Berater die fehlerhafte Stelle benennt und das kleine Modell damit seine eigene Lösung korrigiert. Für Teams mit lokalen Modellen ist das eine Blaupause, wie sich teure API-Aufrufe auf die wirklich schwierigen Fälle begrenzen lassen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SLM Reasons, LLM Advises: A Cost-Efficient Collaborative Reasoning Framework",
+      "url": "https://arxiv.org/abs/2612.08353",
+      "publisher": "arXiv, University at Albany und IBM Research",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wofür steht SRLA?",
+      "a": "Der Name bezeichnet das Verfahren, bei dem ein kleines Sprachmodell die Hauptarbeit macht und ein großes Modell gezielt Rat gibt."
+    },
+    {
+      "q": "Wie viel spart SRLA?",
+      "a": "Nach den Autoren bis zu 92 Prozent der externen API-Kosten bei Mathematik und 94 Prozent bei Code, jeweils pro Aufgabe."
+    },
+    {
+      "q": "Sind die Ergebnisse unabhängig bestätigt?",
+      "a": "Nein. Es sind Angaben aus einem Preprint der Autoren."
+    }
+  ],
+  "related": []
+}
