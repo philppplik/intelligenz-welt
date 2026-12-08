@@ -1,0 +1,97 @@
+{
+  "slug": "erfolgreiche-pfade-reichen-nicht-rl-potenzial-algescope",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Warum sich RL-Potenzial nicht am Startwert ablesen lässt: Mistral-Small überholt Qwen im Algebra-Test",
+  "dek": "Ein Team um Tencent Hunyuan zeigt an einem Algebra-Benchmark, dass Startgenauigkeit und Pass@k kaum vorhersagen, welches Modell vom Reinforcement Learning profitiert. Ein Grund könnte unklare Abhängigkeiten zwischen Teilaufgaben sein.",
+  "published": "2026-12-08T23:59:00+01:00",
+  "modified": "2026-12-08T23:59:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Reinforcement Learning",
+    "RLVR",
+    "Reasoning",
+    "Mistral",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Auf dem neuen Benchmark AlgeScope gewann Mistral-Small-24B durch RL 28,57 Prozentpunkte, Qwen2.5-32B nur 3,40 und Qwen3-30B-A3B nur 2,13.",
+    "Mistral startete schwächer, lag nach dem Training aber vorn (40,33 Prozent gegen 34,82 und 34,43).",
+    "Übliche Vorab-Indikatoren wie Startgenauigkeit, Pass@32 und Out-of-Distribution-Genauigkeit sagten die RL-Gewinne nicht verlässlich voraus.",
+    "Die Autoren sehen unklare Abhängigkeiten zwischen Teilaufgaben, die Koordinationsqualität, als übersehenes Hindernis.",
+    "Strukturiertes Chain-of-Thought-Training verbesserte die Vorab-Leistung, brachte aber keine nennenswerten zusätzlichen RL-Gewinne."
+  ],
+  "hero": {
+    "alt": "Mehrere leuchtende Pfade durch ein verzweigtes Netz aus Knoten, ein goldener Pfad erreicht sein Ziel, drei andere enden in verknoteten, zerstäubenden Gespinsten auf dunkelblaugrünem Grund",
+    "caption": "Ein Pfad kommt an, andere verknoten sich: Erfolgreiche Lösungswege allein reichen nicht.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Reinforcement Learning mit überprüfbaren Belohnungen, kurz RLVR, hat das logische Denken von Sprachmodellen stark verbessert. Wer es einsetzen will, muss aber ein Basismodell wählen, und dafür gelten Faustregeln: Je besser der Start, je höher Pass@k, je mehr erfolgreiche Lösungswege, desto größer das Potenzial. Ein Team der Chinese University of Hong Kong, von Tencent Hunyuan und weiteren Hochschulen hat diese Annahmen am 7. Dezember 2026 in einem Preprint getestet."
+    },
+    {
+      "t": "h2",
+      "x": "Der Test: Abstrakte Algebra mit steuerbarer Komplexität"
+    },
+    {
+      "t": "p",
+      "x": "Als Prüfstand dient AlgeScope, ein Benchmark zur abstrakten Algebra, dessen kompositionelle Komplexität sich einstellen lässt. In kontrollierten Experimenten mit sechs Modellen der 30-Milliarden-Klasse trainierten die Autoren alle unter demselben RL-Protokoll."
+    },
+    {
+      "t": "p",
+      "x": "Das Ergebnis passt nicht zur Faustregel. Mistral-Small-24B startete mit geringerer Genauigkeit, geringerem Pass@32 und schwächerer Out-of-Distribution-Leistung und gewann durch RL dennoch 28,57 Prozentpunkte. Qwen2.5-32B legte nur 3,40 und Qwen3-30B-A3B nur 2,13 Punkte zu. Nach dem Training lag Mistral mit 40,33 Prozent vor den beiden Qwen-Modellen mit 34,82 und 34,43 Prozent."
+    },
+    {
+      "t": "h2",
+      "x": "Erfolgreiche Pfade festigen sich nicht automatisch"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren schließen daraus, dass bloße Verfügbarkeit erfolgreicher Lösungswege deren stabile Verfestigung im RL nicht garantiert. Als möglichen Grund nennen sie die Koordinationsqualität: Bei schwächeren RL-Profiteuren seien Abhängigkeiten zwischen Teilaufgaben weniger klar definiert. Diese Mehrdeutigkeit könne verhindern, dass sich erfolgreiche Lösungswege verstärken. Sie stützen das nach eigenen Angaben mit Theorie und Experimenten."
+    },
+    {
+      "t": "p",
+      "x": "Naheliegend wäre, die Struktur nachzurüsten. Das Team trainierte Qwen2.5 und Qwen3 mit gewöhnlichen und mit strukturell verbesserten Denkketten, erzeugt von GPT-5.6-sol. Die strukturierten Ketten steigerten die Out-of-Distribution-Genauigkeit stark, laut Paper auf 20,06 (Qwen2.5) und 13,69 (Qwen3) Prozent. Beim anschließenden RL kamen jedoch keine wesentlichen Zusatzgewinne hinzu."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Die Ergebnisse stammen aus einem einzigen Spezialbenchmark zu abstrakter Algebra und einer Gruppe von sechs Modellen. Koordinationsmehrdeutigkeit nennen die Autoren selbst einen potenziellen Hemmschuh. Ob sich das auf Programmieren, Naturwissenschaften oder größere Modelle übertragen lässt, zeigt der Preprint nicht, und er ist nicht begutachtet. Die Interpretation, die Fähigkeit stamme aus dem Vortraining, formulieren die Autoren als Möglichkeit."
+    },
+    {
+      "t": "h2",
+      "x": "Was Praktiker mitnehmen"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein Basismodell für RL auswählt, sollte nach diesem Befund nicht allein auf Startgenauigkeit oder Pass@k vertrauen, sondern kleine Probeläufe mit dem echten Trainingsprotokoll fahren. Der Code zu AlgeScope liegt auf GitHub."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Successful Trajectories Are Not Enough: Understanding Model-Dependent RL in Compositional Reasoning",
+      "url": "https://arxiv.org/abs/2612.11363",
+      "publisher": "arXiv, CUHK, Tencent Hunyuan u. a.",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist RLVR?",
+      "a": "Reinforcement Learning mit überprüfbaren Belohnungen: Das Modell wird belohnt, wenn eine Antwort automatisch als richtig prüfbar ist, etwa in Mathematik oder Code."
+    },
+    {
+      "q": "Was ist AlgeScope?",
+      "a": "Ein Benchmark zur abstrakten Algebra mit einstellbarer kompositioneller Komplexität, entwickelt von den Autoren."
+    },
+    {
+      "q": "Gilt das für alle Modelle?",
+      "a": "Das ist offen. Getestet wurden sechs Modelle der 30-Milliarden-Klasse auf einem Benchmark."
+    }
+  ],
+  "related": []
+}
