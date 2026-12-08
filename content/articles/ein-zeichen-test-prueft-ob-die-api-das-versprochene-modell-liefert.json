@@ -1,0 +1,101 @@
+{
+  "slug": "ein-zeichen-test-prueft-ob-die-api-das-versprochene-modell-liefert",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "title": "Ein Zeichen genügt: Wie sich prüfen lässt, ob eine KI-API wirklich das bezahlte Modell liefert",
+  "dek": "Forscher der Penn State und von UC Berkeley schlagen vor, Modelle über Antworten aus nur einem Buchstaben zu vergleichen. Das soll die Prüfung deutlich billiger machen als bisherige Verfahren. Die Idee und ihre Grenzen.",
+  "published": "2026-12-08T23:55:00+01:00",
+  "modified": "2026-12-08T23:55:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Modellprüfung",
+    "LLM-API",
+    "Audit",
+    "Statistik",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Wer ein KI-Modell über eine Drittanbieter-API nutzt, hat oft nur den Modellnamen des Anbieters als Beleg dafür, was tatsächlich läuft.",
+    "Der Vorschlag: Kandidat und vertrauenswürdiges Referenzmodell sollen je nur ein Zeichen aus einem festen Alphabet ausgeben, die Verteilungen werden dann statistisch verglichen.",
+    "Nach Angaben der Autoren erreicht das Verfahren hohe Trennschärfe bei deutlich geringeren Kosten als die Vergleichsmethoden MET und B3IT.",
+    "Getestet wurden vier Größenwechsel und vier Wechsel zwischen Modellfamilien mit Llama 3.1, Qwen3, Ministral 3 und Gemma 3.",
+    "Der Text ist ein Preprint ohne Begutachtung, konkrete Kostenzahlen stehen im Paper nur in Diagrammen."
+  ],
+  "hero": {
+    "alt": "Zwei fast identische Glaskugeln nebeneinander auf dunklem Stein, ein orangefarbener Lichtstrahl läuft durch beide und wirft darunter kleine Balken aus Licht wie ein Histogramm",
+    "caption": "Zwei Modelle, ein Lichtstrahl: Die Verteilung der Antworten soll verraten, ob das Modell dasselbe ist.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer ein Sprachmodell nicht selbst betreibt, sondern über eine Programmierschnittstelle eines Drittanbieters nutzt, muss dem Anbieter glauben, dass hinter dem Namen auch das Modell steckt. Die Forscher Jiahao Zhang, Yicheng Peng, Yilong Wang und Suhang Wang von der Pennsylvania State University und der University of California, Berkeley haben dazu am 7. Dezember 2026 einen Preprint veröffentlicht. Er zeigt einen sehr einfachen Weg, den Verdacht statistisch zu prüfen."
+    },
+    {
+      "t": "h2",
+      "x": "Das Problem: Verdacht ohne Beleg"
+    },
+    {
+      "t": "p",
+      "x": "Laut den Autoren könnte ein Anbieter ein Premium-Modell bewerben und stattdessen ein kleineres Modell, eine quantisierte Variante, eine feinjustierte Ableitung oder einen heimlich aktualisierten Stand ausliefern. Das kann die Qualität senken, Vergleiche in Studien entwerten und Nutzer für ein Modell zahlen lassen, das sie nicht erhalten. Ein Gleichheitstest für Black-Box-Modelle vergleicht dazu Antworten der Schnittstelle mit denen eines vertrauenswürdigen Referenzmodells."
+    },
+    {
+      "t": "p",
+      "x": "Bisherige Verfahren brauchen laut dem Paper oft viele Anfragen, lange Antworten oder eine aufwendige Vorbereitung, was jede Prüfung teuer macht. Hier setzt die Arbeit an."
+    },
+    {
+      "t": "h2",
+      "x": "Die Idee: ein Buchstabe pro Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Statt freier Texte verlangt das Team nur ein einziges Zeichen. Im Standardfall lautet die Anweisung, einen zufälligen kleinen Buchstaben von a bis z zu wählen und nur diesen auszugeben, die Antwort ist auf ein Token begrenzt. Beide Modelle werden viele Male gefragt. Aus den Antworten entsteht je eine Häufigkeitsverteilung über die Buchstaben, die mit dem Abstand der totalen Variation und einem gepaarten Permutationstest verglichen wird. Weicht das Kandidatenmodell erkennbar vom Referenzmodell ab, schlägt der Test an."
+    },
+    {
+      "t": "h2",
+      "x": "Was getestet wurde"
+    },
+    {
+      "t": "p",
+      "x": "Verglichen wurde mit den Methoden MET und B3IT. Geprüft wurden vier Größenwechsel innerhalb einer Modellfamilie und vier Austausche zwischen Familien mit Llama 3.1, Qwen3, Ministral 3 und Gemma 3. Nach Angaben der Autoren erreicht das Verfahren bei den untersuchten Paaren hohe Trennschärfe mit geringeren Kosten, auch dann, wenn die Aufwände von B3IT für Vorbereitung und Kalibrierung eingerechnet werden. Ablationen zeigen, dass Prompt, Alphabet und Antwortlänge die Effizienz beeinflussen. Ein größeres Alphabet ist nicht automatisch besser."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Die Kostenvorteile belegt das Paper vor allem in Diagrammen, konkrete Faktoren nennt der Text nicht. Der Preprint ist noch nicht begutachtet, geprüft wurden acht Modellpaare über die Plattform OpenRouter. Die Theorie deckt ein vereinfachtes Aufmerksamkeitsmodell ab, kein echtes Sprachmodell."
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Nutzer heißt"
+    },
+    {
+      "t": "p",
+      "x": "Für Teams, die Modelle über Zwischenhändler einkaufen, wäre ein billiger Gleichheitstest ein Werkzeug, das sich regelmäßig laufen lässt. Das Paper liefert dafür die statistische Grundlage, kein fertiges Produkt. Wer es nutzen will, braucht ein Referenzmodell, dem er vertraut."
+    }
+  ],
+  "sources": [
+    {
+      "title": "One Character at a Time: Frustratingly Simple and Cost-Efficient Black-Box Model Equality Testing",
+      "url": "https://arxiv.org/abs/2612.11470",
+      "publisher": "arXiv, Pennsylvania State University und UC Berkeley",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Modellgleichheitstest?",
+      "a": "Ein statistischer Test, der anhand von Antworten prüft, ob eine Schnittstelle dasselbe Modell wie ein Referenzmodell ausliefert."
+    },
+    {
+      "q": "Warum nur ein Zeichen?",
+      "a": "Kurze Antworten kosten weniger. Die Autoren zeigen, dass ein Zeichen genug Unterschiede zwischen Modellen enthält, um sie statistisch zu trennen."
+    },
+    {
+      "q": "Ist die Methode begutachtet?",
+      "a": "Nein. Es handelt sich um einen Preprint vom 7. Dezember 2026, der laut Titelkopf noch unter Begutachtung ist."
+    }
+  ],
+  "related": []
+}
