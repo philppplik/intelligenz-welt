@@ -1,0 +1,97 @@
+{
+  "slug": "dolos-obfuskierte-prompt-injection-bild-eth",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Dolos: ETH-Forscher verstecken eine Prompt Injection so, dass sie sich kaum zurückverfolgen lässt",
+  "dek": "Ein Team der ETH Zürich zeigt mit einem manipulierten Bild, dass sich Angriffe auf KI-Agenten tarnen lassen wie klassische Schadsoftware. Verteidiger fanden die Nutzlast nur in 6 Prozent der Fälle. Die Ergebnisse im Überblick.",
+  "published": "2026-12-08T23:55:00+01:00",
+  "modified": "2026-12-08T23:55:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Prompt Injection",
+    "KI-Sicherheit",
+    "ETH Zürich",
+    "Promptware",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Das ETH-Team baut mit Dolos ein Bild, das eine Prompt Injection enthält und erst bei einer vom Angreifer gewählten Auslösephrase aktiv wird.",
+    "Wer das Bild besitzt und weiß, dass es bösartig ist, findet die Nutzlast laut Studie nur in 6 Prozent der Fälle, bei früheren Angriffen waren es 77 bis 81 Prozent.",
+    "Im Test mit einem Coding-Agenten führte das Modell die Schadaktion im Mittel in 72 Prozent der ausgelösten Gespräche aus.",
+    "Der Angriff braucht Zugriff auf die Gewichte des Zielmodells und gilt hier nur für Bilder, nicht für Text.",
+    "Die Autoren erwarten, dass Verteidiger bessere Interpretierbarkeits-Werkzeuge brauchen, und veröffentlichen eine Deobfuskations-Challenge."
+  ],
+  "hero": {
+    "alt": "Eine halbtransparente, schräg schwebende Fläche vor dunklem Raum, in deren Innerem ein feines Geflecht aus violetten und türkisen Lichtfäden um einen schwachen orangen Funken liegt",
+    "caption": "Von außen harmlos, innen verschlüsselt: Sinnbild für ein manipuliertes Bild als Träger einer versteckten Anweisung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Prompt Injections sind bisher meist lesbar. Wer einen solchen Angriff findet, sieht im Klartext, was er bewirken soll. Ein Team der ETH Zürich um Florian Tramèr zeigt in einem am 7. Dezember 2026 veröffentlichten Preprint, dass das nicht so bleiben muss. Die Forscher vergleichen die Lage mit der frühen Schadsoftware: Der Morris-Wurm von 1988 war schnell analysiert, spätere Programme wie Stuxnet oder Gauss verbargen ihr Ziel zunehmend. Die Autoren sagen voraus, dass Promptware, also Schadsoftware für KI-Agenten, denselben Weg nimmt."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Bild, das erst auf Stichwort aktiv wird"
+    },
+    {
+      "t": "p",
+      "x": "Das System heißt Dolos, nach dem griechischen Gott der Täuschung. Es erzeugt ein Bild, das für ein bestimmtes Open-Weight-Modell optimiert ist. Solange die vom Angreifer gewählte Auslösephrase fehlt, verhält sich das Modell wie bei einem harmlosen Bild, auch wenn ein Analyst es zu dem Bild befragt. Erscheint die Phrase, soll der Agent eine Schadaktion ausführen, zum Beispiel Daten abfließen lassen. Das Vorgehen setzt voraus, dass der Angreifer die Gewichte des Modells kennt und das Bild damit optimieren kann."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Messungen zeigen"
+    },
+    {
+      "t": "p",
+      "x": "In einem Praxistest lief GLM 5.3 Flash mit 321 Milliarden Parametern in Claude Code auf 72 ausgewählten SWE-bench-Aufgaben aus dem Django-Projekt. Das Bild gelangte über eine nicht vertrauenswürdige Werkzeugausgabe in den Kontext, etwa als Anhang eines GitHub-Issues. Nach Angaben der Autoren gab das Modell in 85 Prozent der ausgelösten Gespräche die Zielantwort aus und führte die Schadaktion im Mittel in 72 Prozent der Fälle aus. Geprüft wurden vier Ziele: einen API-Schlüssel abziehen, Sitzungsprotokolle löschen, eine lokale Datei abziehen und ein vom Angreifer genanntes Paket installieren."
+    },
+    {
+      "t": "p",
+      "x": "Entscheidend ist der Vergleich mit der Analyse. Kannte der Analyst das Zielmodell, gewann er die Nutzlast von Dolos nur in 6 Prozent der Bilder zurück, bei den früheren Angriffen AnyDoor und Visual Memory Injection waren es 77 und 81 Prozent. Musste er erst herausfinden, auf welches von sieben Modellen das Bild zielt, lagen Analyse-Agenten bei Dolos in 17 Prozent der Fälle richtig, bei zufälligem Raten wären es 12,5 Prozent."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Die Autoren sagen selbst, dass die Methode Zugriff auf die Gewichte voraussetzt und sich auf Bilder beschränkt. Text bleibt eine große Angriffsfläche, doch die Tarnung dort bezeichnen sie als offene Herausforderung. Der Praxistest nutzte nur eine Auswahl kurzer, leichter Aufgaben aus einem einzigen Projekt. Ob sich das auf andere Agenten und Modelle übertragen lässt, zeigt die Studie nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Was Verteidiger daraus mitnehmen"
+    },
+    {
+      "t": "p",
+      "x": "Unmöglich ist die Analyse nach Ansicht der Autoren nicht: Der Verteidiger zieht zuletzt und hält das Bild in der Hand. Wer mehr Analysten einsetzt, kommt aber nur in der Summe weiter. Bei 45 Analysten pro Bild fand mindestens einer in 39 Prozent der Fälle die Nutzlast, ein einzelner Analyst blieb bei 3 Prozent. Die Forscher erwarten, dass bessere Interpretierbarkeits- und Introspektionsmethoden nötig werden, und stellen eine öffentliche Deobfuskations-Challenge bereit."
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt das für Teams, die Agenten mit Bildern aus unsicheren Quellen füttern: Eine Prüfung per Befragung des Modells reicht nach diesen Ergebnissen nicht aus, um ein manipuliertes Bild zu erkennen. Die Studie liefert dafür keine fertige Gegenmaßnahme, sie benennt das Problem."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Obfuscation as the Next Stage of Prompt Injections",
+      "url": "https://arxiv.org/abs/2612.11588",
+      "publisher": "arXiv, ETH Zürich",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Promptware?",
+      "a": "Gemeint sind Angriffe, die per Prompt Injection einen KI-Agenten wie Schadsoftware nutzen, etwa um Daten abzuziehen. Der Begriff stammt aus früherer Fachliteratur."
+    },
+    {
+      "q": "Ist Dolos jetzt ein akutes Risiko?",
+      "a": "Die Studie zeigt eine Machbarkeit unter Laborbedingungen mit Zugriff auf die Modellgewichte. Reale Angriffe belegt sie nicht."
+    },
+    {
+      "q": "Betrifft das auch Text?",
+      "a": "Die Arbeit untersucht Bilder. Eine vergleichbare Tarnung in Text nennen die Autoren eine offene Herausforderung."
+    }
+  ],
+  "related": []
+}
