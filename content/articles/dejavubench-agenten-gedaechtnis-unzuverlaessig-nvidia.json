@@ -1,0 +1,97 @@
+{
+  "slug": "dejavubench-agenten-gedaechtnis-unzuverlaessig-nvidia",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "DejaVuBench: Warum das Gedächtnis von KI-Agenten bei langen Aufgaben noch unzuverlässig ist",
+  "dek": "NVIDIA und EPFL testen, ob Agenten über Millionen Token aus Erfahrung lernen. Das Ergebnis ist ernüchternd: Externer Speicher spart Suchaufwand, hebt die Erfolgsquote aber nicht verlässlich. Was die Studie misst.",
+  "published": "2026-12-08T23:57:00+01:00",
+  "modified": "2026-12-08T23:57:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "KI-Agenten",
+    "Gedächtnis",
+    "Benchmark",
+    "NVIDIA",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "DejaVuBench besteht aus sechs Aufgabenreihen mit 6 bis 35 Millionen neuen Token pro Lauf, weit mehr als ein 1-Millionen-Kontextfenster fasst.",
+    "Verglichen wurden Kontext-Übertrag, ein vom Agenten geführter Dateispeicher und Mem0 an neun Modellen.",
+    "Mit Speicher schwankten die Erfolgsquoten zwischen Läufen um bis zu 41 Punkte (Standardabweichung), ohne Speicher um höchstens 5.",
+    "Externer Speicher senkte den Suchaufwand, steigerte den Erfolg aber nicht durchgängig.",
+    "Selbstverbesserung über wiederholte Versuche hing vom Modell und von der Detailtiefe des Feedbacks ab und schlug unabhängiges Mehrfachprobieren nicht verlässlich."
+  ],
+  "hero": {
+    "alt": "Ein gewundener Pfad aus leuchtenden, durchscheinenden Karten über einem nebligen Wald, vorne goldscharf, hinten verblasst, einige Karten lösen sich und treiben weg",
+    "caption": "Erfahrung, die mit der Strecke verblasst: Sinnbild für Agentengedächtnis über lange Aufgabenreihen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Agenten, die aus früheren Aufgaben lernen, gelten als nächster Schritt: Statt jedes Mal bei null zu beginnen, sollen sie Wissen über Umgebung und Abläufe behalten. Ein Team um Dongyang Fan von NVIDIA und der EPFL hat das mit DejaVuBench in großem Maßstab geprüft. Der Preprint erschien am 7. Dezember 2026 auf arXiv. Die Autoren nennen ihre Ergebnisse selbst \"ernüchternd\"."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Benchmark für sehr lange Strecken"
+    },
+    {
+      "t": "p",
+      "x": "DejaVuBench umfasst sechs Aufgabenreihen aus Datenanalyse, Finanz- und API-Abläufen, Ticketbearbeitung, algorithmischer Optimierung und Softwareentwicklung. Ein Lauf verarbeitet 6 bis 35 Millionen neue Token und übersteigt damit ein Kontextfenster von 1 Million Token deutlich. Mitten im Strom ändern sich Regeln, und irrelevante Unterbrechungen kommen dazu. Geprüft wurden zwei Formen des Erfahrungstransfers: fortlaufendes Lernen über verwandte Aufgaben und Selbstverbesserung durch wiederholte Versuche an derselben Aufgabe."
+    },
+    {
+      "t": "p",
+      "x": "Neun Modelle, darunter Frontier- und Open-Weight-Modelle, traten mit drei Ansätzen an: Übertrag im Kontext, ein vom Agenten selbst geführter Dateispeicher und das Speichersystem Mem0. Zusätzlich werteten die Forscher über 10.000 Lese- und Schreibzugriffe auf den Speicher mit einem KI-Richter aus und ordneten sie als hilfreich, neutral oder schädlich ein."
+    },
+    {
+      "t": "h2",
+      "x": "Zufall als Faktor"
+    },
+    {
+      "t": "p",
+      "x": "Der auffälligste Befund: Mit Speicher hängt das Ergebnis vom Pfad ab. Die Erfolgsquoten schwanken zwischen Durchläufen mit einer Standardabweichung von bis zu 41 Punkten, ohne Speicher sind es höchstens 5. Warum, erklären die Autoren mit unterschiedlichen gespeicherten Lektionen, die dauerhafte Leistungsunterschiede zwischen Läufen auslösen."
+    },
+    {
+      "t": "p",
+      "x": "Externer Speicher spart dem Agenten das erneute Erkunden, bringt aber nicht durchgängig mehr gelöste Aufgaben. Nach der Speicher-Prüfung speichern Agenten außerdem aufgabenspezifische oder falsche Schlüsse und wenden sie an, ohne zu prüfen, ob sie noch gelten. Der Kontext-Übertrag zeigt denselben Fehler. Ein anderes Speichersystem allein löst das also nicht."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Das Paper ist ein Preprint, die Aussagen beziehen sich auf die gewählten Aufgabenreihen, Modelle und Speichersysteme. Die Autoren verweisen darauf, dass Gewinne durch zusätzliches Verifizierer-Feedback und Rechenaufwand von Gewinnen durch behaltene Erfahrung getrennt werden müssen."
+    },
+    {
+      "t": "h2",
+      "x": "Selbstverbesserung ist an Bedingungen geknüpft"
+    },
+    {
+      "t": "p",
+      "x": "Bei wiederholten Versuchen gilt: Behaltene Erfahrung schlägt unabhängiges Mehrfachprobieren nicht durchgängig. Bei SWE-Marathon erreichte der Dateispeicher mit binärem Feedback bei GPT-6-Astra nur dasselbe wie Best-of-10 und löste bei Claude-Opus-5.5 nur eine Aufgabe mehr. Die Gewinne hängen laut den Autoren von der Modellstärke und von der Feinheit des Feedbacks ab. Sie fordern Speichersysteme, die wiederverwendbares Wissen besser von Einzelbeobachtungen trennen und Erinnertes validieren."
+    }
+  ],
+  "sources": [
+    {
+      "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
+      "url": "https://arxiv.org/abs/2612.10884",
+      "publisher": "arXiv, NVIDIA und EPFL",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was misst DejaVuBench?",
+      "a": "Ob KI-Agenten über sehr lange Aufgabenfolgen und wiederholte Versuche aus gespeicherter Erfahrung profitieren."
+    },
+    {
+      "q": "Hilft externer Speicher also nicht?",
+      "a": "Er spart nach der Studie Erkundungsaufwand, verbessert den Erfolg aber nicht durchgängig und erhöht die Streuung zwischen Läufen."
+    },
+    {
+      "q": "Wer steht hinter der Studie?",
+      "a": "Autoren von NVIDIA und der EPFL. Es ist ein Preprint ohne Begutachtung."
+    }
+  ],
+  "related": []
+}
