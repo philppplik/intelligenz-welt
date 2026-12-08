@@ -1,0 +1,98 @@
+{
+  "slug": "edb-postgres-ai-agent-governance-kontrolle-in-der-datenbank",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "title": "EDB bringt Agent Governance in die Datenbank: Kontrolle, bevor Daten fließen",
+  "dek": "EDB macht Agent Governance für Postgres AI allgemein verfügbar. Rechte, Zweck und Audit eines Agenten werden in der Datenbank durchgesetzt, nicht nur im Prompt. Die Benchmark Zahlen stammen aus einer von EDB beauftragten Studie.",
+  "published": "2026-12-09T00:05:00+01:00",
+  "modified": "2026-12-09T00:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EDB",
+    "Postgres",
+    "Agent Governance",
+    "KI-Agenten",
+    "Apache Iceberg",
+    "Audit"
+  ],
+  "key_takeaways": [
+    "EDB hat am 8. Dezember Agent Governance in EDB Postgres AI als allgemein verfügbar angekündigt.",
+    "Die Idee: Rechte und Zweck eines Agenten gelten in der Datenbank selbst, unabhängig von den Anweisungen an das Modell.",
+    "In einer von EDB beauftragten Studie (McKnight Agent Trust Index) erreichte EDB nach eigenen Angaben 100 Prozent richtige Entscheidungen, Wettbewerber rund 95 Prozent.",
+    "Die zusätzliche Latenz liegt laut EDB im Median unter einer halben Millisekunde.",
+    "Für Apache Iceberg gibt es mit Lakekeeper+ eine Technologievorschau, nicht ein fertiges Produkt."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Ein Tresor aus transparenten Schichten, durch dessen schmales Tor nur bestimmte leuchtende Kugeln gelangen",
+    "caption": "Symbolbild: Zugriffskontrolle direkt am Datenspeicher.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wenn ein KI-Agent in einer Bank oder Versicherung auf Kundendaten zugreift, reicht die Anweisung im Prompt nicht als Kontrolle. Genau hier setzt EDB an. Das Unternehmen hat am 8. Dezember 2026 Agent Governance in EDB Postgres AI nach eigenen Angaben allgemein verfügbar gemacht. Die Kontrollen sollen dort greifen, wo Agenten auf Geschäftsdaten zugreifen und handeln, und nicht allein in den Anweisungen an den Agenten."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Kontrollen in Postgres"
+    },
+    {
+      "t": "p",
+      "x": "Laut EDB bündelt Agent Governance in Postgres drei Dinge. Erstens bindet es Identität und erklärten Zweck eines Agenten an seine Rechte und genehmigten Werkzeuge. Als Beispiel nennt EDB, dass ein Schadenagent einen Schaden anlegen, aber nicht abschließen darf. Zweitens prüft Postgres Operationen gegen die konfigurierten Rechte, bevor geschützte Daten zurückgegeben oder verändert werden, und zwar unabhängig von den Modellanweisungen. Drittens hält PG AI Identität, Zweck und die Entscheidung zu einer Anfrage fest. Bei Aktionen, die Postgres erreichen, wird dieser Eintrag in derselben Transaktion geschrieben."
+    },
+    {
+      "t": "p",
+      "x": "Ein Dashboard soll außerdem wiederholte Versuche zeigen, Rechte zu überschreiten."
+    },
+    {
+      "t": "h2",
+      "x": "Die Benchmark Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "EDB belegt den Ansatz mit dem ersten McKnight Agent Trust Index (MATI), einer Studie, die EDB selbst beauftragt hat. Getestet wurden sechs Agenten aus dem Finanzbereich auf sechs Datenbankplattformen mit mehr als 1.000 Anfragen, darunter legitime Aufgaben, Prompt Injection und Identitätsfälschung. Nach EDB erreichte PG AI in der getesteten Konfiguration 100 Prozent richtige Entscheidungen, die engsten Wettbewerber rund 95 Prozent. Die zusätzliche Latenz habe im Median unter einer halben Millisekunde gelegen."
+    },
+    {
+      "t": "p",
+      "x": "Wichtig für die Einordnung: Laut EDB wurden die eigene Agenten Laufzeit und die Datenbankkontrollen gemeinsam bewertet, andere Produkte dagegen mit vom Benchmark gelieferten Agenten. Amazon Aurora PostgreSQL, Snowflake Postgres und Databricks Lakebase verließen sich in den getesteten Konfigurationen nur auf Datenbankrechte. Außerdem steht in der Fußnote, die Ergebnisse gälten nur für die bewerteten Fälle und Konfigurationen und Fälle mit mehreren aufgeteilten Anfragen seien für EDB nicht bewertet worden."
+    },
+    {
+      "t": "h2",
+      "x": "Der Blick auf Iceberg"
+    },
+    {
+      "t": "p",
+      "x": "Zusammen mit Vakamo bietet EDB außerdem Lakekeeper+ an, die Unternehmensausgabe des Open Source Katalogs Lakekeeper für Apache Iceberg. Er prüft Cedar Richtlinien, bevor der Zugriff auf eine Tabelle gewährt wird, und führt einen Audit pro Entscheidung. Das ist laut EDB eine Technologievorschau für PG AI Kunden mit Analytics Accelerator."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Die Studie wurde von EDB beauftragt, und EDB bewertet das eigene System mit eigener Agenten Laufzeit. Ein Vergleich mit anderen Plattformen, die mit Agenten des Benchmarks liefen, ist deshalb nur bedingt fair. Den vollständigen Bericht nennt EDB auf seiner Website; wir haben ihn nicht ausgewertet. Unabhängige Wiederholungen liegen nicht vor."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EDB Advances Its Sovereign Intelligence Data System by Launching Agent Governance, Demonstrating 100% Accuracy in Benchmark Testing (8. Dezember 2026)",
+      "url": "https://www.enterprisedb.com/press-releases/edb-advances-its-sovereign-intelligence-data-system-launching-agent-governance",
+      "publisher": "EDB",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Agent Governance in EDB Postgres AI?",
+      "a": "Nach EDB ein Satz von Kontrollen in Postgres, der Rechte, Werkzeuge und Zweck eines Agenten durchsetzt und jede Entscheidung aufzeichnet."
+    },
+    {
+      "q": "Ist die 100 Prozent Quote unabhängig bestätigt?",
+      "a": "Nein. Sie stammt aus einer von EDB beauftragten Studie, und die Ergebnisse gelten laut EDB nur für die getesteten Fälle und Konfigurationen."
+    },
+    {
+      "q": "Ist Lakekeeper+ fertig?",
+      "a": "Nein, laut EDB ist es eine Technologievorschau für PG AI Kunden mit Analytics Accelerator."
+    }
+  ],
+  "related": []
+}
