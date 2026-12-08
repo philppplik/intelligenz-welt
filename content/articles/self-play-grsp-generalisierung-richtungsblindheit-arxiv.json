@@ -1,0 +1,90 @@
+{
+ "slug": "self-play-grsp-generalisierung-richtungsblindheit-arxiv",
+ "lang": "de",
+ "section": "analyse",
+ "type": "analysis",
+ "title": "Richtungsblind beim Üben: Paper zeigt Schwäche von Self-Play und baut Gegenmittel GRSP",
+ "dek": "Selbstspiel soll Sprachmodelle ohne menschliche Daten besser machen, belohnt aber nur die richtige Aufgaben-Schwierigkeit. Ein neues Paper nennt das Richtungsblindheit und ersetzt das Ziel durch ein Generalisierungssignal.",
+ "published": "2026-12-09T00:14:00+01:00",
+ "modified": "2026-12-09T00:14:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "arxiv",
+  "self-play",
+  "reinforcement-learning",
+  "grsp",
+  "forschung",
+  "llm-training"
+ ],
+ "key_takeaways": [
+  "Beim Selbstspiel stellt ein Modell einem zweiten Aufgaben und wird bislang vor allem dafür belohnt, dass die Lösequote mittig bleibt, also um die 50 Prozent liegt.",
+  "Das Paper weist nach, dass dieses Schwierigkeits-Ziel richtungsblind ist: Unter binären Policy-Gradient-Updates steuert die Lösequote nur einen Varianzfaktor, der sich unter GRPO-Normalisierung wegkürzt, und sagt nichts darüber, ob das Gelernte auf neue Aufgaben überträgt.",
+  "Das Gegenmittel GRSP belohnt stattdessen direkt, wie stark eine neue Aufgabe die Trefferwahrscheinlichkeit auf ungesehenen schweren Testaufgaben verbessert, gemessen über einen geteilten KV-Zwischenspeicher.",
+  "Laut Paper steigt der Schnitt über fünf Mathe-Benchmarks auf Qwen3-8B von 45,83 auf 62,8 Prozent, 7,14 Prozentpunkte über dem Vergleichsverfahren R-Zero, und überträgt sich auf ein zweites Modell und auf Programmieraufgaben.",
+  "Über 23 Runden bleibt das Verfahren den Angaben zufolge kollapsfrei und erreicht 80,0 beziehungsweise 66,7 Prozent Pass bei 32 Versuchen auf AIME 24 und 25."
+ ],
+ "hero": {
+  "alt": "Abstrakte Illustration: zwei gespiegelte Arenen aus Lichtlinien, zwischen denen ein schmaler Strahlenbogen die Seiten wechselt, Petrol und Koralle auf nachtschwarzem Grund",
+  "caption": "Symbolbild: Beim Selbstspiel stellt ein Modell dem anderen Aufgaben; GRSP belohnt, was sich auf neue Aufgaben überträgt.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Rekursive Selbstverbesserung klingt nach einem Selbstläufer: Ein Modell erfindet Aufgaben, ein anderes löst sie, beide werden besser, ganz ohne von Menschen kuratierte Daten. Ein am 6. Dezember 2026 auf arXiv erschienenes Paper bremst die Euphorie mit einer präzisen Diagnose: Die übliche Belohnung misst nur, ob die gestellten Aufgaben ungefähr zur Hälfte gelöst werden. Das nennt die Arbeit Richtungsblindheit, weil dieses Ziel nicht erfasst, ob das Training in Richtung besserer Generalisierung zeigt."
+  },
+  {
+   "t": "h2",
+   "x": "Warum 50 Prozent nicht reicht"
+  },
+  {
+   "t": "p",
+   "x": "Die Analyse im Paper zeigt formal: Unter binären Policy-Gradient-Updates beeinflusst die Lösequote nur einen Varianz-Vorfaktor, der sich unter der Advantage-Normalisierung des verbreiteten GRPO-Verfahrens herauskürzt. Auf die Ausrichtung an Gradienten für unbekannte Zielaufgaben hat das Schwierigkeitsziel demnach keinen Einfluss. Ein Proposer kann also perfekt auf die Mitte zielen und trotzdem Aufgaben erzeugen, die das Löser-Modell nicht voranbringen."
+  },
+  {
+   "t": "h2",
+   "x": "GRSP: Generalisierung direkt belohnen"
+  },
+  {
+   "t": "p",
+   "x": "Der vorgeschlagene Ansatz Generalization-Rewarded Self-Play ersetzt das Schwierigkeitsziel durch ein direktes Signal: Gemessen wird der Zuwachs an Log-Wahrscheinlichkeit auf ungesehenen, schweren Prüfaufgaben, den eine neue Trainingsaufgabe über einen geteilten KV-Zwischenspeicher erzeugt. Die Arbeit validiert diesen Stellvertreter gegen echte Gradienten über 12 gleichmäßig verteilte Schichten aller 36 Blöcke, laut Paper bei rund hundertfach geringeren Kosten und einer Korrelation von 0,407. Ein zweites theoretisches Ergebnis, im Paper Sparse-Transfer Dilution Law genannt, begründet, warum das Mitteln über alle Proben das Signal verwässert, während eine Top-k-Auswahl es erhält."
+  },
+  {
+   "t": "h2",
+   "x": "Die Zahlen des Papers"
+  },
+  {
+   "t": "p",
+   "x": "Über fünf Runden steigt der Schnitt von fünf Mathe-Benchmarks auf Qwen3-8B den Angaben zufolge von 45,83 auf 62,8 Prozent, 7,14 Prozentpunkte über dem Vergleichsverfahren R-Zero, das in halb so vielen Runden übertroffen wird. Das Signal überträgt sich auf GLM-4-9B-0414 (plus 6,56 Prozentpunkte über R-Zero) und auf Programmier-Selbstspiel (plus 3,80 über AZR). Über 23 Runden meldet das Paper kollapsfreies Skalieren auf 66,0 Prozent Mathe und 67,98 Prozent Zero-Shot-Code sowie 80,0 und 66,7 Prozent Pass bei 32 Versuchen auf AIME 24 und 25. Wie üblich sind das Ergebnisse aus der eigenen Veröffentlichung, eine unabhängige Replikation steht aus."
+  },
+  {
+   "t": "callout",
+   "title": "Was offen bleibt",
+   "x": "Das Paper ist ein Preprint ohne Peer Review, und die stärksten Gewinne zeigen sich auf zwei Modellen mittlerer Größe. Ob GRSP bei großen Frontier-Modellen, mit anderen Bewertungsverfahren oder außerhalb von Mathe und Code trägt, ist offen."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Making Self-Play Generalize for LLM Recursive Self-Improvement (arXiv:2612.09570)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2612.09570",
+   "accessed": "2026-12-08"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist Richtungsblindheit beim Selbstspiel?",
+   "a": "Die übliche Belohnung misst nur die Schwierigkeit neuer Aufgaben über die Lösequote, nicht aber, ob das Training auf neue, unbekannte Aufgaben überträgt."
+  },
+  {
+   "q": "Wie misst GRSP Generalisierung?",
+   "a": "Über den Zuwachs an Log-Wahrscheinlichkeit auf ungesehenen schweren Prüfaufgaben, den eine neue Aufgabe erzeugt, abgegriffen über einen geteilten KV-Zwischenspeicher."
+  },
+  {
+   "q": "Braucht GRSP menschliche Daten?",
+   "a": "Nein, das Verfahren arbeitet im Selbstspiel ohne von Menschen kuratierte Aufgaben; die Prüfaufgaben dienen nur der Messung."
+  }
+ ],
+ "related": []
+}
