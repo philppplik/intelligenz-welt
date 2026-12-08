@@ -250,7 +250,7 @@ _media_marker = '<section class="iwl-more" aria-labelledby="iwl-home">'
 if _media_html.count(_media_marker) != 1:
     raise RuntimeError('IW homepage media references anchor missing')
 _media_html = _media_html.replace(_media_marker, (_media / 'home.html').read_text(encoding='utf-8') + _media_marker, 1)
-_media_html = _media_html.replace('</head>', '<link rel="stylesheet" href="/assets/media-trust/rail.css"></head>', 1)
+_media_html = _media_html.replace('</head>', '<link rel="stylesheet" href="/assets/media-trust/rail.css?v=3"></head>', 1)
 _media_home.write_text(_media_html, encoding='utf-8')
 shutil.copytree(_media, Path(OUT) / 'assets/media-trust', dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.html'))
 
