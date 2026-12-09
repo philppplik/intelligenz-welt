@@ -1,0 +1,129 @@
+{
+  "slug": "block-boundary-curse-reversal-curse-bei-diffusions-llms",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Abruf bricht ein: Block Boundary Curse im Überblick",
+  "dek": "Block-Diffusionsmodelle verlieren Fakten über Blockgrenzen. FoldBlock hebt die Rückwärts-Trefferquote von unter 6 % auf bis zu 63,1 %.",
+  "published": "2026-12-09T07:30:00+01:00",
+  "modified": "2026-12-09T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Diffusions-Sprachmodelle",
+    "Reversal Curse",
+    "Fine-Tuning",
+    "Block-Diffusion",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Block-Diffusionsmodelle sind innerhalb eines Blocks bidirektional, über Blockgrenzen hinweg aber autoregressiv.",
+    "Nach Fine-Tuning von drei Modellen fällt die Rückwärts-Genauigkeit für dieselben Fakten von 68 bis 82 % innerhalb eines Blocks auf höchstens 0,8 % über Blockgrenzen.",
+    "Die Autoren nennen das Block Boundary Curse und schlagen FoldBlock vor, eine Fine-Tuning-Methode ohne zusätzliche Parameter.",
+    "Auf sechs Benchmarks steigt die Rückwärts-Trefferquote von 0,8 bis 5,3 % auf 55,7 bis 63,1 %, die Vorwärts-Trefferquote bleibt erhalten.",
+    "Preprint, nicht begutachtet. Jeder Benchmark umfasst 40 Entitäten, neun von 18 Hauptzellen nutzen nur einen Seed."
+  ],
+  "hero": {
+    "alt": "Eine Reihe gläserner Blöcke, Licht fließt von links nach rechts durch alle Blöcke, an den dunklen Lücken dazwischen kann nichts zurückfließen",
+    "caption": "Licht fließt nur vorwärts: Sinnbild für Wissen, das über Blockgrenzen nicht rückwärts abrufbar ist.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was ist der Reversal Curse?"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell, das trainiert wurde, einen Film zu beschreiben, kann oft nicht sagen, wer ihn gedreht hat, weil die Zerlegung von links nach rechts nie einen früheren Eintrag aus späterem Text vorhersagt. Diffusionsmodelle über die ganze Sequenz vermeiden das weitgehend. Block-Diffusion ersetzt die volle bidirektionale Aufmerksamkeit durch Blöcke, die innen bidirektional und blockübergreifend autoregressiv sind, damit KV-Caching und variable Länge möglich werden. Laut Zhicheng Zheng und Kollegen von der HKUST (Guangzhou) kehrt der Fluch damit zurück. Der Preprint erschien am 8. Dezember 2026."
+    },
+    {
+      "t": "h2",
+      "x": "Was zeigt der Test?"
+    },
+    {
+      "t": "p",
+      "x": "Nach Fine-Tuning von drei Block-Diffusionsmodellen fällt die Rückwärts-Genauigkeit für dieselben Fakten von 68 bis 82 % innerhalb eines Blocks auf höchstens 0,8 % über Blockgrenzen, während die Vorwärts-Genauigkeit bei 63 bis 90 % bleibt. Reale Dokumente trennen Namen und Eigenschaften oft um mehr als einen 32-Token-Block. Die Autoren zeigen, dass auch bekannte Korrekturen nicht reichen. Ihr Verfahren FoldBlock mischt unveränderte Dokumente mit Einzelstrom-Rückwärtsansichten, in denen eine Teilmenge späterer Sätze vor einem stark maskierten Zielblock steht. Zur Inferenz kommen keine Parameter hinzu, die native Blockmaske und der Präfix-KV-Cache bleiben. Auf sechs Benchmarks steigt die Rückwärts-Trefferquote von 0,8 bis 5,3 % auf 55,7 bis 63,1 %, bei erhaltener Vorwärts-Trefferquote."
+    },
+    {
+      "t": "h2",
+      "x": "Warum fiel der Effekt bisher nicht auf?"
+    },
+    {
+      "t": "p",
+      "x": "Standardbenchmarks für den Reversal Curse nutzen Einzelsätze, die kürzer sind als ein Block. Nach den Autoren blieb der Fluch deshalb wahrscheinlich unbemerkt. In echten Dokumenten stehen Entität und Eigenschaften selten im selben 32-Token-Block. Auf Dokumentebene ist Block-Diffusion mit 32-Token-Blöcken nicht bidirektionaler als ihr autoregressives Elternmodell: Auf der Biography-Aufgabe erreicht Fast-dLLM v2 5,3 % Rückwärtsabruf gegenüber 4,4 % bei Qwen2.5-7B."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Benchmarks wurden genutzt?"
+    },
+    {
+      "t": "p",
+      "x": "Neben Biographien in mehreren Varianten nutzen die Autoren LongBio mit Biografien von etwa 103 Token, den öffentlichen Satz SynthLang von Saito und Kollegen mit fiktiven Personen und fünf Sprachen sowie SW-Work, die Seiten zu kreativen Werken aus SynthWorlds, die auch Nicht-Personen-Entitäten enthalten und im Schnitt 9,7 Blöcke pro Dokument umfassen."
+    },
+    {
+      "t": "h2",
+      "x": "Wie belastbar ist die Wirkung von FoldBlock?"
+    },
+    {
+      "t": "p",
+      "x": "Die Methode liegt über Permutationstraining auf Satzebene, das 15,1 bis 40,6 % erreicht. Ein Kontrolltest ersetzt die Hinweise einer Rückwärtsfrage durch die einer anderen Entität: Die Trefferquote verschiebt sich auf 65,8 bis 75,0 % beim neuen Hinweisgeber gegenüber 0,0 bis 0,8 % beim ursprünglichen. Das schließt laut den Autoren aus, dass das Modell nur das Layout auswendig lernt. FoldBlock verlangt dafür keine Änderung an der Dekodierung und keine zusätzlichen Parameter, die Blockmaske bleibt wie vortrainiert."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Modelle wurden getestet?"
+    },
+    {
+      "t": "p",
+      "x": "Fast-dLLM v2 7B ist aus Qwen2.5-7B-Instruct umgewandelt. SDAR-8B-Chat nutzt ein Qwen3-Rückgrat, und LLaDA2.0-mini ist ein Mixture-of-Experts-Modell mit 256 Experten. Block-Diffusion teilt jede Sequenz in Blöcke fester Größe und ermöglicht so Präfix-KV-Cache und variable Länge, was die volle bidirektionale Aufmerksamkeit nicht bietet."
+    },
+    {
+      "t": "h2",
+      "x": "Warum greifen die bekannten Korrekturen nicht?"
+    },
+    {
+      "t": "p",
+      "x": "Umordnungsverfahren liefern den fehlenden Verlust, indem sie späteren Text vor die Entität stellen, behalten aber das native Rauschen, das den Entitätsblock meist nur teilweise maskiert. Dann ergänzen Modelle das teilmaskierte Ziel aus sichtbaren Fragmenten. Volle bidirektionale Trainingsverfahren weichen von der Blockmaske ab, die vortrainierte Gewichte, Blockdekodierung und Präfix-KV-Caching voraussetzen, und bringen laut den Autoren kaum Rückwärtsgewinn. FoldBlock führt nach Angaben der Autoren in allen 18 Modell-Benchmark-Zellen bei der Rückwärts-Trefferquote, im Hauptseed."
+    },
+    {
+      "t": "callout",
+      "title": "Was wurde gezeigt, was nicht",
+      "x": "Gezeigt: Der Effekt tritt in kontrollierten Tests mit drei Modellen auf, und FoldBlock hebt die Rückwärts-Trefferquote deutlich. Nicht gezeigt: die Wirkung bei großen, produktiven Modellen. Jeder Benchmark umfasst 40 Entitäten, die Einzelintervalle sind breit, und neun von 18 Hauptzellen nutzen einen Seed. Bei SDAR-8B auf LongBio liegt die Vorwärts-Trefferquote mit 55,0 % unter den 60,1 % des Standard-Fine-Tunings. Alle Angaben stammen von den Autoren, der Preprint ist nicht begutachtet."
+    },
+    {
+      "t": "h2",
+      "x": "Warum das zählt"
+    },
+    {
+      "t": "p",
+      "x": "Wer Diffusions-Sprachmodelle mit Blockstruktur für schnelle Inferenz einsetzt, sollte prüfen, ob Faktenabruf in beide Richtungen noch funktioniert."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Block Boundary Curse: How Block Diffusion Language Models Bring Back the Reversal Curse",
+      "url": "https://arxiv.org/abs/2612.13531",
+      "publisher": "arXiv, HKUST (Guangzhou), Imperial College London",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist die Block Boundary Curse?",
+      "a": "Der Verlust rückwärts gerichteten Faktenabrufs, wenn ein Fakt über zwei Blöcke eines Block-Diffusionsmodells verteilt ist."
+    },
+    {
+      "q": "Was ist FoldBlock?",
+      "a": "Eine Fine-Tuning-Methode, die unveränderte Dokumente mit Rückwärtsansichten mischt und zur Inferenz keine Parameter hinzufügt."
+    },
+    {
+      "q": "Wie wirksam ist sie?",
+      "a": "Die Rückwärts-Trefferquote steigt laut Autoren auf sechs Benchmarks von 0,8 bis 5,3 % auf 55,7 bis 63,1 %."
+    }
+  ],
+  "related": [
+    "clover-35b-a3b-diffusion-code-agenten",
+    "rl-nachtraining-diffusion-steering-vektoren",
+    "openai-anti-distillation-reasoning-extraktion"
+  ]
+}
