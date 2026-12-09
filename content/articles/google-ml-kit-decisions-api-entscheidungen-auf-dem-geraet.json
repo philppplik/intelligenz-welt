@@ -1,0 +1,100 @@
+{
+  "slug": "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "title": "Google: ML Kit Decisions API und was sie für Apps bedeutet",
+  "dek": "Die neue Alpha-API auf Basis von Gemini Nano 4 beantwortet Ja/Nein-, Auswahl- und Bewertungsfragen lokal, ohne Text zu erzeugen. Google nennt ein 3,8- bis 5,5-faches Tempo.",
+  "published": "2026-12-09T17:30:00+01:00",
+  "modified": "2026-12-09T17:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "Android",
+    "ML Kit",
+    "Gemini Nano",
+    "On-Device-KI"
+  ],
+  "key_takeaways": [
+    "Die ML Kit Decisions API ist eine Alpha und basiert auf Gemini Nano 4 und Android AICore.",
+    "Sie bietet drei Primitive: Ja/Nein, Auswahl einer Option und Bewertung, jeweils mit kalibrierten Wahrscheinlichkeiten.",
+    "Google nennt als Herstellerangabe eine 3,8- bis 5,5-fache Beschleunigung und 50 % weniger Energieverbrauch gegenüber der Textdecodierung.",
+    "Die API läuft vorerst nur im Vordergrund und akzeptiert Text und Bilder, Videos und PDFs gehen über die Cloud-Variante.",
+    "Für Entwickler ist sie ein lokaler Filter und Router, kein Ersatz für Textgenerierung."
+  ],
+  "hero": {
+    "alt": "Abstrakte Darstellung eines Smartphones, aus dem ein Lichtstrahl in drei Wege mit Schaltern verzweigt",
+    "caption": "Entscheidung statt Text: ein Durchlauf, drei Antwortarten.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was Google angekündigt hat"
+    },
+    {
+      "t": "p",
+      "x": "Im Android Developers' Blog hat Produktmanager David Chou am 8. Dezember 2026 die ML Kit Decisions API vorgestellt. Sie ist als Alpha verfügbar und basiert auf Gemini Nano 4, das wiederum auf Gemma 4 aufbaut, sowie auf Android AICore. Die Idee: Eine App soll nicht warten, bis ein Sprachmodell einen Satz geschrieben hat, wenn sie nur einen booleschen Wert, eine Kategorie oder eine Bewertung von 1 bis 5 braucht. Die Modellgewichte werden dafür nicht in die App gebündelt."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Entscheidungstypen"
+    },
+    {
+      "t": "p",
+      "x": "Die API bietet drei typisierte Primitive in einer Kotlin-DSL. Bei Ja/Nein geht es etwa um die Frage, ob eine Nachricht heute beantwortet werden muss. Bei der Auswahl wird eine Option gewählt, zum Beispiel eine Ausgabenkategorie. Beim Bewerten wird etwa die Lesbarkeit eines Fotos eingestuft. Jedes Ergebnis enthält laut Google kalibrierte Wahrscheinlichkeiten und einen Konfidenzwert. Über einen Schwellenwert lassen sich Precision und Recall anpassen, mehrdeutige Fälle können an den Nutzer oder an die Cloud weitergereicht werden."
+    },
+    {
+      "t": "h2",
+      "x": "Tempo und Energie: Herstellerangaben"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern des Versprechens: Die API überspringt die Decodierung, laut Google der langsame und akkuintensive Teil. Auf Referenzgeräten mit Gemini Nano 4 würden Textentscheidungen für einzelne Fragen im Warmstart auf den meisten Geräten in weniger als mehreren Hundert Millisekunden abgeschlossen. Das ergebe eine 3,8- bis 5,5-fache Beschleunigung und 50 % weniger Energieverbrauch im Vergleich zur Decodierung entsprechender Textantworten. Das sind Angaben des Herstellers. Eine unabhängige Messung nennt der Beitrag nicht, und welche Geräte als Referenz dienten, steht dort ebenfalls nicht."
+    },
+    {
+      "t": "h2",
+      "x": "Einschränkungen"
+    },
+    {
+      "t": "p",
+      "x": "Die Alpha hat klare Grenzen. Sie läuft vorerst nur, wenn die App im Vordergrund ist. Sie nimmt Text und Bilder an, das SDK verkleinert Bilder automatisch auf höchstens 768 Pixel an der kürzeren Kante. Für Videos oder PDFs verweist Google auf die cloudbasierte Gemini Decisions API. Entwickler müssen die Fehler NOT_AVAILABLE, BUSY, REQUEST_TOO_LARGE und NOT_SUPPORTED behandeln und auf nicht unterstützten Geräten auf Regeln oder die Cloud zurückfallen."
+    },
+    {
+      "t": "h2",
+      "x": "Was das für Entwickler und Nutzer bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Google positioniert die API als schnellen lokalen Router und Filter. Für offene Generierung bleibt die Prompt API zuständig, für Tool-Schleifen mit mehreren Durchgängen Agentic Workflows. Drei Beispiele nennt der Beitrag: teure Cloud-Aufrufe vorab begrenzen, Kamerabilder lokal prüfen, etwa Belege oder Ausweisfotos, und Anfragen offline an die richtige Stelle in der App leiten. Für Nutzer heißt das, dass solche Prüfungen ohne Upload der Fotos auf einem Server laufen können. Ob die Alpha im Alltag so schnell und genau arbeitet wie beschrieben, muss sich erst in Tests zeigen. Zum Ausprobieren verweist Google auf das Decision Lab in der Google AI Edge Gallery auf einem Gerät mit Gemini Nano 4."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Schnelle, zuverlässige und abgestimmte Entscheidungen auf dem Gerät mit der neuen ML Kit Decisions API",
+      "publisher": "Android Developers' Blog (Google)",
+      "url": "https://developer.android.com/blog/posts/fast-calibrated-on-device-decisions-ml-kit-decisions-api?hl=de",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist die ML Kit Decisions API?",
+      "a": "Eine Alpha-API von Google, die auf dem Android-Gerät Ja/Nein-, Auswahl- und Bewertungsentscheidungen mit Gemini Nano 4 trifft."
+    },
+    {
+      "q": "Wie schnell ist sie?",
+      "a": "Laut Google 3,8- bis 5,5-mal schneller und 50 % sparsamer als die Decodierung entsprechender Textantworten. Das ist eine Herstellerangabe."
+    },
+    {
+      "q": "Läuft sie im Hintergrund?",
+      "a": "Nein, vorerst nur, wenn die App im Vordergrund ist."
+    }
+  ],
+  "related": [
+    "gemini-4-hydrogen-alltagsmodell-agenten",
+    "gemini-4-carbon-fuer-entwickler-offen",
+    "edge0-145b-laptop-lokales-modell"
+  ]
+}
