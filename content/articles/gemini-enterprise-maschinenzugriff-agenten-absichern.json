@@ -1,0 +1,114 @@
+{
+  "slug": "gemini-enterprise-maschinenzugriff-agenten-absichern",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "title": "Gemini Enterprise: Maschinenzugriff auf Agenten absichern",
+  "dek": "Google beschreibt, wie Dienste und Bots Gemini-Enterprise-Agenten ohne Dauerschlüssel aufrufen: Jeder sensible Agent wird auf eingeschränkt gesetzt, zwei IAM-Prüfungen entscheiden, drei Authentifizierungsmuster decken Google Cloud und externe Umgebungen ab.",
+  "published": "2026-12-09T14:00:00+01:00",
+  "modified": "2026-12-09T14:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google Cloud",
+    "Gemini Enterprise",
+    "IAM",
+    "Workload Identity Federation",
+    "A2A",
+    "KI-Agenten"
+  ],
+  "key_takeaways": [
+    "Wer Agenten per Maschine aufruft, sollte sensible Agenten auf Restricted setzen; zwei unabhängige Cloud-IAM-Prüfungen entscheiden dann über jeden Aufruf.",
+    "Ebene 1 ist der Projekt-Zugang (Discovery Engine User), Ebene 2 die Berechtigung am einzelnen Agenten (Agent User); fremde Agenten antworten mit 403.",
+    "Drei Muster: direkte Google-Identität, direkte Workload Identity Federation für externe Umgebungen, und WIF mit Service-Account-Impersonation.",
+    "Die Vergabe von Rechten an einzelnen Agenten über die API ist laut Google derzeit in der Preview.",
+    "Statische Service-Account-Schlüssel und offene Freigaben für alle Nutzer sind laut Beitrag nicht nötig."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Ein Gebäude aus Glas mit mehreren getrennten Kammern, vor jeder Kammer ein eigener kleiner Torbogen in unterschiedlichen Farben, ein feiner Lichtfaden führt nur durch einen davon",
+    "caption": "Symbolbild: Jeder Aufrufer kommt nur durch das Tor seines Agenten.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Sobald Agenten nicht mehr nur im Chatfenster, sondern automatisch von Ticketsystemen, Pipelines oder anderen Agenten aufgerufen werden, entsteht eine Sicherheitsfrage: Wie groß darf der Schaden werden, wenn ein einzelner Aufrufer missbraucht wird? Google Cloud beantwortet das in einem Beitrag im Entwickler-Blog vom 8. Dezember 2026 für Gemini Enterprise."
+    },
+    {
+      "t": "h2",
+      "x": "Das Problem: eine App, viele Agenten"
+    },
+    {
+      "t": "p",
+      "x": "Eine Gemini-Enterprise-App hostet oft spezialisierte Agenten für IT, Finanzen, Personal und Recht. Ein Bot für Störungsanalyse soll nicht einfach Finanz- oder Gehaltsagenten abfragen dürfen, nur weil sie in derselben App liegen. Weil die Oberfläche von Gemini Enterprise Maschinenidentitäten keine Rechte pro Agent zuweist, greifen Teams laut Google oft zu riskanten Abkürzungen: Agenten für alle Nutzer öffnen, breite Projektrollen vergeben oder statische Service-Account-Schlüssel exportieren."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Ebenen, getrennt geprüft"
+    },
+    {
+      "t": "p",
+      "x": "Google empfiehlt, jeden sensiblen Agenten auf Restricted zu setzen. Jeder programmatische Aufruf läuft dann durch zwei unabhängige Cloud-IAM-Prüfungen. Die erste, das Projekt-Gate, ist die Rolle Discovery Engine User auf Projektebene, damit der Aufrufer die Endpunkte erreicht und das Kontingent zugeordnet wird. Die zweite ist die Rolle Agent User direkt am einzelnen Agenten. Ein Bot, der für einen eingeschränkten Agenten freigegeben ist, kann ihn aufrufen, Aufrufe an jeden anderen eingeschränkten Agenten derselben App werden mit einem 403-Fehler abgewiesen."
+    },
+    {
+      "t": "p",
+      "x": "Breite Rollen wie Projekt-Editor oder -Admin sollten Maschinenaufrufer nach Googles Warnung nicht bekommen, weil sie die eingeschränkte Freigabe für alle Agenten der App umgehen. Die Rechtevergabe am Agenten über die API ist laut Beitrag derzeit in der Preview. Wer die IAM-Richtlinie eines Agenten aktualisiert, ersetzt sie vollständig und muss Version, Etag und alle bestehenden Bindungen erhalten."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Muster für die Anmeldung"
+    },
+    {
+      "t": "p",
+      "x": "Je nachdem, wo der aufrufende Dienst läuft, empfiehlt Google eines von drei Mustern. Muster 1: Läuft der Aufrufer schon auf Google Cloud, bekommt er einen eigenen Service Account ohne statische JSON-Schlüssel, kurzlebige Tokens holt Application Default Credentials vom Metadatenserver."
+    },
+    {
+      "t": "p",
+      "x": "Muster 2: Läuft er außerhalb, etwa in Microsoft Entra ID, ServiceNow, AWS oder GitHub Actions, authentifiziert er sich über Workload Identity Federation direkt mit externen OIDC- oder AWS-Zugangsdaten. Es braucht keine Service Accounts. Die Berechtigung am Agenten lässt sich für einen einzelnen Bot oder für eine Attributgruppe vergeben, etwa alle Bots einer Abteilung."
+    },
+    {
+      "t": "p",
+      "x": "Muster 3: Verlangt die Sicherheitsabteilung eine Service-Account-Identität, bekommt der externe Aufrufer über WIF ein kurzlebiges Token für einen dedizierten Service Account. Das erlaubt, eine Bindung für mehrere Pools zu teilen, kürzere Token-Laufzeiten durchzusetzen, etwa 15 Minuten statt der Standardstunde, und Audit-Logs auf Service-Account-E-Mails zu vereinheitlichen."
+    },
+    {
+      "t": "h2",
+      "x": "Der Aufruf selbst"
+    },
+    {
+      "t": "p",
+      "x": "Jeder in Gemini Enterprise registrierte eigene Agent, ob mit ADK, A2A oder dem Workflow Builder gebaut, bietet laut Google einen eingebauten A2A-Endpunkt für direkte, headless Ausführung ohne Bestätigungsdialoge. Der Beitrag verweist auf ein Beispiel-Repository mit Agenten und Prüfskripten."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Es handelt sich um eine Anleitung von Google-Ingenieuren, nicht um eine unabhängige Sicherheitsbewertung. Die Rechtevergabe per API ist noch Preview, und der Beitrag nennt keine Zahlen zu Aufwand oder Latenz. Wer Agenten mit sensiblen Daten betreibt, sollte die Muster in einem Testprojekt prüfen, bevor er sie übernimmt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Securing machine-to-machine access to Gemini Enterprise agents (8. Dezember 2026)",
+      "publisher": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/en/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum reicht ein Projekt-Zugang nicht?",
+      "a": "Laut Google ist er nur Ebene 1. Erst die Rolle Agent User am einzelnen Agenten erlaubt den Aufruf; andere eingeschränkte Agenten antworten mit 403."
+    },
+    {
+      "q": "Brauche ich statische Service-Account-Schlüssel?",
+      "a": "Nein, nach Google nicht. Auf Google Cloud genügt ein Service Account mit Application Default Credentials, außerhalb Workload Identity Federation."
+    },
+    {
+      "q": "Ist die Rechtevergabe per API final?",
+      "a": "Nein. Der Beitrag nennt sie derzeit als Preview."
+    }
+  ],
+  "related": [
+    "google-workspace-mcp-agenten-api-regeln",
+    "red-hat-ai-3-6-openshell-mcp-gateway-agentenkontrolle",
+    "salesforce-agent-identity-memory-agenten-preise"
+  ]
+}

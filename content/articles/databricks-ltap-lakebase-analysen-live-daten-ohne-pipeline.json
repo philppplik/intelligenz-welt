@@ -1,0 +1,106 @@
+{
+  "slug": "databricks-ltap-lakebase-analysen-live-daten-ohne-pipeline",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "title": "Databricks LTAP: Analysen direkt auf Lakebase-Postgres",
+  "dek": "Databricks führt LTAP ein: Lakehouse//RT liest analytische Abfragen direkt aus dem Speicher von Lakebase Postgres, ohne Pipeline und ohne zweite Datenkopie.",
+  "published": "2026-12-09T14:00:00+01:00",
+  "modified": "2026-12-09T14:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Databricks",
+    "Lakebase",
+    "LTAP",
+    "Lakehouse//RT",
+    "Postgres",
+    "Datenarchitektur"
+  ],
+  "key_takeaways": [
+    "LTAP (Lake Transactional/Analytical Processing) führt Analyseabfragen direkt auf dem Speicher von Lakebase Postgres aus, ohne CDC-Pipeline und ohne zweite Kopie.",
+    "Nach Angaben von Databricks lief eine TPC-H-Variante mit 22 Abfragen auf Lakehouse//RT in 5,2 Sekunden, in Postgres in 96,4 Sekunden; einzelne komplexe Abfragen über 100-mal schneller.",
+    "Der Test ist eine eigene Messung mit rund 10 GB Daten, einem XL-Cluster gegen eine 112-CU-Instanz; der Cluster ist größer als die Postgres-Instanz.",
+    "Laut Kostenmodell des Herstellers sinken die Gesamtkosten gegenüber einer Medallion-Pipeline bei mittlerer Abfragelast um rund 60 Prozent.",
+    "Zugang gibt es bisher nur für Bestandskunden über das Account-Team."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Zwei getrennte Maschinenblöcke in Violett und Gold greifen über unterschiedlich dicke Lichtkanäle auf denselben leuchtenden Speicherturm in der Mitte zu, kein Kabel verbindet die Blöcke untereinander",
+    "caption": "Symbolbild: Zwei Rechenwerke, ein gemeinsamer Datenspeicher.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer Betriebsdaten analysieren will, kopiert sie bisher meist in ein zweites System. Databricks will diesen Umweg streichen. In einem Blogbeitrag vom 7. Dezember 2026 beschreibt das Unternehmen, wie Lakehouse//RT analytische Abfragen direkt auf dem Speicher von Lakebase Postgres ausführt, seiner serverlosen Postgres-Datenbank."
+    },
+    {
+      "t": "h2",
+      "x": "Was LTAP ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur heißt LTAP, Lake Transactional/Analytical Processing. Databricks grenzt sie ausdrücklich von HTAP ab: Dort versuchten Datenbanken, Transaktionen und Analyse in einer neuen Engine zu vereinen, und beide Lasten konkurrierten um dieselbe Hardware. Bei LTAP liegen die Daten stattdessen getrennt von der Rechenleistung im Speicher des Lake, und spezialisierte Engines arbeiten unabhängig auf einer Kopie. Postgres liefert die Metadaten für einen konsistenten Lesezugriff, also Snapshot und Cutoff, Lakehouse//RT liest die Daten selbst aus dem Speicher."
+    },
+    {
+      "t": "h2",
+      "x": "Die Messung des Herstellers"
+    },
+    {
+      "t": "p",
+      "x": "Databricks verglich nach eigenen Angaben Lakehouse//RT auf Lakebase-Speicher mit denselben Abfragen in Postgres. Grundlage ist eine von TPC-H abgeleitete Last mit 22 Analyseabfragen bei Skalenfaktor 10, rund 10 GB Rohdaten. Postgres lief auf einer Instanz mit 112 CU, Lakehouse//RT auf einem X-Large-Cluster. Die ganze Abfragereihe dauerte auf Lakehouse//RT 5,2 Sekunden, in Postgres 96,4 Sekunden. Bei komplexen Joins mit starker Aggregation sei Lakehouse//RT in einigen Fällen über 100-mal schneller."
+    },
+    {
+      "t": "p",
+      "x": "Das ist eine eigene Messung. Der Cluster ist größer als die Postgres-Instanz, was Databricks offen als Teil der Idee nennt: Analysen sollen eigene, massiv parallele Rechenleistung nutzen. Eine ausführlichere Auswertung kündigt das Unternehmen für einen späteren Beitrag an."
+    },
+    {
+      "t": "h2",
+      "x": "Frische und Konsistenz"
+    },
+    {
+      "t": "p",
+      "x": "Daten sollen für Lakehouse//RT sofort nach dem Commit abfragbar sein, ohne Replikationsverzögerung. Die Lesezugriffe folgen der Mehrversionsverwaltung von Postgres und sind transaktionskonsistent. Pipelines, die das Log einer Datenbank in ein zweites System kopieren, können laut Databricks Verfügbarkeit und Zuverlässigkeit beeinträchtigen: Hängt die Pipeline, muss die Hauptdatenbank Logdaten länger vorhalten, im schlimmsten Fall fällt sie aus. Für den Zugriff gelten dieselben Rechte, Herkunftsnachweise und Audits wie im übrigen Lakehouse, weil die Datenbank im Unity Catalog registriert ist."
+    },
+    {
+      "t": "h2",
+      "x": "Das Kostenmodell"
+    },
+    {
+      "t": "p",
+      "x": "Nach dem Kostenmodell des Herstellers fällt bei einer Arbeitslast mit 6 DBU pro Stunde im Dauerbetrieb der Pipelineaufwand weg, rund 1.584 Dollar im Monat. Bei gleichen Abfragekosten von etwa 1.050 Dollar kommt Databricks auf rund 2.634 Dollar mit Pipeline gegen 1.050 Dollar mit LTAP, also rund 60 Prozent weniger. Wie viel man spart, hängt davon ab, wie viel man abfragt."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Alle Zahlen stammen von Databricks, die Benchmarkdetails sollen erst später folgen. Der Vergleich stellt einen größeren Cluster gegen eine kleinere Postgres-Instanz, und das Kostenmodell gilt für eine einzelne Beispiellast. Der Zugang läuft bisher über das Account-Team, Preise und Verfügbarkeit je Region nennt der Beitrag nicht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data (7. Dezember 2026)",
+      "publisher": "Databricks Blog",
+      "url": "https://www.databricks.com/blog/ltap-action-lakebase-postgres-now-supports-real-time-analytics-live-operational-data",
+      "accessed": "2026-12-09"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie unterscheidet sich LTAP von HTAP?",
+      "a": "Nach Databricks vereint HTAP Transaktionen und Analyse in einer Engine, LTAP trennt Rechenleistung und legt die Daten im Lake ab, sodass spezialisierte Engines unabhängig arbeiten."
+    },
+    {
+      "q": "Wie aktuell sind die Daten?",
+      "a": "Laut Databricks sofort nach dem Commit abfragbar, ohne Replikationsverzögerung."
+    },
+    {
+      "q": "Wer bekommt Zugriff?",
+      "a": "Bisher Bestandskunden über das Account-Team, so der Beitrag."
+    }
+  ],
+  "related": [
+    "snowflake-coco-bots-always-on-agenten-datenteams",
+    "snowflake-microsoft-azure-zusage-foundry-copilot-onelake",
+    "edb-postgres-ai-agent-governance-kontrolle-in-der-datenbank"
+  ]
+}
