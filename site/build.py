@@ -74,7 +74,7 @@ sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','
 import report_visuals as RV
 RV.load_logos(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 CSS+=RV.CSS_COMMON+RV.CSS_WEB
-CSS+='\n/* Deutsche Silbentrennung (html lang=de): nur Fliesstext, nie Ueberschriften, Zitate, Code, Navigation */\np,li,dd,figcaption,td{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;hyphenate-limit-lines:2;overflow-wrap:break-word}\nh1,h2,h3,h4,h5,h6,blockquote,blockquote p,pre,code,kbd,samp,a.btn,button,nav,nav *,.nav *,.menu *,.crumbs,.crumbs *,.tags,.tags *,.chip,.badge,th{-webkit-hyphens:manual;hyphens:manual}\n'
+CSS+='\n/* Deutsche Silbentrennung (html lang=de): nur Fliesstext, nie Ueberschriften, Zitate, Code, Navigation */\np,li,dd,figcaption,td,h1,h2,h3,h4,h5,h6{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;hyphenate-limit-lines:2;overflow-wrap:break-word}\nblockquote,blockquote p,pre,code,kbd,samp,a.btn,button,nav,nav *,.nav *,.menu *,.crumbs,.crumbs *,.tags,.tags *,.chip,.badge,th{-webkit-hyphens:manual;hyphens:manual}\n'
 open(OUT+'/style.css','w').write(CSS)
 NAVL=[('/news/','KI-News'),('/modelle/','Modell-Radar'),('/suche/','Suche'),('/ueber-uns/','Über uns')]
 def page(path,title,desc,body,ld=None,typ='website',og=None,act=''):
