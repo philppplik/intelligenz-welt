@@ -1,89 +1,89 @@
 {
- "slug": "kv-cache-kompensation-calkv-was-sie-wirklich-repariert",
- "lang": "de",
- "section": "analyse",
- "type": "analysis",
- "title": "KV-Cache-Kompensation: Was die gelernte Reparatur wirklich korrigiert",
- "dek": "Beim Komprimieren des KV-Caches fehlen verworfene Tokens. Eine Studie zeigt: Die Korrektur wirkt nur, wenn alle Schichten gemeinsam kalibriert werden, und sie hängt kaum vom Inhalt der verworfenen Tokens ab.",
- "published": "2026-12-09T00:15:00+01:00",
- "modified": "2026-12-09T00:15:00+01:00",
- "author": "philipp-paulik",
- "tags": [
-  "KV-Cache",
-  "Inferenz",
-  "Transformer",
-  "Langer Kontext",
-  "arXiv"
- ],
- "key_takeaways": [
-  "Methoden zur KV-Cache-Kompression behalten einige Tokens und fügen oft eine kompakte Kompensation für die verworfenen hinzu, etwa deren Mittelwerte.",
-  "Trainingsfreie Kompensationen helfen laut Autor wenig. Gelernte wirken nur, wenn alle komprimierten Schichten gemeinsam gegen die Vorhersagen des vollen Modells kalibriert werden.",
-  "Mit den Statistiken eines anderen Dokuments behält die Korrektur 82 bis 92 Prozent ihres Gewinns. Ein Adapter ohne Statistiken erreicht dasselbe.",
-  "Auf Qwen3-8B senkt CalKV den Verlust bei langkontextabhängigen Tokens um 0,26 Nats bei RazorAttention mit 25 Prozent des Caches.",
-  "Ergebnisse eines Preprints, nicht begutachtet, auf Qwen3- und Llama-Modellen."
- ],
- "hero": {
-  "alt": "Dichtes Raster winziger gläserner Speicherzellen, einige verschwommen, ein goldener Faden führt sie in scharfe Form zurück",
-  "caption": "Verschwommene Zellen, goldener Faden: Sinnbild für die Reparatur eines komprimierten Caches.",
-  "ai_generated": true,
-  "credit": "Intelligenz Welt (KI-generiert)"
- },
- "body": [
-  {
-   "t": "p",
-   "x": "Bei langen Eingaben wird der KV-Cache zum größten Speicherposten beim Betrieb eines Transformers. Der Autor Satyam Rai nennt als Beispiel Qwen3-8B: Das Modell speichert 144 KiB Schlüssel und Werte pro Token, ein Kontext von 128.000 Tokens braucht damit rund 18 GiB, mehr als die Gewichte des Modells. Der Preprint erschien am 7. Dezember 2026."
+  "slug": "kv-cache-kompensation-calkv-was-sie-wirklich-repariert",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "CalKV: Was KV-Cache-Kompensation wirklich repariert",
+  "dek": "Die Korrektur beim KV-Cache-Komprimieren wirkt nur, wenn alle Schichten gemeinsam kalibriert werden, und sie hängt kaum vom Inhalt verworfener Tokens ab.",
+  "published": "2026-12-09T00:15:00+01:00",
+  "modified": "2026-12-09T07:11:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "KV-Cache",
+    "Inferenz",
+    "Transformer",
+    "Langer Kontext",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Methoden zur KV-Cache-Kompression behalten einige Tokens und fügen oft eine kompakte Kompensation für die verworfenen hinzu, etwa deren Mittelwerte.",
+    "Trainingsfreie Kompensationen helfen laut Autor wenig. Gelernte wirken nur, wenn alle komprimierten Schichten gemeinsam gegen die Vorhersagen des vollen Modells kalibriert werden.",
+    "Mit den Statistiken eines anderen Dokuments behält die Korrektur 82 bis 92 Prozent ihres Gewinns. Ein Adapter ohne Statistiken erreicht dasselbe.",
+    "Auf Qwen3-8B senkt CalKV den Verlust bei langkontextabhängigen Tokens um 0,26 Nats bei RazorAttention mit 25 Prozent des Caches.",
+    "Ergebnisse eines Preprints, nicht begutachtet, auf Qwen3- und Llama-Modellen."
+  ],
+  "hero": {
+    "alt": "Dichtes Raster winziger gläserner Speicherzellen, einige verschwommen, ein goldener Faden führt sie in scharfe Form zurück",
+    "caption": "Verschwommene Zellen, goldener Faden: Sinnbild für die Reparatur eines komprimierten Caches.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
   },
-  {
-   "t": "h2",
-   "x": "Das Problem: Verworfene Tokens fehlen"
-  },
-  {
-   "t": "p",
-   "x": "Viele Methoden verkleinern den Cache, indem sie einige Tokens behalten und den Rest verwerfen. Weil verworfene Tokens trotzdem zählen können, ergänzen etliche Verfahren eine kompakte Kompensation, etwa den Mittelwert der verworfenen Schlüssel und Werte. Die Gewinne sind laut Studie bescheiden."
-  },
-  {
-   "t": "h2",
-   "x": "Ergebnisse: Gemeinsam kalibrieren, Inhalt kaum nötig"
-  },
-  {
-   "t": "p",
-   "x": "Der Autor entwirft eine Kompensation namens CalKV, die Mittelwert von Schlüsseln und Werten der verworfenen Tokens mit zwei kleinen Netzen korrigiert. Schichtweise angepasst bringt sie keinen Gewinn. Erst wenn alle komprimierten Schichten gemeinsam gegen die Vorhersagen des vollen Modells kalibriert werden, wirkt sie. Die gemeinsame Kalibrierung verbesserte auch eine veröffentlichte Kompensation namens LESS um 0,34 Nats gegenüber deren eigener schichtweiser Anpassung."
-  },
-  {
-   "t": "p",
-   "x": "Die Kontrollen zeigen, dass die Reparatur wenig vom Inhalt der verworfenen Tokens abhängt: Mit den Statistiken eines anderen Dokuments behält CalKV 82 bis 92 Prozent des Gewinns, und ein gleich großer Adapter ohne Statistiken erreicht auf beiden getesteten Modellen dasselbe. Auch ein rekurrenter Zustand, der 65-mal mehr speichert, schneidet nicht besser ab. Der Fehler ist zudem keine feste Verschiebung: Nur 8 Prozent der Fehlerreduktion auf Qwen3-0.6B ließen sich aus den Hidden States des vollen Modells vorhersagen, der Rest ist dokumentspezifisch."
-  },
-  {
-   "t": "p",
-   "x": "Praktisch: Auf Qwen3-8B senkt CalKV ohne erneutes Tuning den Verlust auf langkontextabhängigen Tokens um 0,26 Nats für RazorAttention bei 25 Prozent des Caches, bis zu 0,32 Nats bei 32.000 Tokens, und bringt auf RULER 1,2 bis 1,8 Punkte für RazorAttention und CAKE. Es verbessert auch KVzip, den stärksten getesteten Selektor, und überträgt sich auf Llama-3.1-8B und Llama-3.2-1B."
-  },
-  {
-   "t": "callout",
-   "title": "Was offen bleibt",
-   "x": "Alle Zahlen sind Ergebnisse des Autors aus einem nicht begutachteten Preprint. Der Beitrag der dokumenteigenen Statistiken ist klein und auf Qwen3-14B nicht größer als auf kleineren Modellen. Ob die Methode in produktiven Serving-Systemen denselben Gewinn bringt, wird nicht gezeigt."
-  }
- ],
- "sources": [
-  {
-   "title": "What Learned KV-Cache Compensation Actually Repairs",
-   "url": "https://arxiv.org/abs/2612.11620",
-   "publisher": "arXiv, Satyam Rai",
-   "accessed": "2026-12-08"
-  }
- ],
- "faq": [
-  {
-   "q": "Was ist KV-Cache-Kompensation?",
-   "a": "Eine kompakte Zusatzinformation, etwa Mittelwerte, die verworfene Tokens beim Komprimieren des Caches ersetzen soll."
-  },
-  {
-   "q": "Was ist der zentrale Befund?",
-   "a": "Die gemeinsame Kalibrierung aller Schichten wirkt, und sie hängt laut Studie wenig vom Inhalt der verworfenen Tokens ab."
-  },
-  {
-   "q": "Wie groß ist der Gewinn?",
-   "a": "0,26 Nats weniger Verlust auf Qwen3-8B für RazorAttention bei 25 Prozent des Caches, laut Autor."
-  }
- ],
- "related": []
+  "body": [
+    {
+      "t": "p",
+      "x": "Die gelernte Korrektur beim Komprimieren des KV-Caches wirkt nur, wenn alle Schichten gemeinsam kalibriert werden, und sie hängt kaum vom Inhalt der verworfenen Tokens ab. Das zeigt der Autor Satyam Rai mit der Methode CalKV auf Qwen3- und Llama-Modellen. Der Preprint erschien am 7. Dezember 2026."
+    },
+    {
+      "t": "h2",
+      "x": "Das Problem: Verworfene Tokens fehlen"
+    },
+    {
+      "t": "p",
+      "x": "Viele Methoden verkleinern den Cache, indem sie einige Tokens behalten und den Rest verwerfen. Weil verworfene Tokens trotzdem zählen können, ergänzen etliche Verfahren eine kompakte Kompensation, etwa den Mittelwert der verworfenen Schlüssel und Werte. Die Gewinne sind laut Studie bescheiden."
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse: Gemeinsam kalibrieren, Inhalt kaum nötig"
+    },
+    {
+      "t": "p",
+      "x": "Der Autor entwirft eine Kompensation namens CalKV, die Mittelwert von Schlüsseln und Werten der verworfenen Tokens mit zwei kleinen Netzen korrigiert. Schichtweise angepasst bringt sie keinen Gewinn. Erst wenn alle komprimierten Schichten gemeinsam gegen die Vorhersagen des vollen Modells kalibriert werden, wirkt sie. Die gemeinsame Kalibrierung verbesserte auch eine veröffentlichte Kompensation namens LESS um 0,34 Nats gegenüber deren eigener schichtweiser Anpassung."
+    },
+    {
+      "t": "p",
+      "x": "Die Kontrollen zeigen, dass die Reparatur wenig vom Inhalt der verworfenen Tokens abhängt: Mit den Statistiken eines anderen Dokuments behält CalKV 82 bis 92 Prozent des Gewinns, und ein gleich großer Adapter ohne Statistiken erreicht auf beiden getesteten Modellen dasselbe. Auch ein rekurrenter Zustand, der 65-mal mehr speichert, schneidet nicht besser ab. Der Fehler ist zudem keine feste Verschiebung: Nur 8 Prozent der Fehlerreduktion auf Qwen3-0.6B ließen sich aus den Hidden States des vollen Modells vorhersagen, der Rest ist dokumentspezifisch."
+    },
+    {
+      "t": "p",
+      "x": "Praktisch: Auf Qwen3-8B senkt CalKV ohne erneutes Tuning den Verlust auf langkontextabhängigen Tokens um 0,26 Nats für RazorAttention bei 25 Prozent des Caches, bis zu 0,32 Nats bei 32.000 Tokens, und bringt auf RULER 1,2 bis 1,8 Punkte für RazorAttention und CAKE. Es verbessert auch KVzip, den stärksten getesteten Selektor, und überträgt sich auf Llama-3.1-8B und Llama-3.2-1B."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Alle Zahlen sind Ergebnisse des Autors aus einem nicht begutachteten Preprint. Der Beitrag der dokumenteigenen Statistiken ist klein und auf Qwen3-14B nicht größer als auf kleineren Modellen. Ob die Methode in produktiven Serving-Systemen denselben Gewinn bringt, wird nicht gezeigt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "What Learned KV-Cache Compensation Actually Repairs",
+      "url": "https://arxiv.org/abs/2612.11620",
+      "publisher": "arXiv, Satyam Rai",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist KV-Cache-Kompensation?",
+      "a": "Eine kompakte Zusatzinformation, etwa Mittelwerte, die verworfene Tokens beim Komprimieren des Caches ersetzen soll."
+    },
+    {
+      "q": "Was ist der zentrale Befund?",
+      "a": "Die gemeinsame Kalibrierung aller Schichten wirkt, und sie hängt laut Studie wenig vom Inhalt der verworfenen Tokens ab."
+    },
+    {
+      "q": "Wie groß ist der Gewinn?",
+      "a": "0,26 Nats weniger Verlust auf Qwen3-8B für RazorAttention bei 25 Prozent des Caches, laut Autor."
+    }
+  ],
+  "related": []
 }

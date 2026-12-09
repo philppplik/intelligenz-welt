@@ -1,89 +1,89 @@
 {
- "slug": "credit-without-context-text-to-sql-ausfuehrungsgenauigkeit-ueberschaetzt",
- "lang": "de",
- "section": "analyse",
- "type": "analysis",
- "title": "Text-to-SQL: Wie öffentliche Benchmarks die Ausführungsgenauigkeit überschätzen",
- "dek": "Eine Studie von SAP-Autoren zeigt, dass Execution Match auf BIRD Modelle belohnt, die Tabellennamen kennen statt aus dem Kontext zu schließen. Auf unvollständigen Top-5-Abrufen beträgt die Überschätzung bis zu 40 Punkte.",
- "published": "2026-12-09T00:15:00+01:00",
- "modified": "2026-12-09T00:15:00+01:00",
- "author": "philipp-paulik",
- "tags": [
-  "Text-to-SQL",
-  "Evaluation",
-  "Retrieval",
-  "BIRD",
-  "arXiv"
- ],
- "key_takeaways": [
-  "Die Autoren bauten eine Kopie von BIRD mit undurchsichtigen Datenbank- und Tabellennamen und umbenannten Schlüsselwerten.",
-  "Der öffentliche Execution Match überschätzt die Kopie um 10,0 Punkte für Claude Sonnet 5.5 und 2,9 für GPT-5.4, auf unvollständigen Top-5-Abrufen um 40,0 und 14,0 Punkte.",
-  "Ein großer Teil kommt von Abfragen, die nicht gezeigte Tabellen lesen oder Originalwerte von Kennungen nutzen.",
-  "Die vorgeschlagene Metrik GEX liegt auf BIRD innerhalb von etwa einem Punkt der Kopie.",
-  "Preprint, nicht begutachtet, Übertragungstest nur auf einem Benchmark."
- ],
- "hero": {
-  "alt": "Archivwand mit Schubladen, einige Schilder durch glatte türkise Fronten ersetzt, ein Lichtstrahl fällt in eine geöffnete Schublade",
-  "caption": "Wer die Schublade kennt, braucht den Hinweis nicht: Sinnbild für Benchmark-Gedächtnis.",
-  "ai_generated": true,
-  "credit": "Intelligenz Welt (KI-generiert)"
- },
- "body": [
-  {
-   "t": "p",
-   "x": "Bei Text-to-SQL mit großen Schemata wählt ein Retriever einige Tabellen aus, und ein Modell schreibt daraus die Abfrage. Verglichen werden Retriever, Budgets und Generatoren meist über den Execution Match (EX): Liefert die Abfrage dieselben Zeilen wie die Referenz? Arjun Rao und Nishant Gopinath von SAP zeigen in einem Preprint vom 7. Dezember 2026, dass dieser Vergleich Leistung überschätzen kann."
+  "slug": "credit-without-context-text-to-sql-ausfuehrungsgenauigkeit-ueberschaetzt",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Text-to-SQL: BIRD überschätzt die Genauigkeit",
+  "dek": "SAP-Autoren zeigen: Execution Match belohnt Modelle, die Tabellennamen kennen. Auf unvollständigen Top-5-Abrufen sind es bis zu 40 Punkte.",
+  "published": "2026-12-09T00:15:00+01:00",
+  "modified": "2026-12-09T07:11:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Text-to-SQL",
+    "Evaluation",
+    "Retrieval",
+    "BIRD",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Die Autoren bauten eine Kopie von BIRD mit undurchsichtigen Datenbank- und Tabellennamen und umbenannten Schlüsselwerten.",
+    "Der öffentliche Execution Match überschätzt die Kopie um 10,0 Punkte für Claude Sonnet 5.5 und 2,9 für GPT-5.4, auf unvollständigen Top-5-Abrufen um 40,0 und 14,0 Punkte.",
+    "Ein großer Teil kommt von Abfragen, die nicht gezeigte Tabellen lesen oder Originalwerte von Kennungen nutzen.",
+    "Die vorgeschlagene Metrik GEX liegt auf BIRD innerhalb von etwa einem Punkt der Kopie.",
+    "Preprint, nicht begutachtet, Übertragungstest nur auf einem Benchmark."
+  ],
+  "hero": {
+    "alt": "Archivwand mit Schubladen, einige Schilder durch glatte türkise Fronten ersetzt, ein Lichtstrahl fällt in eine geöffnete Schublade",
+    "caption": "Wer die Schublade kennt, braucht den Hinweis nicht: Sinnbild für Benchmark-Gedächtnis.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
   },
-  {
-   "t": "h2",
-   "x": "Der Test: Dieselbe Datenbank, undurchsichtig benannt"
-  },
-  {
-   "t": "p",
-   "x": "Auf einer Kopie von BIRD mit undurchsichtigen Datenbank- und Tabellennamen und umgeschriebenen Schlüsseln schreibt das Modell neue Abfragen aus denselben abgerufenen Tabellen. Der öffentliche EX überschätzt den Wert der Kopie um 10,0 Punkte bei Claude Sonnet 5.5 und 2,9 bei GPT-5.4. Bei unvollständigen Top-5-Abrufen sind es 40,0 und 14,0 Punkte. Laut den Autoren stammt viel davon von Abfragen, die nicht gezeigte Tabellen lesen oder Original-Kennungswerte nutzen."
-  },
-  {
-   "t": "h2",
-   "x": "Gegenmittel: GEX"
-  },
-  {
-   "t": "p",
-   "x": "Die Autoren schlagen GEX vor, einen gegründeten Execution Match, der aus dem gespeicherten SQL berechnet wird. Er behält einen Treffer nur, wenn die Abfrage ausschließlich gezeigte oder im Beleg genannte Tabellen liest, bei vermischten Schlüsseln noch passt und bei natürlichen Schlüsseln einen Literalcheck besteht. Auf BIRD liegt GEX für beide Modelle innerhalb von etwa einem Punkt der Kopie. Bei drei Retrieval-Änderungen pro Modell schätzt GEX Effekte auf der Kopie mit einem mittleren absoluten Fehler von 1,2 Punkten, EX mit 4,9. Für eigene Systeme schlagen sie GDM vor, das den nicht gegründeten Anteil als Einsatzrisiko ausweist."
-  },
-  {
-   "t": "callout",
-   "title": "Was offen bleibt",
-   "x": "Der Übertragungstest nutzt einen Benchmark. Das Verhalten mit nicht gezeigten Tabellen trat bei Sonnet auf dem BEAVER-Unternehmensschema nicht auf, und ein vorab festgelegter Spider-Test ist noch nicht gelaufen. GEX stimmt teils konstruktionsbedingt mit der Kopie überein, und GDM fiel im ersten Test durch und bestand einen danach festgelegten zweiten. Alle Zahlen stammen von den Autoren, der Preprint ist nicht begutachtet."
-  },
-  {
-   "t": "h2",
-   "x": "Warum das zählt"
-  },
-  {
-   "t": "p",
-   "x": "Teams, die ein Text-to-SQL-System anhand öffentlicher Benchmarks auswählen, könnten Retrieval-Probleme übersehen, weil das Modell das Schema schon kennt. Auf einem firmeneigenen Schema greift dieser Vorteil nicht."
-  }
- ],
- "sources": [
-  {
-   "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
-   "url": "https://arxiv.org/abs/2612.11688",
-   "publisher": "arXiv, SAP",
-   "accessed": "2026-12-08"
-  }
- ],
- "faq": [
-  {
-   "q": "Was ist Execution Match?",
-   "a": "Eine Abfrage zählt als richtig, wenn sie dieselben Zeilen liefert wie die Referenz."
-  },
-  {
-   "q": "Warum überschätzt er die Leistung?",
-   "a": "Ein Modell kann Tabellen oder Kennungswerte aus dem Gedächtnis nutzen, die ihm nie gezeigt wurden."
-  },
-  {
-   "q": "Was ist GEX?",
-   "a": "Eine Metrik, die nur Treffer zählt, die auf gezeigten oder im Beleg genannten Tabellen beruhen."
-  }
- ],
- "related": []
+  "body": [
+    {
+      "t": "p",
+      "x": "Der Execution Match auf dem öffentlichen Benchmark BIRD überschätzt die Leistung von Text-to-SQL-Systemen, weil Modelle Tabellennamen kennen. Auf unvollständigen Top-5-Abrufen beträgt die Überschätzung bis zu 40 Punkte, zeigen Arjun Rao und Nishant Gopinath von SAP. Der Preprint erschien am 7. Dezember 2026."
+    },
+    {
+      "t": "h2",
+      "x": "Der Test: Dieselbe Datenbank, undurchsichtig benannt"
+    },
+    {
+      "t": "p",
+      "x": "Auf einer Kopie von BIRD mit undurchsichtigen Datenbank- und Tabellennamen und umgeschriebenen Schlüsseln schreibt das Modell neue Abfragen aus denselben abgerufenen Tabellen. Der öffentliche EX überschätzt den Wert der Kopie um 10,0 Punkte bei Claude Sonnet 5.5 und 2,9 bei GPT-5.4. Bei unvollständigen Top-5-Abrufen sind es 40,0 und 14,0 Punkte. Laut den Autoren stammt viel davon von Abfragen, die nicht gezeigte Tabellen lesen oder Original-Kennungswerte nutzen."
+    },
+    {
+      "t": "h2",
+      "x": "Gegenmittel: GEX"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren schlagen GEX vor, einen gegründeten Execution Match, der aus dem gespeicherten SQL berechnet wird. Er behält einen Treffer nur, wenn die Abfrage ausschließlich gezeigte oder im Beleg genannte Tabellen liest, bei vermischten Schlüsseln noch passt und bei natürlichen Schlüsseln einen Literalcheck besteht. Auf BIRD liegt GEX für beide Modelle innerhalb von etwa einem Punkt der Kopie. Bei drei Retrieval-Änderungen pro Modell schätzt GEX Effekte auf der Kopie mit einem mittleren absoluten Fehler von 1,2 Punkten, EX mit 4,9. Für eigene Systeme schlagen sie GDM vor, das den nicht gegründeten Anteil als Einsatzrisiko ausweist."
+    },
+    {
+      "t": "callout",
+      "title": "Was offen bleibt",
+      "x": "Der Übertragungstest nutzt einen Benchmark. Das Verhalten mit nicht gezeigten Tabellen trat bei Sonnet auf dem BEAVER-Unternehmensschema nicht auf, und ein vorab festgelegter Spider-Test ist noch nicht gelaufen. GEX stimmt teils konstruktionsbedingt mit der Kopie überein, und GDM fiel im ersten Test durch und bestand einen danach festgelegten zweiten. Alle Zahlen stammen von den Autoren, der Preprint ist nicht begutachtet."
+    },
+    {
+      "t": "h2",
+      "x": "Warum das zählt"
+    },
+    {
+      "t": "p",
+      "x": "Teams, die ein Text-to-SQL-System anhand öffentlicher Benchmarks auswählen, könnten Retrieval-Probleme übersehen, weil das Modell das Schema schon kennt. Auf einem firmeneigenen Schema greift dieser Vorteil nicht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Credit Without Context: Rethinking Execution Accuracy in Retrieval-Augmented Text-to-SQL",
+      "url": "https://arxiv.org/abs/2612.11688",
+      "publisher": "arXiv, SAP",
+      "accessed": "2026-12-08"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Execution Match?",
+      "a": "Eine Abfrage zählt als richtig, wenn sie dieselben Zeilen liefert wie die Referenz."
+    },
+    {
+      "q": "Warum überschätzt er die Leistung?",
+      "a": "Ein Modell kann Tabellen oder Kennungswerte aus dem Gedächtnis nutzen, die ihm nie gezeigt wurden."
+    },
+    {
+      "q": "Was ist GEX?",
+      "a": "Eine Metrik, die nur Treffer zählt, die auf gezeigten oder im Beleg genannten Tabellen beruhen."
+    }
+  ],
+  "related": []
 }
