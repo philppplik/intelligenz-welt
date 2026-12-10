@@ -1,0 +1,97 @@
+{
+  "slug": "recall-eval-gedaechtnis-tools-coding-agenten-test",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "title": "recall-eval: Der Gedächtnis-Test für Coding-Agenten",
+  "dek": "Der neue Datensatz recall-eval prüft, ob Gedächtnis-Werkzeuge Antworten in echten Coding-Agenten-Protokollen wiederfinden: 676 Fragen in drei Sprachen, dazu Scorer und Baseline.",
+  "published": "2026-12-10T07:30:00+01:00",
+  "modified": "2026-12-10T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "recall-eval",
+    "hugging-face",
+    "coding-agenten",
+    "benchmark",
+    "gedaechtnis"
+  ],
+  "key_takeaways": [
+    "recall-eval ist ein offener Datensatz von Hugging Face, der Gedächtnis-Werkzeuge für Coding-Agenten an echten Sitzungsprotokollen misst.",
+    "Er umfasst 676 Fragen in sechs Sets auf Englisch, Chinesisch und Portugiesisch, mit Protokollen aus Claude Code, Codex, Cursor und weiteren Werkzeugen.",
+    "Die Fragen sind so formuliert, dass sie ihrer Antwort nicht wörtlich ähneln; ein Treffer zählt nur über die Nachricht, die die Antwort enthält.",
+    "Ein Scorer ohne externe Abhängigkeiten misst hit@1, hit@5, found@8 und MRR sowie die Antwortgröße, damit sich Werte nicht durch Mitliefern ganzer Protokolle schönen lassen.",
+    "Das hauseigene Werkzeug funes erreicht laut Blog 82 bis 92 Prozent found@8 auf den Coding-Agenten-Sets, wurde aber auf genau diesem Datensatz abgestimmt."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: ein Sternbild aus gedämpften Speicherknoten, von denen einige hell aufleuchten, während feine Suchstrahlen sie verbinden, auf dunklem Indigo",
+    "caption": "Symbolbild: recall-eval prüft, ob Gedächtnis-Werkzeuge Antworten in alten Agenten-Protokollen finden.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Hugging Face hat am 9. Dezember recall-eval veröffentlicht, einen offenen Datensatz zur Messung von Gedächtnis-Werkzeugen für Coding-Agenten. Autor des Blogbeitrags ist David Corvoysier. Der Anlass ist konkret: Für das eigene Gedächtnis-Werkzeug funes habe sich der etablierte LongMemEval-Datensatz nicht geeignet, weil er aus Chatverläufen besteht, während die Sitzungen eines Coding-Agenten vor allem aus Werkzeugaufrufen und deren Ergebnissen bestehen."
+    },
+    {
+      "t": "h2",
+      "x": "Was steckt im Datensatz?"
+    },
+    {
+      "t": "p",
+      "x": "recall-eval umfasst 676 Fragen in sechs Sets auf Englisch, Chinesisch und Portugiesisch. Die Protokolle stammen aus echten Agenten-Sitzungen, darunter Claude Code, Codex, Cursor, OpenCode, Gemini CLI und pi; das größte Set enthält 715 Sitzungen mit 161.068 Nachrichten eines einzelnen Entwicklers über 16 Projekte. Vier der Sets kommen von öffentlich auf dem Hub veröffentlichten Transkripten, zwei weitere Sets mit Programmierchats ohne Werkzeugaufrufe dienen als Kontrollgruppe. Jede Frage fragt genau eine Sache aus vergangener Arbeit ab, etwa eine getroffene Entscheidung, eine Prüfung oder das Ergebnis eines Tests."
+    },
+    {
+      "t": "h2",
+      "x": "Wie wird gemessen?"
+    },
+    {
+      "t": "p",
+      "x": "Die Fragen folgen Formulierungsregeln, die verhindern, dass sie ihrer Antwort wörtlich gleichen: Sie teilen keine Vier-Wort-Folge mit der Nachricht, die die Antwort enthält. Ein Werkzeug gilt als Treffer, wenn einer seiner ersten acht Treffer eine Nachricht zeigt, die in der Referenz als Antwort verzeichnet ist. Der mitgelieferte Scorer kommt ohne externe Abhängigkeiten aus, misst hit@1, hit@5, found@8 und MRR und gibt zusätzlich die Antwortgröße aus. Letztere soll verhindern, dass sich ein Werkzeug gute Werte erschleicht, indem es schlicht ganze Protokolle in den Kontext kippt."
+    },
+    {
+      "t": "h2",
+      "x": "Was zeigen die ersten Ergebnisse?"
+    },
+    {
+      "t": "p",
+      "x": "Eine mitgelieferte Baseline aus Schlüsselwortsuche und Cross-Encoder-Reranking zeigt die Härte der Aufgabe: Auf den Coding-Agenten-Protokollen enthält schon der Top-30-Pool der Schlüsselwortsuche bei 19 bis 33 Prozent der Fragen keine Nachricht mit der Antwort, das Reranking kann diese Fälle nicht retten. Auf den einfachen Chat-Sets liegt die Quote dagegen bei fast jeder Frage. Das hauseigene Werkzeug funes erreicht laut Blog 82 bis 92 Prozent found@8 auf den vier Coding-Agenten-Sets und 98 bis 99 Prozent auf den Chat-Sets. Der Beitrag räumt selbst ein, dass funes auf diesem Datensatz abgestimmt wurde und hier gewissermaßen zu Hause spielt."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Alle Messwerte stammen aus dem Hugging-Face-Blog und sind keine unabhängige Evaluation. Der faire Hinweis der Autoren: funes wurde auf recall-eval abgestimmt; wie andere Gedächtnis-Werkzeuge abschneiden, muss die Community erst zeigen."
+    },
+    {
+      "t": "p",
+      "x": "Interessant ist der Datensatz auch über das eigene Werkzeug hinaus: Wer Agenten mit Langzeitgedächtnis baut, bekommt mit recall-eval, dem Scorer und der Baseline eine komplette Messstrecke an die Hand. funes selbst liegt als lokales Werkzeug ohne Konto und API-Schlüssel vor und läuft laut Blog inzwischen auf Windows, macOS und Linux, mit Anbindungen für Claude Code, Codex, pi, Hermes und Google Antigravity."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+      "publisher": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/recall-eval",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist recall-eval?",
+      "a": "Ein offener Datensatz von Hugging Face, der misst, wie gut Gedächtnis-Werkzeuge Antworten in echten Coding-Agenten-Protokollen wiederfinden: 676 Fragen in sechs Sets und drei Sprachen, dazu Scorer und Baseline."
+    },
+    {
+      "q": "Wie funktioniert die Bewertung?",
+      "a": "Das zu prüfende Werkzeug beantwortet jede Frage einmal wörtlich. Ein Treffer zählt, wenn einer der ersten acht Treffer eine als Antwort verzeichnete Nachricht zeigt. Der Scorer misst hit@1, hit@5, found@8, MRR und die Antwortgröße."
+    },
+    {
+      "q": "Sind die funes-Werte unabhängig geprüft?",
+      "a": "Nein. Die Werte stammen aus dem Hugging-Face-Blog, und funes wurde nach eigenen Angaben auf diesem Datensatz abgestimmt. Alle Läufe und Skripte sind offen, sodass andere Werkzeuge zum Vergleich antreten können."
+    }
+  ],
+  "related": [
+    "dejavubench-agenten-gedaechtnis-unzuverlaessig-nvidia",
+    "failure-centric-evaluation-agenten-trajektorien-statt-erfolgsquote",
+    "deepseek-v4-1-flash-coding-agenten"
+  ]
+}
