@@ -245,7 +245,7 @@ def article_page(a, arts, head, foot):
             graph.append(n)
     if a.get('faq'):
         graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in a['faq']]})
-    hh = head_for(head, '%s | Intelligenz Welt' % a['title'], meta_trunc(a['dek']), url, 'article', img_abs, h['alt'], a['published'], a['modified'], ld_script({'@context': 'https://schema.org', '@graph': graph}) + ''.join('<meta property="article:tag" content="%s">' % E(t) for t in a['tags']) + '<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">')
+    hh = head_for(head, '%s | Intelligenz Welt' % (a.get('seo_title') or a['title']), (a.get('seo_desc') or meta_trunc(a['dek'])), url, 'article', img_abs, h['alt'], a['published'], a['modified'], ld_script({'@context': 'https://schema.org', '@graph': graph}) + ''.join('<meta property="article:tag" content="%s">' % E(t) for t in a['tags']) + '<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">')
     rel = [x for x in arts if x['slug'] in a.get('related', [])] or [x for x in arts if x['slug'] != s][:4]
     faq = ('<h2>Häufige Fragen</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q['q']), inline(q['a'])) for q in a['faq'])) if a.get('faq') else ''
     src = ''.join('<li id="q%d"><a href="%s" rel="noopener" target="_blank">%s</a> (%s%s)@@BK%d@@</li>' % (i + 1, E(x['url']), E(x['title']), E(x['publisher']), (', abgerufen %s' % E(x['accessed'])) if x.get('accessed') else '', i + 1) for i, x in enumerate(a['sources']))
@@ -280,10 +280,22 @@ CSS = CSS.replace('</style>', CRCSS + '</style>', 1)
 CSS = CSS.replace('</style>', '.adnote{margin:14px 0;padding:10px 14px;border:1px solid #7fb0ea;background:#eff6ff;border-radius:8px;font-size:.95em;line-height:1.5}.adnote strong{text-transform:uppercase;letter-spacing:.04em;margin-right:.4em}</style>', 1)
 CSS = CSS.replace('</style>', SHARE_CSS % ('mut', 'soft', 'ac') + '</style>', 1)
 
-def meta_trunc(t, n=157):
+def meta_trunc(t, n=160):
+    import re
+    t = t.strip()
     if len(t) <= n: return t
-    c = t[:n].rsplit(' ', 1)[0].rstrip(' ,;:.')
-    return c + '…'
+    sents = re.findall(r'.+?[.!?](?=\s|$)', t)
+    out = ''
+    for x in sents:
+        c = (out + ' ' + x).strip()
+        if len(c) <= n: out = c
+        else: break
+    if len(out) >= 60: return out
+    if sents and len(sents[0]) <= 300: return sents[0].strip()
+    c = t[:n]
+    k = max(c.rfind(', '), c.rfind('; '), c.rfind(': '))
+    if k >= 80: return c[:k].rstrip() + '.'
+    return c.rsplit(' ', 1)[0].rstrip(' ,;:.') + '…'
 
 def card(a):
     return ('<a class="card" href="/artikel/%s/"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></a>' % (a['slug'], ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
