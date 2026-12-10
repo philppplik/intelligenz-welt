@@ -322,7 +322,7 @@ def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
     secs = sorted({a['section'] for a in arts}, key=lambda k: -sum(1 for a in arts if a['section'] == k))
     cur = url.rstrip('/').rsplit('/', 1)[-1]
     chips = '<nav class="chips" aria-label="Themen"><a href="/artikel/"%s>Alle</a>%s</nav>' % (' class="on"' if cur == 'artikel' else '', ''.join('<a href="/thema/%s/"%s>%s</a>' % (k, ' class="on"' if cur == k else '', E(SECTIONS[k])) for k in secs))
-    h = '<div class="w ed pl"><div class="hero"><h1>%s</h1><p>%s</p></div>%s' % (h1, intro, chips)
+    h = '<div class="w ed pl"><div class="hero"><h1>%s</h1>%s</div>%s' % (h1, ('<p>%s</p>' % intro) if intro else '', chips)
     top, grid, rest = arts[:5], arts[5:14], arts[14:]
     if top:
         l = top[0]
@@ -545,7 +545,7 @@ def main():
     sections = sorted({a['section'] for a in arts})
     if arts:
         os.makedirs(os.path.join(out, 'artikel'), exist_ok=True)
-        open(os.path.join(out, 'artikel', 'index.html'), 'w', encoding='utf-8').write(list_page('Artikel: KI-Einordnung von Philipp Paulik | Intelligenz Welt', 'Redaktionelle KI-Artikel von Philipp Paulik: Modelle, Tools, Trends und Praxis. Mit Quellen, kurz und einordnend.', BASE + '/artikel/', 'Artikel', 'Eigene redaktionelle Beiträge zu KI mit Quellen und Einordnung, von <a rel="author" href="%s" style="text-decoration:underline">Philipp Paulik</a>.' % AUTHOR_URL, arts, head, foot))
+        open(os.path.join(out, 'artikel', 'index.html'), 'w', encoding='utf-8').write(list_page('Artikel: KI-Einordnung von Philipp Paulik | Intelligenz Welt', 'Redaktionelle KI-Artikel von Philipp Paulik: Modelle, Tools, Trends und Praxis. Mit Quellen, kurz und einordnend.', BASE + '/artikel/', 'Artikel', '', arts, head, foot))
         for k in sections:
             d = os.path.join(out, 'thema', k); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(list_page('%s | Intelligenz Welt' % SECTIONS[k], 'KI-Artikel zum Thema %s auf Intelligenz Welt.' % SECTIONS[k], '%s/thema/%s/' % (BASE, k), SECTIONS[k], 'Artikel zum Thema %s.' % SECTIONS[k], [a for a in arts if a['section'] == k], head, foot))
