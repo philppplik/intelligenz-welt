@@ -1,0 +1,97 @@
+{
+  "slug": "adk-kotlin-2-0-graph-workflows-jvm-agenten",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "title": "ADK für Kotlin 2.0: Graph-Workflows für JVM-Agenten",
+  "dek": "Version 2.0 des Agent Development Kit für Kotlin führt graphbasierte Workflows mit idiomatischem Kotlin-DSL ein, dazu Live-Streaming, breitere Modellunterstützung und OpenTelemetry.",
+  "published": "2026-12-10T10:45:00+01:00",
+  "modified": "2026-12-10T10:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "adk",
+    "kotlin",
+    "google",
+    "agenten-framework",
+    "jvm"
+  ],
+  "key_takeaways": [
+    "Google hat ADK für Kotlin 2.0 veröffentlicht; zentrale Neuerung sind graphbasierte Workflows mit idiomatischem Kotlin-DSL.",
+    "Alles ist ein Knoten: Agenten, Kotlin-Funktionen, Werkzeuge und verschachtelte Teil-Workflows lassen sich in einem Graphen mischen.",
+    "Die Ausführung ist durchgehend nicht blockierend auf Kotlin-Coroutinen, mit typisierten Knoten und direktem Datenfluss ohne Session-State.",
+    "Resilienz ist eingebaut: pro Knoten Zeitlimits, exponentielle Wiederholungen und Pausen für menschliche Freigaben.",
+    "Dazu kommen bidirektionales Live-Streaming, breitere Modellunterstützung, Umgebungen und OpenTelemetry-Tracing."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: ein gerichteter Graph aus leuchtenden bernsteinfarbenen und grünen Knoten mit sauberen Kanten, ein heller Pfad zieht sich von links nach rechts, auf dunklem Graphit",
+    "caption": "Symbolbild: ADK für Kotlin 2.0 orchestriert Agenten als gerichtete Graphen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Google hat am 9. Dezember das Agent Development Kit (ADK) für Kotlin in Version 2.0 veröffentlicht, angekündigt von Developer Advocate Guillaume Laforge im Google-Developers-Blog. Während Version 1.0 die Kern-Orchestrierung mehrerer Agenten und Erweiterungen für Android auf die Kotlin-Plattform brachte, steht in 2.0 ein neues Modell im Zentrum: graphbasierte Workflows, ergänzt um bidirektionales Live-Streaming, breitere Modellunterstützung, Umgebungen und OpenTelemetry-Tracing[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum Graphen statt Hierarchien?"
+    },
+    {
+      "t": "p",
+      "x": "Hierarchische Multi-Agenten-Systeme taugen laut Google für offene Delegation, bei der ein Modell entscheidet, welcher Unteragent als Nächstes dran ist. In Produktionsdiensten brauche es dagegen häufig harte Garantien: deterministische Geschäftsregeln, die ein Modell nicht umgehen kann, nebenläufige Verzweigungen mit Zusammenführung, begrenzte Wiederholungsschleifen und Freigabepunkte für Menschen. Genau dafür bringt ADK für Kotlin 2.0 dieselbe graphbasierte Orchestrierung wie ADK Python, aber idiomatisch für Kotlin und Coroutinen[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie sieht das in Kotlin aus?"
+    },
+    {
+      "t": "p",
+      "x": "Im neuen Modell ist alles ein Knoten: LlmAgent erweitert Node, ein Workflow ist selbst ein Node, und Kotlin-Funktionen oder Werkzeuge lassen sich als typisierte Schritte in denselben Graphen hängen. Jeder Knoten reicht seine Ausgabe direkt als Eingabe an den nächsten weiter, Zwischenwerte müssen nicht über den Session-State laufen. Die Ausführung ist durchgehend nicht blockierend auf Kotlin-Coroutinen; Knoten können Fortschritt per emit streamen und liefern am Ende eine typisierte Ausgabe[1]. Für den Betrieb deklariert man pro Knoten Zeitlimits und exponentielle Wiederholungen über NodeConfig und kann jeden Knoten mit requestInput für eine menschliche Prüfung pausieren."
+    },
+    {
+      "t": "h2",
+      "x": "Was bringt die Klassifizierungs-Node?"
+    },
+    {
+      "t": "p",
+      "x": "Ein eigenes Beispiel im Blog zeigt die neue ClassifierNode: Statt Freitext-Antworten eines Modells selbst zu parsen, stellt man Choice-Fragen mit mehreren Wegen oder Binary-Fragen mit Schwellenwert. Im Beispiel laufen Support-Tickets durch eine Team-Klassifizierung, technische Fälle danach durch eine zweite Dringlichkeitsprüfung, bevor entweder der Bereitschaftsdienst alarmiert oder ein Ticket in der Engineering-Warteschlange abgelegt wird[1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "ADK für Kotlin 2.0 zielt ausdrücklich auf produktive JVM- und Android-Dienste. Wer heute Agenten-Logik als Kette von Prompts pflegt, bekommt damit eine kontrollierbare Alternative; ob sich der Graph-Stil im Alltag bewährt, entscheidet sich in den ersten Projekten."
+    },
+    {
+      "t": "p",
+      "x": "Das Release stärkt Googles JVM-Spur im Agenten-Bereich: Statt nur Python-Teams zu bedienen, zieht das Framework mit denselben Orchestrierungsideen in Kotlin-Backends und Android-Apps. Beispiele, Dokumentation und der Code liegen auf GitHub bereit, der Einstieg läuft über die Graph-Workflows-Dokumentation[1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+      "publisher": "Google Developers Blog",
+      "url": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist neu in ADK für Kotlin 2.0?",
+      "a": "Graphbasierte Workflows mit idiomatischem Kotlin-DSL, dazu bidirektionales Live-Streaming, breitere Modellunterstützung, Umgebungen und OpenTelemetry-Tracing."
+    },
+    {
+      "q": "Für wen ist das Framework gedacht?",
+      "a": "Für Teams, die Agenten in Kotlin- oder Java-Backends oder in Android-Apps produktiv betreiben und deterministische Abläufe, Wiederholungen und menschliche Freigaben brauchen."
+    },
+    {
+      "q": "Wie hängt ADK Kotlin mit ADK Python zusammen?",
+      "a": "Laut Google bringt Version 2.0 dieselbe graphbasierte Orchestrierung wie ADK Python, bleibt aber idiomatisch bei Kotlin und Coroutinen."
+    }
+  ],
+  "related": [
+    "android-studio-bring-your-own-agent",
+    "freehand-microsoft-agenten-harness-modell-entscheidet",
+    "gemini-4-hydrogen-alltagsmodell-agenten"
+  ]
+}
