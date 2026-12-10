@@ -305,11 +305,56 @@ def card_img(a, first=False):
     return ('<a class="card cardi" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="" %s decoding="async"><div class="cb"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></div></a>'
             % (a['slug'], th, '' if first else 'loading="lazy"', ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
 
+LIST_CSS = ('<style>.w.pl{max-width:1180px;margin:0 auto;padding:0 20px}.pl .tag{align-self:flex-start;width:fit-content}.pl .hero{margin-bottom:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.chips a{font-size:13px;font-weight:600;padding:6px 13px;border:1px solid var(--line);border-radius:99px;color:var(--fg);background:#fff}.chips a:hover,.chips a.on{background:var(--ac);border-color:var(--ac);color:#fff}'
+ '.pl .lead{margin-top:20px}.pl .lead-main h2{font-size:32px}.pl .lead-main .tag,.pl .th .tag,.pl .lead-side .tag{margin-top:2px}'
+ '.pl .tgrid.f{margin-top:26px}.pl .th{display:flex;flex-direction:column}.pl .th .dek{font-size:14px;color:var(--mut);margin:0;line-height:1.45}'
+ '.pl h2.dh{font-size:15px;letter-spacing:.02em;text-transform:none;margin:34px 0 4px;padding:8px 0;border-bottom:2px solid var(--fg);display:flex;justify-content:space-between}'
+ '.pl .dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px}.pl .dl a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}'
+ '.pl .dl img{width:132px;height:74px;object-fit:cover;border-radius:8px;display:block;background:var(--soft)}.pl .dl h3{font-size:16px;line-height:1.3;margin:3px 0 2px;letter-spacing:-.01em}.pl .dl a:hover h3{color:var(--ac)}.pl .dl .meta{margin-top:4px}'
+ '@media(max-width:800px){.pl .lead-main h2{font-size:25px}.pl .dl{grid-template-columns:1fr}.pl .dl a{grid-template-columns:104px minmax(0,1fr)}.pl .dl img{width:104px;height:64px}.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.chips a{white-space:nowrap}}</style>')
+
 def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
     ld = ld_script({'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url, 'name': title, 'url': url, 'inLanguage': 'de-DE', 'publisher': ORG,
                     'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': '%s/artikel/%s/' % (BASE, a['slug'])} for i, a in enumerate(arts)]}})
     hh = head_for(head, title, desc, url, 'website', extra=ld)
-    return hh + '<div class="w ed"><div class="hero"><h1>%s</h1><p>%s</p></div><div class="cards">%s</div></div>' % (h1, intro, ''.join(card_img(a, i < 2) for i, a in enumerate(arts))) + foot
+    def tag(a): return '<span class="tag">%s</span>' % (('Anzeige \u00b7 ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]))
+    arts = sorted(arts, key=lambda a: a['_pub'], reverse=True)
+    secs = sorted({a['section'] for a in arts}, key=lambda k: -sum(1 for a in arts if a['section'] == k))
+    cur = url.rstrip('/').rsplit('/', 1)[-1]
+    chips = '<nav class="chips" aria-label="Themen"><a href="/artikel/"%s>Alle</a>%s</nav>' % (' class="on"' if cur == 'artikel' else '', ''.join('<a href="/thema/%s/"%s>%s</a>' % (k, ' class="on"' if cur == k else '', E(SECTIONS[k])) for k in secs))
+    h = '<div class="w ed pl"><div class="hero"><h1>%s</h1><p>%s</p></div>%s' % (h1, intro, chips)
+    top, grid, rest = arts[:5], arts[5:14], arts[14:]
+    if top:
+        l = top[0]
+        h += ('<section class="lead" aria-label="Top-Story"><a class="lead-main" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">%s<h2>%s</h2><p>%s</p><div class="meta">%s</div></a><div class="lead-side">'
+              % (l['slug'], thumb(l), E(l['hero']['alt']), tag(l), E(l['title']), E(l['dek']), fmt_t(l)))
+        for a in top[1:]:
+            h += '<a href="/artikel/%s/"><img src="%s" width="104" height="70" alt="" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), fmt_t(a))
+        h += '</div></section>'
+    if grid:
+        h += '<div class="tgrid f">'
+        for a in grid:
+            h += '<a class="th" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="" loading="lazy" decoding="async">%s<h3>%s</h3>%s<div class="meta">%s</div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), ('<p class="dek">%s</p>' % E(trunc_dek(a['dek']))) if trunc_dek(a['dek']) else '', fmt_t(a))
+        h += '</div>'
+    day = None
+    for a in rest:
+        d = de_date(a['_pub'], False)
+        if d != day:
+            if day is not None: h += '</div>'
+            day = d
+            h += '<h2 class="dh">%s</h2><div class="dl">' % d
+        h += '<a href="/artikel/%s/"><img src="%s" width="132" height="74" alt="" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), a['_pub'].strftime('%H:%M') + ' Uhr')
+    if day is not None: h += '</div>'
+    return hh + LIST_CSS + h + '</div>' + foot
+
+def trunc_dek(t, n=190):
+    """Ganze Saetze bis n Zeichen; ist schon der erste Satz laenger, entfaellt der Teaser."""
+    t = (t or '').strip()
+    out = ''
+    for sent in re.findall(r'.+?[.!?](?:\s+|$)', t) or [t]:
+        if len((out + sent).strip()) > n: break
+        out += sent
+    return out.strip()
 
 def redaktion_page(head, foot):
     url = BASE + '/redaktion/'
