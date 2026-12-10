@@ -1,0 +1,109 @@
+{
+  "slug": "navier-stokes-lean-4-nichteindeutigkeit-formalisiert",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "Navier-Stokes-Beweis vollständig in Lean 4 formalisiert",
+  "dek": "Forschende des Caltech haben den computergestützten Beweis von Hou, Wang und Yang zur Nichteindeutigkeit der dreidimensionalen Navier-Stokes-Gleichungen komplett in Lean 4 nachgebaut. Über 117.000 numerische Zertifikate prüft der Lean-Kernel, und die Bibliotheken dazu sind quelloffen.",
+  "published": "2026-12-10T07:30:00+01:00",
+  "modified": "2026-12-10T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "lean-4",
+    "navier-stokes",
+    "formalisierung",
+    "beweisassistent",
+    "mathe-x-ki"
+  ],
+  "key_takeaways": [
+    "Ein Team am California Institute of Technology hat den computergestützten Nichteindeutigkeitsbeweis für die dreidimensionalen Navier-Stokes-Gleichungen ohne äußere Kraft vollständig in Lean 4 formalisiert (Preprint vom 2. Dezember 2026).",
+    "Der formalisierte Satz: Unendlich viele geeignete Leray-Hopf-Lösungen teilen sich ein einziges kompakt getragenes Anfangsdatum.",
+    "Mehr als 117.000 numerische Zertifikatsprüfungen laufen im Lean-Kernel, ohne Compiler oder Laufzeitumgebung vertrauen zu müssen; die Haupttheoreme beruhen nur auf drei Standardaxiomen.",
+    "Die Formalisierung verschärft das ursprüngliche Argument an drei Stellen, darunter ein Determinantenkriterium endlichen Ranges für spektrale Instabilität.",
+    "Die Bibliotheken BlowupZoo, PDEAtlas, SymLean und FloatLib sind quelloffen und sollen KI-gestützter Mathematik als exakte Prüfbasis dienen."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration in Tiefblau und Eisblau: glatte Strömungslinien, die sich aus einem gemeinsamen leuchtenden Punkt in viele feine Bahnen verzweigen, ruhig und schematisch ohne Zeichen",
+    "caption": "Symbolbild: Aus einem einzigen Anfangsdatum entstehen unendlich viele Lösungen.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Forschende des California Institute of Technology haben den computergestützten Beweis, dass geeignete Leray-Hopf-Lösungen der dreidimensionalen Navier-Stokes-Gleichungen ohne äußere Kraft nicht eindeutig sind, vollständig im Beweisassistenten Lean 4 formalisiert. Das Preprint von Robert Joseph George, Changhe Yang, Peicong Song, Thomas Y. Hou und Anima Anandkumar ist am 2. Dezember 2026 auf arXiv erschienen. Der formalisierte Satz besagt: Unendlich viele dieser Lösungen teilen sich ein einziges, kompakt getragenes Anfangsdatum."
+    },
+    {
+      "t": "h2",
+      "x": "Was genau bewiesen wurde"
+    },
+    {
+      "t": "p",
+      "x": "Leray hatte 1934 gezeigt, dass die Gleichungen für geeignete divergenzfreie Anfangsdaten globale schwache Lösungen mit endlicher Energie besitzen; ob solche Lösungen eindeutig sind, ließ der Existenzsatz offen. Unter Zusatzbedingungen, etwa den Prodi-Serrin-Bedingungen, ist Eindeutigkeit bekannt, doch die Energieungleichung allein liefert diese Regularität nicht. Hou, Wang und Yang hatten die Frage mit einem computergestützten Beweis beantwortet und unendlich viele geeignete Lösungen mit demselben Anfangsdatum konstruiert. Dieses Datum ist außerhalb des Ursprungs glatt und verhält sich dort wie der Abstand hoch minus eins; es liegt damit in den Räumen L hoch q für q kleiner als drei, nicht aber im kritischen Raum L hoch drei."
+    },
+    {
+      "t": "h2",
+      "x": "117.000 Zertifikate im Kernel"
+    },
+    {
+      "t": "p",
+      "x": "Das Team formalisierte den Beweis einschließlich der Konstruktion eines exakten selbstähnlichen Profils und eines instabilen Eigenpaars sowie der analytischen Abschätzungen. Mehr als 117.000 numerische Zertifikatsprüfungen laufen dem Preprint zufolge im Kernel von Lean, ohne dem Compiler oder der Laufzeitumgebung vertrauen zu müssen. Die Haupttheoreme beruhen nur auf den drei Standardaxiomen von Lean. Die numerische Verifikation nutzt exakte symbolische und rationale Arithmetik in der Bibliothek SymLean sowie verifizierte Gleitkomma- und Intervallarithmetik mit frei wählbarer Genauigkeit in FloatLib; die Genauigkeit lässt sich unabhängig von den analytischen Schranken wählen."
+    },
+    {
+      "t": "h2",
+      "x": "Drei Verschärfungen des Arguments"
+    },
+    {
+      "t": "p",
+      "x": "Die Formalisierung vereinfacht und verschärft das ursprüngliche Argument an drei Stellen. Erstens genügt im Unendlichen ein L2-Restglied, das zusammen mit den übrigen Profilhypothesen die punktweise Abklingbedingung im Lokalisierungsschritt ersetzt. Zweitens liefert die Arbeit einen expliziten divergenzfreien Cutoff für homogene Fernfelder. Drittens ersetzt ein Determinantenkriterium endlichen Ranges für spektrale Instabilität die zweite Fixpunktkonstruktion eines instabilen Eigenpaars aus dem Originalbeweis."
+    },
+    {
+      "t": "h2",
+      "x": "Offene Bibliotheken im Polymath-Geist"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit steht nicht allein: Das Team veröffentlicht die Bibliotheken BlowupZoo, PDEAtlas und SymLean als Open Source, zum Studium von Singularitätsbildung und Nichteindeutigkeit im Geist der Polymath-Projekte. PDEAtlas bildet partielle Differentialgleichungen und Funktionalanalysis in Lean ab und folgt den Kapiteln zwei bis zwölf des Lehrbuchs von Evans, ergänzt um inkompressible Strömungsmechanik; die benötigten Fixpunktsätze von Schauder und Brouwer fehlten in Mathlib und wurden in PDEAtlas selbst hergeleitet. BlowupZoo enthält neben den Konstruktionen dieses Preprints auch Formalisierungen der Blow-up-Resultate von Alpöge und Buckmaster für die Euler- und Boussinesq-Gleichungen mit äußerer Kraft. Alle vier Bibliotheken sind quelloffen und werden auf ihren Hauptzweigen weiterentwickelt; die Angaben beziehen sich auf verifizierte Commits mit Lean und Mathlib v4.36.0."
+    },
+    {
+      "t": "h2",
+      "x": "Warum das für KI-Mathematik zählt"
+    },
+    {
+      "t": "p",
+      "x": "Als Motivation nennen die Autoren die jüngsten Fortschritte der KI-gestützten Mathematik: Sie wollen verstehen, welche Hypothesen in diesen Konstruktionen wesentlich sind und welche Argumente sich auf andere Gleichungen übertragen lassen. Maschinengeprüfte Bibliotheken schaffen dafür die Grundlage, weil KI-Systeme ihre Beweisvorschläge gegen einen exakten Prüfer testen können, statt auf informelle Plausibilität angewiesen zu sein. Die Rolle der äußeren Kraft für das Millennium-Problem zu den Navier-Stokes-Gleichungen diskutiert das Preprint nur über Verweise auf andere Arbeiten. Zugleich zeigt die Arbeit, dass sich selbst schwere numerische Beweisteile so aufbereiten lassen, dass ein minimaler, unabhängiger Prüfkern jedes Zertifikat nachrechnet. Genau diese Kombination aus offenen Bibliotheken und maschineller Prüfung macht das Projekt für Forschende interessant, die ähnliche Argumente bei anderen Gleichungen maschinell absichern wollen."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Nichteindeutigkeit und Blow-up sind verschiedene Probleme: Beim Blow-up entwickelt eine Lösung aus glatten Daten in endlicher Zeit eine Singularität, während die hier betrachteten nichteindeutigen Lösungen aus einem gemeinsamen singulären Datum entstehen und für positive Zeiten glatt sind. Auf das Millennium-Problem zur Existenz und Glattheit überträgt sich das Ergebnis damit nicht direkt. Das Preprint ist noch nicht begutachtet; alle Angaben stammen von den Autoren."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Formalizing Leray-Hopf Nonuniqueness for the Unforced Navier-Stokes Equations (arXiv:2612.04720)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.04720",
+      "accessed": "2026-12-10"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was wurde formalisiert?",
+      "a": "Der computergestützte Beweis von Hou, Wang und Yang, dass geeignete Leray-Hopf-Lösungen der dreidimensionalen Navier-Stokes-Gleichungen ohne äußere Kraft nicht eindeutig sind, vollständig im Beweisassistenten Lean 4."
+    },
+    {
+      "q": "Was bedeutet das Ergebnis mathematisch?",
+      "a": "Unendlich viele geeignete Lösungen teilen sich ein kompakt getragenes Anfangsdatum; die Eindeutigkeitsfrage in dieser Lösungsklasse ist damit negativ beantwortet."
+    },
+    {
+      "q": "Löst das das Millennium-Problem?",
+      "a": "Nein. Nichteindeutigkeit und Blow-up sind laut den Autoren verschiedene Probleme; die Millennium-Frage nach Existenz und Glattheit bleibt offen."
+    }
+  ],
+  "related": [
+    "lean-mathlib-zertifizieren-grh-beweis-alpoege",
+    "claude-grh-beweis-lean-alpoege-riemann",
+    "axiom-axiomprover-cfsg-lean-beweis"
+  ]
+}
