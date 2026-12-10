@@ -58,7 +58,7 @@ def build(out):
            '<svg class="i-pause" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
            '<svg class="i-play" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg></button>')
     return ('<div class="iwt" role="region" aria-label="KI-Pulse: aktuelle Schlagzeilen" style="--iwt-dur:%ds"><div class="iwt-in">'
-            '<span class="iwt-lab">KI-Pulse</span><div class="iwt-vp" tabindex="0" aria-label="Laufende Schlagzeilen"><ul class="iwt-track">%s</ul></div>%s</div></div>'
+            '<div class="iwt-vp" tabindex="0" aria-label="Laufende Schlagzeilen"><ul class="iwt-track">%s</ul></div>%s</div></div>'
             '<script>%s</script>') % (len(items) * 6, lis, btn, JS)
 
 def main(out):

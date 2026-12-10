@@ -288,11 +288,16 @@ def meta_trunc(t, n=157):
 def card(a):
     return ('<a class="card" href="/artikel/%s/"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></a>' % (a['slug'], ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
 
+def card_img(a, first=False):
+    th = '/assets/editorial/%s-800.jpg' % a['slug'] if os.path.exists(os.path.join(ROOT, 'content/images/%s-800.jpg' % a['slug'])) else '/assets/editorial/%s.jpg' % a['slug']
+    return ('<a class="card cardi" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="" %s decoding="async"><div class="cb"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></div></a>'
+            % (a['slug'], th, '' if first else 'loading="lazy"', ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
+
 def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
     ld = ld_script({'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url, 'name': title, 'url': url, 'inLanguage': 'de-DE', 'publisher': ORG,
                     'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': '%s/artikel/%s/' % (BASE, a['slug'])} for i, a in enumerate(arts)]}})
     hh = head_for(head, title, desc, url, 'website', extra=ld)
-    return hh + '<div class="w ed"><div class="hero"><h1>%s</h1><p>%s</p></div><div class="cards">%s</div></div>' % (h1, intro, ''.join(card(a) for a in arts)) + foot
+    return hh + '<div class="w ed"><div class="hero"><h1>%s</h1><p>%s</p></div><div class="cards">%s</div></div>' % (h1, intro, ''.join(card_img(a, i < 2) for i, a in enumerate(arts))) + foot
 
 def redaktion_page(head, foot):
     url = BASE + '/redaktion/'
