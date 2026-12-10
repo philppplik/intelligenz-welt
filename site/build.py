@@ -188,6 +188,8 @@ import subprocess,sys
 subprocess.check_call([sys.executable,'../tools/articles.py',OUT])
 from iw_platform_directory import emit as build_directory
 build_directory(page, OUT, BASE)
+from iw_tools_hub import emit as build_tools_hub
+build_tools_hub(page, OUT, BASE)
 from iw_workbooks import emit as build_workbooks
 build_workbooks(page, OUT)
 
@@ -240,6 +242,8 @@ build_leadwall(page, OUT, BASE)
 # Shared Portraits disclosure, after all public header variants have been emitted.
 from iw_portrait_nav import apply as apply_portrait_nav
 apply_portrait_nav(OUT)
+from iw_nav import apply as apply_iw_nav
+apply_iw_nav(OUT)
 
 
 # Homepage media references. Own-brand signs only; external references are linked text.
