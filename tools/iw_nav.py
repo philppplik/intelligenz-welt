@@ -32,7 +32,7 @@ def build(path, has_tools, existing):
 
 def apply(out):
     has_tools = os.path.exists(os.path.join(out, 'tools', 'index.html'))
-    existing = {'/' + os.path.relpath(os.path.dirname(f), out).replace(os.sep, '/') + '/' for f in glob.glob(os.path.join(out, '*', 'index.html'))}
+    existing = {'/' + os.path.relpath(os.path.dirname(f), out).replace(os.sep, '/') + '/' for f in glob.glob(os.path.join(out, '*', 'index.html')) + glob.glob(os.path.join(out, 'artikel', '*', 'index.html'))}
     n = 0
     for f in glob.glob(os.path.join(out, '**', '*.html'), recursive=True):
         t = open(f, encoding='utf-8', errors='ignore').read()
