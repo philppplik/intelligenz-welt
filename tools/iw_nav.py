@@ -12,7 +12,7 @@ CSS = ('<style id="iw-nav-css">.menu{gap:24px}.menu .dd{position:relative}.menu 
        '.menu .dd:hover .sub,.menu .dd:focus-within .sub{display:block}.menu .sub a{display:block;padding:9px 12px;border-radius:8px;font-size:14px;font-weight:500;color:var(--fg)}.menu .sub a small{display:block;font-size:12px;color:var(--mut);font-weight:400}.menu .sub a:hover{background:var(--soft);color:var(--ac)}'
        '@media(max-width:800px){.menu .dd>button{display:block;width:100%;text-align:left;padding:13px 0;font-size:16px;border-bottom:1px solid var(--line);cursor:default}.menu .dd>button:after{display:none}.menu .sub{display:block;position:static;border:0;box-shadow:none;margin:0;padding:0 0 6px 14px;min-width:0}.menu .sub:before{display:none}.menu .sub a{padding:10px 0;font-size:15px;color:var(--mut);border-bottom:1px solid var(--line);border-radius:0}.menu .sub a small{display:none}.menu a.act,.menu .dd.act>button{box-shadow:none;color:var(--ac)}}</style>')
 
-PORTRAITS = [('/unternehmen/', 'Unternehmen', 'Anbieter im Profil'), ('/ki-modelle/', 'KI-Modelle', 'Steckbriefe und Portraits'),
+PORTRAITS = [('/artikel/ki-personen-alle-portraets/', 'Personen', 'Alle KI-Köpfe im Porträt'), ('/unternehmen/', 'Unternehmen', 'Anbieter im Profil'), ('/ki-modelle/', 'KI-Modelle', 'Steckbriefe und Portraits'),
              ('/ki-plattformen/', 'KI-Plattformen', 'Dienste im Porträt'), ('/ki-benchmarks/', 'KI-Analysen & Benchmarks', 'Messwerte einordnen')]
 MEHR = [('/wissen/', 'Wissen', 'Grundlagen erklaert'), ('/berichte/', 'Tagesausgabe (PDF)', 'Kostenlos, jeden Tag'), ('/rubriken/', 'Rubriken', 'Alle Themen'),
         ('/ueber-uns/', 'Über uns', 'Wer macht das hier'), ('/redaktion/', 'Redaktion', 'Grundsaetze und KI-Einsatz')]
