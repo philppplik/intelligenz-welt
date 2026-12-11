@@ -1,0 +1,111 @@
+{
+  "slug": "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "title": "HyperLean: Beweis-Hypergraph bündelt Lean-4-Forschung",
+  "dek": "Ein Preprint stellt HyperLean vor: einen AND-OR-Beweis-Hypergraphen über 72 Lean-4-Repository-Builds mit 17,24 Millionen Deklarationen, der neuronale Theorembeweiser über Abhängigkeitskegel statt über flache Dateien trainiert und dabei laut Autor deutliche Gewinne bei mehrstufigen Beweisen zeigt.",
+  "published": "2026-12-11T07:30:00+01:00",
+  "modified": "2026-12-11T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "lean-4",
+    "theorem-proving",
+    "hypergraph",
+    "arxiv",
+    "mathe-x-ki"
+  ],
+  "key_takeaways": [
+    "HyperLean bündelt 72 Lean-4-Repository-Builds von Google DeepMind, OpenAI, Anthropic und Teorth in einem AND-OR-Beweis-Hypergraphen mit 17,24 Millionen Deklarationen und 164,3 Millionen Beweis-Voraussetzungs-Einträgen. [1]",
+    "Jeder Eintrag trägt Tags für Herkunft, mathematisches Gebiet, Abhängigkeitstiefe, Beweislänge und sorry/Axiom-Verunreinigung; die Trainings- und Testaufteilung wurde laut Autor auf Überschneidungen geprüft. [1]",
+    "Training über topologische Abhängigkeitskegel schlägt flaches Training auf einem Qwen3-8B-Modell in allen vier Zellen der 2x2-Auswertung, ohne das freie Beweisen zu verschlechtern, so der Preprint. [1]",
+    "Zwei leak-freie Graph-Werkzeuge (grep_hypergraph und expand_cone) mit unter 100 Millisekunden Antwortzeit ermöglichen aktive Lemma-Extraktion im Trainingsloop. [1]",
+    "Datensatz und beide Hypergraphen sind quelloffen auf GitHub verfügbar; die Ergebnisse stammen aus einem einzelnen Preprint und sind nicht peer-reviewed. [1]"
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration in Tiefblau und Eisblau: ein Netzwerk aus vielen kleinen Knoten, die sich über gebogene Linien zu wenigen großen leuchtenden Knoten verdichten, schematisch und ruhig ohne lesbare Zeichen",
+    "caption": "Symbolbild: Beweis-Hypergraph über Lean-4-Repositories.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein neuer Preprint stellt HyperLean vor, einen Hypergraphen, der die in den vergangenen Monaten offengelegten Lean-4-Formalisierungen von Google DeepMind, OpenAI, Anthropic und Teorth in einem gemeinsamen Index mit Herkunftsnachweisen bündelt [1]. Erschienen ist die Arbeit am 9. Dezember 2026 auf arXiv; Autor ist Lin Yao von der Shanghai Jiao Tong University und der Zhongguancun Academy in Peking [1]. Das erklärte Ziel: neuronale Theorembeweiser nicht mehr nur auf abgeschlossene Wettbewerbsaufgaben zu trainieren, sondern auf echte Forschungsformalisierungen, in denen ein Beweis Definitionen, Hilfslemmata und Abhängigkeiten über Hunderttausende Dateien hinweg komponieren muss [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was der Hypergraph erfasst"
+    },
+    {
+      "t": "p",
+      "x": "Der Hypergraph vereint laut Preprint 72 Repository-Builds mit insgesamt 484.156 Lean-4-Dateien [1]. Erfasst sind 17.243.506 Deklarationen, darunter 13,35 Millionen als sauber lösbar eingestufte Theoreme und Lemmas sowie 3,89 Millionen Definitionen, Strukturen, Instanzen und offene oder unfertige Deklarationen; dazu kommen 164,3 Millionen Verknüpfungen zwischen Beweisen und ihren Voraussetzungen [1]. Jeder Eintrag trägt orthogonale Markierungen für Herkunft, mathematisches Gebiet, Abhängigkeitstiefe, Beweislänge und einen einheitlichen Taint-Tag, der unvollständige Beweise (sorry) und Axiom-Verwendungen über die Abhängigkeitskette weiterreicht [1]. Die Daten liegen in eingefrorenen Splits für Training, Validierung und Test vor, ergänzt um einen laufend auditierten Split offener Vermutungen, an dem sich künftige Beweiser messen lassen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "AND-OR-Struktur statt flacher Dateien"
+    },
+    {
+      "t": "p",
+      "x": "Im Unterschied zu einem einfachen Abhängigkeitsgraphen unterscheidet HyperLean zwei Beweisrelationen: Alle Voraussetzungen, die zu demselben Beweis gehören, bilden eine konjunktive Hyperkante, sie beweisen das Ziel also nur gemeinsam; alternative Beweise desselben Satzes erscheinen als disjunktive Varianten [1]. Über die Korpora hinweg findet der Index 209.791 Gruppen doppelt formalisierter Aussagen [1]. Diese Struktur erlaubt es, für ein Zieltheorem den exakten Kegel aller vorgelagerten Abhängigkeiten zu bestimmen und ihn direkt als Trainingsmaterial zu nutzen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Training über Abhängigkeitskegel"
+    },
+    {
+      "t": "p",
+      "x": "Auf dieser Datenbasis trainiert der Autor ein Qwen3-8B-Modell per überwachtem Feintuning, bei dem die Trainingsbeispiele in der topologischen Reihenfolge ihrer Abhängigkeitskegel angeordnet sind und das Modell die vorgelagerten Lemmata beim Beweisen mitlernen muss [1]. In einer kontrollierten 2x2-Auswertung auf einem strikt abgehaltenen, kernel-verifizierten Benchmark ohne triviale Ein-Schritt-Beweise schlägt die kegelbasierte Variante das flache Feintuning in allen vier Zellen, ohne dass das Beweisen ohne vorgegebene Voraussetzungen schlechter wird; forensische Audits hätten null Leckage zwischen Trainings- und Testdaten bestätigt, heißt es im Preprint [1]. Mit bereitgestellten Voraussetzungen wurden im ersten Anlauf 19 von 138 Aufgaben gelöst, gegenüber 9 von 138 beim flachen Training [1]. Für den aktiven Betrieb stellt die Arbeit zwei leak-freie Graph-Werkzeuge bereit, grep_hypergraph und expand_cone, die jeweils unter 100 Millisekunden antworten und über ein vierstufiges Lean-4-Kernel-Gatter abgesichert sind; ein erster RL-Pilot mischt Werkzeug- und Direktbeweise je zur Hälfte [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Offene Verfügbarkeit"
+    },
+    {
+      "t": "p",
+      "x": "Datensatz und beide Hypergraphen, einer strikt leak-frei für das Training und einer vollständig für die Forschung, stehen quelloffen auf GitHub [1]. Das zugehörige Repository CanonLeanBridge wurde am 6. Dezember 2026 angelegt und sammelt nach eigener Beschreibung kernel-verifizierte Brückenbeweise zwischen unabhängig formalisierten Bibliotheken wie openai/math und anthropics/formal-math sowie Mathlib, um bislang unverknüpfte Ziele in Google DeepMinds formal-conjectures-Sammlung zu schließen oder zu widerlegen [2]. Jeder Beweis dokumentiert demnach exakt die verwendeten Commits und Dateien, und ein reproduzierbares Zertifikat weist nach, dass die Axiom-Spur auf die drei Lean-Standardaxiome beschränkt bleibt, ohne sorryAx, eigene Axiome oder native_decide [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "HyperLean ist ein Einzelautoren-Preprint ohne Peer-Review; alle Zahlen zu Builds, Deklarationen und Trainingsgewinnen sind Eigenangaben der Arbeit, und der Auswertungsbenchmark stammt aus derselben Quelle. Ob die gezeigten Gewinne bei mehrstufigen Beweisen auf andere Modelle und unabhängige Teststände übertragen werden, müssen erst Reproduktionen anderer Gruppen zeigen. Auch die Praxistauglichkeit der Werkzeuge ist bisher nur in einem ersten RL-Piloten an einem einzelnen 8-Milliarden-Parameter-Modell demonstriert. Der veröffentlichte Index bringt die Forschungs-Formalisierungen mehrerer KI-Labore zusammen und dokumentiert Herkunft und Beweisstatus der erfassten Deklarationen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "HyperLean: Learning to Extract and Compose from Multi-Corpus Lean 4 Proof Hypergraphs (Preprint)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.15368",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "synsis/CanonLeanBridge (Repository)",
+      "publisher": "GitHub",
+      "url": "https://github.com/synsis/CanonLeanBridge",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist HyperLean?",
+      "a": "Ein offener AND-OR-Beweis-Hypergraph und Trainingsrahmen für Lean 4, der 72 Repository-Builds mit 17,24 Millionen Deklarationen bündelt und Beweismodelle über Abhängigkeitskegel trainiert. [1]"
+    },
+    {
+      "q": "Woher stammen die Daten?",
+      "a": "Laut Preprint aus offengelegten Lean-4-Formalisierungen von Google DeepMind, OpenAI, Anthropic und Teorth sowie Community-Formalisationen, vereinheitlicht mit Herkunfts- und Qualitäts-Tags. [1]"
+    },
+    {
+      "q": "Ist HyperLean frei verfügbar?",
+      "a": "Ja, Datensatz und beide Hypergraphen stehen auf GitHub unter synsis/CanonLeanBridge quelloffen; die Ergebnisse stammen aus einem Preprint ohne Peer-Review. [1][2]"
+    }
+  ],
+  "related": [
+    "claude-vp-vnp-lean-beweis-anthropic",
+    "masullo-grh-crowd-formalisierung-lean",
+    "mathe-reasoning-selbstkorrektur-e2sg-sc2se-arxiv"
+  ]
+}

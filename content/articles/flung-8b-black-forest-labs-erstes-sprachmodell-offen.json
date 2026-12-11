@@ -1,0 +1,106 @@
+{
+  "slug": "flung-8b-black-forest-labs-erstes-sprachmodell-offen",
+  "lang": "de",
+  "author": "philipp-paulik",
+  "section": "modelle",
+  "type": "news",
+  "title": "Flung 8B: Black Forest Labs legt Sprachmodell offen",
+  "dek": "Der Flux-Macher steigt in die Sprachmodellierung ein: Flung 8B ist ein von Grund auf trainiertes Flow-Modell, das Text in Blöcken entrauscht und mehrere Token pro Durchlauf erzeugt. Die Gewichte liegen offen, aber nicht für kommerzielle Nutzung.",
+  "published": "2026-12-11T07:30:00+01:00",
+  "modified": "2026-12-11T07:30:00+01:00",
+  "tags": [
+    "flung-8b",
+    "black-forest-labs",
+    "flow-modell",
+    "diffusion",
+    "offene-gewichte"
+  ],
+  "key_takeaways": [
+    "Black Forest Labs veröffentlicht mit Flung 8B sein erstes Sprachmodell, trainiert von Grund auf auf rund einer Billion Token offener Daten. [1]",
+    "Das Flow-Modell erzeugt je nach Einstellung 2 bis 6,5 Token pro Vorwärtsdurchlauf und braucht laut Anbieter bis zu 13-mal weniger Durchläufe als das Lehrermodell. [1]",
+    "In Mathe, Code und Instruction Following liegt Flung 8B auf Höhe offener Diffusionsmodelle ähnlicher Größe; zu autoregressiven Modellen wie OLMo 3 7B bleibt ein klarer Abstand. [1]",
+    "Die Gewichte stehen unter CC-BY-NC-4.0: frei für Forschung, tabu für kommerzielle Nutzung. [2]"
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Smaragdgrüne Tintenwolken, die sich von Rauschen zu einem geordneten Gitter auflösen",
+    "caption": "Flung 8B ist der erste Sprachmodell-Versuch der Flux-Macher. (Symbolbild)",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Black Forest Labs, das Freiburger Unternehmen hinter den Flux-Bildmodellen, hat sein erstes Sprachmodell vorgestellt: Flung 8B ist ein sogenanntes Language Flow Model, das Text nicht Wort für Wort nacheinander erzeugt, sondern Blöcke aus verrauschten Token schrittweise entrauscht[1]. Die Gewichte des Modells liegen inzwischen öffentlich auf Hugging Face[2]. Der Name setzt sich aus Flux und Language zusammen, trainiert wurde auf rund einer Billion Token aus offenen Daten[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie funktioniert das Flow-Modell?"
+    },
+    {
+      "t": "p",
+      "x": "Klassische Flow-Modelle für Bilder optimieren einen quadratischen Fehler, der implizit eine gaußförmige Verteilung der Daten annimmt. Für diskrete Daten wie Text passt das schlecht: Variationelles Flow Matching (VFM) ersetzt das Gauß-Modell durch ein kategorisches und trainiert mit Kreuzentropie[1]. Black Forest Labs beschreibt ein skalierbares Rezept, das sich um die Schwelle legt, ab der eine verrauschte Einbettung ihr Token erkennen lässt[1]."
+    },
+    {
+      "t": "p",
+      "x": "In der Praxis entrauscht Flung 8B Blöcke von 128 Token. Mit 64 Schritten pro Block erzeugt es 2 Token pro Vorwärtsdurchlauf, mit 32 Schritten und frühem Stoppen bis zu 6,5; gegenüber dem Lehrermodell sinkt die Zahl der Durchläufe um bis zu Faktor 13[1]. Anders als das konkurrierende Sigma 8B kommt Flung 8B ohne Warmstart aus einem autoregressiven Modell und ohne zusätzlichen autoregressiven Verlust aus[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was leistet das Modell?"
+    },
+    {
+      "t": "p",
+      "x": "In der eigenen Vergleichstabelle erreicht oder übertrifft Flung 8B offene diskrete Diffusionsmodelle ähnlicher Größe in Mathe, Code und Instruction Following und bleibt unter paralleler Dekodierung stabil[1]. Gegenüber iLLaDA 8B liegt es in MATH hinten, bei GSM8K und den Coding-Tests vorn oder gleichauf; im Chat-Benchmark MT-Bench steht es mit LLaDA 2 und Dream 3 auf einer Stufe. Zu autoregressiven Referenzen wie OLMo 3 7B, die mit deutlich mehr Trainingsbudget liefen, bleibt laut den Autoren ein klarer Abstand[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was bedeutet die Lizenz?"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte auf Hugging Face weist die Lizenz CC-BY-NC-4.0 aus[2]. Die Gewichte dürfen für nichtkommerzielle Zwecke weitergegeben und bearbeitet werden; die Lizenz verlangt eine Namensnennung. Für Unternehmen, die ein Diffusions-Sprachmodell produktiv einsetzen wollen, ist Flung 8B damit vorerst ein Forschungsangebot, kein Produktionskandidat[2]."
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "Alle Benchmark- und Tempowerte stammen aus dem Forschungsbeitrag von Black Forest Labs selbst; eine unabhängige Auswertung steht noch aus. Der direkte Vergleich mit Sigma 8B beruht auf Zahlen der Autoren."
+    },
+    {
+      "t": "p",
+      "x": "Der Einstieg der Flux-Macher in die Sprachmodellierung ist bemerkenswert, weil er die Flow-Matching-Werkzeuge aus der Bildgenerierung konsequent auf Text überträgt. Ob der Ansatz über die 8-Milliarden-Parameter-Klasse hinaus trägt, entscheidet sich an größeren Trainingsläufen; als offener Baustein für die Diffusionsforschung ist Flung 8B jetzt schon relevant."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FLUNG: Towards Training Your Language Flow Model from Scratch",
+      "publisher": "Black Forest Labs",
+      "url": "https://bfl.ai/research/flung",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "black-forest-labs/flung-8b (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/black-forest-labs/flung-8b",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Flung 8B?",
+      "a": "Das erste Sprachmodell von Black Forest Labs: ein Flow-Modell mit 8 Milliarden Parametern, das Text in Blöcken von 128 Token entrauscht und mehrere Token pro Durchlauf erzeugt. [1]"
+    },
+    {
+      "q": "Ist Flung 8B kommerziell nutzbar?",
+      "a": "Nein, die Gewichte stehen unter CC-BY-NC-4.0 und erlauben nur nicht-kommerzielle Nutzung. [2]"
+    },
+    {
+      "q": "Wie schnell ist Flung 8B?",
+      "a": "Laut Anbieter 2 Token pro Vorwärtsdurchlauf bei 64 Schritten pro Block und bis zu 6,5 bei 32 Schritten mit frühem Stoppen. [1]"
+    }
+  ],
+  "related": [
+    "basil-1b-diffusionsmodell-reasoning-22-fach-weniger-daten",
+    "block-boundary-curse-reversal-curse-bei-diffusions-llms",
+    "clover-35b-a3b-diffusion-code-agenten"
+  ]
+}
