@@ -1,0 +1,96 @@
+{
+  "slug": "berrylm-os-rwb-moe-256k-kontext-apache",
+  "lang": "de",
+  "author": "philipp-paulik",
+  "section": "modelle",
+  "type": "news",
+  "title": "BerryLM-OS: Offenes MoE mit 256K Kontext",
+  "dek": "Das Team hinter rwb-ai hat BerryLM-OS veröffentlicht: ein zweisprachiges MoE-Modell mit linearen Aufmerksamkeitsschichten, Thinking-Modus und 256.000 Token Kontext, inklusive FP8- und GGUF-Varianten.",
+  "published": "2026-12-11T10:30:00+01:00",
+  "modified": "2026-12-11T10:30:00+01:00",
+  "tags": [
+    "berrylm",
+    "rwb",
+    "moe",
+    "offene-gewichte",
+    "russisch"
+  ],
+  "key_takeaways": [
+    "BerryLM-OS: hybrides MoE für Russisch und Englisch, 18,3 Milliarden Parameter, 3,2 Milliarden aktiv, 256K Kontext, Thinking-Modus per Vorgabe an. [1]",
+    "Architektur: 40 Decoder-Schichten, drei lineare Aufmerksamkeitsschichten pro voller Aufmerksamkeit, 128 routierte Experten (Top-8) plus ein geteilter Experte. [1]",
+    "Auf MMLU-ProX (en+ru) 79,2 Prozent, auf AIME 2026 im Thinking-Modus 90,0 Prozent; russische Benchmarks als eigener Schwerpunkt ausgewiesen. [1]",
+    "Apache 2.0 auf Hugging Face, dazu FP8- und GGUF-Varianten; vLLM- und SGLang-Support laufen über offene Pull Requests. [1]"
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Violette Kugeln, verbunden durch feine Routing-Linien, wenige leuchten hell",
+    "caption": "BerryLM-OS routet jeden Token durch acht von 128 Experten. (Symbolbild)",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Team rwb-ai hat BerryLM-OS veröffentlicht, ein hybrides MoE-Sprachmodell für Russisch und Englisch mit einem von Haus aus aktiven Thinking-Modus [1]. Das Modell hat 18,3 Milliarden Parameter, von denen pro Token rund 3,2 Milliarden aktiv sind, und verarbeitet 256K Kontext; die Gewichte liegen unter der Apache-2.0-Lizenz auf Hugging Face [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie ist das Modell gebaut?"
+    },
+    {
+      "t": "p",
+      "x": "BerryLM-OS stapelt 40 Decoder-Schichten: Auf je drei Schichten linearer Aufmerksamkeit folgt eine volle Aufmerksamkeit, dazu ein spärliches MoE-Feed-Forward mit 128 routingfähigen Experten, von denen acht pro Token aktiv sind, plus ein geteilter Experte [1]. Lineare Schichten tragen KDA-Forget-Gates, blockübergreifende Restströme mischt ein Mechanismus namens Gated Block AttnRes. Der Wortschatz umfasst 180.224 Token auf Byte-Ebene, was dem zweisprachigen Fokus entgegenkommt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was sagen die Benchmarks?"
+    },
+    {
+      "t": "p",
+      "x": "In der eigenen Tabelle erreicht BerryLM-OS auf MMLU-ProX (Englisch und Russisch) 79,2 Prozent und liegt damit vor Qwen3.5 4B und Nemotron 3.5 30B-A3B, aber hinter den 35-Milliarden-MoEs von Qwen; auf AIME 2026 meldet die Karte 90,0 Prozent im Thinking-Modus und auf HumanEval 97,3 Prozent [1]. Neun russische Benchmarks sind als eigener Mittelwert ausgewiesen, darunter RU Arena-Hard, LIBRA und MERA v2, ein eigener Vergleich für russischsprachige Aufgaben [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie bekomme ich es zum Laufen?"
+    },
+    {
+      "t": "p",
+      "x": "Neben den bf16-Gewichten (36,6 GB) gibt es eine FP8-Version mit 17,8 GiB, die laut Karte auf den Thinking-Benchmarks höchstens zwei Punkte verliert, sowie GGUF-Varianten, die laut Modellkarte eine noch nicht regulär verfügbare llama.cpp-Unterstützung voraussetzen [1]. Der Standardweg läuft über transformers 5.16.1; wer vLLM oder SGLang nutzt, braucht vorerst die noch offenen Pull Requests, bis die Unterstützung gemergt ist [1]. Der Thinking-Modus ist standardmäßig aktiv und trennt die Begründung vom Antworttext, abschalten geht über die Chat-Vorlage [1]. Für den Start genügen wenige Zeilen mit der Chat-Vorlage; optionale Triton-Kernel beschleunigen die linearen Schichten auf langen Prompts, fehlen sie, läuft ein korrekter, aber langsamerer Referenzpfad [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "Alle Benchmark-Werte stammen von der Modellkarte des Anbieters; eine unabhängige Auswertung lag uns nicht vor. Die Modellkarte weist keine Ergebnisse für Deutsch aus."
+    },
+    {
+      "t": "p",
+      "x": "BerryLM-OS reiht sich in die wachsende Gruppe zweisprachiger Spezialmodelle ein, die bewusst nicht Englisch-only bauen. Für Teams im russischsprachigen Raum ist die Kombination aus Apache 2.0, 256K Kontext und kleinen aktiven Parametern attraktiv; hierzulande dürfte vor allem die hybride Architektur Beachtung finden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "rwb-ai/BerryLM-OS (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/rwb-ai/BerryLM-OS",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist BerryLM-OS?",
+      "a": "Ein offenes hybrides MoE-Sprachmodell von rwb-ai für Russisch und Englisch mit 18,3 Milliarden Parametern, 3,2 Milliarden aktiv, Thinking-Modus und 256K Kontext. [1]"
+    },
+    {
+      "q": "Unter welcher Lizenz steht BerryLM-OS?",
+      "a": "Apache 2.0, die Gewichte liegen auf Hugging Face in bf16, FP8 und GGUF. [1]"
+    },
+    {
+      "q": "Kann ich BerryLM-OS mit vLLM nutzen?",
+      "a": "Ja, aber vorerst über einen offenen Pull Request; dasselbe gilt für SGLang, bis die Unterstützung gemergt ist. [1]"
+    }
+  ],
+  "related": [
+    "liquid-ai-lfm3-offene-modelle",
+    "ling-3-2-flash-mit-lizenz-560b-moe-offene-gewichte",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "slug": "grafana-o11y-1-flash-gavel-1-offene-observability-modelle",
+  "lang": "de",
+  "author": "philipp-paulik",
+  "section": "tools",
+  "type": "news",
+  "title": "Grafana O11y-1 Flash und Gavel-1: Zwei Spezialmodelle",
+  "dek": "Grafana Labs steigt mit zwei Spezialmodellen in den Modellbau ein: ein offenes Observability-Modell für die eigene Infrastruktur und eine Familie von Entscheidungsmodellen, die Agenten-Arbeit kontrolliert.",
+  "published": "2026-12-11T10:30:00+01:00",
+  "modified": "2026-12-11T10:30:00+01:00",
+  "tags": [
+    "grafana",
+    "o11y-1-flash",
+    "gavel-1",
+    "observability",
+    "offene-gewichte"
+  ],
+  "key_takeaways": [
+    "Grafana O11y-1 Flash: Fine-Tune von Qwen3.8-27B auf 11.976 Beispielen für Assistenten-Turns aus synthetischen Agenten-Sitzungen, Apache 2.0, läuft auf eigener Infrastruktur. [1][2]",
+    "81,3 Prozent auf dem offenen o11y-bench gegenüber 64,1 Prozent des besten Basismodell-Ergebnisses; Benchmark und Gewichte sind öffentlich. [1][2]",
+    "Gavel-1 prüft Agenten-Gespräche auf Erfolg: Grafana meldet für das größte Modell intern rund 88 gegenüber 66 Punkten des bisherigen Entscheiders und etwa 1,1 Sekunden pro Urteil. [1][3]",
+    "Gavel-1 Flash und Nano sind offene Gewichte; das große Gavel-1 läuft in Private Preview in Grafana Cloud. [1][3][4]"
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Waage über einem Raster leuchtender Dashboard-Panels",
+    "caption": "Grafana bringt eigene Modelle für Observability und Agenten-Prüfung. (Symbolbild)",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Grafana Labs hat am 10. Dezember zwei spezialisierte KI-Modelle vorgestellt: Grafana O11y-1 Flash, ein offenes Modell, das Dashboards baut, Abfragen schreibt und Vorfälle auf der eigenen Infrastruktur des Teams untersucht, und Grafana Gavel-1, eine Familie von Entscheidungsmodellen, die Agenten-Gespräche liest und beurteilt, ob der Agent geliefert hat, was der Nutzer wollte [1]. Hintergrund: Laut Grafanas State-of-Observability-Report 2026 bauen oder betreiben 80 Prozent der Befragten LLM-Funktionen; größte Probleme sind unklare Kosten (25 Prozent) und unvorhersehbare Qualität (23 Prozent)[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was steckt in O11y-1 Flash?"
+    },
+    {
+      "t": "p",
+      "x": "Grafana hat Qwen3.8-27B auf 11.976 Assistant-Beispielen aus vollständigen Agenten-Sitzungen feinjustiert, erzeugt mit synthetischen Daten aus internen Evaluierungsläufen des Grafana Assistant [1][2]. Auf o11y-bench, Grafanas offenem Benchmark für Observability-Agenten, löste das Modell 52 von 64 Aufgaben (81,3 Prozent) in allen drei Versuchen; das beste Qwen3.8-27B-Ergebnis auf der offiziellen Bestenliste liegt bei 41 von 64 (64,1 Prozent)[1]. Die Gewichte stehen in BF16- und FP8-Versionen unter Apache 2.0 zum Download, der Anschluss an den eigenen LGTM-Stack läuft über den Open-Source-MCP-Server von Grafana [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Was macht Gavel-1?"
+    },
+    {
+      "t": "p",
+      "x": "Agenten scheitern oft leise: Sie antworten schnell und liegen trotzdem falsch. Gavel-1 liest jede Agenten-Unterhaltung und vergibt eine Wahrscheinlichkeit für Scheitern, Teilerfolg oder Bestanden; Teams legen fest, ab welcher Sicherheit ein Mensch den Fall bekommt [1]. Auf Grafanas internem JudgeBench-Test über Hunderte Sitzungen in 94 Aufgaben erreichte Gavel-1 mit 88 zu 66 Punkten 22 Punkte mehr als das bisherige Entscheidungsmodell, bei etwa einem Viertel der geschätzten Kosten pro Sitzung und einem Urteil in rund 1,1 statt 4,5 Sekunden [1]. Das große Gavel-1 (Fine-Tune von Decider 1.3) läuft in Private Preview in Grafana Cloud; Gavel-1 Flash und Gavel-1 Nano liegen als offene Gewichte zum Download [1][3][4]."
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "o11y-bench stammt von Grafana selbst, ist aber öffentlich, sodass sich der Vergleich nachrechnen lässt. Die JudgeBench-Werte für Gavel-1 beruhen auf einem internen Test und sind nicht unabhängig bestätigt."
+    },
+    {
+      "t": "p",
+      "x": "Die 88 Punkte gelten nur für das große Gavel-1, dessen Gewichte nicht offen sind. Im selben internen Test meldet Grafana 64,2 Punkte für Flash und 37,7 Punkte für Nano. Die Modellkarten empfehlen die kleinen Varianten zur Vorauswahl für menschliche Prüfung, nicht als alleinige Freigabe [3][4]."
+    },
+    {
+      "t": "p",
+      "x": "Der Schritt ist Teil eines größeren Musters: Domänenanbieter trainieren eigene Spezialmodelle, statt nur generische APIs anzubinden. Für Teams, die sensible Telemetrie nicht an Dritt-APIs schicken wollen, ist ein selbst hostbares Observability-Modell unter Apache 2.0 eine echte Option, und ein kleines Prüfmodell für Agenten-Qualität adressiert genau die leisen Fehler, die in keinem Monitoring auftauchen. Beide Modelle lassen sich mit den bestehenden Open-Source-Werkzeugen des Anbieters kombinieren."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Grafana Labs Introduces Specialized Open Weight and Decision Models for Observability",
+      "publisher": "Grafana Labs (Pressemitteilung)",
+      "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "grafanalabs/o11y-1-flash (Modellkarte)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/grafanalabs/o11y-1-flash",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Gavel-1 Flash: Modellkarte",
+      "publisher": "Grafana Labs auf Hugging Face",
+      "url": "https://huggingface.co/grafanalabs/gavel-1-flash",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "Gavel-1 Nano: Modellkarte",
+      "publisher": "Grafana Labs auf Hugging Face",
+      "url": "https://huggingface.co/grafanalabs/gavel-1-nano",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Grafana O11y-1 Flash?",
+      "a": "Ein offenes Observability-Modell von Grafana Labs (Apache 2.0), das Dashboards baut, Abfragen schreibt und Vorfälle auf eigener Infrastruktur untersucht. [1][2]"
+    },
+    {
+      "q": "Was ist Grafana Gavel-1?",
+      "a": "Eine Familie von Entscheidungsmodellen, die Agenten-Gespräche bewertet und meldet, ob der Agent die Aufgabe erfüllt hat. [1]"
+    },
+    {
+      "q": "Sind die Modelle kostenlos nutzbar?",
+      "a": "O11y-1 Flash, Gavel-1 Flash und Gavel-1 Nano sind offene Gewichte unter Apache 2.0; das große Gavel-1 läuft in Private Preview in Grafana Cloud. [1][3][4]"
+    }
+  ],
+  "related": [
+    "failure-centric-evaluation-agenten-trajektorien-statt-erfolgsquote",
+    "white-circle-60-millionen-series-a-ki-agenten-aufsicht",
+    "nariq-qwen3-8-27b-3bit-agenten"
+  ]
+}

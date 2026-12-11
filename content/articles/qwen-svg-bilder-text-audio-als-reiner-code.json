@@ -1,0 +1,92 @@
+{
+  "slug": "qwen-svg-bilder-text-audio-als-reiner-code",
+  "lang": "de",
+  "author": "philipp-paulik",
+  "section": "modelle",
+  "type": "news",
+  "title": "Qwen-SVG: Bild, Text und Audio als reiner Code",
+  "dek": "Das Qwen-Team stellt ein Modell vor, das nicht Pixel und Wellenformen erzeugt, sondern lesbaren Code: Qwen-SVG schreibt Bild, Bewegung, Schrift und Klang in eine einzige ausführbare SVG-Datei.",
+  "published": "2026-12-11T10:30:00+01:00",
+  "modified": "2026-12-11T10:30:00+01:00",
+  "tags": [
+    "qwen",
+    "qwen-svg",
+    "multimodal",
+    "svg",
+    "code-generierung"
+  ],
+  "key_takeaways": [
+    "Qwen-SVG erzeugt Bild, Video, Text und Audio in einer gemeinsamen, lesbaren Code-Darstellung statt in latenten Vektoren. [1]",
+    "Vier Bausteine: CodeImage (Pfade, Verläufe), CodeVideo (Keyframes), CodeLanguage (Satz und Kalligraphie), CodeAudio (Kosinus-Koeffizienten mit JavaScript-Decoder). [1]",
+    "Eine einzige SVG-Datei kann eine animierte Szene mit Untertiteln und Ton enthalten; der Browser rendert sie ohne weitere Modelle. [1]",
+    "Das Team nennt die Grenzen offen: Die Ausdruckskraft von SVG reicht für die Komplexität der realen Welt noch nicht aus. [1]"
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Schmetterling und Teetasse aus leuchtenden Vektorkurven mit Ankerpunkten",
+    "caption": "Qwen-SVG beschreibt Bild, Text und Ton als ausführbaren Code. (Symbolbild)",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Qwen-Team hat am 9. Dezember die Forschungsdemo Qwen-SVG vorgestellt, das visuelle, sprachliche und akustische Inhalte über eine einzige, vollständig aus Code bestehende Darstellung erzeugt [1]. Statt Pixel in einem latenten Raum zu erzeugen, schreibt das Modell SVG-Quelltext: Der Browser rendert das Ergebnis direkt, und jede Ebene lässt sich anschließend von Hand bearbeiten. Der zugehörige Technikbericht liegt auf GitHub [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie funktionieren die vier Bausteine?"
+    },
+    {
+      "t": "p",
+      "x": "CodeImage zeichnet Objekte aus Pfadelementen und Grundformen, Verläufe bilden Licht und Material ab, Gruppierungen halten Teile eines Bildes einzeln adressierbar [1]. CodeVideo setzt die Szene über Keyframes oder CSS-Animationen in Bewegung, mit eigenen Regeln etwa für Flügelschlag und Flugbahn eines Schmetterlings. CodeLanguage unterstützt zwei Wege: editierbaren mehrsprachigen Satz mit Font, Koordinaten und Abständen oder Kalligraphie, bei der jeder Strich als eigener Pfad in Schreibrichtung abgelegt ist [1]."
+    },
+    {
+      "t": "p",
+      "x": "Der ungewöhnlichste Teil ist CodeAudio: Sprache, Geräusche und Musik werden als Frequenzkomponenten, Energiewerte und Verstärkung gespeichert; ein JavaScript-Decoder rekonstruiert daraus die Wellenform. Die Welle wird in überlappende Fenster zerlegt und per C-DCT, einer Variante der modifizierten diskreten Kosinustransformation, kodiert, im Beispiel mit 16 kHz Abtastrate, 64 Millisekunden Fenster und 32 Millisekunden Schrittweite; 107 Codezeilen rekonstruieren so 73.168 Audio-Samples [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wozu soll das gut sein?"
+    },
+    {
+      "t": "p",
+      "x": "Das Team begründet den Ansatz mit semantischer Ausrichtung: Sprache, Bild und Audio landen heute in impliziten, schwer lesbaren Repräsentationen, während Code explizit, einheitlich und interpretierbar ist [1]. Eine einzige Datei kann eine animierte Szene mit Untertiteln und Stimme tragen, die Demo zeigt eine Teeszene mit Bewegung, Dialog und Ton aus einem Dokument. Zugleich räumen die Autoren die Grenze ein: Die Ausdruckskraft von SVG reiche für die volle Komplexität der realen Welt noch nicht, das Projekt sei eine erste Erkundung [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Qwen-SVG ist ein Forschungsprojekt ohne Benchmark-Tabelle: Das Team veröffentlicht Demos und Technikbericht, aber keine Vergleichswerte gegen Bild- oder Audiomodelle. Die Beispiele zeigen, was in einzelnen Demos gelingt. Sie messen nicht, wie zuverlässig das System bei neuen Eingaben arbeitet."
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis ist der Ansatz vor allem als Richtung interessant: Ein Modell, das ausführbare, editierbare Artefakte schreibt, verschiebt Generierung von Rendern hin zu Beschreiben. Ob sich daraus Werkzeuge für Illustration, Untertitelung oder Prototyping ableiten, hängt daran, wie weit die Code-Darstellung über Demos hinaus skaliert. Die Beispieldateien sind öffentlich und lassen sich im eigenen Browser abspielen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "publisher": "Qwen (Alibaba)",
+      "url": "https://qwen.ai/blog?id=qwen-svg",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Qwen-SVG?",
+      "a": "Ein Modell des Qwen-Teams, das Bilder, Animationen, Text und Audio als SVG-Code erzeugt, den der Browser direkt rendert. [1]"
+    },
+    {
+      "q": "Wie erzeugt Qwen-SVG Ton?",
+      "a": "Über CodeAudio: Kosinus-Koeffizienten pro Fenster werden in die Datei geschrieben und von einem JavaScript-Decoder zur Wellenform rekonstruiert. [1]"
+    },
+    {
+      "q": "Ist Qwen-SVG ein Ersatz für Bildmodelle?",
+      "a": "Nein, die Autoren nennen es eine erste Erkundung; die Ausdruckskraft von SVG reicht für reale Komplexität noch nicht. [1]"
+    }
+  ],
+  "related": [
+    "nano-banana-3-google-bildmodell-ebenen-transparenz",
+    "deepmind-genie-4-audio-welten",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face"
+  ]
+}
