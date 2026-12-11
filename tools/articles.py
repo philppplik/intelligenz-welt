@@ -8,9 +8,7 @@ Invalid articles fail the build with a clear message. Articles with a future "pu
 Usage: python3 tools/articles.py <out-dir>      (stdlib only)"""
 import sys, os, re, json, glob, html, shutil, struct, datetime, email.utils
 
-BASE = 'https://intelligenz-welt.de'
-PID = 'https://philipp-paulik.de/#person'
-AUTHOR_URL = BASE + '/redakteur/philipp-paulik/'
+from iw_entity import BASE, PERSON_ID as PID, AUTHOR_URL, organization
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 E = lambda s: html.escape(s or '', quote=True)
 SECTIONS = {'news': 'News', 'trends': 'Trends', 'tools': 'Tools', 'modelle': 'Modelle', 'analyse': 'Analyse', 'praxis': 'Praxis', 'ueberblick': 'Überblick'}
@@ -190,7 +188,7 @@ def words(a):
     return len(re.sub(r'<[^>]+>|[*\[\]()]', ' ', txt).split())
 
 def ld_script(obj): return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
-ORG = {'@type': 'NewsMediaOrganization', '@id': BASE + '/#org', 'name': 'Intelligenz Welt', 'url': BASE + '/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/branding/logo-512.png', 'width': 512, 'height': 512}, 'founder': {'@id': PID}, 'description': 'Unabhängiges deutschsprachiges KI-Magazin von Philipp Paulik: KI- und LLM-News, Live-Radar trendender Open-Source-Modelle und Artikel zu Agenten, Modellen und Strategie.', 'alternateName': ['Intelligenz-Welt', 'IW'], 'sameAs': [BASE + '/redakteur/philipp-paulik/', 'https://github.com/philppplik', 'https://x.com/philppplik']}
+ORG = organization()
 
 def template(out):
     t = open(os.path.join(out, 'impressum', 'index.html'), encoding='utf-8').read()

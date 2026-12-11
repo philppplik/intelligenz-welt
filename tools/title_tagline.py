@@ -12,8 +12,6 @@ def home(out):
     h = open(p, encoding='utf-8').read()
     h = h.replace('<title>' + HOME_OLD + '</title>', '<title>' + HOME_NEW + '</title>', 1)
     h = h.replace('og:title" content="' + HOME_OLD + '"', 'og:title" content="' + HOME_NEW + '"', 1)
-    h = h.replace('"@type": "NewsMediaOrganization", "name": "Intelligenz Welt"', '"@type": "NewsMediaOrganization", "@id": "https://intelligenz-welt.de/#org", "name": "Intelligenz Welt"', 1)
-    h = h.replace('"publisher": {"@type": "Organization", "name": "Intelligenz Welt"}', '"publisher": {"@id": "https://intelligenz-welt.de/#org"}', 1)
     open(p, 'w', encoding='utf-8').write(h)
 def run(out):
     home(out)
