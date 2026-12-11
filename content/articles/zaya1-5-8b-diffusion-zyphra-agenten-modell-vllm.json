@@ -1,0 +1,103 @@
+{
+  "slug": "zaya1-5-8b-diffusion-zyphra-agenten-modell-vllm",
+  "lang": "de",
+  "author": "philipp-paulik",
+  "section": "modelle",
+  "type": "news",
+  "title": "ZAYA1.5-8B-Diffusion entwirft und prüft Tokens in einem Durchlauf",
+  "dek": "Das neue Diffusions-Modell von Zyphra entwirft und prüft Token im selben Durchlauf: 8,8 Milliarden Parameter, davon 1,3 aktiv, Apache 2.0, und vLLM serviert es ab dem ersten Tag auf Nvidia- und AMD-Hardware.",
+  "published": "2026-12-11T07:30:00+01:00",
+  "modified": "2026-12-11T07:30:00+01:00",
+  "tags": [
+    "zaya",
+    "zyphra",
+    "diffusion",
+    "vllm",
+    "agenten",
+    "open-source"
+  ],
+  "key_takeaways": [
+    "Zyphra veröffentlicht ZAYA1.5-8B-Diffusion unter Apache 2.0: 8,8 Milliarden Parameter, 1,3 Milliarden aktiv, gebaut für Agenten- und Coding-Arbeit. [1]",
+    "Ein Satz Gewichte entwirft und verifiziert im selben Vorwärtsdurchlauf; Zyphra misst 1,7 bis 2,1-faches Tempo gegenüber autoregressivem Dekodieren. [1]",
+    "61,1 Prozent auf SWE-bench Verified und im Schnitt 49,5 Prozent über 16 Tests, auf Höhe von Nemotron 3.5 Lightning bei unter einem Drittel der Größe. [1]",
+    "vLLM unterstützt das Modell ab Tag 0 auf Blackwell, H200, DGX Spark und AMD Instinct; auf EnterpriseOps-Gym läuft der Benchmark 3,1-mal schneller bei gleichem Score. [2]"
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Cyan-Partikelstrom durchläuft transluzente Prüftore",
+    "caption": "ZAYA1.5-8B-Diffusion entwirft und prüft Token in einem Durchlauf. (Symbolbild)",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Zyphra hat am 10. Dezember ZAYA1.5-8B-Diffusion veröffentlicht, ein Diffusions-Sprachmodell mit 8,8 Milliarden Parametern, von denen pro Token 1,3 Milliarden aktiv sind[1]. Das Modell steht unter Apache 2.0 auf Hugging Face und wird von vLLM ab dem ersten Tag unterstützt[1][2]. Es ist für Agenten-Arbeit trainiert: Auf SWE-bench Verified kommt es laut Zyphra auf 61,1 Prozent[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie entwirft und prüft das Modell in einem Durchlauf?"
+    },
+    {
+      "t": "p",
+      "x": "Autoregressive Modelle erzeugen ein Token pro Durchlauf, Diffusionsmodelle mehrere auf einmal, verlieren dabei aber Qualität. ZAYA1.5-8B-Diffusion umgeht das mit selbst-spekulativer Dekodierung: Dieselben Gewichte entwerfen einen Block von sieben Token per maskierter Diffusion und prüfen ihn autoregressiv, alles in einem Vorwärtsdurchlauf; die Ausgabeverteilung bleibt die des autoregressiven Modells[1]. Neu ist die geteilte Entwurfsfläche: Ein Block von 16 Masken-Token liefert die Entwürfe für jede Akzeptanzlänge, ein kleiner Markov-Kopf korrigiert sie anhand des jeweils vorangegangenen Tokens[1]. Im Schnitt gehen 2,2 der sieben Entwürfe durch, jeder Durchlauf fixiert damit 3,2 Token[2]."
+    },
+    {
+      "t": "h2",
+      "x": "Was sagen die Zahlen?"
+    },
+    {
+      "t": "p",
+      "x": "Über 16 Coding-, Agenten- und Reasoning-Tests mittelt Zyphra 49,5 Prozent und liegt damit auf Höhe von Nemotron 3.5 Lightning bei unter einem Drittel der Parameter; auf WorkBuddy Coding meldet der Anbieter 54,6 Prozent, auf WorkBuddy Office 60,4 Prozent[1]. Auf einer einzelnen NVIDIA B200 dekodiert das Modell rund 1.200 Token pro Sekunde bei einer Anfrage und über 25.000 Token pro Sekunde bei 128 gleichzeitigen Anfragen; von 1 bis 64 Anfragen ist die Diffusionsdekodierung 1,7 bis 2,1-mal schneller als autoregressives Dekodieren mit denselben Gewichten[1]. Trainiert wurde vollständig auf offenen und selbst erzeugten synthetischen Daten, ohne Aufgaben von Datenanbietern[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was bringt vLLM ab Tag 0?"
+    },
+    {
+      "t": "p",
+      "x": "vLLM serviert das Modell auf NVIDIA Blackwell (GB200, GB300, B200, B300), H200, DGX Spark sowie AMD Instinct MI355X und MI350X, aktiviert wird das Verfahren über einen einzigen Schalter in der spekulativen Konfiguration[2]. Auf EnterpriseOps-Gym, 649 mehrstufigen Unternehmensaufgaben mit Werkzeugaufrufen, beendet vLLM den Benchmark mit Single-Forward-Dekodierung 3,1-mal schneller als autoregressiv auf denselben GB200-GPUs, bei gleichem Score[2]. Auf einem GB300 liefert der Server den Anbieterangaben zufolge den 2,2-fachen Durchsatz bei einer Anfrage und den 1,7-fachen bei 128, bei gleicher Ausgabeverteilung wie beim autoregressiven Verfahren[2]."
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "Sowohl die Modellwerte von Zyphra als auch die Tempomessungen von vLLM sind Angaben der beteiligten Anbieter. Ein technischer Bericht mit Trainings- und Inferenzdetails ist angekündigt, liegt aber noch nicht vor[1]."
+    },
+    {
+      "t": "p",
+      "x": "Agenten-Arbeit spielt dem Verfahren in die Karten, weil Agenten sich wiederholen: Zyphra misst in fünf offenen Modellen über acht Agenten-Suiten, dass 17 bis 65 Prozent der erzeugten Token in Blöcken von mindestens acht Token liegen, die in der Sitzung schon einmal vorkamen[1]. Wer heute kleine Modelle als Subagenten unter einem großen Modell einsetzt, bekommt mit ZAYA1.5-8B-Diffusion eine offene Option, die genau auf dieses Muster optimiert ist."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ZAYA1.5-8B-Diffusion: Fast Agentic Diffusion",
+      "publisher": "Zyphra",
+      "url": "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+      "accessed": "2026-12-11"
+    },
+    {
+      "title": "ZAYA1.5-8B-Diffusion on vLLM: Drafting and Verifying in One Forward Pass",
+      "publisher": "vLLM Blog",
+      "url": "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion",
+      "accessed": "2026-12-11"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ZAYA1.5-8B-Diffusion?",
+      "a": "Ein selbst-spekulatives Diffusions-Sprachmodell von Zyphra mit 8,8 Milliarden Parametern (1,3 Milliarden aktiv), das Token-Blöcke entwirft und im selben Durchlauf verifiziert. [1]"
+    },
+    {
+      "q": "Unter welcher Lizenz steht ZAYA1.5-8B-Diffusion?",
+      "a": "Apache 2.0, die Gewichte liegen auf Hugging Face, ein technischer Bericht ist angekündigt. [1]"
+    },
+    {
+      "q": "Wie starte ich das Modell mit vLLM?",
+      "a": "Mit dem Docker-Image vllm/vllm-openai:zaya und der spekulativen Konfiguration single_forward; Images existieren für NVIDIA und AMD. [2]"
+    }
+  ],
+  "related": [
+    "clover-35b-a3b-diffusion-code-agenten",
+    "basil-1b-diffusionsmodell-reasoning-22-fach-weniger-daten",
+    "block-boundary-curse-reversal-curse-bei-diffusions-llms"
+  ]
+}
