@@ -543,7 +543,7 @@ def main():
     sections = sorted({a['section'] for a in arts})
     if arts:
         os.makedirs(os.path.join(out, 'artikel'), exist_ok=True)
-        open(os.path.join(out, 'artikel', 'index.html'), 'w', encoding='utf-8').write(list_page('Artikel: KI-Einordnung von Philipp Paulik | Intelligenz Welt', 'Redaktionelle KI-Artikel von Philipp Paulik: Modelle, Tools, Trends und Praxis. Mit Quellen, kurz und einordnend.', BASE + '/artikel/', 'Artikel', '', arts, head, foot))
+        open(os.path.join(out, 'artikel', 'index.html'), 'w', encoding='utf-8').write(list_page('Artikel: KI-Einordnung von Philipp Paulik | Intelligenz Welt', 'News, Modelle, Tools und Köpfe der KI-Szene mit Quellen und Einordnung: die redaktionellen Artikel von Intelligenz Welt, geprüft von Philipp Paulik.', BASE + '/artikel/', 'Artikel', '', arts, head, foot))
         for k in sections:
             d = os.path.join(out, 'thema', k); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(list_page('%s | Intelligenz Welt' % SECTIONS[k], 'KI-Artikel zum Thema %s auf Intelligenz Welt.' % SECTIONS[k], '%s/thema/%s/' % (BASE, k), SECTIONS[k], 'Artikel zum Thema %s.' % SECTIONS[k], [a for a in arts if a['section'] == k], head, foot))
