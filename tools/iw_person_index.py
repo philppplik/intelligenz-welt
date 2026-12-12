@@ -22,8 +22,8 @@ body = [{'t': 'p', 'x': '**Kurz gesagt:** Hier sind alle %d Personen-Porträts v
         {'t': 'h2', 'x': 'Transparenz und Einordnung'},
         {'t': 'p', 'x': 'Die Porträts fassen öffentlich belegte Angaben zusammen und enthalten keine erfundenen Zitate. Die Liste wächst. Fehlt jemand oder stimmt etwas nicht, schreibt uns über die Seite Korrekturen.'}]
 art = {'slug': 'ki-personen-alle-portraets', 'lang': 'de', 'section': 'analyse', 'type': 'explainer',
-       'title': 'KI-Köpfe von A bis Z: Alle %d Porträts im Überblick' % n,
-       'dek': 'Alle %d Personen-Porträts von Intelligenz Welt in einer Liste: KI-Forschende, Gründer, Ethik-Stimmen und Creator mit Links zu jedem Porträt.' % n,
+       'title': 'KI-Experten und Creator: %d Porträts' % n,
+       'dek': '%d Porträts aus Deutschland und der Welt: KI-Forschende, Gründerinnen und Gründer sowie Creator, die KI erklären. Mit Quellen und Links zu allen Profilen.' % n,
        'published': '2026-12-10T09:15:00+01:00', 'modified': '2026-12-10T09:15:00+01:00', 'author': 'philipp-paulik',
        'tags': ['KI-Porträts', 'KI-Personen', 'Übersicht', 'KI-Forschung', 'Creator'],
        'key_takeaways': ['%d Porträts mit Quellen, jedes einzeln verlinkt.' % n, 'Von Forschenden über Gründer bis zu Creatorn.', 'Titelbilder sind KI-generierte Symbolgrafiken.'],
