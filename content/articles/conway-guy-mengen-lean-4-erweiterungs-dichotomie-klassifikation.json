@@ -1,0 +1,127 @@
+{
+ "slug": "conway-guy-mengen-lean-4-erweiterungs-dichotomie-klassifikation",
+ "lang": "de",
+ "section": "analyse",
+ "type": "analysis",
+ "rubric_id": 8,
+ "title": "Conway-Guy-Mengen: Lean 4 bestätigt Erweiterungs-Dichotomie",
+ "meta": "Lean 4.19.0 verifiziert eine Zwei-Element-Dichotomie für Conway-Guy-Mengen und klassifiziert für n = 11 alle Nachbarn: Minimum 718, genau 15 Mengen.",
+ "dek": "Ein Preprint formalisiert die lokalen Starrheitseigenschaften der Conway-Guy-Mengen vollständig in Lean 4: eine für alle n geltende Dichotomie bei Zwei-Element-Erweiterungen und eine erschöpfende, kernel-geprüfte Klassifikation für n = 11 mit Minimum 718 und genau 15 Ausnahmemengen.",
+ "short_answer": "Ein Preprint von Le Shen formalisiert in Lean 4.19.0 eine für alle n ab 5 geltende Dichotomie für Zwei-Element-Erweiterungen der Conway-Guy-Mengen und klassifiziert für n = 11 alle summenfreien Mengen in der Nachbarschaft: lokales Minimum 718, genau 15 Mengen. Alle Hauptresultate sind kernel-verifiziert; die globalen Schranken für f(11) bleiben offen.",
+ "published": "2026-12-12T07:30:00+01:00",
+ "modified": "2026-12-12T07:30:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "lean-4",
+  "formale-verifikation",
+  "kombinatorik",
+  "erdoes-problem",
+  "mathe-x-ki"
+ ],
+ "key_takeaways": [
+  "Le Shen (Shanghai Maritime University) hat eine für alle n ab 5 geltende Dichotomie für Zwei-Element-Erweiterungen der Conway-Guy-Mengen in Lean 4.19.0 formalisiert, ohne einen einzigen Aufzählungsschritt.",
+  "Für n = 11 klassifiziert die Arbeit alle summenfreien Mengen, die mindestens neun Elemente mit der Conway-Guy-Menge S_11 teilen und höchstens 718 erreichen: Es ist entweder S_11 oder eine von genau 15 expliziten Mengen mit Maximum 718.",
+  "Alle Hauptresultate sind vom Lean-4.19.0-Kernel mit Standardaxiomen verifiziert, ohne sorry, admit oder native_decide; das zugehörige Repository enthält eine CI-Prüfkette.",
+  "Die Rechnung für drei Ersetzungen (165 achtelementige Kerne) ist nur doppelt unabhängig verifiziert, nicht in Lean formalisiert.",
+  "An den globalen Schranken für das Erdős-Problem ändert sich nichts: f(11) liegt weiterhin zwischen 526 und 594."
+ ],
+ "hero": {
+  "alt": "Abstrakte Illustration in Tiefblau und Eisblau: zwei Reihen leuchtender Punkte, die sich an einer scharfen Kante gabeln, darunter feine Intervallbänder, ruhig und schematisch ohne lesbare Zeichen",
+  "caption": "Symbolbild: Verbotene Intervalle und eine scharfe Dichotomie.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Das erste Problem von Paul Erdős zu summenfreien Mengen ist asymptotisch gelöst, doch die exakten endlichen Werte bleiben offen. Ein am 10. Dezember 2026 auf arXiv erschienener Preprint von Le Shen von der Shanghai Maritime University rückt die lokale Struktur der bekanntesten Kandidatenmengen jetzt mit maschineller Prüfung ins Licht: eine für alle n ab 5 geltende Zwei-Element-Dichotomie für die oberen Endstücke der Conway-Guy-Mengen und eine vollständige Klassifikation für n = 11 [1]. Alle Hauptresultate sind nach Autorenangabe vom Lean-4.19.0-Kernel mit Standardaxiomen verifiziert, ohne sorry, admit oder native_decide [1]. Das begleitende Repository steht unter Apache-2.0-Lizenz und bringt eine CI-Prüfkette mit [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Summenfreie Mengen und das erste Erdős-Problem"
+  },
+  {
+   "t": "p",
+   "x": "Eine endliche Menge positiver ganzer Zahlen heißt summenfrei, wenn alle ihre Teilsummen paarweise verschieden sind; f(n) bezeichnet das kleinstmögliche maximale Element einer solchen n-elementigen Menge [1]. Die von Conway und Guy definierte Folge liefert für jedes n eine Kandidatenmenge S_n, für n = 11 die Menge {285, 433, 510, 550, 570, 581, 587, 590, 592, 593, 594} mit Maximum 594 [1]. Die besten bekannten unteren Schranken stammen von Dubroff, Fox und Xu sowie in geschärfter Form von Costa und Della Fiore und liefern für n = 11 den Wert 526; der exakte Wert von f(11) liegt damit weiterhin offen zwischen 526 und 594 [1]. Lunnon hatte 1988 die Teilsummenstruktur der Folge analysiert, Bohman bewies später, dass jede Conway-Guy-Menge summenfrei ist, und fand ab n = 12 bessere Familien [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Eine Dichotomie für alle n, bewiesen ohne Enumeration"
+  },
+  {
+   "t": "p",
+   "x": "Das erste Hauptergebnis formalisiert die vorzeichenbehafteten Intervallschranken von Lunnon (Theorem 3.9) eigenständig in Lean 4: Zwei zusammenhängende verbotene Bänder im Differenzenspektrum des oberen Endstücks, also der Menge ohne ihre zwei kleinsten Elemente, gelten für alle n ab 5 [1]. Aus diesen Bändern folgt eine scharfe Dichotomie für jede summenfreie Erweiterung um zwei neue Elemente: Abseits bestimmter Übergangsstellen ist das Conway-Guy-Paar die einzige Möglichkeit, und an jeder Übergangsstelle existiert genau eine Alternative, ein gleich hohes Zwillingspaar, das sich über ein universelles Swap-Lemma aus {2d,3d} wird {d,2d} ergibt und die bekannten Zwillinge bei n = 5 und n = 8 vereinheitlicht [1]. Der Beweis arbeitet nach Angaben des Repositories rein induktiv und arithmetisch, ganz ohne Aufzählung von Einzelfällen [2]."
+  },
+  {
+   "t": "h2",
+   "x": "n = 11: 55 Kerne, ein Minimum, 15 Ausnahmen"
+  },
+  {
+   "t": "p",
+   "x": "Für n = 11 geht die Arbeit von der Strukturaussage zur erschöpfenden Klassifikation über: Über alle 55 neunelementigen Kernmengen hinweg zeigt sie, dass jede summenfreie elfelementige Menge, die mindestens neun Elemente mit S_11 teilt und deren Maximum 718 nicht übersteigt, entweder S_11 selbst oder eine von genau 15 explizit angegebenen Mengen mit Maximum 718 ist [1]. Die Zahl 718 ist dabei die Summe der zwei kleinsten Elemente von S_11 [1]."
+  },
+  {
+   "t": "quote",
+   "x": "For the 11-element Conway-Guy set, among different sum-distinct sets obtained by replacing at most two elements, the least possible maximum is 718, attained by exactly 15 sets. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was der Kernel prüft und was nicht"
+  },
+  {
+   "t": "p",
+   "x": "Die Verifikationsqualität ist ungewöhnlich streng: Alle Lean-Theoreme seien direkt vom Kernel der Version 4.19.0 geprüft, ohne sorry, ohne admit, ohne native_decide, ohne eigene Axiome und ohne externe Orakel, heißt es im Repository [2]. Eine wichtige Grenze benennt der Preprint aber selbst: Die Diagnose, dass auch bei drei erlaubten Ersetzungen, also über alle 165 achtelementigen Kerne, keine Fremdmenge unter 718 existiert, beruht auf einer doppelt unabhängig verifizierten Rechnung und ist nicht in Lean formalisiert [1]. Verbessern ließe sich die Conway-Guy-Schranke 594 demnach frühestens mit vier Ersetzungen [2]."
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Es handelt sich um einen Preprint ohne Peer Review eines einzelnen Autors; das Repository wurde am 10. Dezember 2026 angelegt und hat bislang keine sichtbare Community-Beteiligung. Die Ergebnisse sind lokal: Sie klassifizieren die Nachbarschaft von S_11, verändern aber die globalen Schranken für f(11) nicht. Die Stärke der Arbeit liegt im Verifikationsstandard, alle Haupttheoreme sind kernel-geprüft und per CI reproduzierbar [1][2]."
+  },
+  {
+   "t": "h2",
+   "x": "Warum das über den Einzelfall hinaus zählt"
+  },
+  {
+   "t": "p",
+   "x": "Die Arbeit zeigt ein Muster, das über die Conway-Guy-Frage hinausweist: Kombinatorische Sätze lassen sich so zerlegen, dass ein induktiver Kern vollständig im Beweisassistenten landet, während die verbleibende endliche Suche sauber als nicht formalisierte Rechnung markiert wird [1][2]. Für die offene Frage nach f(11) bleibt die Lücke zwischen 526 und 594 bestehen; die neue Klassifikation sagt aber präzise, wo in der Nachbarschaft der bekannten Menge keine Verbesserung zu holen ist [1]."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Two-Element Extension Dichotomy for Conway-Guy Tails and a Machine-Checked Classification for n = 11",
+   "publisher": "arXiv (Preprint), Le Shen, Shanghai Maritime University",
+   "url": "https://arxiv.org/abs/2612.17291",
+   "accessed": "2026-12-12"
+  },
+  {
+   "title": "conway-guy-rigidity: Machine-checked Lean 4 proofs (Repository)",
+   "publisher": "GitHub",
+   "url": "https://github.com/s17765152890-gif/conway-guy-rigidity",
+   "accessed": "2026-12-12"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist eine summenfreie Menge?",
+   "a": "Eine endliche Menge positiver ganzer Zahlen, bei der alle Teilsummen paarweise verschieden sind. Gesucht sind solche Mengen mit möglichst kleinem größtem Element."
+  },
+  {
+   "q": "Ist f(11) jetzt bestimmt?",
+   "a": "Nein. Die Arbeit klassifiziert nur die lokale Nachbarschaft der Conway-Guy-Menge S_11; die globalen Schranken 526 bis 594 bleiben unverändert."
+  }
+ ],
+ "related": [
+  "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+  "navier-stokes-lean-4-nichteindeutigkeit-formalisiert",
+  "claude-grh-beweis-lean-alpoege-riemann"
+ ],
+ "internal_link_proposals": [
+  "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+  "navier-stokes-lean-4-nichteindeutigkeit-formalisiert",
+  "claude-grh-beweis-lean-alpoege-riemann"
+ ],
+ "backlink_proposals": [
+  "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+  "navier-stokes-lean-4-nichteindeutigkeit-formalisiert"
+ ]
+}
