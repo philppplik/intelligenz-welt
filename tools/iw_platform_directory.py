@@ -3,6 +3,7 @@ import hashlib
 import html
 import json
 import re
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -67,6 +68,21 @@ def valid_url(value):
     return p.scheme=='https' and p.hostname and not p.username and not p.password
 
 
+def checked_date(row):
+    if 'checked' not in row:
+        return DATE
+    value = row['checked']
+    if not isinstance(value, str) or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', value):
+        raise ValueError(f'Invalid checked date: {row["slug"]}')
+    return date.fromisoformat(value).isoformat()
+
+
+def format_date(value):
+    d = date.fromisoformat(value)
+    months = ('Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember')
+    return f'{d.day}. {months[d.month-1]} {d.year}'
+
+
 def load():
     groups={}
     for key,group in GROUPS.items():
@@ -86,6 +102,7 @@ def load():
                         raise ValueError(f'Missing text in {s}:{k}')
                 if not valid_url(row['official']) or len(row['sources'])<2 or any(not label or not valid_url(url) for label,url in row['sources']):
                     raise ValueError(f'Invalid sources: {s}')
+                checked_date(row)
                 row['category']=cat
                 rows.append(row)
         groups[key]=rows
@@ -155,6 +172,7 @@ def emit(page,out,base):
                 raise ValueError(f'Directory figure checksum mismatch: {slug}')
             (figure_dir/filename).write_bytes(blob)
     pages=[]
+    lastmod={}
     for key,rows in groups.items():
         if not rows: continue
         meta=GROUPS[key]; index='/'+key+'/'; name=meta['name']
@@ -179,12 +197,13 @@ def emit(page,out,base):
               '<div class="iwd-filter" hidden><label for="iw-directory-query">Porträts filtern</label>'
               '<input type="search" id="iw-directory-query" placeholder="Name oder Einsatzgebiet"><p role="status"></p></div>'
               +''.join(groups_html)+'</main>'+f'<script src="/assets/{js_name}" defer></script>')
+        lastmod[base+index]=max(checked_date(r) for r in rows)
         write(index,name,meta['description'],lead,safe_graph([
               {'@type':'CollectionPage','@id':base+index+'#collection','name':name,'description':meta['description'],
                'url':base+index,'inLanguage':'de','mainEntity':{'@type':'ItemList','numberOfItems':len(items),'itemListElement':items}},
         ]))
         for row in rows:
-            p=item_path(key,row); title=row['name']; cat=row['category']; table=meta['sections'][cat]
+            p=item_path(key,row); checked=checked_date(row); lastmod[base+p]=checked; title=row['name']; cat=row['category']; table=meta['sections'][cat]
             refs=''.join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label,url in row['sources'])
             siblings=[r for r in rows if r['category']==cat and r['slug']!=row['slug']]
             related=''.join(f'<li><a href="{item_path(key,r)}">{esc(r["name"])}</a></li>' for r in siblings[:4])
@@ -209,7 +228,7 @@ def emit(page,out,base):
             workbook, workbook_sd=workbook_card(row['slug'],key)
             body=(f'<main class="w iwd"><article class="art iwd-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="{index}">{esc(name)}</a></nav>'
                   +marker(row,imgs)+f'<p class="iwd-meta">{note}</p><h1>{esc(title)}</h1><p class="iwd-intro">{esc(row["summary"])}</p>'
-                  f'<p class="iwd-meta"><a href="{index}#{cat}">{esc(table)}</a> · Stand <time datetime="{DATE}">7. Dezember 2026</time></p>'
+                  f'<p class="iwd-meta"><a href="{index}#{cat}">{esc(table)}</a> · Stand <time datetime="{checked}">{format_date(checked)}</time></p>'
                   +details+figure+workbook+f'<p><a href="{esc(row["official"])}">Offizielle Website von {esc(title)}</a></p>'
                   f'<section><h2>Quellen</h2><ul>{refs}</ul></section>'
                   +(f'<nav aria-label="Verwandte Porträts"><h2>Weitere Porträts</h2><ul>{related}</ul></nav>' if related else '')
@@ -220,7 +239,7 @@ def emit(page,out,base):
             graph=safe_graph([
               {'@type':'Article','@id':canonical+'#article','headline':title,'description':row['summary'],
                'url':canonical,'mainEntityOfPage':{'@type':'WebPage','@id':canonical},'inLanguage':'de',
-               'datePublished':DATE,'dateModified':DATE,'author':publish,'publisher':publish,
+               'datePublished':checked,'dateModified':checked,'author':publish,'publisher':publish,
                'about':{'@id':entity},'citation':[url for _,url in row['sources']],
                'isPartOf':{'@id':base+index+'#collection'}},
               {'@type':'Thing','@id':entity,'name':title,'url':row['official']},
@@ -235,7 +254,7 @@ def emit(page,out,base):
         if sitemap.exists():
             s=sitemap.read_text(encoding='utf-8')
             pending=[u for u in pages if f'<loc>{u}</loc>' not in s]
-            s=s.replace('</urlset>',''.join(f'<url><loc>{u}</loc><lastmod>{DATE}</lastmod></url>' for u in pending)+'</urlset>',1)
+            s=s.replace('</urlset>',''.join(f'<url><loc>{u}</loc><lastmod>{lastmod[u]}</lastmod></url>' for u in pending)+'</urlset>',1)
             sitemap.write_text(s,encoding='utf-8')
         inventory=out/'llms.txt'
         if inventory.is_file():
