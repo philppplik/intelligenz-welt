@@ -1,0 +1,3 @@
+# Local model memory estimator
+
+`/werkzeuge/lokale-ki-rechner/` is an offline-in-browser planning aid, not a hardware compatibility database. It converts the published decimal package GB to GiB and adds broad heuristic allowances for runtime and context. It assumes single-request textual inference and a single memory pool. Estimation bands are not architecture-specific KV calculations or measured memory. Update package tags, sizes and source links together in `tools/local_fit/fit.js` and `tools/iw_local_fit.py`. Run `node tests/test_local_fit.cjs`. No telemetry, autofill, browser storage, downloading or inference is added by this calculator.
