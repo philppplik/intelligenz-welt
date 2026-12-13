@@ -33,6 +33,7 @@ CSS='''
 @media(max-width:800px){.lead{grid-template-columns:1fr;gap:18px;margin-top:16px}.lead-main h2{font-size:26px}.lead-main p{font-size:16px}.tgrid{grid-template-columns:1fr;gap:20px}.lead-side a{grid-template-columns:96px minmax(0,1fr)}.lead-side img{width:96px;height:64px}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
 a{color:inherit;text-decoration:none}a:hover{color:var(--ac)}
+.radar-portrait-link,.vz .bn a.radar-portrait-link{color:var(--ac);text-decoration:underline;text-underline-offset:.15em}
 .w{max-width:1180px;margin:0 auto;padding:0 20px}
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);z-index:9}
 .nav{display:flex;align-items:center;gap:28px;height:60px}.logo{white-space:nowrap;flex:none;font-weight:800;font-size:19px;letter-spacing:-.02em;display:inline-flex;align-items:center;gap:9px}.logo img{display:block;width:30px;height:30px}.logo b{color:var(--ac)}
@@ -114,8 +115,17 @@ def newsli(items,n,archive=False):
 def artcards(l):
     return '<div class="cards">'+''.join('<a class="card" href="/artikel/%s/"><span class="tag">%s</span><h3>%s</h3><p>%s…</p><div class="meta">%s · %d Min. Lesezeit</div></a>'%(a['slug'],a['cat'],esc(a['title']),esc(a['lead'][:150]),datetime.datetime.fromisoformat(a['date']).strftime('%d.%m.%Y'),max(3,sum(len(x) for _,x in a['body'])//900)) for a in l)+'</div>'
 mx=max([m['likes'] for m in models] or [1])
-def mtable(n):
-    return '<div class="tw"><table><tr><th>#</th><th>Modell</th><th>Aufgabe</th><th>Likes</th><th>Downloads</th></tr>'+''.join('<tr><td>%d</td><td><a href="%s" target="_blank" rel="noopener"><b>%s</b></a></td><td>%s</td><td>%s<div class="bar"><i style="width:%d%%"></i></div></td><td>%s</td></tr>'%(i+1,m['url'],esc(m['id']),esc(m['tag'] or '–'),f"{m['likes']:,}".replace(',','.'),m['likes']*100//mx,f"{m['dl']:,}".replace(',','.')) for i,m in enumerate(models[:n]))+'</table></div>'
+from portrait_data import load_portraits
+from radar_portraits import model_label, portrait_links
+radar_links = portrait_links(load_portraits())
+
+
+def mtable(n, portraits=None):
+    def label(m):
+        if portraits is not None:
+            return model_label(m['id'], m['id'], portraits)
+        return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(m['url']), esc(m['id']))
+    return '<div class="tw"><table><tr><th>#</th><th>Modell</th><th>Aufgabe</th><th>Likes</th><th>Downloads</th></tr>'+''.join('<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s<div class="bar"><i style="width:%d%%"></i></div></td><td>%s</td></tr>'%(i+1,label(m),esc(m['tag'] or '–'),f"{m['likes']:,}".replace(',','.'),m['likes']*100//mx,f"{m['dl']:,}".replace(',','.')) for i,m in enumerate(models[:n]))+'</table></div>'
 upd='<span class="upd"><span class="dot"></span>Aktualisiert %s · automatisch aus %d Quellen</span>'%(NOW.strftime('%d.%m.%Y %H:%M'),len({i['src'] for i in ai}))
 def home_table():
     parts=mtable(16).split('<tr><td>')
@@ -130,7 +140,7 @@ home='''<div class="w"><div class="hero"><h1>Was in der KI-Welt gerade wirklich 
 from iw_entity import homepage_schema, organization
 urls.append(page('/','Intelligenz Welt: KI-News, Modell-Radar und Artikel','Intelligenz Welt (intelligenz-welt.de), deutschsprachiges KI-Magazin: KI- und LLM-News, Modell-Radar und Artikel zu Agenten, Modellen und Strategie.',home,homepage_schema('philipp.l.paulik@gmail.com')))
 urls.append(page('/news/','KI-News: Das Archiv | Intelligenz Welt','Aktuelle Nachrichten zu KI, LLMs und Agenten aus The Decoder, The Verge, TechCrunch, Hugging Face, Hacker News und heise. Automatisch aktualisiert.','<div class="w"><div class="hero"><h1>KI-News</h1><p>%s</p></div>%s%s</div>'%(upd,RV.web_news(ai,models,NOW),newsli(ai,300,archive=True)),act='/news/'))
-urls.append(page('/modelle/','Modell-Radar: Trending LLMs | Intelligenz Welt','Die aktuell meistbeachteten Modelle auf Hugging Face, täglich aktualisiert: Likes, Downloads und Aufgabenbereich.','<div class="w"><div class="hero"><h1>Modell-Radar</h1><p>Die 20 am stärksten trendenden Modelle auf Hugging Face. Daten live aus der öffentlichen Hugging-Face-API, täglich neu gebaut.</p></div>%s%s</div>'%(RV.web_models(ai,models,NOW),mtable(20)),act='/modelle/'))
+urls.append(page('/modelle/','Modell-Radar: Trending LLMs | Intelligenz Welt','Die aktuell meistbeachteten Modelle auf Hugging Face, täglich aktualisiert: Likes, Downloads und Aufgabenbereich.','<div class="w"><div class="hero"><h1>Modell-Radar</h1><p>Die 20 am stärksten trendenden Modelle auf Hugging Face.</p></div>%s<p>Verlinkte Namen öffnen das passende Porträt. Modelle ohne eigenes Porträt bleiben ohne Link. <a class="radar-portrait-link" href="/ki-modelle/">Alle Modellporträts ansehen</a>.</p>%s</div>'%(RV.web_models(ai,models,NOW,radar_links),mtable(20,radar_links)),act='/modelle/'))
 SUCHE_BODY = '''<div class="w"><div class="hero"><h1>Suche</h1><p>Eigene Artikel durchsuchen, dazu die Schlagzeilen des KI-Pulse. Die Suche l\u00e4uft lokal in deinem Browser, ohne Tracking.</p></div>
 <form class="sform" role="search" action="/suche/" method="get"><label class="sr" for="sq">Suchbegriff</label><input id="sq" name="q" type="search" placeholder="z. B. Claude, Agenten, Open Source \u2026" autocomplete="off"><button class="btn" type="submit">Suchen</button></form>
 <p id="sstatus" class="sstatus" role="status"></p><ul id="sresults" class="sresults"></ul>
