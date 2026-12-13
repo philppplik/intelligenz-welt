@@ -1,0 +1,121 @@
+{
+  "slug": "erdos-matching-vermutung-k-3-faelle-lean-4-beweis",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "Erdős-Matching-Vermutung: Drei neue Fälle in Lean 4 bewiesen",
+  "meta": "Ein Preprint beweist die Erdős-Matching-Vermutung für k = 3 und r = 4, 5, 6, vollständig formalisiert in Lean 4, mit exakten LP-Zertifikaten im Kernel.",
+  "dek": "Daniel-Antoniu Bence-Muk beweist die Vermutung von 1965 für Hypergraphen ohne drei paarweise disjunkte Kanten in den Uniformitäten 4, 5 und 6. Neue Paar-Ungleichungen machen die LP-Relaxierung exakt scharf, der gesamte Beweis ist in Lean 4 formalisiert.",
+  "short_answer": "Ein Preprint beweist die Erdős-Matching-Vermutung für Familien ohne drei paarweise disjunkte Kanten in den Uniformitäten 4, 5 und 6. Laut Autor ist dies in den bisher offenen Zwischenbereichen für r = 5 und 6 der erste unbedingte Beweis und für r = 4 der erste formal geprüfte; der gesamte Beweis ist in Lean 4 formalisiert.",
+  "published": "2026-12-13T07:30:00+01:00",
+  "modified": "2026-12-13T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "erdoes-matching",
+    "lean-4",
+    "kombinatorik",
+    "beweisverifikation",
+    "mathe-x-ki"
+  ],
+  "key_takeaways": [
+    "Die Erdős-Matching-Vermutung von 1965 bestimmt die maximale Kantenzahl r-uniformer Hypergraphen ohne k paarweise disjunkte Kanten; bewiesen wird jetzt k = 3 für r = 4, 5, 6 und alle n ab 3r-1.",
+    "Für r = 5 und r = 6 sind dies die ersten unbedingten Beweise der offenen Zwischenbereiche, für r = 4 der erste formal verifizierte Beweis.",
+    "Der Beweis kombiniert Shifting und eine Link-Rekursion mit fünf exakten LP-Zertifikaten; neue Paar-Ungleichungen machen die Relaxierung in allen Basisfällen exakt scharf, ohne sie liegt der Fall (5,16) um mehr als 138 daneben.",
+    "Der gesamte Beweis ist in Lean 4 mit Mathlib formalisiert, jedes Zertifikat wird im Kernel ausgewertet, nur die drei Standardaxiome treten auf; ein unabhängiges Python-Programm prüft alle Ungleichungen nach.",
+    "Der Autor legt den KI-Einsatz offen: Gemini 4 und Claude Opus 5.5 schrieben unter seiner Anleitung LP-Code, Checker und die Lean-Formalisierung; Zertifikate für r = 7 sind gefunden, aber bewusst nicht Teil der Hauptresultate, weil sie nicht formalisiert sind."
+  ],
+  "hero": {
+    "alt": "Drei räumlich getrennte Gruppen aus hellblauen Punkten und Linien auf einem dunkelblauen Gitter.",
+    "caption": "KI-generiertes Symbolbild für drei disjunkte Kanten.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Erdős-Matching-Vermutung gehört zu den bekanntesten offenen Problemen der Extremalkombinatorik: Aufgestellt 1965, bestimmt sie die maximale Kantenzahl eines r-uniformen Hypergraphen auf n Ecken, der keine k paarweise disjunkten Kanten enthält, als Maximum zweier natürlicher Konstruktionen, einer Clique und eines Sterns [1]. Ein am 10. Dezember 2026 eingereichter Preprint von Daniel-Antoniu Bence-Muk beweist den Fall k = 3, also Familien ohne drei paarweise disjunkte Kanten, jetzt für die Uniformitäten r = 4, 5 und 6 und alle n ab 3r-1, vollständig formalisiert in Lean 4 [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Zwischen Kleitman und Frankl"
+    },
+    {
+      "t": "p",
+      "x": "Der Fall k = 2 ist der Satz von Erdős-Ko-Rado, der Graphfall r = 2 stammt von Erdős und Gallai; Kleitman erledigte den Randfall n = rk, Frankl bewies die Vermutung für große n ab einer expliziten Schranke, und für r = 3 ist sie vollständig gelöst [1]. Offen blieben für k = 3 die Zwischenbereiche: n = 13 bis 17 für r = 4, n = 16 bis 22 für r = 5 und n = 19 bis 27 für r = 6; in allen drei Bereichen ist der Stern die größere Konstruktion, weshalb Resultate, die die Clique als optimal ausweisen, nicht greifen [1]. Nach Angaben des Autors sind die Beweise für r = 5 und r = 6 die ersten unbedingten überhaupt, für r = 4 der erste formal verifizierte; ein früherer KI-gestützter Vorabdruck zum Fall r = 4 ist weder referiert noch formal verifiziert, und ein Beweisversuch der vollen Vermutung wurde von dessen Autor zurückgezogen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Rekursion plus fünf Zertifikate"
+    },
+    {
+      "t": "p",
+      "x": "Der Beweis arbeitet mit drei Zutaten: Shifting erlaubt es, nur links-geshiftete Familien zu betrachten; eine Link-Rekursion führt die Abschätzung über die Pascal-Regel auf fünf endliche Basisfälle zurück; jeder Basisfall ist ein 0/1-Problem, das durch ein explizites duales Zertifikat einer linearen Relaxierung gebunden wird [1]. Die Basisfälle sind (r,n) = (2,7), (3,10), (4,13), (5,16) und (6,19); die größten Zertifikate haben höchstens 17.615 gewichtete Ungleichungen und werden in exakter Ganzzahlarithmetik geprüft [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Die neue Zutat: Paar-Ungleichungen"
+    },
+    {
+      "t": "p",
+      "x": "Entscheidend ist eine neue Familie gültiger Ungleichungen für geshiftete Familien, die der Autor Paar-Ungleichungen nennt [1]. Ohne sie ist die Relaxierung zu schwach: Für den Fall (5,16) liefert die naheliegende Formulierung den Wert 2912, mit der Schwellen-Ungleichung immerhin noch 2504,67, während das Ziel bei 2366 liegt, erst mit den Paar-Ungleichungen wird die Relaxierung exakt scharf [1]. Die Vermutung besagt in diesen Bereichen, dass der Stern optimal ist; die bewiesenen Werte beginnen bei 385 für f(13;4,3) und reichen bis 118.910 für f(27;6,3) [1]."
+    },
+    {
+      "t": "quote",
+      "x": "With them, the LP relaxation of each base case is exactly tight; without them, the relaxation for (5,16) is off by more than 138. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Verifikation: Kernel, kein Vertrauensvorschuss"
+    },
+    {
+      "t": "p",
+      "x": "Der gesamte Beweis einschließlich der Rekursion ist in Lean 4 mit Mathlib formalisiert; jedes Zertifikat wird im Kernel ausgewertet, und für jeden Hauptsatz meldet die Axiom-Abfrage nur die drei Standardaxiome propext, Classical.choice und Quot.sound [1]. Die Datei für r bis 5 prüft in etwa zwei Minuten auf einem Laptop, die Entwicklung für r = 6 in etwa 40 Minuten; die großen r=6-Zertifikate werden dazu in Blöcken von höchstens 4.000 Zeilen einzeln kernel-geprüft und von einem einmal bewiesenen Kombinationssatz zusammengesetzt [1]. Unabhängig davon prüft ein kurzes Python-Programm ohne Löser jede Ungleichung aller zehn Zertifikate und die Arithmetik der Rekursion in exakten Ganzzahlen nach [1]. Zertifikate, Prüfskripte und ein eigenständiges Lean-Projekt sind laut Preprint in den Begleitdateien enthalten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Offengelegter KI-Einsatz und die Grenzen bei r = 7"
+    },
+    {
+      "t": "p",
+      "x": "Der Preprint dokumentiert ungewöhnlich genau, welche Arbeit KI-Systeme übernahmen: Gemini 4 Carbon und Gemini 4 Hydrogen von Google sowie Claude Opus 5.5 von Anthropic schrieben unter Anleitung des Autors den LP- und Separierungscode, die exakten Zertifikatsprüfer, die duale Berechnung großer Zertifikate, Beweisentwürfe für einzelne Lemmata und die Lean-4-Formalisierung; die Beweisarchitektur, also Reduktion per Shifting und Link-Rekursion, die LP-Formulierung und die Paar-Ungleichung, stammen nach eigener Angabe vom Autor, der alle Beweise von Hand geprüft hat und die Verantwortung trägt [1]. Für r = 7 hat die Methode ebenfalls scharfe Zertifikate geliefert, mit 94.187 und 134.757 Ungleichungen, doch weil diese nicht in Lean formalisiert sind, nimmt der Autor r = 7 bewusst nicht in die Hauptresultate auf [1]. Bleibt die offene Frage, ob die Relaxierung mit den vier Ungleichungstypen bei n = 3r+1 für jedes r exakt scharf ist; für r von 2 bis 7 berichtet der Autor eine Bestätigung, und falls es allgemein gilt, reduzierte sich der Fall k = 3 der Vermutung auf eine Aussage über LP-Dualität [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Es handelt sich um einen Preprint ohne abgeschlossenes Peer Review eines Einzelautors. Die Verifikationslage ist dennoch stark: Alle Hauptaussagen sind kernel-geprüft, die angegebene Axiomliste enthält nur die drei Standardaxiome, und ein separates Skript prüft die Zertifikate nach. KI-Systeme haben wesentliche Teile der Implementierung und Formalisierung geschrieben, was der Autor explizit offenlegt; die mathematische Verantwortung bleibt beim Menschen [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Erdős Matching Conjecture for families with no three pairwise disjoint edges: the cases r = 4, 5 and 6",
+      "publisher": "arXiv (Preprint), Daniel-Antoniu Bence-Muk",
+      "url": "https://arxiv.org/abs/2612.17085",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was besagt die Erdős-Matching-Vermutung?",
+      "a": "Sie bestimmt die maximale Kantenzahl eines r-uniformen Hypergraphen ohne k paarweise disjunkte Kanten als Maximum zweier einfacher Konstruktionen, einer Clique und eines Sterns."
+    },
+    {
+      "q": "Ist die Vermutung jetzt allgemein bewiesen?",
+      "a": "Nein. Bewiesen ist der Fall k = 3 für die Uniformitäten 4, 5 und 6 und alle n ab 3r-1. Für r = 7 liegen Zertifikate vor, die aber nicht in Lean formalisiert sind."
+    }
+  ],
+  "related": [
+    "conway-guy-mengen-lean-4-erweiterungs-dichotomie-klassifikation",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+    "navier-stokes-lean-4-nichteindeutigkeit-formalisiert"
+  ],
+  "internal_link_proposals": [
+    "conway-guy-mengen-lean-4-erweiterungs-dichotomie-klassifikation",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+    "navier-stokes-lean-4-nichteindeutigkeit-formalisiert"
+  ],
+  "backlink_proposals": [
+    "conway-guy-mengen-lean-4-erweiterungs-dichotomie-klassifikation",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ]
+}
