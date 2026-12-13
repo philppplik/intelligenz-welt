@@ -160,6 +160,8 @@ page('/datenschutz/','Datenschutz | Intelligenz Welt','Datenschutzerklärung',''
 urls+= [BASE+'/impressum/',BASE+'/datenschutz/']
 from iw_rss_embed import add_docs, write_widgets
 urls.append(add_docs(page, OUT, BASE))
+from iw_local_fit import emit as emit_local_fit
+urls.append(emit_local_fit(page, OUT, BASE))
 _b=os.path.join('..','content','branding','favicon.svg')
 if os.path.isfile(_b): shutil.copy(_b,OUT+'/favicon.svg')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\nDisallow: /guides/files/\nSitemap: %s/sitemap.xml\nSitemap: %s/news-sitemap.xml\n'%(BASE,BASE))

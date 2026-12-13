@@ -44,6 +44,8 @@ def emit(page, out, base):
     body = ('<main class="w iwd iwd-index">' + '<div class="hero"><h1>KI-Tools</h1><p>' + esc(desc) + '</p></div>' + '<nav class="iwt-chips" aria-label="Einsatzbereiche">' + chips + '</nav>' + secs +
             '<p class="iwt-note">Alle Porträts nennen ihre Quellen und ihr Prüfdatum. Letzte Ergänzung des Verzeichnisses: %s. Preise und Funktionen ändern sich schnell, maßgeblich ist immer die offizielle Seite des Anbieters. '
             'Die vollständige Liste steht unter <a href="/ki-plattformen/">KI-Plattformen</a>, Messwerte unter <a href="/ki-benchmarks/">Analysen und Benchmarks</a>.</p></main>' % format_date(latest))
+    from iw_local_fit import PATH as fit_path
+    body = body.replace('<nav class="iwt-chips"', '<p><a href="'+fit_path+'">Welche KI läuft lokal? RAM- und VRAM-Rechner</a></p><nav class="iwt-chips"',1)
     ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', '@id': base + '/tools/#collection', 'name': 'KI-Tools', 'description': desc, 'url': base + '/tools/', 'inLanguage': 'de', 'dateModified': latest,
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': items}}]}
     css_name = 'tools-hub-%s.css' % hashlib.sha256(HUB_CSS.encode()).hexdigest()[:12]

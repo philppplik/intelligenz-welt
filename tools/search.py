@@ -105,6 +105,8 @@ def main():
     now = int(datetime.datetime.now().timestamp())
     docs = editorial_docs(now) + news_docs()
     docs += [{'t': t, 'u': u, 'k': k, 'd': d, 'g': '', 'x': '', 'ts': 0, 'dt': ''} for t, u, k, d in PAGES]
+    from iw_local_fit import TITLE as FIT_TITLE, PATH as FIT_PATH, DESC as FIT_DESC
+    docs.append({'t':FIT_TITLE,'u':FIT_PATH,'k':'Werkzeug','d':FIT_DESC,'g':'Lokale KI','x':'Ollama Speicher Modellpakete','ts':0,'dt':''})
     from iw_platform import LAB, LAB_DESC
     docs += [{'t': title, 'u': url, 'k': 'KI-Wissen', 'd': desc, 'g': '', 'x': '', 'ts': 0, 'dt': ''}
              for title, url, desc in [('KI-Labor', '/ki-chat/', LAB_DESC),
