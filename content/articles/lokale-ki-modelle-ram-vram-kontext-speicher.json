@@ -1,0 +1,103 @@
+{
+  "slug": "lokale-ki-modelle-ram-vram-kontext-speicher",
+  "title": "Lokale KI: Wie viel RAM oder VRAM braucht dein Modell?",
+  "dek": "Dateigröße, freier RAM und VRAM sind nicht dasselbe. So lassen sich Modellpakete und Kontextlänge für die lokale Text-KI besser einschätzen.",
+  "section": "praxis",
+  "type": "explainer",
+  "published": "2026-12-13T14:22:00+01:00",
+  "modified": "2026-12-13T14:22:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Lokale KI",
+    "Open Weights",
+    "Modellvergleich"
+  ],
+  "key_takeaways": [
+    "Downloadgröße ist kein garantierter Arbeitsspeicherbedarf.",
+    "Bei gemeinsam genutztem Speicher RAM und GPU-Speicher nicht addieren.",
+    "Kurzer Kontext, genauer Paket-Tag und eine harmlose Testaufgabe machen Vergleiche klarer."
+  ],
+  "hero": {
+    "alt": "Farbige Blöcke liegen in gestuften Speicherfeldern auf dunkelblauem Raster",
+    "caption": "Abstrakte Illustration zum Beitrag.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein lokales Modell muss in der gewählten Laufzeit Platz für Gewichte und Zwischenspeicher finden. Die Downloadgröße ist ein Anhaltspunkt. Aus ihr allein folgt nicht, dass Modell, Eingabe und Laufzeit gleichzeitig in den freien Speicher passen. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welcher Speicher zählt?"
+    },
+    {
+      "t": "p",
+      "x": "Für CPU-Ausführung zählt freier Arbeitsspeicher. Für vollständiges Laden auf einer einzelnen Grafikkarte zählt deren freier VRAM. Gibt es einen gemeinsam genutzten Speicher, zählen RAM und GPU-Anzeige nicht doppelt. Mischbetrieb kann helfen, ist aber nicht das gleiche Szenario. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum derselbe Modellname verschiedene Pakete haben kann"
+    },
+    {
+      "t": "p",
+      "x": "Der genaue Tag benennt, welches Paket geladen wird. Ollama weist für Qwen3.5 9B Q4_K_M 6,6 GB aus. Ein anderes Paket derselben Familie kann anders groß sein. OpenAI nennt für GPT-OSS 20B ein Speicherziel von 16 GB bei MXFP4. Das ist eine Herstellerangabe, keine Zusage für alle Kontexte und Laufzeiten. [3] [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Kontextlänge lässt sich gegen Speicher abwägen"
+    },
+    {
+      "t": "p",
+      "x": "Ollama weist darauf hin, dass längere Kontexte mehr Speicher benötigen. Für einen ersten Test genügt oft ein kurzer Text. Halte danach Prompt, Modellpaket, Kontext und Speicherauslastung fest, bevor du längere Dokumente ausprobierst. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Mit einer kleinen Probe entscheiden"
+    },
+    {
+      "t": "p",
+      "x": "Prüfe vor dem Download den Plattenplatz. Für einen fairen Vergleich dieselbe harmlose Textaufgabe probieren, jeweils einzeln. Neben dem Speicherbedarf Zeit bis zur ersten Ausgabe, Antwortqualität und einen erneuten Lauf mit längerem Kontext beurteilen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Context length",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/context-length",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Local FAQ",
+      "publisher": "Ollama",
+      "url": "https://docs.ollama.com/faq",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Qwen3.5 9B, Q4_K_M",
+      "publisher": "Ollama",
+      "url": "https://ollama.com/library/qwen3.5:9b-q4_K_M",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "gpt-oss-20b Modellkarte",
+      "publisher": "OpenAI",
+      "url": "https://huggingface.co/openai/gpt-oss-20b",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reichen 8 GiB für lokale KI?",
+      "a": "Für manche kleine quantisierte Textpakete kann das reichen. Entscheidend ist der tatsächlich freie Speicher und welche Laufzeit das Gerät unterstützt."
+    },
+    {
+      "q": "Gibt der Speicherbedarf auch die Geschwindigkeit an?",
+      "a": "Nein. Prozessor, Speicherbandbreite, Laufzeit, Modell und Einstellungen wirken sich zusätzlich aus."
+    }
+  ],
+  "related": [
+    "unzensierte-ki-modelle-was-das-label-bedeutet"
+  ]
+}
