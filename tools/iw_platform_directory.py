@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from benchmark_method import CSS as METHOD_CSS, method, example
 from iw_portrait_heading import CSS as HEADING_CSS, render as portrait_heading
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +34,7 @@ CSS = """
 .iwd-filter{margin-block:20px}.iwd-filter label{display:block;font-weight:650;margin-bottom:5px}.iwd-filter input{width:min(100%,460px);min-height:44px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:inherit}.iwd-filter [role=status]{color:var(--mut);margin:7px 0;font-size:13px}.iwd-card[hidden],.iwd-category[hidden],.iwd-filter[hidden]{display:none}
 @media(max-width:900px){.iwd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.iwd-grid{grid-template-columns:1fr}.iwd-article h1{font-size:clamp(32px,8vw,40px)}}
-""" + HEADING_CSS
+""" + HEADING_CSS + METHOD_CSS
 
 FILTER_JS = r'''(() => {
   const box = document.querySelector('.iwd-filter');
@@ -229,7 +230,7 @@ def emit(page,out,base):
             body=(f'<main class="w iwd"><article class="art iwd-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="{index}">{esc(name)}</a></nav>'
                   +marker(row,imgs)+f'<p class="iwd-meta">{note}</p><h1>{esc(title)}</h1><p class="iwd-intro">{esc(row["summary"])}</p>'
                   f'<p class="iwd-meta"><a href="{index}#{cat}">{esc(table)}</a> · Stand <time datetime="{checked}">{format_date(checked)}</time></p>'
-                  +details+figure+workbook+f'<p><a href="{esc(row["official"])}">Offizielle Website von {esc(title)}</a></p>'
+                  +details+method(row, "iwd-panel")+example(row, "iwd-panel")+figure+workbook+f'<p><a href="{esc(row["official"])}">Offizielle Website von {esc(title)}</a></p>'
                   f'<section><h2>Quellen</h2><ul>{refs}</ul></section>'
                   +(f'<nav aria-label="Verwandte Porträts"><h2>Weitere Porträts</h2><ul>{related}</ul></nav>' if related else '')
                   +'</article></main>')

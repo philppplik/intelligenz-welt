@@ -20,7 +20,18 @@
         "Arena: Ranglisten und Anwendungsbereiche",
         "https://arena.ai/leaderboard"
       ]
-    ]
+    ],
+    "method_sections": [
+      [
+        "Relative Präferenz statt Trefferquote",
+        "Ein Arena-Rating entsteht aus Paarvergleichen. Prüfe Arena, Modellvariante, Stimmenzahl und angegebenen Unsicherheitsbereich. Ein naher Rang bedeutet nicht, dass sich die Modelle im eigenen Einsatz merklich unterscheiden."
+      ],
+      [
+        "Praktische Auswahl",
+        "Für Deutsch oder ein bestimmtes Antwortformat dieselben Fälle mit beiden Modellen prüfen. Belege oder sachliche Fehler getrennt von Stil und Lesbarkeit zählen."
+      ]
+    ],
+    "checked": "2026-12-13"
   },
   {
     "slug": "designarena",
@@ -272,6 +283,147 @@
       [
         "ARC Prize: Verifizierung und Anforderungen",
         "https://arcprize.org/policy"
+      ]
+    ]
+  },
+  {
+    "slug": "livebench-2-0",
+    "name": "LiveBench 2.0",
+    "summary": "Testet Modelle in mehreren Aufgabenbereichen, darunter Programmieren, Design und Browser-Nutzung.",
+    "detail": "Die Ausgabe vom 6. November 2026 bündelt sieben einzelne Testbereiche. Mehrere Bereiche bewerten ein Arbeitsergebnis oder den Erfolg einer Aufgabe, nicht die Präferenz für eine Antwort.",
+    "limits": "Nur Zeilen derselben Ausgabe mit passender Abdeckung vergleichen. Das Datum bezeichnet die Ausgabe, nicht den einzelnen Testlauf. Die Rangliste nennt je Testbereich einen Lauf; kleine Abstände sind keine gesicherte Überlegenheit.",
+    "checked": "2026-12-13",
+    "method_sections": [
+      [
+        "Was für den Vergleich festzuhalten ist",
+        "Ausgabe, Modellvariante, Testbereich und dessen Abdeckung. Den Gesamtwert nur mit Blick auf die Gewichte lesen."
+      ],
+      [
+        "Warum kein Kostenplot?",
+        "Benchmark-Kosten sind keine API-Listenpreise. Für die vergleichende Darstellung müssen die Abdeckung und der Erfolgsnenner der gewählten Aufgaben eindeutig sein."
+      ]
+    ],
+    "leaderboard_example": {
+      "release": "https://livebench.ai/?release=20261106",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://livebench.ai/data/20261106/table.csv",
+      "rows": [
+        [
+          "Claude Opus 5.5",
+          "87,1",
+          "83,3"
+        ],
+        [
+          "Claude Sonnet 5.5",
+          "77,2",
+          "81,3"
+        ]
+      ]
+    },
+    "official": "https://livebench.ai/?release=20261106",
+    "good_for": "Die Rangliste zeigt Punktwerte pro Bereich und einen gewichteten Gesamtwert. Long Agentic zählt doppelt, Design und Coding je anderthalbfach; die übrigen bewerteten Bereiche einfach.",
+    "sources": [
+      [
+        "LiveBench: Ausgabe vom 6. November 2026",
+        "https://livebench.ai/?release=20261106"
+      ],
+      [
+        "LiveBench: Methodik und Lizenz",
+        "https://github.com/LiveBench/LiveBench/"
+      ],
+      [
+        "Creative Commons BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ]
+    ]
+  },
+  {
+    "slug": "bfcl-v4",
+    "name": "Berkeley Function Calling Leaderboard (BFCL V4)",
+    "summary": "Prüft, ob Modelle geeignete Funktionen wählen und sie mit passenden Argumenten aufrufen.",
+    "detail": "BFCL sammelt Testfälle für Funktionsaufrufe. Neben der Auswahl und den Argumenten gibt es mehrstufige Aufgaben. Die Veröffentlichung dokumentiert sowohl die Prüfung der Aufrufstruktur als auch Tests mit ausgeführten Aufrufen.",
+    "limits": "Ein korrekter Funktionsaufruf zeigt weder, dass die API im eigenen Projekt erreichbar ist, noch dass der Agent zuverlässig mit unerlaubten Aktionen umgeht. Werte mit verschiedenen Aufrufmodi oder Testversionen nicht als denselben Versuch behandeln.",
+    "checked": "2026-12-13",
+    "method_sections": [
+      [
+        "Typische Auswertung",
+        "Funktion und Argumente getrennt von der endgültigen Antwort prüfen. Bei mehrstufigen Aufgaben zählt auch, wie das Modell mit Rückgaben und dem nächsten Schritt umgeht."
+      ],
+      [
+        "Praktischer Gegencheck",
+        "Bei der eigenen Auswahl Funktionsschema, Wortlaut, erlaubte Werkzeuge und Modellversion konstant halten. Zusätzlich Beispiele ohne passenden Funktionsaufruf einplanen."
+      ]
+    ],
+    "official": "https://gorilla.cs.berkeley.edu/leaderboard",
+    "good_for": "Die offizielle Tabelle trennt native Tool-Aufrufe (FC) und Modelle, deren Aufruf per Textprompt erzeugt wird (Prompt). Lies zuerst die Spalte zu der Fähigkeit, für die du das Modell brauchst.",
+    "sources": [
+      [
+        "BFCL V4: offizielles Leaderboard",
+        "https://gorilla.cs.berkeley.edu/leaderboard"
+      ],
+      [
+        "BFCL: Methodenpapier, ICML 2025",
+        "https://proceedings.mlr.press/v267/patil25a.html"
+      ]
+    ]
+  },
+  {
+    "slug": "mmmu-pro",
+    "name": "MMMU-Pro",
+    "summary": "Prüft Fachwissen und Schlussfolgern aus Text und Bildern mit unterschiedlich aufbereiteten Eingaben.",
+    "detail": "MMMU-Pro baut auf MMMU auf und entfernt Fragen, die Textmodelle ohne Bild lösen können. Zusätzlich kommen mehr Antwortmöglichkeiten und eine Variante hinzu, in der die Frage in einem Bild steckt.",
+    "limits": "Die Vision-Variante erfordert auch das Lesen eingebetteten Textes. Eine niedrigere Trefferquote kann deshalb mehrere Gründe haben. Der Test ersetzt keine Prüfung auf den eigenen Screenshots, Tabellen oder Dokumenten.",
+    "checked": "2026-12-13",
+    "method_sections": [
+      [
+        "Welche Variante passt?",
+        "Für Screenshots eher Vision anschauen. Für Text plus separate Abbildung ist Standard näher am Einsatz."
+      ],
+      [
+        "Datenstand festhalten",
+        "Die Datensatzkarte dokumentiert Korrekturen an einzelnen Optionen und Antwortschlüsseln. Einstellungsname und Datensatzstand vor dem Vergleich notieren."
+      ]
+    ],
+    "official": "https://arxiv.org/abs/2409.02813",
+    "good_for": "Die Trefferquote ist der Anteil richtiger Multiple-Choice-Antworten. Die Entwickler unterscheiden Standard mit vier Optionen, Standard mit zehn Optionen und Vision. Ergebnisse immer mit ihrem konkreten Setup nennen.",
+    "sources": [
+      [
+        "MMMU-Pro: Methodenpapier",
+        "https://arxiv.org/abs/2409.02813"
+      ],
+      [
+        "MMMU-Pro: Datensatzvarianten und Korrekturen",
+        "https://huggingface.co/datasets/MMMU/MMMU_Pro/blob/main/README.md"
+      ]
+    ]
+  },
+  {
+    "slug": "longbench-v2",
+    "name": "LongBench v2",
+    "summary": "Prüft, ob Modelle in langen Textsammlungen die relevanten Hinweise finden und zusammenführen.",
+    "detail": "LongBench v2 umfasst 503 Multiple-Choice-Aufgaben in sechs Kategorien, darunter Fragen zu Einzel- und Mehrfachdokumenten, lange Dialoghistorie, Quellcode-Repositorien und strukturierte Daten. Die Autoren nennen 8.000 bis 2 Millionen Wörter im Kontext.",
+    "limits": "Wörter sind nicht Tokens. Ein großes Kontextfenster garantiert keinen guten Umgang mit langen Eingaben. Ergebnisse aus Antwortoptionen lassen sich nicht direkt auf frei formulierte Zusammenfassungen übertragen.",
+    "checked": "2026-12-13",
+    "method_sections": [
+      [
+        "Kontextlänge richtig lesen",
+        "Kontextgrenze des Modells, tatsächliche Eingabelänge und mögliche Kürzung im Test separat festhalten."
+      ],
+      [
+        "Eigene Probe",
+        "Bekannte Antworten an verschiedenen Stellen langer Dokumente platzieren und prüfen, ob das Modell die entscheidenden Belege findet."
+      ]
+    ],
+    "official": "https://longbench2.github.io/",
+    "good_for": "Lies die Richtigquote für denselben Aufgabenbereich und dieselbe Art der Antworterzeugung. Das offizielle Leaderboard unterscheidet unter anderem Ergebnisse mit und ohne zusätzliche Reasoning-Aufforderung.",
+    "sources": [
+      [
+        "LongBench v2: Aufgaben und Rangliste",
+        "https://longbench2.github.io/"
+      ],
+      [
+        "LongBench v2: Projekt und Methodik",
+        "https://github.com/THUDM/LongBench/"
       ]
     ]
   }
