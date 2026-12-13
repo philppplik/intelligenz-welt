@@ -1,0 +1,153 @@
+{
+  "slug": "gpt-6-3-astra-audio-video-analyse-api",
+  "lang": "de",
+  "section": "news",
+  "type": "explainer",
+  "rubric_id": 1,
+  "title": "GPT-6.3 Astra: Audio und Video per API analysieren",
+  "meta": "GPT-6.3 Astra versteht Audio nativ und analysiert Videos mit video_read. Wie Entwickler Aufnahmen und Clips direkt an die Responses API senden.",
+  "dek": "Sprache, Musik und Hintergrundgeräusche direkt aus der Aufnahme, Videos mit einem Werkzeug, das selbst Abschnitte wählt: So nutzen Entwickler die neuen Audio- und Video-Fähigkeiten von GPT-6.3 Astra.",
+  "short_answer": "GPT-6.3 Astra versteht Audio nativ: Aufnahmen lassen sich ohne Transkript direkt an die Responses API senden, inklusive Tonfall und Hintergrundgeräuschen. Für Videos wählt das video_read-Tool relevante Abschnitte selbst und kann Passagen mit höherer Bildrate erneut prüfen. Beides ist seit dem 11. Dezember 2026 verfügbar.",
+  "published": "2026-12-13T11:08:00+01:00",
+  "modified": "2026-12-13T11:08:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenAI",
+    "GPT-6.3 Astra",
+    "Audio",
+    "Video",
+    "API"
+  ],
+  "key_takeaways": [
+    "Audio geht ohne Transkript direkt an die Responses API",
+    "OpenAI zufolge kann Astra Tonfallwechsel, Hintergrundgeräusche und überlagernde Sprecher erkennen",
+    "Das video_read-Tool wählt Videoabschnitte selbst und kann sie erneut prüfen",
+    "Die API kodiert Videoframes gemeinsam, um Token zu sparen",
+    "Audio und Bilder sind Eingabe-Modalitäten, die Ausgabe bleibt Text"
+  ],
+  "hero": {
+    "alt": "Leuchtende Schallwellen in Aprikose und Weiß, die rechts in eine Reihe glühender leerer Bildrahmen übergehen",
+    "caption": "Audio direkt senden, Videos mit video_read analysieren: die neuen Modalitäten von GPT-6.3 Astra.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Zum Start von GPT-6.3 Astra am 11. Dezember 2026 hat OpenAI zwei neue Eingabearten in der Responses API freigeschaltet: Audio lässt sich direkt senden, und das Video-Werkzeug video_read analysiert Aufnahmen abschnittsweise [1]. Beides zielt auf Anwendungen, in denen bisher ein Transkript oder einzelne Standbilder als Umweg dienten."
+    },
+    {
+      "t": "h2",
+      "x": "Audio ohne Transkript"
+    },
+    {
+      "t": "p",
+      "x": "GPT-6.3 Astra kann Sprache, Musik und Hintergrundgeräusche direkt aus einer Aufnahme analysieren. Laut OpenAI erkennt das Modell dabei Details, die ein Transkript verliert, etwa einen Tonfallwechsel oder zwei Personen, die gleichzeitig sprechen [2]. Die native Audioverarbeitung ersetzt damit den bisherigen Umweg über eine separate Transkription [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Video mit dem video_read-Tool"
+    },
+    {
+      "t": "p",
+      "x": "Mit dem video_read-Tool in der Responses API wählt GPT-6.3 Astra selbst, welche Teile eines Videos es untersucht. Es kann einen Abschnitt erneut ansehen, um mehr Einzelbilder zu sampeln oder den Ton anzuhören [1]. Damit die Analyse schnell und günstig bleibt, kodiert die API die Videoframes gemeinsam, was den Token-Verbrauch senkt [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Konkrete Anwendungsfälle"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Endpunkte mitspielen"
+    },
+    {
+      "t": "p",
+      "x": "Für den hier beschriebenen Ablauf verweist OpenAI auf die Responses API. Die allgemeine Verfügbarkeit des Modells in Chat Completions bedeutet nicht, dass die dortige Schnittstelle dieselben Audio- und Video-Funktionen bietet [1][4]."
+    },
+    {
+      "t": "p",
+      "x": "OpenAI nennt zwei Beispiele: einen Anruf analysieren, um zu finden, wann ein Voice-Agent den Anrufer unterbricht, oder eine Produkt-Demo prüfen, ob die Erzählung zu jedem gezeigten Schritt passt. Astra kann dabei einen kurzen Austausch erneut abspielen oder wenige Sekunden mit höherer Bildrate untersuchen, um eine kurze Bewegung zu erfassen [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen und Modalitäten"
+    },
+    {
+      "t": "p",
+      "x": "Audio und Bilder sind Eingabe-Modalitäten: Das Modell nimmt sie entgegen, antwortet aber mit Text [4]. Für Audio setzen Sie das Modell in der Responses API auf gpt-6.3-astra und senden die Aufnahme direkt. Für Video geben Sie das Werkzeug video_read an. Das Video können Sie über die Files API hochladen oder selbst hosten und die angeforderten Ausschnitte zurückgeben [1][5]."
+    },
+    {
+      "t": "h2",
+      "x": "Tempo, Kosten und lange Analysen"
+    },
+    {
+      "t": "p",
+      "x": "OpenAI berechnet die verarbeiteten Frames und Audioteile. Für den Lesevorgang gibt es keine eigene Gebühr; prüft das Modell denselben Abschnitt zweimal, zählt beides [5]. Beim Preis gilt: Der Fast-Modus kostet das Doppelte des Standards, der Batch-Modus die Hälfte [4]. Bei sehr langen Eingaben greifen oberhalb von 272.000 Eingabe-Token die Langkontext-Preise der API [4]."
+    },
+    {
+      "t": "p",
+      "x": "Die beschriebenen Fähigkeiten stammen aus der OpenAI-Dokumentation und dem Changelog [1][2][3]. Wie gut die Analyse in der eigenen Anwendung trägt, sollten Entwickler mit repräsentativen Aufnahmen prüfen, etwa mit typischen Störgeräuschen oder langen Clips."
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenAI API Changelog, Einträge vom 11. Dezember 2026",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "GPT-6.3 Astra in ChatGPT, Codex und der API (What's new)",
+      "publisher": "OpenAI (learn.chatgpt.com)",
+      "url": "https://learn.chatgpt.com/docs/whats-new/gpt-63-astra",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Using GPT-6.3 (Migrationsleitfaden)",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "GPT-6.3 Astra Model (OpenAI API-Dokumentation)",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Video understanding",
+      "publisher": "OpenAI API",
+      "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Brauche ich für Audio-Analyse mit GPT-6.3 Astra noch ein Transkript?",
+      "a": "Nein. GPT-6.3 Astra versteht Audio nativ; Sie senden die Aufnahme direkt an die Responses API. Das Modell erkennt laut OpenAI auch Tonfallwechsel und Hintergrundgeräusche, die ein Transkript verlieren würde."
+    },
+    {
+      "q": "Wie analysiere ich ein Video mit GPT-6.3 Astra?",
+      "a": "Über das video_read-Tool in der Responses API. Das Modell wählt selbst, welche Abschnitte es untersucht, und kann Passagen mit höherer Bildrate oder mit Ton erneut prüfen."
+    },
+    {
+      "q": "Kann GPT-6.3 Astra auch Audio oder Video erzeugen?",
+      "a": "Nein. Audio und Bilder sind Eingabe-Modalitäten. Das Modell analysiert Aufnahmen und Clips, die Ausgabe erfolgt als Text."
+    }
+  ],
+  "related": [
+    "gpt-6-3-astra-openai-flaggschiff-persistent-mode",
+    "openai-performance-factory-codex-agenten",
+    "codex-cloud-browser-computer-use-selbsttest"
+  ],
+  "internal_link_proposals": [
+    "gpt-6-3-astra-openai-flaggschiff-persistent-mode",
+    "gpt-6-astra",
+    "codex-cloud-browser-computer-use-selbsttest"
+  ],
+  "backlink_proposals": [
+    "gpt-6-3-astra-openai-flaggschiff-persistent-mode",
+    "openai-performance-factory-codex-agenten"
+  ],
+  "seo_desc": "GPT-6.3 Astra versteht Audio nativ und analysiert Videos mit video_read. Wie Entwickler Aufnahmen und Clips direkt an die Responses API senden."
+}

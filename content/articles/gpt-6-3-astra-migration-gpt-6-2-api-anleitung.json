@@ -1,0 +1,127 @@
+{
+  "slug": "gpt-6-3-astra-migration-gpt-6-2-api-anleitung",
+  "lang": "de",
+  "section": "news",
+  "type": "explainer",
+  "rubric_id": 1,
+  "title": "GPT-6.3 Astra: Migration von GPT-6.2 in der API",
+  "meta": "Migration von GPT-6.2 auf GPT-6.3 Astra: Modell-ID tauschen, Pro-Modus und Ultrafast ersetzen, Agenten richtig umstellen. Die OpenAI-Anleitung.",
+  "dek": "Der Umstieg von GPT-6.2 Astra auf GPT-6.3 Astra ist in den meisten Fällen ein Tausch der Modell-ID. Zwei Stolperstellen gibt es trotzdem: Pro-Modus und Ultrafast.",
+  "short_answer": "Der Umstieg von GPT-6.2 Astra auf GPT-6.3 Astra gelingt laut OpenAI durch einen Tausch der Modell-ID; die meisten Einstellungen, Werkzeuge und das Reasoning-Niveau bleiben. Achtung bei zwei Sonderfällen: Pro-Modus und Ultrafast werden nicht unterstützt. Für gespeicherte Agenten und Sessions gelten eigene Regeln.",
+  "published": "2026-12-13T11:08:00+01:00",
+  "modified": "2026-12-13T11:08:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenAI",
+    "GPT-6.3 Astra",
+    "Migration",
+    "API",
+    "Codex"
+  ],
+  "key_takeaways": [
+    "Der Umstieg ist in der Responses und Agents API ein Tausch der Modell-ID auf gpt-6.3-astra",
+    "Pro-Modus und Ultrafast unterstützt GPT-6.3 Astra nicht; beides muss ersetzt werden",
+    "Bei gespeicherten Agenten muss der Service-Tier im selben Request geändert werden",
+    "In Codex kann der OpenAI-Docs-Skill beim Umstieg helfen",
+    "OpenAI empfiehlt eigene Evals mit repräsentativen Eingaben vor dem Produktivwechsel"
+  ],
+  "hero": {
+    "alt": "Leuchtende Trittsteine über dunklem Wasser, die zu einer helleren kristallinen Plattform führen",
+    "caption": "Migration auf GPT-6.3 Astra: Modell-ID, Sonderfälle und gespeicherte Agenten.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Mit dem Release von GPT-6.3 Astra am 11. Dezember 2026 verweist OpenAI im Changelog ausdrücklich auf einen Migrationsleitfaden für Nutzer von GPT-6.2 Astra [2]. Die gute Nachricht zuerst: In der Responses API oder Agents API tauschen Sie lediglich das Modell von gpt-6.2-astra auf gpt-6.3-astra. Die meisten anderen API-Einstellungen, Werkzeuge und das Reasoning-Niveau können Sie behalten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Sonderfälle: Pro-Modus und Ultrafast"
+    },
+    {
+      "t": "p",
+      "x": "GPT-6.3 Astra unterstützt weder den Pro-Modus noch den Ultrafast-Modus [1]. Wer im reasoning-Objekt den Pro-Modus gesetzt hat, entfernt die mode-Angabe; die Responses API nutzt dann den Standard-Modus [1]. Wer Ultrafast verwendet hat, stellt den service_tier auf fast um oder lässt die Angabe weg, damit der Standard des Projekts greift [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Gespeicherte Agenten und Sessions"
+    },
+    {
+      "t": "p",
+      "x": "In der Agents API gibt es eine Falle: Nutzt ein gespeicherter Agent oder eine Session Ultrafast, müssen Sie den Tier im selben Request ändern, in dem Sie das Modell wechseln. Lassen Sie den Tier unverändert, bleibt Ultrafast erhalten und die Aktualisierung schlägt fehl [1]. Für einen gespeicherten Agenten setzen Sie service_tier zusammen mit dem Modell auf fast oder auto; die Änderung gilt nur für neue Sessions [1]. Für eine bestehende Session setzen Sie agent.service_tier zusammen mit agent.model auf fast oder null; null stellt die automatische Auswahl wieder her [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Migration in Codex"
+    },
+    {
+      "t": "p",
+      "x": "In Codex nennt OpenAI den Auftrag `$openai-docs migrate this project to gpt-6.3-astra`. Er ruft den OpenAI-Docs-Skill auf. Prüfen Sie die vorgeschlagenen Änderungen vor der Übernahme [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Prompts und Prüfung"
+    },
+    {
+      "t": "p",
+      "x": "Beim Prompting empfiehlt OpenAI, mit dem bestehenden Prompt zu starten und breite Anweisungen zu Formatierung, Coding-Stil und Frontend-Design einzeln zu entfernen. Jede Änderung sollten Sie an denselben Aufgaben mit den Reasoning-Einstellungen vergleichen, die Sie produktiv nutzen [1]. Und wie immer rät OpenAI zu belastbaren Evals mit repräsentativen Eingaben, bevor ein neues Modell produktiv geht [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Aufgaben ohne Aufsicht vorbereiten"
+    },
+    {
+      "t": "p",
+      "x": "Für Aufgaben, die ohne Aufsicht laufen, empfiehlt der Leitfaden, festzulegen, wie das Ergebnis geprüft wird, und dem Modell Raum für andere Ansätze zu geben. Betrifft eine Blockade nur einen Teil der Aufgabe, soll das Modell den Rest fertigstellen und erklären, was es nicht abschließen konnte und warum [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Schritte stammen aus dem offiziellen Migrationsleitfaden von OpenAI [1]. Wer keinen der beiden Sonderfälle nutzt, sollte mit dem reinen Tausch der Modell-ID auskommen; alle anderen prüfen Agents und Sessions vor dem Go-live."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Using GPT-6.3 (Migrationsleitfaden)",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "OpenAI API Changelog, Einträge vom 11. Dezember 2026",
+      "publisher": "OpenAI",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss ich bei der Migration auf GPT-6.3 Astra meine Prompts ändern?",
+      "a": "Meist nicht. OpenAI empfiehlt, mit dem bestehenden Prompt zu starten und breite Anweisungen zu Formatierung und Stil nur schrittweise zu entfernen und jede Änderung an denselben Aufgaben zu vergleichen."
+    },
+    {
+      "q": "Was passiert mit dem Pro-Modus beim Umstieg?",
+      "a": "GPT-6.3 Astra unterstützt den Pro-Modus nicht. Entfernen Sie die mode-Angabe im reasoning-Objekt; die Responses API nutzt dann standardmäßig den Standard-Modus."
+    },
+    {
+      "q": "Warum schlägt das Update eines gespeicherten Agenten fehl?",
+      "a": "Wenn der Agent Ultrafast nutzt und Sie den Service-Tier nicht im selben Request mit dem Modellwechsel auf fast oder auto setzen, bleibt Ultrafast erhalten und die Aktualisierung schlägt fehl."
+    }
+  ],
+  "related": [
+    "gpt-6-3-astra-openai-flaggschiff-persistent-mode",
+    "gpt-6-2-astra-sol-openai-effizienz-update",
+    "openai-performance-factory-codex-agenten"
+  ],
+  "internal_link_proposals": [
+    "gpt-6-3-astra-openai-flaggschiff-persistent-mode",
+    "gpt-6-2-astra-sol-openai-effizienz-update",
+    "openai-performance-factory-codex-agenten"
+  ],
+  "backlink_proposals": [
+    "gpt-6-2-astra-sol-openai-effizienz-update",
+    "gpt-6-3-astra-openai-flaggschiff-persistent-mode"
+  ],
+  "seo_desc": "Migration von GPT-6.2 auf GPT-6.3 Astra: Modell-ID tauschen, Pro-Modus und Ultrafast ersetzen, Agenten richtig umstellen. Die OpenAI-Anleitung."
+}
