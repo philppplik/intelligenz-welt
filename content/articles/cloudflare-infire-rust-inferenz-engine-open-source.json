@@ -1,0 +1,97 @@
+{
+  "slug": "cloudflare-infire-rust-inferenz-engine-open-source",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Infire: Cloudflare öffnet seine Rust-Inferenz-Engine",
+  "meta": "Cloudflare gibt Infire unter Apache 2.0 frei. Die Inferenz-Engine in Rust dokumentiert Experimente zu schnellerer GPU-Inferenz und ist eine Referenz.",
+  "dek": "Infire wurde für Experimente mit GPU-Auslastung und Durchsatz entwickelt. Cloudflare veröffentlicht die Engine als Referenz, plant aber nach eigenen Angaben keine neuen Modelldeployments damit.",
+  "short_answer": "Cloudflare hat Infire als Open Source veröffentlicht. Die Inferenz-Engine bündelt Anfragen, verwaltet den KV-Cache und erzeugt Modellantworten auf GPUs. Ein interner Test mit Kimi K2.7 Code meldet Vorteile bei hoher Parallelität. Cloudflare bezeichnet Infire dennoch als Forschungsprojekt und empfiehlt es als Referenzimplementierung statt für den produktiven Einsatz.",
+  "published": "2026-12-13T10:40:00+01:00",
+  "modified": "2026-12-13T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "infire",
+    "nischen-tech"
+  ],
+  "key_takeaways": [
+    "Infire ist unter Apache 2.0 als Referenzimplementierung veröffentlicht.",
+    "Die Inferenz-Engine ist in Rust geschrieben und bietet auch eine Python-API.",
+    "Cloudflare testete Kimi K2.7 Code intern auf acht H200-GPUs gegen SGLang 0.5.18.",
+    "Die höhere Leistung bei einem bestimmten Test ist keine allgemeine Aussage zur Produktionsreife."
+  ],
+  "hero": {
+    "alt": "Ein blau leuchtender Chip mit schmalen Lichtbahnen.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Cloudflare hat am 11. Dezember 2026 seine Inferenz-Engine Infire als Open Source veröffentlicht. Infire lädt Modellgewichte auf eine oder mehrere GPUs, bündelt Anfragen, verwaltet den KV-Cache und berechnet Ausgabetokens [1]. Mit der in Rust geschriebenen Engine wollte das Team selbst bestimmen, wie Batching, GPU-Speicher und CUDA-Kernel zusammenspielen. Das Ziel war, pro GPU mehr Anfragen zu bedienen, ohne die Antwortzeiten zu verschlechtern [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was sich bei mehreren GPUs ändert"
+    },
+    {
+      "t": "p",
+      "x": "Das frühere Beispiel Llama 3.1 8B kam laut Cloudflare mit einer GPU aus. Die Implementierung von Llama 4 Scout in Infire verteilte Gewichte und Berechnungen dagegen erstmals über mehrere GPUs. Das erforderte eine Koordination der Datenübertragung und Ausführung. Die produktive Workers-AI-Bereitstellung von Llama 4 Scout nutzte Infire laut Anbieter nicht [1]. Für die spätere Unterstützung von Kimi K2.5 musste das Team unter anderem den Cache an eine andere Aufmerksamkeitsarchitektur anpassen. Bei Kimi K2.7 Code stand nach eigener Darstellung eher die Feinabstimmung der Geschwindigkeit im Vordergrund [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wo Cloudflare einen Geschwindigkeitsvorteil sah"
+    },
+    {
+      "t": "p",
+      "x": "Für einen internen Test lief Kimi K2.7 Code in einer isolierten, produktionsnahen Umgebung auf Rechnern mit jeweils acht H200-GPUs. Bei höherer Parallelität meldet Cloudflare bis zu rund 44 Prozent höheres Prefill- und bis zu rund 14 Prozent höheres Decode-Tempo gegenüber SGLang 0.5.18 [1]. Prefill ist der Verarbeitungsschritt für den bereits vorliegenden Eingabetext. Beim Decoding kommt pro Schritt ein weiteres Ausgabetoken hinzu. Eine Verbesserung in einer Phase muss deshalb nicht dieselbe Wirkung auf lange Ausgaben oder auf eine andere Hardware haben [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Referenz für eigene Versuche"
+    },
+    {
+      "t": "p",
+      "x": "Cloudflare veröffentlicht die Engine unter Apache 2.0. Zum Kompilieren nennt der Anbieter neben der Rust-Werkzeugkette einen NVIDIA-Treiber und CUDA ab Version 13.0. Neben einem Serverbeispiel dokumentiert der Beitrag eine Python-API, die entweder auf die fertige Antwort wartet oder den Rust-Executor wiederholt nach neuem Text abfragt. So kann eine Oberfläche Fortschritt anzeigen, bevor die Antwort vollständig vorliegt [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Cloudflare plant nach eigener Aussage aktuell keine neuen Modellbereitstellungen mit Infire. Der Anbieter sieht die Engine bei neueren Modellen und Funktionen hinter anderen Systemen und beschreibt sie als Forschungsprojekt, nicht als produktionsreifes Angebot. Auch der Vergleich mit SGLang ist ein interner Benchmark für die genannte Konfiguration, keine unabhängige Rangliste [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust | Cloudflare Blog",
+      "publisher": "Cloudflare",
+      "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist Infire produktionsreif?",
+      "a": "Cloudflare beschreibt die veröffentlichte Version als Referenzimplementierung eines Forschungsprojekts."
+    },
+    {
+      "q": "Was braucht man zum Kompilieren?",
+      "a": "Laut Cloudflare eine Rust-Werkzeugkette, einen NVIDIA-Treiber und CUDA ab Version 13.0."
+    }
+  ],
+  "related": [
+    "cloudflare-kitesurf-open-source-browser-agenten",
+    "anthropic-messages-api-rust-migration",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ],
+  "internal_link_proposals": [
+    "cloudflare-kitesurf-open-source-browser-agenten",
+    "anthropic-messages-api-rust-migration",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ],
+  "backlink_proposals": [
+    "cloudflare-kitesurf-open-source-browser-agenten",
+    "anthropic-messages-api-rust-migration"
+  ]
+}

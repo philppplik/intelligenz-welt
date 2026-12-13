@@ -1,0 +1,97 @@
+{
+  "slug": "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "SpurDB: Onehouse speichert Agenten-Traces in Iceberg",
+  "meta": "Onehouse öffnet SpurDB unter Apache 2.0. Das System nimmt OpenTelemetry-Traces an und speichert sie als Parquet-Dateien in Apache-Iceberg-Tabellen.",
+  "dek": "SpurDB soll dieselben Agenten-Traces für Fehlersuche, Evaluierung und Training nutzbar machen. Onehouse trennt dafür die Schreibkomponente vom SQL-Dienst und legt die Daten im eigenen Objektspeicher ab.",
+  "short_answer": "SpurDB ist eine offene Datenbank für Agenten-Traces. Sie empfängt OpenTelemetry-Daten, legt sie in Parquet-Dateien ab und macht sie über Iceberg und einen DuckDB-basierten SQL-Dienst zugänglich. Im eigenen Replay-Test meldet Onehouse auf vier vCPUs rund ein Gigabyte pro Sekunde. Gemessen wurde dabei die unkomprimierte Eingabe, nicht die Größe der gespeicherten Dateien.",
+  "published": "2026-12-13T10:35:00+01:00",
+  "modified": "2026-12-13T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "spur",
+    "nischen-tech"
+  ],
+  "key_takeaways": [
+    "Onehouse hat SpurDB am 10. Dezember unter Apache 2.0 veröffentlicht.",
+    "Der Writer nimmt Traces per OTLP über HTTP an und schreibt sie als Parquet, auf Wunsch mit Iceberg als Tabellenformat.",
+    "Der Abfragedienst nutzt DuckDB und Arrow Flight SQL; andere Iceberg-fähige Systeme können dieselben Tabellen lesen.",
+    "Im Anbieterbenchmark erreichte Iceberg auf S3 1,078 GB/s unkomprimierte Eingabe auf vier vCPUs."
+  ],
+  "hero": {
+    "alt": "Gestapelte blaue Datenebenen über einem Feld von Lichtpunkten.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Onehouse hat SpurDB am 10. Dezember 2026 als Open Source veröffentlicht. Der erste Stand konzentriert sich auf Agenten-Traces, also aufgezeichnete Schritte wie Modellaufrufe, Werkzeugaufrufe und deren Ein- oder Ausgaben. Je nach Instrumentierung können auch Tokenverbrauch, Kosten und weitere Metadaten in den Traces stehen. SpurDB nimmt diese Daten von OpenTelemetry-Exportern per OTLP über HTTP entgegen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was im Objektspeicher landet"
+    },
+    {
+      "t": "p",
+      "x": "Die Schreibkomponente bündelt die Einträge als Parquet-Dateien und schreibt sie in einen Bucket oder auf die lokale Platte. Wer Iceberg nutzt, erhält darüber eine Tabelle mit Snapshots; reines Parquet ist ebenfalls möglich [1]. Onehouse beschreibt einen Unterschied zu einem separaten Schreibprotokoll: Der Writer legt die Dateien bereits in ihrem endgültigen Parquet-Format ab. Die Veröffentlichung im Iceberg-Katalog verweist auf dieselben Dateien, statt sie für den Commit erneut zu kopieren [1]. Für den Ausfall zwischen Schreiben und Veröffentlichung beschreibt der Anbieter Wiederherstellungsmarker pro Datei [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Datenbestand für mehrere Abfragen"
+    },
+    {
+      "t": "p",
+      "x": "Das Docker-Image enthält den Writer, einen Abfragedienst mit DuckDB sowie eine Oberfläche für die Spurensuche. Sie können auf einem Server oder als getrennte Prozesse laufen. Der Abfragedienst stellt SQL über Arrow Flight SQL bereit; weitere Instanzen können gegen dieselben Tabellen und denselben Katalog arbeiten [1]. Auch andere Iceberg-kompatible Abfrage-Engines können die Daten lesen, sofern sie an Katalog und Speicher angebunden sind [1]. Der erklärte Zweck ist, einen Lauf für die unmittelbare Fehlersuche öffnen und dieselben Traces später etwa für die Zusammenstellung eines Eval-Datensatzes nutzen zu können [1]. Onehouse beschreibt das als Alternative zu separaten Exporten für Fehlersuche, Eval-Datensätze und Training [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahl von rund einem Gigabyte misst"
+    },
+    {
+      "t": "p",
+      "x": "Im Replay-Test des Anbieters erreichte der Writer im Mittel 1,078 GB/s mit Iceberg auf S3, gegenüber 1,062 GB/s mit reinem Parquet. Für das System mit vier vCPUs und 16 GiB Arbeitsspeicher nennt Onehouse ein Messfenster von 300 Sekunden. Die Zahlen zählen die unkomprimierten OTLP-Anfragebytes erfolgreich bestätigter Schreibvorgänge, nicht die komprimierte Menge im Bucket. Überschüssige Last warf im Test Überlast- oder Ratenlimit-Antworten [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Der Benchmark stammt vom Anbieter und misst eine wiederholte, vorbereitete Last. Er sagt weder, wie schnell eine konkrete Produktionsabfrage läuft, noch wie viel Speicher ein eigener Datenbestand benötigt. Der erste Stand speichert Traces; weitere Datentypen wie Agentengedächtnis nennt Onehouse als Plan [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Open-sourcing SpurDB: a database for agent traces on object storage",
+      "publisher": "Onehouse",
+      "url": "https://www.onehouse.ai/blog/open-sourcing-spurdb-agent-traces-object-storage",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum Iceberg und Parquet?",
+      "a": "Parquet speichert die Zeilen in Dateien. Iceberg verwaltet darüber Tabellen und Snapshots."
+    },
+    {
+      "q": "Welche Lizenz hat SpurDB?",
+      "a": "Onehouse nennt Apache 2.0."
+    }
+  ],
+  "related": [
+    "rudder-cli-datenpipelines-als-code-yaml-git-agenten",
+    "databricks-ltap-lakebase-analysen-live-daten-ohne-pipeline",
+    "murmur-macroscope-public-beta-cloud-coding-agenten"
+  ],
+  "internal_link_proposals": [
+    "rudder-cli-datenpipelines-als-code-yaml-git-agenten",
+    "databricks-ltap-lakebase-analysen-live-daten-ohne-pipeline",
+    "murmur-macroscope-public-beta-cloud-coding-agenten"
+  ],
+  "backlink_proposals": [
+    "rudder-cli-datenpipelines-als-code-yaml-git-agenten",
+    "databricks-ltap-lakebase-analysen-live-daten-ohne-pipeline"
+  ]
+}
