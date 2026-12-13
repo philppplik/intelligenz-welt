@@ -3,6 +3,7 @@ Own inline SVG/CSS from real data (data/ai_archive.json headlines, data/models.j
 Logos only from content/portrait-logos/manifest.json, SHA256-verified, monogram fallback. Stdlib only, no network."""
 import base64, collections, datetime, hashlib, json, math, os, re
 from report_core import esc, lnk
+from radar_portraits import model_label
 
 AC, DK = '#1d6bc0', '#093A6A'
 PALETTE = ['#1d6bc0', '#12a594', '#e08a1e', '#7040cd', '#d1457a', '#2fa4d9', '#6b7080', '#5b8c2a']
@@ -121,12 +122,12 @@ def topic_bars(ai, now, days=7):
             badge(key, n, PALETTE[i % len(PALETTE)]), esc(n), 100.0 * cur / mx, PALETTE[i % len(PALETTE)], cur, 'up' if d > 0 else 'dn2' if d < 0 else 'eq', arrow)
     return '<div class="bars">%s</div><div class="cap">Treffer in Schlagzeilen (Titel) der letzten %d Tage, Pfeil = Veränderung zu den %d Tagen davor. Stichwortzählung, keine Wertung.</div>' % (out, days, days)
 
-def trend_bars(models, n=10):
+def trend_bars(models, n=10, portraits=None):
     L = sorted(models, key=lambda m: -(m.get('likes') or 0))[:n]
     if not L: return ''
     mx = max(m.get('likes') or 0 for m in L) or 1
     rows = ''.join('<div class="br"><span class="rk">%d</span>%s<span class="bn">%s<small>%s · %s</small></span><span class="bt"><i style="width:%.1f%%"></i></span><b>%s</b></div>' % (
-        i + 1, badge(HF_ORG_LOGO.get(org(m).lower()), org(m), PALETTE[i % len(PALETTE)]), lnk(m['url'], name(m)), esc(org(m)), esc(task_label(m.get('tag'))),
+        i + 1, badge(HF_ORG_LOGO.get(org(m).lower()), org(m), PALETTE[i % len(PALETTE)]), (lnk(m['url'], name(m)) if portraits is None else model_label(m['id'], name(m), portraits)), esc(org(m)), esc(task_label(m.get('tag'))),
         100.0 * (m.get('likes') or 0) / mx, de(m.get('likes') or 0)) for i, m in enumerate(L))
     return '<div class="bars">%s</div><div class="cap">Likes auf Hugging Face (Zähler der API, kein Qualitätsmaß).</div>' % rows
 
@@ -203,10 +204,10 @@ def web_news(ai, models, now):
     if not p: return ''
     return '<div class="vz">%s<h3>Meldungen pro Tag</h3>%s<div class="two"><div><h3>Wer meldet</h3>%s</div><div><h3>Themen der Woche</h3>%s</div></div>%s</div>' % (kpis(ai, models, now), p, d, t, logo_credits_web())
 
-def web_models(ai, models, now):
+def web_models(ai, models, now, portraits=None):
     if not models: return ''
     return '<div class="vz">%s<div class="two"><div><h3>Beliebteste Modelle (Likes)</h3>%s</div><div><h3>Aufgabenbereiche</h3>%s<h3>Nach Organisation</h3>%s</div></div><h3>Likes gegen Downloads</h3>%s%s</div>' % (
-        kpis(ai, models, now), trend_bars(models, 8), task_donut(models), org_bars(models), scatter(models), logo_credits_web())
+        kpis(ai, models, now), trend_bars(models, 8, portraits), task_donut(models), org_bars(models), scatter(models), logo_credits_web())
 
 def logo_credits_web():
     if not USED: return ''
