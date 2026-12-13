@@ -1,0 +1,103 @@
+{
+  "slug": "ably-ai-transport-1-3-ag-ui-temporal-streams",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Ably AI Transport 1.3 streamt AG-UI-Läufe per Pub/Sub",
+  "meta": "Ably AI Transport 1.3.0 trennt den Start eines AG-UI-Laufs vom Ereignisstrom. Neue Adapter verbinden Browser, Ably-Kanäle und Temporal-Workflows.",
+  "dek": "AblyAgent liest Ereignisse aus einem Kanal statt aus der HTTP-Antwort. Ein zweiter Integrationsweg leitet Ereignisse aus Temporal Workflow Streams an Ably weiter.",
+  "short_answer": "Ably hat Version 1.3.0 seines JavaScript-SDKs AI Transport veröffentlicht. Der neue Client AblyAgent startet Läufe über das eigene Backend und liest deren Ereignisse von Ably. Temporal-Workflows können ihre Ereignisse über ein Relay auf denselben Dienst bringen. Die Ausführung ist damit nicht an eine offene HTTP-Antwort gebunden.",
+  "published": "2026-12-13T10:30:00+01:00",
+  "modified": "2026-12-13T10:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ably",
+    "nischen-tech"
+  ],
+  "key_takeaways": [
+    "AblyAgent implementiert die Client-Schnittstelle von AG-UI und funktioniert laut Dokumentation mit Version 1 von @ag-ui/client.",
+    "Der Client startet den Lauf per HTTP, liest seine Ereignisse aber aus einem Ably-Kanal.",
+    "Für Temporal Workflow Streams liefert die Version Adapter für ein Relay.",
+    "Ein erneutes Laden der Seite muss den serverseitigen Lauf nicht beenden."
+  ],
+  "hero": {
+    "alt": "Parallele blaue Lichtspuren laufen in einem Kanal zusammen.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ably hat das JavaScript-SDK AI Transport in Version 1.3.0 veröffentlicht. Der neue Client-Abstraktionsbaustein AblyAgent richtet sich an Anwendungen, die das AG-UI-Protokoll nutzen, um den Fortschritt eines KI-Agenten im Browser zu zeigen [1][2]. Das SDK ändert dabei vor allem den Transportweg: Statt den Ereignisstrom als HTTP-Antwort auf die Anfrage zum Start des Agenten zu lesen, liest der Browser die Ereignisse von einem Ably-Kanal [1][2]."
+    },
+    {
+      "t": "h2",
+      "x": "Der Start bleibt ein HTTP-Aufruf"
+    },
+    {
+      "t": "p",
+      "x": "Beim Start schickt AblyAgent die Eingabedaten per POST an das Backend der Anwendung [2]. Dort läuft der eigentliche Agent, der seine Ereignisse über Ablys serverseitigen Adapter in den Kanal schreibt. Der Client dekodiert diese AG-UI-Ereignisse und wendet sie an, darunter den Start, den Abschluss oder einen Fehler des Laufs [2]. Der Server kann die Startanfrage laut Dokumentation sofort beantworten, sobald er den Auftrag angenommen hat. Der Browser benutzt die Antwort selbst nicht als Quelle für den Verlauf [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Was beim Neuladen passiert"
+    },
+    {
+      "t": "p",
+      "x": "Die Entkopplung hilft bei Läufen, die länger dauern als die Verbindung eines einzelnen Tabs. Laut Anbieter kann ein Browser einen laufenden Auftrag nach einem Verbindungsabbruch weiter verfolgen oder sich beim Laden der Seite zu einem laufenden Auftrag verbinden [1]. Das ist kein Ersatz für die eigene Verwaltung des Gesprächsverlaufs: Die Dokumentation zeigt für vorhandene Threads, wie die Anwendung gespeicherte Nachrichten und Zustand an den Client übergibt [2]. Der Kanal muss zur gewählten Unterhaltung passen, sonst wartet der Client auf Ereignisse, die anderswo veröffentlicht werden [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Temporal bekommt einen eigenen Weg zum Kanal"
+    },
+    {
+      "t": "p",
+      "x": "Ein Temporal-Workflow kann laut Ably nicht selbst direkt in den Ably-Kanal schreiben. Stattdessen schreibt er seine Ereignisse in einen Workflow Stream; ein Relay liest sie und veröffentlicht sie auf dem Kanal [1]. Für das AI SDK von Vercel nennt Ably einen eigenen Relay-Adapter. Eine Antwort, die durch einen Checkpoint oder Wiederholungsversuch unterbrochen wird, soll auf diesem Weg in derselben Nachricht weiterlaufen [1]. Die beiden Wege adressieren damit dasselbe Problem mit unterschiedlichen Serverkomponenten: Einen Lauf starten, ohne dass die Startverbindung bis zum letzten Ereignis offen bleiben muss [1][2]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Getestet wurde die Integration hier nicht. Ablys Ankündigung und Dokumentation beschreiben den Transport der Ereignisse. Ob ein konkreter Agent nach einem Serverfehler weiterarbeiten kann, ist davon zu unterscheiden [1][2]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "AI Transport JS SDK v1.3.0: Adapters for AG-UI clients and Temporal Workflow Streams - Ably's changelog",
+      "publisher": "Ably Changelog",
+      "url": "https://changelog.ably.com/ai-transport-js-sdk-v1-3-0-adapters-for-ag-ui-clients-and-temporal-workflow-streams-353408",
+      "accessed": "2026-12-13"
+    },
+    {
+      "title": "Ably Realtime | AG-UI client",
+      "publisher": "Ably Dokumentation",
+      "url": "https://ably.com/docs/ai-transport/api/javascript/ag-ui/client",
+      "accessed": "2026-12-13"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist AblyAgent?",
+      "a": "Ein AG-UI-Client, der einen Lauf per HTTP startet, dessen Ereignisse aber über einen Ably-Kanal empfängt."
+    },
+    {
+      "q": "Ist Temporal dafür Pflicht?",
+      "a": "Nein. Temporal Workflow Streams sind ein separater Integrationsweg."
+    }
+  ],
+  "related": [
+    "ui-sdk-agenten-komponenten-bedienen",
+    "murmur-macroscope-public-beta-cloud-coding-agenten",
+    "rudder-cli-datenpipelines-als-code-yaml-git-agenten"
+  ],
+  "internal_link_proposals": [
+    "ui-sdk-agenten-komponenten-bedienen",
+    "murmur-macroscope-public-beta-cloud-coding-agenten",
+    "rudder-cli-datenpipelines-als-code-yaml-git-agenten"
+  ],
+  "backlink_proposals": [
+    "ui-sdk-agenten-komponenten-bedienen",
+    "murmur-macroscope-public-beta-cloud-coding-agenten"
+  ]
+}
