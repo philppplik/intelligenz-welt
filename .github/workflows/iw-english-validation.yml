@@ -1,0 +1,22 @@
+name: IW English editorial validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'content/en/**'
+      - 'tools/en_articles.py'
+      - 'tools/en_pilot.py'
+      - 'tests/test_en_articles.py'
+      - '.github/workflows/iw-english-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate English article inputs (strict)
+        run: python3 tools/en_articles.py
+      - name: Check English feed and German isolation
+        run: python3 -m unittest discover -s tests -p test_en_articles.py -v
