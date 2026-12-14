@@ -1,0 +1,99 @@
+{
+  "slug": "dify-1-21-mcp-server-externe-a2a-agenten-csv-export",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Dify 1.21 öffnet Workspaces für MCP und externe Agenten",
+  "meta": "Dify 1.21 bringt einen MCP-Server, externe A2A-Agenten per Opt-in und CSV-Exporte für Logs. Vier Breaking Changes verlangen angepasste Konfigurationen.",
+  "dek": "Das Release 1.21.0 der LLM-Plattform macht den Workspace über MCP aus persönlichen Agenten steuerbar, bindet externe A2A-Agenten per Opt-in ein und exportiert Logs als CSV. Betreiber müssen mehrere Breaking Changes beachten.",
+  "short_answer": "Dify ist in Version 1.21.0 erschienen. Die Plattform bekommt einen eingebauten MCP-Server, über den persönliche Agenten wie Claude Code oder Codex Apps und Workflows steuern. Externe A2A-Agenten lassen sich per Opt-in einbinden, Logs exportiert die Konsole als CSV. Vier Breaking Changes betreffen Token, Exporte und Datenbanken.",
+  "published": "2026-12-14T10:35:00+01:00",
+  "modified": "2026-12-14T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dify",
+    "nischen-tech",
+    "entwicklerwerkzeuge"
+  ],
+  "key_takeaways": [
+    "Dify 1.21.0 enthält einen MCP-Server, der den Workspace für persönliche Agenten öffnet.",
+    "Externe A2A-1.0-Agenten lassen sich per Opt-in in Workflows und Chatflows einbinden.",
+    "App- und Agenten-Logs exportiert die Konsole asynchron als CSV, per Kommandozeile automatisierbar.",
+    "Breaking Changes: fail-closed Agent-Token, entfernter Export-Befehl, READ COMMITTED bei MySQL.",
+    "Der App Builder, der Workflows aus Textvorgaben entwirft, ist Alpha und standardmäßig aus."
+  ],
+  "hero": {
+    "alt": "Ein dunkelblauer Verlauf mit gestapelten, hellblau leuchtenden Datenebenen und Lichtpunkten.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die LLM-Plattform Dify ist in Version 1.21.0 erschienen. Das Release richtet sich an Teams, die Apps und Agenten produktiv betreiben, und öffnet den Workspace in zwei Richtungen: nach innen über einen eingebauten MCP-Server und nach außen über die Anbindung externer Agenten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "MCP-Server direkt im Workspace"
+    },
+    {
+      "t": "p",
+      "x": "Persönliche Agenten wie Claude Code, Codex oder WorkBuddy sollen Dify ohne Zwischencode für App- und Workflow-Aufrufe nutzen können; die MCP-Unterstützung ist laut Release-Notes von Haus aus aktiv [1]. Workflows, Chatflows und Agenten lassen sich vom MCP-Client aus starten, lange Läufe im Hintergrund abfragen oder abbrechen. Lokale Dateien wandern in Dify-Aufrufe, Ergebnisdateien zurück in Umgebungen, die nur JSON sprechen [1]. Persönliche Zugangstoken verwalten jetzt auch den Lebenszyklus von Apps, Zugangsdaten, Plugins und Datensätzen [1]. Am Rand: Die 19 eingebauten E-Mail-Typen der Konsole erscheinen jetzt in 25 Oberflächensprachen, und ausstehende Einladungen sind als eigene Zeilen in der Mitgliederliste sichtbar [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Externe Agenten per Opt-in"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Option aktiviert, kann externe Agenten nach dem Protokoll A2A 1.0 anbinden, deren Fähigkeiten und Zugangsdaten prüfen und sie als asynchrone Schritte in Workflows und Chatflows einbinden [1]. Dafür ist ein eigener Dienst namens worker_external_agents nötig [1]. Agent Cards lassen sich aktualisieren, wenn sich entfernte Fähigkeiten ändern, und Testläufe zeigen die vollständigen Traces [1]. Agenten lassen sich mit eigenen Workspace-Tags gruppieren und in der Übersicht filtern [1]. In Chatflows steuert die Option Continue agent session, ob ein Agent Verlauf und Arbeitsdateien über Runden hinweg behält; pro Werkzeug lässt sich eine Obergrenze für Aufrufe setzen, damit keine Schleife das Budget leert [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Logs als CSV, vier Breaking Changes"
+    },
+    {
+      "t": "p",
+      "x": "Die Konsole exportiert App- und Agenten-Logs als CSV, gefiltert nach Zeitraum, Status oder Endnutzern; große Exporte laufen asynchron und bleiben sieben Tage abrufbar, über flask export-app-logs geht dasselbe per Kommandozeile [1]. Beim Upgrade sind vier Brüche zu beachten: Geschützte Agenten-Routen antworten ohne gesetztes DIFY_AGENT_API_TOKEN mit HTTP 503 statt offen zu bleiben, der alte Befehl export-app-messages ist entfernt, MySQL wird auf die Isolationsstufe READ COMMITTED festgelegt, und die Chatflow-Flag NEXT_PUBLIC_ENABLE_AGENT_V2_IN_CHATFLOW entfällt [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Ein neuer App Builder, der aus Textvorgaben editierbare Workflows entwirft, ist laut Anbieter Alpha und standardmäßig deaktiviert. Alle Angaben stammen aus den Release-Notes; die neuen Funktionen wurden hier nicht selbst getestet [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "v1.21.0",
+      "publisher": "GitHub (langgenius/dify)",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was bringt Dify 1.21?",
+      "a": "Einen eingebauten MCP-Server, opt-in Anbindung externer A2A-Agenten, CSV-Exporte für Logs und mehrere Sicherheits- und Konfigurationsänderungen."
+    },
+    {
+      "q": "Muss ich beim Upgrade etwas ändern?",
+      "a": "Ja. Unter anderem verlangt die Agenten-Kontrollebene jetzt ein gesetztes Token, ein alter Export-Befehl ist entfernt, und MySQL läuft mit fester Isolationsstufe."
+    }
+  ],
+  "related": [
+    "ibm-watsonx-orchestrate-a2a-eskalation-benachrichtigungen",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg",
+    "ably-ai-transport-1-3-ag-ui-temporal-streams"
+  ],
+  "internal_link_proposals": [
+    "ibm-watsonx-orchestrate-a2a-eskalation-benachrichtigungen",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg",
+    "ably-ai-transport-1-3-ag-ui-temporal-streams"
+  ],
+  "backlink_proposals": [
+    "ibm-watsonx-orchestrate-a2a-eskalation-benachrichtigungen",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ]
+}

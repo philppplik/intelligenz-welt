@@ -1,0 +1,105 @@
+{
+  "slug": "modal-server-deploy-beliebige-oci-container-cli-gpu",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Modal deployt vorhandene OCI-Container per CLI auf GPUs",
+  "meta": "Modal Servers nehmen jetzt OCI-Images mit eigenem HTTP-Dienst aus der Registry. Ein CLI-Befehl genügt, dazu Statistiken im Terminal und optionale Sticky Sessions.",
+  "dek": "Das Serverless-Angebot Modal Servers setzte bisher Python und das Modal-SDK im Container voraus. Jetzt deployt modal server deploy OCI-Images mit eigenem HTTP-Dienst, modal server stats liefert Latenzen und GPU-Auslastung ins Terminal.",
+  "short_answer": "Modal hat sein Angebot Modal Servers um einen reinen CLI-Weg erweitert: OCI-Container mit eigenem HTTP-Dienst lassen sich ohne Python-SDK direkt aus einer Registry deployen, inklusive GPU-Auswahl, Autoscaling und Abrechnung pro Sekunde. Ein Statistikbefehl bringt Latenzen und Auslastung ins Terminal, Sticky Sessions sind per Option möglich.",
+  "published": "2026-12-14T10:40:00+01:00",
+  "modified": "2026-12-14T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "modal",
+    "nischen-tech",
+    "entwicklerwerkzeuge"
+  ],
+  "key_takeaways": [
+    "Modal Servers deployen jetzt OCI-Images mit eigenem HTTP-Dienst per CLI, ohne Python und ohne Modal-SDK im Container.",
+    "Ein Befehl genügt: modal server deploy mit Image, Port, GPU, Volumes und Umgebungsvariablen.",
+    "modal server stats zeigt Anfragen, Latenz-Perzentile, Startzeiten und GPU-Auslastung.",
+    "Sticky Sessions für containergebundene Dienste lassen sich mit der Option --sessioned aktivieren.",
+    "Angaben aus dem Anbieterblog; die Beispielwerte zeigen auch minutenlange Startzeiten."
+  ],
+  "hero": {
+    "alt": "Ein blau leuchtender Chip mit schmalen Lichtbahnen auf dunkelblauem Grund.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Modal hat sein Serverless-Angebot Modal Servers erweitert: Ab sofort lässt sich OCI-Images, die selbst einen HTTP-Dienst starten, direkt aus einer Registry als Server deployen, ohne Python und ohne Modal-SDK im Container [1, 2]. Bisher war genau das die Voraussetzung; der Dienst richtete sich damit vor allem an Python-Teams. Wer bereits Docker-Images baut, etwa für einen Rust-Microservice oder einen vorgefertigten Inferenzserver, zeigt Modal jetzt direkt auf die Registry [1]. Gedacht ist das Angebot laut Anbieter für Dienste, die schnell und dauerhaft erreichbar sein sollen, bei denen ungenutzte Rechenkapazität nicht weiterlaufen soll, etwa Inferenzserver, Spracherkennung, APIs oder interne Werkzeuge [1]. Der Blogbeitrag von Thomas Fan und Claudia Zhu erschien am 10. Dezember 2026 [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Befehl für das Deployment"
+    },
+    {
+      "t": "p",
+      "x": "Das Beispiel im Blog deployt einen Speech-to-Text-Dienst auf einer RTX PRO 6000 mit einem einzigen Aufruf von modal server deploy, inklusive Image, Port, GPU-Typ, Volume und Umgebungsvariablen [1]. Der Endpunkt lässt sich anschließend über ein Proxy-Token abfragen. Autoscaling, Abrechnung pro Sekunde und GPU-Bereitstellung auf Abruf bleiben laut Anbieter Teil des Pakets [1]. Wer ein eigenes Dockerfile hat, baut es mit modal image build zu einem Modal-Image und deployt es im selben Arbeitsgang [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Statistiken im Terminal"
+    },
+    {
+      "t": "p",
+      "x": "Neu ist auch der Befehl modal server stats, der Kennzahlen eines Servers ins Terminal oder an einen Agenten liefert [1]. Das Beispiel im Blog zeigt für einen Tag gut 114.000 Anfragen, Perzentile für die Latenz, die Zahl der Container, CPU- und Speicherverbrauch sowie eine GPU-Auslastung von 97,25 Prozent im Median [1]. Dieselben Werte gibt es grafisch im Dashboard [1]. Die Auswertung lässt sich über Start- und Endzeitpunkt auf einen frei wählbaren Zeitraum eingrenzen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Sticky Sessions für zustandsbehaftete Dienste"
+    },
+    {
+      "t": "p",
+      "x": "Mit der Option --sessioned lassen sich Server mit containergebundenen Sitzungen deployen, für Dienste, deren Zustand an einen Container gebunden ist [1]. Das Blog nennt Docling als Beispiel: Die asynchrone API merkt sich eine Aufgabe nur auf dem Container, der sie angenommen hat, eine Session leitet Folgeanfragen an genau diesen Container zurück [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Alle Angaben stammen aus dem Anbieterblog; ein eigener Test steht aus. Aufschlussreich ist das Zahlenbeispiel selbst: Die mittlere Startzeit eines Containers liegt dort bei rund 540 Sekunden, der Dienst eignet sich so eher für dauerhafte als für sekundenschnell wechselnde Lasten [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Any Image, Any GPU, One Command",
+      "publisher": "Modal Blog",
+      "url": "https://modal.com/blog/any-image-any-gpu",
+      "accessed": "2026-12-14"
+    },
+    {
+      "title": "Modal CLI: modal server",
+      "publisher": "Modal Docs",
+      "url": "https://modal.com/docs/reference/cli/server",
+      "accessed": "2026-12-14"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist neu an Modal Servers?",
+      "a": "OCI-Images mit eigenem HTTP-Dienst lassen sich per CLI deployen, ohne Python oder Modal-SDK im Container."
+    },
+    {
+      "q": "Gibt es Sticky Sessions?",
+      "a": "Ja. Die Option --sessioned routet Folgeanfragen an denselben Container, etwa für Dienste mit containergebundenem Zustand."
+    }
+  ],
+  "related": [
+    "tinker-serving-public-beta-eigene-modelle-produktion",
+    "cloudflare-infire-rust-inferenz-engine-open-source",
+    "hugging-face-inference-providers-openrouter-router"
+  ],
+  "internal_link_proposals": [
+    "tinker-serving-public-beta-eigene-modelle-produktion",
+    "cloudflare-infire-rust-inferenz-engine-open-source",
+    "hugging-face-inference-providers-openrouter-router"
+  ],
+  "backlink_proposals": [
+    "tinker-serving-public-beta-eigene-modelle-produktion",
+    "cloudflare-infire-rust-inferenz-engine-open-source"
+  ]
+}
