@@ -196,7 +196,7 @@ def build_platform(page, out, base):
                    '<meta http-equiv="refresh" content="0;url=/wissen/ki-api/"></head>'
                    '<body><p>Weiter zum <a href="/wissen/ki-api/">KI-API-Ratgeber</a>.</p></body></html>',encoding='utf-8')
     hp=out/'index.html'; h=hp.read_text(encoding='utf-8')
-    marker='<section class="lead" aria-label="Top-Story">'
+    marker='<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
     if marker not in h: raise RuntimeError('IW homepage editorial anchor missing')
     h=h.replace(marker,topic_bar()+marker,1)
     labCard=cards([(PILLAR,'KI lokal nutzen','Ollama, LM Studio und Hugging Face: Modelle auf dem eigenen Rechner starten.'),(GUIDE,RAM_TITLE,'Modellgrößen einschätzen und mit deutschen Prompts selbst vergleichen.'),('/wissen/','KI-Wissen','Weitere Ratgeber mit Beispielen und Primärquellen.'),('/rubriken/','Nach Themen lesen','Modelle, Forschung, Praxis und mehr.')])
