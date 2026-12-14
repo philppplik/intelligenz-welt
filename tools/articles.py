@@ -495,12 +495,10 @@ def home_archive(rows, num, total, first=False):
 def home_news(arts, rows, total):
     lead, side = arts[0], arts[1:HOME_FEATURED]
     def tag(a): return '<span class="tag">%s</span>' % E(SECTIONS[a['section']])
-    h = ('<div class="hp-iw"><div class="hp-mast"><div><p class="hp-kicker">Das KI-Magazin</p>'
-         '<h1>Intelligenz Welt</h1></div><nav class="hp-jumps" aria-label="Direkt zu">'
-         '<a href="#archiv">Neueste Artikel</a><a href="/modelle/">Modell-Radar</a><a href="/tools/">KI-Tools</a></nav></div>'
+    h = ('<div class="hp-iw">'
          '<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
          '<a class="hp-lead" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">'
-         '<div class="hp-lead-copy">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
+         '<div class="hp-lead-copy">%s<h1>%s</h1><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
     if side:
         h += '<div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
         for a in side:
