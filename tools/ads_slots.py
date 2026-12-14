@@ -72,10 +72,12 @@ def portrait_items(html):
 def home_items(html):
     f = html.find(FOOT)
     items = []
-    i = html.find('<section class="lead"')
+    i = html.find('<section class="hp-feature"')
+    if i < 0: i = html.find('<section class="lead"')
     if i < 0: return None
     items.append((i, 'top'))
-    j = html.find('<h2 class="sec" id="neueste-artikel"')
+    j = html.find('<section id="archiv" aria-labelledby="neueste-artikel"')
+    if j < 0: j = html.find('<h2 class="sec" id="neueste-artikel"')
     if j > 0: items.append((j, 'inline'))
     k = html.find('<aside>', j if j > 0 else 0)
     if 0 < k < f:

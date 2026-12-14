@@ -469,35 +469,71 @@ def write_llms(out, arts, sections):
 
 def thumb(a): return '/assets/editorial/%s-800.jpg' % a['slug'] if os.path.exists(os.path.join(ROOT, 'content/images/%s-800.jpg' % a['slug'])) else '/assets/editorial/%s.jpg' % a['slug']
 def fmt_t(a): return '<time datetime="%s">%s</time>' % (a['published'], de_date(a['_pub']))
-def home_news(arts):
-    arts = sorted(arts, key=lambda a: a['_pub'], reverse=True)
-    lead, side, rest = arts[0], arts[1:4], arts[4:16]
+HOME_PAGE_SIZE = 12
+HOME_FEATURED = 4
+HOME_CSS = '<link rel="stylesheet" href="/assets/iw-home.css">'
+
+
+def home_grid(rows):
+    cards = []
+    for a in rows:
+        url = '/artikel/%s/' % a['slug']
+        cards.append(f'<a class="hp-card" href="{url}"><img src="{thumb(a)}" alt="" width="800" height="450" loading="lazy" decoding="async">'
+                     f'<div><span class="tag">{E(SECTIONS[a["section"]])}</span><h3>{E(a["title"])}</h3><div class="meta">{fmt_t(a)}</div></div></a>')
+    return '<div class="hp-card-grid">' + ''.join(cards) + '</div>'
+
+
+def home_archive(rows, num, total, first=False):
+    from home_pager import pager
+    title = 'Weitere Artikel' if first else 'Artikel dieser Seite'
+    anchor = ' id="archiv"' if first else ''
+    return (f'<section{anchor} aria-labelledby="neueste-artikel"><div class="hp-archive-head">'
+            f'<h2 id="neueste-artikel">{title}</h2><a href="/artikel/">Zum Artikelportal ↗</a></div>'
+            + home_grid(rows) + pager(num, total) + '</section>')
+
+
+def home_news(arts, rows, total):
+    lead, side = arts[0], arts[1:HOME_FEATURED]
     def tag(a): return '<span class="tag">%s</span>' % E(SECTIONS[a['section']])
-    h = ('<h1 class="sr">Intelligenz Welt: KI-News, Modell-Radar und Artikel</h1>'
-         '<section class="lead" aria-label="Top-Story"><a class="lead-main" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></a>'
-         '<div class="lead-side">') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
-    for a in side:
-        h += '<a href="/artikel/%s/"><img src="%s" width="104" height="70" alt="" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), fmt_t(a))
-    h += '</div></section>'
-    if rest:
-        h += '<h2 class="sec" id="neueste-artikel">Weitere Artikel <a href="/artikel/">Alle →</a></h2><div class="tgrid">'
-        for a in rest:
-            h += '<a class="th" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="" loading="lazy" decoding="async">%s<h3>%s</h3><div class="meta">%s</div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), fmt_t(a))
+    h = ('<div class="hp-iw"><div class="hp-mast"><div><p class="hp-kicker">Das KI-Magazin</p>'
+         '<h1>Intelligenz Welt</h1></div><nav class="hp-jumps" aria-label="Direkt zu">'
+         '<a href="#archiv">Neueste Artikel</a><a href="/modelle/">Modell-Radar</a><a href="/tools/">KI-Tools</a></nav></div>'
+         '<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
+         '<a class="hp-lead" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">'
+         '<div class="hp-lead-copy">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
+    if side:
+        h += '<div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
+        for a in side:
+            h += '<a href="/artikel/%s/"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="" loading="lazy" decoding="async"></a>' % (a['slug'], tag(a), E(a['title']), fmt_t(a), thumb(a))
         h += '</div>'
-    items = [{'@type': 'ListItem', 'position': i + 1, 'url': '%s/artikel/%s/' % (BASE, a['slug']), 'name': a['title']} for i, a in enumerate(arts[:10])]
-    h += '<script type="application/ld+json">%s</script>' % json.dumps({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items}, ensure_ascii=False)
-    return h
+    items = [{'@type': 'ListItem', 'position': i+1, 'url': f'{BASE}/artikel/{a["slug"]}/', 'name': a['title']} for i, a in enumerate((arts[:HOME_FEATURED] + rows)[:10])]
+    return h + '</section>' + home_archive(rows, 1, total, first=True) + '</div>' + ld_script({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items})
+
 
 def patch_home(out, arts):
+    from home_pager import archive_intro, route, write_pages
     f = os.path.join(out, 'index.html')
     if not arts or not os.path.exists(f): return
+    arts = sorted(arts, key=lambda a: a['_pub'], reverse=True)
+    rest = arts[HOME_FEATURED:]
+    chunks = [rest[i:i+HOME_PAGE_SIZE] for i in range(0, len(rest), HOME_PAGE_SIZE)] or [[]]
     t = open(f, encoding='utf-8').read()
     m = re.search(r'<div class="hero">.*?</div>\s*(<div class="stats">.*?</div></div>)\s*(?=<div class="grid">)', t, re.S)
-    if not m: return
-    stats = m.group(1)
-    t = t[:m.start()] + home_news(arts) + t[m.end():]
-    t = t.replace('<h2 class="sec">Modell-Radar', stats + '<h2 class="sec">Modell-Radar', 1)
+    if not m: raise RuntimeError('Homepage editorial anchor not found')
+    t = t[:m.start()] + home_news(arts, chunks[0], len(chunks)) + t[m.end():]
+    t = t.replace('<h2 class="sec">Modell-Radar', m.group(1) + '<h2 class="sec">Modell-Radar', 1)
+    t = t.replace('</head>', HOME_CSS + '</head>', 1)
     open(f, 'w', encoding='utf-8').write(t)
+    shutil.copyfile(os.path.join(ROOT, 'tools', 'iw_home.css'), os.path.join(out, 'assets', 'iw-home.css'))
+    head, foot = template(out)
+    def page(n, rows):
+        title = f'Artikelarchiv · Seite {n}'
+        desc = f'Ältere redaktionelle KI-Artikel von Intelligenz Welt, Seite {n} von {len(chunks)}.'
+        top = head_for(head, title + ' | Intelligenz Welt', desc, BASE+route(n), 'website', extra=HOME_CSS)
+        intro = archive_intro('Intelligenz Welt', title, desc)
+        return top + f'<main class="w hp-iw" id="archiv">{intro}{home_archive(rows, n, len(chunks))}</main>' + foot
+    write_pages(out, chunks[1:], page)
+
 
 def patch_site(out, arts):
     link = '<a class="l" href="/artikel/">Artikel</a>'
