@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""English pilot (/en/): a few portraits, translated by hand, subdirectory + hreflang.
+"""English edition (/en/): translated portraits and separately authored articles.
 Usage: python3 tools/en_pilot.py [output-directory]
 Runs after tools/portraits.py. Stdlib only. Only German pages that have an English
 counterpart get hreflang; nothing is auto-translated and nothing else changes."""
@@ -8,6 +8,7 @@ import sys,json,re,html
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import portraits as P
+import en_articles as A
 ROOT=P.ROOT;E=P.E;BASE='https://intelligenz-welt.de'
 KIND={'companies':('Companies','unternehmen','companies'),'models':('AI models','ki-modelle','models')}
 import datetime
@@ -18,9 +19,9 @@ def mark(x):
  lg=x.get('logo')
  if not lg or not lg.get('asset'):return P.portrait_mark(x,True)
  en=dict(x);en['logo']=dict(lg,label=LOGO_EN[lg['label']]);return P.portrait_mark(en,True)
-def main(out):
+def main(out, now=None, *, strict=True):
  out=Path(out);d=load_portraits();en=json.loads((ROOT/'content/en/pilot.json').read_text())
- titles=en['source_titles'];rev=en['reviewed']
+ articles=A.load(ROOT, now, strict=strict);titles=en['source_titles'];rev=en['reviewed']
  template=(out/'impressum/index.html').read_text()
  i=template.index('</header>')+9
  if template.startswith('<script>',i):i=template.index('</script>',i)+9
@@ -30,15 +31,15 @@ def main(out):
  def en_path(g,s=''):return '/en/'+KIND[g][2]+('/'+s if s else '')+'/'
  def alt(de,e):
   return '<link rel="alternate" hreflang="de" href="%s"><link rel="alternate" hreflang="en" href="%s"><link rel="alternate" hreflang="x-default" href="%s">'%(BASE+de,BASE+e,BASE+de)
- def write(p,title,desc,inner,ld,de_url):
-  h=re.sub(r'<title>.*?</title>','<title>'+E(title+' | Intelligenz Welt')+'</title>',head0,flags=re.S)
+ def write(p,title,desc,inner,ld,de_url,extra=''):
+  h=re.sub(r'<title>.*?</title>',lambda _: '<title>'+E(title+' | Intelligenz Welt')+'</title>',head0,flags=re.S)
   h=h.replace('<link rel="alternate" type="application/rss+xml" title="Intelligenz Welt" href="/feed.xml">','<link rel="alternate" type="application/rss+xml" title="Intelligenz Welt (English)" href="/en/feed.xml">',1)
   h=re.sub(r'<script type="application/ld\+json">.*?</script>','',h,flags=re.S)
   h=re.sub(r'<meta (?:name="description"|property="og:[^"]*"|name="twitter:[^"]*")[^>]*>','',h)
   h=re.sub(r'<link rel="canonical"[^>]*>','',h)
   ldj=json.dumps(ld,ensure_ascii=False).replace('</','<\\/')
   x='<meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:locale" content="en_US"><link rel="stylesheet" href="/assets/portraits.css">%s<script type="application/ld+json">%s</script>'%(E(desc),BASE+p,E(title),E(desc),BASE+p,alt(de_url,p) if de_url else '',ldj)
-  h=h.replace('</head>',x+'</head>')
+  h=h.replace('</head>',x+extra+'</head>')
   t=out/(p.strip('/')+'/index.html');t.parent.mkdir(parents=True,exist_ok=True)
   t.write_text(h+top+'<main id="main"><div class="w portraits">'+inner+'</div></main>'+foot)
  def refs(keys):
@@ -80,18 +81,21 @@ def main(out):
      s=s.replace('</head>',alt(de_path(g,x['slug']),p)+'</head>',1)
      s=s.replace('<div class="p-topline">','<p class="p-source"><a href="%s" hreflang="en" lang="en">English version</a></p><div class="p-topline">'%p,1)
      df.write_text(s)
- hub='<div class="p-topline">English pilot</div><h1>AI companies and models, with sources</h1><p class="p-lead">A small English selection of our German AI portraits. Each page is a translated and checked edition of the German original, with primary sources and clear limits. The rest of the site is in German.</p>'
+ hub='<div class="p-topline">English edition</div><h1>AI news, companies and models</h1><p class="p-lead">English articles and a selection of our German AI portraits, with primary sources and clear limits. The rest of the site is in German.</p>'
+ hub+='<section aria-label="English articles"><h2>Latest English articles</h2>'+A.cards(articles[:3])+'<p><a class="p-link" href="/en/articles/">All English articles →</a></p></section><h2>Company and model portraits</h2>'
  hub+='<div class="p-grid">'+''.join('<article class="p-card">%s<span class="p-type">%s</span><h2><a href="%s">%s</a></h2><p>%s</p><a class="p-link" href="%s">Read the portrait →</a></article>'%(mark(x),KIND[g][0],p,E(x['name']),E(t['summary']),p) for g,x,t,p in made)+'</div>'
  hub+='<p class="p-note">Vendor claims are not independent measurements. Source dates are shown on every page. <a href="/ki-modelle/" hreflang="de" lang="de">All portraits (German)</a> · <a href="/en/feed.xml">RSS feed (English)</a></p>'
- write('/en/','AI companies and models, with sources','A small English selection of Intelligenz Welt AI portraits with primary sources.',hub,{'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en','name':'AI companies and models, with sources','url':BASE+'/en/'},None)
+ write('/en/','AI news, companies and models','English articles and selected AI portraits from Intelligenz Welt, with primary sources.',hub,{'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en','name':'AI news, companies and models','url':BASE+'/en/'},None,A.CSS)
+ A.render(articles,out,write)
  # Own sitemap + feed for /en/ (plan: one sitemap and one feed per language).
  import email.utils as _eu
  (out/'en').mkdir(exist_ok=True)
- urls=['/en/']+[p for *_,p in made]
- (out/'en/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join('<url><loc>%s%s</loc><lastmod>%s</lastmod></url>'%(BASE,u,rev) for u in urls)+'</urlset>')
+ urls=['/en/',A.LIST]+[p for *_,p in made]
+ (out/'en/sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="'+A.IMAGE_NS+'">'+''.join('<url><loc>%s%s</loc>%s</url>'%(BASE,u,'' if u in ('/en/',A.LIST) else '<lastmod>'+rev+'</lastmod>') for u in urls)+''.join(A.sitemap(a) for a in articles)+'</urlset>')
  revdt=datetime.datetime.fromisoformat(rev+'T09:00:00+01:00')
  items=''.join('<item><title>%s</title><link>%s</link><guid>%s</guid><description>%s</description><pubDate>%s</pubDate><author>Philipp Paulik</author></item>'%(E(x['name']+' at a glance'),BASE+p,BASE+p,E(t['summary']+' Sources: '+', '.join(dict.fromkeys(d['sources'][k]['url'] for k in x['sources'] if k in d['sources']))),_eu.format_datetime(revdt)) for g,x,t,p in made)
- (out/'en/feed.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Intelligenz Welt (English)</title><link>%s/en/</link><description>English pilot: curated AI company and model portraits with primary sources.</description><language>en</language>%s</channel></rss>'%(BASE,items))
+ (out/'en/feed.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/"><channel><title>Intelligenz Welt (English)</title><link>%s/en/</link><atom:link href="%s/en/feed.xml" rel="self" type="application/rss+xml"/><description>English-language AI articles and selected company and model portraits.</description><language>en</language>%s%s</channel></rss>'%(BASE,BASE,''.join(A.rss(a) for a in articles[:60]),items))
+ A.news_sitemap(articles,out,now)
  # Keep /en/ URLs out of the German sitemap; register the English one in robots.txt.
  sp=out/'sitemap.xml'
  if sp.exists():
@@ -110,4 +114,4 @@ def main(out):
     s+='- [%s](%s%s): %s\n'%(x['name'].replace('[','(').replace(']',')'),BASE,p,t['summary'].replace('\n',' '))
    lp.write_text(s)
  print('en pilot: %d pages + hub'%len(made))
-if __name__=='__main__':main(sys.argv[1])
+if __name__=='__main__':main(sys.argv[1], strict=False)
