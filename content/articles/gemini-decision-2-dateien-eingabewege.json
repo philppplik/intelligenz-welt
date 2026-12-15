@@ -1,0 +1,105 @@
+{
+  "slug": "gemini-decision-2-dateien-eingabewege",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "Gemini Decision 2: Medien an die API übergeben",
+  "meta": "Welche Dateien Gemini Decision 2 annimmt: Wie Base64, HTTPS und Files API zusammenhängen und welche Grenzen für PDFs und andere Medien dokumentiert sind.",
+  "dek": "Google dokumentiert für die Decisions API mehrere Dateiwege. Welche Größen und Adressen zulässig sind, hängt davon ab, wie das Material übergeben wird.",
+  "short_answer": "Gemini Decision 2 verarbeitet Medien über die Decisions API als eingebettete Base64-Daten oder über unterstützte Adressen. Der Leitfaden nennt für eingebettete Daten bis zu 100 MB je Anfrage, bei PDFs 50 MB. Für externe URLs stehen bis zu 15 MB je Adresse. Größere oder wiederholt verwendete Dateien können über die Files API referenziert werden.",
+  "published": "2026-12-16T00:10:00+01:00",
+  "modified": "2026-12-16T00:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dec",
+    "API",
+    "KI-Modelle"
+  ],
+  "key_takeaways": [
+    "MIME-Typ muss zum Eingabeblock passen",
+    "100 MB eingebettet, bei PDFs 50 MB",
+    "Externe HTTPS-URLs bis 15 MB laut Leitfaden",
+    "Keine direkten gs://-Adressen"
+  ],
+  "hero": {
+    "alt": "Mehrere Glasplatten mit einfachen Linien",
+    "caption": "KI-generiertes Symbolbild zur Modellankündigung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Das Dateiformat gehört zum Eingabeblock"
+    },
+    {
+      "t": "p",
+      "x": "Googles Leitfaden unterscheidet Eingabeblöcke für Bilder, Audio, Video und Dokumente. Jeder Medienblock braucht den zur Datei passenden MIME-Typ; als Beispiele nennt die Dokumentation MP4 für Video, WAV für Audio und `application/pdf` für PDFs. Ein allgemeiner Binärtyp oder ein falscher Blocktyp wird laut Google abgewiesen [1]. Das hilft bei der Fehlersuche: Eine Datei kann für einen Menschen abspielbar sein und dennoch am nicht passenden API-Format scheitern."
+    },
+    {
+      "t": "h2",
+      "x": "Kleine Dateien direkt mitschicken"
+    },
+    {
+      "t": "p",
+      "x": "Für direkt eingebettete Base64-Daten nennt der Leitfaden bis zu 100 MB pro Anfrage, für PDFs bis zu 50 MB [1]. Die Zahlen beschreiben diesen Übertragungsweg. Sie garantieren weder, dass jedes Medium innerhalb seiner inhaltlichen Kontextgrenze bleibt, noch, dass ein extern bereitgestelltes Objekt genauso groß sein darf. Für Teams ist es praktisch, die Dateiart und die Größe zu prüfen, bevor der Client den eigentlichen Bewertungsauftrag baut."
+    },
+    {
+      "t": "h2",
+      "x": "Adressen für vorhandene oder wiederverwendete Medien"
+    },
+    {
+      "t": "p",
+      "x": "Der Leitfaden nennt Files-API-Adressen, öffentliche YouTube-URLs für Video und öffentliche oder signierte HTTPS-URLs. Für externe URLs nennt Google bis zu 15 MB je Adresse. Direkte `gs://`-Adressen unterstützt die Decisions API laut Doku nicht [1]. Wenn ein internes Archiv solche Adressen nutzt, kann der Client sie deshalb nicht bloß unverändert weiterreichen. Ein Team muss prüfen, welcher dokumentierte Weg zur vorgesehenen Verarbeitung und zu seinen Freigaben passt."
+    },
+    {
+      "t": "p",
+      "x": "Für eine Datei, die mehrfach bewertet werden soll, beschreibt Google die Files API als eigenen Weg: Die Datei wird hochgeladen und danach anhand der zurückgegebenen URI referenziert. Ein wiederverwendbarer Datei-Verweis ist allerdings nicht mit einer Zusage zu einem späteren Cache-Tarif gleichzusetzen. Hier geht es nur darum, wie das Material zur Anfrage gelangt."
+    },
+    {
+      "t": "h2",
+      "x": "Technische Grenzen vor dem Start festhalten"
+    },
+    {
+      "t": "p",
+      "x": "Für Bild, Video und PDF nennt Google Optionen zur Medienauflösung. Audio hat laut Leitfaden keine entsprechende Auflösungseinstellung [1]. Wer mehrere Medienarten verarbeitet, sollte diese Parameter nicht blind für jeden Block setzen. Bei vertraulichem Material ist die Erlaubnis zur Übertragung ein eigener Prüfschritt; es sollte nicht allein wegen einer einfachen URL öffentlich gemacht werden. Bei PDF-Dokumenten kommen laut Google standardmäßig gerenderte Seitenbilder und eingebetteter Text zusammen an. Der Leitfaden beschreibt auch die Auswahl einzelner Inhaltsebenen und Seitenbereiche [1]. Wir haben nur den Leitfaden geprüft und keine Dateien hochgeladen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google: Decisions API",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie groß darf ein direkt eingebettetes PDF sein?",
+      "a": "Google nennt bis zu 50 MB für den eingebetteten Weg."
+    },
+    {
+      "q": "Kann die API direkt auf gs://-Adressen zugreifen?",
+      "a": "Nicht laut dem geöffneten Leitfaden. Er nennt dafür andere dokumentierte Wege wie die Files API."
+    },
+    {
+      "q": "Gibt es eine Auflösungseinstellung für Audio?",
+      "a": "Nein. Der Leitfaden nennt für Audio keine Einstellung dieser Art."
+    }
+  ],
+  "related": [
+    "google-gemini-decision-2-decisions-api-start",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "internal_link_proposals": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ],
+  "backlink_proposals": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ]
+}

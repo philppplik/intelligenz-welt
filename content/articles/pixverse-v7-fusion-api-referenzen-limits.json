@@ -1,0 +1,111 @@
+{
+  "slug": "pixverse-v7-fusion-api-referenzen-limits",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "PixVerse V7: Was der Fusion-Endpunkt annimmt",
+  "meta": "PixVerse V7 akzeptiert am Fusion-Endpunkt 30 Bilder sowie bis zu fünf Video- und Audioclips. Welche Referenz- und Ausgabegrenzen Sie getrennt prüfen.",
+  "dek": "Die PixVerse-Fusion-API nennt für V7 eigene Referenzgrenzen. Die 50 Bilder aus der Launchmeldung sind nicht die Zahl für diesen konkreten Endpunkt.",
+  "short_answer": "Für `v7` im Fusion-Endpunkt dokumentiert PixVerse bis zu 30 Bilder sowie bis zu fünf Video- und fünf Audioclips. Jeder Video- oder Audioclip muss drei bis 30 Sekunden lang sein; die Summen je Medientyp sind separat auf 30 Sekunden begrenzt. Die manuell einstellbare Ausgabelänge ist eine andere Angabe: drei bis 60 Sekunden.",
+  "published": "2026-12-16T00:08:00+01:00",
+  "modified": "2026-12-16T00:08:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "pix",
+    "API",
+    "KI-Modelle"
+  ],
+  "key_takeaways": [
+    "30 Bilder am konkreten Fusion-Endpunkt",
+    "Je bis zu fünf Videos und Audioclips",
+    "Referenzdauer getrennt von Ausgabedauer",
+    "Tonreferenzen und Ausgabeton getrennt"
+  ],
+  "hero": {
+    "alt": "Glasrahmen auf getrennten Lichtbahnen",
+    "caption": "KI-generiertes Symbolbild zur Modellankündigung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Ankündigung und API-Seite beantworten verschiedene Fragen"
+    },
+    {
+      "t": "p",
+      "x": "Der Startartikel von PixVerse spricht allgemein von bis zu 50 Bildern sowie fünf Video- und fünf Audioclips [2]. Für den konkreten Referenz-zu-Video-Endpunkt steht in der technischen Tabelle dagegen `v7` mit bis zu 30 Bildern und jeweils bis zu fünf Video- und Audioclips [1]. Wer über genau diesen Weg arbeitet, sollte die engere Zahl aus der Endpunktdokumentation verwenden. Die Ankündigung belegt nicht, dass ein Fusion-Aufruf 50 Bilder akzeptiert."
+    },
+    {
+      "t": "h2",
+      "x": "Dauer der Referenzen getrennt zählen"
+    },
+    {
+      "t": "p",
+      "x": "PixVerse verlangt für jeden Audio- oder Videoclip drei bis 30 Sekunden. Die Videos dürfen zusammen höchstens 30 Sekunden umfassen; für Audio gilt unabhängig davon eine eigene Grenze von ebenfalls 30 Sekunden [1]. Ein zweisekündiger Clip wird laut Dokumentation nicht dadurch gültig, dass alle Referenzen zusammen unter der Grenze bleiben. Das ist ein anderer Check als die Anzahl der Dateien. Ein Projekt kann beides vor der Generierung anhand seiner Eingaben prüfen."
+    },
+    {
+      "t": "h2",
+      "x": "Ausgabe und Ton getrennt einstellen"
+    },
+    {
+      "t": "p",
+      "x": "Die Seite nennt für den V7-Fusion-Aufruf drei bis 60 Sekunden Ausgabedauer. Bei reinem Audio kann die Dauer weggelassen werden; dokumentierter Standard sind dann fünf Sekunden. Nur für solche Audio-Aufrufe muss ein festes Seitenverhältnis gewählt werden. Mit Bildern oder Videos führt die Tabelle auch `auto` auf [1]. Die Angaben betreffen die Ausgabe, nicht die Dauer eines einzelnen hochgeladenen Referenzclips."
+    },
+    {
+      "t": "p",
+      "x": "Für den erzeugten Ton gibt es laut Doku einen eigenen Schalter `generate_audio_switch`. Er aktiviert nicht die Audio-Referenz als Eingabe. Umgekehrt bedeutet ein übergebener Audioclip nicht allein, dass das Ausgabevideo Ton enthält [1]. Für eine Anfrage lohnt es sich deshalb, zuerst die Referenzmedien, dann das gewünschte Ergebnisformat und zuletzt den Ausgabeton festzulegen."
+    },
+    {
+      "t": "h2",
+      "x": "Was für einen Produktionsauftrag offenbleibt"
+    },
+    {
+      "t": "p",
+      "x": "Das sind technische Eingabegrenzen, keine Zusage zur erzielten Bildtreue oder zur Tonqualität. Wer erlaubtes Referenzmaterial vorbereitet, sollte die gültigen Kombinationen für diesen Endpunkt erfassen und sie nicht auf andere PixVerse-Aufrufe übertragen. Die technische Seite nennt für die Ausgabe außerdem 480p, 720p, 1080p und `2k` in Kleinschreibung [1]. Unterschiedliche Auflösung und Seitenverhältnis sind zwei getrennte Felder: Hochformat ist keine eigene Auflösungsstufe, sondern eine Frage des gewünschten Formats. Zur Prüfung der Angaben wurde die öffentliche Dokumentation geöffnet; Bilder, Ton und Videomaterial wurden nicht an die API gesendet."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixVerse: Reference to Video Fusion",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/reference-to-video-fusion-43051214e0",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "PixVerse: Vorstellung von V7",
+      "publisher": "PixVerse",
+      "url": "https://pixverse.ai/en/blog/pixverse-unveils-v7",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind für Fusion 50 Bilder dokumentiert?",
+      "a": "Nein. Die konkrete V7-Fusion-Tabelle nennt bis zu 30 Bilder."
+    },
+    {
+      "q": "Darf ein Referenzclip eine Minute lang sein?",
+      "a": "Nein. Die Seite begrenzt jeden Video- oder Audioclip auf 30 Sekunden. Bis zu 60 Sekunden betreffen die Ausgabe."
+    },
+    {
+      "q": "Schaltet eine Audioreferenz den Ausgabeton ein?",
+      "a": "Die Doku trennt Audio-Referenzen als Eingabe und den Schalter für Ausgabeton."
+    }
+  ],
+  "related": [
+    "pixverse-v7-video-modell-start",
+    "pixverse-v7-api-preise-credits",
+    "happywan-alibaba-videomodell-45-sekunden-clips"
+  ],
+  "internal_link_proposals": [
+    "happywan-alibaba-videomodell-45-sekunden-clips",
+    "kling-4-5-preview-45-sekunden",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ],
+  "backlink_proposals": [
+    "happywan-alibaba-videomodell-45-sekunden-clips",
+    "kling-4-5-preview-45-sekunden"
+  ]
+}

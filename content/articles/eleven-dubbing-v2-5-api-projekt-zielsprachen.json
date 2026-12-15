@@ -1,0 +1,107 @@
+{
+  "slug": "eleven-dubbing-v2-5-api-projekt-zielsprachen",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "Eleven Dubbing v2.5: Projekt, Zielsprache und Datei",
+  "meta": "So beschreibt ElevenLabs die Dubbing-API: Projekt anlegen, Zielsprache hinzufügen, Status prüfen und nach Abschluss die fertige Synchronfassung abrufen.",
+  "dek": "In der ElevenLabs-API sind Projekterstellung und Generierung für eine Zielsprache getrennt. Der offizielle Schnellstart zeigt die Reihenfolge und Statuswerte.",
+  "short_answer": "ElevenLabs dokumentiert für Dubbing v2.5 einen mehrstufigen Ablauf: Ein Projekt mit `dubbing_v2.5` anlegen, die Vorbereitung abwarten, eine Zielsprache hinzufügen und nach erfolgreicher Generierung die Datei abrufen. Der Schnellstart behandelt Medien, für die das Team die notwendigen Rechte hat. Die dokumentierten Modell- und Statusfelder ersetzen keine Freigabe für ein bestimmtes Konto.",
+  "published": "2026-12-16T00:07:00+01:00",
+  "modified": "2026-12-16T00:07:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dub",
+    "API",
+    "KI-Modelle"
+  ],
+  "key_takeaways": [
+    "dubbing_v2.5 bei der Projektanlage",
+    "Vorbereitung und Sprachgenerierung getrennt",
+    "Ein eigenes Ergebnis je Zielsprache",
+    "Keine automatische Veröffentlichung"
+  ],
+  "hero": {
+    "alt": "Zwei miteinander verbundene Glasringe",
+    "caption": "KI-generiertes Symbolbild zur Modellankündigung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die Modell-ID gehört zur Projektanlage"
+    },
+    {
+      "t": "p",
+      "x": "Im offiziellen Schnellstart legt ElevenLabs zunächst ein Dubbing-Projekt mit einer Quell-URL, der Ausgangssprache und der Modellkennung `dubbing_v2.5` an. Die Dokumentation nennt dieselbe Kennung ausdrücklich für die Projektanlage [1][2]. In einem eigenen Projekt sollte das Team nur Material verwenden, das es für diese Verarbeitung freigegeben hat. Dass der Leitfaden eine erreichbare Beispieldatei verwendet, ist keine Aufforderung, interne Aufnahmen für den Aufruf öffentlich bereitzustellen."
+    },
+    {
+      "t": "h2",
+      "x": "Erst vorbereiten, dann eine Zielsprache anlegen"
+    },
+    {
+      "t": "p",
+      "x": "Nach der Anlage fragt das Beispiel den Projektstatus ab. Der Schritt dient der Vorbereitung und Transkription des Materials. Erst wenn das Projekt `ready` meldet, erstellt das Beispiel die Zielsprache. Bei `failed` bricht es ab [1]. Für die Oberfläche einer Anwendung ist diese Trennung nützlich: Ein erfolgreich angelegtes Projekt bedeutet noch nicht, dass eine synchronisierte Fassung existiert. Die Oberfläche sollte diesen Unterschied benennen und bei einem Fehler nicht fälschlich auf einen Download warten."
+    },
+    {
+      "t": "h2",
+      "x": "Die Zielsprache hat einen eigenen Status"
+    },
+    {
+      "t": "p",
+      "x": "Der Schnellstart erstellt eine spanische Zielfassung, prüft ihren Status bis `completed` und lädt dann den dokumentierten Audio-Ausgang über eine signierte URL herunter. Meldet die Sprachaufgabe `failed`, behandelt das Beispiel dies als Fehler der Generierung [1]. Daraus ergibt sich eine klare Zuordnung: Ein Projekt beschreibt das Ausgangsmaterial; der konkrete Sprachstand und die zugehörige Ausgabe gehören zur Zielaufgabe. Wer mehrere Ziele verwaltet, sollte sie in der Anwendung auch getrennt anzeigen."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Download ist noch keine Freigabe"
+    },
+    {
+      "t": "p",
+      "x": "Eine fertige Datei sollte zuerst mit dem freigegebenen Ausgangsmaterial verglichen werden. Gerade bei Namen, Zahlen und verpflichtenden Textteilen reicht eine technische Erfolgsmeldung nicht. Außerdem sollte eine Anwendung die signierte Downloadadresse nicht mit einem öffentlichen Freigabelink verwechseln. Die Beobachtung, dass der Anbieter im Beispiel verlustfreies Audio als FLAC speichert, macht keine Aussage über jedes Medienformat oder jeden Tarif [1]. Ein Team kann den Ablauf auch in einer internen Checkliste abbilden: zunächst die konkrete Quelle dem Projekt zuordnen, anschließend den Status je Sprachziel festhalten und zum Schluss die geprüfte Datei eindeutig benennen. Besonders bei ähnlichen Sprachfassungen verhindert diese Trennung, dass beim Export die falsche Datei dem richtigen Projekt zugeordnet wird. Das ist ein organisatorischer Vorschlag, keine zusätzliche API-Vorgabe. Es gab für diesen Artikel weder einen Upload eigener Aufnahmen noch einen kostenpflichtigen Test."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ElevenLabs: Dubbing-Schnellstart",
+      "publisher": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/eleven-api/guides/cookbooks/dubbing.mdx",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "ElevenLabs: Dubbing-Dokumentation",
+      "publisher": "ElevenLabs",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/dubbing.mdx",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wo wird dubbing_v2.5 übergeben?",
+      "a": "Laut offizieller Doku bei der Anlage des Dubbing-Projekts."
+    },
+    {
+      "q": "Bedeutet ready, dass der Dub fertig ist?",
+      "a": "Nein. Ready ist der Projektstatus nach Vorbereitung. Das Sprachziel muss im Beispiel completed erreichen."
+    },
+    {
+      "q": "Kann die fertige Fassung direkt veröffentlicht werden?",
+      "a": "Ein erfolgreicher API-Abruf ist keine redaktionelle Freigabe. Material, Übersetzung und geplante Nutzung müssen geprüft sein."
+    }
+  ],
+  "related": [
+    "eleven-dubbing-v2-5-modell-start-lokalisierung",
+    "elevenlabs-scribe-v3-echtzeit-sprecher",
+    "eva-bench-multilingual-sprachagenten-neun-sprachen"
+  ],
+  "internal_link_proposals": [
+    "elevenlabs-scribe-v3-echtzeit-sprecher",
+    "eva-bench-multilingual-sprachagenten-neun-sprachen",
+    "kling-4-5-preview-45-sekunden"
+  ],
+  "backlink_proposals": [
+    "elevenlabs-scribe-v3-echtzeit-sprecher",
+    "eva-bench-multilingual-sprachagenten-neun-sprachen"
+  ]
+}
