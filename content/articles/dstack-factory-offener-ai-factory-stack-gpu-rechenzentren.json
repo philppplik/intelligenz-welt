@@ -1,0 +1,105 @@
+{
+  "slug": "dstack-factory-offener-ai-factory-stack-gpu-rechenzentren",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "dstack Factory: Serverlose Inferenz aus eigenen GPUs",
+  "meta": "dstack Factory macht GPU-Rechenzentren zu Inferenzanbietern: ein offener Stack mit Routing, Optimierung durch Agenten, Mandantenfähigkeit und Abrechnung.",
+  "dek": "Mit dstack Factory stellt dstack einen offenen AI-Factory-Stack vor, der rohe GPU-Kapazität in serverlose Inferenz verwandelt, inklusive cache-bewusstem Routing, agentenbasierter Optimierung, Mandanten und Token-Abrechnung.",
+  "short_answer": "dstack Factory ist ein offener Stack, der GPU-Rechenzentren in Inferenzanbieter verwandelt. Er bündelt Kapazitätsverwaltung, Inferenz im Produktivbetrieb, agentenbasierte Optimierung sowie Mandanten mit Messung und Abrechnung. Modelle laufen auf NVIDIA-, AMD- und Tenstorrent-Beschleunigern, auf Bare Metal oder Kubernetes. Ein Preset-Register liefert geprüfte Konfigurationen mit Benchmarks.",
+  "published": "2026-12-15T10:40:00+01:00",
+  "modified": "2026-12-15T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dstack",
+    "inferenz",
+    "gpu-rechenzentren",
+    "open-source",
+    "self-hosting"
+  ],
+  "key_takeaways": [
+    "dstack Factory führt rohe GPU-Kapazität zu serverloser Inferenz auf NVIDIA-, AMD- und Tenstorrent-Hardware.",
+    "Cache-bewusstes Routing und getrennte Prefill- und Decode-Gruppen sollen die Ausbeute pro Megawatt erhöhen.",
+    "Ein Preset-Register liefert geprüfte Konfigurationen; GLM-5.3 auf GB200 NVL72 bedient laut Anbieter 48 Coding-Agenten mit dreimal niedrigerer p50-Zeit bis zum ersten Token als die schnellsten OpenRouter-Endpunkte.",
+    "Bei Crusoe steigerte ein Optimierungs-Agent den Durchsatz in drei Sitzungen von 2.188 auf 5.114 Token pro Sekunde. Laut dstack.",
+    "Alle Benchmarks stammen vom Anbieter beziehungsweise einem gemeinsamen Kundenprojekt."
+  ],
+  "hero": {
+    "alt": "Gestapelte blaue Datenwellen über einem Punktfeld vor einem dunkelblauen Verlauf.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "dstack hat am 9. Dezember dstack Factory vorgestellt, einen offenen AI-Factory-Stack für Betreiber von GPU-Rechenzentren und Inferenzanbieter [1]. Der Stack führt rohe GPU-Kapazität zu serverloser Inferenz auf NVIDIA-, AMD- und Tenstorrent-Beschleunigern, auf Bare Metal oder Kubernetes, eigener oder gemieteter Hardware [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Vier Bausteine für Tokens pro Megawatt"
+    },
+    {
+      "t": "p",
+      "x": "dstack Factory besteht aus vier Teilen: Kapazitätsverwaltung, Inferenz im Produktivbetrieb, Inferenzoptimierung sowie Mandantenfähigkeit mit Messung und Abrechnung [1]. Jede Anfrage landet bei einem Router, der den Arbeitsknoten wählt, dessen KV-Cache das Präfix bereits enthält; Prefill und Decode laufen als getrennte Replikagruppen und tauschen den Cache über NIXL oder Mooncake aus [1]. Ausgefallene Replikas werden neu gestartet, während die übrigen weiter ausliefern; Aktualisierungen laufen im Rolling-Verfahren, und Replikagruppen skalieren bis auf null [1]. Das Serving ist framework-unabhängig: vLLM, SGLang und TensorRT-LLM laufen aus ihren Original-Images, neue Modelle und Engine-Releases seien am Tag ihres Erscheinens nutzbar [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Presets ab Tag null"
+    },
+    {
+      "t": "p",
+      "x": "Ein Register hält geprüfte Presets für offene Frontier-Modelle auf konkreter Hardware, jedes mit angehängtem Benchmark [1]. Für GLM-5.3 auf GB200-NVL72-Knoten nennt dstack ein Beispiel: 48 Coding-Agenten parallel, mit demselben p50-Durchsatz pro Nutzer wie die drei schnellsten GLM-5.3-Endpunkte auf OpenRouter, bei etwa dreimal niedrigerer p50-Zeit bis zum ersten Token und mindestens doppelt so hohem Durchsatz pro Nutzer am p99 [1]. Der Benchmark spielt echte Claude-Code-Sitzungen nach; eine GPU-Stunde der Flotte erzeuge 313.000 Ausgabetoken. Laut dstack entspräche das bei den ausgewählten API-Endpunkten 13,51 bis 20,71 Dollar. Das ist kein Vergleich der vollständigen Betriebskosten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Optimierung durch Agenten, Abrechnung pro Token"
+    },
+    {
+      "t": "p",
+      "x": "Ein agentenbasiertes Werkzeug stimmt Modelle auf den realen Verkehr und die eigenen Latenz- und Kontextvorgaben ab, von einer einzelnen GPU bis zum Rack [1]. Beim Cloud-Anbieter Crusoe habe das Werkzeug den Durchsatz von GLM-5.3 auf GB200 NVL72 in drei Sitzungen von 2.188 auf 5.114 Token pro Sekunde gesteigert, ein Plus von 134 Prozent, ohne Patches oder eigene Kernel; die Flotte habe ein Preset-Agent selbst entworfen [1]. Auf der Mandantenseite misst das Gateway Eingabe-, Cache- und Ausgabetoken jeder Anfrage pro Mandant, Nutzer und Modell; Quoten deckeln Anfragen und Token, eine optionale Abrechnung belastet Prepaid-Guthaben [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Sämtliche Benchmarks stammen von dstack beziehungsweise aus dem gemeinsamen Projekt mit Crusoe und wurden nicht unabhängig geprüft [1]. Der Stack setzt eigene oder gemietete GPU-Kapazität voraus; dstack verweist Interessenten auf Whitepaper und Demo [1]."
+    },
+    {
+      "t": "p",
+      "x": "dstack Factory ist selbst gehostet und richtet sich an Betreiber, die Token intern und an eigene Kunden ausliefern wollen [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing dstack Factory: the open AI factory stack",
+      "publisher": "dstack (Blog)",
+      "url": "https://dstack.ai/blog/dstack-factory/",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist dstack Factory?",
+      "a": "Ein offener Stack, der GPU-Rechenzentren in Inferenzanbieter verwandelt: Kapazitätsverwaltung, produktive Inferenz, agentenbasierte Optimierung sowie Mandanten mit Messung und Abrechnung."
+    },
+    {
+      "q": "Auf welcher Hardware läuft dstack Factory?",
+      "a": "Auf NVIDIA-, AMD- und Tenstorrent-Beschleunigern, auf Bare Metal oder Kubernetes, mit eigener oder gemieteter Kapazität. Das Serving nutzt vLLM, SGLang oder TensorRT-LLM aus den Original-Images."
+    }
+  ],
+  "related": [
+    "modal-server-deploy-beliebige-oci-container-cli-gpu",
+    "localstack-saas-emulatoren-stripe-slack-lokale-tests",
+    "sglang-1-0-stabile-regeln-und-deepseek-auf-16-gb-gpu"
+  ],
+  "internal_link_proposals": [
+    "modal-server-deploy-beliebige-oci-container-cli-gpu",
+    "localstack-saas-emulatoren-stripe-slack-lokale-tests",
+    "sglang-1-0-stabile-regeln-und-deepseek-auf-16-gb-gpu"
+  ],
+  "backlink_proposals": [
+    "modal-server-deploy-beliebige-oci-container-cli-gpu",
+    "localstack-saas-emulatoren-stripe-slack-lokale-tests"
+  ]
+}

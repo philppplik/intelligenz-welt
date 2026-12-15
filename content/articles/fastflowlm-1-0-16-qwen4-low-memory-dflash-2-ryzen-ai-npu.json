@@ -1,0 +1,117 @@
+{
+  "slug": "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "FastFlowLM 1.0.16: Was 4 GB NPU-Speicher wirklich bedeuten",
+  "meta": "FastFlowLM 1.0.16 trennt NPU-Reservierung, freien Arbeitsspeicher und Downloadgröße bei Qwen4. Dazu: Was der Anbieter für DFlash 2 gemessen hat.",
+  "dek": "FastFlowLM reserviert für eine Variante von Qwen4 nun 4 statt 22 GB für die NPU. Das ist weder der gesamte Arbeitsspeicher noch die Größe des Downloads.",
+  "short_answer": "FastFlowLM 1.0.16 reserviert bei Qwen4 Low-Memory 4 statt 22 GB für die NPU. Es rechnet die MoE-Experten auf der CPU. Der Anbieter nennt daneben etwa 16 GB freien Arbeitsspeicher für volles Tempo und einen Download von rund 38,4 GB. DFlash 2 ist eine separate Modellvariante und kam im Anbietertest bei fünf Prompts im Schnitt auf das 2,7-Fache [1].",
+  "published": "2026-12-15T10:30:00+01:00",
+  "modified": "2026-12-15T10:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "fastflowlm",
+    "amd-ryzen-ai",
+    "npu",
+    "lokale-llms",
+    "open-source"
+  ],
+  "key_takeaways": [
+    "4 GB sind für die NPU reserviert, kein Gesamtbedarf: Schnell läuft das Modell laut Anbieter mit 16 GB freiem Arbeitsspeicher, der Download umfasst rund 38,4 GB [1].",
+    "Die separate DFlash-2-Variante kam bei fünf Anbieterprompts im Schnitt auf 2,7-faches Decode-Tempo. Gemma 4 E4B nutzt eine andere Draft-Technik [1].",
+    "Neu sind Sprachmodelle (Cohere Transcribe 2, Whisper Medium) und das Entscheidungsmodell d1-Omni.",
+    "Der NPU-Kern von FastFlowLM (Engines, Kernel, Gewichtskonverter) ist jetzt vollständig quelloffen.",
+    "Alle Tempowerte stammen vom Anbieter und gelten für konkrete Ryzen-AI-Hardware."
+  ],
+  "hero": {
+    "alt": "Ein leuchtender blauer Chip mit feinen Leiterbahnen vor einem dunkelblauen Verlauf.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "FastFlowLM, die auf AMD-Ryzen-AI-NPUs spezialisierte LLM-Laufzeit, hat Version 1.0.16 veröffentlicht [1]. Das Release vom 12. Dezember konzentriert sich auf drei Hebel: mehr Modelle auf begrenztem Speicher, schnelleres Decoding durch Draft-Modelle und neue Bausteine für Sprache und Entscheidungen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Qwen4 mit 4 statt 22 GB NPU-Speicher"
+    },
+    {
+      "t": "p",
+      "x": "Die Variante qwen4-lowmem:35b-a3b reserviert für die NPU 4 statt 22 GB. Laut Release laufen die ausgewählten MoE-Experten auf der CPU; der Rest läuft auf der NPU. Die Gewichte werden für diese Variante auf rund 3,25 Bit quantisiert. Die 4 GB sind kein Gesamt-RAM-Bedarf: Der Anbieter nennt 16 GB freien Arbeitsspeicher für volles Tempo und 10 bis 12 GB für einen langsameren Betrieb. Rund 38,4 GB sind die Downloadgröße, nicht der Speicherverbrauch. Für diese Variante muss die CPU AVX-512 VNNI unterstützen [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die separate Variante qwen4-dflash2:35b-a3b setzt auf ein Entwurfsmodell von RadixArk. Es läuft auf der CPU und benötigt laut Release etwa 0,5 GB zusätzlich. Die NPU prüft den Token-Entwurf am Basismodell. Bei fünf Testprompts stieg das Decode-Tempo im Anbietertest von 14,8 auf 40,0 Token pro Sekunde, im Schnitt auf das 2,7-Fache. Das sagt weder etwas über jedes Gespräch noch über die Geschwindigkeit der Low-Memory-Variante aus [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Draft-Decoding für Gemma 4, neue Sprachmodelle"
+    },
+    {
+      "t": "p",
+      "x": "Auch Gemma 4 E4B bekommt einen Assistenten: Googles MTP läuft als Entwurfsmodell auf der NPU und beschleunigt Mathe, Code und Werkzeugaufrufe um das 1,7- bis 2,2-Fache, solange die Unterhaltung unter 1.024 Token bleibt [1]. Neu im Katalog sind zudem die Sprachmodelle Cohere Transcribe 2 (Nano) und Whisper Medium, das Vision-Modell MiniCPM-V 4.7 und d1-Omni, ein Entscheidungsmodell, das Text, Bilder und Audio liest [1]."
+    },
+    {
+      "t": "p",
+      "x": "FastFlowLM läuft auf allen Ryzen-AI-Chips mit XDNA2-NPU (Strix, Strix Halo, Kraken und Gorgon Point), unterstützt NPU und integrierte GPU, umfasst als Runtime nur 17 MB und erlaubt Kontexte bis zu 256.000 Token [2]. Der NPU-Kern ist inzwischen vollständig quelloffen: Engines, NPU-Kernel und der Gewichtskonverter liegen im flm-dev-kit [2]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Die Tempo- und Speicherwerte stammen aus Herstellerangaben zu konkreten Ryzen-AI-Systemen, nicht aus einem eigenen Test. Die Treiberversion 32.0.203.311 bezieht sich auf Windows; für Linux gelten die Installationshinweise des Projekts. Wer ein Gerät auswählt, sollte freien Speicher, CPU-Unterstützung und NPU-Treiber getrennt prüfen [1][2]."
+    },
+    {
+      "t": "p",
+      "x": "FastFlowLM steht als Windows-Installer und für Linux bereit; ein Modell startet per flm run, ein lokaler Server per flm serve [2]. Wer die Messwerte nachlesen will, findet die Benchmarks zu Qwen4 und Gemma 4 direkt im Release [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FastFlowLM v1.0.16 Release Notes",
+      "publisher": "GitHub (ROCm/FastFlowLM)",
+      "url": "https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.16",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "ROCm/FastFlowLM (Repository und README)",
+      "publisher": "GitHub",
+      "url": "https://github.com/ROCm/FastFlowLM",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Qwen in FastFlowLM: Modellvarianten und Voraussetzungen",
+      "publisher": "FastFlowLM",
+      "url": "https://fastflowlm.com/docs/models/qwen/",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist FastFlowLM?",
+      "a": "Eine Open-Source-Laufzeit, die Sprachmodelle mit Vision, Audio, Embedding und MoE auf den NPUs und integrierten GPUs von AMD Ryzen AI ausführt."
+    },
+    {
+      "q": "Reichen 4 GB RAM für Qwen4 Low-Memory?",
+      "a": "Nein. Die Angabe bezeichnet die für die NPU reservierte Menge. Laut Release sind zusätzlich der freie Arbeitsspeicher für die Ausführung und die Größe des Modelldownloads zu beachten. DFlash 2 ist eine getrennte Variante [1]."
+    }
+  ],
+  "related": [
+    "sglang-1-0-stabile-regeln-und-deepseek-auf-16-gb-gpu",
+    "cloudflare-infire-rust-inferenz-engine-open-source",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu"
+  ],
+  "internal_link_proposals": [
+    "sglang-1-0-stabile-regeln-und-deepseek-auf-16-gb-gpu",
+    "cloudflare-infire-rust-inferenz-engine-open-source",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu"
+  ],
+  "backlink_proposals": [
+    "sglang-1-0-stabile-regeln-und-deepseek-auf-16-gb-gpu",
+    "cloudflare-infire-rust-inferenz-engine-open-source"
+  ]
+}
