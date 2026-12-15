@@ -1,0 +1,103 @@
+{
+  "slug": "lyria-4-audioexport-mp3-wav",
+  "lang": "de",
+  "section": "news",
+  "type": "explainer",
+  "rubric_id": 1,
+  "title": "Lyria 4: Wann MP3 genügt und wann WAV sinnvoll ist",
+  "meta": "Lyria 4 erzeugt laut Google Songs in 48-kHz-Stereo. Wann das MP3-Standardformat genügt, wann WAV sinnvoll ist und was beide Angaben nicht versprechen.",
+  "dek": "MP3 ist bei Lyria 4 die Standardeinstellung. Für die weitere Audiobearbeitung lässt sich bei Google stattdessen unkomprimiertes PCM-WAV anfordern.",
+  "short_answer": "Lyria 4 liefert laut Google standardmäßig MP3 in 48-kHz-Stereo mit 192 kbit/s konstanter Bitrate. Alternativ lässt sich WAV mit unkomprimiertem 16-Bit-PCM und derselben Abtastrate anfordern. MP3 ist für kleinere Hörfassungen naheliegend, WAV als Ausgangsdatei für weitere Verarbeitung. Das Ausgabeformat sagt nichts darüber aus, ob der Song musikalisch besser wird.",
+  "published": "2026-12-15T19:04:00+01:00",
+  "modified": "2026-12-15T19:04:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "Lyria 4",
+    "Gemini API",
+    "Musik-KI"
+  ],
+  "key_takeaways": [
+    "48 kHz und Stereo laut Google",
+    "MP3 ist die Standardeinstellung",
+    "WAV ist optional und unkomprimiert",
+    "Dateiformat und Musikqualität sind getrennte Fragen"
+  ],
+  "hero": {
+    "alt": "Zwei Glasplatten mit Linien in Wellenform",
+    "caption": "Symbolbild zu Googles Musikmodell Lyria 4.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was der API-Leitfaden zum Export sagt"
+    },
+    {
+      "t": "p",
+      "x": "Google beschreibt MP3 mit 48 kHz, Stereo und 192 kbit/s konstanter Bitrate als Standard für `lyria-4`. Die API benennt dieses Format mit `audio/mpeg`. Für unkomprimiertes 16-Bit-PCM-WAV in 48-kHz-Stereo zeigt der Leitfaden beim Ausgabeformat `audio/wav` [1]. Beide beginnen also mit derselben dokumentierten Abtastrate. Ein Wechsel von MP3 zu WAV ist hier kein Wechsel von 44,1 auf 48 kHz."
+    },
+    {
+      "t": "p",
+      "x": "Die in den Release Notes genannte Länge von etwa 45 Sekunden bis fünf Minuten betrifft den erzeugten Song [2]. Sie besagt weder, dass ein einzelner Aufruf diese maximale Länge immer erreicht, noch wie viel Zeit der Aufruf selbst in Anspruch nimmt. Für die Planung einer Audiospur sind Dateidauer und Wartezeit zwei verschiedene Angaben."
+    },
+    {
+      "t": "h2",
+      "x": "Wie groß eine Minute ungefähr ist"
+    },
+    {
+      "t": "p",
+      "x": "Aus den dokumentierten Formaten lässt sich die ungefähre Datenmenge berechnen [1]. Bei konstanten 192 Kilobit pro Sekunde ergeben sich für eine Minute MP3 rund 1,44 Megabyte reine Audiodaten. Für PCM-WAV sind es 48.000 Abtastwerte pro Sekunde, zwei Kanäle und 16 Bit je Wert. Das ergibt rund 11,52 Megabyte pro Minute, bevor Dateikopf und Metadaten dazukommen. Das sind berechnete Größen bei gleicher Dauer, keine Messung an exportierten Lyria-Dateien."
+    },
+    {
+      "t": "h2",
+      "x": "Welches Format in welcher Situation passt"
+    },
+    {
+      "t": "p",
+      "x": "Für eine schnelle Freigabe per Hörprobe ist die kleinere MP3-Datei eine naheliegende Wahl. Für ein Stück, das anschließend geschnitten, gemischt oder erneut exportiert wird, ist es sinnvoll, direkt WAV anzufordern. So beginnt die Weiterverarbeitung mit der dokumentierten unkomprimierten Ausgabe. Eine bereits erzeugte MP3 als WAV zu speichern gibt ihr dagegen keine beim MP3-Export verworfenen Informationen zurück."
+    },
+    {
+      "t": "p",
+      "x": "Wer die Ausgabe automatisiert, sollte den gemeldeten Dateityp prüfen und die Erweiterung passend wählen. Eine Datei umzubenennen ändert ihr Format nicht. In einer Schnittsoftware lohnt es sich außerdem, zu prüfen, ob das Projekt dieselbe Abtastrate nutzt oder beim Import umrechnet. Im Interactions-Beispiel setzt Google das gewünschte MIME-Format im Feld `response_format` [1]. Für einen geplanten Export lohnt sich die Entscheidung vor dem ersten Aufruf: So muss ein Team nicht aus einer bereits erhaltenen Hörfassung im Nachhinein eine vermeintliche Masterdatei machen. Die Angaben hier stammen aus dem Leitfaden und den Release Notes. Wir haben keine Dateien durch einen kostenpflichtigen Aufruf erzeugt."
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkennung und die dokumentierten Funktionen stehen im [Modellporträt zu Lyria 4](/ki-modelle/lyria-4/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google: Musik mit Lyria erzeugen und bearbeiten",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/music-generation",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Gemini API: Release Notes vom 15. Dezember",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welches Format liefert Lyria 4 ohne Änderung?",
+      "a": "Laut Google MP3 mit 48 kHz, Stereo und 192 kbit/s konstanter Bitrate."
+    },
+    {
+      "q": "Ist die WAV-Ausgabe unkomprimiert?",
+      "a": "Google nennt 48-kHz-Stereo als 16-Bit-PCM-WAV."
+    },
+    {
+      "q": "Hat WAV eine höhere Abtastrate als MP3?",
+      "a": "Nein. Google dokumentiert für beide Ausgabeformate von Lyria 4 dieselbe Abtastrate von 48 kHz."
+    }
+  ],
+  "related": [
+    "lyria-4-google-gemini-api-launch",
+    "tidal-ki-musik-loeschung-streaming",
+    "gemini-transcribe-1-live-google-spracherkennung"
+  ]
+}

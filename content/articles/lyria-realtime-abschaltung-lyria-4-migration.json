@@ -1,0 +1,103 @@
+{
+  "slug": "lyria-realtime-abschaltung-lyria-4-migration",
+  "lang": "de",
+  "section": "news",
+  "type": "explainer",
+  "rubric_id": 1,
+  "title": "Lyria RealTime ist aus: Was Lyria 4 nicht ersetzt",
+  "meta": "Google hat Lyria RealTime abgeschaltet. Welche Aufrufe seitdem scheitern, was Lyria 4 leisten kann und warum es kein direkter Ersatz für Live Music ist.",
+  "dek": "Googles alter Live-Music-Endpunkt nimmt keine Sitzungen mehr an. Lyria 4 ist für Songs auf Anfrage dokumentiert und übernimmt bestehende Live-Aufrufe nicht.",
+  "short_answer": "Google hat `lyria-realtime-exp` und den Live-Music-Endpunkt `BidiGenerateMusic` am 15. Dezember 2026 abgeschaltet. Bestehende Aufrufe werden nicht automatisch auf ein anderes Modell umgeleitet. Lyria 4 erzeugt und bearbeitet fertige Songs auf Anfrage. Für Anwendungen mit fortlaufender Echtzeitmusik ist der Wechsel daher keine bloße Änderung der Modellkennung.",
+  "published": "2026-12-15T19:04:00+01:00",
+  "modified": "2026-12-15T19:04:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "Lyria 4",
+    "Gemini API",
+    "Musik-KI"
+  ],
+  "key_takeaways": [
+    "Lyria RealTime und BidiGenerateMusic abgeschaltet",
+    "Keine automatische Umleitung",
+    "Lyria 4 erzeugt Songs auf Anfrage",
+    "Alte Live-Funktion getrennt vom Songexport behandeln"
+  ],
+  "hero": {
+    "alt": "Zwei voneinander getrennte Lichtsignale",
+    "caption": "Symbolbild zu Googles Musikmodell Lyria 4.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Welche Integrationen betroffen sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Gemini-API-Release-Notes nennen drei Fehlerbilder. Sitzungen über die Live Music API können sich per WebSocket-Fehler schließen. REST-Aufrufe für `lyria-realtime-exp` erhalten laut Google HTTP-Fehler der Klasse `4xx`. Auch die bisherigen Methoden `live.music.connect` im Google GenAI SDK funktionieren für diesen Weg nicht mehr. Google nennt keine automatische Umleitung [1]. Wer einen Player betreibt, sollte einen solchen Ausfall von einem gelegentlichen Verbindungsfehler unterscheiden und keine Endlosschleife für den stillgelegten Dienst starten."
+    },
+    {
+      "t": "h2",
+      "x": "Warum Lyria 4 keine neue Kennung für den alten Dienst ist"
+    },
+    {
+      "t": "p",
+      "x": "Googles Leitfaden beschreibt Lyria 4 für die Erzeugung von Songs auf Anfrage und für Änderungen in weiteren Durchgängen [2]. Das ist ein anderer Ablauf als eine fortlaufende Musikverbindung, bei der eine Anwendung im Betrieb immer wieder eingreift. Dass ein Song in einem neuen Aufruf bearbeitet werden kann, belegt nicht, dass die frühere Echtzeitsitzung oder deren Nachrichtenformat weiter funktionieren."
+    },
+    {
+      "t": "p",
+      "x": "Entsprechend sollte eine Umstellung mit einer Produktfrage beginnen: Muss sich die laufende Musik unmittelbar mit der Anwendung ändern, oder genügt eine vorher erzeugte Datei? Nur für die zweite Aufgabe kommt der beschriebene Song-Export als Ersatz in Betracht. Für die erste bleibt zu prüfen, ob ein anderer Dienst den benötigten Betriebsmodus überhaupt anbietet. Dieser Artikel empfiehlt dafür keinen ungetesteten Ersatz."
+    },
+    {
+      "t": "h2",
+      "x": "Was sich im Code und in der Oberfläche zuerst prüfen lässt"
+    },
+    {
+      "t": "p",
+      "x": "In einer bestehenden Integration ist die betroffene Stelle häufig nicht nur der API-Aufruf. Dazu gehören auch automatische Wiederholungen, Statusanzeigen und Funktionen, die auf eine aktive Sitzung warten. Als Erstes sollte das Team nach der alten Modellkennung, dem Live-Endpunkt und dem verwendeten SDK-Aufruf suchen. Dann lässt sich die Live-Funktion gezielt abschalten oder durch eine klare Meldung ersetzen."
+    },
+    {
+      "t": "p",
+      "x": "Ein Dateimodus sollte als eigener Ablauf behandelt werden: Anfrage starten, Ergebnis abwarten, Datei bereitstellen und Fehler getrennt anzeigen. Sonst könnte die Oberfläche weiterhin Echtzeit erwarten, obwohl der neue Dienst erst eine vollständige Ausgabe liefert. Google listet Lyria 3.5 und das Clip-Modell weiterhin [1]. Diese Angabe ist keine Freigabe für den abgeschalteten Echtzeitweg. Wer beide Betriebsarten anbietet, sollte sie in der Oberfläche getrennt benennen: eine erzeugte Musikdatei zum Abrufen und eine laufende Sitzung mit unmittelbarer Steuerung sind für Nutzer unterschiedliche Funktionen. Wir haben keinen Endpunkt aufgerufen."
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkennung und die dokumentierten Funktionen stehen im [Modellporträt zu Lyria 4](/ki-modelle/lyria-4/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini API: Release Notes vom 15. Dezember",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Google: Musik mit Lyria erzeugen und bearbeiten",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/music-generation",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wird lyria-realtime-exp automatisch auf Lyria 4 umgeleitet?",
+      "a": "Nein. Google sagt ausdrücklich, dass es keine automatische Umleitung gibt."
+    },
+    {
+      "q": "Welche SDK-Funktion ist betroffen?",
+      "a": "Die Release Notes nennen die Methoden live.music.connect für den abgeschalteten Live-Music-Dienst."
+    },
+    {
+      "q": "Ist Lyria 3.5 ebenfalls abgeschaltet?",
+      "a": "Nein. Google führt Lyria 3.5 separat weiterhin als verfügbar."
+    }
+  ],
+  "related": [
+    "lyria-4-google-gemini-api-launch",
+    "gemini-4-live-translate-echtzeit-audio-latenz",
+    "gemini-transcribe-1-live-google-spracherkennung"
+  ]
+}
