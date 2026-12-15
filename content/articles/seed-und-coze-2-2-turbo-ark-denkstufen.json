@@ -1,0 +1,108 @@
+{
+  "slug": "seed-und-coze-2-2-turbo-ark-denkstufen",
+  "lang": "de",
+  "section": "news",
+  "type": "explainer",
+  "rubric_id": 1,
+  "title": "Seed und Coze 2.2 Turbo: Denkstufen in Ark",
+  "meta": "Volcano Engine dokumentiert für Seed und Coze 2.2 Turbo dieselben Denkstufen. Was medium, high und max bedeuten und welche Felder die APIs erwarten.",
+  "dek": "Ark dokumentiert gemeinsame Reasoning-Regeln für die beiden Turbo-IDs. Warum medium nicht unbedingt mittel bedeutet und welche Felder zu welcher API gehören.",
+  "short_answer": "Volcano Engine dokumentiert für Doubao Seed 2.2 Turbo und Coze 2.2 Turbo dieselbe Zuordnung der Denkstufen. Standard ist high; ein übergebenes medium wird ebenfalls high. Die Werte xhigh und ultra werden zu max, soweit der Endpunkt den betreffenden Wert unterstützt. Das ist eine dokumentierte Parameterregel, keine Aussage über Geschwindigkeit oder Qualität.",
+  "published": "2026-12-15T17:07:00+01:00",
+  "modified": "2026-12-15T17:07:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Doubao Seed 2.2 Turbo",
+    "Coze 2.2 Turbo",
+    "Volcano Engine",
+    "API"
+  ],
+  "key_takeaways": [
+    "Beide neuen IDs haben Standard high",
+    "medium wird laut Ark zu high",
+    "xhigh und ultra werden zu max",
+    "Die drei APIs verwenden unterschiedliche Felder"
+  ],
+  "hero": {
+    "alt": "Zwei beleuchtete Treppenprofile aus transparentem Glas",
+    "caption": "Symbolbild zum API-Modellangebot von Volcano Engine.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die Ankündigung ist nur der Einstieg"
+    },
+    {
+      "t": "p",
+      "x": "Das Ark-Änderungsprotokoll kündigt für beide Turbo-Einträge neue Voreinstellungen und Kompatibilitätsregeln für die Denkstärke an [2]. Welche Werte gemeint sind, steht im vollständigen HTML des allgemeinen Reasoning-Leitfadens. In der Tabelle unter der Überschrift zur Länge des Denkens stehen `doubao-seed-2.2-turbo-261215` und `coze-2-2-turbo-261215` nebeneinander in derselben Modellgruppe. Für diese Gruppe nennt Ark `high` als Standard [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie Ark die Werte umsetzt"
+    },
+    {
+      "t": "p",
+      "x": "Die Zeile nennt drei Regeln: `minimal` schaltet das Denken aus; `medium` wird zu `high`; `xhigh` und `ultra` werden zu `max` [1]. Ark beschreibt `ultra` im selben Abschnitt als Eingabewert nur für Chat und Messages [1]. Bei einer Responses-Anfrage sollte man daraus also keinen dort unterstützten `ultra`-Parameter ableiten. Und die gemeinsame Zuordnung lässt keine Aussage darüber zu, ob beide Modelle bei derselben Stufe gleich lang arbeiten oder gleich gute Ergebnisse liefern."
+    },
+    {
+      "t": "h2",
+      "x": "Welches Feld gehört in welchen Aufruf?"
+    },
+    {
+      "t": "p",
+      "x": "Der Leitfaden nennt `reasoning_effort` für die Chat API, `reasoning.effort` für die Responses API und `output_config.effort` für die Messages API [1]. Wer einen vorhandenen Client umstellt, sollte also nicht nur die Modell-ID wechseln, sondern prüfen, welches Feld die Anwendung tatsächlich sendet. Eine Einstellung in einer Oberfläche oder einer Konfigurationsdatei zeigt noch nicht, welcher Wert am Endpunkt ankommt."
+    },
+    {
+      "t": "p",
+      "x": "Am Beispiel der älteren Seed-2.1-Turbo-ID macht die Tabelle den Unterschied deutlich: `xhigh`, `max` und `ultra` werden dort zu `high` zusammengeführt [1]. Wer diesen alten Wert unverändert übernimmt, sollte daher nicht annehmen, dass die neue Turbo-ID dieselbe effektive Denkstufe nutzt. Die für einen konkreten Aufgabenmix passende Einstellung lässt sich aus dem Namen der Stufe allein nicht ablesen."
+    },
+    {
+      "t": "h2",
+      "x": "Vor dem Wechsel Einstellungen inventarisieren"
+    },
+    {
+      "t": "p",
+      "x": "Welche Anfragen lassen die Stufe offen, welche setzen sie fest, und welche erwarten eine kurze Antwort ohne ausführliches Reasoning? Erst wenn diese Fälle getrennt sind, ist ein Vergleich sinnvoll. Ein späterer Test könnte etwa dieselbe Aufgabe einmal mit der bisherigen Einstellung und einmal mit dem neuen Standard bearbeiten und Antwortqualität und Wartezeit separat erfassen. Ein Client kann zusätzlich protokollieren, ob er die Stufe weglässt oder explizit anfordert. Das erleichtert es, Unterschiede später der Modellversion oder der Clientkonfiguration zuzuordnen. Hier haben wir keine Aufrufe vorgenommen. Die Aussagen beziehen sich auf Volcano Engines chinesische Ark-Dokumentation."
+    },
+    {
+      "t": "p",
+      "x": "Zu den getrennten Modellprofilen: [Doubao Seed 2.2 Turbo](/ki-modelle/doubao-seed-2-2-turbo/) und [Coze 2.2 Turbo](/ki-modelle/coze-2-2-turbo/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ark: Denkstufen (Original-HTML, Tabellenauszug)",
+      "publisher": "Volcano Engine",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/deep-thinking",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ark: Modellfreigaben, Dezember 2026",
+      "publisher": "Volcano Engine",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche Stufe ist bei beiden Turbo-IDs voreingestellt?",
+      "a": "Laut der Ark-Tabelle high."
+    },
+    {
+      "q": "Bleibt der Wert medium unverändert?",
+      "a": "Nein. Für beide genannten Modell-IDs dokumentiert Ark eine Zuordnung auf high."
+    },
+    {
+      "q": "Ist ultra auch in Responses dokumentiert?",
+      "a": "Nein. Im Leitfaden steht ultra als Eingabewert nur bei Chat und Messages."
+    }
+  ],
+  "related": [
+    "seed-2-2-turbo-china-api-launch",
+    "coze-2-2-turbo-china-api-launch",
+    "gpt-6-3-astra-api-preise-kontextfenster-limits"
+  ]
+}
