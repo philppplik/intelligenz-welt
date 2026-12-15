@@ -1,0 +1,113 @@
+{
+  "slug": "gemini-decision-2-anfragegrenzen-projektquoten",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "Gemini Decision 2: Anfragegrenze und Projektquoten",
+  "meta": "Gemini Decision 2 erlaubt laut Google bis zu 1.000 Fragen pro Anfrage. Wie sich diese Grenze von Kontext und den Projektquoten in AI Studio unterscheidet.",
+  "dek": "Eine Anfrage mit vielen Fragen ist nicht dasselbe wie viele API-Aufrufe. Googles Modellkarte und Quotenleitfaden nennen unterschiedliche Grenzen.",
+  "short_answer": "Google nennt bis zu 1.000 Fragen und 262.144 Eingabetoken pro Anfrage für Gemini Decision 2. Davon getrennt gelten Projektquoten, etwa für Aufrufe und Eingabetoken pro Minute. Eine gültige Einzelanfrage ist damit keine Zusage für einen bestimmten Durchsatz. Welche Raten im eigenen Projekt gelten, verweist Google in AI Studio zur Prüfung.",
+  "published": "2026-12-16T00:12:00+01:00",
+  "modified": "2026-12-16T00:12:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dec",
+    "API",
+    "KI-Modelle"
+  ],
+  "key_takeaways": [
+    "Bis zu 1.000 Fragen je Anfrage laut Google",
+    "262.144 Eingabetoken laut Modellkarte",
+    "Projektquoten von der Einzelanfrage unterscheiden",
+    "Aktive Limits in AI Studio prüfen"
+  ],
+  "hero": {
+    "alt": "Getrennte Stapel aus blauen Glasblöcken",
+    "caption": "KI-generiertes Symbolbild zur Modellankündigung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was eine einzelne Anfrage begrenzt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt bis zu 1.000 voneinander unabhängige Fragen je Anfrage und bis zu 262.144 Eingabetoken. Die Schnittstellendokumentation weist ausdrücklich darauf hin, dass das Kontextfenster auch die Zahl der möglichen Fragen begrenzt [1][3]. Die Obergrenzen sind deshalb nicht als zwei Zusagen zu verstehen, die sich unter allen Umständen gleichzeitig voll ausschöpfen lassen. Länge der Eingabe und Umfang der Fragen gehören zur selben Planung."
+    },
+    {
+      "t": "p",
+      "x": "Für die Fragen erwartet Google einen Schlüssel je Eintrag. Die Dokumentation nennt bis zu 64 Zeichen und führt die zulässigen Zeichen auf; die Antworten werden unter denselben Schlüsseln zurückgegeben. Bei ungültigen Schlüsseln oder überschrittenen Anfragegrenzen beschreibt der Leitfaden eine HTTP-400-Fehlermeldung zur verletzten Regel [3]. Das ist für die Fehlersuche hilfreicher als die bloße Zahl der beauftragten Prüfungen."
+    },
+    {
+      "t": "h2",
+      "x": "Worin sich Projektquoten unterscheiden"
+    },
+    {
+      "t": "p",
+      "x": "Googles allgemeiner Quotenleitfaden unterscheidet Anfragen pro Minute, Eingabetoken pro Minute und Anfragen pro Tag. Ein Projekt kann an einer Grenze scheitern, auch wenn es die anderen noch nicht ausgeschöpft hat. Google beschreibt diese Quoten auf Projektebene, nicht je API-Schlüssel, und verweist für aktive Limits auf AI Studio [2]. Die hier geöffnete allgemeine Tabelle liefert deshalb kein bestätigtes Kontingent für ein fremdes Projekt. Google nennt außerdem Mitternacht pazifischer Zeit als Reset für Tagesquoten [2]. Wer einen täglichen Import plant, sollte die Resetzeit daher nicht mit Mitternacht am eigenen Standort verwechseln. Das ist eine andere Zeitgrenze als die laufende Prüfung von Anfragen pro Minute."
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied zeigt sich etwa bei mehreren Anwendungen, die im selben Projekt arbeiten. Zwei getrennte Schlüssel sind nach der beschriebenen Regel keine zwei eigenständigen Projektkontingente. Außerdem belasten wenige große Aufrufe den Tokenzähler anders als viele kurze. Erst die Kombination aus Anfragegröße und tatsächlicher Projektquote kann bei der Planung einer Warteschlange helfen."
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich Fehler sinnvoll einordnen lassen"
+    },
+    {
+      "t": "p",
+      "x": "Ein Client sollte einen nicht zulässigen Inhalt und eine ausgeschöpfte Rate unterschiedlich behandeln. Beim ersten Fall hilft es, Eingabe und Frageschlüssel zu prüfen. Bei einer Quote muss das Team dagegen zunächst die tatsächliche Grenze seines Projekts kennen. Aus dem dokumentierten Frage-Maximum lässt sich keine garantierte Wartedauer ableiten. Für diesen Artikel wurden die Dokumentationsseiten geöffnet, aber kein Modell aufgerufen und keine Projektquote gemessen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google: Modellkarte Gemini Decision 2",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Google: API-Limits",
+      "publisher": "Google",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits?authuser=1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Google: Decisions API",
+      "publisher": "Google",
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 1.000 Fragen pro Anfrage immer möglich?",
+      "a": "Google nennt bis zu 1.000 und weist zusätzlich auf die gemeinsame Kontextgrenze hin."
+    },
+    {
+      "q": "Hat jeder API-Schlüssel eigene Quoten?",
+      "a": "Google beschreibt die Limits als projektbezogen, nicht schlüsselbezogen."
+    },
+    {
+      "q": "Wo sehe ich aktive Limits?",
+      "a": "Der Quotenleitfaden verweist dafür auf Google AI Studio."
+    }
+  ],
+  "related": [
+    "google-gemini-decision-2-decisions-api-start",
+    "gemini-decision-2-dateien-eingabewege",
+    "gemini-decision-2-preise-gemeinsame-eingabe"
+  ],
+  "internal_link_proposals": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ],
+  "backlink_proposals": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ]
+}

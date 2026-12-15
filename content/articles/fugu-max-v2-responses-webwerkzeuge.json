@@ -1,0 +1,107 @@
+{
+  "slug": "fugu-max-v2-responses-webwerkzeuge",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "Fugu Max v2: Webwerkzeuge in der Responses API",
+  "meta": "Sakana dokumentiert Websuche für Fugu Max v2 in der Responses API. Welche Optionen fehlen und warum eine Anfrage mehrere Werkzeugaufrufe auslösen kann.",
+  "dek": "Sakana dokumentiert Websuche für Fugu Max in der Responses API. Die Suchfunktion nutzt laut Anbieter interne Werkzeuge und hat eigene Kosten.",
+  "short_answer": "Fugu Max v2 kann laut Sakana in der OpenAI-kompatiblen Responses API das eingebaute Webwerkzeug nutzen. Der Modellkatalog beschreibt dafür interne Werkzeuge und eine eigene Abrechnung. Eine Anfrage kann mehr als einen internen Aufruf auslösen. Das Tool ist von der Versionswahl und von der Redaktion der Antwort zu unterscheiden.",
+  "published": "2026-12-16T00:12:00+01:00",
+  "modified": "2026-12-16T00:12:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sakana AI",
+    "Fugu Max v2",
+    "API"
+  ],
+  "key_takeaways": [
+    "Eingebautes Webwerkzeug in der Responses API",
+    "Erweiterte Optionen laut Anbieter nicht unterstützt",
+    "Mehrere interne Werkzeugaufrufe pro Anfrage möglich",
+    "Werkzeugergebnis und Modellantwort getrennt prüfen"
+  ],
+  "hero": {
+    "alt": "Ein Metallkanal verzweigt in zwei gläserne Bahnen",
+    "caption": "KI-generiertes Symbolbild zur Modellankündigung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was an der Schnittstelle kompatibel ist"
+    },
+    {
+      "t": "p",
+      "x": "Sakana beschreibt eingebaute Werkzeuge seiner Fugu-Modelle in der OpenAI-kompatiblen Responses API. Für die Websuche wird `web_search` im Werkzeugfeld angegeben. Fugu Max und seine dokumentierten Versionskennungen nutzen nach Sakana dafür die internen Suchwerkzeuge. Erweiterte Optionen des Werkzeugs werden laut Anbieter nicht unterstützt [1]. Eine ähnliche Aufrufstruktur ist deshalb kein Beleg dafür, dass jede Option eines anderen Dienstes gleich funktioniert."
+    },
+    {
+      "t": "p",
+      "x": "Diese Trennung ist für bestehende Anwendungen wichtig. Ein allgemeiner Standard für die Anfrage kann den Aufbau eines Clients erleichtern. Ob ein bestimmter Parameter akzeptiert wird und welche Teile der Antwort der Anbieter zurückliefert, muss für die tatsächliche Schnittstelle geprüft werden. Ein Team sollte Suchwerkzeuge nur dort verfügbar machen, wo die Aufgabe wirklich externe Informationen benötigt."
+    },
+    {
+      "t": "h2",
+      "x": "Suchergebnis und Modellantwort unterscheiden"
+    },
+    {
+      "t": "p",
+      "x": "Laut Modellkatalog kann die Antwort Informationen zu den ausgeführten Suchaufrufen enthalten. Bei weiteren API-Aufrufen sollen die erzeugten Suchobjekte wieder mit übergeben werden, damit das Modell frühere interne Werkzeugaufrufe zuordnen kann [1]. Für einen Client ist das etwas anderes als das bloße Speichern eines zusammenfassenden Absatzes. Er muss entscheiden, welche Bestandteile des Verlaufs er für einen weiteren Schritt mitführt."
+    },
+    {
+      "t": "p",
+      "x": "Ein Toolaufruf zeigt, dass ein Rechercheweg genutzt wurde. Er beweist nicht, dass die daraus abgeleitete Antwort richtig ist. Für belastbare Informationen sollte ein Team das tatsächliche Ergebnis und die angegebene Quelle prüfen, bevor es eine Entscheidung auf die Modellzusammenfassung stützt."
+    },
+    {
+      "t": "h2",
+      "x": "Mit welchem Aufwand ein Suchauftrag verbunden sein kann"
+    },
+    {
+      "t": "p",
+      "x": "Sakana nennt für einen internen Aufruf 0,007 US-Dollar und weist darauf hin, dass eine einzelne Anfrage mehrere interne Aufrufe auslösen kann. Die separate Preisseite nennt dieselbe Rate für Websuche und Webabruf [1][2]. Für eine Planung ist es deshalb besser, nicht jede Nutzereingabe automatisch als genau einen Werkzeugaufruf zu zählen. Für die Praxis kann ein Team zunächst die beiden Varianten einer Anwendung trennen: eine reine Auswertung der bereitgestellten Projektunterlagen ohne Suchwerkzeug und einen ausdrücklich vorgesehenen Rechercheweg. So bleiben Quellen und mögliche Werkzeugkosten dem richtigen Ablauf zugeordnet. Bei der Zahl der Aufrufe ist eine nachträgliche Kontrolle aussagekräftiger als der Blick auf die Zahl der Chatnachrichten. Hier wurden nur die öffentlichen Unterlagen gelesen. Es gab keinen API-Aufruf, keinen Onlinezugriff durch das Modell und keinen beobachteten Rechnungsbetrag."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sakana: Modellkatalog",
+      "publisher": "Sakana AI",
+      "url": "https://console.sakana.ai/models",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Sakana: Preise",
+      "publisher": "Sakana AI",
+      "url": "https://console.sakana.ai/pricing",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist Websuche als eingebautes Werkzeug dokumentiert?",
+      "a": "Ja, der Modellkatalog nennt web_search in der Responses API."
+    },
+    {
+      "q": "Unterstützt Sakana alle erweiterten Optionen?",
+      "a": "Nein. Der Modellkatalog schränkt die erweiterten Werkzeugoptionen ausdrücklich ein."
+    },
+    {
+      "q": "Entspricht eine Nutzerfrage genau einem kostenpflichtigen Werkzeugaufruf?",
+      "a": "Nicht zwingend. Eine Anfrage kann laut Sakana mehrere interne Aufrufe auslösen."
+    }
+  ],
+  "related": [
+    "sakana-code-fugu-max-v2-offener-coding-agent",
+    "fugu-max-v2-api-version-pinnen",
+    "fugu-max-v2-api-preise-cache"
+  ],
+  "internal_link_proposals": [
+    "sakana-code-fugu-max-v2-offener-coding-agent",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+    "gemini-decision-1-api-bewertet-statt-schreibt"
+  ],
+  "backlink_proposals": [
+    "sakana-code-fugu-max-v2-offener-coding-agent",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "slug": "pixverse-v7-api-video-id-status-abruf",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "PixVerse V7: Wann der API-Clip wirklich fertig ist",
+  "meta": "PixVerse V7 per API: Was die Video-ID mit dem fertigen Clip verbindet, wie sich die Statuswerte unterscheiden und warum HTTP 200 nicht als Ergebnis genügt.",
+  "dek": "Ein übermittelter Videoauftrag ist noch keine fertige Datei. PixVerse dokumentiert für API-Aufträge eigene Statuswerte und die Video-ID zur Zuordnung.",
+  "short_answer": "PixVerse gibt bei der Videoerstellung eine Video-ID zurück. Damit fragt eine Anwendung den Auftrag ab. HTTP 200 bestätigt laut Doku nicht, dass ein fertiger Clip vorliegt. Ein eigener Status unterscheidet laufende Arbeit, Erfolg, Moderationsablehnung und Erzeugungsfehler. Für die Abrechnung verweist der Anbieter separat auf seine Abrechnungsdaten.",
+  "published": "2026-12-16T00:12:00+01:00",
+  "modified": "2026-12-16T00:12:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "pix",
+    "API",
+    "KI-Modelle"
+  ],
+  "key_takeaways": [
+    "Video-ID mit Auftrag speichern",
+    "HTTP 200 ist kein Ergebnisstatus",
+    "Moderationsablehnung und Erzeugungsfehler unterscheiden",
+    "Abrechnungsdaten getrennt prüfen"
+  ],
+  "hero": {
+    "alt": "Glasrechtecke mit nacheinander gesetzten Lichtakzenten",
+    "caption": "KI-generiertes Symbolbild zur Modellankündigung.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "In der Anfrage entsteht zuerst ein Auftrag"
+    },
+    {
+      "t": "p",
+      "x": "Die Text-zu-Video-Doku verweist für die Erzeugung mit V7 auf die zurückgegebene Video-ID und nennt eine konfigurierte Webhook-ID als Alternative zur Ergebnisabfrage. Die Webhook-ID bezeichnet eine bereits eingerichtete Einstellung des Kontos, keine frei angegebene Rückrufadresse [2]. Der Aufruf für einen Clip und die Benachrichtigung über den Fortschritt sind damit zwei unterschiedliche Schritte."
+    },
+    {
+      "t": "p",
+      "x": "Für die Ergebnisabfrage verlangt PixVerse die Video-ID aus dem Erzeugungsaufruf. Sie ist nicht mit einer hochgeladenen Bild-ID oder Medien-ID austauschbar [1]. In der eigenen Anwendung sollte sie deshalb beim konkreten Auftrag erhalten bleiben. Wer mehrere Videos für dasselbe Projekt erzeugt, kann so jede Ausgabe dem passenden Auftrag zuordnen, statt sich auf die Reihenfolge der eingehenden Antworten zu verlassen."
+    },
+    {
+      "t": "h2",
+      "x": "Was die vier Statuswerte sagen"
+    },
+    {
+      "t": "p",
+      "x": "Laut Ergebnisdokumentation bedeutet `5`, dass die Generierung läuft. `1` steht für abgeschlossen; dann soll die Anwendung die zurückgegebene URL lesen und prüfen, ob sie erreichbar ist. `7` bezeichnet eine Moderationsablehnung und `8` einen Erzeugungsfehler. Bei diesen beiden Endzuständen soll die Statusabfrage aufhören [1]. Eine gute Oberfläche macht daraus getrennte Meldungen, statt jedes erfolglose Ergebnis als noch laufend anzuzeigen."
+    },
+    {
+      "t": "p",
+      "x": "Auch die Antwort auf die Anfrage hat einen eigenen Fehlercode. PixVerse schreibt ausdrücklich, dass HTTP 200 nicht allein als Erfolg der Generierung behandelt werden darf und `ErrCode` getrennt vom Auftragsstatus auszuwerten ist [1]. Der erste Wert beantwortet eine Frage zur Anfrage; der zweite beantwortet die Frage nach dem Auftrag. Beide können für die Fehlersuche eine Rolle spielen."
+    },
+    {
+      "t": "h2",
+      "x": "Abrechnung nicht aus einem Symbol ableiten"
+    },
+    {
+      "t": "p",
+      "x": "Aus einem Status lässt sich laut PixVerse nicht sicher auf Abzug oder Erstattung von Credits schließen. Dafür verweist der Anbieter auf seine Abrechnungsdaten [1]. Wer einen Ablauf für mehrere Clips baut, sollte deshalb Zustände und Budget getrennt erfassen. Das hilft auch bei Rückfragen zu einem einzelnen fehlgeschlagenen Auftrag. Eine Auftragsübersicht kann entsprechend zwei Zeilen führen: den Abschlusszustand mit Video-ID und den unabhängig bestätigten Abrechnungsstand. Geht die Seite mit der Vorschau verloren, lässt sich der Auftrag so dennoch wiederfinden, solange die ID vorhanden ist. Eine zugängliche Ergebnisadresse sollte auch nicht automatisch mit einer erteilten Veröffentlichungsfreigabe verwechselt werden. Wir haben keinen Clip angefordert und weder Statuswechsel noch Abbuchungen selbst geprüft."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixVerse: Aufgabenstatus",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/query-task-status-43051212e0",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "PixVerse: Text-to-Video",
+      "publisher": "PixVerse",
+      "url": "https://docs.platform.pixverse.ai/text-to-video-13016634e0",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reicht HTTP 200 als Erfolgsmeldung?",
+      "a": "Nein. PixVerse verlangt zusätzlich den Auftragsstatus und die Prüfung der Ergebnisadresse."
+    },
+    {
+      "q": "Welche ID braucht die Ergebnisabfrage?",
+      "a": "Die Video-ID aus der Erzeugungsanfrage, nicht die ID eines hochgeladenen Bildes oder Mediums."
+    },
+    {
+      "q": "Bedeutet ein Erzeugungsfehler automatisch eine Erstattung?",
+      "a": "Nein. Laut Dokumentation sind die Abrechnungsdaten dafür maßgeblich."
+    }
+  ],
+  "related": [
+    "pixverse-v7-video-modell-start",
+    "pixverse-v7-text-zu-video-prompt-einstellungen",
+    "pixverse-v7-fusion-api-referenzen-limits"
+  ],
+  "internal_link_proposals": [
+    "happywan-alibaba-videomodell-45-sekunden-clips",
+    "kling-4-5-preview-45-sekunden",
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai"
+  ],
+  "backlink_proposals": [
+    "happywan-alibaba-videomodell-45-sekunden-clips",
+    "kling-4-5-preview-45-sekunden"
+  ]
+}
