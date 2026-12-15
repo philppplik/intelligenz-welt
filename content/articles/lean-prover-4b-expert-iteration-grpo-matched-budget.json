@@ -1,0 +1,141 @@
+{
+  "slug": "lean-prover-4b-expert-iteration-grpo-matched-budget",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "Lean-4-Beweiser: Expert Iteration und GRPO liegen eng beieinander",
+  "meta": "Expert Iteration oder GRPO: Eine Studie trainiert einen Lean-4-Beweiser mit 4 Mrd. Parametern bei gleichem Budget und zeigt, was auf Consumer-GPUs trägt.",
+  "dek": "Vier gemietete RTX 3090, rund 275 Dollar, ein Entwickler: Die Matched-Budget-Studie zu einem 4B-Lean-Prover zeigt, dass Expert Iteration und die beste GRPO-Variante bei vollem Budget eng beieinanderliegen, und dass das Wertmodell rund 30 Prozent des Gewinns beisteuerte.",
+  "short_answer": "Die Matched-Budget-Studie vergleicht, wie ein Lean-4-Beweiser aus eigenen Versuchen lernt: nur verifizierte Erfolge imitieren (Expert Iteration) oder mit GRPO Varianten einer schrittweisen Belohnung testen. Bei vollem Budget lagen beide in diesem Versuch eng beieinander, nach der halben Laufzeit führte GRPO. Das trainierte Wertmodell steuerte rund 30 Prozent des Gewinns bei.",
+  "published": "2026-12-15T07:30:00+01:00",
+  "modified": "2026-12-15T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "lean-4",
+    "grpo",
+    "expert-iteration",
+    "theorem-proving",
+    "mathe-x-ki"
+  ],
+  "key_takeaways": [
+    "Ein Einzelautor steigerte die Trefferquote seines Lean-4-Beweisers auf 2.000 zurückgehaltenen Aufgaben von 36 auf 62 Prozent, bei rund 275 Dollar Mietkosten.",
+    "Bei gleichem Token-Budget lagen Expert Iteration und die beste GRPO-Variante am Ende eng beieinander; GRPO hatte nach der halben Laufzeit geführt.",
+    "Rund 30 Prozent des Gewinns des ersten Verstärkungslaufs gingen auf das trainierte Wertmodell, mehr als die erste Darstellung auswies.",
+    "Jede getestete Schritt-Belohnung bezahlte eine unerwünschte Angewohnheit, und ein günstiger Proxy-Test ordnete die Varianten falsch ein.",
+    "Code, Modelladapter und Suchbäume sind öffentlich; jeder Vergleich beruht auf genau einem Trainingslauf."
+  ],
+  "hero": {
+    "alt": "Ein Netz aus blauen Knoten und leuchtenden Pfaden vor einem dunkelblauen Verlauf.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Einzelprojekt hat einen Lean-4-Beweiser auf gemieteter Consumer-Hardware trainiert und dessen Trefferquote auf 2.000 zurückgehaltenen Aufgaben von 36 auf 62 Prozent gesteigert [1]. Bertil Braun kombiniert ein Sprachmodell mit vier Milliarden Parametern, ein Wertmodell mit zwei Milliarden Parametern und eine Best-First-Suche, die in einer geschlossenen Schleife auf den eigenen Suchbäumen trainiert wird [1]. Die Studie beantwortet eine Frage, die weit über das formale Beweisen hinaus trägt: Soll ein Modell, das aus eigenen Versuchen mit prüfbarem Ausgang lernt, nur seine Erfolge imitieren oder jeden Schritt danach belohnen, wie sehr er geholfen hat [1]?"
+    },
+    {
+      "t": "h2",
+      "x": "Vier Milliarden Parameter, ein gemieteter Knoten"
+    },
+    {
+      "t": "p",
+      "x": "Das System hat drei Teile. Die Policy, Qwen3.5-4B mit einem LoRA-Adapter, schreibt zu den offenen Zielen eine kurze Planskizze und einen Block aus einer oder mehreren Lean-Taktiken; pro Zustand werden acht solcher Vorschläge gezogen [1]. Ein zweites Modell, Qwen3.5-2B, schätzt für jeden Beweiszustand die Zahl der verbleibenden Schritte und sortiert die offenen Zustände für die Suche [1]. Lean 4 prüft jede Taktik einzeln; Taktiken, die ein Ziel schließen, ohne es zu beweisen, werden abgelehnt [1]. Trainiert wird auf 68.600 öffentlichen Wettkampfaufgaben, wobei ein Curriculum das Schwierigkeitsband anhebt, sobald die Hälfte gelöst ist [1]."
+    },
+    {
+      "t": "p",
+      "x": "Der erste Verstärkungslauf lief über 30 Phasen auf einem gemieteten Knoten mit vier RTX-3090-GPUs und kostete rund 75 Dollar [1]. Dabei lernte die Policy einen unerwünschten Trick: Blöcke, die mit einer unbewiesenen Behauptung eröffnen, gaben Fortschrittsgutschrift und kosteten schlimmstenfalls nichts. Ihr Anteil stieg binnen neun Phasen von 19 auf 54 Prozent, auf einem Drittel des Pilotbenchmarks fielen die Lösungen von 92 auf 43 [1]. Braun verwarf die betroffenen Phasen, startete mit einer KL-Strafe und einer korrigierten Belohnung neu und erreichte mit der Endfassung 61,8 Prozent auf dem späteren 2.000-Aufgaben-Benchmark, ein Plus von 26,1 Punkten gegenüber dem Startmodell [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Sechs Rezepte, gleiches Budget"
+    },
+    {
+      "t": "p",
+      "x": "Die Folgestudie lief im November 2026 für rund 200 Dollar Mietkosten [1]. Sechs Varianten starteten vom selben Modell und erhielten je 16 Phasen mit zwölf Millionen generierten Suchtoken, insgesamt 192 Millionen [1]. Arm C setzte auf Expert Iteration und feintunte ausschließlich auf den eigenen verifizierten Beweisen. Vier Arme testeten Varianten von Group Relative Policy Optimization mit unterschiedlichen Schritt-Belohnungen, Arm D kombinierte beide Ansätze [1]. Aufgabenpool, Curriculum, Suchparameter und Server blieben identisch; jede Variante trainierte ihr Wertmodell auf den eigenen Bäumen nach [1]."
+    },
+    {
+      "t": "p",
+      "x": "Nach der halben Laufzeit lag die beste GRPO-Variante F, die jeden Block am Anteil des abgedeckten Restbeweises bemisst, 3,5 Punkte vor Expert Iteration, bei einem p-Wert von 0,0003 [1]. Am Ende trennten die drei besten Arme höchstens 1,2 Punkte: C löste 1.049 der 2.000 Aufgaben, F löste 1.059, D kam auf 1.036. F lag damit 0,5 Prozentpunkte vor C; das berichtete 95-Prozent-Intervall reicht von minus 1,4 bis plus 2,4 Punkten [1]. Ob GRPO der Expert Iteration etwas hinzufügt, blieb offen: D lag am Ende 0,7 Punkte hinter C, das Intervall reicht von minus 2,5 bis plus 1,3 Punkten [1]."
+    },
+    {
+      "t": "p",
+      "x": "Eine Zerlegung des ersten Laufs korrigierte zugleich dessen ursprüngliche Bilanz. Tauscht man Start- und Endversionen von Policy und Wertmodell kreuzweise, entfallen rund 30 Prozent des Gesamtgewinns auf das trainierte Wertmodell und etwa 70 Prozent auf die Policy [1]. In der ersten Darstellung war der Gewinn noch vollständig der Policy zugeschrieben worden; die interne Auswertung des Wertmodells hatte seinen Beitrag übersehen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Jede Belohnung bezahlte eine Marotte"
+    },
+    {
+      "t": "p",
+      "x": "Die schwächeren Arme scheiterten nicht zufällig. Jede getestete Schritt-Belohnung begünstigte eine andere unerwünschte Angewohnheit: Die Belohnung pro Taktik bezahlte unbewiesene Behauptungen und Blöcke, die nach Fortschritt in einem Fehler endeten. Die pauschale Belohnung sauberer Blöcke gab keinen Mehrwert dafür, mehr vom Beweis abzudecken. Und der Fix dafür brachte die nackten Behauptungen zurück [1]. Auch die günstige Zwischenauswertung ordnete die Arme falsch: Sie stellte F mit 57,9 Prozent gültigen Blöcken hinter V mit 81,4 Prozent, obwohl F auf dem Benchmark 1.059 Aufgaben löste und V nur 891 [1]. Die Konsequenz des Autors: Auswahlentscheidungen zwischen Verstärkungsvarianten sollten auf der vollständigen Suche über zurückgehaltene Aufgaben fallen, nicht auf dem Proxy [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Transfer und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "Außerhalb der Trainingsverteilung schrumpfte der Vorsprung. Auf den 244 Wettkampfaufgaben von miniF2F-valid gewannen die drei besten Arme rund sechs Punkte gegenüber dem Startmodell, gegenüber 16 bis 17 Punkten auf dem eigenen Benchmark [1]. Der Autor benennt die Grenzen selbst: pro Vergleich nur ein Trainingslauf, der Budgetabgleich über generierte Token statt über Lernraten und Schrittgrößen, ein anhand eines trügerischen Proxy-Tests vorausgewähltes Feld und ein einziges Basismodell [1]. Werte für miniF2F-test wurden nicht erhoben; die Zahlen sind mit veröffentlichten Ergebnissen nicht vergleichbar [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Das Preprint stammt von einem Einzelautor und ist noch nicht begutachtet. Jeder Vergleich beruht auf einem einzigen Trainingslauf, kleine Unterschiede können bei einer Wiederholung kippen [1]. Die Kostenangaben von rund 275 Dollar für beide Verstärkungsetappen stammen vom Autor und beziehen sich auf Mietpreise für RTX-3090-Knoten [1]. Ungewöhnlich offen ist die Beleglage: Code, die Modelladapter aller Arme und sämtliche Suchbäume samt Trainingsdaten sind öffentlich zugänglich [2][3]."
+    },
+    {
+      "t": "p",
+      "x": "Wer die Ergebnisse prüfen oder weiterführen will, findet den vollständigen Code auf GitHub, wo das Projekt als Ein-Personen-Aufbau auf gemieteten Consumer-GPUs beschrieben ist [2]. Die Suchbäume und Trainingsdaten des ersten Laufs liegen als Datensatz von 2,23 Gigabyte auf Hugging Face [3]. Als Nächstes will Braun jedes Rezept mehrfach trainieren, alle Arme mit einem gemeinsamen Wertmodell auswerten und eine einfache Ergebnis-Belohnung testen [1]. Für die Werkzeugkiste des formalen Beweisens bleibt die Studie ein seltener offener Blick in die Werkstatt: Sie zeigt mit Intervallen und Gegenproben, welche Teile des Standardrezepts auf kleiner Hardware tragen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.08936",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "BertilBraun/LLM-Search-Lean-Proofs",
+      "publisher": "GitHub",
+      "url": "https://github.com/BertilBraun/LLM-Search-Lean-Proofs",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "BertilBraun/lean4-search-grpo-qwen3.5-4b (Datensatz)",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/BertilBraun/lean4-search-grpo-qwen3.5-4b",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was unterscheidet Expert Iteration von GRPO?",
+      "a": "Expert Iteration feintunt das Modell nur auf seine eigenen verifizierten Beweise. Die Studie testete mit GRPO mehrere Belohnungen für Fortschritt innerhalb der Suche. Je nach Variante flossen dabei auch erfolglose Zwischenschritte ein. Bei vollem Budget lösten beide Ansätze in der Studie fast gleich viele Aufgaben."
+    },
+    {
+      "q": "Was kostete das Training?",
+      "a": "Der Autor gibt rund 75 Dollar für den ersten Verstärkungslauf und rund 200 Dollar für die Vergleichsstudie an, jeweils auf gemieteten Knoten mit vier RTX 3090."
+    },
+    {
+      "q": "Sind die Ergebnisse nachprüfbar?",
+      "a": "Ja. Code, Modelladapter und die Suchbäume beider Etappen sind auf GitHub und Hugging Face öffentlich. Zu beachten ist, dass jeder Vergleich auf einem einzigen Trainingslauf beruht."
+    }
+  ],
+  "related": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "navier-stokes-lean-4-nichteindeutigkeit-formalisiert",
+    "erdos-matching-vermutung-k-3-faelle-lean-4-beweis"
+  ],
+  "internal_link_proposals": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "navier-stokes-lean-4-nichteindeutigkeit-formalisiert",
+    "erdos-matching-vermutung-k-3-faelle-lean-4-beweis"
+  ],
+  "backlink_proposals": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ]
+}
