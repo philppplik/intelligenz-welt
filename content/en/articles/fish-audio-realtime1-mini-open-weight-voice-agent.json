@@ -1,0 +1,124 @@
+{
+  "slug": "fish-audio-realtime1-mini-open-weight-voice-agent",
+  "lang": "en",
+  "type": "news",
+  "title": "Fish Audio Realtime1-Mini: Open Weights for a Voice Agent That Listens While It Talks",
+  "dek": "Fish Audio released the listening and turn-taking core of its full-duplex voice agent as open weights on 14 December 2026. The hosted voice layer that produced its headline score is not in the download.",
+  "published": "2026-12-15T16:02:00+01:00",
+  "modified": "2026-12-15T16:02:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Fish Audio",
+    "Realtime1-Mini",
+    "voice agent",
+    "open weights",
+    "full-duplex AI",
+    "speech to speech",
+    "AI phone agent"
+  ],
+  "key_takeaways": [
+    "Fish Audio released Realtime1-Mini on 14 December 2026 as the open-weight core of its full-duplex real-time voice agent, pairing a 35B total and 3B active audio reasoning model with a streaming turn-detection model. [1]",
+    "The model listens to raw caller audio with no intermediate transcript, while Fish Audio ATD checks every 320 ms whether to speak, wait, keep talking through a backchannel or yield to an interruption. [1][2]",
+    "Fish Audio reports an 84.9 Speech-to-Speech Index for its hosted production agent, fifth among 23 systems, but that setup uses its Live 3 voice layer, which self-hosters do not get in the open release. [1][2]",
+    "The weights use the Fish Audio Community License v1.1, not MIT or Apache: commercial use is free only below 500,000 US dollars in annual revenue, and hosted services need a separate agreement. [1][3]"
+  ],
+  "hero": {
+    "alt": "Blue illustration of two overlapping speech waveforms around a phone handset, showing a voice agent listening and speaking at the same time",
+    "caption": "Listening and speaking at once: Realtime1-Mini opens the reasoning and turn-taking core of Fish Audio's voice agent. Original graphic, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most voice agents still work like a relay: speech recognition turns a caller into text, a language model reads the transcript, and a synthesiser reads the reply aloud. Fish Audio is trying to skip that relay. On 14 December 2026 it released Realtime1-Mini, which it calls the open-weight core behind its full-duplex real-time voice agent. Full-duplex means the system can listen while it talks, instead of waiting for a clean silence before it reacts. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What Fish Audio actually released"
+    },
+    {
+      "t": "p",
+      "x": "The release has two parts. Realtime1-Mini-Thinker is a hybrid mixture-of-experts audio reasoning model with 35 billion parameters in total and 3 billion active per token, initialised from Qwen3.5-35B-A3B with a 262K context window, according to Fish Audio. It encodes the caller's audio as it arrives and reasons over those audio tokens directly, with no intermediate transcript, before emitting speakable text or a tool call. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The second part, Fish Audio ATD, decides timing. Every 320 ms it classifies the caller's channel into eight states, from end of turn and backchannel to a third person talking in the background. Fish Audio reports 92.5 percent end-of-turn F1 on real English conversations and 85.3 to 92.8 percent across 10 evaluated languages. Those are manufacturer figures from its own test sets, not an independent replication. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The headline score, and its asterisk"
+    },
+    {
+      "t": "p",
+      "x": "Fish Audio reports that its production voice agent scored 84.9 on Artificial Analysis's Speech-to-Speech v2.1 leaderboard dated 11 December 2026, fifth among 23 systems, with 99.7 on Big Bench Audio and 80.7 on tau-Voice 2.0, including 95.3 in telecom. In the same table its Arena task success is 82.6, behind Grok Voice 3.0 at 94.8, so finishing open-ended tool tasks is the clear weak spot in the company's own comparison. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Read the score carefully. The 84.9 describes the hosted production agent, whose speech output runs through Fish Audio Live 3, a full-duplex voice interaction layer. A self-hosted deployment pairs the open Thinker with a conventional streaming text-to-speech engine such as Fish Audio S3 Pro or S2 instead. The downloadable weights are therefore the ears and the judgement, while the mouth that produced the leaderboard result stays behind the API. Anyone self-hosting is testing a different system from the one that was ranked. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Open weights, with conditions"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Licence: Fish Audio Community License v1.1 for both Realtime1-Mini and ATD, not an MIT or Apache licence. [1][3]",
+        "Commercial use: free only while annual revenue, including affiliates, stays below 500,000 US dollars. Above that threshold, a separate written licence is required after a transition period. [3]",
+        "Hosted services: offering the models to third parties as an API or inference service needs a separate agreement regardless of revenue, with narrow exceptions such as powering your own product's voice features. [3]",
+        "Interface: the system is served over an OpenAI Realtime-compatible WebSocket API, which should ease switching for developers already using that style of interface. [1][2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "That licence shape matters for call centres and voice-agent startups. A small team can build on the weights for free, but success itself can cross the revenue threshold and turn a free download into a negotiation. Research and non-commercial use stay free of charge under the licence text. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why it matters"
+    },
+    {
+      "t": "p",
+      "x": "The interesting claim is architectural, not just the score. Keeping hesitation, noise and acoustic uncertainty in front of the reasoning model, and treating turn timing as a learned model instead of a silence timer, attacks the two places where phone agents usually feel robotic: misheard names and numbers, and cutting callers off. Whether independent teams can get close to the hosted scores with the self-hosted pairing is the test that will show how much of the performance lives in the open core. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Fish Audio Realtime1-Mini?",
+      "a": "It is the open-weight core of Fish Audio's full-duplex voice agent, released on 14 December 2026: a 35B total and 3B active audio reasoning model plus the ATD turn-detection model that checks every 320 ms. [1]"
+    },
+    {
+      "q": "Does the download include the voice itself?",
+      "a": "No. The hosted agent speaks through Fish Audio Live 3, which is not part of the open release. Self-hosters pair the open models with a streaming text-to-speech engine instead. [1][2]"
+    },
+    {
+      "q": "How good is Realtime1-Mini on benchmarks?",
+      "a": "Fish Audio reports 84.9 on the Artificial Analysis Speech-to-Speech v2.1 leaderboard for its hosted production agent, fifth of 23 systems, with weaker Arena task success at 82.6. That score does not describe the downloadable weights alone. [1][2]"
+    },
+    {
+      "q": "Can companies use Realtime1-Mini commercially for free?",
+      "a": "Only below 500,000 US dollars in annual revenue including affiliates, under the Fish Audio Community License v1.1. Hosted services for third parties need a separate agreement. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fish Audio Open-Sources Realtime1-Mini: Full-Duplex Voice Agent",
+      "publisher": "Fish Audio",
+      "url": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Fish Audio opens the brain of its voice agent, but keeps the voice itself behind its API",
+      "publisher": "AI Frontier Post",
+      "url": "https://aifrontierpost.com/articles/fish-audio-realtime1-mini-open-weight-voice-agent/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Fish Audio Community License Agreement, Version 1.1",
+      "publisher": "Fish Audio (GitHub)",
+      "url": "https://github.com/fishaudio/fish-realtime/blob/main/LICENSE",
+      "accessed": "2026-12-15"
+    }
+  ]
+}
