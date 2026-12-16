@@ -1,0 +1,126 @@
+{
+  "slug": "langchain-raven-1-zugang",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "raven-1 nutzen: OpenRouter, LangSmith und Datenhandhabung",
+  "meta": "So erreichen Teams raven-1: direkter Aufruf über die OpenRouter Decisions API oder Online Evaluators in LangSmith. Dazu die Angaben zur Datenhandhabung.",
+  "dek": "So erreichen Teams raven-1: direkter Aufruf über die OpenRouter Decisions API oder Online Evaluators in LangSmith. Dazu die Angaben zur Datenhandhabung.",
+  "short_answer": "raven-1 lässt sich laut LangChain auf zwei Wegen nutzen: direkt über OpenRouter mit einem OpenRouter-Schlüssel oder in LangSmith als Online Evaluator. Das Modell ist laut Doku in der Beta. Zur Datenhandhabung nennt der Anbieter keine Kundentraces im Training, Zero Data Retention und Betrieb in den USA. Geprüft hat die Redaktion nichts davon.",
+  "published": "2026-12-16T20:15:38+01:00",
+  "modified": "2026-12-16T20:15:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LangChain",
+    "raven-1",
+    "Agenten-Evaluation"
+  ],
+  "key_takeaways": [
+    "OpenRouter: Konto und API-Schlüssel, kein LangSmith nötig",
+    "LangSmith: Online Evaluator je Projekt",
+    "Doku bezeichnet raven-1 als Beta",
+    "Angaben zur Datenhandhabung stammen vom Anbieter"
+  ],
+  "hero": {
+    "alt": "Zwei Wege führen zu einem App-Icon, daneben ein Schild mit Datenschutzsymbol",
+    "caption": "KI-generierter Hintergrund mit App-Icon von LangChain. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Direkter Aufruf über OpenRouter"
+    },
+    {
+      "t": "p",
+      "x": "Für den direkten Weg braucht man laut Doku ein OpenRouter-Konto und einen OpenRouter-API-Schlüssel. Ein LangSmith-Konto ist nicht nötig. Die Anfrage geht an die Decisions API von OpenRouter, mit dem Modellnamen langchain/raven-1, dem Verlauf im Feld state und den Fragen im Feld questions. OpenRouter stellt die Nutzung dem eigenen Konto in Rechnung. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die OpenRouter-Seite führt LangChain als einzigen Anbieter und leitet jede Anfrage ohne Routing an ihn weiter. Als Veröffentlichungsdatum steht dort der 16. Dezember 2026. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Als Online Evaluator in LangSmith"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Verläufe schon in LangSmith speichert, kann laut Blog einen Evaluator an ein Projekt hängen, raven-1 auswählen und die Fragen direkt schreiben, ohne einen Bewerterprompt zu pflegen. Die Gratisphase gilt dort und bei OpenRouter. Für Verläufe aus anderen Systemen nennt der Blog mehrere Eingabeformate: LangSmith-Nachrichten, OpenAI Chat Completions, OpenAI Responses, Anthropic Messages und ATIF. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell von einem Verlauf liest"
+    },
+    {
+      "t": "p",
+      "x": "Schickt man den Verlauf selbst, kann das Feld state laut Doku eine Liste von Nachrichten oder ein Objekt mit einer Liste namens messages sein. Jede Nachricht trägt eine Rolle: human, ai, system, tool oder unknown. Gelesen werden Text, Begründungen des Agenten sowie Namen und Argumente von Werkzeugaufrufen. Bilder erscheinen bei Menschen und Werkzeugen nur als Platzhalter, Bilder in KI-Nachrichten werden verworfen. Audio, Video und Dateien zeigt das Modell laut Doku gar nicht an. Wer solche Inhalte für eine Frage braucht, muss sie vorher in Text umwandeln. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Planung heißt das: Ein Verlauf mit vielen Anhängen oder Medien ist für raven-1 ein anderer Verlauf als der, den ein Mensch im Produkt sieht. Welche Teile fehlen, sollte man vor dem Einsatz festhalten, damit die Antworten richtig eingeordnet werden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zur Datenhandhabung gesagt wird"
+    },
+    {
+      "t": "p",
+      "x": "LangChain nennt drei Eigenschaften. raven-1 sei ohne Kundentraces trainiert worden, vertrage sich mit Zero Data Retention und werde ausschließlich in den USA betrieben. Für Teams mit Datenschutzvorgaben ist besonders der letzte Punkt wichtig, denn die Verläufe enthalten Nachrichten von Menschen und Ergebnisse von Werkzeugen. Ob das mit den eigenen Vorgaben zusammenpasst, muss die verantwortliche Stelle selbst klären. Verträge oder Auftragsverarbeitung nennt keine der gelesenen Quellen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Beta heißt: nicht für alles"
+    },
+    {
+      "t": "p",
+      "x": "Die Doku bezeichnet raven-1 als Beta. Für einen Probebetrieb mit synthetischen oder unkritischen Verläufen passt das, für Abläufe mit hohen Anforderungen an Verfügbarkeit oder Reproduzierbarkeit nicht ohne Weiteres. Die Redaktion hat weder ein Konto angelegt noch eine Anfrage gestellt und kann deshalb nichts über Antwortzeit, Stabilität oder Fehlermeldungen im Betrieb sagen. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "publisher": "LangChain (Blog)",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Use raven-1 on OpenRouter - Docs by LangChain",
+      "publisher": "LangChain (Doku)",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Raven 1 - API Pricing & Providers | OpenRouter",
+      "publisher": "OpenRouter (Modellseite)",
+      "url": "https://openrouter.ai/langchain/raven-1",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wohin geht die Anfrage?",
+      "a": "Laut Doku an die Decisions API von OpenRouter mit dem Modell langchain/raven-1."
+    },
+    {
+      "q": "Wo wird raven-1 betrieben?",
+      "a": "Laut LangChain ausschließlich in den USA."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar"
+  ],
+  "internal_link_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar",
+    "cuga-vakra-agenten-harness-konfiguration-multihop"
+  ],
+  "backlink_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt"
+  ]
+}

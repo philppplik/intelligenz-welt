@@ -1,0 +1,126 @@
+{
+  "slug": "langchain-raven-1-trajektorien",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Warum LangChain ein eigenes Modell für Agentenläufe baut",
+  "meta": "Lange Agentenläufe sprengen Kontextfenster und Budgets. LangChain erklärt, warum raven-1 Verläufe als Ganzes liest und wo die Grenzen liegen.",
+  "dek": "Lange Agentenläufe sprengen Kontextfenster und Budgets. LangChain erklärt, warum raven-1 Verläufe als Ganzes liest und wo die Grenzen liegen.",
+  "short_answer": "LangChain begründet raven-1 mit drei Problemen der Online-Auswertung von Agenten: Verläufe werden zu lang, Ergebnisse schwer nachvollziehbar und die Menge zu groß für eine Prüfung jedes Laufs. Das Unternehmen hält ein eigenes Trajectory Model für die Lösung. Diese Begründung ist die Sicht des Anbieters, belegt durch eigene Messungen.",
+  "published": "2026-12-16T20:15:37+01:00",
+  "modified": "2026-12-16T20:15:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LangChain",
+    "raven-1",
+    "Agenten-Evaluation"
+  ],
+  "key_takeaways": [
+    "Verlauf: Nachrichten, Werkzeugaufrufe und Ergebnisse in Reihenfolge",
+    "Drei Probleme laut LangChain: Länge, Nachvollziehbarkeit, Menge",
+    "OpenRouter nennt 5,0 Millionen Kontext",
+    "These des Anbieters, nicht unabhängig geprüft"
+  ],
+  "hero": {
+    "alt": "Ein langer Papierstreifen mit Stationen eines Agentenlaufs, ein Abschnitt hervorgehoben",
+    "caption": "KI-generierter Hintergrund mit App-Icon von LangChain. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was ein Verlauf ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Agentenverlauf ist laut LangChain eine zeitlich geordnete, gesprächsartige Sicht auf eine Agentensitzung. Er sammelt Nachrichten von Menschen, KI und Werkzeugen aus dem Hauptagenten und möglichen Unteragenten und zeigt sie in der Reihenfolge ihres ersten Auftretens. Entwickler sehen daran, welche Aufgaben Agenten bekommen, welche Werkzeuge sie aufrufen und wo sie scheitern. In LangSmith wird er aus Traces abgeleitet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Probleme der Online-Auswertung"
+    },
+    {
+      "t": "p",
+      "x": "Das erste Problem ist die Länge. Laut Blog überschreiten die Verläufe heutiger Langläufer routinemäßig mehrere hunderttausend Token. Muss man kürzen oder zusammenfassen, können gerade die entscheidenden Stellen verloren gehen. LangChain zeigt dazu eine Stichprobe eigener Agenten: 22 von 700 Verläufen lagen über einer Million Token. Die Bildunterschrift im Blog nennt an einer Stelle 100 gezogene Verläufe und an anderer 700, die Zahlen passen also nicht zusammen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das zweite Problem ist die Nachvollziehbarkeit. Meldet ein Bewerter Frust in einem Verlauf mit Millionen Token, muss man trotzdem tausende Nachrichten durchsuchen, um die Stelle zu finden. Das dritte Problem ist die Menge. Laut Blog erzeugen manche Agenten zehntausende Traces pro Sekunde, weshalb viele Teams nur eine kleine Stichprobe prüfen und Muster über alle Läufe verpassen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie raven-1 darauf antwortet"
+    },
+    {
+      "t": "p",
+      "x": "LangChain sagt, allgemeine Entscheidungsmodelle läsen einen Verlauf als flachen Text. Werde er gekürzt, könnten relevante Teile fehlen. raven-1 dagegen soll Verläufe mit Millionen Token analysieren, mehrere Fragen in einem Durchgang beantworten und auf die Stelle verweisen, die eine Antwort stützt. Die OpenRouter-Modellseite nennt dazu ein Kontextfenster von 5,0 Millionen. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Doku ergänzt, dass raven-1 verschiedene Eingabeformate erkennt und intern in das LangSmith-Format umwandelt, bevor es liest. Die Eingabe muss also nicht von LangChain stammen. Der Blog nennt LangSmith-Nachrichten, OpenAI Chat Completions, OpenAI Responses, Anthropic Messages und ATIF als unterstützte Formate. Wer schon Verläufe in einem dieser Formate speichert, muss sie nach diesen Angaben nicht umbauen, bevor er sie einreicht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das gedacht ist"
+    },
+    {
+      "t": "p",
+      "x": "LangChain beschreibt den Nutzen als durchgehende Auswertung. Weil das Modell mehrere Fragen auf einmal beantworte und billig genug sein soll, ließen sich alle Läufe einer Produktion prüfen, nicht nur eine Stichprobe. Die Ergebnisse bildeten dann einen durchsuchbaren Index der Agentendaten, in dem sich semantische Probleme filtern lassen, ohne bei jeder Abfrage erneut ein Modell über Millionen Verläufe laufen zu lassen. Das ist eine Zielvorstellung des Anbieters. Ob sie sich im eigenen Betrieb einlöst, hängt von Datenmenge, Fragen und Preis nach der Gratisphase ab. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Dass ein Spezialmodell besser liest als ein allgemeines Modell mit gekürztem Verlauf, ist die These des Anbieters. Der Blog stützt sie mit einem internen Benchmark. Die Redaktion hat keine Läufe bewertet und keinen eigenen Vergleich angestellt. Wer raven-1 einsetzt, sollte Fragen und Verläufe aus dem eigenen Betrieb nehmen und die Antworten stichprobenartig von Menschen gegenlesen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "publisher": "LangChain (Blog)",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Use raven-1 on OpenRouter - Docs by LangChain",
+      "publisher": "LangChain (Doku)",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Raven 1 - API Pricing & Providers | OpenRouter",
+      "publisher": "OpenRouter (Modellseite)",
+      "url": "https://openrouter.ai/langchain/raven-1",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein Agentenverlauf?",
+      "a": "Laut LangChain eine zeitlich geordnete Sicht auf Nachrichten von Menschen, KI und Werkzeugen einer Agentensitzung."
+    },
+    {
+      "q": "Wie lang sind solche Verläufe?",
+      "a": "LangChain nennt in einer eigenen Stichprobe 22 von 700 Verläufen über einer Million Token."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar"
+  ],
+  "internal_link_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar",
+    "cuga-vakra-agenten-harness-konfiguration-multihop"
+  ],
+  "backlink_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt"
+  ]
+}

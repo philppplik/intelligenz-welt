@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "langchain-raven-1-1": {
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-16"
+    },
+    "langchain-raven-1-2": {
+      "title": "Use raven-1 on OpenRouter - Docs by LangChain",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+      "accessed": "2026-12-16"
+    },
+    "langchain-raven-1-3": {
+      "title": "Raven 1 - API Pricing & Providers | OpenRouter",
+      "url": "https://openrouter.ai/langchain/raven-1",
+      "accessed": "2026-12-16"
+    }
+  },
+  "companies": [
+    {
+      "slug": "langchain",
+      "name": "LangChain",
+      "initials": "LC",
+      "summary": "LangChain bietet Werkzeuge für Agenten und stellt mit raven-1 ein Modell bereit, das aufgezeichnete Agentenläufe auswertet.",
+      "detail": "Laut Dokumentation lässt sich raven-1 über OpenRouter aufrufen, alternativ über ein LangSmith-Konto.",
+      "checked": "2026-12-16",
+      "published": "2026-12-16",
+      "sources": [
+        "langchain-raven-1-1"
+      ],
+      "facts": [
+        {
+          "label": "Produkt",
+          "value": "raven-1, Modell für Agentenläufe (Beta)",
+          "source": "langchain-raven-1-1"
+        }
+      ],
+      "limits": "Angaben stammen vom Anbieter. Zugang, Tarife und Funktionen können sich ändern und sind beim Anbieter zu prüfen."
+    }
+  ],
+  "models": [
+    {
+      "slug": "langchain-raven-1",
+      "name": "LangChain raven-1",
+      "company": "langchain",
+      "initials": "R1",
+      "published": "2026-12-16",
+      "checked": "2026-12-16",
+      "seo_title": "LangChain raven-1 im Porträt",
+      "summary": "raven-1 im Porträt: Was LangChains Trajectory Model liest, wie man es anspricht, was es laut Anbieter kostet und welche Angaben ungeprüft sind.",
+      "detail": "raven-1 ist ein Modell von LangChain für die Auswertung von Agentenläufen. Der Anbieter nennt diese Modellart Trajectory Model. Es erzeugt keinen Text für Endnutzer. Stattdessen liest es den Verlauf einer Agentensitzung, also die Nachrichten von Menschen, KI und Werkzeugen in ihrer Reihenfolge, und beantwortet dazu typisierte Fragen. LangChain veröffentlichte es am 16. Dezember 2026, die OpenRouter-Modellseite nennt dasselbe Datum. [1][3] Der Anbieter beschreibt als Ausgangslage, dass Teams die Läufe ihrer Agenten in Produktion kaum überblicken. Verläufe seien lang, die Bewertung durch große Allzweckmodelle teuer und langsam, und gekürzte Verläufe verlören gerade die Stellen, auf die es ankommt. raven-1 soll das lösen, indem es lange Verläufe als Ganzes liest und Belegstellen nennt. Dass diese Rechnung aufgeht, ist die Aussage des Anbieters. [1]",
+      "access": "Beta über OpenRouter (langchain/raven-1) oder LangSmith; für OpenRouter kein LangSmith-Konto nötig",
+      "license": "Gehosteter Dienst; kein Gewichtsdownload dokumentiert",
+      "limits": "raven-1 ist ein weiteres Modell aus der Reihe der Entscheidungsmodelle, die nicht schreiben, sondern wählen oder bewerten. Neu ist der Zuschnitt auf lange Agentenverläufe mit Belegstellen und der Anspruch, jeden Lauf statt nur einer Stichprobe zu prüfen. Für ein Team lohnt sich ein kleiner Eigentest: einige echte Verläufe, zwei bis drei klar formulierte Fragen, ein Abgleich der Antworten mit dem Urteil eines Menschen. Erst danach lässt sich sagen, ob die Angaben des Anbieters auf den eigenen Betrieb zutreffen. [1]",
+      "facts": [
+        {
+          "label": "Zugang",
+          "value": "Beta über OpenRouter (langchain/raven-1) oder LangSmith; für OpenRouter kein LangSmith-Konto nötig",
+          "source": "langchain-raven-1-1"
+        }
+      ],
+      "sources": [
+        "langchain-raven-1-1",
+        "langchain-raven-1-2",
+        "langchain-raven-1-3"
+      ],
+      "rich_model": {
+        "name": "LangChain raven-1",
+        "headline": "LangChain raven-1 im Porträt",
+        "checked": "2026-12-16",
+        "answer": "raven-1 ist LangChains Trajectory Model. Es liest einen ganzen Agentenlauf und beantwortet bis zu zehn Fragen dazu als Wahrscheinlichkeit, Auswahl oder Skalenwert. Es ist laut Doku in der Beta, läuft über OpenRouter und LangSmith und ist bis Ende 2026 kostenlos. Leistungs- und Kostenangaben sind Herstellerangaben und nicht unabhängig geprüft.",
+        "technical": "Das Modell nimmt laut Doku einen Verlauf entgegen und erkennt das Format an seiner Gestalt. Unterstützt sind das LangSmith-Format, OpenAI Chat Completions, OpenAI Responses, Anthropic Messages und ATIF. Intern wird jedes Format in das LangSmith-Format umgewandelt. Im LangSmith-Format hat jede Nachricht eine Rolle, nämlich human, ai, system, tool oder unknown, und einen Inhalt als Text oder als Liste von Blöcken. Gelesen werden Text, Begründungen und Werkzeugaufrufe mit Namen und Argumenten. Bilder erscheinen als Platzhalter, Audio, Video und Dateien nicht. [2] Die OpenRouter-Seite nennt ein Kontextfenster von 5,0 Millionen. Der Blog sagt, das Modell könne Verläufe mit Millionen Token auswerten. Beides sind Angaben zur Kapazität, keine Aussage darüber, wie zuverlässig die Antworten bei so langen Verläufen sind. [1][3]",
+        "practical": "Fragen gibt es in drei Typen. Ja-Nein-Fragen heißen noul und liefern die Wahrscheinlichkeit, dass die Antwort wahr ist. Auswahlfragen heißen choice und liefern die wahrscheinlichste Option mit Wahrscheinlichkeiten und Konfidenz. Skalenfragen heißen score und liefern einen Erwartungswert über Stufen. Ein direkter Aufruf nimmt eine bis zehn Fragen entgegen. Die Wahrscheinlichkeiten der Ja-Nein-Antworten werden auf 0,01 bis 0,99 begrenzt. Zur Zahl der Skalenstufen nennt die Doku zwei bis 16, die OpenRouter-Seite bis zu zehn. Das ist ein Widerspruch zwischen den Quellen, den die Redaktion nicht auflösen konnte. [2][3] Zu den Antworten kann laut Doku eine Liste von Belegstellen gehören, also zitierte Passagen aus dem Verlauf. Der Blog spricht von Evidence Spans, die direkt zu den Nachrichten und Werkzeugaufrufen führen sollen, die ein Ergebnis stützen. [1][2]",
+        "sections": [
+          [
+            "Ein Modell, das Agentenläufe liest",
+            "raven-1 ist ein Modell von LangChain für die Auswertung von Agentenläufen. Der Anbieter nennt diese Modellart Trajectory Model. Es erzeugt keinen Text für Endnutzer. Stattdessen liest es den Verlauf einer Agentensitzung, also die Nachrichten von Menschen, KI und Werkzeugen in ihrer Reihenfolge, und beantwortet dazu typisierte Fragen. LangChain veröffentlichte es am 16. Dezember 2026, die OpenRouter-Modellseite nennt dasselbe Datum. [1][3] Der Anbieter beschreibt als Ausgangslage, dass Teams die Läufe ihrer Agenten in Produktion kaum überblicken. Verläufe seien lang, die Bewertung durch große Allzweckmodelle teuer und langsam, und gekürzte Verläufe verlören gerade die Stellen, auf die es ankommt. raven-1 soll das lösen, indem es lange Verläufe als Ganzes liest und Belegstellen nennt. Dass diese Rechnung aufgeht, ist die Aussage des Anbieters. [1]"
+          ],
+          [
+            "Eingaben: was das Modell zu sehen bekommt",
+            "Das Modell nimmt laut Doku einen Verlauf entgegen und erkennt das Format an seiner Gestalt. Unterstützt sind das LangSmith-Format, OpenAI Chat Completions, OpenAI Responses, Anthropic Messages und ATIF. Intern wird jedes Format in das LangSmith-Format umgewandelt. Im LangSmith-Format hat jede Nachricht eine Rolle, nämlich human, ai, system, tool oder unknown, und einen Inhalt als Text oder als Liste von Blöcken. Gelesen werden Text, Begründungen und Werkzeugaufrufe mit Namen und Argumenten. Bilder erscheinen als Platzhalter, Audio, Video und Dateien nicht. [2] Die OpenRouter-Seite nennt ein Kontextfenster von 5,0 Millionen. Der Blog sagt, das Modell könne Verläufe mit Millionen Token auswerten. Beides sind Angaben zur Kapazität, keine Aussage darüber, wie zuverlässig die Antworten bei so langen Verläufen sind. [1][3]"
+          ],
+          [
+            "Ausgaben: Antworten statt Text",
+            "Fragen gibt es in drei Typen. Ja-Nein-Fragen heißen noul und liefern die Wahrscheinlichkeit, dass die Antwort wahr ist. Auswahlfragen heißen choice und liefern die wahrscheinlichste Option mit Wahrscheinlichkeiten und Konfidenz. Skalenfragen heißen score und liefern einen Erwartungswert über Stufen. Ein direkter Aufruf nimmt eine bis zehn Fragen entgegen. Die Wahrscheinlichkeiten der Ja-Nein-Antworten werden auf 0,01 bis 0,99 begrenzt. Zur Zahl der Skalenstufen nennt die Doku zwei bis 16, die OpenRouter-Seite bis zu zehn. Das ist ein Widerspruch zwischen den Quellen, den die Redaktion nicht auflösen konnte. [2][3] Zu den Antworten kann laut Doku eine Liste von Belegstellen gehören, also zitierte Passagen aus dem Verlauf. Der Blog spricht von Evidence Spans, die direkt zu den Nachrichten und Werkzeugaufrufen führen sollen, die ein Ergebnis stützen. [1][2]"
+          ],
+          [
+            "Zugang und Beta",
+            "Es gibt zwei Wege. Der erste ist der direkte Aufruf über die Decisions API von OpenRouter mit dem Modellnamen langchain/raven-1. Dafür braucht man ein OpenRouter-Konto und einen API-Schlüssel, aber kein LangSmith-Konto. OpenRouter rechnet die Nutzung über das eigene Konto ab. Der zweite Weg sind die Online Evaluators in LangSmith, wo man einen Evaluator an ein Projekt hängt, raven-1 wählt und die Fragen direkt schreibt, ohne einen Bewerterprompt zu pflegen. Die Doku nennt raven-1 Beta. Die OpenRouter-Seite führt LangChain als einzigen Anbieter. [1][2][3]"
+          ],
+          [
+            "Preis und Gratisphase",
+            "Bis zum Ende der Gratisphase kostet die Nutzung nichts. Als Ende nennt der Blog den 31. Dezember 2026, die Doku den 1. Januar 2027 um 00:00 UTC. Danach gelten laut Blog 0,00075 Dollar je Anfrage plus 0,0025 Dollar je Million Eingabetoken, wobei Token jenseits von 200.000 mit 20 Prozent des Standardsatzes berechnet werden. Die OpenRouter-Seite führt 0,0025 Dollar je Million Eingabetoken und für die Ausgabe nichts, eine Gebühr je Anfrage erscheint dort im gelesenen Ausschnitt nicht. Die Redaktion hat dazu ein Rechenbeispiel veröffentlicht, das nur zeigt, wie die Preise zusammenwirken. [1][2][3]"
+          ],
+          [
+            "Datenhandhabung",
+            "LangChain sagt, raven-1 sei ohne Kundentraces trainiert worden, mit Zero Data Retention vereinbar und werde ausschließlich in den USA betrieben. Für europäische Teams ist der Betriebsstandort ein Punkt, den sie mit ihren eigenen Datenschutzvorgaben abgleichen sollten, denn Verläufe enthalten Nachrichten von Menschen. Verträge zur Auftragsverarbeitung nennt keine der gelesenen Quellen. [1]"
+          ],
+          [
+            "Was belegt ist und was nicht",
+            "Belegt durch die gelesenen Quellen sind Zugang, Fragetypen, Eingabeformate, Preisregel und Beta-Status. Nicht belegt sind die Leistungsaussagen. Laut Blog erreicht raven-1 in einem internen Benchmark 90 Prozent der Genauigkeit von Claude Opus 5.5 bei rund 450-fach niedrigeren Kosten und schlägt aktuelle Entscheidungsmodelle bei Genauigkeit oder Kosten. Das Diagramm nennt 77,3 bei 1,14 Dollar je 1.000 Verläufe. Der Benchmark ist intern, die Fragen stammen aus der eigenen Praxis von LangChain. Die Stichprobe zur Verlauflänge nennt im Blog an einer Stelle 100 und an anderer 700 Verläufe. Die Redaktion hat keine Läufe bewertet, kein Konto angelegt und keine Anfrage gestellt. [1]"
+          ],
+          [
+            "Beispielfragen des Anbieters",
+            "Der Blog nennt Fragen, die sich in der eigenen Praxis von LangChain bewährt haben: Welche Art von Aktion hat der Agent zuerst gewählt? Hat der Agent etwas extern nachgeschlagen? Ist der Nutzer frustriert? Ergänzend nennt er die Frage nach einer Schleife und nach der Erholung von einem Werkzeugfehler. Das sind Fragen zum Verhalten eines Agenten, nicht zur inhaltlichen Richtigkeit einer Antwort. Ob raven-1 prüfen kann, ob eine Tatsache in einer Agentenantwort stimmt, sagen die gelesenen Quellen nicht. Eine solche Aufgabe müsste ein Team eigens testen, bevor es sich darauf verlässt. Der Anbieter sagt auch nicht, wie die Wahrscheinlichkeiten kalibriert sind. Wer eine Schwelle festlegt, etwa ab welchem Wert ein Lauf zur manuellen Prüfung geht, sollte sie an eigenen Beispielen ausrichten. [1]"
+          ],
+          [
+            "Einordnung",
+            "raven-1 ist ein weiteres Modell aus der Reihe der Entscheidungsmodelle, die nicht schreiben, sondern wählen oder bewerten. Neu ist der Zuschnitt auf lange Agentenverläufe mit Belegstellen und der Anspruch, jeden Lauf statt nur einer Stichprobe zu prüfen. Für ein Team lohnt sich ein kleiner Eigentest: einige echte Verläufe, zwei bis drei klar formulierte Fragen, ein Abgleich der Antworten mit dem Urteil eines Menschen. Erst danach lässt sich sagen, ob die Angaben des Anbieters auf den eigenen Betrieb zutreffen. [1]"
+          ]
+        ],
+        "faq": [
+          [
+            "Was ist raven-1?",
+            "Ein Trajectory Model von LangChain, das Agentenläufe liest und Fragen dazu beantwortet."
+          ],
+          [
+            "Wie nutze ich es?",
+            "Über die Decisions API von OpenRouter mit einem OpenRouter-Schlüssel oder als Online Evaluator in LangSmith."
+          ],
+          [
+            "Was kostet es?",
+            "Bis Ende 2026 nichts. Danach nennt LangChain 0,00075 Dollar je Anfrage plus 0,0025 Dollar je Million Eingabetoken."
+          ]
+        ],
+        "url": "https://intelligenz-welt.de/ki-modelle/langchain-raven-1/"
+      }
+    }
+  ]
+}

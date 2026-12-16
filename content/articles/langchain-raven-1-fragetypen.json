@@ -1,0 +1,122 @@
+{
+  "slug": "langchain-raven-1-fragetypen",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "raven-1: Ja-Nein-, Auswahl- und Skalenfragen im Überblick",
+  "meta": "raven-1 beantwortet Fragen zu Agentenläufen in drei Formen. Was Ja-Nein, Auswahl und Skala liefern und wo die Quellen voneinander abweichen.",
+  "dek": "raven-1 beantwortet Fragen zu Agentenläufen in drei Formen. Was Ja-Nein, Auswahl und Skala liefern und wo die Quellen voneinander abweichen.",
+  "short_answer": "raven-1 nimmt laut Doku pro Anfrage eine bis zehn Fragen entgegen, die Ja-Nein, Auswahl oder Skala sein können. Die Antwort kommt je Typ als Wahrscheinlichkeit, wahrscheinlichste Option oder Erwartungswert. Zur Zahl der Skalenstufen nennen Doku und OpenRouter-Seite unterschiedliche Obergrenzen. Die Redaktion hat keine Anfrage gestellt.",
+  "published": "2026-12-16T20:15:38+01:00",
+  "modified": "2026-12-16T20:15:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LangChain",
+    "raven-1",
+    "Agenten-Evaluation"
+  ],
+  "key_takeaways": [
+    "Ja-Nein heißt noul, Wahrscheinlichkeit zwischen 0,01 und 0,99",
+    "Auswahl heißt choice, Skala heißt score",
+    "Eine bis zehn Fragen je direktem Aufruf",
+    "Quellen nennen unterschiedliche Stufenzahlen für Skalen"
+  ],
+  "hero": {
+    "alt": "Drei Karten mit Schalter, Auswahlliste und Skala über einem Datenstrom",
+    "caption": "KI-generierter Hintergrund mit App-Icon von LangChain. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Drei Fragetypen"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem direkten Aufruf über OpenRouter schickt man dem Modell den Verlauf und stellt laut Doku eine bis zehn Fragen, jede mit eigener Kennung. Es gibt drei Typen. Die Ja-Nein-Frage heißt noul und liefert die Wahrscheinlichkeit, dass die Antwort wahr ist. Die Auswahlfrage heißt choice und liefert die wahrscheinlichste Option samt Wahrscheinlichkeiten und einem Konfidenzwert. Die Skalenfrage heißt score und liefert einen Erwartungswert über Stufen, die nach unten beginnen und von null an gezählt werden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Auswahlfragen verlangt die Doku zwei bis 16 Optionen mit Beschreibung, für Skalenfragen zwei bis 16 Stufenbeschreibungen, die niedrigste zuerst. Bei Ja-Nein-Fragen sind Kriterien optional. Die Wahrscheinlichkeiten der Ja-Nein-Antworten werden laut Doku auf Werte zwischen 0,01 und 0,99 begrenzt, die übrigen Werte auf zwei Nachkommastellen gerundet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Abweichung zwischen den Quellen"
+    },
+    {
+      "t": "p",
+      "x": "Die OpenRouter-Modellseite beschreibt raven-1 als Modell, das Ja-Nein-Fragen, Auswahlfragen mit bis zu 16 Optionen und bewertete Fragen mit bis zu zehn Stufen beantwortet. Die Doku nennt für Skalenfragen dagegen zwei bis 16 Stufen. Welche Grenze gilt, lässt sich aus den gelesenen Seiten nicht entscheiden. Wer Skalen mit mehr als zehn Stufen plant, sollte das vor dem Einsatz mit einer Testanfrage klären. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Mehrere Fragen, ein Durchgang"
+    },
+    {
+      "t": "p",
+      "x": "LangChain betont im Blog, dass raven-1 mehrere Fragen in einem Durchgang beantwortet. So lasse sich ein Lauf in einem Schritt nach mehreren Dimensionen prüfen. Beispiele des Anbieters sind Frust, Schleifen oder die Erholung nach einem Werkzeugfehler. Zusammen mit der Höchstzahl von zehn Fragen je direktem Aufruf bedeutet das: Wer mehr Prüfpunkte hat, muss sie auf mehrere Anfragen verteilen. Ob das die Kosten verändert, hängt von der Preisregel ab, die der Blog je Anfrage nennt. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man Fragen formuliert"
+    },
+    {
+      "t": "p",
+      "x": "Laut Blog schreibt man die Fragen direkt in den Bewerter, ohne ein Prüfprompt zu pflegen. Die Doku zeigt als Beispiel die Frage, ob der Agent einen verfügbaren Flug gefunden hat. Ein klar eingegrenztes Kriterium lässt bei Grenzfällen weniger Spielraum. Ob die Antworten dadurch stabil werden, hat die Redaktion nicht getestet. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür sich die Wahrscheinlichkeit nutzen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Die Playground-Ansicht der OpenRouter-Seite nennt als Beispiel, eine Ja-Nein-Wahrscheinlichkeit als Bedingung für einen Werkzeugaufruf zu verwenden. Dort steht eine Schwelle von 80 Prozent, ab der der Aufruf automatisch ausgeführt wird. Das ist eine Demonstration auf der Seite, keine Empfehlung für einen Wert. Ob sich eine Entscheidung darauf stützen lässt, hängt davon ab, wie gut die Wahrscheinlichkeiten für die eigene Frage kalibriert sind. Dazu hat der Anbieter in den gelesenen Quellen keine Angabe gemacht. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Use raven-1 on OpenRouter - Docs by LangChain",
+      "publisher": "LangChain (Doku)",
+      "url": "https://docs.langchain.com/langsmith/trajectory-model-openrouter",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Raven 1 - API Pricing & Providers | OpenRouter",
+      "publisher": "OpenRouter (Modellseite)",
+      "url": "https://openrouter.ai/langchain/raven-1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "publisher": "LangChain (Blog)",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie viele Fragen pro Anfrage?",
+      "a": "Laut Doku eine bis zehn bei einem direkten Aufruf über OpenRouter."
+    },
+    {
+      "q": "Wie viele Skalenstufen sind erlaubt?",
+      "a": "Die Doku nennt zwei bis 16, die OpenRouter-Modellseite bis zu zehn. Die Quellen weichen ab."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar"
+  ],
+  "internal_link_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar",
+    "cuga-vakra-agenten-harness-konfiguration-multihop"
+  ],
+  "backlink_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-1-api-bewertet-statt-schreibt"
+  ]
+}
