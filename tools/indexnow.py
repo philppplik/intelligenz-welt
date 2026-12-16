@@ -93,7 +93,8 @@ def candidates(out, state, now=None):
 
 def build(out, manifest, key):
     if key and not KEY.fullmatch(key):
-        raise ValueError('Invalid INDEXNOW_KEY format')
+        print('::warning::IndexNow: ungültiges Key-Format; Website wird ohne Meldungen veröffentlicht.')
+        key = ''
     if key:
         (out / (key + '.txt')).write_text(key + '\n', encoding='utf-8')
     pending = candidates(out, read_state()) if key else {}

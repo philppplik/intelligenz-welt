@@ -69,6 +69,14 @@ class IndexNowTest(unittest.TestCase):
             self.fail('unexpected request')
         self.assertEqual(m.send({}, KEY, no_network), {})
 
+    def test_invalid_key_does_not_block_pages_build(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            manifest = out / 'pending.json'
+            m.build(out, manifest, '../not-a-key')
+            self.assertEqual(json.loads(manifest.read_text()), {})
+            self.assertEqual(list(out.iterdir()), [manifest])
+
     def test_bad_key_or_offsite_url_never_gets_posted(self):
         def no_network(*args, **kwargs):
             self.fail('unexpected request')
