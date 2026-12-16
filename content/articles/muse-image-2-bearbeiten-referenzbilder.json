@@ -1,0 +1,113 @@
+{
+ "slug": "muse-image-2-bearbeiten-referenzbilder",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "rubric_id": 7,
+ "title": "Muse Image 2: Bearbeiten und Referenzbilder",
+ "meta": "Muse Image 2 erzeugt und bearbeitet Bilder über zwei Endpunkte und kombiniert bis zu zehn Vorlagen mit @-Tags. Formate, Grenzen, Speicherung.",
+ "dek": "Muse Image 2 erzeugt und bearbeitet Bilder über zwei Endpunkte und kombiniert bis zu zehn Vorlagen mit @-Tags. Formate, Grenzen, Speicherung.",
+ "short_answer": "Muse Image 2 arbeitet über zwei Endpunkte: /v1/images/generations erzeugt, /v1/images/edits bearbeitet oder kombiniert bis zu zehn Bilder, im Prompt als @Image1 und so weiter benannt. Jede Anfrage steht für sich. Der Preis liegt bei 0,01 US-Dollar je geliefertem Bild, und das Modell fällt unter Zero Data Retention.",
+ "published": "2026-12-16T23:19:50+01:00",
+ "modified": "2026-12-16T23:19:50+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Meta",
+  "Muse Image 2",
+  "Muse Video 2"
+ ],
+ "key_takeaways": [
+  "Endpunkte: /v1/images/generations und /v1/images/edits",
+  "Bis zu 10 Vorlagen, benannt als @Image1, @Image2",
+  "Keine Historie: jede Anfrage steht für sich",
+  "0,01 Dollar je geliefertem Bild, Zero Data Retention"
+ ],
+ "hero": {
+  "alt": "Meta-Anbieterlogo vor einem Symbolbild: schwebende Referenzfotos, die zu einem fertigen Bild verschmelzen",
+  "caption": "KI-generierter Hintergrund mit Anbieterlogo von Meta. Keine Produktaufnahme.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Zwei Endpunkte, ein Modell"
+  },
+  {
+   "t": "p",
+   "x": "Muse Image 2 läuft unter der ID muse-image-2.0. POST /v1/images/generations erzeugt ein Bild aus einem Prompt, POST /v1/images/edits ändert ein Bild oder kombiniert bis zu zehn. Die Pfade entsprechen denen der OpenAI Images API; das OpenAI SDK funktioniert laut Doku, wenn man es auf die Adresse api.meta.ai/v1 zeigen lässt. Über die Responses API und Chat Completions ist Muse Image 2 dagegen nicht erreichbar. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Bearbeiten mit natürlicher Sprache"
+  },
+  {
+   "t": "p",
+   "x": "Beim Bearbeiten schickt man ein Bild und sagt, was sich ändern soll; der Rest bleibt laut Doku unverändert. Für weitere Schritte schickt man das Ergebnis erneut ein: Jede Anfrage steht für sich, die API führt keine Historie zwischen den Anfragen. Das unterscheidet Muse Image 2 von Muse Image 1, das über die Responses API mehrere Runden in einer gespeicherten Unterhaltung erlaubt. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Bis zu zehn Vorlagen kombinieren"
+  },
+  {
+   "t": "p",
+   "x": "Bis zu zehn Eingabebilder lassen sich in einer Anfrage kombinieren, etwa die Figur aus einem Bild im Schauplatz eines anderen. Im Prompt benennt man die Bilder als @Image1, @Image2 und so weiter, in der Reihenfolge des Versands. Meta nennt im Blog auch den Einsatz als Vorstufe für Videoclips. [4] Meta beschreibt die Vorlagen als Mittel, um Personen und Produkte über Bilder hinweg wiedererkennbar zu halten, in neuem Licht und neuen Posen. Für Anwendungen ist der Unterschied zwischen Eingabe und Ausgabe wichtig: Zehn Vorlagen begrenzen, was in einen Bearbeitungsauftrag hineingeht. Die ebenfalls mögliche Ausgabe von bis zu zehn Bildern ist ein eigener Parameter. Legt man jeweils eine freigegebene Fassung ab, kann man im nächsten Schritt von dieser Fassung statt vom letzten Versuch ausgehen. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Formate und Preis"
+  },
+  {
+   "t": "p",
+   "x": "Ausgaben sind zwischen 1:4 und 4:1 möglich, bei insgesamt etwa 4,6 Millionen Pixeln; ein Quadrat reicht von 512x512 bis 2144x2144. Pro Anfrage kommen ein bis zehn Bilder zurück, als WebP, PNG oder JPEG, kodiert als Base64. Preis: 0,01 US-Dollar je geliefertem Bild, unabhängig von der Promptlänge. Meta nennt auf derselben Seite für beide Versionen denselben Stückpreis. [1][3]"
+  },
+  {
+   "t": "h2",
+   "x": "Speicherung und Sperren"
+  },
+  {
+   "t": "p",
+   "x": "Muse Image 2 fällt laut Doku unter Zero Data Retention. Anfragen und Ergebnisse prüft Meta gegen seine Inhaltsregeln: Prominente, nationale Politiker und ikonische Figuren großer Filmstudios sind gesperrt, ebenso unter anderem sexualisierte Darstellungen Minderjähriger und täuschende Fälschungen realer Personen. Verletzungen meldet die API mit dem Fehler 400 und dem Code content_policy_violation. [1]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Image generation with Muse Image - Meta Model API",
+   "publisher": "Meta (Bilddoku)",
+   "url": "https://dev.meta.ai/docs/muse-image",
+   "accessed": "2026-12-16"
+  },
+  {
+   "title": "Models - Meta Model API",
+   "publisher": "Meta (Modellkatalog)",
+   "url": "https://dev.meta.ai/docs/models",
+   "accessed": "2026-12-16"
+  },
+  {
+   "title": "Pricing and rate limits - Meta Model API",
+   "publisher": "Meta (Preisliste)",
+   "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+   "accessed": "2026-12-16"
+  },
+  {
+   "title": "Start creating with Muse Image 2 and Muse Video 2",
+   "publisher": "Meta (Entwicklerblog)",
+   "url": "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2",
+   "accessed": "2026-12-16"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was kann Muse Image 1, was Muse Image 2 nicht kann?",
+   "a": "Muse Image 1 kann vor dem Rendern im Web nach Referenzen und Fakten suchen, Code für Layouts ausführen und über die Responses API mehrere Runden in einer gespeicherten Unterhaltung arbeiten."
+  },
+  {
+   "q": "Gibt es eine Unterhaltung wie bei Chatbots?",
+   "a": "Nein. Muse Image 2 kennt laut Doku keine Historie zwischen Anfragen. Für eine weitere Änderung schickt man das bearbeitete Bild mit der nächsten Anweisung erneut."
+  }
+ ],
+ "related": [
+  "muse-startet-in-deutschland-was-bekannt-ist-und-was-meta-offen-laesst",
+  "muse-code-spark-1-2-und-1-3-die-modelle-hinter-muse"
+ ]
+}
