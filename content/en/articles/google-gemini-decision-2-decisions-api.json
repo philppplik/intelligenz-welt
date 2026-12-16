@@ -1,0 +1,127 @@
+{
+  "slug": "google-gemini-decision-2-decisions-api",
+  "lang": "en",
+  "type": "news",
+  "title": "Gemini Decision 2 Scores 1,000 Questions in One API Call",
+  "dek": "Google released Gemini Decision 2 on 15 December 2026. The decision model returns calibrated probabilities instead of text, scores up to 1,000 questions per request and keeps the $0.10 input price.",
+  "published": "2026-12-16T09:59:13+01:00",
+  "modified": "2026-12-16T09:59:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gemini Decision 2",
+    "Google DeepMind",
+    "Decisions API",
+    "AI decision model",
+    "Gemini API",
+    "AI agents"
+  ],
+  "key_takeaways": [
+    "Google released Gemini Decision 2 on 15 December 2026 through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business. [1]",
+    "Google says Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79, up 13 points, with end-to-end API latency of 120 to 170 ms. [1]",
+    "One request can evaluate up to 1,000 independent questions over shared input of up to 262,144 tokens, covering text, images, video, audio and PDFs, with zero output tokens. [2][3]",
+    "Pricing stays at $0.10 per 1M input tokens with $0 for output tokens, and the shared input is billed once per request regardless of question count. [1][2]"
+  ],
+  "hero": {
+    "alt": "Blue illustration of one shared document feeding many parallel yes or no, choice and score questions that return probability bars",
+    "caption": "One input, up to 1,000 typed questions: Gemini Decision 2 returns probabilities instead of generated text. Original graphic, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most AI models write. Gemini Decision 2, which Google released on 15 December 2026, deliberately does not. It takes one shared input, such as a contract, a photo, an audio call or a video, plus fixed questions, and returns probability scores for each option in one step. Google positions it for code that needs a judgment to branch on, where generating and then parsing text would add latency and brittle logic. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Faster, and tied at the top of the Decision Index, Google says"
+    },
+    {
+      "t": "p",
+      "x": "Google says Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79, which the company describes as up 13 points over Gemini Decision 1, and lowers end-to-end API latency to 120 to 170 ms. Those are Google-reported figures on an external index, not an independent test by Intelligenz Welt. Google says the largest gains in its evaluations came on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding and native multimodal tasks. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The scale claim behind the launch is also Google's: since the Gemini Decisions API launched last month, teams across Google and external developers have scored more than 30 billion decisions through the API, according to the company. Google names YouTube content quality signals for recommendations and Google Shopping offer selection as internal production uses. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How one request works"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Yes or no (noul): returns a calibrated probability from 0 to 1 plus a confidence score. Decision 2 extends yes or no probabilities across the full 0 to 1 range. [2]",
+        "Choice: evaluates 2 to 255 fixed options and returns the top option, per-option probabilities and confidence. [2]",
+        "Score: rates the input against 2 to 255 ordered rubric levels and returns a probability-weighted score with spread-aware confidence. [2][3]",
+        "Limits: up to 1,000 independent questions per request over shared input of up to 262,144 tokens, with zero output tokens. Question instructions are text only. [2][3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Every question runs against the shared input in one forward pass, questions cannot see each other, and latency stays nearly flat when you ask multiple questions, according to Google's documentation. The value tells your code what action fits, and the confidence tells it whether to run automatically or escalate. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "What Gemini Decision 2 costs"
+    },
+    {
+      "t": "p",
+      "x": "Pricing is unchanged from Decision 1: $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in Google AI Studio for prototyping. The shared input is billed once per request regardless of how many questions you evaluate, while each question adds tokens for its own instructions, criteria and formatting. Google's pricing table also notes that free-tier data is used to improve its products, while paid-tier data is not. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits to plan around"
+    },
+    {
+      "t": "p",
+      "x": "Gemini Decision 2 is available through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business on Google Cloud. Existing users update the model code to gemini-decision-2 and follow Google's migration guide. [1] The documentation lists clear gaps: the Decisions API runs on the Gemini Developer API v1beta, and it does not support context caching, the Batch API, or Flex or Priority inference, so repeated input across requests counts in full. Text generation, function calling and search grounding are also not supported on this model. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That narrowness is the point. Routing a support call, checking a contract against dozens of rules, verifying a screen before an agent clicks, or reranking search results rarely needs a paragraph. It needs a number your code can threshold, fast enough to sit inside an agent loop. Whether Decision 2's probabilities stay calibrated on your own traffic is the test Google cannot run for you, and the full 0 to 1 range means thresholds tuned on Decision 1 should be recalibrated before it decides anything that matters. [1][2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Gemini Decision 2?",
+      "a": "Gemini Decision 2 is the decision model Google released on 15 December 2026 for the Gemini Decisions API. It returns calibrated probabilities for fixed questions instead of generating text. [1]"
+    },
+    {
+      "q": "How fast is Gemini Decision 2?",
+      "a": "Google reports end-to-end API latency of 120 to 170 ms and a score of 79 on the Artificial Analysis Decision Index, tied for the top spot. [1]"
+    },
+    {
+      "q": "How much does Gemini Decision 2 cost?",
+      "a": "Google lists $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in Google AI Studio for prototyping. The shared input is billed once per request. [1][2]"
+    },
+    {
+      "q": "How many questions can one request ask?",
+      "a": "Up to 1,000 independent questions over shared input of up to 262,144 tokens, covering text, images, video, audio and PDFs. [2]"
+    },
+    {
+      "q": "Where is Gemini Decision 2 available?",
+      "a": "Through the Gemini Decisions API in Google AI Studio and in public preview in Gemini for business on Google Cloud. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gemini Decision 2: A frontier decision model",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Gemini Decision 2 model documentation and pricing",
+      "publisher": "Google AI Studio",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-2",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Decisions API documentation",
+      "publisher": "Google AI Studio",
+      "url": "https://aistudio.google.com/docs/decisions-api",
+      "accessed": "2026-12-16"
+    }
+  ]
+}
