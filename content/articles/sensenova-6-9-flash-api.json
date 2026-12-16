@@ -1,0 +1,107 @@
+{
+  "slug": "sensenova-6-9-flash-api",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "SenseNova 6.9 Flash: Was die API dokumentiert",
+  "meta": "SenseTimes TokenPlan führt sensenova-6.9-flash über eine OpenAI-kompatible Chat-Schnittstelle. Was die Doku zu Modi, Protokollen und Kontorechten sagt.",
+  "dek": "SenseTimes TokenPlan führt sensenova-6.9-flash über eine OpenAI-kompatible Chat-Schnittstelle. Was die Doku zu Modi, Protokollen und Kontorechten sagt.",
+  "short_answer": "SenseNova 6.9 Flash ist über SenseTimes TokenPlan mit einer OpenAI-kompatiblen Chat-Schnittstelle dokumentiert. Die Doku nennt Text und Bild als Eingabemodi. Protokoll, Kontextlänge und Limits hängen laut SenseTime von der Spezifikation im Arbeitspult und den Rechten des API-Schlüssels ab. Ein Team sollte vor der Planung die Modellliste des eigenen Kontos prüfen.",
+  "published": "2026-12-16T19:21:13+01:00",
+  "modified": "2026-12-16T19:21:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseTime",
+    "SenseNova 6.9 Flash",
+    "Multimodale Modelle"
+  ],
+  "key_takeaways": [
+    "OpenAI-kompatible Chat-Schnittstelle",
+    "Text und Bild als dokumentierte Eingabemodi",
+    "Protokoll und Limits hängen vom Konto ab",
+    "Kein dokumentierter 3D- oder Video-Endpunkt"
+  ],
+  "hero": {
+    "alt": "Ein leuchtendes Terminal neben abstrakten Modellknoten",
+    "caption": "KI-generiertes Symbolbild: Ein leuchtendes Terminal neben abstrakten Modellknoten. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Eine Schnittstelle im OpenAI-Format"
+    },
+    {
+      "t": "p",
+      "x": "TokenPlan stellt die Chat-Schnittstelle unter https://token.sensetime.com/api/v1/chat/completions bereit. SenseTime beschreibt sie als standardisierte Mehrfachrunden-Schnittstelle, kompatibel mit OpenAI Chat Completions, mit Werkzeugaufrufen und multimodaler Eingabe. Für OpenAI-kompatible Clients ist als Basisadresse https://token.sensetime.com/api/v1 einzutragen, ohne ein weiteres /v1 anzuhängen. Der Aufruf erfolgt mit einem im Arbeitspult erstellten API-Schlüssel. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Modellkennung und Modi"
+    },
+    {
+      "t": "p",
+      "x": "In der Modellübersicht steht sensenova-6.9-flash für Bild-Text-Verständnis und allgemeine Generierung. Die Schnittstellenreferenz weist für das Modell die Eingabemodi Text und Bild aus. Daneben führt TokenPlan die älteren Varianten SenseNova 6.8 Flash und 6.8 Flash Lite sowie Sprachmodelle von DeepSeek, GLM und Qwen. Die Modellfamilie ist damit Teil eines gemeinsamen Katalogs, keine eigenständige Plattform. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Vor einem Aufruf empfiehlt SenseTime, die Modellliste abzufragen und zu prüfen, ob das gewählte Modell das Protokoll chat_completions tatsächlich zurückgibt. Das ist mehr als eine Formalität: Die Doku sagt ausdrücklich, dass verfügbare Modelle und Felder von den Rechten des verwendeten API-Schlüssels abhängen. Ein Eintrag in der allgemeinen Übersicht belegt daher noch nicht, dass ein bestimmtes Konto das Modell aufrufen kann. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Doku nicht enthält"
+    },
+    {
+      "t": "p",
+      "x": "In den geöffneten Unterlagen findet sich kein Endpunkt für 3D-Objekte oder für Code2Video. Wer diese Funktionen aus der Launch-Meldung kennt, sollte sie nicht als dokumentierte API-Leistung einplanen. Auch Kontextlänge und Aufruflimits sind in der Übersicht nicht fixiert; SenseTime verweist dafür auf die im Arbeitspult veröffentlichten Modellspezifikationen. Zahlen aus fremden Berichten lassen sich nicht ohne eigenen Zugang übernehmen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die interne Planung genügt zunächst eine knappe Feststellung: Modellkennung, Endpunkt, Eingabemodi und die offene Frage der Kontofreischaltung. Wir haben keinen Schlüssel erstellt und keinen Aufruf ausgeführt. Die Angaben hier spiegeln den Dokumentationsstand beim Öffnen der Seiten. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer einen bestehenden Chat-Client plant, kann die Felder nach Aufgaben sortieren: Das Modellfeld bestimmt die Auswahl im Katalog, die Nachrichten enthalten den bisherigen Dialog und die aktuelle Eingabe, und die Schlüsselrechte legen fest, was für dieses Konto zulässig ist. Die Dokumentation nennt außerdem eine gestreamte Antwort in einzelnen Server-Ereignissen. Das beschreibt das Format, sagt aber nichts über die Antwortzeit. Bei mehreren Modellen im selben Projekt lohnt es sich, die verwendete Kennung mit dem Ergebnis zu speichern. Sonst kann ein späterer Leser einen Aufruf von 6.8 Flash mit einem von 6.9 Flash verwechseln. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "文本与多模态模型 | 文档中心 | SenseTime TokenPlan",
+      "publisher": "SenseTime TokenPlan",
+      "url": "https://token.sensetime.com/docs/guides/llm/overview",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Chat 接口 | 文档中心 | SenseTime TokenPlan",
+      "publisher": "SenseTime TokenPlan",
+      "url": "https://token.sensetime.com/docs/api-reference/endpoint/llm/chat",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie lautet die Modellkennung?",
+      "a": "sensenova-6.9-flash."
+    },
+    {
+      "q": "Kann jedes TokenPlan-Konto das Modell aufrufen?",
+      "a": "Die Doku verweist auf die Rechte des jeweiligen API-Schlüssels; eine Freischaltung ist nicht allgemein belegt."
+    }
+  ],
+  "related": [
+    "sensenova-loop-9b-preview-open-source",
+    "code-any-shape-4b-bild-zu-3d-programm",
+    "seed3d-3-0-bytedance-3d-modell-release-jimeng"
+  ],
+  "internal_link_proposals": [
+    "sensenova-loop-9b-preview-open-source",
+    "tools",
+    "seed3d-3-0-bytedance-3d-modell-release-jimeng"
+  ],
+  "backlink_proposals": [
+    "sensenova-loop-9b-preview-open-source",
+    "tools"
+  ]
+}
