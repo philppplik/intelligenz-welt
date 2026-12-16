@@ -1,0 +1,139 @@
+{
+  "slug": "nvidia-nemotron-35-decision-open-weight",
+  "lang": "en",
+  "type": "news",
+  "title": "NVIDIA Nemotron 3.5 Decision: Open 8B Model Decides in 18 ms",
+  "dek": "NVIDIA released Nemotron 3.5 Decision on 15 December 2026. The open 8B decision model returns option probabilities instead of text, runs on your own GPU and can be post-trained on your labels.",
+  "published": "2026-12-16T12:01:07+01:00",
+  "modified": "2026-12-16T12:01:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA Nemotron 3.5 Decision",
+    "open-weight AI model",
+    "AI decision model",
+    "AI agents",
+    "Hugging Face",
+    "NVFP4"
+  ],
+  "key_takeaways": [
+    "NVIDIA released Nemotron 3.5 Decision on 15 December 2026, calling it its first decision model: an open, customizable 8B model that returns a probability for every option you define, without generating text. [1]",
+    "NVIDIA reports a median latency of about 18 ms per decision on one NVIDIA RTX PRO 6000 on the Decision Index, the lowest of any model with 5 billion to 10 billion parameters. [1]",
+    "The model card lists 8.49B parameters, up to 131,072 input tokens per read, BF16 weights of about 17 GB for Ampere and newer GPUs, and an NVFP4 export of about 7.09 GB for Blackwell. [2][3]",
+    "Weights are governed by the OpenMDW License Agreement version 1.1 and are ready for commercial or non-commercial use, with open post-training recipes for your own decision examples. [2]"
+  ],
+  "hero": {
+    "alt": "Blue illustration of an open decision model chip reading a ticket and returning probability bars for routing, safety and escalation choices",
+    "caption": "State plus question plus options in, probabilities out: Nemotron 3.5 Decision runs open weights on your own GPU. Original graphic, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Every agent step hides small judgment calls: which tool fits, whether an action is safe, whether a retrieved passage is relevant, when to escalate to a larger model or a person. NVIDIA released Nemotron 3.5 Decision on 15 December 2026 to answer exactly those calls. It is the company's first decision model, an open and customizable 8B model that makes choices from a set of options you define instead of writing an answer your code then has to parse. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The timing is the story. NVIDIA cites OpenRouter data that decision models reached over 20 percent of all requests from mid-September to late October 2026, a category that only emerged in mid-September. Where a closed decision API rents you that judgment call, Nemotron 3.5 Decision ships the weights, so the routing, triage and safety checks can run on GPUs you control, on premises or in the cloud. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How Nemotron 3.5 Decision works"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Input: a state as plain text or JSON, such as a support ticket, a document or a proposed agent action, plus a question and its options as a choice list, a yes or no, or a score on an ordered rubric. [1]",
+        "Output: a probability for every option in structured JSON, with no generated text. Low-confidence calls can be handed to a larger model or a person by your application. [1][2]",
+        "Two modes: fast mode reads the state once and answers every question about it in the same pass, while accurate mode, the default, reads the state together with each question. NVIDIA warns throughput mode can change predictions and lower accuracy depending on the task. [1][2]",
+        "Limits: up to 131,072 tokens per model read including state, instructions and options, up to 256 candidate options per choice or score question, and up to 512 questions per request in the configured checkpoint. Longer inputs are rejected rather than truncated, and serving runtimes can impose lower limits. [2][3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Under the hood, the model card describes a Ministral 3 dense Transformer with bidirectional attention and 8.49B parameters, developed from Nemotron-Labs-Diffusion-8B and fine-tuned on more than 19 million decision-training rows. It is text only: this checkpoint consumes text representations rather than native image or audio inputs. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Speed and scores, with the caveats attached"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA reports a median latency of about 18 ms per decision on one NVIDIA RTX PRO 6000 on the Hugging Face Decision Index, the lowest of any model with 5 billion to 10 billion parameters, and says models its size that score higher take longer. That is a manufacturer-reported reading of an external leaderboard, not an Intelligenz Welt test. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The model card is unusually explicit about what was measured: leaderboard maintainers independently evaluated the NVFP4 checkpoint in throughput mode, scoring 66 on the Artificial Analysis Decision Index v2.1 and 56.53 on the full Decision Index 0.4.1, with a public index of 70.61. The two indexes use different scoring methods, results may vary with precision and attention layout, and the scores do not measure BF16 performance. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Early-access partner results in NVIDIA's post are likewise NVIDIA-reported and not comparable across tasks: SAP answered 98.7 percent of 4,062 held-out invoice decisions correctly with the business rule in the prompt, and a Docusign LoRA run raised document classification F1 from about 66 percent to 82 percent. Each partner used its own data and metric. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What you need to run it"
+    },
+    {
+      "t": "p",
+      "x": "Two checkpoints are on Hugging Face. The BF16 weights take about 17 GB plus inference overhead on NVIDIA Ampere and newer GPUs, while the recommended NVFP4 export takes about 7.09 GB and targets Blackwell GPUs for native FP4 execution. NVIDIA also lists hosted options such as OpenRouter and BLACKBOX.AI, deployment on Amazon SageMaker JumpStart, Google Cloud and Microsoft Foundry, and local serving with vLLM, SGLang or llama.cpp. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Use is governed by the OpenMDW License Agreement version 1.1, and NVIDIA says the model is ready for commercial or non-commercial use. Because the weights are open, you can post-train it on your own labels, rubrics and thresholds with the open NeMo AutoModel and PyTorch recipes, then evaluate accuracy and latency on your own workload. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits to plan around"
+    },
+    {
+      "t": "p",
+      "x": "Three cautions come straight from the model card. Confidence is not a calibrated probability of correctness, so thresholds need validation on your traffic. The model feeds existing guardrails and does not replace dedicated safety or guardrail models; your application applies thresholds and enforces allow, block or human-review outcomes. And the fast throughput layout trades accuracy for shared-state efficiency on some tasks, so both modes should be compared before production. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That still leaves a clear role. If your agent makes hundreds of bounded calls per task, an open 8B model that answers in milliseconds, keeps sensitive requests on a local GPU and learns your escalation line is plumbing worth testing. The honest benchmark is not the leaderboard: it is your own ticket queue, tool list and policy checks, in both modes, at your concurrency. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is NVIDIA Nemotron 3.5 Decision?",
+      "a": "It is NVIDIA's first decision model, released on 15 December 2026: an open, customizable 8B model that returns a probability for every option you define, without generating text. [1]"
+    },
+    {
+      "q": "How fast is Nemotron 3.5 Decision?",
+      "a": "NVIDIA reports a median latency of about 18 ms per decision on one NVIDIA RTX PRO 6000 on the Decision Index, the lowest of any model with 5 billion to 10 billion parameters. [1]"
+    },
+    {
+      "q": "What hardware does Nemotron 3.5 Decision need?",
+      "a": "The BF16 checkpoint needs about 17 GB for weights plus overhead on Ampere and newer GPUs. The NVFP4 export needs about 7.09 GB and targets Blackwell GPUs. [2][3]"
+    },
+    {
+      "q": "Can I use Nemotron 3.5 Decision commercially?",
+      "a": "NVIDIA says the model is ready for commercial or non-commercial use under the OpenMDW License Agreement version 1.1. [2]"
+    },
+    {
+      "q": "What are the limits of Nemotron 3.5 Decision?",
+      "a": "It is text only, reads up to 131,072 tokens per model read, and its confidence is not a calibrated probability of correctness. NVIDIA says it supplements rather than replaces dedicated guardrail models. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents",
+      "publisher": "NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "NVIDIA-Nemotron-3.5-Decision-8B-BF16 model card",
+      "publisher": "NVIDIA on Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 model card",
+      "publisher": "NVIDIA on Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    }
+  ]
+}
