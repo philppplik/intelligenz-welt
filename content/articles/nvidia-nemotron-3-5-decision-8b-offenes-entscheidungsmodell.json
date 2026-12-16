@@ -1,0 +1,104 @@
+{
+  "slug": "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+  "lang": "de",
+  "author": "philipp-paulik",
+  "section": "modelle",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "NVIDIA Nemotron 3.5 Decision: Wählen statt schreiben",
+  "meta": "NVIDIA hat Nemotron 3.5 Decision veröffentlicht: ein offenes 8B-Entscheidungsmodell, das Optionen bewertet statt Text zu schreiben, unter OpenMDW 1.1.",
+  "dek": "NVIDIAs erstes Entscheidungsmodell generiert keinen Text: Es liest Zustand, Frage und Optionen und gibt Wahrscheinlichkeiten zurück, offen lizenziert und auf eigenen Daten nachtrainierbar.",
+  "short_answer": "NVIDIA Nemotron 3.5 Decision ist ein offenes Entscheidungsmodell mit 8,49 Milliarden Parametern unter OpenMDW 1.1, kommerzielle Nutzung erlaubt. Es liest bis zu 131.072 Token aus Zustand, Anweisungen und Optionen und antwortet in einem Vorwärtsdurchlauf mit Wahrscheinlichkeiten je Option, statt Text zu generieren. Gedacht für Routing, Triage und Sicherheitsprüfungen in Agenten; nachtrainierbar mit offenen Rezepten.",
+  "published": "2026-12-16T05:40:00+01:00",
+  "modified": "2026-12-16T05:40:00+01:00",
+  "tags": [
+    "nvidia",
+    "nemotron-3-5-decision",
+    "entscheidungsmodell",
+    "open-weights",
+    "agenten"
+  ],
+  "key_takeaways": [
+    "NVIDIA veröffentlicht Nemotron 3.5 Decision: offenes 8B-Entscheidungsmodell (8,49 Milliarden Parameter), Ministral-3-Transformer mit bidirektionaler Aufmerksamkeit, OpenMDW 1.1.",
+    "Kein Text, sondern Wahrscheinlichkeiten: Ein Vorwärtsdurchlauf pro Lesevorgang, bis zu 131.072 Token aus Zustand, Anweisungen und Optionen.",
+    "Zwei Modi: Accuracy las jede Frage einzeln (Standard), Throughput beantwortet mehrere Fragen zum selben Zustand in einem Durchlauf, kann aber Genauigkeit kosten.",
+    "Nachtrainierbar mit offenen NeMo-AutoModel-Rezepten; NVIDIA warnt selbst: Die Konfidenz ist keine kalibrierte Trefferwahrscheinlichkeit, und das Modell ersetzt keine Guardrail-Modelle."
+  ],
+  "hero": {
+    "alt": "Abstrakte Illustration: Ein Lichtstrahl gabelt sich in fünf leuchtende Pfade, die in transparenten Wahrscheinlichkeits-Chips enden",
+    "caption": "Ein Modell, das wählt statt schreibt. (Symbolbild)",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "NVIDIA hat Nemotron 3.5 Decision veroeffentlicht, sein erstes offenes Entscheidungsmodell: 8,49 Milliarden Parameter vor der Quantisierung, gebaut als Ministral-3-Transformer mit bidirektionaler Aufmerksamkeit, unter der OpenMDW-1.1-Lizenz und laut Modellkarte fuer kommerzielle und nicht-kommerzielle Nutzung freigegeben[1]. Das Modell generiert keinen Text: Es liest Zustand, Anweisungen und Kandidatenoptionen und gibt Wahrscheinlichkeiten je Option zurueck, etwa fuer Modell- und Werkzeugwahl, die Pruefung geplanter Aktionen, die Triage von Dokumenten und Tickets oder die Eskalation an ein groesseres Modell oder einen Menschen[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie arbeitet das Modell?"
+    },
+    {
+      "t": "p",
+      "x": "Pro Lesevorgang nimmt das Modell bis zu 131.072 Token entgegen, inklusive Zustand, Anweisungen, Optionen und Vorlagen-Token, und antwortet in einem einzigen Vorwaertsdurchlauf[1]. Zwei Modi stehen zur Wahl: Der Standard Accuracy liest jede Frage einzeln; Throughput kodiert den Zustand einmal und beantwortet mehrere Fragen in einem Durchlauf, wobei die Vorhersagen abweichen und die Genauigkeit je nach Aufgabe sinken kann, NVIDIA empfiehlt, beide Varianten auf der eigenen Last zu vergleichen[1]. Der NVFP4-Checkpoint fuer Blackwell-GPUs umfasst rund 7,09 GB Gewichte; wer nachtrainieren will, startet vom BF16-Checkpoint und quantisiert danach[1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was kann man damit bauen?"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA positioniert das Modell als schnellen Spezialisten in groesseren Agentensystemen: Routineentscheidungen laufen lokal und billig, nur unsichere Faelle gehen an ein groesseres Modell oder einen Menschen[1]. Uebliche Faellen sind Klassifizierung und Triage als Endaufgabe oder Gating als Zwischenschritt[1]. Die Gewichte lassen sich mit offenen Rezepten auf Beispielen aus eigenen Workflows nachtrainieren, NVIDIA liefert eine NeMo-AutoModel-Entscheidungs-Feintuning-Anleitung mit[1]."
+    },
+    {
+      "t": "callout",
+      "title": "Herstellerangaben",
+      "x": "Die Modellkarte selbst traegt die wichtigsten Warnungen: Die ausgegebene Konfidenz ist keine kalibrierte Trefferwahrscheinlichkeit, der Throughput-Modus kann Genauigkeit kosten, und das Modell ergaenzt dedizierte Sicherheits- und Guardrail-Modelle, ersetzt sie aber nicht. Unabhaengige Benchmarks zum Start fehlen."
+    },
+    {
+      "t": "h2",
+      "x": "Wie ordnet sich das ein?"
+    },
+    {
+      "t": "p",
+      "x": "Entscheidungsmodelle sind die stillste Modellkategorie dieses Jahres geworden: Nach OpenAIs Decisions API und Googles Gemini-Decision-Linie zieht NVIDIA nun mit einem offenen, nachtrainierbaren Kandidaten nach. Der Unterschied zur Konkurrenz liegt weniger in der Idee als in den Bedingungen: offene Gewichte, offene Trainingsrezepte und die Freiheit, das Modell auf eigener Hardware zu betreiben. Für deutsche Teams mit Datenschutzvorgaben, die Entscheidungslogik nicht an eine US-API geben wollen, ist genau das der praktische Punkt. Dazu passt die Bereitstellung: Die Gewichte lassen sich lokal über SGLang oder vLLM bedienen, mit Anleitungen direkt auf der Karte, sodass Routing- und Prüfentscheidungen vollständig im eigenen Rechenzentrum bleiben können[1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 (Modellkarte)",
+      "publisher": "Hugging Face (NVIDIA)",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist NVIDIA Nemotron 3.5 Decision?",
+      "a": "Ein offenes 8B-Entscheidungsmodell: Es bewertet Optionen mit Wahrscheinlichkeiten in einem Vorwaertsdurchlauf, statt Text zu generieren, unter OpenMDW 1.1."
+    },
+    {
+      "q": "Darf ich es kommerziell nutzen?",
+      "a": "Ja, die Modellkarte gibt es fuer kommerzielle und nicht-kommerzielle Nutzung frei; Nachtraining mit offenen Rezepten ist vorgesehen."
+    },
+    {
+      "q": "Ersetzt es Guardrail-Modelle?",
+      "a": "Nein, sagt NVIDIA selbst: Die Konfidenz ist keine kalibrierte Trefferwahrscheinlichkeit, dedizierte Sicherheitsmodelle bleiben noetig."
+    }
+  ],
+  "related": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar",
+    "google-gemini-decision-2-decisions-api-start"
+  ],
+  "internal_link_proposals": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar",
+    "google-gemini-decision-2-decisions-api-start"
+  ],
+  "backlink_proposals": [
+    "gemini-decision-1-api-bewertet-statt-schreibt",
+    "openai-decisions-api-allgemein-verfuegbar"
+  ]
+}
