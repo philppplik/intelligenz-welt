@@ -163,7 +163,7 @@ def page(a):
     graph = [ld]
     if faq: graph.append({'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q['q'],'acceptedAnswer':{'@type':'Answer','text':q['a']}} for q in faq]})
     ld = {'@context':SCHEMA,'@graph':graph}
-    meta = ('<meta property="og:type" content="article"><meta property="og:image" content="%s"><meta property="og:image:alt" content="%s"><meta property="article:published_time" content="%s"><meta property="article:modified_time" content="%s"><meta name="twitter:card" content="summary_large_image">' % (image['url'],esc(h['alt']),esc(a['published']),esc(a['modified'])))
+    meta = ('<meta property="og:type" content="article"><meta property="og:image" content="%s"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="900"><meta property="og:image:alt" content="%s"><meta name="twitter:image" content="%s"><meta name="twitter:image:alt" content="%s"><meta property="article:published_time" content="%s"><meta property="article:modified_time" content="%s"><meta name="twitter:card" content="summary_large_image">' % (image['url'],esc(h['alt']),image['url'],esc(h['alt']),esc(a['published']),esc(a['modified'])))
     return inner, ld, meta
 
 
@@ -184,7 +184,7 @@ def rss(a):
 
 
 def sitemap(a):
-    return '<url><loc>%s</loc><lastmod>%s</lastmod><image:image><image:loc>%s</image:loc></image:image></url>'%(BASE+path(a),esc(a['modified']),BASE+public_img(a))
+    return '<url><loc>%s</loc><lastmod>%s</lastmod><image:image><image:loc>%s</image:loc><image:title>%s</image:title><image:caption>%s</image:caption></image:image></url>'%(BASE+path(a),esc(a['modified']),BASE+public_img(a),esc(a['title']),esc(a['hero']['alt']))
 
 
 def news_sitemap(articles, out, now=None):
