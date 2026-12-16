@@ -1,0 +1,102 @@
+{
+  "slug": "tencent-hy3d-3-6-flash-materialien",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Hy3D 3.6 Flash: Form und Textur getrennt wählen",
+  "meta": "Hy3D 3.6 Flash bietet im TokenHub Geometry und Normal. Wann PBR, Texturauflösung, Beleuchtung und Nahtpräferenzen bei der Ausgabe überhaupt greifen.",
+  "dek": "Hy3D 3.6 Flash bietet im TokenHub Geometry und Normal. Wann PBR, Texturauflösung, Beleuchtung und Nahtpräferenzen bei der Ausgabe überhaupt greifen.",
+  "short_answer": "Tencents Flash-Schnittstelle trennt untexturierte Geometrie vom Modus Normal mit Textur. Optionen für PBR, Texturauflösung und Beleuchtung werden nur im Modus Normal berücksichtigt. PBR auszuschalten liefert daher noch keine reine Geometrie. Welche Einstellungen sinnvoll sind, hängt davon ab, ob ein Team zuerst die Form oder bereits Material und Darstellung beurteilen will.",
+  "published": "2026-12-16T19:14:38+01:00",
+  "modified": "2026-12-16T19:14:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Hy3D 3.6 Flash",
+    "3D-Generierung"
+  ],
+  "key_takeaways": [
+    "Geometry liefert keine Textur",
+    "Normal ist der texturierte Standardmodus",
+    "PBR ist ein eigener Schalter",
+    "Texturparameter sind in Geometry wirkungslos"
+  ],
+  "hero": {
+    "alt": "Nebeneinanderstehende matte und gemusterte 3D-Form",
+    "caption": "KI-generiertes Symbolbild: Nebeneinanderstehende matte und gemusterte 3D-Form. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Mit Geometry nur die Form erzeugen"
+    },
+    {
+      "t": "p",
+      "x": "Die Flash-Anleitung nennt zwei Werte für generate_type. Geometry liefert untexturierte Geometrie, Normal eine Geometrie mit Textur. Die Schreibweise der Werte ist laut Tencent bedeutsam. Normal ist die Voreinstellung. Wenn ein Team zunächst nur die Silhouette eines Objekts beurteilen will, ist Geometry die dokumentierte Auswahl. Es muss dafür keine PBR-Einstellung ausprobieren und kann der Dateibeschreibung den erwarteten Zustand gleich hinzufügen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "PBR steht für eine Materialdarstellung nach physikalisch orientierten Regeln. Die Anforderung solcher Texturen ist in Normal eine eigene Option und standardmäßig ausgeschaltet. Aus einem ausgeschalteten PBR-Flag folgt deshalb nicht, dass keine Textur erzeugt wird. Tencent sagt ausdrücklich, dass reine Geometrie durch Geometry gewählt wird. Diese Unterscheidung kann verhindern, dass unter derselben Projektbezeichnung aus Versehen texturierte und untexturierte Entwürfe übergeben werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Texturoptionen nur in Normal zählen"
+    },
+    {
+      "t": "p",
+      "x": "In Normal kann laut Anleitung zwischen 2K und 4K gewählt werden, mit 4K als Voreinstellung. Auch das Bildformat der Textur ist separat dokumentiert. Die Einstellung seam_less drückt eine Präferenz aus: Nähte reduzieren oder mehr Details erhalten. Sie ist kein garantiertes Qualitätsmerkmal. bake_lighting steuert laut Beschreibung, ob die Lichtwirkung einer Eingabe in die Textur übernommen werden soll. Das kann für einen Entwurf, der später unter eigener Beleuchtung gezeigt werden soll, eine andere Entscheidung sein als für eine schnelle visuelle Vorschau. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Angabe ins Übergabeprotokoll gehört"
+    },
+    {
+      "t": "p",
+      "x": "Ein kurzes Protokoll kann Auftragstyp, gewählte Texturauflösung, PBR-Option und den Umgang mit Beleuchtung getrennt vermerken. Sind Texturen für die nächste Abteilung gar nicht nötig, reicht es, Geometry und das Lieferformat zu nennen. Das erleichtert die Wiederholung eines Auftrags, ohne aus einem Dateinamen erraten zu müssen, warum zwei Entwürfe unterschiedlich aussehen."
+    },
+    {
+      "t": "p",
+      "x": "Wir haben keine Textur erzeugt und können aus den dokumentierten Optionen weder das Verhalten eines konkreten Ausgangsbildes noch die Qualität der Nähte ableiten. Die Einstellungen gelten für den geprüften TokenHub-Eintrag von Hy3D 3.6 Flash. Angaben einer anderen Version, etwa zur maximalen Auflösung, lassen sich daraus nicht übernehmen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Sonderfall betrifft die Umgebungsverschattung. Laut Anleitung gilt ao_strength nur für mehrere Ansichten in Normal. Ein Formular sollte das Feld nicht als allgemeine Option für jeden Eingabeweg anbieten. Auch bei einer Vorlage für einen ähnlichen Auftrag ist entscheidend, ob diese Bedingung weiterhin erfüllt ist. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "大模型服务平台 TokenHub Hy3D 3.6 flash",
+      "publisher": "Tencent Cloud",
+      "url": "https://cloud.tencent.com/document/product/1823/142355",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wird Normal ohne PBR zu Geometry?",
+      "a": "Nein. Normal bleibt der Texturmodus."
+    },
+    {
+      "q": "Welche Auflösungen nennt die Flash-Anleitung?",
+      "a": "2K und 4K für den Modus Normal."
+    }
+  ],
+  "related": [
+    "tencent-hy3d-3-6-3d-assets",
+    "seed3d-3-0-bytedance-3d-modell-release-jimeng",
+    "tencent-hy4-flash-12b-aktiv-bueromodell"
+  ],
+  "internal_link_proposals": [
+    "tencent-hy3d-3-6-3d-assets",
+    "seed3d-3-0-bytedance-3d-modell-release-jimeng",
+    "tencent-hy4-flash-12b-aktiv-bueromodell",
+    "tencent"
+  ],
+  "backlink_proposals": [
+    "tencent-hy3d-3-6-3d-assets",
+    "seed3d-3-0-bytedance-3d-modell-release-jimeng"
+  ]
+}
