@@ -1,0 +1,119 @@
+{
+  "slug": "gradium-phonon-dezember-offline-bereitstellung",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Phonon: Was vor dem Offline-Start nötig ist",
+  "meta": "Gradiums Phonon spricht lokal, doch der erste Download braucht Zugriff. Wie ein Offline-Paket, der CLI-Standard und die eigene Laufzeit zusammenpassen.",
+  "dek": "Gradiums Phonon spricht lokal, doch der erste Download braucht Zugriff. Wie ein Offline-Paket, der CLI-Standard und die eigene Laufzeit zusammenpassen.",
+  "short_answer": "Phonon kann auf dem Gerät sprechen, wenn passende Gewichte und Laufzeit vorhanden sind. Beim ersten Download der neuen kleinen Modelle gilt dagegen die Hub-Zugangsschranke. Der CLI-Standard lädt laut Gradium das ältere 31m-Modell, nicht automatisch einen Dezember-Checkpoint. Für einen geplanten Offline-Einsatz müssen die genaue Modellvariante und die benötigten Dateien vorher feststehen.",
+  "published": "2026-12-16T16:17:58+01:00",
+  "modified": "2026-12-16T16:17:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gradium",
+    "Phonon",
+    "Sprachsynthese"
+  ],
+  "key_takeaways": [
+    "Lokale Synthese ist vom ersten Download getrennt",
+    "Der CLI-Standard ist Phonon 31m",
+    "Bei Dezember-Modellen Modellkennung ausdrücklich setzen",
+    "Laufzeit und Stimmdatei vor einem Offline-Termin prüfen"
+  ],
+  "hero": {
+    "alt": "Stilisiertes tragbares Gerät mit violetten Schallwellen",
+    "caption": "Symbolbild: Stilisiertes tragbares Gerät mit violetten Schallwellen. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Für Sprachhinweise in einem Fahrzeug, auf einem tragbaren Gerät oder in einer App ohne Netz ist lokale Synthese interessant. Gradium unterscheidet seine Modelle für den Betrieb auf dem Gerät von der gehosteten Gradium-API. Ist die benötigte Umgebung auf dem Gerät, muss die Synthese nicht bei einem entfernten Dienst angefragt werden. Das ist jedoch kein Versprechen, dass die erste Einrichtung ohne Download oder ohne Hub-Zugang auskommt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der erste Aufruf kann etwas anderes laden als gedacht"
+    },
+    {
+      "t": "p",
+      "x": "Gradiums Installationsdoku beschreibt Phonon 31m als Standard beim ersten CLI-Aufruf. Die Laufzeit lädt dieses Modell herunter und speichert es zwischen. Wer einen der drei kleineren Dezember-Checkpoints einsetzen will, muss ihn gezielt auswählen. Die Dokumentation erklärt für diese Modelle außerdem die Zugangsschranke bei Hugging Face. Ein ungeprüft übernommener Standardaufruf belegt daher nicht, dass die App im vorgesehenen Modus mit dem gewünschten Paket läuft. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine spätere Nutzung ohne Verbindung sollte vorab feststehen, wo Laufzeit, Modell und gegebenenfalls Stimmdatei liegen. Wenn ein Projekt nicht selbst den ersten Download anstoßen kann, muss es die Dateien im Rahmen der geltenden Rechte vorab bereitstellen. Ob eine Stimme direkt im Modell steckt oder als eigene Datei vorliegt, ist dabei Teil des Lieferumfangs. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Laufzeit zur Plattform passt"
+    },
+    {
+      "t": "p",
+      "x": "Gradium nennt Wege für die Kommandozeile, Python, Browser und mobile Apps. Der Laufzeit-Release für die drei Dezember-Modelle führt verschiedene Prozessorpfade und Schnittstellen auf. Eine Unterstützung in einem aktuellen Laufzeit-Release garantiert allerdings nicht, dass sie auch in einer älteren, bereits gebündelten App-Version vorhanden ist. Modellkennung, Dateiformat und Laufzeitversion gehören deshalb in dieselbe Dokumentation. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Vor einem Offline-Einsatz lässt sich zuerst die Beschaffung vom späteren Betrieb trennen. Man stellt die benötigten Dateien bereit, benennt die Modellvariante und prüft im vorgesehenen Produkt, ob der Ton ohne Verbindung tatsächlich entsteht. Wenn nur die Sprachsynthese lokal läuft, können andere Teile der App weiterhin eine Verbindung brauchen. Der Artikel beschreibt die veröffentlichte Funktion und keinen Test auf einem bestimmten Gerät. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Offline-Installation ist deshalb am aussagekräftigsten, wenn sie mit der Version durchgeführt wird, die später auf dem Gerät bleibt. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Genauso getrennt bleibt die Abrechnung: Gradium nennt für die lokale Synthese keine API-Credits. Das ist keine Aussage über die Hardwarekosten der App, die Beschaffung einer Stimme oder eine erforderliche kommerzielle Lizenz. [2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phonon - Gradium API",
+      "publisher": "Gradium",
+      "url": "https://docs.gradium.ai/guides/phonon",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "On-device overview - Gradium API",
+      "publisher": "Gradium",
+      "url": "https://docs.gradium.ai/guides/on-device-overview",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Releases · gradium-ai/xn-ptts · GitHub",
+      "publisher": "Gradium (GitHub)",
+      "url": "https://github.com/gradium-ai/xn-ptts/releases",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "gradium/phonon-4.5m-en-9voices · Hugging Face",
+      "publisher": "Gradium (Hugging Face)",
+      "url": "https://huggingface.co/gradium/phonon-4.5m-en-9voices",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Funktioniert Phonon ohne Internet?",
+      "a": "Die lokale Synthese kann ohne Netz laufen, wenn Modell, Stimme und passende Laufzeit vorliegen. Der erste Download ist ein separater Schritt."
+    },
+    {
+      "q": "Nutzt die Standardeinstellung automatisch Phonon 4.5M?",
+      "a": "Nein. Gradium dokumentiert für den ersten Standardaufruf Phonon 31m."
+    }
+  ],
+  "related": [
+    "voicestudio-open-source-lokale-stimmen",
+    "qwen3-tts-0-6b-customvoice",
+    "lfm3-audio-2b"
+  ],
+  "internal_link_proposals": [
+    "voicestudio-open-source-lokale-stimmen",
+    "qwen3-tts-0-6b-customvoice",
+    "lfm3-audio-2b"
+  ],
+  "backlink_proposals": [
+    "voicestudio-open-source-lokale-stimmen",
+    "qwen3-tts-0-6b-customvoice"
+  ]
+}

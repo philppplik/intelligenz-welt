@@ -1,0 +1,125 @@
+{
+  "slug": "gradium-phonon-dezember-paketgroesse-codec",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Phonon: Warum 4.5M nicht 4,5 Megabyte heißt",
+  "meta": "Bei den kleinen Phonon-Modellen zählen Name, Decoder und Dateiformat verschieden. Welche Q8-Größen Gradium nennt und was davon kein RAM-Budget ist.",
+  "dek": "Bei den kleinen Phonon-Modellen zählen Name, Decoder und Dateiformat verschieden. Welche Q8-Größen Gradium nennt und was davon kein RAM-Budget ist.",
+  "short_answer": "Phonon 4.5M, 6.8M und 13M heißen nach der Größe ihres Hauptnetzes, nicht ihrer Download-Datei. Der gemeinsame Audiodecoder kommt hinzu. Gradium listet für Q8 einschließlich Codec 11,5, 14,6 und 22,1 MB; die Dateien in voller Präzision sind größer. Keine dieser Zahlen beschreibt allein den Arbeitsspeicher einer laufenden App.",
+  "published": "2026-12-16T16:17:58+01:00",
+  "modified": "2026-12-16T16:17:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gradium",
+    "Phonon",
+    "Sprachsynthese"
+  ],
+  "key_takeaways": [
+    "Größe im Namen zählt das Hauptnetz",
+    "Der 2,7M-Decoder kommt hinzu",
+    "Q8 und volle Präzision haben unterschiedliche Dateigrößen",
+    "Gemessener Laufzeitspeicher ist eine eigene Größe"
+  ],
+  "hero": {
+    "alt": "Zwei Chips neben einer stilisierten Schallwelle",
+    "caption": "Symbolbild: Zwei Chips neben einer stilisierten Schallwelle. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer ein Sprachmodell ins Paket einer App einplant, braucht eine Downloadgröße in Megabyte, nicht nur die Parameterzahl aus dem Modellnamen. Bei Gradiums Dezember-Versionen bezeichnet 4.5M, 6.8M oder 13M laut Hersteller das Hauptnetz. Ein eigener Audiodecoder macht aus dem Modelloutput hörbaren Ton. Der Decoder hat nach Angaben von Gradium 2,7 Millionen Parameter und kommt in allen drei verkleinerten Varianten zum Einsatz. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen in der richtigen Spalte lesen"
+    },
+    {
+      "t": "p",
+      "x": "Die Veröffentlichung auf Hugging Face führt zwei Größen je Variante auf und schließt den Codec in diesen Angaben ein. Für Q8 nennt Gradium 11,5 MB bei 4.5M, 14,6 MB bei 6.8M und 22,1 MB bei 13M. Die aufgeführten Dateien in voller Präzision liegen bei 21,9, 26,2 und 39,3 MB. Die kleinere Zahl ist daher keine universelle Paketgröße unabhängig von der gewählten Datei. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Repository-Karten und der Beitrag führen unter anderem Safetensors und das Q8-GGUF-Format. Für die Planung zählt, welches Gewichtspaket die verwendete Laufzeitumgebung tatsächlich lädt. Bei den Varianten mit separater Stimme kann außerdem eine zusätzliche Datei zur App gehören. Wenn mehrere Checkpoints für denselben Einsatz bereitstehen sollen, genügt die Größe eines einzelnen Downloads nicht als Budget für die gesamte Installation. [1][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Dateigröße und Arbeitsspeicher trennen"
+    },
+    {
+      "t": "p",
+      "x": "Eine einmal heruntergeladene Datei belegt Speicherplatz auf dem Gerät. Beim Sprechen arbeiten zusätzlich Modell, Decoder und das Programm, das Text und Ton verarbeitet. Dieses Laufzeitbudget lässt sich nicht direkt aus der Downloadgröße ermitteln. Auch daraus, dass die drei Modelle denselben Decodertyp verwenden, folgt nicht, dass eine Anwendung die Decoderanteile aller Gewichtspakete automatisch nur einmal speichert oder lädt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Entwicklerentscheidung braucht daher zwei getrennte Zahlen: Wie groß darf das Paket auf dem Gerät sein, und wie viel Arbeitsspeicher steht dem laufenden Programm zur Verfügung? Die veröffentlichten Q8-Werte beantworten die erste Frage teilweise. Die zweite hängt an Hardware, Laufzeit und daran, was die App gleichzeitig tut. Wir haben keine eigene Speichermessung durchgeführt und geben daraus keine Gerätefreigabe ab. [1][2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Wenn die App Stimmen separat nachlädt, sollte das Budget für diese Dateien ebenfalls getrennt dokumentiert werden. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für Vergleiche ist es hilfreich, beide Größen zusammen mit Dateiformat, Modellversion und Stimmprofil zu dokumentieren. Dann lassen sich spätere Änderungen zuordnen, statt sie allein der Zahl im Modellnamen zuzuschreiben. [2][3][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phonon just got 5x smaller: three new open-source models",
+      "publisher": "Gradium",
+      "url": "https://gradium.ai/blog/phonon-gets-smaller-dec-2026",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+      "publisher": "Gradium (Hugging Face)",
+      "url": "https://huggingface.co/blog/phonon-small",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "gradium/phonon-4.5m-en-9voices · Hugging Face",
+      "publisher": "Gradium (Hugging Face)",
+      "url": "https://huggingface.co/gradium/phonon-4.5m-en-9voices",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "gradium/phonon-6.8m-en · Hugging Face",
+      "publisher": "Gradium (Hugging Face)",
+      "url": "https://huggingface.co/gradium/phonon-6.8m-en",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "gradium/phonon-13.3m-en · Hugging Face",
+      "publisher": "Gradium (Hugging Face)",
+      "url": "https://huggingface.co/gradium/phonon-13m-en",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 11,5 MB der RAM-Bedarf des Modells?",
+      "a": "Nein. Das ist die vom Hersteller genannte Q8-Dateigröße einschließlich Codec, kein gemessener Arbeitsspeicherbedarf."
+    },
+    {
+      "q": "Zählt der Modellname den Decoder mit?",
+      "a": "Laut Gradium nicht. Die Zahl im Namen zählt das Hauptnetz."
+    }
+  ],
+  "related": [
+    "voicestudio-open-source-lokale-stimmen",
+    "qwen3-tts-0-6b-customvoice",
+    "lfm3-audio-2b"
+  ],
+  "internal_link_proposals": [
+    "voicestudio-open-source-lokale-stimmen",
+    "qwen3-tts-0-6b-customvoice",
+    "lfm3-audio-2b"
+  ],
+  "backlink_proposals": [
+    "voicestudio-open-source-lokale-stimmen",
+    "qwen3-tts-0-6b-customvoice"
+  ]
+}

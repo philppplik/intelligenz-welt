@@ -1,0 +1,115 @@
+{
+  "slug": "sage-decision-1-5-bilder-eingabebudget",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Sage-Decision 1.5: Wie Bilder ins Budget zählen",
+  "meta": "Sage-Decision 1.5 27B akzeptiert Bilder neben Text. Wie Bildreihenfolge, Medienverzeichnis und gemeinsames Eingabebudget im Python-Wrapper zusammenspielen.",
+  "dek": "Sage-Decision 1.5 27B akzeptiert Bilder neben Text. Wie Bildreihenfolge, Medienverzeichnis und gemeinsames Eingabebudget im Python-Wrapper zusammenspielen.",
+  "short_answer": "InternLM dokumentiert für Sage-Decision 1.5 27B eine geordnete Bilderliste zusätzlich zum Textzustand. Der Prozessor erzeugt daraus Bildtoken, die zum selben Eingabebudget zählen. Im veröffentlichten Python-Wrapper liegt max_length standardmäßig bei 32.768 Token. Zu lange Eingaben werden zurückgewiesen, nicht still gekürzt. Relative Bildpfade hängen am eingestellten Medienverzeichnis.",
+  "published": "2026-12-16T16:14:46+01:00",
+  "modified": "2026-12-16T16:14:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "InternLM",
+    "Sage-Decision 1.5",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "Bilder werden als geordnete Liste übergeben",
+    "Relative Pfade gehen vom Medienverzeichnis aus",
+    "Bildtoken belegen dasselbe Eingabebudget",
+    "32.768 Token sind der dokumentierte Wrapper-Standard"
+  ],
+  "hero": {
+    "alt": "Bildrahmen und gestapelte Textkarten neben einem transparenten Würfel",
+    "caption": "Symbolbild: Bildrahmen und gestapelte Textkarten neben einem transparenten Würfel. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Modell mit Bildunterstützung spart nicht automatisch Eingaberaum. Bei Sage-Decision 1.5 27B beschreibt InternLM Bilder als Zusatz zum gemeinsamen Textzustand. Die Anwendung übergibt sie in einer vorgesehenen Reihenfolge. Der Modellprozessor bereitet die Bilder auf und erweitert sie zu Bildtoken. Diese zählen laut Karte zur selben Eingabegrenze, gegen die auch der restliche Inhalt geprüft wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Bildreihenfolge und Ablage gehören zusammen"
+    },
+    {
+      "t": "p",
+      "x": "Ein mögliches Beispiel ist eine Sichtung von zwei Produktfotos mit einer Aufgabenbeschreibung. Wenn der Text zwischen erster und zweiter Ansicht unterscheidet, muss die Reihenfolge der Liste zur Beschreibung passen. Die Doku empfiehlt die vorgesehene Reihenfolge ausdrücklich. Wer relative Pfade verwendet, sollte außerdem prüfen, welches Medienverzeichnis der Wrapper nutzt. In der gezeigten Voreinstellung ist es das aktuelle Arbeitsverzeichnis. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der öffentliche Hub-Dateibaum ist dabei der Ort für Modellmaterial, nicht für die Aufnahmen einer eigenen Aufgabe. Das klingt selbstverständlich, ist bei einem wiederverwendeten lokalen Modellordner aber wichtig: Bilder und Modellrevision gehören operational zu verschiedenen Eingaben. Der Dateibaum des 27B-Checkpoints enthält Sprach- und Vision-Gewichte; die Hub-Metadaten beschreiben den Eintrag als multimodal. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Eingabebudget vor dem Aufruf kennen"
+    },
+    {
+      "t": "p",
+      "x": "Die 27B-Karte nennt für den Python-Wrapper standardmäßig 32.768 Token bei max_length. Diese Zahl ist kein separates Kontingent für Bilder und auch keine Zusage für eine andere Laufzeitumgebung. Die Doku nennt außerdem max_pixels als optionalen Wert für die Aufbereitung der Bilder über den Prozessor. Daraus lässt sich kein fester Verbrauch pro Bild ableiten, weil Eingabedaten und gewählte Einstellungen zusammenwirken. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zu lange Eingaben lehnt der dokumentierte Wrapper ab, statt sie still zu kürzen. Für einen Arbeitsablauf bedeutet das: Wird eine Eingabe zurückgewiesen, hat das Modell keine Entscheidung über die verbleibenden Fotos getroffen. Die Anwendung muss den Fall als Eingabefehler behandeln. Eine kleinere Bildauswahl oder eine kompaktere Aufgabenbeschreibung ist nur dann geeignet, wenn dabei keine für die Entscheidung nötige Information verloren geht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Anwendung aus einer anderen Arbeitsumgebung startet, kann so eher erkennen, warum dieselbe relative Bildangabe plötzlich nicht mehr aufgelöst wird. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer einen wiederkehrenden Vorgang vorbereitet, sollte deshalb die Bildreihenfolge, das Medienverzeichnis und für den Einsatz gewählte Eingabegrenzen dokumentieren. Diese Angaben gehören zur lokalen Konfiguration und sollten beim Weitergeben eines Projekts nicht bloß aus dem Namen des Checkpoints erschlossen werden. Wir haben die Anleitung geprüft, aber kein Bildmaterial mit dem Modell verarbeitet. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "internlm/Sage-Decision-1.5-27B · Hugging Face",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "internlm/Sage-Decision-1.5-27B at main",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B/tree/main",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Sage-Decision-1.5-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/internlm/Sage-Decision-1.5-27B",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gelten 32.768 Token zusätzlich für Bilder?",
+      "a": "Nein, Bildtoken zählen im dokumentierten Wrapper zur gemeinsamen Eingabegrenze."
+    },
+    {
+      "q": "Schneidet der Wrapper eine zu lange Anfrage ab?",
+      "a": "Laut Modellkarte wird sie abgelehnt und nicht abgeschnitten."
+    }
+  ],
+  "related": [
+    "internlm",
+    "sage-evolve-35b",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "google-gemini-decision-2-decisions-api-start",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "internal_link_proposals": [
+    "internlm",
+    "sage-evolve-35b",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "internlm",
+    "sage-evolve-35b"
+  ]
+}

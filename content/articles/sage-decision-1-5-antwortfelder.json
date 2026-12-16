@@ -1,0 +1,115 @@
+{
+  "slug": "sage-decision-1-5-antwortfelder",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Sage-Decision 1.5: Was im Ergebnisobjekt steht",
+  "meta": "InternLMs Sage-Decision-Wrapper liefert Antworten nach Fragennamen. Was Entscheidung, Verteilung, Skalenwert und Zählwerte im Ergebnis bedeuten.",
+  "dek": "InternLMs Sage-Decision-Wrapper liefert Antworten nach Fragennamen. Was Entscheidung, Verteilung, Skalenwert und Zählwerte im Ergebnis bedeuten.",
+  "short_answer": "Bei Sage-Decision 1.5 ordnet answers jede Rückgabe dem Namen der Frage zu. choice liefert eine Option, noul die Wahrscheinlichkeit für Ja und score einen erwarteten Zahlenwert. confidence ist laut Modellkarte die höchste Kandidatenwahrscheinlichkeit. output_tokens zählt hier bewertete Felder statt frei generierter Texttoken. Diese Werte sollten im Anwendungscode getrennt bleiben.",
+  "published": "2026-12-16T16:14:46+01:00",
+  "modified": "2026-12-16T16:14:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "InternLM",
+    "Sage-Decision 1.5",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "Fragenamen sind die Schlüssel in answers",
+    "noul liefert die Ja-Wahrscheinlichkeit",
+    "Ein score kann zwischen zwei Stufen liegen",
+    "output_tokens zählt bewertete Felder in diesem Wrapper"
+  ],
+  "hero": {
+    "alt": "Drei Schalen mit unterschiedlichen geometrischen Formen",
+    "caption": "Symbolbild: Drei Schalen mit unterschiedlichen geometrischen Formen. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Eine Anwendung, die Sage-Decision 1.5 verwendet, bekommt Antworten als strukturierte Daten. Unter answers steht für jeden Fragennamen ein Ergebnis mit seinem Typ. Die 27B-Karte nennt drei Typen: choice, score und noul. In den Karten des kleinen 0.8B und des 9B-Checkpoints ist die Struktur ebenfalls beschrieben. Daraus folgt kein gemeinsames API-Format mit anderen Anbietern, auch wenn manche Feldnamen vertraut aussehen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum Auswahl und Erwartungswert nicht dasselbe sind"
+    },
+    {
+      "t": "p",
+      "x": "Bei choice ist der ausgewählte Wert eine der vorgegebenen Optionen. Für noul liefert das gleichnamige Feld die Wahrscheinlichkeit für Ja. Das ist kein boolescher Wert. Für score gibt die Karte einen erwarteten Zahlenwert an, der sich aus der Gewichtsverteilung über die Stufen ergibt. Er kann zwischen zwei Stufen liegen. Eine Benutzeroberfläche sollte also nicht automatisch behaupten, genau diese Zwischenstufe sei als Option gewählt worden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Feld confidence meint laut Modellkarte den höchsten Wahrscheinlichkeitswert unter den Kandidaten. Bei score bezieht es sich auf die wahrscheinlichste Kategorie, während score den Erwartungswert meldet. Ein Beispiel ohne Modelllauf: Bei zwei Stufen mit nicht verschwindenden Anteilen kann der Erwartungswert zwischen diesen Stufen liegen, auch wenn eine von beiden die wahrscheinlichere Entscheidung ist. Beide Werte gehören dann zu verschiedenen Lesarten derselben Verteilung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Wrapper die Nutzung zählt"
+    },
+    {
+      "t": "p",
+      "x": "In der gezeigten Antwort stehen außerdem Angaben zur Nutzung. Die Dokumentation sagt, dass output_tokens und decision_count im beschriebenen Wrapper die bewerteten Felder zählen. Das ist keine Länge eines erzeugten Absatzes. Auch eine Kostenrechnung für einen gehosteten Anbieter lässt sich aus dieser Zählweise allein nicht ableiten. Solange ein Modell lokal aufgerufen wird, ist der Wert zunächst ein Zähler der betreffenden Ausgabe. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine nachgelagerte Anwendung lohnt es sich, den ursprünglich vergebenen Fragennamen und den Typ zusammen mit den relevanten Zahlen aufzubewahren. So kann eine Ansicht später eine Kategorie, eine Verteilung oder einen Erwartungswert zeigen, ohne diese Bedeutungen zu vermischen. Wenn eine erwartete Frage fehlt, sollte die Anwendung das als fehlende Antwort kennzeichnen, statt einen zulässigen Wert zu erfinden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die numerische Skala lässt sich dann zusammen mit ihrer Legende anzeigen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein solcher Entwurf beruht auf der geöffneten Modellkarte, nicht auf einem selbst ausgeführten Vergleich. Er beschreibt den dokumentierten lokalen Rückgabeumschlag und keine Garantie, dass jede andere Integration dieselben Felder unverändert übernimmt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "internlm/Sage-Decision-1.5-27B · Hugging Face",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "internlm/Sage-Decision-1.5-0.8B · Hugging Face",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-0.8B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "internlm/Sage-Decision-1.5-9B · Hugging Face",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-9B",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann score zwischen zwei angebotenen Stufen liegen?",
+      "a": "Ja. Das Feld beschreibt einen erwarteten numerischen Wert; es muss keine einzelne Stufe sein."
+    },
+    {
+      "q": "Was bedeutet output_tokens beim beschriebenen Wrapper?",
+      "a": "Es zählt bewertete Entscheidungsfelder, keine frei generierten Texttoken."
+    }
+  ],
+  "related": [
+    "internlm",
+    "sage-evolve-35b",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "google-gemini-decision-2-decisions-api-start",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "internal_link_proposals": [
+    "internlm",
+    "sage-evolve-35b",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "internlm",
+    "sage-evolve-35b"
+  ]
+}

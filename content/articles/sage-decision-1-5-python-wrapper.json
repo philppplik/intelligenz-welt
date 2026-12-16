@@ -1,0 +1,121 @@
+{
+  "slug": "sage-decision-1-5-python-wrapper",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Sage-Decision 1.5: Was der Python-Wrapper braucht",
+  "meta": "InternLM dokumentiert Sage-Decision 1.5 27B mit einem Python-Wrapper. Was zum Checkpoint, zur Laufzeit und zur Wiederverwendung der Engine gehört.",
+  "dek": "InternLM dokumentiert Sage-Decision 1.5 27B mit einem Python-Wrapper. Was zum Checkpoint, zur Laufzeit und zur Wiederverwendung der Engine gehört.",
+  "short_answer": "InternLM zeigt für Sage-Decision 1.5 27B einen lokalen Python-Wrapper mit DecisionEngine. Die Karte nennt Python 3.12 oder neuer, PyTorch und Transformers. Zu einer reproduzierbaren Einrichtung gehören Gewichte, Konfiguration und der zum Modell passende Wrapper. Ein laufender lokaler Python-Prozess ist keine bestätigte gehostete Sage-API.",
+  "published": "2026-12-16T16:14:46+01:00",
+  "modified": "2026-12-16T16:14:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "InternLM",
+    "Sage-Decision 1.5",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "DecisionEngine ist der dokumentierte Einstieg",
+    "Lokaler Checkpoint und passende Konfiguration zusammenhalten",
+    "Engine einmal laden und für weitere Anfragen verwenden",
+    "Gehosteter Endpunkt ist ein anderes Angebot"
+  ],
+  "hero": {
+    "alt": "Ein gläsernes Bauteil mit drei Abzweigungen für Karten",
+    "caption": "Symbolbild: Ein gläsernes Bauteil mit drei Abzweigungen für Karten. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "InternLMs 27B-Modellkarte beschreibt einen Python-Einstieg für Sage-Decision 1.5. Sie nennt Python 3.12 oder neuer, PyTorch und Hugging Face Transformers. Der vorgesehene Wrapper ist DecisionEngine aus der mitgelieferten Datei inference.py. Wer bloß die Gewichtsdateien herunterlädt, hat damit noch nicht die dokumentierte Umgebung reproduziert. Die geöffnete Modellablage enthält auch Code und Konfigurationsdateien. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst die Revision, dann die Laufzeit auswählen"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten stellen für 27B eine konkrete Revision bereit. Es lohnt sich, beim Aufbau einer Anwendung sowohl diese Revision als auch ihre Abhängigkeiten festzuhalten. Das erleichtert später die Unterscheidung zwischen Änderungen an Gewichten, Code oder Bewertungslogik. Die Upstream-Lizenz liegt separat in der Modellablage. Wer Dateien des Checkpoints weitergibt, sollte sie nicht aus einem nachträglich zusammengestellten Ordner entfernen. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Der Wrapper wählt laut Dokumentation standardmäßig CUDA und BFloat16. Der Hersteller beschreibt verschiedene Aufmerksamkeitsimplementierungen und weist beim 27B-Modell darauf hin, dass der Wrapper die vorgesehenen Aufmerksamkeitsarten aus der Konfiguration berücksichtigt. Ein generischer Textgenerator ist deshalb keine gleichwertige Ersatzintegration. Die Karte warnt vor einer ausschließlich kausalen Umhüllung für diese Gewichte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Engine, mehrere Aufrufe"
+    },
+    {
+      "t": "p",
+      "x": "InternLM empfiehlt, die Engine einmal zu laden und für weitere Anfragen zu verwenden. predict nimmt ein Anfragenobjekt entgegen. predict_many bearbeitet mehrere unabhängige Eingaben in der angegebenen Reihenfolge und liefert pro Eingabe eine Antwort. Daraus folgt keine bestimmte Beschleunigung: Die Modellkarte beschreibt hier die Schnittstelle, nicht ein verifiziertes Tempo für jede GPU oder Eingabemischung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt für 27B einen standardmäßigen Eingaberahmen des Wrappers. Für einen Dienst mit vorgelagertem Formular oder Dateiannahme ist es sinnvoll, dieselbe Anforderung in der Anwendungsdokumentation zu nennen. Dann wird nicht erst dem letzten Schritt die Verantwortung für unpassende Eingaben zugeschoben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer praktischen Integration gehören zum Aufruf auch Fehler und Neustarts. Ein zu langer Input ist laut Modellkarte kein Anlass, still eine Ersatzentscheidung zu liefern. Fällt der lokale Prozess aus, ist das eine andere Situation als ein fachlich niedrig bewerteter Fall. Solche Zustände sollte die Anwendung getrennt darstellen. Der Wrapper ist ein Weg, die dokumentierte Modellfunktion im eigenen Code aufzurufen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Download und eine verwendbare Python-Schnittstelle bedeuten nicht, dass InternLM denselben Checkpoint schon als Dienst mit Kontingent, Preis oder Verfügbarkeitszusage anbietet. Die geöffnete Karte führt keinen aktiven Hugging-Face-Inference-Provider auf. Für diesen Artikel haben wir weder Gewichte geladen noch einen Modellaufruf ausgelöst. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "internlm/Sage-Decision-1.5-27B · Hugging Face",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "internlm/Sage-Decision-1.5-27B at main",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B/tree/main",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Sage-Decision-1.5-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/internlm/Sage-Decision-1.5-27B",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "LICENSE-QWEN · internlm/Sage-Decision-1.5-27B at main",
+      "publisher": "InternLM (Hugging Face)",
+      "url": "https://huggingface.co/internlm/Sage-Decision-1.5-27B/blob/main/LICENSE-QWEN",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss die Engine für jede Anfrage neu geladen werden?",
+      "a": "InternLM empfiehlt eine wiederverwendete Engine statt eines Neuladens pro Anfrage."
+    },
+    {
+      "q": "Ist der Python-Wrapper eine gehostete API?",
+      "a": "Nein. Hier dokumentiert ist der Aufruf im eigenen Python-Prozess."
+    }
+  ],
+  "related": [
+    "internlm",
+    "sage-evolve-35b",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "google-gemini-decision-2-decisions-api-start",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "internal_link_proposals": [
+    "internlm",
+    "sage-evolve-35b",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "internlm",
+    "sage-evolve-35b"
+  ]
+}
