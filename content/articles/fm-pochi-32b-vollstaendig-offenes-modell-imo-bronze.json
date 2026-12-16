@@ -1,0 +1,133 @@
+{
+  "slug": "fm-pochi-32b-vollstaendig-offenes-modell-imo-bronze",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "FM-Pochi-32B: Offenes 32B-Modell erreicht IMO-Bronze",
+  "meta": "FM-Pochi-32B ist das erste vollständig offene Sprachmodell mit IMO-Medaille: 21 von 42 Punkten, menschlich benotet, samt Daten, Code und Checkpoints.",
+  "dek": "Die Fields Model Initiative hat FM-Pochi-32B veröffentlicht: ein 32-Milliarden-Parameter-Modell, das bei der IMO 2026 von menschlichen Expertinnen und Experten mit 21 von 42 Punkten bewertet wurde und als erstes vollständig offenes Modell Gewichte, Trainingsdaten, Code und Zwischenstände freigibt.",
+  "short_answer": "FM-Pochi-32B ist ein vollständig offenes 32B-Modell der Fields Model Initiative. Bei der IMO 2026 erreichte es 21 von 42 Punkten und damit Bronze, bewertet von menschlichen Experten. Die Gewichte standen vor Wettkampfbeginn fest, Trainingsdaten, Code, Zwischenstände und Benotungsprotokolle sind öffentlich.",
+  "published": "2026-12-16T07:30:00+01:00",
+  "modified": "2026-12-16T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "fm-pochi-32b",
+    "imo",
+    "mathematik-olympiade",
+    "offene-modelle",
+    "mathe-x-ki"
+  ],
+  "key_takeaways": [
+    "FM-Pochi-32B erzielte bei der IMO 2026 unter menschlicher Bewertung 21 von 42 Punkten, mit voller Punktzahl bei den Aufgaben 1, 4 und 5; die Bronze-Schwelle lag bei 16.",
+    "Es ist nach Angaben der Autoren das erste vollständig offene Sprachmodell mit IMO-Medaille: Gewichte, Trainingsdaten, Code und Zwischenstände sind freigegeben.",
+    "Die Gewichte wurden vor dem lokalen Wettkampfbeginn (15. Juli 2026, 9 Uhr Shanghai) fixiert und öffentlich gemacht; diesen überprüfbaren Stichtag nennt das Projekt als Vorkehrung gegen Kontamination mit den Aufgaben.",
+    "Das Modell entstand aus dem AIMO Proof Pilot und baut auf OLMo 3.1 32B Think, trainiert mit überwachtem Feintuning und On-Policy-Distillation.",
+    "In der eigenen Transparenz-Wertung erreicht das Projekt 17 von 20 Punkten, mehr als alle verglichenen Systeme, bei denen Rechenbudget und Protokolle nicht abgeglichen sind."
+  ],
+  "hero": {
+    "alt": "Ein Netz aus blauen Knoten und hellen Linien vor einem dunkelblauen Verlauf.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Fields Model Initiative hat mit FM-Pochi-32B ein Sprachmodell veröffentlicht, das nach Angaben der Autoren das erste vollständig offene Modell mit einer IMO-Medaille ist [1]. Bei der Mathematik-Olympiade 2026 erreichte das System in einer vollständigen Sechs-Aufgaben-Wertung 21 von 42 Punkten, mit voller Punktzahl bei den Aufgaben 1, 4 und 5; die Bronze-Schwelle lag bei 16 von 42 [1]. Benotet wurde von einem menschlichen Experten. Derselbe Prüfer bestätigte auch 28 von 42 Punkten bei den Aufgaben der IMO 2025, was einer Silbermedaille entspricht [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Vollständig offen heißt mehr als offene Gewichte"
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied liegt im Umfang der Freigabe: Neben den Gewichten veröffentlicht das Team Trainingsdaten, Code, Zwischenstände des Trainings, ausgewählte Beweise, vollständige Reasoning-Traces, die Benotungsprotokolle und ein containerisiertes Inferenzpaket [1]. Das Modell versteht sich ausdrücklich als Forschungsobjekt: Erstmals lasse sich im Detail untersuchen, wie mathematische Kompetenz in einem Sprachmodell entsteht [1]. In einer eigenen Transparenz-Wertung, die Freigaben und Prüfbarkeit der berichteten IMO-2026-Ergebnisse über zwanzig Kriterien vergleicht, erreicht FM-Pochi-32B 17 von 20 Punkten, der höchste Wert unter den gelisteten Systemen [2]. Der Wettkampfsrang soll dabei vor allem zeigen, dass das Modell eine sinnvolle Leistungsschwelle erreicht [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Vom AIMO Proof Pilot zur Olympiade"
+    },
+    {
+      "t": "p",
+      "x": "Der Ausgangspunkt war der AIMO Proof Pilot, der erste Wettbewerb ausschließlich für vollständig quelloffene Modelle bei Olympiade-Mathematik [2]. Nach dessen Ende brachte Simon Frieder vom AIMO Prize die drei Gewinnerteams mit Forschenden des japanischen National Institute of Informatics zusammen, um das Gewinnermodell unter dem Dach der Fields Model Organization weiterzuentwickeln [2]. Das verbesserte Modell wurde vor Beginn der IMO 2026 veröffentlicht und anschließend von IMO-Medaillengewinnern auf die Wettkampfaufgaben angesetzt [2]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Modell gebaut ist"
+    },
+    {
+      "t": "p",
+      "x": "FM-Pochi-32B ist ein dichter Decoder-Transformer auf Basis von AllenAIs OLMo 3.1 32B Think, mit zwei Eingriffen: einer gelernten Attention-Sink-Komponente und einem durch DeepSeeks Tokenizer ersetzten Vokabular, inklusive nachjustierter Einbettungen [3]. Der Kontext umfasst 262.144 Token [3]. Das Training lief in Stufen: überwachtes Feintuning für Beweisverhalten mit rund 20 Milliarden Token, dann eine Destillation gegen die vollständige Verteilung eines DeepSeek-V4-Flash-Lehrermodells und schließlich eine On-Policy-Destillation, bei der das Modell seine eigenen Ausgaben erzeugt und an der Lehrerverteilung ausgerichtet wird [3]. Empfohlen ist der Zwischenstand step-225, auf den alle gemeldeten Zahlen entfallen [3]."
+    },
+    {
+      "t": "p",
+      "x": "Zur Inferenz gehört ein eigener Ablauf aus Erzeugen, Prüfen, Nachbessern und Auswählen; das Modell spielt dabei jede Rolle selbst, vom Beweiser bis zur Auswahlinstanz [3]. Die gemeldeten Ergebnisse stammen aus diesem Verfahren, nicht aus einfacher Einmal-Decodierung [3]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Projekt Kontamination ausschließen will"
+    },
+    {
+      "t": "p",
+      "x": "Der entscheidende Punkt für die Aussagekraft: Jeder veröffentlichte Zwischenstand wurde vor Beginn der IMO 2026 trainiert, genauer vor 9 Uhr morgens am 15. Juli 2026, Ortszeit Shanghai, dem lokalen Wettkampfbeginn [3]. Die Aufgaben waren zu diesem Zeitpunkt nicht öffentlich und können daher in keinen Trainingsdaten vorkommen [3]. Auch die evaluierten Gewichte waren bereits vor der Prüfung fertig und öffentlich, was einen überprüfbaren Stichtag setzt [1]. Bewertet wurden die IMO-2026-Lösungen pro Aufgabe von menschlichen Experten, ehemaligen IMO-Teilnehmern, nach weiten IMO-Maßstäben [3]. Die IMO-2025-Zahl von 30 von 42 Punkten stammt dagegen vom Autograder GPT-5.6-sol gegen MathArena-Bewertungsschemata; auf dem ProofBench-V2 erreichte das Modell 66,4 Prozent [3]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Der Bericht ist ein 120-seitiges Preprint und noch nicht begutachtet. Die Bronze-Marke liegt unter den Gold-Ansprüchen einiger Frontier-Labore; die Vergleichstabelle des Projekts selbst weist solche Systeme mit Spitzenwerten, aber niedrigen Transparenz-Werten aus, und Rechenbudgets sowie Bewertungsprotokolle sind über die Systeme hinweg nicht abgeglichen [2]. Der Beitrag liegt damit weniger im Spitzenrang als in der Prüfbarkeit: Kosten, Hardware und Protokoll werden offengelegt, wo frühere IMO-Meldungen meist unvollständig blieben [2]."
+    },
+    {
+      "t": "p",
+      "x": "Für die Mathe-und-KI-Werkstatt ist das ein Präzedenzfall: Nachuntersuchungen, Datenattribution und eigene Weiterbauten werden erstmals auf gesicherter Basis möglich [2]. Wer nachrechnen will, findet Gewichte und Checkpoints auf Hugging Face sowie Harness und Code über das Projekt [3]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "FM-Pochi-32B: Beyond Open Weights With A Fully Open IMO-Medalist LLM to Study Emergent Math Reasoning",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.17241",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "FM-Pochi-32B: first fully open-source LLM to medal at IMO 2026",
+      "publisher": "Fields Model Initiative",
+      "url": "https://fieldsmodel.org/fm-pochi-32b",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "FM-Pochi-32B-IMO26 (Modellkarte)",
+      "publisher": "Hugging Face (fieldsmodelorg)",
+      "url": "https://huggingface.co/fieldsmodelorg/FM-Pochi-32B-IMO26",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist an FM-Pochi-32B neu?",
+      "a": "Es ist nach Angaben der Autoren das erste vollständig offene Sprachmodell mit einer IMO-Medaille: Neben den Gewichten sind Trainingsdaten, Code, Zwischenstände, Reasoning-Traces und Benotungsprotokolle öffentlich, und die Gewichte standen vor der IMO 2026 fest."
+    },
+    {
+      "q": "Wie wurde die IMO-Leistung geprüft?",
+      "a": "Die Lösungen zur IMO 2026 wurden pro Aufgabe von menschlichen Experten, ehemaligen IMO-Teilnehmern, bewertet. Das Ergebnis: 21 von 42 Punkten bei einer Bronze-Schwelle von 16, mit voller Punktzahl bei den Aufgaben 1, 4 und 5."
+    },
+    {
+      "q": "Ist eine Kontamination mit den Wettkampfaufgaben möglich?",
+      "a": "Nach den Angaben des Projekts nein: Alle Checkpoints wurden vor dem Wettkampfbeginn am 15. Juli 2026, 9 Uhr Ortszeit Shanghai, trainiert, und die Aufgaben waren vorher nicht öffentlich."
+    }
+  ],
+  "related": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "erdos-matching-vermutung-k-3-faelle-lean-4-beweis",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ],
+  "internal_link_proposals": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "erdos-matching-vermutung-k-3-faelle-lean-4-beweis",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ],
+  "backlink_proposals": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "erdos-matching-vermutung-k-3-faelle-lean-4-beweis"
+  ]
+}
