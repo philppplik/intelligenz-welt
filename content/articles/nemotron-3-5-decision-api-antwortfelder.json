@@ -1,0 +1,113 @@
+{
+  "slug": "nemotron-3-5-decision-api-antwortfelder",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Nemotron Decision: So liest man die API-Antwort",
+  "meta": "Nemotron 3.5 Decision antwortet mit benannten JSON-Feldern. So unterscheiden sich Ja/Nein, Auswahl und Skala, und was zählt NVIDIA als Ausgabetoken?",
+  "dek": "Nemotron 3.5 Decision antwortet mit benannten JSON-Feldern. So unterscheiden sich Ja/Nein, Auswahl und Skala, und was zählt NVIDIA als Ausgabetoken?",
+  "short_answer": "Nemotron 3.5 Decision liefert benannte Antworten unter answers. Bei noul steht im gleichnamigen Feld die Wahrscheinlichkeit für wahr. choice liefert eine Option samt Verteilung, score einen erwarteten Stufenindex. Die dokumentierte Antwort enthält auch Nutzungszahlen. Keine generierte Prosa bedeutet deshalb nicht automatisch null gemeldete Ausgabetoken.",
+  "published": "2026-12-16T14:13:00+01:00",
+  "modified": "2026-12-16T14:13:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron 3.5 Decision 8B",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "Antworten stehen unter dem Namen der jeweiligen Frage",
+    "noul ist die Wahrscheinlichkeit für wahr",
+    "score ist ein erwarteter Stufenindex",
+    "output_tokens kann bei einer Entscheidung positiv sein"
+  ],
+  "hero": {
+    "alt": "Drei Gruppen leuchtender Glasplättchen vor einem Würfel",
+    "caption": "Symbolbild: Drei Gruppen leuchtender Glasplättchen vor einem Würfel. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Für eine Anwendung ist bei Nemotron 3.5 Decision nicht entscheidend, ob sich im Ergebnis ein Satz nach Ja oder Nein anfühlt. Die NVIDIA-API liefert ein JSON-Objekt, dessen Antworten über die bei der Anfrage gewählten Namen adressiert werden. Wer eine Frage für den Rechnungseingang benennt, liest das dazugehörige Feld in answers. Das Format enthält außerdem die zurückgegebene Modellkennung und einen usage-Abschnitt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Den Rückgabewert nach Typ lesen"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA verwendet für boolesche Fragen die Bezeichnung noul. Das gleichnamige Ergebnisfeld ist die Wahrscheinlichkeit der bejahenden Antwort, kein Feld, das als wahr oder falsch gelesen werden sollte. Im gezeigten Beispiel der gehosteten API stehen zusätzlich probabilities und confidence. Der Zahlenwert für wahr und die gemeldete Konfidenz haben verschiedene Bedeutungen und können deutlich voneinander abweichen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine choice-Frage liefert laut Modellkarte die ausgewählte Option und Wahrscheinlichkeiten für die Optionen. Eine score-Frage gibt einen erwarteten Stufenindex und die Verteilung der Stufen zurück. Ein solcher Index ist kein automatisch in Punkte von null bis hundert übersetzter Wert. Wer die Ergebnisse im eigenen System speichert, sollte deshalb auch den Fragetyp und die verwendete Skala kennen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Keine Prosa heißt nicht null Ausgabetoken"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte sagt, dass kein frei formulierter Text erzeugt wird. Die API-Referenz zeigt dennoch einen positiven Wert für output_tokens; sie beschreibt das Feld als Zählung für die Entscheidungs-Ausgaben. Das ist ein Unterschied zwischen Textgenerierung und Nutzungsbuchhaltung. Eine Kostenannahme lässt sich aus dem Feld allein nicht ableiten, und Aussagen zu einem anderen Entscheidungsmodell gelten hier nicht automatisch. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Fehler getrennt von Entscheidungen lesen"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenz führt neben erfolgreichen Antworten auch Formatfehler und Zugriffsprobleme auf. Bei einer ungültigen Anfrage dokumentiert NVIDIA ein error-Objekt statt des erwarteten Antwortsatzes. Der Aufrufer sollte einen solchen Fall als Eingabe- oder Dienstfehler behandeln, nicht als Entscheidung gegen eine Option. Auch eine fehlende Frage im Ergebnis ist kein Grund, für diese Frage still einen Wert anzunehmen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Umsetzung reicht es daher nicht, nur die HTTP-Anfrage abzuschicken. Man prüft zuerst, ob der Aufruf erfolgreich war, ordnet dann jeder Antwort den ursprünglichen Namen und Typ zu und speichert, wenn benötigt, die Nutzungszahlen separat. Das zurückgemeldete Modell ist eine zusätzliche Hilfe, wenn eine Anwendung mehrere Wege zur selben Aufgabe anbietet. Das folgt dem dokumentierten Format; hier wurde kein eigener API-Aufruf ausgeführt. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "API Reference | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA | NVIDIA NIM",
+      "publisher": "NVIDIA",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/apireference",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 · Hugging Face",
+      "publisher": "NVIDIA (Hugging Face)",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Model Card | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA | NVIDIA NIM",
+      "publisher": "NVIDIA",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist noul ein boolesches Feld?",
+      "a": "In der Antwort liefert es die Wahrscheinlichkeit für wahr."
+    },
+    {
+      "q": "Meldet NVIDIA bei Nemotron immer null Ausgabetoken?",
+      "a": "Nein. Das dokumentierte Beispiel meldet einen Ausgabetoken für die Entscheidungs-Ausgabe."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-2-ja-nein-auswahl-skala",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "internal_link_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-2-ja-nein-auswahl-skala",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "backlink_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-2-ja-nein-auswahl-skala"
+  ]
+}

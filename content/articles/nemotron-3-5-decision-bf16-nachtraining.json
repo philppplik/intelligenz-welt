@@ -1,0 +1,109 @@
+{
+  "slug": "nemotron-3-5-decision-bf16-nachtraining",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Nemotron Decision: Was ein Nachtraining braucht",
+  "meta": "NVIDIA beschreibt das Nachtraining von Nemotron 3.5 Decision in NeMo AutoModel. Was Teams an Beispielen, Datensplits und Checkpoints vorbereiten sollten.",
+  "dek": "NVIDIA beschreibt das Nachtraining von Nemotron 3.5 Decision in NeMo AutoModel. Was Teams an Beispielen, Datensplits und Checkpoints vorbereiten sollten.",
+  "short_answer": "NVIDIA beschreibt für Nemotron 3.5 Decision ein Nachtraining mit BF16 und NeMo AutoModel. Teams brauchen dafür Beispiele mit Zustand, Frage, Optionen und Referenzantworten. Varianten derselben Fälle sollten bei der Aufteilung gemeinsam im Training, in der Validierung oder im Test bleiben, statt auf mehrere Teilmengen verteilt zu werden. Der NVFP4-Export ist ein späterer Schritt und nicht der dokumentierte Trainingsstart.",
+  "published": "2026-12-16T14:13:00+01:00",
+  "modified": "2026-12-16T14:13:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron 3.5 Decision 8B",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "BF16 ist der dokumentierte Startpunkt",
+    "Beispiele bilden konkrete Entscheidungsregeln ab",
+    "Zusammengehörige Fälle bleiben in derselben Teilmenge",
+    "Export und Quantisierung sind eigene Schritte"
+  ],
+  "hero": {
+    "alt": "Eine Reihe von Plättchen läuft durch eine dunkle Matrix",
+    "caption": "Symbolbild: Eine Reihe von Plättchen läuft durch eine dunkle Matrix. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Nachtraining von Nemotron 3.5 Decision beginnt nach NVIDIAs Anleitung nicht mit einem Stapel unstrukturierter Dokumente. Für eine Zuordnung von Supportanfragen braucht das Modell Beispiele dafür, welche Frage es zu einer Anfrage beantworten soll und welche Option nach den Regeln des Teams richtig ist. Die NeMo-AutoModel-Doku beschreibt dafür Entscheidungsdatensätze und führt eine Variante zur Zuordnung von Supportfällen an. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst die Beispiele, dann das Training"
+    },
+    {
+      "t": "p",
+      "x": "Ein einzelner Datensatz kann den Zustand, eine Frage, die verfügbaren Optionen und eine Referenzantwort enthalten. Die Anleitung nennt auch optionale Wahrscheinlichkeiten als Trainingsziele. Für ein Team ist die wichtigere Vorarbeit meist, die Klassen konsistent zu benutzen. Wenn eine Reklamation abhängig vom Kontext an zwei Gruppen gehen kann, sollte die Referenzantwort nicht aus einem zufälligen Etikett abgeleitet werden. Das Modell sieht beim Nachtraining die aufgeschriebene Regel, nicht die mündliche Absprache des Teams. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIAs Anleitung trennt Training, Validierung und Test und kann Gruppen gemeinsam halten. Für die Supportzuordnung können Varianten derselben Ausgangsanfrage beispielsweise eine Gruppe bilden. Sonst könnte eine sehr ähnliche Anfrage bereits im Training auftauchen und später wie ein unabhängiger Fall gewertet werden. Die Aufteilung beantwortet damit eine andere Frage als die Wahl eines GPU-Checkpoints. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum BF16 zuerst kommt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten führen BF16 und NVFP4. Das veröffentlichte Rezept zum Nachtraining beginnt mit dem BF16-Modell; der gemischte quantisierte Export ist ein separater Bereitstellungsweg. Die Anleitung beschreibt sowohl LoRA als auch ein Nachtraining des Modellrückgrats. Beim beschriebenen LoRA-Rezept bleiben unter anderem die Einbettungen und der Entscheidungskopf unangetastet. Das ist ein Merkmal der erläuterten Konfiguration, keine Aussage über beliebige Trainingsverfahren außerhalb dieser Anleitung. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Wer einen angepassten Stand übergibt, sollte Datenstand, eingesetzte Konfiguration und Basisrevision dokumentieren. Das NeMo-Rezept speichert einen Fingerabdruck der Basis und prüft ihn beim Export. Die Dateiablage ist damit Teil der Nachvollziehbarkeit: Ein Adapter gehört zu dem Modellstand, für den er erzeugt wurde, und lässt sich nicht allein nach dem ähnlich klingenden Modellnamen zuordnen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die erste Planung sind darum drei Entscheidungen wichtiger als ein möglichst kurzer Trainingslauf: Welche Fälle soll das Modell abdecken, wer bestätigt die Referenzantworten, und welcher Checkpoint soll später betrieben werden? Wir haben kein Nachtraining ausgeführt. Die Anleitung zeigt einen Ausgangspunkt, keinen bestätigten Erfolg auf den Beispielen eines anderen Teams. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nemotron 3.5 Decision | NVIDIA NeMo AutoModel",
+      "publisher": "NVIDIA NeMo AutoModel",
+      "url": "https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 · Hugging Face",
+      "publisher": "NVIDIA (Hugging Face)",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Model Card | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA | NVIDIA NIM",
+      "publisher": "NVIDIA",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Startet das dokumentierte Nachtraining beim NVFP4-Export?",
+      "a": "Nein. NVIDIA beschreibt BF16 als Ausgangspunkt für das Nachtraining."
+    },
+    {
+      "q": "Warum sollten zusammengehörige Fälle gruppiert bleiben?",
+      "a": "Damit Varianten desselben Falls nicht zugleich im Training und in einer anderen Teilmenge auftauchen."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "fugu-max-v2-api-version-pinnen",
+    "gemini-decision-2-ja-nein-auswahl-skala"
+  ],
+  "internal_link_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "fugu-max-v2-api-version-pinnen",
+    "gemini-decision-2-ja-nein-auswahl-skala"
+  ],
+  "backlink_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "fugu-max-v2-api-version-pinnen"
+  ]
+}

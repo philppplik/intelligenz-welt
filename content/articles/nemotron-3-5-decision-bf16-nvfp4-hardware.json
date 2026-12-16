@@ -1,0 +1,113 @@
+{
+  "slug": "nemotron-3-5-decision-bf16-nvfp4-hardware",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Nemotron Decision: BF16 oder NVFP4 für die GPU?",
+  "meta": "NVIDIA bietet Nemotron 3.5 Decision 8B in BF16 und NVFP4. Welche GPU-Familien die Doku nennt und warum die Gewichte nicht der gesamte Speicherbedarf sind.",
+  "dek": "NVIDIA bietet Nemotron 3.5 Decision 8B in BF16 und NVFP4. Welche GPU-Familien die Doku nennt und warum die Gewichte nicht der gesamte Speicherbedarf sind.",
+  "short_answer": "Für Nemotron 3.5 Decision 8B bietet NVIDIA BF16 und einen gemischt quantisierten NVFP4-Export an. Die Modellkarten nennen für BF16 Ampere oder neuer und rund 17 GB für Gewichte, für NVFP4 Blackwell und rund 7,09 GB. In beiden Fällen kommt Speicher für den Betrieb hinzu. Die Laufzeitumgebung muss den Checkpoint unterstützen.",
+  "published": "2026-12-16T14:13:00+01:00",
+  "modified": "2026-12-16T14:13:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron 3.5 Decision 8B",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "BF16: Ampere oder neuer laut Modellkarte",
+    "NVFP4: Blackwell laut Modellkarte",
+    "Gewichtsgröße ist kein fertiges VRAM-Budget",
+    "Dynamo zeigt getrennte Rezepte für H100, GB300 und RTX PRO 6000"
+  ],
+  "hero": {
+    "alt": "Zwei stilisierte Beschleuniger auf gläsernen Sockeln",
+    "caption": "Symbolbild: Zwei stilisierte Beschleuniger auf gläsernen Sockeln. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer Nemotron 3.5 Decision 8B selbst betreiben will, beginnt besser mit der vorhandenen GPU als mit der kleineren Downloadgröße. NVIDIA veröffentlicht dieselbe Modellvariante in zwei für unterschiedliche Bereitstellungen vorgesehenen Checkpoints. BF16 braucht laut kombinierter Modellkarte ungefähr 17 GB für die Gewichte. Beim gemischt quantisierten NVFP4-Export sind es ungefähr 7,09 GB, entsprechend 6,60 GiB. Beide Angaben schließen den zusätzlichen Speicher für den Betrieb ausdrücklich nicht ein. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo welche Variante vorgesehen ist"
+    },
+    {
+      "t": "p",
+      "x": "Für BF16 nennt NVIDIA Ampere und neuere Architekturen mit ausreichend Speicher. Der gemischte NVFP4-Export ist für native FP4-Ausführung auf Blackwell ausgelegt. Das ist eine Aussage über die veröffentlichte Bereitstellung, keine Garantie für jede GPU, jeden Treiber oder jedes Container-Image dieser Generation. NVIDIA Dynamo zeigt unter anderem eine BF16-Konfiguration auf H100 und NVFP4-Konfigurationen auf GB300 und RTX PRO 6000. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Bezeichner NVFP4 geht es nicht darum, dass alle Modellteile dieselbe Präzision verwenden. Die Modellkarte beschreibt Anteile in NVFP4 und FP8 sowie unter anderem Embeddings und Ausgabekopf in BF16. Die Zahl für die Gewichte bezieht sich auf diesen konkreten Export. Wer nur den Marketingnamen einer Präzision kennt, kann daraus noch keine Dateigröße oder Speicherbelegung eines anderen Modells ableiten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Größe der Datei nicht genügt"
+    },
+    {
+      "t": "p",
+      "x": "Zusätzlich zu den Gewichten braucht der Inferenzprozess Arbeitsspeicher auf der GPU. NVIDIA weist darauf hin, dass die Anforderungen bei NVFP4 unter anderem mit der Kontextlänge variieren. Ein System, das mit kurzen Anfragen startet, ist daher noch kein Beleg dafür, dass dieselbe Konfiguration mit längeren Anfragen oder der für den Einsatz gewünschten Parallelität auskommt. Die Gewichtsgröße ist der erste Posten der Rechnung, nicht das Ergebnis. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Vor einer Hardwareentscheidung lohnt es sich, vier Dinge zusammen zu prüfen: den exakten Checkpoint, die vorhandene GPU, den unterstützten Build der Laufzeitumgebung und die Anfragelängen, die tatsächlich auftreten. Wer H100 nutzt, findet in der geprüften Dynamo-Doku ein BF16-Beispiel. Für eine Blackwell-Installation ist NVFP4 ein dokumentierter Ausgangspunkt, aber keine Aussage über identische Ergebnisse zu BF16. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Vergleich sollte deshalb auch feststehen, welche Kontextlänge der Server annimmt, statt sich allein auf den maximalen Wert der Modellkarte zu verlassen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Einordnung stützt sich auf die veröffentlichten Karten und Bereitstellungsrezepte. Wir haben das Modell nicht ausgeführt und bestätigen deshalb keine gemessene Speicherspitze oder Leistung auf einer bestimmten Grafikkarte. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Model Card | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA | NVIDIA NIM",
+      "publisher": "NVIDIA",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 · Hugging Face",
+      "publisher": "NVIDIA (Hugging Face)",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Nemotron 3.5 Decision 8B | NVIDIA Dynamo Documentation",
+      "publisher": "NVIDIA Dynamo",
+      "url": "https://docs.nvidia.com/dynamo/dev/recipes/nemotron-3-5-decision",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reichen genau 7,09 GB GPU-Speicher für NVFP4?",
+      "a": "Nein, die Zahl beschreibt die Gewichte. Die Modellkarte nennt zusätzlichen Speicher für den Betrieb."
+    },
+    {
+      "q": "Welche Variante zeigt die Dynamo-Doku auf H100?",
+      "a": "Das aufgeführte H100-Rezept verwendet BF16. Die gezeigten NVFP4-Rezepte verwenden GB300 oder RTX PRO 6000."
+    }
+  ],
+  "related": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "gemini-decision-2-ja-nein-auswahl-skala",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "internal_link_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "nemotron-3-5-super-vl-nvfp4",
+    "gemini-decision-2-anfragegrenzen-projektquoten"
+  ],
+  "backlink_proposals": [
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "nemotron-3-5-super-vl-nvfp4"
+  ]
+}

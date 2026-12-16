@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "companies": [],
+  "models": [
+    {
+      "slug": "nemotron-3-5-decision-8b",
+      "name": "NVIDIA Nemotron 3.5 Decision 8B",
+      "company": "nvidia",
+      "initials": "ND",
+      "published": "2026-12-16",
+      "checked": "2026-12-16",
+      "seo_title": "NVIDIA Nemotron 3.5 Decision 8B im Porträt",
+      "summary": "Nemotron 3.5 Decision 8B bewertet vorgegebene Optionen. Das Porträt erklärt Architektur, Checkpoints, API, Ergebnisse und die Grenzen der Konfidenz.",
+      "detail": "NVIDIA Nemotron 3.5 Decision 8B ist ein Modell für klar abgegrenzte Entscheidungen. Es liest Text oder strukturierte Angaben und liefert Wahrscheinlichkeiten für vorgegebene Antworten, ohne frei formulierte Prosa. NVIDIA stellt BF16- und NVFP4-Gewichte bereit. Hardware, API und Lizenz müssen jeweils zum tatsächlich eingesetzten Checkpoint oder gehosteten Dienst passen.",
+      "access": "BF16 und NVFP4 als Gewichte. NVIDIA dokumentiert eine gehostete FP8-Vorschau mit freigeschaltetem Schlüssel; allgemeiner API-Zugang nicht bestätigt.",
+      "license": "Geprüfter NVFP4-Download: OpenMDW 1.1. Die gehostete Vorschau hat eigene Bedingungen.",
+      "limits": "Keine frei formulierte Prosa; keine kalibrierte Trefferwahrscheinlichkeit. Fremdtests gelten für die jeweils genannte Konfiguration, kein eigener Test.",
+      "sources": [
+        "nemotron-3-5-decision-8b-1",
+        "nemotron-3-5-decision-8b-2",
+        "nemotron-3-5-decision-8b-3",
+        "nemotron-3-5-decision-8b-4",
+        "nemotron-3-5-decision-8b-5",
+        "nemotron-3-5-decision-8b-6",
+        "nemotron-3-5-decision-8b-7"
+      ],
+      "facts": [
+        {
+          "label": "Modellgröße",
+          "value": "8,49 Milliarden Parameter vor der Quantisierung",
+          "source": "nemotron-3-5-decision-8b-2"
+        },
+        {
+          "label": "Checkpoints",
+          "value": "BF16 und gemischtes NVFP4",
+          "source": "nemotron-3-5-decision-8b-3"
+        },
+        {
+          "label": "Kontext",
+          "value": "Bis zu 131.072 Token pro Modell-Lesevorgang; Server können enger begrenzen",
+          "source": "nemotron-3-5-decision-8b-2"
+        }
+      ],
+      "rich_model": {
+        "name": "NVIDIA Nemotron 3.5 Decision 8B",
+        "headline": "NVIDIA Nemotron 3.5 Decision 8B im Porträt",
+        "answer": "NVIDIA Nemotron 3.5 Decision 8B ist ein Modell für klar abgegrenzte Entscheidungen. Es liest Text oder strukturierte Angaben und liefert Wahrscheinlichkeiten für vorgegebene Antworten, ohne frei formulierte Prosa. NVIDIA stellt BF16- und NVFP4-Gewichte bereit. Hardware, API und Lizenz müssen jeweils zum tatsächlich eingesetzten Checkpoint oder gehosteten Dienst passen.",
+        "sections": [
+          [
+            "Was NVIDIA veröffentlicht hat",
+            "NVIDIA hat Nemotron 3.5 Decision 8B am 15. Dezember 2026 als Spezialmodell für Entscheidungen vorgestellt. Der Name bezeichnet weder Googles Gemini Decision 2 noch NVIDIAs andere Nemotron-Varianten: Ausschlaggebend sind hier die NVIDIA-Kennung, Decision als Aufgabe und der veröffentlichte 8B-Checkpoint. Die Modellkarte führt 8,49 Milliarden Parameter vor der Quantisierung an. Die veröffentlichte Familie umfasst einen BF16-Checkpoint und einen daraus abgeleiteten, gemischt quantisierten NVFP4-Export.  (Quelle 1, Quelle 2, Quelle 3, Quelle 4)"
+          ],
+          [
+            "Eingabe, Aufgabe und Ergebnis",
+            "Die Anwendung übergibt einen Zustand als Datengrundlage, eine oder mehrere Fragen dazu und, je nach Typ, die erlaubten Optionen oder Stufen. Ein Text könnte zum Beispiel ein Anliegen an einen Kundendienst beschreiben. Die Frage lautet, welcher Bereich es bearbeiten soll, und die Anwendung gibt die verfügbaren Bereiche vor. Anders als bei einem generativen Chat-Modell ist das Ziel nicht ein Antwortabsatz, sondern eine maschinenlesbare Bewertung für die festgelegte Frage.  (Quelle 1, Quelle 2, Quelle 7)\n\nFür eine Auswahl liefert das Modell eine Option und die Verteilung über die angebotenen Optionen. Für eine Ja-Nein-Frage sieht NVIDIA als Rückgabe die Wahrscheinlichkeit der bejahenden Antwort vor. Eine Frage zu einer geordneten Skala liefert dagegen einen erwarteten Stufenindex. Weder die Wahrscheinlichkeit für eine bestimmte Option noch das Konfidenzfeld sollte man mit einer extern geprüften Trefferquote verwechseln. NVIDIA bezeichnet die Konfidenz ausdrücklich als nicht kalibrierte Wahrscheinlichkeit für die Richtigkeit.  (Quelle 2, Quelle 7)"
+          ],
+          [
+            "Architektur und Eingabegrenze",
+            "NVIDIA beschreibt einen Ministral-3-Transformer mit bidirektionaler Aufmerksamkeit. Das Modell liefert seine Bewertung durch einen Vorwärtsdurchlauf pro Lesevorgang, statt eine Folge frei formulierter Wörter auszugeben. Welche Teile der Eingabe zusammen gelesen werden, hängt vom Modus ab. In Accuracy, dem Standardmodus, wird je Frage separat gelesen. In Throughput können sich mehrere Fragen denselben Zustand teilen. Laut Modellkarte können sich die Vorhersagen dadurch ändern; der zweite Modus ist keine bloß technische Beschleunigung mit garantiert identischen Antworten.  (Quelle 1, Quelle 2, Quelle 4)\n\nDer veröffentlichte Checkpoint nennt bis zu 131.072 Token pro Modell-Lesevorgang. Dazu gehören der Zustand, die Anweisungen, die Kandidaten und die Vorlage. Die Laufzeitumgebung kann einen niedrigeren Wert setzen. Die Zahl beschreibt weder die Länge einer zu erzeugenden Antwort noch die garantierte Größe eines Aufrufs bei jedem Anbieter oder auf jeder GPU. Wer Dokumente verarbeitet, sollte daher die Grenze des tatsächlich gewählten Dienstes prüfen.  (Quelle 2, Quelle 3)\n\nDie NVFP4-Modellkarte nennt daneben getrennte Grenzen: bis zu 256 Kandidaten pro Auswahl- oder Skalenfrage, bis zu 1.024 Kandidaten insgesamt in einem gemeinsam gelesenen Zustand und bis zu 512 Fragen pro Anfrage. Der Tokenrahmen gilt weiterhin; die Höchstwerte lassen sich also nicht unbesehen miteinander kombinieren. Für den dokumentierten Checkpoint gilt: Zu große Eingaben werden zurückgewiesen, statt still abgeschnitten zu werden. Das muss der Aufrufer anders behandeln als eine gültige Antwort mit geringer Konfidenz.  (Quelle 2)"
+          ],
+          [
+            "Wie sich die Checkpoints unterscheiden",
+            "Die BF16-Variante braucht laut NVIDIA rund 17 GB für die Gewichte und zusätzlichen Platz für die Inferenz. Für diesen Checkpoint nennt die Modellkarte GPUs ab Ampere, sofern genügend Speicher vorhanden ist. Der NVFP4-Export nutzt gemischte Präzision, unter anderem NVFP4 und FP8, und ist für Blackwell ausgelegt. NVIDIA nennt für ihn etwa 7,09 GB Gewichte zuzüglich Inferenzbedarf. Eine kleinere Datei ist keine Aussage darüber, ob dieselbe GPU eine bestimmte Anfrage oder Parallelität tragen kann.  (Quelle 2, Quelle 3, Quelle 4)\n\nDie kombinierte NVIDIA-Karte führt auch eine gehostete Vorschau auf, die den BF16-Checkpoint mit FP8-Präzision bereitstellt. Das ist wieder eine eigene Konfiguration. Wer Ergebnisse aus verschiedenen Quellen vergleicht, sollte daher unterscheiden, ob er vom herunterladbaren BF16-Checkpoint, vom NVFP4-Export oder von der gehosteten Vorschau spricht. Gleiche Modellfamilie heißt in diesem Fall nicht gleiche Ausführungsumgebung.  (Quelle 2, Quelle 3, Quelle 7)"
+          ],
+          [
+            "Was öffentlich gemessene Ergebnisse aussagen",
+            "NVIDIAs Modellkarten führen zwei Auswertungen durch die jeweiligen Indexbetreiber auf. Im Artificial Analysis Decision Index v2.1 erhielt die auf DeepInfra bereitgestellte NVFP4-Variante im Throughput-Modus 66 Punkte. Der Decision Index 0.4.1 berichtet einen Full Score von 56,53 auf einer RTX PRO 6000, ebenfalls für NVFP4 in Throughput. Die Punktzahlen stammen aus unterschiedlichen Verfahren. Man kann sie weder voneinander abziehen noch in eine Wahrscheinlichkeit umdeuten, dass das Modell eine bestimmte Anfrage richtig löst.  (Quelle 2, Quelle 3)\n\nDie Angaben sind nützlich, um den veröffentlichten Modellstand unter benannten Bedingungen einzuordnen. Sie ersetzen keine Messung auf den eigenen Daten und belegen auch keine allgemeine Speicher- oder Zeitangabe für die BF16-Variante. Wir haben selbst keine Modellaufrufe oder Leistungsmessungen durchgeführt.  (Quelle 2, Quelle 3, Quelle 4)"
+          ],
+          [
+            "Lokaler Betrieb, API und Nachtraining",
+            "NVIDIA nennt für die lokale Bereitstellung Laufzeitumgebungen wie SGLang und vLLM. Welche Version und Einstellungen unterstützt sind, hängt von der Modellvariante ab. In der gehosteten Referenz steht eine NVIDIA-Modellkennung für eine Schnittstelle, die benannte JSON-Antworten liefert. Die Referenz zeigt auch Nutzungszahlen für Eingabe und Ausgabe. Das ist kein Preisblatt und dieselbe Kennung darf nicht mit dem Namen einer bestimmten heruntergeladenen Datei gleichgesetzt werden.  (Quelle 2, Quelle 3, Quelle 7)\n\nDie Anleitung für NeMo AutoModel beschreibt ein Nachtraining auf eigenen Entscheidungsbeispielen. Der dokumentierte Ausgangspunkt ist BF16. Eine Installation mit einem quantisierten Checkpoint und ein Training mit dem BF16-Modell sind unterschiedliche Arbeitsschritte. Das Beispiel in der Anleitung zeigt außerdem, weshalb die verwendeten Referenzantworten und die Trennung der Datensätze Teil der Vorbereitung sind. Ein neues Gewichtspaket ist erst dann nützlich, wenn die Ergebnisse zur betreffenden Anwendungsaufgabe passen.  (Quelle 3, Quelle 4, Quelle 5)"
+          ],
+          [
+            "Lizenz und Grenzen des Einsatzes",
+            "NVIDIA weist den geprüften NVFP4-Download unter OpenMDW 1.1 aus. Die Vereinbarung beschreibt Bedingungen für die Weitergabe von Modellmaterial, einschließlich Lizenzkopie und einschlägiger Herkunftshinweise. Die Daten, die ein Team tatsächlich an ein Modell schickt, sind davon getrennt zu betrachten. Beim lokalen Betrieb hängt ihr Weg von der Anwendung ab; bei einem gehosteten Aufruf ist der Dienst eine weitere Station. Ein offen herunterladbarer Checkpoint ist deshalb keine pauschale Aussage über Datenschutz oder Betriebsfreigaben.  (Quelle 2, Quelle 3, Quelle 6, Quelle 7)\n\nIm Ergebnis ist Nemotron 3.5 Decision 8B auf abgegrenzte Aufgaben wie Zuordnung und Vorauswahl ausgerichtet. Es schreibt keine ausführliche Begründung für seine Entscheidung. Für Arbeitsabläufe, in denen eine Person eine folgenreiche Entscheidung nachvollziehen oder freigeben muss, liefert dieses Modell eine strukturierte Eingabe für den weiteren Ablauf, nicht die Freigabe selbst.  (Quelle 1, Quelle 2, Quelle 7)"
+          ]
+        ],
+        "faq": [
+          [
+            "Wie viele Parameter hat Nemotron 3.5 Decision 8B?",
+            "NVIDIA nennt 8,49 Milliarden Parameter vor der Quantisierung."
+          ],
+          [
+            "Schreibt das Modell Texte?",
+            "Es liefert strukturierte Entscheidungen und Wahrscheinlichkeiten statt frei formulierter Prosa."
+          ],
+          [
+            "Welche Gewichte sind veröffentlicht?",
+            "NVIDIA dokumentiert BF16 und einen gemischt quantisierten NVFP4-Export. Hardwareanforderungen und Speicherbedarf unterscheiden sich."
+          ],
+          [
+            "Ist die Modellkonfidenz eine Trefferwahrscheinlichkeit?",
+            "Nicht im Sinne einer bestätigten, kalibrierten Wahrscheinlichkeit, dass die jeweilige Entscheidung richtig ist."
+          ]
+        ],
+        "checked": "2026-12-16",
+        "technical": "Ministral-3-Transformer mit bidirektionaler Aufmerksamkeit. Ausgabe sind typisierte Entscheidungen, keine frei formulierten Texte.",
+        "practical": "Zum Zuordnen und Bewerten vordefinierter Optionen. Für folgenreiche Fälle Rückfragen und Eskalation separat prüfen.",
+        "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard"
+      }
+    }
+  ],
+  "sources": {
+    "nemotron-3-5-decision-8b-1": {
+      "title": "NVIDIA Nemotron 3.5 Decision Brings Fast, Accurate Decisions to AI Agents | NVIDIA Technical Blog",
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+      "accessed": "2026-12-16"
+    },
+    "nemotron-3-5-decision-8b-2": {
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 · Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "accessed": "2026-12-16"
+    },
+    "nemotron-3-5-decision-8b-3": {
+      "title": "Model Card | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA | NVIDIA NIM",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/modelcard",
+      "accessed": "2026-12-16"
+    },
+    "nemotron-3-5-decision-8b-4": {
+      "title": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16 · Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "accessed": "2026-12-16"
+    },
+    "nemotron-3-5-decision-8b-5": {
+      "title": "Nemotron 3.5 Decision | NVIDIA NeMo AutoModel",
+      "url": "https://docs.nvidia.com/nemo/automodel/recipes-e2e-examples/nemotron-3-5-decision",
+      "accessed": "2026-12-16"
+    },
+    "nemotron-3-5-decision-8b-6": {
+      "title": "LICENSE · nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4 at main",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/blob/main/LICENSE",
+      "accessed": "2026-12-16"
+    },
+    "nemotron-3-5-decision-8b-7": {
+      "title": "API Reference | NVIDIA Nemotron 3.5 Decision 8B Model by NVIDIA | NVIDIA NIM",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-decision-8b/apireference",
+      "accessed": "2026-12-16"
+    }
+  }
+}
