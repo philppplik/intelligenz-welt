@@ -1,0 +1,105 @@
+{
+  "slug": "supabase-cli-v3-agentic-debugging-lokal-standard-pg-delta",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Supabase CLI v3: Agenten lesen mit, Änderungen bleiben lokal",
+  "meta": "Supabase CLI v3 bringt agentisches Debuggen: Agenten lesen Logs und Datenbank nur, Befehle laufen lokal, Remote-Änderungen brauchen eine Bestätigung.",
+  "dek": "Mit Version 3 stellt Supabase sein CLI auf agentisches Debugging um: Coding-Agenten lesen Logs und fragen die Datenbank im Nur-Lesen-Modus ab, Befehle laufen standardmäßig gegen den lokalen Stack, und Änderungen an entfernten Projekten erfordern eine menschliche Bestätigung.",
+  "short_answer": "Supabase CLI v3 richtet sich an die Arbeit mit Coding-Agenten: Der Agent liest Logs und fragt die Datenbank nur lesend ab. Befehle laufen standardmäßig lokal, jede Remote-Änderung listet die Folgen und verlangt eine Bestätigung, deren Vorgabe Nein ist. Agenten können nicht selbst bestätigen. pg-delta wird Standard für Schema-Diffs.",
+  "published": "2026-12-16T10:35:00+01:00",
+  "modified": "2026-12-16T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "supabase",
+    "cli",
+    "coding-agenten",
+    "debugging",
+    "postgres"
+  ],
+  "key_takeaways": [
+    "Supabase CLI v3 ist für agentisches Debugging gebaut: Der Coding-Agent liest Logs und fragt die Datenbank aus dem Terminal heraus nur lesend ab.",
+    "Befehle laufen jetzt standardmäßig gegen den lokalen Stack; jede Ausgabe beginnt mit einer Target-Zeile, die das Ziel nennt.",
+    "Änderungen an entfernten Projekten listen die Folgen auf und verlangen eine Bestätigung, deren Vorgabe Nein ist; Agenten können nicht selbst bestätigen.",
+    "Erkennt das CLI einen Coding-Agenten, antwortet es in JSON und liefert im Fehlerfall einen vorgeschlagenen nächsten Schritt.",
+    "pg-delta wird Standard für Schema-Diffs, neue Projekte nutzen config.jsonc; Version 3 bringt Breaking Changes und einen Migrationsleitfaden."
+  ],
+  "hero": {
+    "alt": "Gestapelte blaue Wellenlinien über einem dunklen Verlauf mit feinen Punkten.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Supabase hat Version 3 seines CLI veröffentlicht, mit einem klaren Schwerpunkt: agentisches Debugging [1]. Das Werkzeug ist dafür gebaut, mit KI-Coding-Agenten zusammenzuarbeiten; der Agent liest die Logs und fragt die Datenbank aus dem Terminal heraus im Nur-Lesen-Modus ab [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Lokal zuerst, Remote nur mit Bestätigung"
+    },
+    {
+      "t": "p",
+      "x": "Der wichtigste Umbau betrifft das Ziel jedes Befehls: Alles, was lokal laufen kann, läuft jetzt standardmäßig gegen den lokalen Stack [1]. Jede Ausgabe beginnt mit einer Target-Zeile, die das Ziel nennt, etwa den lokalen Stack mit Adresse oder das verknüpfte Projekt [1]. Stößt ein Coding-Agent den Befehl supabase db push an, landen die Migrationen zunächst in der lokalen Datenbank [1]. Wer das entfernte Projekt anfassen will, setzt das Flag --remote, das auch eine Projekt-Referenz, einen Branch oder eine Datenbank-URL akzeptiert [1]. Jeder Befehl, der ein entferntes Ziel verändert, listet die Änderungen auf und fragt nach; die Vorgabe ist Nein, ein Druck auf Enter ändert nichts [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Agenten bekommen JSON, keine Ja-Nein-Frage"
+    },
+    {
+      "t": "p",
+      "x": "Erkennt das CLI einen Coding-Agenten, antwortet es in JSON und hängt an Fehler einen vorgeschlagenen nächsten Schritt an [1]. Eine Bestätigung für Remote-Änderungen bekommt der Agent nicht: Der Befehl stoppt ohne Änderung und meldet zurück, dass ein Mensch gefragt werden muss [1]. Damit bleibt die produktive Datenbank auch dann unangetastet, wenn ein Agent Befehle wie db push ausführt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Neue Standardteile und Bruchstellen"
+    },
+    {
+      "t": "p",
+      "x": "Jedes Projekt nutzt jetzt pg-delta als Standard-Engine für Schema-Diffs, neue Projekte starten mit config.jsonc als Konfigurationsdatei [1]. Befehle, die nur entfernt laufen können, etwa das Deployment von Functions, nutzen das verknüpfte Projekt auch ohne das Flag [1]. Version 3 bringt Breaking Changes; Supabase hatte CLI 3.0.0 bereits am 2. November 2026 veröffentlicht und verweist vor dem Upgrade auf den Migrationsleitfaden, der jeden v2-Befehl auf seine v3-Form abbildet [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Das Release ist ein Werkzeug-Update eines Anbieters, keine unabhängig geprüfte Neuerung. Der Sicherheitsgewinn liegt im Verhalten der Werkzeuge: Nur-Lesen-Zugriff, lokale Vorgabe und verweigerte Agenten-Bestätigung sind beschriebene Standardeinstellungen, keine Zusagen über alle denkbaren Umgehungen [1]. Wer bestehende Automatisierungen betreibt, muss die Breaking Changes der Version 3 prüfen, bevor er aktualisiert [1]."
+    },
+    {
+      "t": "p",
+      "x": "Das CLI-Update steht ab sofort bereit; Migrationsleitfaden und CI-Kurzreferenz liegen in der Supabase-Dokumentation [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing Supabase CLI v3 with agentic debugging",
+      "publisher": "Supabase (Blog)",
+      "url": "https://supabase.com/blog/supabase-cli-v3-agentic-debugging",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ändert Supabase CLI v3 für Coding-Agenten?",
+      "a": "Der Agent arbeitet im Nur-Lesen-Modus auf Logs und Datenbank, bekommt Antworten in JSON mit vorgeschlagenen nächsten Schritten und kann Remote-Änderungen nicht selbst bestätigen."
+    },
+    {
+      "q": "Muss ich bei der Migration etwas beachten?",
+      "a": "Ja. Version 3 bringt Breaking Changes, nutzt pg-delta als Standard für Schema-Diffs und config.jsonc für neue Projekte. Supabase verweist vor dem Upgrade auf den Migrationsleitfaden."
+    }
+  ],
+  "related": [
+    "localstack-saas-emulatoren-stripe-slack-lokale-tests",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ],
+  "internal_link_proposals": [
+    "localstack-saas-emulatoren-stripe-slack-lokale-tests",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ],
+  "backlink_proposals": [
+    "localstack-saas-emulatoren-stripe-slack-lokale-tests",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ]
+}

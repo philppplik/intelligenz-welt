@@ -1,0 +1,105 @@
+{
+  "slug": "cocomem-coding-agenten-sitzungshistorie-durchsuchbar-lokal",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "cocomem: Coding-Agenten durchsuchen ihre eigene Historie",
+  "meta": "cocomem macht die Sitzungsprotokolle von Claude Code, Codex, Gemini CLI, opencode und Cursor für die Agenten durchsuchbar, lokal und ohne Modell.",
+  "dek": "Das CocoIndex-Team hat cocomem veröffentlicht: ein Werkzeug, das die lokalen Sitzungsprotokolle gängiger Coding-Agenten indiziert und den Agenten Suchbefehle für ihre eigene Vergangenheit gibt, ohne Modell, ohne Cloud, ohne gepflegte Gedächtnisdateien.",
+  "short_answer": "cocomem indiziert die Sitzungsprotokolle von Claude Code, Codex, Gemini CLI, opencode und Cursor und gibt den Agenten Befehle, ihre frühere Arbeit selbst zu durchsuchen. Das läuft lokal und ohne Modell. In eigenen Tests beantwortete Claude Code mit cocomem 56,3 von 60 LongMemEval-Fragen, ohne nur 12.",
+  "published": "2026-12-16T10:40:00+01:00",
+  "modified": "2026-12-16T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "cocomem",
+    "cocoindex",
+    "coding-agenten",
+    "agentengedaechtnis",
+    "lokal"
+  ],
+  "key_takeaways": [
+    "cocomem lässt Claude Code, Codex, Gemini CLI, opencode und Cursor ihre eigene Sitzungshistorie durchsuchen, lokal und ohne Modell.",
+    "In eigenen Tests beantwortete Claude Code mit cocomem 56,3 von 60 LongMemEval-Fragen, ohne das Werkzeug nur 12,0 (jeweils mit Sonnet 5.5).",
+    "Die Idee stützt sich auf die Analyse The bitter lesson for agent memory: Ein Agent, der sein rohes Ereignisprotokoll durchsucht, schlägt oder erreicht spezialisierte Gedächtnissysteme.",
+    "Der Index bleibt auf dem eigenen Rechner und wird von der Incremental-Engine CocoIndex laufend aktualisiert.",
+    "Grenzen: kein Windows, kein GitHub Copilot, keine Cursor-CLI, Kappung langer Texte und bislang nur Chat-Benchmarks statt echter Coding-Historien."
+  ],
+  "hero": {
+    "alt": "Ein leuchtender blauer Chip mit feinen Leiterbahnen vor einem dunkelblauen Verlauf.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Coding-Agenten schreiben ihre Arbeit längst mit: Claude Code und Codex legen jede Sitzung mit Prompts, Antworten, Werkzeugaufrufen und Ergebnissen auf der Platte ab, auf dem Rechner des CocoIndex-Teams waren das rund 1.300 Sitzungen und 2,2 Gigabyte [1]. Nur liest eine neue Sitzung diese Protokolle nicht von allein. Genau hier setzt cocomem an, das das Team am 14. Dezember vorgestellt hat [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Suchen statt Erinnern"
+    },
+    {
+      "t": "p",
+      "x": "cocomem indiziert die Sitzungen auf dem eigenen Rechner, hält den Index während laufender Sitzungen aktuell und gibt den Agenten Befehle, um ihre frühere Arbeit zu durchsuchen und im Kontext zu lesen [1]. Ein Modell kommt dafür nicht zum Einsatz, und niemand muss Erinnerungen von Hand pflegen, weil das Werkzeug die Protokolle durchsucht, die die Agenten ohnehin schreiben [1]. Die Idee stützt sich auf Arjun Kumars Analyse The bitter lesson for agent memory vom 2. Dezember: Ein Agent, der sein rohes Ereignisprotokoll durchsuchen und abfragen kann, schlägt oder erreicht auf den gängigen Gedächtnis-Benchmarks spezialisierte Systeme [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was die eigenen Tests zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Mit installiertem cocomem beantwortete Claude Code 56,3 von 60 LongMemEval-V1-S-Fragen, ohne das Werkzeug nur 12,0, jeweils mit Sonnet 5.5; mit Opus 5.5 lagen die Werte bei 58,0 gegenüber 22,7 [1]. Gegen einen expliziten Hinweis im Prompt, wo die rohen Protokolle liegen, hielt cocomem mit Opus 5.5 auf drei Benchmarks etwa gleich und lag beim größten Verlauf (BEAM 10M) nur 0,041 Punkte zurück, bei rund halben Kosten [1]. Der Agent gibt mit cocomem mehr fürs Modell aus, weil er Historie liest, die er sonst überspringt; Indizierung und Suche selbst verbrauchen kein Modell [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Installation und Grenzen"
+    },
+    {
+      "t": "p",
+      "x": "cocomem 0.1.4 liegt auf PyPI, Code, Design-Notizen und die Benchmark-Umgebung auf GitHub; Voraussetzung sind Python 3.11 oder neuer auf macOS oder Linux [1]. Nach uv tool install cocomem findet cocomem init die Sitzungen der installierten Agenten, baut den Index und startet den Hintergrunddienst [1]. Die Grenzen nennt das Team selbst: Der Index reicht nur so weit zurück, wie die Agenten Protokolle aufbewahren; ein erster Aufbau über 2,2 Gigabyte dauerte in den eigenen Messungen 68 bis 70 Sekunden; Werkzeug-Ein- und Ausgaben kappt der Index bei 4.000 Zeichen pro Ereignis; Windows, GitHub Copilot und die Cursor-CLI werden noch nicht unterstützt, und die bisherigen Benchmarks nutzen Chat-Verläufe statt echter Coding-Sitzungen [1]."
+    },
+    {
+      "t": "callout",
+      "title": "Einordnung",
+      "x": "Alle Leistungszahlen stammen vom Anbieter und aus Chat-Historien in einem sauberen Claude-Code-Profil; eine Auswertung auf echten Coding-Agenten-Historien ist nach eigenen Angaben entworfen, aber noch nicht gelaufen [1]. Wer Agenten auf vertrauliche Projekte loslässt, sollte bedenken, dass cocomem sämtliche Sitzungsinhalte in einen lokalen Suchindex überführt; er bleibt zwar auf dem eigenen Rechner, macht die Inhalte aber für jeden Agenten mit Zugriff leichter auffindbar [1]."
+    },
+    {
+      "t": "p",
+      "x": "cocomem steht ab sofort über PyPI bereit; die Dokumentation beschreibt, wie die einzelnen Agenten über Hooks, MCP-Server und Skill-Dateien angebunden werden [1]."
+    }
+  ],
+  "sources": [
+    {
+      "title": "cocomem: search the history of your coding agents",
+      "publisher": "CocoIndex (Blog)",
+      "url": "https://cocoindex.io/blogs/cocomem/",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche Agenten unterstützt cocomem?",
+      "a": "Claude Code (Terminal und Desktop-App), Codex, Gemini CLI, opencode und Cursor, jeweils auf macOS und Linux. Windows, GitHub Copilot und die Cursor-CLI werden noch nicht unterstützt."
+    },
+    {
+      "q": "Braucht cocomem ein eigenes Modell?",
+      "a": "Nein. Indizierung und Suche laufen lokal ohne Modell; das Werkzeug durchsucht die Protokolle, die die Agenten ohnehin auf die Platte schreiben. Mehr Modellkosten entstehen nur, weil der Agent mehr Historie liest."
+    }
+  ],
+  "related": [
+    "crush-1-0-charm-terminal-coding-agent-interaktives-terminal",
+    "dify-1-21-mcp-server-externe-a2a-agenten-csv-export",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu"
+  ],
+  "internal_link_proposals": [
+    "crush-1-0-charm-terminal-coding-agent-interaktives-terminal",
+    "dify-1-21-mcp-server-externe-a2a-agenten-csv-export",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu"
+  ],
+  "backlink_proposals": [
+    "crush-1-0-charm-terminal-coding-agent-interaktives-terminal",
+    "dify-1-21-mcp-server-externe-a2a-agenten-csv-export"
+  ]
+}
