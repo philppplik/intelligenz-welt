@@ -42,6 +42,16 @@ def cards(links):
     return '<div class="iwl-cards">' + ''.join(
         f'<a href="{e(url)}"><strong>{e(title)}</strong><span>{e(desc)}</span></a>' for url,title,desc in links) + '</div>'
 
+def patch_homepage_sections(h):
+    marker='<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
+    if marker not in h: raise RuntimeError('IW homepage editorial anchor missing')
+    h=h.replace(marker,topic_bar()+marker,1)
+    labCard=cards([(PILLAR,'KI lokal nutzen','Ollama, LM Studio und Hugging Face: Modelle auf dem eigenen Rechner starten.'),(GUIDE,RAM_TITLE,'Modellgrößen einschätzen und mit deutschen Prompts selbst vergleichen.'),('/wissen/','KI-Wissen','Weitere Ratgeber mit Beispielen und Primärquellen.'),('/rubriken/','Nach Themen lesen','Modelle, Forschung, Praxis und mehr.')])
+    grid_marker='<section id="archiv" aria-labelledby="neueste-artikel">'
+    if grid_marker not in h: raise RuntimeError('IW homepage archive anchor missing')
+    return h.replace(grid_marker,'<section class="iwl-more" aria-labelledby="iwl-home"><h2 id="iwl-home">KI selbst ausprobieren</h2>'+labCard+'</section>'+grid_marker,1)
+
+
 def classify(article, topic):
     _,_,_,sections,pattern,_ = topic
     if article.get('sponsored') or article['section'] == 'ueberblick': return False
@@ -164,6 +174,11 @@ def build_platform(page, out, base):
                'ki-agenten':('ki-api','ki-im-buero'),'ki-recherche':('ki-prompts','ki-im-buero'),
                'ki-api-kosten':('ki-api','ki-lokal'),'ki-im-buero':('ki-prompts','ki-agenten')}
         related=[x for x in p_links if x[0].strip('/').split('/')[-1] in group[p['slug']]]+[('/ki-chat/','Zum KI-Labor','Vergleiche drei Antworten an einem Beispiel.')]
+        if p['slug'] == 'ki-agenten':
+            related += [
+                ('/artikel/agentic-eval-aufbau-pflege-leitfaden/', 'Agenten-Evals aufbauen und pflegen', ''),
+                ('/artikel/agenten-schwaerme-tempo-statt-qualitaet/', 'Wann Agenten-Schwärme schneller sind, aber nicht besser', ''),
+            ]
         reading=''.join(f'<li><a href="{e(u)}">{e(t)}</a></li>' for u,t,_ in related)
         body=(f'<main class="w iwl"><article class="art iwl-article"><nav aria-label="Brotkrumen"><a href="/">Start</a> / <a href="/wissen/">KI-Wissen</a></nav>'
               f'<h1>{e(p["title"])}</h1><p class="meta">Stand: <time datetime="{STAMP}">7. Dezember 2026</time></p>'
@@ -195,14 +210,8 @@ def build_platform(page, out, base):
                    '<link rel="canonical" href="'+base+'/wissen/ki-api/"><meta name="robots" content="noindex,follow">'
                    '<meta http-equiv="refresh" content="0;url=/wissen/ki-api/"></head>'
                    '<body><p>Weiter zum <a href="/wissen/ki-api/">KI-API-Ratgeber</a>.</p></body></html>',encoding='utf-8')
-    hp=out/'index.html'; h=hp.read_text(encoding='utf-8')
-    marker='<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
-    if marker not in h: raise RuntimeError('IW homepage editorial anchor missing')
-    h=h.replace(marker,topic_bar()+marker,1)
-    labCard=cards([(PILLAR,'KI lokal nutzen','Ollama, LM Studio und Hugging Face: Modelle auf dem eigenen Rechner starten.'),(GUIDE,RAM_TITLE,'Modellgrößen einschätzen und mit deutschen Prompts selbst vergleichen.'),('/wissen/','KI-Wissen','Weitere Ratgeber mit Beispielen und Primärquellen.'),('/rubriken/','Nach Themen lesen','Modelle, Forschung, Praxis und mehr.')])
-    grid_marker='<div class="grid">'
-    if grid_marker not in h: raise RuntimeError('IW homepage platform anchor missing')
-    hp.write_text(h.replace(grid_marker,'<section class="iwl-more" aria-labelledby="iwl-home"><h2 id="iwl-home">KI selbst ausprobieren</h2>'+labCard+'</section>'+grid_marker,1),encoding='utf-8')
+    hp = out / 'index.html'
+    hp.write_text(patch_homepage_sections(hp.read_text(encoding='utf-8')), encoding='utf-8')
     # Existing article URLs, the article sitemap and the newsroom feeds stay untouched.
     nav_rx = re.compile(r'(<nav class="menu" id="menu" aria-label="Hauptnavigation">)(.*?)(</nav>)',re.S)
     for f in out.rglob('*.html'):

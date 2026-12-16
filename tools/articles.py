@@ -382,34 +382,11 @@ LEGAL_FOOT_NEW = '<a href="/transparenz/">KI-Transparenz</a><a href="/redaktion/
 IMPRESSUM_ADD = ('<h2>KI-unterstützte Inhalte</h2><p>Redaktionelle Beiträge dieser Website werden mit Unterstützung von KI-Systemen erstellt und vor Veröffentlichung redaktionell geprüft (siehe <a href="/transparenz/">KI-Transparenz</a>).</p>'
                  '<h2>Streitbeilegung</h2><p>Ich bin nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>')
 
-def export_indexnow(out, arts, now):
-    """IndexNow-Export: nur neue/geaenderte Artikel (Status: data/indexnow-state.json).
-    Der Push erfolgt im Deploy-Job NACH erfolgreichem Deployment; erst dann aktualisiert der
-    Workflow data/indexnow-state.json. Schlaegt der Push fehl, werden die URLs beim naechsten
-    Build automatisch erneut exportiert. Erstlauf: nur Artikel der letzten 48h, kein Vollpush."""
-    try:
-        state = json.load(open(os.path.join(ROOT, 'data', 'indexnow-state.json'), encoding='utf-8'))
-    except Exception:
-        state = {}
-    new = []
-    for a in arts:
-        m = a.get('modified') or ''
-        if state.get(a['slug']) == m:
-            continue
-        if a['slug'] not in state and (now - a['_pub']).total_seconds() >= 172800:
-            continue
-        new.append('%s/artikel/%s/' % (BASE, a['slug']))
-    open(os.path.join(ROOT, 'data', 'indexnow-urls.txt'), 'w', encoding='utf-8').write('\n'.join(sorted(new)) + ('\n' if new else ''))
-    key = os.environ.get('INDEXNOW_KEY', '').strip()
-    if key:
-        open(os.path.join(out, key + '.txt'), 'w', encoding='utf-8').write(key + '\n')
-    print('indexnow_new', len(new))
-
 def patch_sitemaps(out, arts, sections, now):
     p = os.path.join(out, 'sitemap.xml'); x = open(p, encoding='utf-8').read()
     x = x.replace('http://www.google.com/schemas/image/1.1', 'http://www.google.com/schemas/sitemap-image/1.1')
     if 'xmlns:image=' not in x: x = x.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ', 1)
-    entries = [(BASE + '/artikel/', now.strftime('%Y-%m-%d'), ''), ] + [('%s/%s/' % (BASE, k), now.strftime('%Y-%m-%d'), '') for k in LEGAL]
+    entries = [(BASE + '/artikel/', None, '')] + [('%s/%s/' % (BASE, k), None, '') for k in LEGAL]
     for k in sections: entries.append(('%s/thema/%s/' % (BASE, k), max(a['modified'] for a in arts if a['section'] == k)[:10], ''))
     for a in arts:
         im = '<image:image><image:loc>%s/assets/editorial/%s.jpg</image:loc><image:title>%s</image:title><image:caption>%s</image:caption></image:image>' % (BASE, a['slug'], E(a['title']), E(a['hero']['alt']))
@@ -417,7 +394,8 @@ def patch_sitemaps(out, arts, sections, now):
     add = ''
     for u, lm, im in entries:
         x = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>', '', x, flags=re.S)
-        add += '<url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (u, lm, im)
+        lastmod = '<lastmod>%s</lastmod>' % lm if lm else ''
+        add += '<url><loc>%s</loc>%s%s</url>' % (u, lastmod, im)
     open(p, 'w', encoding='utf-8').write(x.replace('</urlset>', add + '</urlset>'))
     items = ''
     for a in arts:
@@ -496,9 +474,11 @@ def home_news(arts, rows, total):
     lead, side = arts[0], arts[1:HOME_FEATURED]
     def tag(a): return '<span class="tag">%s</span>' % E(SECTIONS[a['section']])
     h = ('<div class="hp-iw">'
+         '<div class="hp-masthead"><h1>Intelligenz Welt</h1>'
+         '<p>KI-Nachrichten, Modell-Radar und praktische Ratgeber auf Deutsch</p></div>'
          '<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
          '<a class="hp-lead" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">'
-         '<div class="hp-lead-copy">%s<h1>%s</h1><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
+         '<div class="hp-lead-copy">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
     if side:
         h += '<div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
         for a in side:
@@ -583,7 +563,6 @@ def main():
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(list_page('%s | Intelligenz Welt' % SECTIONS[k], 'KI-Artikel zum Thema %s auf Intelligenz Welt.' % SECTIONS[k], '%s/thema/%s/' % (BASE, k), SECTIONS[k], 'Artikel zum Thema %s.' % SECTIONS[k], [a for a in arts if a['section'] == k], head, foot))
     LEGAL[:] = legal_pages(out, head, foot)
     n = patch_sitemaps(out, arts, sections, now) if arts else 0
-    export_indexnow(out, arts, now)
     patch_feed(out, arts); write_llms(out, arts, sections); patch_site(out, arts)
     branding(out); patch_home(out, arts); og_fallback(out)
     ok = ireport.build(arts, now, out, ROOT, BASE)

@@ -1,0 +1,23 @@
+name: IW search validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pages.yml'
+      - '.github/workflows/iw-seo-validation.yml'
+      - 'site/build.py'
+      - 'tools/articles.py'
+      - 'tools/indexnow.py'
+      - 'tools/iw_platform.py'
+      - 'tools/iw_home.css'
+      - 'tests/test_indexnow.py'
+      - 'tests/test_home_seo.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests -p test_indexnow.py -v
+      - run: python3 -m unittest discover -s tests -p test_home_seo.py -v
