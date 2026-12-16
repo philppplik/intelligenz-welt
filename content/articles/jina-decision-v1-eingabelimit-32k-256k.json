@@ -1,0 +1,121 @@
+{
+  "slug": "jina-decision-v1-eingabelimit-32k-256k",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Jina Decision v1: Wann 32K und wann 256K gelten",
+  "meta": "Jina nennt 32K für den gehosteten Betrieb und 256K auf der Modellkarte. Welche Eingabegrenze ein Projekt für lange Texte tatsächlich prüfen muss.",
+  "dek": "Jina nennt 32K für den gehosteten Betrieb und 256K auf der Modellkarte. Welche Eingabegrenze ein Projekt für lange Texte tatsächlich prüfen muss.",
+  "short_answer": "Jinas Produktseite nennt eine Eingabelänge von 32K, der Startbeitrag 32K für Serving. Auf der Hugging-Face-Karte steht dagegen ein Modellkontext von 256K. Das sind unterschiedliche Angaben. Wer Jina Decision v1 für lange Eingaben einplant, sollte sich am gewählten Endpunkt oder an der geprüften lokalen Konfiguration orientieren, nicht allein am größeren Wert.",
+  "published": "2026-12-16T17:13:44+01:00",
+  "modified": "2026-12-16T17:13:44+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Jina AI",
+    "Jina Decision v1",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "32K steht auf der Produktseite und beim Serving",
+    "Die Modellkarte nennt einen Kontext von 256K",
+    "Kein Nachweis für 256K im gehosteten Konto",
+    "Lokaler Start und Serverbudget sind getrennt zu prüfen"
+  ],
+  "hero": {
+    "alt": "Papierbahn vor zwei unterschiedlich großen Glasöffnungen",
+    "caption": "Symbolbild: Papierbahn vor zwei unterschiedlich großen Glasöffnungen. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Jina Decision v1 ist für Entscheidungen über Text oder einen JSON-Zustand gedacht. Für längere Dokumente stellt sich daher sofort die Frage: Wie viel passt in einen Aufruf? Auf Jinas Produktseite steht eine Eingabelänge von 32K Token; der Startbeitrag bezeichnet 32K als Serving-Kontext. Die veröffentlichte Hugging-Face-Karte nennt dagegen ein Modellfenster von 256K Token. Die Werte sollte man nach ihrer Quelle und ihrem Einsatz lesen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Modellfenster ist kein Kontolimit"
+    },
+    {
+      "t": "p",
+      "x": "Die Angabe von 256K bezieht sich laut Karte auf den beibehaltenen Kontext des Gemma-Basismodells. Sie sagt nicht, dass ein bestimmter Dienst dieselbe Menge annimmt. Umgekehrt belegt der kleinere Serving-Wert nicht, dass der Checkpoint technisch nur einen Kontext dieser Größe besitzt. Für einen geplanten API-Dienst ist die größere Zahl daher keine sichere Grundlage für ein Eingabeformular oder einen Importprozess. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Systembeschreibung verarbeitet den Zustand und die jeweilige Frage in einem gemeinsamen Prompt. Auch Antwortkriterien und die Auswahlmöglichkeiten gehören zur beschriebenen Anfrage. Es ist deshalb nicht sinnvoll, die genannte Eingabegrenze vorab vollständig für den Dokumenttext zu verplanen. Wie viel Spielraum im konkreten Fall bleibt, hängt von der verwendeten Schnittstelle und den weiteren Teilen der Anfrage ab. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Mit dem richtigen Datenweg planen"
+    },
+    {
+      "t": "p",
+      "x": "Die eigene Jina-API und Elastic nehmen den Text in unterschiedlich benannten Feldern an. Die geöffnete Elastic-Dokumentation beschreibt Text als Eingabe und schließt Bilder für Decision v1 ausdrücklich aus. Auch eine lange Dokumentdatei ist damit nicht automatisch eine unterstützte Dateieingabe. Wer ihren Inhalt auswerten will, sollte erst klären, wie er den relevanten Text in den von der Schnittstelle erwarteten Zustand überführt. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen lokalen Dienst kommt die laufende Konfiguration dazu. Der Checkpoint kann ein großes Modellfenster dokumentieren, während eine konkrete Laufzeit weniger Speicher oder ein kleineres Budget bereitstellt. Eine Anwendung sollte Fehler bei zu großen Eingaben getrennt von fachlichen Antworten behandeln. Keine Antwort wegen einer abgewiesenen Eingabe ist keine negative Entscheidung über einen Vorgang. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Wer mehrere Dokumente zusammenführt, sollte außerdem aufzeichnen, welcher Text tatsächlich beim Modell ankommt. Eine Zahl aus dem Ursprungsformat allein reicht dafür nicht. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Vor der Freigabe eines Arbeitsablaufs sollte deshalb neben dem Modellnamen stehen, welcher Endpunkt oder Server gemeint ist und welches Eingabelimit dort tatsächlich nachgewiesen wurde. Diese Prüfung wurde für kein konkretes Kundenkonto und keinen lokalen Modelllauf durchgeführt. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "jina-decision-v1: A General Decision Model That Leads on Security - Jina AI",
+      "publisher": "Jina AI",
+      "url": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "jinaai/jina-decision-v1 · Hugging Face",
+      "publisher": "Jina AI (Hugging Face)",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "jina-decision-v1 - Jina AI",
+      "publisher": "Jina AI",
+      "url": "https://jina.ai/models/jina-decision-v1/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Elastic Inference Service | Elastic Docs",
+      "publisher": "Elastic",
+      "url": "https://www.elastic.co/docs/explore-analyze/elastic-inference/eis",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bietet die gehostete API sicher 256K?",
+      "a": "Das ist durch die geprüften Quellen nicht belegt. Die größere Zahl steht auf der Modellkarte, während Jina für Serving 32K nennt."
+    },
+    {
+      "q": "Sind Bilder eine Alternative zu langem Text?",
+      "a": "Nicht in der dokumentierten Decision-v1-Schnittstelle, die Text beziehungsweise JSON als Zustand verarbeitet."
+    }
+  ],
+  "related": [
+    "jina-ai",
+    "jina-embeddings-v3",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "jina-decision-v1-entscheidung-modell-start",
+    "internlm-sage-decision-1-5-modellfamilie-start"
+  ],
+  "internal_link_proposals": [
+    "jina-ai",
+    "jina-embeddings-v3",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "jina-ai",
+    "jina-embeddings-v3"
+  ]
+}

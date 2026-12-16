@@ -1,0 +1,121 @@
+{
+  "slug": "jina-decision-v1-antworten-fragen",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Jina Decision v1: Fragen und Antworten zuordnen",
+  "meta": "Jina Decision v1 bearbeitet benannte Fragen zu einem Zustand getrennt. Wie Auswahl, Ja-Wahrscheinlichkeit und Skala in der Antwort lesbar bleiben.",
+  "dek": "Jina Decision v1 bearbeitet benannte Fragen zu einem Zustand getrennt. Wie Auswahl, Ja-Wahrscheinlichkeit und Skala in der Antwort lesbar bleiben.",
+  "short_answer": "Jina Decision v1 ordnet Antworten unter dem jeweils gewählten Fragennamen zu. Laut Hugging-Face-Karte wird jede Frage für sich aus dem gemeinsamen Zustand verarbeitet. choice wählt aus bis zu 255 Optionen, noul steht für die Wahrscheinlichkeit von wahr, score liefert einen erwarteten Stufenindex. Bei Elastic heißen einige Eingabefelder anders.",
+  "published": "2026-12-16T17:13:44+01:00",
+  "modified": "2026-12-16T17:13:44+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Jina AI",
+    "Jina Decision v1",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "Antworten stehen unter den Fragennamen",
+    "Eine Frage liest nicht die Antwort auf eine andere",
+    "choice erlaubt bis zu 255 Optionen, score zwei bis zehn Stufen",
+    "Elastic und Jina haben getrennte Eingabeformen"
+  ],
+  "hero": {
+    "alt": "Drei geometrische Formen an einer magentafarbenen Schiene",
+    "caption": "Symbolbild: Drei geometrische Formen an einer magentafarbenen Schiene. Keine Modellaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer mit Jina Decision v1 mehrere Fragen zu demselben Dokument stellt, sollte diese mit eindeutigen Namen speichern. Die Modellkarte beschreibt getrennte Verarbeitung je Frage. Der Zustand ist zwar derselbe, aber die vorherige Antwort wird nicht zur Grundlage der nächsten Frage. Wenn eine zweite Entscheidung zwingend das Ergebnis der ersten braucht, muss der Anwendungscode diese Abhängigkeit außerhalb eines gemeinsamen Satzes von Fragen abbilden. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die drei Fragetypen bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt für choice eine bis 255 vorgegebene Optionen. Die Ausgabe enthält eine gewählte Option und die Verteilung der Wahrscheinlichkeiten. Für noul meldet die dokumentierte Rückgabe die Wahrscheinlichkeit von wahr. Das Feld ist kein Schalter. Score nutzt zwei bis zehn geordnete Stufen und liefert einen erwarteten Stufenindex mit Legende. Dieser Wert kann zwischen zwei Stufen liegen. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel ohne Modellaufruf: Ein Kundendienst kann fragen, an welche zuständige Gruppe ein Anliegen geht und wie dringlich es ist. Die Gruppe ist eine Auswahl aus Namen; die Dringlichkeit hat eine Reihenfolge. Es wäre irreführend, beides einfach als denselben Zahlenwert in einer Tabelle zu speichern. Die beiden Felder sollten zusammen mit Typ, Fragennamen und gegebenenfalls Legende dargestellt werden. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Jina und Elastic nicht als dasselbe Format behandeln"
+    },
+    {
+      "t": "p",
+      "x": "In Jinas Beschreibung werden der Zustand und die Fragen als state und questions übergeben. Elastics Dokumentation nennt input für Text und task_settings.questions für die Fragen. Jina beschreibt dort zudem die Bezeichnung predicate für die Ja-Nein-Frage. Eine Anwendung, die zwischen beiden Anbietern wechseln soll, muss deshalb nicht nur die Modellkennung ändern. Sie braucht eine Zuordnung der Eingabe- und Rückgabefelder des jeweiligen Dienstes. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Innerhalb der beschriebenen lokalen Modellkarte ist die Wahrscheinlichkeit immer auf die angebotenen Antworten bezogen. Dieselbe Zahl kann bei geänderten Antwortmöglichkeiten etwas anderes ausdrücken. Für eine spätere Auswertung hilft es daher, sowohl das Ergebnis als auch die verwendete Frageversion zu dokumentieren. So bleibt nachvollziehbar, welche Antwortmöglichkeiten zum Zeitpunkt der Bewertung vorhanden waren. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Gerade bei einer Skala sollte die Ansicht die Reihenfolge der Stufen erhalten, auch wenn sie den Zahlenwert für die Anzeige auf wenige Nachkommastellen rundet. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Wer mehrere unabhängige Fragen in einer Anfrage zusammenfasst, sollte die Ergebnisse über Namen statt über die Reihenfolge in einer Ansicht zuordnen. Das ist eine Anwendungsempfehlung aus dem dokumentierten Rückgabeformat, kein eigener Diensttest. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "jina-decision-v1: A General Decision Model That Leads on Security - Jina AI",
+      "publisher": "Jina AI",
+      "url": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "jinaai/jina-decision-v1 · Hugging Face",
+      "publisher": "Jina AI (Hugging Face)",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "jina-decision-v1 - Jina AI",
+      "publisher": "Jina AI",
+      "url": "https://jina.ai/models/jina-decision-v1/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Elastic Inference Service | Elastic Docs",
+      "publisher": "Elastic",
+      "url": "https://www.elastic.co/docs/explore-analyze/elastic-inference/eis",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann eine Frage das Ergebnis einer anderen Frage lesen?",
+      "a": "Nicht in der beschriebenen getrennten Verarbeitung innerhalb derselben Anfrage. Solche Abhängigkeiten muss die Anwendung selbst abbilden."
+    },
+    {
+      "q": "Sind Jina- und Elastic-Anfragen identisch?",
+      "a": "Nein. Die dokumentierten Felder heißen unter anderem state bei Jina und input bei Elastic."
+    }
+  ],
+  "related": [
+    "jina-ai",
+    "jina-embeddings-v3",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell",
+    "jina-decision-v1-entscheidung-modell-start",
+    "internlm-sage-decision-1-5-modellfamilie-start"
+  ],
+  "internal_link_proposals": [
+    "jina-ai",
+    "jina-embeddings-v3",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "jina-ai",
+    "jina-embeddings-v3"
+  ]
+}
