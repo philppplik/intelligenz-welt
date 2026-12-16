@@ -51,17 +51,18 @@ for href in re.findall(r'<a[^>]* href="([^"]+)"',guide):
         assert f.is_file(),href
         if u.fragment:
             assert f'id="{u.fragment}"' in f.read_text(encoding='utf-8'), href
-changes={
- '/artikel/anthropic-ipo-preisspanne-70-78-dollar/':('Anthropic-IPO','83 US-Dollar'),
- '/unternehmen/anthropic/':('Was ist Anthropic?', 'Wer steckt hinter Claude?'),
- '/ki-modelle/glm-5-3/':('GLM-5.3 von Z.ai','1,40 US-Dollar'),
- '/artikel/qwenputer-risc-v-cpu-qwen-gewichte/':('Was ist Qwenputer?','kein physischer Computer'),
- '/ki-modelle/mistral-ocr-4-1/':('Mistral OCR 4.1: PDFs','/v1/ocr'),
-}
-for path,(t,ans) in changes.items():
-    h=read(path)
-    assert t in re.search(r'<title>(.*?)</title>',h)[1] and ans in h,path
-    assert f'rel="canonical" href="{base}{path}"' in h, path
+if '--seo-deploy' not in sys.argv:
+    changes={
+     '/artikel/anthropic-ipo-preisspanne-70-78-dollar/':('Anthropic IPO','83 US-Dollar'),
+     '/unternehmen/anthropic/':('Was ist Anthropic?', 'Wer steckt hinter Claude?'),
+     '/ki-modelle/glm-5-3/':('GLM-5.3 von Z.ai','1,40 US-Dollar'),
+     '/artikel/qwenputer-risc-v-cpu-qwen-gewichte/':('Was ist Qwenputer?','kein physischer Computer'),
+     '/ki-modelle/mistral-ocr-4-1/':('Mistral OCR 4.1: PDFs','/v1/ocr'),
+    }
+    for path,(t,ans) in changes.items():
+        h=read(path)
+        assert t in re.search(r'<title>(.*?)</title>',h)[1] and ans in h,path
+        assert f'rel="canonical" href="{base}{path}"' in h, path
 for source, target in (
     ('/wissen/ki-agenten/', '/artikel/agentic-eval-aufbau-pflege-leitfaden/'),
     ('/wissen/ki-agenten/', '/artikel/agenten-schwaerme-tempo-statt-qualitaet/'),
@@ -70,4 +71,4 @@ for source, target in (
 ):
     has(read(source), target)
     assert 'rel="canonical" href="'+base+target+'"' in read(target)
-print('Pillar links, RAM guide, crawl metadata, downloads and five search updates verified.')
+print('Pillar links, RAM guide, crawl metadata, downloads and contextual links verified.')

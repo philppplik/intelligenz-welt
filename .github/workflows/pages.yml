@@ -37,6 +37,8 @@ jobs:
           python3 data.py
           python3 build.py
           touch ../data/.keep
+      - name: Verify generated SEO routes
+        run: python3 tools/iw_lab/test_reach_output.py site/out --seo-deploy
       - name: Render fresh Vivliostyle editions
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
