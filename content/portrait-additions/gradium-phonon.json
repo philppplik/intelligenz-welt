@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "companies": [
+    {
+      "slug": "gradium",
+      "name": "Gradium",
+      "initials": "Gr",
+      "summary": "Anbieter der Phonon-Familie für Sprachsynthese auf dem Gerät; stellt kleine lokale Modelle und eine getrennte Laufzeit bereit.",
+      "detail": "Gradium veröffentlicht On-Device-Text-zu-Sprache-Modelle der Phonon-Reihe und dokumentiert deren Betrieb auf Kommandozeile, in Python, im Browser und auf mobilen Plattformen.",
+      "limits": "Herstellerangaben zu Qualität und Geschwindigkeit stammen aus eigenen Veröffentlichungen; unabhängige Messungen lagen zum Prüfzeitpunkt nicht vor.",
+      "sources": [
+        "gradium-phonon-1",
+        "gradium-phonon-2"
+      ],
+      "facts": [
+        {
+          "label": "Bekannt für",
+          "value": "Phonon-On-Device-Sprachsynthese",
+          "source": "gradium-phonon-1"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "slug": "gradium-phonon",
+      "name": "Gradium Phonon (Dezember-Checkpoints)",
+      "company": "gradium",
+      "initials": "Ph",
+      "published": "2026-12-16",
+      "checked": "2026-12-16",
+      "seo_title": "Gradium Phonon: Die kleinen Dezember-Modelle",
+      "summary": "Das Porträt erklärt Gradiums englische Phonon-Modelle 4.5M, 6.8M und 13M: Architektur, Stimmen, Offline-Betrieb, Herstellerbenchmarks und Nutzungsrechte.",
+      "detail": "Gradium Phonon 4.5M, 6.8M und 13M sind drei kleine englische Text-zu-Sprache-Modelle für den Betrieb auf dem Gerät. Sie erschienen im Dezember 2026 nach der ursprünglichen Phonon-Veröffentlichung im Oktober. Sie teilen sich einen verkleinerten Audiodecoder, unterscheiden sich aber bei Stimme und Größe. Für ihre veröffentlichten Gewichte gilt CC BY-NC 4.0.",
+      "access": "Erster Download der Dezember-Gewichte über den Hub mit Zugangsschranke; nach der Einrichtung läuft die Synthese lokal ohne Netz. Gehostete API ist ein separates Angebot.",
+      "license": "Dezember-Gewichte: CC BY-NC 4.0; Laufzeit und das ältere 31M-Modell stehen unter eigenen Bedingungen (31M: Apache 2.0). Kommerzielle Nutzung gesondert klären.",
+      "limits": "Nur englische Stimmen in den drei neuen Checkpoints. Hersteller-Hörvergleich, Wortfehlerrate und Gerätewerte gelten unter den genannten Bedingungen; keine eigene Messung.",
+      "sources": [
+        "gradium-phonon-1",
+        "gradium-phonon-2",
+        "gradium-phonon-3",
+        "gradium-phonon-4",
+        "gradium-phonon-5",
+        "gradium-phonon-6",
+        "gradium-phonon-7",
+        "gradium-phonon-8",
+        "gradium-phonon-9",
+        "gradium-phonon-10"
+      ],
+      "facts": [
+        {
+          "label": "Neue Checkpoints",
+          "value": "4.5M, 6.8M und 13M, jeweils englisch",
+          "source": "gradium-phonon-1"
+        },
+        {
+          "label": "Paketgrößen (Q8 inkl. Codec)",
+          "value": "11,5 MB / 14,6 MB / 22,1 MB",
+          "source": "gradium-phonon-2"
+        },
+        {
+          "label": "Stimmen",
+          "value": "4.5M: neun eingebaute Stimmen; 6.8M/13M: Katalog- oder eigene exportierte Stimmen",
+          "source": "gradium-phonon-3"
+        }
+      ],
+      "rich_model": {
+        "name": "Gradium Phonon (Dezember-Checkpoints)",
+        "headline": "Gradium Phonon: Die kleinen Dezember-Modelle",
+        "answer": "Gradium Phonon 4.5M, 6.8M und 13M sind drei kleine englische Text-zu-Sprache-Modelle für den Betrieb auf dem Gerät. Sie erschienen im Dezember 2026 nach der ursprünglichen Phonon-Veröffentlichung im Oktober. Sie teilen sich einen verkleinerten Audiodecoder, unterscheiden sich aber bei Stimme und Größe. Für ihre veröffentlichten Gewichte gilt CC BY-NC 4.0.",
+        "sections": [
+          [
+            "Was Gradium veröffentlicht hat",
+            "Gradium führte Phonon am 20. Oktober 2026 als Familie für Sprachsynthese auf dem Gerät ein. Am 15. Dezember kamen laut Release Notes drei kleinere englische Varianten hinzu: 4.5M, 6.8M und 13M. Sie sind das Thema dieses Porträts. Es handelt sich weder um den ursprünglichen Start noch um die gesonderte Dezember-Erweiterung der 40m-Sprachvarianten. Gerade für ein deutschsprachiges Produkt ist diese Unterscheidung wichtig: Die drei kleinen Modelle sind laut Gradium für Englisch vorgesehen.  (Quelle 1, Quelle 2, Quelle 3)"
+          ],
+          [
+            "Wie Phonon aus Text Sprache macht",
+            "Die Modelle lesen geschriebenen Text und geben künstlich erzeugte Sprache aus. Laut Gradiums Beschreibung verarbeitet ein kausaler Transformer den mit SentencePiece aufbereiteten Text und erzeugt Audiodaten in einer latenten Darstellung. Ein von Gradium beschriebener Decoder auf Basis von Mimi macht daraus das hörbare Signal. Die ursprüngliche Texteingabe, die Modellrechnung und das Abspielen des Signals bleiben im lokalen Betrieb unterschiedliche Schritte.  (Quelle 1, Quelle 4, Quelle 8)\n\nMit den kleineren Checkpoints verkleinert Gradium sowohl das Hauptnetz als auch den Decoder. Als Änderungen nennt der Hersteller weniger und schmalere Schichten und eine Übertragung von einem größeren Phonon-Modell. Der Decoder sinkt laut Beitrag von 10,3 auf 2,7 Millionen Parameter. Die Zahl im jeweiligen Namen bezieht sich auf das Hauptnetz allein. Sie entspricht weder der vollständigen Parameterzahl noch der Dateigröße einer Variante.  (Quelle 1, Quelle 5)"
+          ],
+          [
+            "Drei Größen, zwei Wege zur Stimme",
+            "Für die Q8-Dateien einschließlich Codec nennt Gradium 11,5 MB bei 4.5M, 14,6 MB bei 6.8M und 22,1 MB bei 13M. Für die Dateien in voller Präzision führt der Hersteller 21,9, 26,2 und 39,3 MB auf. Diese Werte beschreiben veröffentlichte Pakete. Wie viel Arbeitsspeicher beim Sprechen benötigt wird, hängt dagegen auch von Laufzeit, Plattform und App ab.  (Quelle 1, Quelle 5, Quelle 7, Quelle 9, Quelle 10)\n\nPhonon 4.5M enthält neun eingebaute englische Stimmen und nimmt laut Anleitung keine separate Stimmdatei an. Die 6.8M- und 13M-Varianten können mit geeigneten englischen On-Device-Katalogstimmen oder für Phonon exportierten eigenen Stimmen arbeiten. Die Wahl des Modells entscheidet deshalb nicht allein über die Paketgröße: Sie legt auch fest, ob ein vom Modell unabhängiges Stimmprofil überhaupt infrage kommt.  (Quelle 1, Quelle 2, Quelle 4, Quelle 7, Quelle 9, Quelle 10)\n\nWer beispielsweise kurze Gerätehinweise mit einer der eingebauten Stimmen vorlesen lässt, hat eine andere Anforderung als jemand, der in mehreren Produkten dasselbe eigene Stimmprofil braucht. Die technische Unterstützung einer Stimme ist dabei nicht dasselbe wie die Erlaubnis, sie zu erstellen oder zu verwenden. Bei Material, das auf eine identifizierbare Person zurückgeht, bleiben die nötigen Rechte und ihre Einwilligung eigene Fragen.  (Quelle 1, Quelle 4)"
+          ],
+          [
+            "Lokal sprechen, vorher herunterladen",
+            "Die lokalen Modelle sind von Gradiums gehosteter API getrennt. Nach der Einrichtung kann die Sprachsynthese laut Anbieter ohne Netzverbindung auskommen. Der erste Download der Dezember-Gewichte ist davon zu unterscheiden: Gradium weist auf eine Zugangsschranke im Hugging-Face-Hub hin. Die Standardkonfiguration des dokumentierten Kommandozeilenwerkzeugs lädt zunächst Phonon 31m. Wer eine der kleineren Varianten einsetzen will, muss den dafür vorgesehenen Modellnamen wählen.  (Quelle 2, Quelle 4, Quelle 8)\n\nDie Laufzeit bietet laut Dokumentation unterschiedliche Wege für Kommandozeile, Python, Browser und mobile Plattformen. Der Release der Laufzeit führt für die neuen Checkpoints auch Ausführung auf CPU, über Browser-GPU und bestimmte Beschleuniger auf. Daraus folgt keine Freigabe für jede Hardwaregeneration oder App-Version. Für eine konkrete Integration gehört die Frage nach der passenden Laufzeitversion zum selben Plan wie die Wahl der Modellvariante.  (Quelle 4, Quelle 6, Quelle 8)"
+          ],
+          [
+            "Was Gradium zur Qualität gemessen hat",
+            "Gradium berichtet im Dezember über einen blinden Paarvergleich mit 2.851 Paarurteilen zu 20 englischen Sätzen. In der direkten Begegnung zwischen 13M und dem älteren 31M wurde laut Beitrag 13M in 89 von 152 Vergleichen bevorzugt. Das ist ein Ergebnis aus einer beschriebenen Hörstudie, kein allgemeines Urteil darüber, welche Variante für alle Texte oder Stimmen natürlicher klingt.  (Quelle 1, Quelle 5)\n\nIm separat ausgewiesenen Test mit 500 schwierigen Sätzen meldet Gradium 1,83 Prozent Wortfehlerrate bei 13M und 2,08 Prozent beim älteren 31M. Der Beitrag bezeichnet die Wortfehlerrate als LLM-bewertet und nennt für die getesteten Modelle ihre Standardstimmen. Schwierige Namen, Zahlen und Daten im Satzkorpus sind nicht dasselbe wie die Textmischung einer bestimmten App. Die veröffentlichten Ergebnisse haben wir nicht durch eigene Hör- oder Leistungstests wiederholt.  (Quelle 1)\n\nDie Hardwaretabelle des Anbieters gibt für ein Gerät sowohl die Geschwindigkeit gegenüber Echtzeit als auch die Zeit bis zum ersten hörbaren Abschnitt an. Die erste Zahl betrifft die erzeugte Menge über die Zeit, die zweite den Beginn der Ausgabe. Für eine Anwendung, in der Sprachhinweise sofort anfangen sollen, sind das verschiedene Fragen. Die Tabelle gibt Ergebnisse für benannte Kombinationen aus Hardware und Laufzeit wieder, keine Zusage für ein anderes System.  (Quelle 1, Quelle 8)\n\nEin konkretes Beispiel aus Gradiums Tabelle ist der Raspberry Pi 5 mit einem CPU-Kern: Für 4.5M nennt der Anbieter das 9,6-Fache der Echtzeit und 12 Millisekunden bis zum ersten Audio, für 13M das 8,5-Fache und 24 Millisekunden. Die Werte bezeichnen diese Messung des Anbieters. Sie schließen keine Verzögerungen eines vollständigen Sprachassistenten mit Erkennung, Anwendungslogik und Tonwiedergabe ein, die an derselben Stelle nicht gemessen wurden. Auch der technische Audiorahmen des Modells von 80 Millisekunden ist nicht die Zeit bis zum ersten Ton.  (Quelle 1, Quelle 8)"
+          ],
+          [
+            "Welche Bedingungen für die Gewichte gelten",
+            "Gradiums Release Notes führen die drei Dezember-Gewichte unter CC BY-NC 4.0. Die Karten grenzen die Modellmaterialien von der Laufzeit ab. Für ein kommerzielles Produkt verweist Gradium auf eine gesonderte Klärung. Ein Vergleich mit dem älteren englischen 31m ist hier wichtig: Für diesen früheren Checkpoint führt der Hersteller Apache 2.0 auf. Der gemeinsame Produktname überträgt diese Lizenz nicht auf 4.5M, 6.8M oder 13M.  (Quelle 2, Quelle 3, Quelle 6, Quelle 7, Quelle 9, Quelle 10)\n\nFür die praktische Auswahl ergeben sich damit getrennte Punkte: Sprache und benötigte Stimme, passende Ausführungsumgebung, belegte Paketgröße und Nutzungsrecht. Das kleinste Paket kann für eine gewünschte eigene Stimme ungeeignet sein. Ein anderes Paket mag technisch passen, aber eine zusätzliche Lizenz voraussetzen. Erst die Kombination aus diesen Bedingungen macht aus dem Modell einen brauchbaren Bestandteil der Anwendung.  (Quelle 2, Quelle 4, Quelle 5, Quelle 8)"
+          ]
+        ],
+        "faq": [
+          [
+            "Welche neuen Phonon-Modelle erschienen im Dezember?",
+            "Am 15. Dezember kamen 4.5M, 6.8M und 13M für englische Sprachsynthese auf dem Gerät hinzu."
+          ],
+          [
+            "Ist 4.5M auch für eine eigene Stimme geeignet?",
+            "Nein. Das kleinste Modell verwendet seine neun eingebauten englischen Stimmen und nimmt keine externe Stimmdatei an."
+          ],
+          [
+            "Muss jede Sprachsynthese online stattfinden?",
+            "Nein. Nach Bereitstellung der benötigten Dateien kann Phonon lokal sprechen. Download und Einrichtung sind davon getrennt."
+          ],
+          [
+            "Welche Lizenz gilt für die Dezember-Gewichte?",
+            "CC BY-NC 4.0. Die Laufzeit und der ältere englische Phonon-31m-Checkpoint sind separat lizenziert."
+          ]
+        ],
+        "checked": "2026-12-16",
+        "technical": "Kausaler Transformer über SentencePiece-Text mit latenter Audiodarstellung; Mimi-basierter Decoder, gegenüber dem Oktober-Modell verkleinert.",
+        "practical": "Für Sprachausgabe auf dem Gerät ohne Netz nach der Einrichtung. Modellwahl nach Stimme, Paketgröße, Ausführungsumgebung und Nutzungsrecht treffen.",
+        "url": "https://docs.gradium.ai/guides/release-notes/2026-12"
+      }
+    }
+  ],
+  "sources": {
+    "gradium-phonon-1": {
+      "title": "Phonon just got 5x smaller: three new open-source models",
+      "url": "https://gradium.ai/blog/phonon-gets-smaller-dec-2026",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-2": {
+      "title": "December 2026 - Gradium API",
+      "url": "https://docs.gradium.ai/guides/release-notes/2026-12",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-3": {
+      "title": "Open-Sourcing Phonon: Frontier On-Device TTS Models",
+      "url": "https://gradium.ai/blog/release-phonon-open-weight",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-4": {
+      "title": "Phonon - Gradium API",
+      "url": "https://docs.gradium.ai/guides/phonon",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-5": {
+      "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+      "url": "https://huggingface.co/blog/phonon-small",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-6": {
+      "title": "Releases · gradium-ai/xn-ptts · GitHub",
+      "url": "https://github.com/gradium-ai/xn-ptts/releases",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-7": {
+      "title": "gradium/phonon-4.5m-en-9voices · Hugging Face",
+      "url": "https://huggingface.co/gradium/phonon-4.5m-en-9voices",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-8": {
+      "title": "On-device overview - Gradium API",
+      "url": "https://docs.gradium.ai/guides/on-device-overview",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-9": {
+      "title": "gradium/phonon-6.8m-en · Hugging Face",
+      "url": "https://huggingface.co/gradium/phonon-6.8m-en",
+      "accessed": "2026-12-16"
+    },
+    "gradium-phonon-10": {
+      "title": "gradium/phonon-13.3m-en · Hugging Face",
+      "url": "https://huggingface.co/gradium/phonon-13m-en",
+      "accessed": "2026-12-16"
+    }
+  }
+}
