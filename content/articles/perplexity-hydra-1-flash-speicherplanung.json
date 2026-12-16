@@ -1,0 +1,111 @@
+{
+  "slug": "perplexity-hydra-1-flash-speicherplanung",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Hydra 1 Flash: 328 GB sind keine VRAM-Angabe",
+  "meta": "Die 62 Gewichtsdateien für Hydra 1 Flash ergeben rund 328 GB. Warum das eine Downloadgröße und keine belastbare Angabe zum GPU-Speicher im Betrieb ist.",
+  "dek": "Die 62 Gewichtsdateien für Hydra 1 Flash ergeben rund 328 GB. Warum das eine Downloadgröße und keine belastbare Angabe zum GPU-Speicher im Betrieb ist.",
+  "short_answer": "Die 62 Safetensors-Dateien von Hydra 1 Flash belegen laut Verzeichnisdaten zusammen rund 328,34 GB auf dem Datenträger. Das ist die Summe der Gewichtsdateien, keine Zusage für den VRAM-Bedarf. Je nach Laufzeit sind außerdem Speicher für den Kontext, Zwischenwerte und gleichzeitige Anfragen sowie passende Unterstützung für den Checkpoint zu berücksichtigen.",
+  "published": "2026-12-16T18:14:38+01:00",
+  "modified": "2026-12-16T18:14:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Perplexity",
+    "Hydra 1 Flash",
+    "Webrecherche"
+  ],
+  "key_takeaways": [
+    "62 Dateien ergeben rund 328,34 GB",
+    "Dateisumme ist keine VRAM-Messung",
+    "Acht aktive Experten pro Token",
+    "Keine feste GPU-Konfiguration abgeleitet"
+  ],
+  "hero": {
+    "alt": "Stilisierte Reihen von Servermodulen",
+    "caption": "Symbolbild: Stilisierte Reihen von Servermodulen. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was sich aus den Dateien ablesen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Die 62 Safetensors-Teile von Hydra 1 Flash summieren sich im Verzeichnis des öffentlichen Checkpoints auf 328.337.455.904 Byte. Das entspricht rund 328,34 GB im Dezimalsystem oder 305,79 GiB im Binärsystem. Diese Rechnung erfasst ausschließlich die Gewichtsdateien, nicht den gesamten Repository-Inhalt. Sie beruht auf gelisteten Dateigrößen, nicht auf einem eigenen Download oder Test. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Planung eines Downloads kann diese Zahl als Untergrenze für den reinen Gewichtsbestand dienen. Ob die Abrufsoftware zusätzlich Dateien zwischenspeichert oder ob bei einem Versionswechsel vorübergehend zwei Stände vorgehalten werden, hängt von der jeweiligen Installation ab. Wer Speicherplatz zuteilt, sollte die Modellablage deshalb nicht einfach mit dem gerundeten Downloadwert gleichsetzen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Weshalb acht aktive Experten kein kleineres Dateipaket ergeben"
+    },
+    {
+      "t": "p",
+      "x": "Perplexity nennt 321 Milliarden Parameter und acht von 288 Experten pro Token. Die Experten werden je Eingabe ausgewählt. Ein bestimmtes Token verwendet nur einen Teil der Experten, das nächste kann andere Teile brauchen. Aus acht aktiven Experten lässt sich daher kein Bruchteil der Dateigröße als fester Bedarf ableiten. FP8-GPTQ benennt das veröffentlichte Gewichtsformat, nicht die Größe sämtlicher Speicherbereiche zur Laufzeit. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Planungsfragen sind etwa: Wie werden die Gewichte auf Geräte verteilt? Was hält die Laufzeit für einen längeren Kontext zusätzlich im Speicher? Wie viele Anfragen sollen gleichzeitig bearbeitet werden? Gewichte und temporäre Arbeitsspeicher sind unterschiedliche Posten. Die Modellkarte nennt vLLM und SGLang als Beispiele kompatibler Inferenz-Engines, ohne aus der Dateisumme einen festen GPU-Bedarf für jedes Szenario abzuleiten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Vor der Beschaffung zählt der Zielbetrieb"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann zuerst den gewünschten Einsatz beschreiben: eigene Hardware oder ein externer Betreiber, kurze Einzelanfragen oder mehrere längere Sitzungen. Danach lohnt sich die Prüfung der genauen Engine-Version, der Unterstützung für den veröffentlichten Checkpoint und der Last, für die das System ausgelegt werden soll. Für eine Einkaufsentscheidung wäre ein nachvollziehbarer Test unter dieser Last aussagekräftiger als die Zahl auf der Modellkarte. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch das Wort Flash trägt keine konkrete Laufzeitangabe. Die Karte beschreibt die Modellarchitektur und eine Möglichkeit zum eigenen Betrieb. Die Redaktion hat keine GPU-Konfiguration betrieben, keine Durchsatzmessung durchgeführt und leitet aus den Gewichtsdateien keine Kaufempfehlung ab. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Fehler beim Laden und ein Abbruch erst unter Last sind zwei verschiedene Befunde. Deshalb lohnt es sich, sie getrennt zu dokumentieren, bevor man über mehr Speicher entscheidet."
+    }
+  ],
+  "sources": [
+    {
+      "title": "perplexity-ai/hydra-1-flash · Hugging Face",
+      "publisher": "Perplexity (Hugging Face)",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "main?recursive=false&expand=false",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/perplexity-ai/hydra-1-flash/tree/main?recursive=false&expand=false",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie groß sind die Gewichte?",
+      "a": "Die gelisteten Safetensors-Dateien ergeben zusammen rund 328,34 GB."
+    },
+    {
+      "q": "Sind 328 GB GPU-Speicher genug?",
+      "a": "Die Dateisumme ist kein Nachweis dafür. Die Laufzeit und die beabsichtigte Last bestimmen den zusätzlichen Speicherbedarf."
+    }
+  ],
+  "related": [
+    "aravind-srinivas-perplexity-ceo-ki-suche-portraet",
+    "news-ueberblick-morgen-2026-11-07",
+    "jina-decision-v1-entscheidung-modell-start"
+  ],
+  "internal_link_proposals": [
+    "perplexity",
+    "comet",
+    "news-ueberblick-morgen-2026-11-07"
+  ],
+  "backlink_proposals": [
+    "aravind-srinivas-perplexity-ceo-ki-suche-portraet",
+    "news-ueberblick-morgen-2026-11-07"
+  ]
+}
