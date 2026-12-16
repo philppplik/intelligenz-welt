@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "companies": [],
+  "models": [
+    {
+      "slug": "jina-decision-v1",
+      "name": "Jina Decision v1",
+      "company": "jina-ai",
+      "initials": "JD",
+      "published": "2026-12-16",
+      "checked": "2026-12-16",
+      "seo_title": "Jina Decision v1: Das Entscheidungsmodell im Porträt",
+      "summary": "Jina Decision v1 bewertet vorgegebene Antworten zu Text oder JSON. Das Porträt erklärt Architektur, Modellkontext, API-Zugang und Lizenz der Gewichte.",
+      "detail": "Jina hat jina-decision-v1 am 15. Dezember 2026 vorgestellt. Das Modell gehört zu einer Kategorie, die sich auf Entscheidungen innerhalb klar vorgegebener Optionen konzentriert. Es ist weder ein allgemeines Chatmodell noch mit Jinas Embedding- und Reranking-Modellen gleichzusetzen. Auch ähnlich klingende Entscheidungsmodelle anderer Anbieter verwenden eigene Eingaben, Gewichte und Schnittstellen. Für die Einordnung zählt deshalb die exakte Kennung. [1][2][4]",
+      "access": "Gehostet über Jinas Decisions API (0,02 US-Dollar je Million Eingabetoken) und als vorkonfigurierter Endpunkt im Elastic Inference Service (0,03 US-Dollar je Million Eingabetoken), Ausgabe laut Anbieter kostenlos. Gewichte als BF16, NVFP4 und MXFP8 öffentlich und nicht zugangsbeschränkt im Hub.",
+      "license": "Jina-Gewichte unter CC BY-NC 4.0; kommerzielle Nutzung gesondert klären. Die Gemma-4-Basis steht separat unter Apache 2.0.",
+      "limits": "Nur Text oder JSON als Eingabe, keine Bilder. Indexwerte (69,81 im Decision Index 0.3) und Benchmarkzählung (37 im Blog, 43 in der Modellkarte bei je 140.620 Anfragen) sind Herstellerangaben; 32K Serving- und 256K Modellkontext sind getrennte Angaben. Das Release ist laut Anbieter experimentell, ohne Support-Zusage.",
+      "sources": [
+        "jina-decision-v1-1",
+        "jina-decision-v1-2",
+        "jina-decision-v1-3",
+        "jina-decision-v1-4",
+        "jina-decision-v1-5",
+        "jina-decision-v1-6",
+        "jina-decision-v1-7"
+      ],
+      "facts": [
+        {
+          "label": "Veröffentlicht",
+          "value": "15. Dezember 2026",
+          "source": "jina-decision-v1-1"
+        },
+        {
+          "label": "Parameter",
+          "value": "25,2 Mrd. gesamt, 3,8 Mrd. aktiv je Token (MoE)",
+          "source": "jina-decision-v1-2"
+        },
+        {
+          "label": "Kontext",
+          "value": "256K Modellfenster; 32K Serving-Eingabe",
+          "source": "jina-decision-v1-2"
+        },
+        {
+          "label": "Decision Index 0.3 (Anbieterwert)",
+          "value": "69,81 Punkte",
+          "source": "jina-decision-v1-1"
+        },
+        {
+          "label": "Preis Eingabe (Anbieter)",
+          "value": "0,02 $/1M Token (Jina API), 0,03 $/1M (EIS)",
+          "source": "jina-decision-v1-4"
+        },
+        {
+          "label": "Lizenz",
+          "value": "CC BY-NC 4.0 (Gewichte)",
+          "source": "jina-decision-v1-2"
+        }
+      ],
+      "rich_model": {
+        "name": "Jina Decision v1",
+        "headline": "Jina Decision v1: Das Entscheidungsmodell im Porträt",
+        "answer": "Jina Decision v1 ist ein textbasiertes Entscheidungsmodell auf Basis von Gemma 4 26B-A4B. Jina nennt 25,2 Milliarden Gesamtparameter und 3,8 Milliarden aktive Parameter pro Token. Das Modell bewertet vorgegebene Optionen statt frei zu schreiben. Jina dokumentiert eine eigene API; öffentlich erhältliche Gewichte stehen unter der separaten Lizenz CC BY-NC 4.0.",
+        "sections": [
+          [
+            "Was ein Entscheidungsmodell zurückgibt",
+            "Eine Anfrage enthält einen Zustand, zum Beispiel den Text einer Nachricht oder dafür ausgewählte Angaben als JSON, und benannte Fragen zu diesem Zustand. Die Anwendung gibt die zur Auswahl stehenden Antworten vor. Eine mögliche Aufgabe ist, interne Anfragen nach Themen zu ordnen. Das Modell erzeugt aus einer solchen Anfrage keinen Antwortbrief. Es bewertet die Antwortoptionen und gibt strukturierte Ergebnisse zurück. [1][2][4] Jina beschreibt drei Typen. Bei choice sind eine bis 255 Optionen möglich. Für eine Ja-Nein-Frage gibt noul die Wahrscheinlichkeit für wahr an. Score verwendet zwei bis zehn geordnete Stufen und liefert einen erwarteten Index. Die erwartete Zahl kann zwischen zwei Stufen liegen. Im Ergebnis bleiben die Fragen getrennt benannt, sodass eine Anwendung etwa den ausgewählten Themenbereich und eine Dringlichkeitsstufe unabhängig voneinander lesen kann. [2][4] Die Modellkarte betont, dass jede Frage einzeln aus dem gemeinsamen Zustand vorbereitet und bewertet wird. Der Satz der angebotenen Antworten bestimmt die Verteilung. Nimmt die Anwendung eine Option weg oder fügt eine hinzu, ändert sich damit die Grundlage, auf die sich die Zahlen beziehen. Das ist ein Unterschied zu der Einschätzung, ob eine Aufgabe unabhängig von ihren Vorgaben gelöst wurde. [2][4]"
+          ],
+          [
+            "Architektur: viele Gewichte, weniger aktive Parameter",
+            "Die Basis ist Gemma 4 26B-A4B. Jina nennt für den daraus trainierten Checkpoint 25,2 Milliarden Parameter insgesamt und 3,8 Milliarden aktive Parameter pro Token. Bei einem solchen Modell wird pro Token nur ein Teil der Experten aktiviert. Die Anwendung muss trotzdem ein Modell betreiben, dessen Checkpoint die gesamten Gewichte enthält. Die kleinere aktive Zahl ist daher kein Speichermaß für eine Installation. [2][4][5] Im technischen Bericht beschreibt Jina spezielle Antwortmarkierungen, die möglichen Optionen oder Stufen zugeordnet sind. Das Modell bewertet die Markierungen an der vorgesehenen Stelle im Prompt und verteilt Wahrscheinlichkeiten über die angebotenen Optionen. Die veröffentlichte Modellkarte und der Bericht unterscheiden dies von der gewöhnlichen Generierung einer frei geschriebenen Folge von Wörtern. Ein Standard-Chat-Aufruf ist daher nicht automatisch eine gleichwertige Einbindung. [2][4][5] Die Produktseite nennt 30 Schichten und 128 weitergeleitete Experten, von denen die Auswahl pro Token acht berücksichtigt. Für die drei Fragetypen beschreibt sie insgesamt 267 Antwortmarkierungen: 255 Kandidaten für Auswahlen, zehn Stufen und zwei für Ja oder Nein. Die Zahl der Markierungen ist keine Empfehlung für die Länge einer Optionsliste. Relevant ist, was die Anwendung dem Modell für die einzelne Entscheidung tatsächlich anbietet. [4][5]"
+          ],
+          [
+            "Warum 32K und 256K nicht dasselbe sind",
+            "Die Produktseite nennt eine Eingabelänge von 32K Token und Jinas Startbeitrag einen Serving-Kontext in derselben Größe. Die Hugging-Face-Modellkarte nennt dagegen einen Kontext von 256K und bezieht ihn auf das beibehaltene Modellfenster. Die größere Zahl bestätigt keine gleich große Eingabe in einer gehosteten API. Die kleinere Zahl wiederum widerlegt nicht die Angabe zum Modellfenster. Für einen Arbeitsablauf mit langen Texten zählt das Limit des konkret gewählten Servers oder Dienstes. [1][2][4] Auch das Format ist begrenzt. Die geöffnete Dokumentation beschreibt Text oder serialisierte JSON-Daten. Elastic nennt Text als Eingabe und schließt Bilder für diesen Endpunkt aus. Wer eine Datei, ein Bild oder ein Formular auswerten will, braucht gegebenenfalls einen getrennten Schritt, um die relevante Textinformation zu gewinnen. Die Fähigkeiten anderer Jina-Modelle belegen keine Eingabeart für Decision v1. [1][2][4][7]"
+          ],
+          [
+            "Herstellerwerte einordnen",
+            "Jina veröffentlicht für den öffentlichen Decision Index 0.3 einen Wert von 69,81. Der Startbeitrag spricht bei 140.620 bewerteten Fällen von 37 Benchmarks; die Modellkarte nennt bei derselben Zahl 43 Benchmarks. Ohne Klärung der Zählweise sind diese Angaben nicht zusammenzuführen. Sie zeigen auch nicht, dass ein anderes Modell mit einer ähnlich bezeichneten Indexfassung unter identischen Bedingungen gemessen wurde. Einen eigenen Vergleich haben wir nicht durchgeführt. [1][2][4] Der Anbieter beschreibt das Modell auch als für Sicherheitsentscheidungen geeignet. Eine veröffentlichte Bewertung oder ein vom Modell gemeldeter Konfidenzwert reicht nicht als Nachweis, dass ein konkreter Vorgang zuverlässig geprüft wird. Eine Anwendung sollte eine folgenreiche Entscheidung nicht allein aus der Rangliste oder aus der höchsten ausgegebenen Kandidatenwahrscheinlichkeit freigeben. Jina selbst weist auf die Abhängigkeit vom angebotenen Antwortsatz hin. [1][2][4]"
+          ],
+          [
+            "API-Zugänge und Gewichte haben eigene Bedingungen",
+            "Jina dokumentiert Decision v1 in seiner gehosteten Decisions API. Bei Elastic gibt es einen getrennten Inference-Zugang mit eigenen Eingabefeldern. Die Modellproduktseite nennt unterschiedliche Einheitspreise für beide Wege. Das belegt die veröffentlichten Schnittstellen und Tarifangaben, nicht die Freischaltung eines konkreten Kontos. Die regionale und betriebliche Verfügbarkeit sollte deshalb vor einem Einsatz geprüft werden. [1][2][4][7] Für die lokale Bereitstellung dokumentiert Jina getrennte Wege über Transformers und vLLM. Die Karte weist darauf hin, dass mitgelieferter Modellcode zur beschriebenen Bewertungsfunktion gehört. Das ist ein zusätzlicher Teil der Installation, kein bloßes anderes Dateiformat. Eine Anwendung sollte daher neben dem Checkpoint auch die verwendete Laufzeit und Code-Revision dokumentieren. Der Nachweis eines Downloads bestätigt nicht, dass eine beliebige Laufzeit dieselbe Ausgabe liefert. [2][3] Der Hub weist den Download der Gewichte als öffentlich und nicht zugangsbeschränkt aus. Die Modellablage enthält elf Safetensors-Teile und eine zugehörige Indexdatei. Die Jina-Gewichte stehen unter CC BY-NC 4.0, die Basis laut Modellkarte unter Apache 2.0. Diese beiden Lizenzangaben sind ebenso voneinander zu trennen wie der lokale Download und die Bedingungen eines gehosteten Dienstes. [2][3][4][6] Jina Decision v1 passt damit vor allem zu Aufgaben, bei denen ein Team die Antwortmöglichkeiten und das Ausgabeformat vorher kennt. Wer freie Erklärung, Bildeingabe oder eine garantierte Betriebsfreigabe benötigt, sollte diese Anforderungen getrennt prüfen. Das Porträt stützt sich auf die geöffneten Quellen; wir haben weder Kontozugang noch einen lokalen Modelllauf getestet. [1][2][4][7]"
+          ]
+        ],
+        "faq": [
+          [
+            "Worauf basiert Jina Decision v1?",
+            "Jina nennt Gemma 4 26B-A4B als Grundlage sowie 25,2 Milliarden Parameter insgesamt und 3,8 Milliarden aktive Parameter pro Token."
+          ],
+          [
+            "Gibt das Modell freien Text aus?",
+            "Nein. Es bewertet vorgegebene Antworten und gibt ausgewählte Optionen, Wahrscheinlichkeiten oder einen Skalenwert zurück."
+          ],
+          [
+            "Wie lang darf die Eingabe sein?",
+            "Jina nennt 32K für Serving und 256K als Modellkontext. Maßgeblich für die Anwendung ist das Limit des tatsächlich verwendeten Endpunkts."
+          ],
+          [
+            "Sind die Gewichte unter Apache 2.0 verfügbar?",
+            "Die Gemma-Basis ist laut Modellkarte unter Apache 2.0 lizenziert. Die veröffentlichten Jina-Gewichte stehen unter CC BY-NC 4.0."
+          ]
+        ],
+        "checked": "2026-12-16",
+        "technical": "Mixture-of-Experts auf Gemma-4-26B-A4B-Basis: 30 Schichten, 128 weitergeleitete Experten, 25,2 Mrd. Parameter gesamt und 3,8 Mrd. aktiv je Token. Antworten werden über spezielle Antwortmarkierungen als Wahrscheinlichkeiten ausgewertet; jede Frage wird einzeln aus dem Zustand vorbereitet.",
+        "practical": "Für Aufgaben mit vorgegebenen Antwortmöglichkeiten: Auswahl, Ja/Nein oder Skalenwert mit Wahrscheinlichkeiten je Option. Schwellen auf eigenen Daten festlegen, bevor Entscheidungen automatisiert werden.",
+        "url": "https://huggingface.co/jinaai/jina-decision-v1"
+      }
+    }
+  ],
+  "sources": {
+    "jina-decision-v1-1": {
+      "title": "jina-decision-v1: A General Decision Model That Leads on Security - Jina AI",
+      "url": "https://jina.ai/news/jina-decision-v1-a-general-decision-model-that-leads-on-security",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-v1-2": {
+      "title": "jinaai/jina-decision-v1 · Hugging Face",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-v1-3": {
+      "title": "jinaai/jina-decision-v1 at main",
+      "url": "https://huggingface.co/jinaai/jina-decision-v1/tree/main",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-v1-4": {
+      "title": "jina-decision-v1 - Jina AI",
+      "url": "https://jina.ai/models/jina-decision-v1/",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-v1-5": {
+      "title": "jina-decision-v1: Efficient Decisions from a Token the Language Model Never Generates",
+      "url": "https://arxiv.org/abs/2612.23866",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-v1-6": {
+      "title": "jina-decision-v1",
+      "url": "https://huggingface.co/api/models/jinaai/jina-decision-v1",
+      "accessed": "2026-12-16"
+    },
+    "jina-decision-v1-7": {
+      "title": "Elastic Inference Service | Elastic Docs",
+      "url": "https://www.elastic.co/docs/explore-analyze/elastic-inference/eis",
+      "accessed": "2026-12-16"
+    }
+  }
+}
