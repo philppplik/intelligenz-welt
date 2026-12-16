@@ -214,7 +214,7 @@ def cards_page(results):
 <body><header><div class="wrap"><a class="brand" href="/"><img src="/assets/branding/logo.svg" alt=""> Intelligenz Welt</a><a href="/berichte/">Tagesausgabe</a></div></header>
 <main class="wrap"><h1>Ausgaben</h1><p class="lead">Modell-Radar, KI-News und die Wochenausgabe zum Nachlesen und Ausdrucken. Die öffentliche Ausgabe zeigt den Stand zum jeweiligen Redaktionsschluss.</p>
 <div class="grid">{''.join(cards)}</div>
-<aside class="details"><h2>Tagesausgabe</h2><p>Die bestehende Tagesausgabe findest du weiterhin unter Berichte. Für den PDF-Zugang gilt dort die gewohnte Bestätigung per E-Mail.</p><a href="/berichte/">Zu den Berichten</a></aside></main>
+<aside class="details"><h2>Tagesausgabe</h2><p>Die bestehende Tagesausgabe findest du weiterhin unter Berichte. Für den PDF-Zugang gilt dort die gewohnte Bestätigung per E-Mail.</p><a href="/berichte/">Zu den Berichten</a> · <a href="/archiv/">Ältere Ausgaben im Archiv</a></aside></main>
 <footer><div class="wrap footlinks"><a href="/">Startseite</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></footer></body></html>'''
 
 

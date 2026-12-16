@@ -24,6 +24,18 @@ for path,_,_ in READING:
 assert guide.count('<h1>')==1 and guide.count('rel="canonical"')==1
 assert f'rel="canonical" href="{base}{GUIDE}"' in guide
 assert sum(x.text==base+GUIDE for x in ET.parse(out/'sitemap.xml').iter() if x.tag.endswith('}loc'))==1
+ns = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+entries = {el.findtext(ns+'loc'): el for el in ET.parse(out/'sitemap.xml').getroot()}
+assert base+'/suche/' not in entries
+search = read('/suche/')
+assert '<meta name="robots" content="noindex,follow">' in search
+assert 'rel="canonical" href="'+base+'/suche/"' in search and 'action="/suche/"' in search
+assert '<meta name="robots" content="index,follow,max-image-preview:large">' in read('/')
+for path in ('/', '/artikel/', '/impressum/', '/datenschutz/'):
+    assert entries[base+path].find(ns+'lastmod') is None, path
+assert entries[base+'/thema/news/'].findtext(ns+'lastmod')
+assert entries[base+'/artikel/qwenputer-risc-v-cpu-qwen-gewichte/'].findtext(ns+'lastmod')
+
 for tag in re.findall(r'<script type="application/ld\+json">(.*?)</script>',guide,re.S):
     json.loads(tag)
 assert any(x['u']==GUIDE for x in json.loads((out/'search-index.json').read_text())['docs'])
@@ -50,4 +62,12 @@ for path,(t,ans) in changes.items():
     h=read(path)
     assert t in re.search(r'<title>(.*?)</title>',h)[1] and ans in h,path
     assert f'rel="canonical" href="{base}{path}"' in h, path
+for source, target in (
+    ('/wissen/ki-agenten/', '/artikel/agentic-eval-aufbau-pflege-leitfaden/'),
+    ('/wissen/ki-agenten/', '/artikel/agenten-schwaerme-tempo-statt-qualitaet/'),
+    ('/unternehmen/anthropic/', '/artikel/anthropic-neuronen-interpretierbarkeit-audit/'),
+    ('/unternehmen/amazon/', '/artikel/amazon-ergo-open-weights-coding-modell/'),
+):
+    has(read(source), target)
+    assert 'rel="canonical" href="'+base+target+'"' in read(target)
 print('Pillar links, RAM guide, crawl metadata, downloads and five search updates verified.')
