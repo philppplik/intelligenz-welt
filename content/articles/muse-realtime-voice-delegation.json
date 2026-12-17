@@ -1,0 +1,114 @@
+{
+  "slug": "muse-realtime-voice-delegation",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Muse Realtime Voice: Wer delegierte Arbeit übernimmt",
+  "meta": "Meta trennt bei Muse Realtime Voice das Sprachgespräch von der weiteren Bearbeitung. Wo eigener Agent und ein Muse-Modell ins Spiel kommen.",
+  "dek": "Meta trennt bei Muse Realtime Voice das Sprachgespräch von der weiteren Bearbeitung. Wo eigener Agent und ein Muse-Modell ins Spiel kommen.",
+  "short_answer": "Muse Realtime Voice kann Arbeit an einen eigenen Agenten oder serverseitig an ein ausgewähltes Muse-Modell abgeben. Die Anwendung legt den Weg beim Sitzungsstart fest. Die Stimme bleibt für das Gespräch zuständig. Ob eine Aufgabe abgeschlossen wurde, muss aus dem tatsächlichen Ergebnis folgen, nicht aus einer hörbaren Zwischenmeldung.",
+  "published": "2026-12-17T19:23:18+01:00",
+  "modified": "2026-12-17T19:23:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "Sprachmodelle"
+  ],
+  "key_takeaways": [
+    "Eigene Anwendung oder ein Muse-Modell als getrennte Bearbeitungswege",
+    "Die Sprachschicht übernimmt das Gespräch",
+    "Werkzeugzugang und Status bleiben getrennt zu prüfen",
+    "Keine eigene Integration oder Messung"
+  ],
+  "hero": {
+    "alt": "Meta-Logo vor einer Schallwelle und illustrierten Aufgabenblättern",
+    "caption": "KI-generierter Hintergrund mit Anbieterlogo von Meta. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die Sprachschicht bleibt dieselbe"
+    },
+    {
+      "t": "p",
+      "x": "In beiden dokumentierten Wegen läuft das Gespräch über Muse Realtime Voice. Die Stimme nimmt Eingaben entgegen und antwortet. Wenn die Anwendung darüber hinaus Informationen aus dem eigenen System holen soll, kann der Sprachdienst eine Aufgabe übergeben. Das ergibt zwei getrennte Rollen: Gespräch und Bearbeitung. Eine kurze Sprachantwort wie eine Bestätigung sagt nur, was die Stimme gerade meldet. Sie ersetzt nicht das Ergebnis einer Suche oder einer anderen Anfrage an das eigene System. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wenn die eigene Anwendung zuständig bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Im clientseitigen Weg übergibt Meta laut Anleitung die delegierte Anfrage an die Anwendung. Diese kann einen eigenen Agenten oder einen vorhandenen Dienst verwenden. Dadurch bleibt die Verbindung zu den eigenen Daten und Verfahren bei der Anwendung. Der Sprachdienst erhält zurück, was die Anwendung für die Unterhaltung weitergibt. Entwickler sollten unterscheiden, ob zur Beantwortung nur eine Information aus einem erlaubten Bestand gebraucht wird oder ob eine weitergehende Aktion überhaupt zulässig wäre. Die Modellbeschreibung erteilt solche Berechtigungen nicht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wenn ein Muse-Modell hilft"
+    },
+    {
+      "t": "p",
+      "x": "Im serverseitigen Weg nennt Meta als Schnittstelle die Responses API. Für die Bearbeitung wird ein Muse-Modell ausgewählt. Die Entwicklerdokumentation beschreibt, dass Werkzeuge der Anwendung angebunden werden können. Sie laufen nicht allein deshalb mit unbeschränkten Rechten, weil die Sprachschicht eine Aufgabe meldet. Welche Informationen weitergegeben und welche Funktionen angeboten werden, bleibt eine Aufgabe des Betreibers. Auch das Auswerten eines fehlgeschlagenen Aufrufs sollte getrennt von der akustischen Gestaltung des Gesprächs betrachtet werden. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Einstellung wird bei der Einrichtung der Sitzung gewählt. Wenn eine Testanwendung zwischen den Wegen wechseln soll, muss ihre Dokumentation daher nicht nur das Backend, sondern auch die jeweilige Sitzung unterscheiden. Sonst lässt sich ein Ergebnis später leicht dem falschen Bearbeitungsweg zuschreiben. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor einer Integration klar sein sollte"
+    },
+    {
+      "t": "p",
+      "x": "Beide Wege können während des Gesprächs Arbeit abgeben. Wer einen vorhandenen Backend-Dienst anbinden möchte, sollte zuvor festlegen, welche Rolle die Stimme hat und wo verlässliche Statusinformationen herkommen. Bei einem harmlosen Beispiel wie dem Lesen eines freigegebenen Veranstaltungstermins lässt sich das etwa prüfen, ohne Änderungen am Bestand vorzunehmen. Wenn kein Ergebnis zurückkommt, ist die passende Reaktion eine ehrliche Statusmeldung und keine erfundene Bestätigung. Die Redaktion hat keine Agenten angebunden und kein Gesprächsverhalten gemessen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muse Realtime Voice: Give a voice to your agent",
+      "publisher": "Meta (Ankündigung)",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - Meta Model API",
+      "publisher": "Meta (Modellkatalog)",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss ich für jede Sitzung delegieren?",
+      "a": "Nein. Meta dokumentiert auch ein Gespräch ohne eingerichtete Delegation."
+    },
+    {
+      "q": "Beweist eine gesprochene Bestätigung eine Erledigung?",
+      "a": "Nein. Dazu muss der bearbeitende Dienst ein entsprechendes Ergebnis melden."
+    }
+  ],
+  "related": [
+    "meta-muse-realtime-voice-start",
+    "muse-realtime-voice-websocket",
+    "muse-realtime-voice-preise"
+  ],
+  "internal_link_proposals": [
+    "meta",
+    "muse-image-2-video-2-start",
+    "meta-muse-wonder",
+    "muse-code-spark-1-2-und-1-3-die-modelle-hinter-muse"
+  ],
+  "backlink_proposals": [
+    "meta",
+    "muse-image-2-video-2-start"
+  ]
+}

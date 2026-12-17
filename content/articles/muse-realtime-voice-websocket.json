@@ -1,0 +1,114 @@
+{
+  "slug": "muse-realtime-voice-websocket",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Muse Realtime Voice: So läuft eine Sitzung ab",
+  "meta": "Metas Sprachmodell nutzt eine WebSocket-Verbindung pro Gespräch. Was die ersten Einstellungen festlegen und warum Audio und Transkripte getrennt bleiben.",
+  "dek": "Metas Sprachmodell nutzt eine WebSocket-Verbindung pro Gespräch. Was die ersten Einstellungen festlegen und warum Audio und Transkripte getrennt bleiben.",
+  "short_answer": "Muse Realtime Voice führt ein Gespräch über eine WebSocket-Verbindung. Die Anwendung setzt die Einstellungen beim Start und erhält gesprochenen Ton sowie getrennte Transkript-Ereignisse. Eine Sitzung endet spätestens nach 60 Minuten. Die technische Anleitung nennt keinen Resume-Token. Wiederverbinden bedeutet deshalb nicht automatisch, dass der frühere Gesprächszustand erhalten bleibt.",
+  "published": "2026-12-17T19:23:18+01:00",
+  "modified": "2026-12-17T19:23:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "Sprachmodelle"
+  ],
+  "key_takeaways": [
+    "Eine Verbindung pro Gespräch, Einstellungen bei Sitzungsbeginn",
+    "Audioteile und Transkript-Ereignisse getrennt",
+    "Bis zu 60 Minuten; kein Resume-Token",
+    "Keine eigene Messung von Sprachqualität oder Antwortzeit"
+  ],
+  "hero": {
+    "alt": "Meta-Logo vor einem illustrierten Mikrofon und Audiospuren",
+    "caption": "KI-generierter Hintergrund mit Anbieterlogo von Meta. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was beim Start festgelegt wird"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung von Meta beschreibt eine erste Nachricht zur Einrichtung der Verbindung. Sie enthält das Modell und die Sitzungsparameter, darunter Stimme und Einstellungen zur Gesprächsführung. Die Parameter bleiben laut Leitfaden für die Dauer der Sitzung fest. Soll etwa eine andere Stimme verwendet werden, beschreibt Meta eine neue Sitzung statt einer Änderung mitten im Gespräch. Die Modellkennung im Katalog ist muse-realtime-voice-1.0. Ein geteilter API-Schlüssel gehört nicht in eine Benutzeroberfläche oder ein Gerät, das von Dritten genutzt wird. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Spuren während des Gesprächs entstehen"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenz beschreibt 16-Bit-PCM mit 24 kHz für den dokumentierten Audioweg. Das Modell gibt Audio in Teilen zurück. Transkripte beider Seiten kommen als eigene Ereignisse; die endgültige Verschriftlichung einer Eingabe kann laut Meta noch nach dem Beginn der gesprochenen Antwort eintreffen. Deshalb sollte eine Anwendung nicht aus einem ersten Textfragment ableiten, dass der ganze Satz bereits vorliegt. Die Audioausgabe und die Daten, die später als Text angezeigt werden, brauchen eigene Regeln für Wiedergabe und Anzeige. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was nach 60 Minuten oder einem Abbruch passiert"
+    },
+    {
+      "t": "p",
+      "x": "Eine Sitzung läuft laut technischer Anleitung höchstens 60 Minuten. Einen Resume-Token für dieselbe Verbindung nennt Meta nicht. Der Leitfaden dokumentiert stattdessen eine neue Sitzung und die Möglichkeit, vorherige Gesprächsinhalte einzubringen. Das ist keine Wiederherstellung aller Daten und Ereignisse des früheren Zustands. Welche Inhalte übernommen werden dürfen und für die Fortsetzung nötig sind, muss die Anwendung entscheiden. Bei einem Abbruch gehört außerdem eine klare Anzeige dazu, ob überhaupt noch eine Verbindung besteht. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Wahl des Gesprächsablaufs betrifft auch Pausen. Der Anbieter beschreibt Einstellungen dafür, wie lange die Stimme wartet, bevor sie antwortet. Das ist ein Wahlpunkt für Entwickler, kein Nachweis dafür, dass die Anwendung jedes Zögern oder jede Unterbrechung korrekt erkennt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Dokumentationsabgleich nicht misst"
+    },
+    {
+      "t": "p",
+      "x": "Die dokumentierten Ereignisse helfen, eine Anwendung technisch vorzubereiten. Sie sagen nicht, wie schnell auf einem konkreten Anschluss eine Antwort hörbar wird oder wie gut ein Transkript unter Alltagsgeräuschen ausfällt. Meta nennt mehrere Sprachen und Stimmen, aber die Redaktion hat kein Gespräch geführt. Unterschiede zwischen Hörverständlichkeit, Vollständigkeit eines Transkripts und Gesprächsfluss wären getrennte Fragen für eine Prüfung. In diesem Artikel geht es um den öffentlich beschriebenen Sitzungsablauf. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muse Realtime Voice: Give a voice to your agent",
+      "publisher": "Meta (Ankündigung)",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - Meta Model API",
+      "publisher": "Meta (Modellkatalog)",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Lässt sich eine abgebrochene Sitzung nahtlos wiederaufnehmen?",
+      "a": "Die Anleitung nennt keinen Resume-Token. Sie beschreibt eine neue Sitzung mit gegebenenfalls übernommenem Kontext."
+    },
+    {
+      "q": "Gibt es über diese Route eine reine Textantwort?",
+      "a": "Laut technischer Anleitung kommt die Antwort als Audio und Transkript, nicht als reine Textausgabe."
+    }
+  ],
+  "related": [
+    "meta-muse-realtime-voice-start",
+    "muse-realtime-voice-delegation",
+    "muse-realtime-voice-preise"
+  ],
+  "internal_link_proposals": [
+    "meta",
+    "muse-image-2-video-2-start",
+    "meta-muse-wonder",
+    "muse-code-spark-1-2-und-1-3-die-modelle-hinter-muse"
+  ],
+  "backlink_proposals": [
+    "meta",
+    "muse-image-2-video-2-start"
+  ]
+}

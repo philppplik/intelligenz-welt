@@ -1,0 +1,107 @@
+{
+  "slug": "meta-muse-realtime-voice-start",
+  "lang": "en",
+  "type": "news",
+  "title": "Meta introduces Muse Realtime Voice for developers",
+  "dek": "Meta's Muse Realtime Voice handles spoken conversations, returns audio and transcripts, and bills for connected session time.",
+  "published": "2026-12-17T19:23:18+01:00",
+  "modified": "2026-12-17T19:23:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "voice models"
+  ],
+  "key_takeaways": [
+    "Model ID muse-realtime-voice-1.0",
+    "WebSocket audio in, audio and transcripts out",
+    "Meta lists 11 languages and over 200 voices",
+    "$0.02 per connected minute, with server-side delegation charged separately"
+  ],
+  "hero": {
+    "alt": "Official Meta company logo against two illustrated sound waves",
+    "caption": "AI-generated background with the Meta company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is this Muse Voice Transcribe?",
+      "a": "No. Realtime Voice generates a spoken reply. Muse Voice Transcribe returns transcript text."
+    },
+    {
+      "q": "Does silence count toward the bill?",
+      "a": "Yes. Meta says it meters the connected session by the second, including silence."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muse Realtime Voice: Give a voice to your agent",
+      "publisher": "Meta (Ankündigung)",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - Meta Model API",
+      "publisher": "Meta (Modellkatalog)",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Pricing and rate limits - Meta Model API",
+      "publisher": "Meta (Preisliste)",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to text with Muse Voice Transcribe - Meta Model API",
+      "publisher": "Meta (Transcribe-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/speech-to-text",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What Meta released"
+    },
+    {
+      "t": "p",
+      "x": "Meta introduced Muse Realtime Voice in a developer post dated December 17, 2026. Its model ID is muse-realtime-voice-1.0 in the Meta Model API. It is a separate speech-to-speech model for live conversations. It is not Muse Voice Transcribe, which turns speech into text, and it is not an update to Muse Image 2 or Muse Video 2. We checked the public documentation without setting up an account or sending any audio. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What goes over the connection"
+    },
+    {
+      "t": "p",
+      "x": "The technical guide describes one WebSocket connection for one conversation. The application configures the session when it connects and streams audio. The model replies in speech and also returns transcripts. According to the guide, there is no text-only reply mode on this endpoint. Meta lists 11 languages, including German, and more than 200 voices. A session can run for up to 60 minutes. The guide says there is no resume token for the same session. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "How another component can do work"
+    },
+    {
+      "t": "p",
+      "x": "A request that needs work outside the conversation can be handed off. Meta documents two routes: a client-side mode in which the application passes work to its own agent, and a server-side mode in which a chosen Muse model handles it through the Responses API. The voice exchange and the work behind it are distinct. Hearing an acknowledgment does not establish that another component completed a task. The application still has to track the result and enforce any permissions that apply to the work. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the session price covers"
+    },
+    {
+      "t": "p",
+      "x": "Meta charges $0.02 per connected session minute, metered by the second. Time in silence still counts. With server-side delegation, Meta separately charges for the delegated model's tokens and any web search it uses. The session price is therefore not the total price of arbitrary agent work. The pricing table does not show a price change from an earlier API version. The reviewed documents describe hosted access without confirming downloadable model weights. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "The documentation does not establish how quickly a particular session will reply, how natural a particular voice will sound, or whether an individual account has access. We did not make a paid request or test the model. [1][2]"
+    }
+  ]
+}

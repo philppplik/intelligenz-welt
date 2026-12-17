@@ -1,0 +1,95 @@
+{
+  "slug": "muse-realtime-voice-websocket",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Muse Realtime Voice: What happens during a session",
+  "dek": "Meta documents one WebSocket connection per conversation. How session settings, streamed speech and transcript events fit together.",
+  "published": "2026-12-17T19:23:19+01:00",
+  "modified": "2026-12-17T19:23:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "voice models"
+  ],
+  "key_takeaways": [
+    "One connection per conversation, configured at the start",
+    "Audio chunks and transcript events are separate",
+    "60-minute limit and no resume token",
+    "No independent speed, sound or transcription measurements"
+  ],
+  "hero": {
+    "alt": "Official Meta logo against an illustrated microphone and audio tracks",
+    "caption": "AI-generated background with the Meta company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can an interrupted session automatically resume?",
+      "a": "The guide says there is no resume token. It describes opening another session, with optional earlier context."
+    },
+    {
+      "q": "Is there a text-only reply option here?",
+      "a": "No. The guide describes replies as audio with a transcript."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muse Realtime Voice: Give a voice to your agent",
+      "publisher": "Meta (Ankündigung)",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - Meta Model API",
+      "publisher": "Meta (Modellkatalog)",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Settings are fixed at the start"
+    },
+    {
+      "t": "p",
+      "x": "Meta's guide describes setting up the connection with an initial message. It names the selected model and the session settings, including voice and conversational controls. Those settings stay in effect for the session. To change a voice, the guide describes starting a new session rather than modifying the running one. The model catalog names muse-realtime-voice-1.0. Meta also says the connection opener holds the API key; applications used by others should not place that key on a user's device or in a web page. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Audio and transcripts arrive separately"
+    },
+    {
+      "t": "p",
+      "x": "The guide describes 16-bit PCM audio at 24 kHz. The model streams spoken replies in chunks. Transcripts of both sides arrive as separate events. Meta notes that the final transcription of the user's input can arrive after the reply has started. An application should not treat the first fragment as the whole utterance. Playback and transcript display are separate parts of a user interface, even when the source connection is the same. The documented transcript is also not a text-only response option. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What happens when a session ends"
+    },
+    {
+      "t": "p",
+      "x": "The technical guide limits a session to 60 minutes and says it has no resume token. It instead documents opening a new session and optionally providing earlier turns or a summary. That is not the same as restoring every event and item from the previous connection. The application needs to decide which content is appropriate to carry forward. It should make a dropped connection visible rather than leave the person speaking to an inactive session. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The guide also documents controls for turn-taking and pauses before a reply. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the documentation does not measure"
+    },
+    {
+      "t": "p",
+      "x": "The documented events help explain how to design an integration. They do not establish which network conditions will give a user an immediate reply or how accurate a particular transcript will be in a noisy room. Meta lists multiple languages and voices, but we did not run any conversation. Audible quality, transcript completeness and a smooth exchange are distinct things to evaluate. This article describes the public session contract rather than making an independent speed or quality claim. [1][2]"
+    }
+  ]
+}

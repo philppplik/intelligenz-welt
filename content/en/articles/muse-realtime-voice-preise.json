@@ -1,0 +1,95 @@
+{
+  "slug": "muse-realtime-voice-preise",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Muse Realtime Voice: What a connected session costs",
+  "dek": "Meta lists $0.02 per connected minute, metered by the second. How silence and delegated model calls affect the bill.",
+  "published": "2026-12-17T19:23:19+01:00",
+  "modified": "2026-12-17T19:23:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "voice models"
+  ],
+  "key_takeaways": [
+    "$0.02 per connected minute, metered by the second",
+    "Silence counts while connected",
+    "Server-side Muse work and web search are charged separately",
+    "Examples are arithmetic, not account billing results"
+  ],
+  "hero": {
+    "alt": "Official Meta logo against an illustrated stopwatch and sound wave",
+    "caption": "AI-generated background with the Meta company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Would ten connected minutes cost $0.20?",
+      "a": "At the listed rate for the voice session alone. Other applicable charges are excluded."
+    },
+    {
+      "q": "Is this a change from an earlier API rate?",
+      "a": "The checked price table documents the current rate, not a change from an earlier version."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pricing and rate limits - Meta Model API",
+      "publisher": "Meta (Preisliste)",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Muse Realtime Voice: Give a voice to your agent",
+      "publisher": "Meta (Ankündigung)",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "When the timer runs"
+    },
+    {
+      "t": "p",
+      "x": "Meta describes billing the time from the session handshake until the socket closes. The listed rate is $0.02 per minute, metered by the second. Both the time someone spends talking and periods of silence with an open connection count. The billable time does not require the model to emit audio during every second. This is therefore a different basis from the amount of speech in a recording or the separate tariff for a transcription product. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Two session-only examples"
+    },
+    {
+      "t": "p",
+      "x": "A connection open for ten minutes would cost $0.20 for the voice session at the listed rate. A connection open for 90 seconds would cost $0.03 on the same basis. Both examples assume exactly the stated connected duration and exclude other charges, taxes and infrastructure. They are calculations from the published rate, not invoices. We did not use account credentials or receive a bill. The examples illustrate why total connection time and actual time spent speaking are different numbers for a budget. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "When model calls are charged separately"
+    },
+    {
+      "t": "p",
+      "x": "Under server-side delegation, the pricing page says Meta bills the selected Muse model's tokens at that model's price. If the delegated work uses web search, its queries are also charged separately at the published rate. The duration of the voice session alone does not reveal whether either step took place or how much it consumed. An application using its own service can also incur separate compute or provider charges there. Meta's voice price does not estimate those costs. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Two equally long sessions may therefore have different totals if only one delegates work. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What a deployment would need to track"
+    },
+    {
+      "t": "p",
+      "x": "An application planning its costs should distinguish the duration of an open connection from active speech. It should also keep track of whether the conversation triggered another component and what that component actually used. The guide gives an upper session limit of 60 minutes, not a minimum amount charged. A team estimating its own costs should specify the expected duration and the functions enabled for that workflow. These are separate quantities rather than a single advertised price for all voice-agent work. [1][2][3]"
+    }
+  ]
+}

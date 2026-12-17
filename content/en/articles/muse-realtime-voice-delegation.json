@@ -1,0 +1,99 @@
+{
+  "slug": "muse-realtime-voice-delegation",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Muse Realtime Voice: Which component handles delegated work",
+  "dek": "Meta separates the spoken conversation from additional work. What changes when an application uses its own agent or a Muse model for that work.",
+  "published": "2026-12-17T19:23:31+01:00",
+  "modified": "2026-12-17T19:23:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "voice models"
+  ],
+  "key_takeaways": [
+    "Client-side and server-side delegation are separate options",
+    "The conversation stays with the voice model",
+    "Delegation does not grant authority or prove completion",
+    "No independent integration or timing test"
+  ],
+  "hero": {
+    "alt": "Official Meta logo against an illustrated sound wave and task cards",
+    "caption": "AI-generated background with the Meta company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does every session need delegation?",
+      "a": "No. Meta documents conversation sessions without it."
+    },
+    {
+      "q": "Does a spoken acknowledgment prove the task finished?",
+      "a": "No. Completion depends on a result from the component doing the work."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Muse Realtime Voice: Give a voice to your agent",
+      "publisher": "Meta (Ankündigung)",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - Meta Model API",
+      "publisher": "Meta (Modellkatalog)",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The spoken exchange stays with the voice model"
+    },
+    {
+      "t": "p",
+      "x": "Both documented routes keep the conversation in Muse Realtime Voice. It handles speech input and spoken replies. An application can hand off a request that needs information or work outside that exchange. This separates two roles: speaking with the user and handling the work. A short spoken acknowledgment says something about the conversation. It is not the outcome of a lookup or a verified result from another system. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "When the application handles the request"
+    },
+    {
+      "t": "p",
+      "x": "In client-side delegation, Meta's guide describes returning the delegated request to the application. The application can pass the work to its own agent or an existing service. In that arrangement the application still controls connections to its own information and processes. The voice model receives the information the application returns for the conversation. Developers should distinguish a read from an approved collection from a request that would require separate authority. The availability of delegation does not grant that authority. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "When a Muse model handles it"
+    },
+    {
+      "t": "p",
+      "x": "In server-side delegation, Meta documents having a selected Muse model handle the work through the Responses API. The provider's guide describes making application tools available to this path. A voice request alone does not grant those tools unbounded access. What can be shared, what a tool may do, and whether it can affect another system remain decisions for the application owner. Handling a failed request is also distinct from choosing how the voice should sound. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The delegation route is set when the session starts. Record it separately when comparing different application configurations. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The selected route should remain visible in operational records. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Define how to report a result"
+    },
+    {
+      "t": "p",
+      "x": "Both routes can hand off work while a conversation is underway. A team connecting an existing backend should identify which component owns the status of the request. A benign example is reading an event date from an approved source without changing it. If there is no result, the interface should report that state rather than claim the work is finished. This article describes the published design. We did not attach an agent, send data to the API or measure the timing of a handoff. [1][2]"
+    }
+  ]
+}

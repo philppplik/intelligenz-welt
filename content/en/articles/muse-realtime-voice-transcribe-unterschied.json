@@ -1,0 +1,101 @@
+{
+  "slug": "muse-realtime-voice-transcribe-unterschied",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Muse Realtime Voice and Voice Transcribe: What differs",
+  "dek": "Meta has one model for spoken conversations and another for transcribing audio. How the inputs, outputs and billing units differ.",
+  "published": "2026-12-17T19:23:20+01:00",
+  "modified": "2026-12-17T19:23:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Realtime Voice",
+    "voice models"
+  ],
+  "key_takeaways": [
+    "Realtime Voice returns spoken replies and transcripts",
+    "Voice Transcribe is a separate speech-to-text model",
+    "The tariffs are based on different units",
+    "We did not test recognition or voice quality"
+  ],
+  "hero": {
+    "alt": "Official Meta logo against two illustrated audio tracks",
+    "caption": "AI-generated background with the Meta company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does Voice Transcribe speak replies?",
+      "a": "No. In Meta's documentation it returns a transcription without speech synthesis."
+    },
+    {
+      "q": "Can I swap the endpoints because both support WebSockets?",
+      "a": "No. They describe distinct models, workflows and response types."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Models - Meta Model API",
+      "publisher": "Meta (Modellkatalog)",
+      "url": "https://dev.meta.ai/docs/models",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to text with Muse Voice Transcribe - Meta Model API",
+      "publisher": "Meta (Transcribe-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/speech-to-text",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Speech to speech with Muse Realtime Voice - Meta Model API",
+      "publisher": "Meta (Voice-Leitfaden)",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Pricing and rate limits - Meta Model API",
+      "publisher": "Meta (Preisliste)",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Start with the result the application needs"
+    },
+    {
+      "t": "p",
+      "x": "Muse Realtime Voice is for a spoken conversation. The application sends audio, and the model replies in speech with accompanying transcripts. Meta lists Muse Voice Transcribe as a speech-to-text model. It returns text and does not synthesize a spoken response. The fact that Realtime Voice can return a transcript does not make the services interchangeable. An application that needs a text record of a recording has a different task from one that needs to speak back in a live conversation. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Compare the documented routes"
+    },
+    {
+      "t": "p",
+      "x": "The Realtime Voice guide describes a WebSocket for a live conversation. The Voice Transcribe guide describes routes to transcribe audio, including a realtime path and a file path. A WebSocket alone therefore does not identify the model. The catalog lists muse-realtime-voice-1.0 for the conversation model and gives the transcription model a separate entry. An application moving between the two should check its inputs, outputs and session rules rather than assuming the server exposes the same response fields. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The tariffs use different units"
+    },
+    {
+      "t": "p",
+      "x": "Meta lists Realtime Voice at $0.02 per connected session minute, measured by the second. The pricing page describes Voice Transcribe as billed according to the amount of processed audio, with a rate per hour. A conversation can be connected for longer than its actual periods of speech. An isolated price number is therefore not useful without its billing unit. Delegated Muse model calls in a Realtime Voice session are a separate charge, not part of a transcription rate. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Retaining a conversation transcript is also a separate choice from generating audio in response. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains to be checked in practice"
+    },
+    {
+      "t": "p",
+      "x": "For transcription, an application should identify when its source audio is available and what kind of text it needs. A conversation also needs a way to reproduce speech and handle an open connection. Neither decision establishes recognition quality in a specific language, dialect or noisy environment. Meta's documents establish what each model is intended to return. We did not run either model, send audio or benchmark its output. This is a comparison of documented purposes and interfaces rather than a quality ranking. [1][2][3]"
+    }
+  ]
+}
