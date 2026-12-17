@@ -1,0 +1,101 @@
+{
+  "slug": "granite-switch-4-2-lokal",
+  "lang": "en",
+  "type": "explainer",
+  "title": "IBM Granite Switch 4.2: Downloading and self-hosting",
+  "dek": "IBM documents Apache-2.0 weights and two runtime paths for Granite Switch 4.2. What the files and software do, and why a local server is a separate route.",
+  "published": "2026-12-17T18:28:04+01:00",
+  "modified": "2026-12-17T18:28:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM",
+    "Granite Switch",
+    "modular AI models"
+  ],
+  "key_takeaways": [
+    "Public weights and component configuration listed in the Hub",
+    "Transformers and vLLM are the documented runtime paths",
+    "A self-hosted endpoint does not establish an IBM tariff",
+    "No independent installation or performance measurement here"
+  ],
+  "hero": {
+    "alt": "Official IBM logo against an illustrated server with layers of files",
+    "caption": "AI-generated background with the official IBM company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is self-hosting free of cost?",
+      "a": "The weights are public, but compute, storage and operating the server can still cost money."
+    },
+    {
+      "q": "Can the base model's setup be assumed to work unchanged?",
+      "a": "No. The composed preview documents its own components and software version requirements."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ibm-granite/granite-switch-4.2-preview · Hugging Face",
+      "publisher": "IBM (Switch-Modellkarte)",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "granite-switch-4.2-preview",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "generative-computing/granite-switch",
+      "publisher": "Granite Switch (Projektcode)",
+      "url": "https://github.com/generative-computing/granite-switch",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "ibm-granite/granite-4.2-language-models",
+      "publisher": "IBM (Granite-4.2-Basismodelle)",
+      "url": "https://github.com/ibm-granite/granite-4.2-language-models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the download contains"
+    },
+    {
+      "t": "p",
+      "x": "IBM's public Hugging Face repository lists weights, configuration, tokenizer files, a chat template and separate configurations for the added components' inputs and outputs. Those files help select the requested mode and interpret its result. The card names Apache 2.0 for the model. The listing documents a route to self-hosting rather than account access to an IBM-managed inference service. It does not list a hosted price for a customer making requests to an IBM endpoint. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which software the preview uses"
+    },
+    {
+      "t": "p",
+      "x": "IBM lists Transformers and vLLM and gives version ranges for running the preview. The card also names a minimum version of the Granite Switch package. The wider project and the Granite 4.2 family documentation help explain the software, but do not replace the preview's own dependency list. An existing installation should check its runtime, package, template and checkpoint together. We did not set up a machine, test the dependencies or measure performance on any operating system. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What a local server changes"
+    },
+    {
+      "t": "p",
+      "x": "IBM documents starting a vLLM server owned by the operator. A client can then use a compatible interface. That describes what a team can run, not a claim that IBM makes this particular endpoint available as a managed service. A team running it still has to control who can access the server, budget for compute and check what its logging retains. A public weight download does not make the work of operating the service free. It also does not transfer responsibility for application-level checks. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "A team using an existing client should verify how it selects components rather than treating successful loading as proof of compatibility. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What to check before depending on it"
+    },
+    {
+      "t": "p",
+      "x": "IBM calls this checkpoint a preview. A separate test setup can check whether the right revision loaded and whether the client selected the intended mode. A successful server startup does not show that downstream software interprets the response correctly or that users get reliable answers. Recording the software versions and test date helps explain differences in later checks. The Hub record provides evidence of files and documentation, rather than proof that the setup meets a particular production requirement. [1][2][3]"
+    }
+  ]
+}

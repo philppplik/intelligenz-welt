@@ -1,0 +1,114 @@
+{
+  "slug": "granite-switch-4-2-shadow-residual",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "IBM Granite Switch 4.2: Was Shadow Residual meint",
+  "meta": "In Granite Switch 4.2 ergänzt guardian-core das Basismodell um einen zweiten Rechenpfad. Was IBM gegenüber dem Adapter der Vorgängerversion ändert.",
+  "dek": "In Granite Switch 4.2 ergänzt guardian-core das Basismodell um einen zweiten Rechenpfad. Was IBM gegenüber dem Adapter der Vorgängerversion ändert.",
+  "short_answer": "IBM beschreibt guardian-core in Granite Switch 4.2 als Shadow-Residual-Adapter. Er läuft in einem zusätzlichen Rechenpfad neben dem eingefrorenen Basismodell und dient zur Bewertung von Gesprächen anhand vorgegebener Kriterien. Der Checkpoint behält daneben den normalen Modus und andere Prüfbausteine. Die Architektur allein ist kein Nachweis, dass ein konkretes Urteil richtig ist.",
+  "published": "2026-12-17T18:28:02+01:00",
+  "modified": "2026-12-17T18:28:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM",
+    "Granite Switch",
+    "Modulare KI-Modelle"
+  ],
+  "key_takeaways": [
+    "guardian-core ist in 4.2 ein Shadow-Residual-Adapter",
+    "Zusätzlicher Pfad neben der eingefrorenen Basis",
+    "Kriterium bestimmt, was bewertet wird",
+    "Architekturbeleg ist keine Abnahme eines Urteils"
+  ],
+  "hero": {
+    "alt": "IBM-Logo vor zwei parallelen illustrierten Schaltpfaden",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von IBM. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was in diesem Checkpoint geändert wurde"
+    },
+    {
+      "t": "p",
+      "x": "IBM bezeichnet guardian-core in Granite Switch 4.2 als Shadow Residual, kurz SR. Anders als der in der Karte genannte Adaptertyp des Vorgängers arbeitet der Baustein mit einem zweiten Modellpfad neben einem eingefrorenen Basispfad. Beide gehen durch dieselben Schichten. Der Basisweg bleibt die Quelle für die gespeicherten Schlüssel und Werte des Gesprächskontexts. Der Adapter nutzt diesen Kontext, ohne den Standardweg für alle anderen Anfragen zu ersetzen. Die Modellkarte und die Projektbeschreibung stellen das als modulare Architektur dar. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eingefroren im Zusammenhang bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Der Begriff bezieht sich auf die Rolle des Basispfads in diesem Aufbau. Er bedeutet nicht, dass sich die Ausgaben einer Anwendung niemals ändern. Welche Modellversion, welche Eingaben und welcher Modus verwendet werden, hat weiterhin Einfluss darauf, was zurückkommt. Die Architektur macht unterschiedliche Modellfunktionen in demselben Checkpoint verfügbar. Daraus folgt nicht, dass jeder Aufruf automatisch alle Funktionen anwendet. Die Modellkarte beschreibt die Auswahl des gewünschten Bausteins über die Aufrufvorlage pro Anfrage. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was guardian-core leisten soll"
+    },
+    {
+      "t": "p",
+      "x": "Der Adapter ist laut IBM für Fragen gedacht, die ein Gespräch anhand eines vorgegebenen Kriteriums beurteilen. Das Urteil muss als Teil eines Prüfverfahrens gelesen werden. Eine andere Formulierung des Kriteriums kann den beurteilten Sachverhalt ändern. Die Karte bezeichnet die Ausgabe als maschinenlesbares Ja oder Nein. Sie sagt damit, wie eine Antwort aussieht, nicht, dass sie einen tatsächlichen Sachverhalt unabhängig feststellt. Aus dem Architekturdiagramm lässt sich keine Fehlerquote für die Praxis berechnen. Die Redaktion hat keine Gespräche mit dem Adapter geprüft. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zu der Einordnung gehört auch der Unterschied zwischen Projekt und Veröffentlichung. Das allgemeine Projekt dokumentiert die modulare Idee. Dass dieser konkrete Checkpoint genau guardian-core integriert, steht in der Modellkarte. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Anwender getrennt abnehmen sollten"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektidee zielt darauf, mehrere Modellaufgaben in einer Installation zu bündeln. Bei einem späteren Umbau kann trotzdem relevant sein, welche Funktion gerade ausgewählt war und welches Kriterium ihr mitgegeben wurde. Für eine nachvollziehbare Prüfung ist es daher sinnvoll, Basismodus und Adapterfunktion in der Anwendung klar zu benennen. Der Modellstand ist eine Preview. IBM nennt die zusätzlichen Prüfbausteine nicht als Ersatz für die Prüfung des gesamten Arbeitsablaufs. Das betrifft besonders Fälle, in denen aus einem Urteil eine weitere Aktion folgen soll. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ibm-granite/granite-switch-4.2-preview · Hugging Face",
+      "publisher": "IBM (Switch-Modellkarte)",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "generative-computing/granite-switch",
+      "publisher": "Granite Switch (Projektcode)",
+      "url": "https://github.com/generative-computing/granite-switch",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "How to build AI more like software - IBM Research",
+      "publisher": "IBM Research (Projektbeschreibung)",
+      "url": "https://research.ibm.com/blog/granite-libraries-project-switch",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der Basisweg damit abgeschaltet?",
+      "a": "Nein. Die Karte dokumentiert weiterhin einen Modus ohne ausgewählten Adapter."
+    },
+    {
+      "q": "Beweist der zusätzliche Pfad bessere Urteile in jeder Anwendung?",
+      "a": "Nein. Dafür wären passende Daten und ein eigener Vergleich nötig."
+    }
+  ],
+  "related": [
+    "ibm-granite-switch-4-2-preview-start",
+    "granite-switch-4-2-probes",
+    "granite-switch-4-2-basismodell"
+  ],
+  "internal_link_proposals": [
+    "ibm",
+    "granite-4-0-micro",
+    "granite-embedding-vision-r2-dokumentensuche-ohne-ocr",
+    "gemini-decision-2"
+  ],
+  "backlink_proposals": [
+    "ibm",
+    "granite-4-0-micro"
+  ]
+}

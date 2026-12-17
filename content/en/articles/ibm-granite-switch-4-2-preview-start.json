@@ -1,0 +1,107 @@
+{
+  "slug": "ibm-granite-switch-4-2-preview-start",
+  "lang": "en",
+  "type": "news",
+  "title": "IBM releases Granite Switch 4.2 as an open-weight preview",
+  "dek": "IBM's Granite Switch checkpoint combines an 8B base, a judgment adapter and 11 probes. What the preview includes and which access route is documented.",
+  "published": "2026-12-17T18:28:03+01:00",
+  "modified": "2026-12-17T18:28:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM",
+    "Granite Switch",
+    "modular AI models"
+  ],
+  "key_takeaways": [
+    "Apache 2.0 preview; model card dates the release December 17",
+    "8B refers to the base model, not the total composed checkpoint",
+    "One Shadow Residual adapter and 11 activation probes",
+    "Transformers and vLLM documented, no independent test here"
+  ],
+  "hero": {
+    "alt": "Official IBM logo against an illustrated modular circuit",
+    "caption": "AI-generated background with the official IBM company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is it the same checkpoint as Granite 4.2 8B?",
+      "a": "No. Granite Switch uses that model as the base and adds an adapter and probes."
+    },
+    {
+      "q": "Does self-hosting establish an IBM API price?",
+      "a": "No. The documented server runs in an environment chosen by the operator."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ibm-granite/granite-switch-4.2-preview · Hugging Face",
+      "publisher": "IBM (Switch-Modellkarte)",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "granite-switch-4.2-preview",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "generative-computing/granite-switch",
+      "publisher": "Granite Switch (Projektcode)",
+      "url": "https://github.com/generative-computing/granite-switch",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "How to build AI more like software - IBM Research",
+      "publisher": "IBM Research (Projektbeschreibung)",
+      "url": "https://research.ibm.com/blog/granite-libraries-project-switch",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "ibm-granite/granite-4.2-language-models",
+      "publisher": "IBM (Granite-4.2-Basismodelle)",
+      "url": "https://github.com/ibm-granite/granite-4.2-language-models",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "A preview made of several components"
+    },
+    {
+      "t": "p",
+      "x": "IBM has published Granite Switch 4.2 8B Preview on Hugging Face. The model card dates the release December 17, 2026. Hugging Face records the repository's creation on December 14 at 17:45 UTC and a later update on December 16. Those dates describe different events and do not verify when the weights first became publicly accessible. The Hub lists the repository as public and ungated. The model ID is ibm-granite/granite-switch-4.2-preview and the card lists Apache 2.0. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What is in the checkpoint"
+    },
+    {
+      "t": "p",
+      "x": "IBM names Granite 4.2 8B as the base, with a context length of about 128K tokens. The checkpoint adds a Shadow Residual adapter called guardian-core and 11 activation probes. The 8B figure describes the base class, not the sum of all components in the checkpoint. The model card says the caller chooses the additional function for each request; without a selection, it runs the base mode. The broader Granite Switch project explains the modular approach, rather than replacing the model card for this release. [1][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the components return different things"
+    },
+    {
+      "t": "p",
+      "x": "The base mode generates text. The Shadow Residual adapter returns a yes-or-no judgment against a criterion. A probe reads an internal model state and emits a label from a predefined set. IBM lists probes for tasks including answerability, relevance, potentially private context and task categories. A label is not proof that a judgment is correct or sufficient authorization for a subsequent action. IBM calls this a preview checkpoint, not a production release. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "An application should decide whether it needs generated text or a narrow classification before choosing a mode. These outputs are not interchangeable. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Download and self-hosting"
+    },
+    {
+      "t": "p",
+      "x": "The card lists Hugging Face Transformers and vLLM for running the release. The repository contains weight files, templates for selecting functions and component configurations. A self-hosted vLLM server can expose a compatible API format; that does not establish an IBM-hosted endpoint. We did not confirm an IBM-hosted tariff, download the weights or measure any output. Anyone comparing the release with the plain Granite 4.2 base should record the separate repository IDs and distinguish a composed checkpoint from the base on its own. [1][2][3][5]"
+    }
+  ]
+}

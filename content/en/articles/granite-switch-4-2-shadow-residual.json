@@ -1,0 +1,91 @@
+{
+  "slug": "granite-switch-4-2-shadow-residual",
+  "lang": "en",
+  "type": "explainer",
+  "title": "IBM Granite Switch 4.2: What Shadow Residual means",
+  "dek": "The guardian-core adapter adds a second computation stream next to the base model. What changed from the previous adapter and what that does not prove.",
+  "published": "2026-12-17T18:28:04+01:00",
+  "modified": "2026-12-17T18:28:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "IBM",
+    "Granite Switch",
+    "modular AI models"
+  ],
+  "key_takeaways": [
+    "guardian-core uses a Shadow Residual adapter in 4.2",
+    "A second stream runs next to the frozen base stream",
+    "The supplied criterion determines the judgment task",
+    "The architecture is not a validation of any specific result"
+  ],
+  "hero": {
+    "alt": "Official IBM logo against two illustrated parallel circuit paths",
+    "caption": "AI-generated background with the official IBM company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does the new adapter disable the base mode?",
+      "a": "No. IBM documents using the checkpoint without selecting an adapter."
+    },
+    {
+      "q": "Does a second stream prove better judgments in every use case?",
+      "a": "No. That would require evidence on the task and data in question."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ibm-granite/granite-switch-4.2-preview · Hugging Face",
+      "publisher": "IBM (Switch-Modellkarte)",
+      "url": "https://huggingface.co/ibm-granite/granite-switch-4.2-preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "generative-computing/granite-switch",
+      "publisher": "Granite Switch (Projektcode)",
+      "url": "https://github.com/generative-computing/granite-switch",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "How to build AI more like software - IBM Research",
+      "publisher": "IBM Research (Projektbeschreibung)",
+      "url": "https://research.ibm.com/blog/granite-libraries-project-switch",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What changed in this checkpoint"
+    },
+    {
+      "t": "p",
+      "x": "IBM calls guardian-core in Granite Switch 4.2 a Shadow Residual adapter. In contrast with the predecessor's adapter type named in the model card, it runs a second stream alongside a frozen base stream through the same layers. Keys and values for the conversation context still come from the base stream. The adapter can use that context without replacing the standard path for every request. IBM's model card and the broader Granite Switch project describe this as a modular design. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What frozen means in this design"
+    },
+    {
+      "t": "p",
+      "x": "The term describes the role of the base stream in this mechanism. It does not mean that outputs will never change if the version, input or selected request mode changes. The design puts several functions in one checkpoint, rather than running every function on every request. The model card documents selecting a component in the chat template for each request. It also describes using the base mode without selecting a component. That separation matters when tracking down a surprising result. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What guardian-core is intended to do"
+    },
+    {
+      "t": "p",
+      "x": "IBM describes a component that judges a conversation against a criterion supplied with the request. Changing the wording can change which behavior is being judged. The documented result is a machine-readable yes or no. That tells a client what shape to expect, not that the answer independently establishes what happened. A diagram of the adapter cannot establish an error rate on a team's material. We did not submit any conversations, test the adapter or verify a safety verdict. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What still needs to be checked in an application"
+    },
+    {
+      "t": "p",
+      "x": "A single deployment may make several functions accessible. When reviewing how a system reached a decision, an operator should be able to distinguish the selected mode and the criterion used. That is separate from checking whether the output parses successfully. IBM calls the checkpoint a preview and says the additional safety components do not replace testing the application. A useful design keeps the model's judgment distinct from the authority to take a subsequent action. That distinction also makes an unsuccessful or unclear check easier to handle without quietly treating it as a result. [1][2][3]"
+    }
+  ]
+}
