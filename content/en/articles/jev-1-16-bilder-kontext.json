@@ -1,0 +1,104 @@
+{
+  "slug": "jev-1-16-bilder-kontext",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Jev 1.16: Understanding image and context limits",
+  "dek": "Images and long context stay optional. TypeSafe documents two separate context limits, and Vercel uses different settings for its gateway.",
+  "published": "2026-12-17T20:22:22+01:00",
+  "modified": "2026-12-17T20:22:22+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TypeSafe AI",
+    "Jev 1.16",
+    "decision models"
+  ],
+  "key_takeaways": [
+    "Direct defaults: 64k per request and 32k per question",
+    "The direct opt-in raises both limits to 262k",
+    "Image handling and long context are separate features"
+  ],
+  "hero": {
+    "alt": "Official TypeSafe AI logo beside an illustrated picture frame and layered documents",
+    "caption": "AI-generated background with the official TypeSafe AI company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does a standard request get the full 262k limit?",
+      "a": "No. The provider documents it as an opt-in."
+    },
+    {
+      "q": "Does Jev 1.16 add images from scratch?",
+      "a": "No. TypeSafe reports improved handling; earlier versions already supported image input."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Model changelog - TypeSafe",
+      "publisher": "TypeSafe AI (Changelog)",
+      "url": "https://docs.typesafe.ai/changelog",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - TypeSafe",
+      "publisher": "TypeSafe AI (Modellkatalog)",
+      "url": "https://docs.typesafe.ai/models",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Images - TypeSafe",
+      "publisher": "TypeSafe AI (Bilddokumentation)",
+      "url": "https://docs.typesafe.ai/images",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway - Vercel",
+      "publisher": "Vercel (Gateway-Changelog)",
+      "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "One request has two context limits"
+    },
+    {
+      "t": "p",
+      "x": "TypeSafe lists a default 64k-token limit for the entire request and 32k for each individual question. The entire request includes the shared state and all questions. The per-question limit counts the same state together with any one question. Many short questions can therefore run into a different limit from a long document with only one question. Checking only one of the two defaults does not tell you whether a request fits. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What opting into long context changes"
+    },
+    {
+      "t": "p",
+      "x": "For the direct API, TypeSafe documents a setting on each request that needs long context. The provider lists 262k tokens for both limits when it is enabled. Jev 1.14 and 1.13 already had the option. TypeSafe reports improved handling in 1.16, but still warns that a longer request can be slower and less accurate. Accepting an input of a given size is not evidence that the model reliably finds the relevant information at that size. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Images remain a separate choice"
+    },
+    {
+      "t": "p",
+      "x": "TypeSafe documents PNG and JPEG inputs and a separate opt-in for images in the direct API. A Box question can return coordinates for content in an image. That is different from asking the model to generate an image. The catalog does not list native audio or video input. Treat a photo classification task and a long-document task as different checks instead of using either to infer a general multimedia score. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "How the gateway instructions differ"
+    },
+    {
+      "t": "p",
+      "x": "Vercel describes putting image files in the supplied state and turning on long context through a gateway option. Those are gateway instructions, not proof that the provider's direct configuration can be copied unchanged. Keep the access route with any evaluation record so someone reproducing the check knows which settings and defaults applied. A working configuration on one route does not establish the same behaviour on another route. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains untested"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt reviewed the technical documents without running image requests or pushing a test to the limit. An evaluation can separate input size from the position of the information that a question needs. That distinguishes an accepted request from a useful answer and helps make a reported failure reproducible. [1][2][3][4]"
+    }
+  ]
+}

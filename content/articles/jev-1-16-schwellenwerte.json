@@ -1,0 +1,133 @@
+{
+  "slug": "jev-1-16-schwellenwerte",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Jev 1.16: Schwellenwerte vor dem Wechsel prüfen",
+  "meta": "Jev 1.16 kann dieselbe Eingabe anders bewerten als Jev 1.14 oder 1.13. Ein Vergleich zeigt, welche Fälle an einer Entscheidungsschwelle die Seite wechseln.",
+  "dek": "Jev 1.16 kann dieselbe Eingabe anders bewerten als Jev 1.14 oder 1.13. Ein Vergleich zeigt, welche Fälle an einer Entscheidungsschwelle die Seite wechseln.",
+  "short_answer": "Beim Wechsel zu Jev 1.16 können sich Wahrscheinlichkeiten verschieben. Ein bisher verwendeter Schwellenwert führt dann unter Umständen zu anderen Entscheidungen. TypeSafe empfiehlt einen Vergleich mit eigenen Daten. Dafür braucht es dieselben Eingaben und Fragen pro Version, bekannte Soll-Ergebnisse und eine gesonderte Betrachtung der Fälle nahe der bisherigen Grenze.",
+  "published": "2026-12-17T20:22:40+01:00",
+  "modified": "2026-12-17T20:22:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TypeSafe AI",
+    "Jev 1.16",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "Fragen und Beispieldaten beim Versionsvergleich konstant halten",
+    "Fälle nahe der bisherigen Grenze gesondert ansehen",
+    "Exakte Modellversion protokollieren",
+    "Modellbewertung und ausgeführte Handlung getrennt beurteilen"
+  ],
+  "hero": {
+    "alt": "Offizielles TypeSafe-AI-Logo zwischen illustrierten Skalen ohne Zahlen",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von TypeSafe AI. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was beim Modellwechsel gleich bleiben kann"
+    },
+    {
+      "t": "p",
+      "x": "Eine Anwendung kann dieselben Fragen und Eingaben verwenden und dennoch andere Antworten bekommen. TypeSafes Changelog nennt ausdrücklich mögliche Änderungen der Wahrscheinlichkeiten. Der Anbieter empfiehlt, auf Jev 1.14 oder Jev 1.13 abgestimmte Schwellen mit eigenen Testdaten erneut zu prüfen. Das Problem liegt nicht zwingend am Ausgabeformat. Schon eine kleine Verschiebung eines Zahlenwerts kann eine Grenze überschreiten, an der das Programm unterschiedlich reagiert. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Fälle zuerst interessieren"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel ist die Zuordnung eingehender Dokumente zu einer internen Warteschlange. Die Software kann bei klaren Fällen automatisch zuordnen und bei unklaren Fällen jemanden prüfen lassen. Für den Vergleich sind vor allem Fälle nahe der bisherigen Grenze wichtig. Aussagekräftig sind sowohl neue Fehlzuordnungen als auch Fälle, die das Programm unnötig zur Prüfung weiterreicht. Eine geringe Zahl geänderter Ergebnisse kann schwer wiegen, wenn sich gerade bei einer wichtigen Fallgruppe die Fehler häufen. [1][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Vergleich ohne verzerrte Eingaben"
+    },
+    {
+      "t": "p",
+      "x": "Vercel und TypeSafe nennen die früheren Versionen beim Start weiterhin erreichbar. Für einen Test sollten Eingaben, Fragen, erlaubte Antworten und Auswertungsregeln gleich bleiben. Notieren lässt sich außerdem, welche feste Modellkennung geantwortet hat. Werden gleichzeitig Fragen und Version geändert, lässt sich aus dem Vergleich nicht erkennen, worauf eine Abweichung zurückgeht. Auch eine Prüfung der alten Schwelle ist von der Suche nach einer neuen zu trennen. [1][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Prüfprotokoll gehört die Frage, welche Fehlzuordnung welche Folge auslöst. Eine zu häufige manuelle Prüfung kostet Zeit. Eine fälschlich automatisch zugeordnete Anfrage kann länger beim falschen Team liegen. Für den Vergleich sind beides unterschiedliche Fehler, auch wenn dieselbe Schwelle sie beeinflusst. [1][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Bewertung und Anwendungsentscheidung auseinanderhalten"
+    },
+    {
+      "t": "p",
+      "x": "TypeSafe beschreibt kalibrierte Wahrscheinlichkeiten als Eigenschaft, die man über Gruppen von Vorhersagen beurteilt. Der Wert eines einzelnen Modellergebnisses garantiert dessen Richtigkeit nicht. Das Modell liefert die Bewertung. Eine Anwendung entscheidet über die nächste Handlung. Ein Versionswechsel sollte deshalb nicht unbemerkt ändern, welche Fälle eine menschliche Kontrolle benötigen. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was dieser Vergleich nicht verspricht"
+    },
+    {
+      "t": "p",
+      "x": "Eine Stichprobe ist kein Beleg für jeden späteren Einsatz. Bei einer Prüfung lässt sich festhalten, welche Arten von Eingangsdaten und welche seltenen Fälle tatsächlich enthalten waren. Die Redaktion hat die Dokumentation überprüft, keine Modelle auf eigenen Fällen aufgerufen und ermittelt keinen empfohlenen Zahlenwert. Eine passende Schwelle ergibt sich aus den Folgen falscher Entscheidungen in der jeweiligen Anwendung. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Model changelog - TypeSafe",
+      "publisher": "TypeSafe AI (Changelog)",
+      "url": "https://docs.typesafe.ai/changelog",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Jev 1.16: One small step for model number, one giant leap for prod - TypeSafe AI Blog",
+      "publisher": "TypeSafe AI (Launch)",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "System One - TypeSafe",
+      "publisher": "TypeSafe AI (System One)",
+      "url": "https://docs.typesafe.ai/concepts/system-one",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - TypeSafe",
+      "publisher": "TypeSafe AI (Modellkatalog)",
+      "url": "https://docs.typesafe.ai/models",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway - Vercel",
+      "publisher": "Vercel (Gateway-Changelog)",
+      "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss eine alte Schwelle zwangsläufig geändert werden?",
+      "a": "Nicht zwangsläufig. TypeSafe empfiehlt, das Verhalten auf eigenen Beispielen erneut zu prüfen."
+    },
+    {
+      "q": "Ist eine hohe Wahrscheinlichkeit eine Garantie?",
+      "a": "Nein. Kalibrierung betrifft Gruppen von Vorhersagen. Ein einzelner Wert kann falsch liegen."
+    }
+  ],
+  "related": [
+    "typesafe-jev-1-16-start",
+    "jev-1-16-ltsafe",
+    "jev-1-16-bilder-kontext"
+  ],
+  "internal_link_proposals": [
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+    "jina-decision-v1-entscheidung-modell-start",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+    "jina-decision-v1-entscheidung-modell-start"
+  ]
+}

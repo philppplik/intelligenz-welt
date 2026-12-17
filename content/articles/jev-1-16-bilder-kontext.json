@@ -1,0 +1,127 @@
+{
+  "slug": "jev-1-16-bilder-kontext",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Jev 1.16: Wann Bilder und 262k Kontext zählen",
+  "meta": "Bei Jev 1.16 bleiben Bildverarbeitung und langer Kontext optional. Welche zwei Kontextgrenzen TypeSafe nennt und was Vercel für den Gateway dokumentiert.",
+  "dek": "Bei Jev 1.16 bleiben Bildverarbeitung und langer Kontext optional. Welche zwei Kontextgrenzen TypeSafe nennt und was Vercel für den Gateway dokumentiert.",
+  "short_answer": "TypeSafe meldet Verbesserungen bei Bildern und langem Kontext in Jev 1.16. Beide Funktionen bleiben im Direktzugang optional. Der Anbieter unterscheidet zwischen der Grenze für die gesamte Anfrage und der Grenze pro Frage. Eine ausdrücklich aktivierte Langkontext-Anfrage kann beide Grenzen auf 262k Tokens anheben. Die Zahl ist keine Qualitätszusage.",
+  "published": "2026-12-17T20:22:40+01:00",
+  "modified": "2026-12-17T20:22:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TypeSafe AI",
+    "Jev 1.16",
+    "Entscheidungsmodelle"
+  ],
+  "key_takeaways": [
+    "Standard beim Direktzugang: 64k pro Anfrage, 32k pro Frage",
+    "Opt-in beim Direktzugang: 262k für beide Kontextlimits",
+    "Bildmodus und Langkontext bleiben gesonderte Funktionen",
+    "Keine eigene Messung von Qualität oder Grenzen"
+  ],
+  "hero": {
+    "alt": "Offizielles TypeSafe-AI-Logo neben einer illustrierten Bildkarte und Dokumenten",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von TypeSafe AI. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Grenzen für denselben Aufruf"
+    },
+    {
+      "t": "p",
+      "x": "Im TypeSafe-Katalog stehen standardmäßig 64k Tokens für die ganze Anfrage und 32k für eine einzelne Frage. Die erste Grenze umfasst den gemeinsamen Zustand und alle Fragen zusammen. Die zweite zählt denselben Zustand mit jeweils einer Frage. Eine Anwendung, die nur eine dieser Zahlen prüft, kann die andere überschreiten. Ein Sammelaufruf mit vielen kleinen Fragen und ein Aufruf mit einem einzelnen langen Dokument belasten die Grenzen unterschiedlich. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei aktiviertem Langkontext gilt"
+    },
+    {
+      "t": "p",
+      "x": "TypeSafe nennt für die Direkt-API einen getrennten Schalter je Anfrage. Wird die Funktion verwendet, nennt die Dokumentation 262k Tokens für beide Grenzen. Sie war schon für 1.14 und 1.13 dokumentiert. Neu ist die laut Anbieter verbesserte Verarbeitung, nicht die grundsätzliche Möglichkeit, den Modus zu wählen. Der Katalog warnt, dass längere Anfragen trotzdem langsamer werden und an Genauigkeit verlieren können. Die nominale Grenze beantwortet daher nicht, ob das Modell eine relevante Passage aus einem langen Dokument zuverlässig berücksichtigt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei Bildern anders ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Anbieter-Dokumentation nennt PNG und JPEG und schaltet Bildfunktionen im Direktzugang gesondert frei. Eine Box-Frage kann Koordinaten zu einem Bildinhalt zurückgeben. Das ist keine Bildgenerierung. Die beschriebene Version verarbeitet laut Modellkatalog auch kein natives Audio oder Video. Ein Test mit Bildern sollte deshalb nicht mit einem Test anderer Medienformate vermischt werden. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Vercel für seinen Weg nennt"
+    },
+    {
+      "t": "p",
+      "x": "Vercels Startbeitrag beschreibt Bilddateien im Zustand und eine eigene Gateway-Option für Langkontext. Das ist nicht dieselbe Konfiguration wie beim direkten Aufruf bei TypeSafe. Welche Optionen durchgereicht werden und wie ihr Verhalten behandelt wird, sollte man für die gewählte Schnittstelle prüfen. Ein funktionierender Aufbau auf einer Route ist kein Beleg für das Verhalten auf der anderen. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Anbietergrenze zur Zahl der Fragen ist indirekt. Die Dokumentation nennt keine separate Höchstzahl; jede zusätzliche Frage muss jedoch weiter in das gemeinsame Limit passen und jede Frage einzeln in ihr eigenes. Eine hohe Zahl kurzer Fragen lässt sich deshalb nicht aus der Länge eines Einzelbeispiels ableiten. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was geprüft ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat die Dokumentation verglichen. Sie hat weder eine Bildfrage gestellt noch die Kontextgrenze über einen API-Aufruf getestet. Für eine eigene Prüfung lassen sich Textlänge und Bildmerkmale getrennt variieren. So kann eine Beobachtung einer bestimmten Art von Eingabe zugeordnet werden, statt beide neuen Anbieterclaims in einer einzigen Zahl zu vermischen. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Model changelog - TypeSafe",
+      "publisher": "TypeSafe AI (Changelog)",
+      "url": "https://docs.typesafe.ai/changelog",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Models - TypeSafe",
+      "publisher": "TypeSafe AI (Modellkatalog)",
+      "url": "https://docs.typesafe.ai/models",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Images - TypeSafe",
+      "publisher": "TypeSafe AI (Bilddokumentation)",
+      "url": "https://docs.typesafe.ai/images",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway - Vercel",
+      "publisher": "Vercel (Gateway-Changelog)",
+      "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 262k beim normalen Aufruf verfügbar?",
+      "a": "Nein. TypeSafe dokumentiert den längeren Kontext als Opt-in."
+    },
+    {
+      "q": "Sind Bilder neu in dieser Version?",
+      "a": "Nein. TypeSafe beschreibt bessere Verarbeitung; Bilder waren schon für frühere Versionen dokumentiert."
+    }
+  ],
+  "related": [
+    "typesafe-jev-1-16-start",
+    "jev-1-16-ltsafe",
+    "jev-1-16-schwellenwerte"
+  ],
+  "internal_link_proposals": [
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+    "jina-decision-v1-entscheidung-modell-start",
+    "nvidia-nemotron-3-5-decision-8b-offenes-entscheidungsmodell"
+  ],
+  "backlink_proposals": [
+    "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+    "jina-decision-v1-entscheidung-modell-start"
+  ]
+}
