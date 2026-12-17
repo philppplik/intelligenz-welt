@@ -1,0 +1,116 @@
+{
+  "slug": "google-gnm-v4-gmr-kopfmodell",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Google GMR v4: Vom Gesichtsausschnitt zum 3D-Kopf",
+  "meta": "Google GMR v4 liefert Form-, Ausdrucks- und Kameraparameter für GNM Head. Was sich aus einem einzelnen Ausschnitt schätzen lässt und was nicht.",
+  "dek": "Google GMR v4 liefert Form-, Ausdrucks- und Kameraparameter für GNM Head. Was sich aus einem einzelnen Ausschnitt schätzen lässt und was nicht.",
+  "short_answer": "Google GMR v4 schätzt aus einem zugeschnittenen RGB-Bild die Parameter für das GNM-v4-Kopfmodell. Die Ausgabe enthält Form, Mimik, Gelenkdrehungen und eine Kameraposition. Das Netz erzeugt keine gerenderte Szene, sondern liefert Werte, mit denen das passende Kopfmodell Geometrie berechnen kann. Identitätsabgleich und biometrische Überwachung sind nicht vorgesehen.",
+  "published": "2026-12-17T12:20:26+01:00",
+  "modified": "2026-12-17T12:20:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "Gesichtsanimation"
+  ],
+  "key_takeaways": [
+    "GMR liefert Parameter, kein gerendertes Bild",
+    "253 Form- und 383 Ausdruckskoeffizienten plus Pose und Position",
+    "Zwei TFLite-Aufrufvarianten, eine davon mit Kameraangaben",
+    "Rund 1,87 GB laut Karte, kein Gerätebenchmark der Redaktion"
+  ],
+  "hero": {
+    "alt": "Google-App-Icon vor einer illustrierten Kopfskulptur mit Netzstruktur",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Google. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Warum Parameter keine fertige Szene sind"
+    },
+    {
+      "t": "p",
+      "x": "Der GNM Mesh Regressor verarbeitet laut Google ein Bild von 252 mal 252 Pixeln, das ein einzelnes Gesicht zeigt. Er liefert mehrere Parametergruppen für GNM Head. Das Projekt beschreibt GNM Head als parametrisches Modell, bei dem Form, Ausdruck und Kopfhaltung getrennt gesteuert werden. GMR schätzt dafür passende Werte aus der Bildvorlage; eine andere Komponente setzt sie in Geometrie um. Materialien, Beleuchtung und eine fertig gerenderte Szene gehören nicht zu dem dokumentierten GMR-Ausgabevertrag. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Werte der Modellstand zurückgibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt 253 Koeffizienten für die Form und 383 Koeffizienten für den Ausdruck. Hinzu kommen Rotationsmatrizen für vier Gelenke des Kopfmodells und die geschätzte Wurzelposition relativ zur Kamera. Das Feld für die Form trägt in der API den technischen Namen identity. Gemeint ist die Formkomponente eines parametrischen Kopfes, nicht der Name oder die Wiedererkennung der abgebildeten Person. Google nennt biometrische Identifizierung und Überwachung ausdrücklich als nicht unterstützte Anwendungsfälle. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Mit oder ohne zusätzliche Kameraangabe"
+    },
+    {
+      "t": "p",
+      "x": "Google dokumentiert zwei Varianten des TFLite-Aufrufs: Der Standard erhält nur das Bild. Der zweite nimmt zusätzlich Kamerakalibrierungswerte im Koordinatenraum des Ausschnitts an. Das Modell benötigt für den ersten Pfad keine solche Matrix. Wer zwei Ausgaben aus verschiedenen Verarbeitungsketten miteinander vergleicht, sollte aber wissen, welcher Pfad und welcher Bildausschnitt benutzt wurden. Aus einem einzelnen Bild folgt keine unabhängige Messung der tatsächlichen Kopfgeometrie. Der Forschungsbericht zum GNM-Kopfmodell beschreibt den Hintergrund, ist aber kein eigener Test dieses Releases. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Umfang der Freigabe"
+    },
+    {
+      "t": "p",
+      "x": "Im Hub stehen der TFLite-Stand, eine Prüfsummendatei und Begleitmetadaten. Google nennt rund 1,87 GB für die Modellvariante. Das ist die Dateigröße des Modellstands, nicht der gesamte Speicherbedarf beim Start, beim Berechnen der Geometrie und beim Rendern. Der Modellstand arbeitet pro Ausschnitt und bringt laut Modellkarte weder Mehrpersonenerkennung noch zeitliche Glättung mit. Die Redaktion hat keine Gewichte geladen und keine Aussage zum Speicher- oder Zeitbedarf bestimmter Zielgeräte geprüft. [1][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für Entwickler eines freiwillig nutzbaren Avatars ist eine klare Grenze hilfreich: Ein Render kann visuell stimmig aussehen, ohne dass alle geschätzten Maße exakt zur Vorlage passen. Wer Mimik, Form oder Kopfhaltung beurteilt, sollte diese Gruppen deshalb getrennt betrachten und nicht aus der Qualität der Darstellung auf eine geprüfte Rekonstruktion schließen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/gmr-v4 · Hugging Face",
+      "publisher": "Google (GMR-Modellkarte)",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/GNM",
+      "publisher": "Google (GNM-Projekt)",
+      "url": "https://github.com/google/GNM",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "GNM Head: A Generative aNthropometric Model of the human head",
+      "publisher": "Forschungsbericht zu GNM Head",
+      "url": "https://arxiv.org/abs/2607.23687",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "gmr-v4",
+      "publisher": "Hugging Face (GMR-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/gmr-v4",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wofür steht identity in GMR?",
+      "a": "Für Koeffizienten der individuellen Modellform. Das ist kein Identitätsnachweis und kein Abgleich mit einer Personendatenbank."
+    },
+    {
+      "q": "Kann man aus der Datei direkt eine 3D-Szene öffnen?",
+      "a": "Nein. Die dokumentierte Ausgabe muss im passenden GNM-Kopfmodell weiterverarbeitet werden."
+    }
+  ],
+  "related": [
+    "google-gnm-v4-start",
+    "google-gnm-v4-tflite-lokal",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "internal_link_proposals": [
+    "google-gnm-v4-start",
+    "google-gnm-v4-tflite-lokal",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "backlink_proposals": []
+}

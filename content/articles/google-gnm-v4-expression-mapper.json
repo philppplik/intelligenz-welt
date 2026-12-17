@@ -1,0 +1,116 @@
+{
+  "slug": "google-gnm-v4-expression-mapper",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Google GNM Mapper: Von Mimik zu OpenXR-Werten",
+  "meta": "Der GNM Expression Mapper v4 wandelt 383 Ausdruckskoeffizienten in 68 OpenXR-Werte um. Acht Blickkanäle bleiben dabei laut Google absichtlich null.",
+  "dek": "Der GNM Expression Mapper v4 wandelt 383 Ausdruckskoeffizienten in 68 OpenXR-Werte um. Acht Blickkanäle bleiben dabei laut Google absichtlich null.",
+  "short_answer": "Googles Expression Mapper v4 nimmt 383 Ausdruckskoeffizienten von GNM Head entgegen und liefert 68 Steuerwerte für Gesichts- und Zungenformen in Androids OpenXR-Erweiterung. Er verarbeitet keine Fotos oder Videos selbst. Acht Blickkanäle werden laut Modellkarte auf null gesetzt. Der kleine TFLite-Download ist damit nur ein Baustein für eine Anwendung.",
+  "published": "2026-12-17T12:20:26+01:00",
+  "modified": "2026-12-17T12:20:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "Gesichtsanimation"
+  ],
+  "key_takeaways": [
+    "383 fest definierte Eingabewerte, 68 Ausgabekanäle",
+    "Ohne Umrechnung nicht mit anderen Ausdrucksbasen kompatibel",
+    "Acht Blickkanäle bleiben null und sind keine Messwerte",
+    "Mapper-Laufzeit ist nicht die Laufzeit eines gesamten Avatars"
+  ],
+  "hero": {
+    "alt": "Google-App-Icon vor illustrierten Reglern und stilisierten Ausdrucksformen",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Google. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was sich mit dem Mapper übersetzen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Das GNM-v4-Kopfmodell verwendet 383 Koeffizienten, um einen Gesichtsausdruck zu beschreiben. Eine andere Anwendung kann dieselbe Mimik über Bedeutungen wie einzelne Gesichts- und Zungenformen steuern. Der Expression Mapper verbindet diese beiden Darstellungen. Laut Google erzeugt er aus den 383 Eingangswerten 68 Steuerwerte zwischen null und eins in der Reihenfolge der Android-Gesichtserweiterung für OpenXR. Davon entfallen 63 auf Gesicht und fünf auf Zunge. Khronos führt die benannte Funktion als eigene Erweiterung. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Eingaben nicht passen"
+    },
+    {
+      "t": "p",
+      "x": "Der Mapper erwartet die vollständige Ausdrucksbasis von GNM v4.0 für den Kopf. Andere GNM-Versionen oder andere Kopfmodelle sind laut Karte ohne Umrechnung der Basis nicht kompatibel. Eine andere Liste mit ebenfalls 383 Zahlen ist deshalb keine gleichwertige Eingabe. GMR kann die benötigten GNM-v4-Ausdruckswerte erzeugen, gibt aber zusätzlich Form- und Posenwerte aus. Der Mapper verarbeitet hier nur die Ausdrucksgruppe. Er kann weder aus einer Bilddatei direkt Werte lesen noch einen Nutzer identifizieren. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum acht Nullwerte wichtig sind"
+    },
+    {
+      "t": "p",
+      "x": "Google dokumentiert acht Blickkanäle, die immer den Wert null zurückgeben. Das heißt nicht, dass eine Person im gerade verarbeiteten Bild geradeaus schaut. Es heißt, dass der Mapper diese Kanäle nicht schätzt. Eine Animation sollte solche Werte nicht als unabhängige Blickmessung ausgeben. Auch Kopfbewegung ist ein anderes Signal als die hier übersetzten Gesichtsformen. Das ist gerade beim Zusammenbau mehrerer Komponenten wichtig, weil gleich benannte Ausgabewerte sonst mit nicht vorhandenen Messungen verwechselt werden können. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für Entwickler folgt daraus eine klare Schnittstelle: Die Anwendung sollte festhalten, welche Ausdrucksbasis sie vor dem Mapper berechnet und welche Steuerwerte sie danach an ihr Figurenmodell weitergibt. Ein falsch zugeordneter Eintrag kann eine andere Bewegung steuern, obwohl der Modellaufruf technisch erfolgreich war. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei der Nutzung hinzukommt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte listet eine TFLite-Datei von rund 2,58 MiB. Die Hub-Metadaten nennen zusätzlich die Begleitdateien. Googles eigener Laufzeitwert misst nur den Mapper unter dem angegebenen LiteRT-Aufbau und enthält keinen Python-Hüllenaufwand. Bildaufnahme, Schätzung der Eingangswerte, Übertragung an eine Zielanwendung und Renderzeit gehören nicht zu diesem Messwert. Auch das ständige Aktualisieren von Mimik in einer Animation erfordert weitere Schritte, weil das Netz einzelne Eingaben ohne zeitliche Glättung bearbeitet. Die Redaktion hat den Baustein nicht geladen und keine komplette Anwendung gemessen. [1][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/gnm-expression-mapper-v4 · Hugging Face",
+      "publisher": "Google (Expression-Mapper-Modellkarte)",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/gmr-v4 · Hugging Face",
+      "publisher": "Google (GMR-Modellkarte)",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "XR_ANDROID_face_tracking(3)",
+      "publisher": "Khronos (OpenXR-Spezifikation)",
+      "url": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XR_ANDROID_face_tracking.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "gnm-expression-mapper-v4",
+      "publisher": "Hugging Face (Mapper-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann man den Mapper mit einem Foto starten?",
+      "a": "Nein. Er braucht die Ausdruckskoeffizienten des GNM-v4-Kopfmodells als Eingabe."
+    },
+    {
+      "q": "Unterstützt jedes OpenXR-Gerät die Ausgabe automatisch?",
+      "a": "Das ist nicht aus dem Modell ableitbar. Der Mapper nutzt das Format einer bestimmten Android-Erweiterung; Unterstützung muss für das konkrete Gerät geprüft werden."
+    }
+  ],
+  "related": [
+    "google-gnm-v4-start",
+    "google-gnm-v4-tflite-lokal",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "internal_link_proposals": [
+    "google-gnm-v4-start",
+    "google-gnm-v4-tflite-lokal",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "backlink_proposals": []
+}

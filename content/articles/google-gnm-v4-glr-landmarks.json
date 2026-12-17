@@ -1,0 +1,110 @@
+{
+  "slug": "google-gnm-v4-glr-landmarks",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Google GLR v4: Was 729 Gesichtspunkte zeigen",
+  "meta": "GLR v4 schätzt 729 zweidimensionale Punkte in einem Gesichtsausschnitt. Was Koordinaten, Unsicherheit und die zwei TFLite-Varianten bedeuten.",
+  "dek": "GLR v4 schätzt 729 zweidimensionale Punkte in einem Gesichtsausschnitt. Was Koordinaten, Unsicherheit und die zwei TFLite-Varianten bedeuten.",
+  "short_answer": "Googles GLR v4 gibt für ein zugeschnittenes Bild 729 zweidimensionale Punkte zurück, darunter 66 für die Zunge. Dazu meldet das Modell pro Punkt eine räumliche Unsicherheit. Zwei TFLite-Varianten richten sich an unterschiedliche Rechenbudgets. Das Modell arbeitet mit einzelnen Bildern und ist nicht für die biometrische Identifizierung bestimmt.",
+  "published": "2026-12-17T12:20:25+01:00",
+  "modified": "2026-12-17T12:20:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "Gesichtsanimation"
+  ],
+  "key_takeaways": [
+    "729 Punkte im Ausschnitt, darunter 66 Zungenpunkte",
+    "Koordinaten im Pixelraum plus getrennte geschätzte Unsicherheit",
+    "Small und Large als unterschiedliche TFLite-Dateien",
+    "Kein eingebautes Mehrpersonen-Tracking oder Identitätsabgleich"
+  ],
+  "hero": {
+    "alt": "Google-App-Icon vor einer stilisierten Büste und verteilten Punkten",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Google. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was der Landmarker abbildet"
+    },
+    {
+      "t": "p",
+      "x": "Der GNM Landmark Regressor erhält einen Ausschnitt mit einem Gesicht. Laut Modellkarte ist der Eingang ein RGB-Bild von 448 mal 448 Pixeln. Die Ausgabe enthält 729 Punktkoordinaten, darunter 663 für das Gesicht und 66 für die Zunge. Sie sind Positionen im zweidimensionalen Ausschnitt, keine räumliche Rekonstruktion mit Tiefenwerten. Wer in einer Anwendung einen Punkt auf dem ursprünglichen Bild darstellen will, muss wissen, wie der Ausschnitt erzeugt wurde. Die ausgegebenen Koordinaten sind laut Karte nicht auf einen einheitlichen Wertebereich normalisiert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Unsicherheit bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Für jeden Punkt meldet GLR laut Karte eine Varianz im Pixelraum. Kleinere Werte stehen für geringere geschätzte Unsicherheit. Das ist keine Garantie, dass ein bestimmter Punkt richtig liegt, und kein Wert für die Identität einer Person. Ein fehlender oder verdeckter Bereich kann eine Schätzung besonders schwer machen. Wer Punkte für eine Animation nutzt, sollte geschätzte Position und Verlässlichkeit getrennt behandeln, statt alle Punkte allein wegen ihrer Anwesenheit gleich stark zu gewichten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Varianten, dieselbe beschriebene Aufgabe"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte listet GLR-Small als ungefähr 33 MB große TFLite-Datei und GLR-Large als rund 1,59 GB große Datei. Google beschreibt die kleine Variante für weniger rechenstarke Umgebungen und die große unter anderem für aufwendigere Auswertungen. Die Hub-Metadaten weisen getrennte Dateien und passende Metadaten für beide Varianten aus. Größe allein sagt nichts über die Geschwindigkeit einer gesamten Anwendung auf einem bestimmten Telefon aus. Auch die gemeldeten Vergleichswerte stammen von Google und sind keine eigene Abnahme. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Gerätevergleich sollte man dieselben vorbereiteten Ausschnitte verwenden und den Aufwand für das Finden und Zuschneiden des Gesichts getrennt betrachten. Sonst kann ein schnellerer Verarbeitungsschritt einen langsameren Modelllauf verdecken oder umgekehrt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was für eine Animation noch fehlt"
+    },
+    {
+      "t": "p",
+      "x": "GLR arbeitet laut Modellkarte bildweise und erkennt nicht selbst mehrere Personen in einer Szene. Zeitliche Glättung ist nicht eingebaut. Für ein freiwillig aufgenommenes Testvideo kann ein Entwickler daher getrennt prüfen, ob die Bildausschnitte sinnvoll sind und ob die übergebenen Punkte über mehrere Bilder hinweg ruhig genug bleiben. Wer stattdessen eine räumliche Kopfgeometrie braucht, benötigt weitere Modellteile. In Googles GNM-Projekt sind Punkte und parametrisches Kopfmodell getrennt beschrieben. Eine biometrische Identifizierung oder Überwachung gehört laut Modellkarte nicht zum vorgesehenen Einsatz. Die Redaktion hat keine eigenen Gesichtsdaten verarbeitet. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/glr-v4 · Hugging Face",
+      "publisher": "Google (GLR-Modellkarte)",
+      "url": "https://huggingface.co/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "glr-v4",
+      "publisher": "Hugging Face (GLR-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/GNM",
+      "publisher": "Google (GNM-Projekt)",
+      "url": "https://github.com/google/GNM",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann GLR allein eine räumliche Geometrie ausgeben?",
+      "a": "Nein. Die dokumentierte Ausgabe von GLR enthält zweidimensionale Punkte und deren Unsicherheit."
+    },
+    {
+      "q": "Ist ein niedriger Varianzwert ein Beweis für einen genauen Punkt?",
+      "a": "Nein. Er beschreibt die Schätzung des Modells, nicht eine unabhängige Kontrolle."
+    }
+  ],
+  "related": [
+    "google-gnm-v4-start",
+    "google-gnm-v4-tflite-lokal",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "internal_link_proposals": [
+    "google-gnm-v4-start",
+    "google-gnm-v4-tflite-lokal",
+    "google-ml-kit-decisions-api-entscheidungen-auf-dem-geraet"
+  ],
+  "backlink_proposals": []
+}
