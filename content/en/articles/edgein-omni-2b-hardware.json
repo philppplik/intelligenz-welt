@@ -1,0 +1,92 @@
+{
+  "slug": "edgein-omni-2b-hardware",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Where the EdgeIn-Omni-2B reference runtime runs",
+  "dek": "EdgeInstant publishes an NVIDIA reference runtime and reports separate Rockchip results. File size, memory and response time are distinct.",
+  "published": "2026-12-18T00:24:06+01:00",
+  "modified": "2026-12-18T00:24:06+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EdgeInstant",
+    "EdgeIn-Omni-2B",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "The public reference voice route uses NVIDIA and CUDA",
+    "Rockchip measurements use separately optimized inference programs",
+    "INT8 depends on the bundled runtime"
+  ],
+  "hero": {
+    "alt": "EdgeInstant logo between illustrated circuit boards",
+    "caption": "AI-generated background with the official EdgeInstant company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is the board-price figure a deployment price?",
+      "a": "No. The provider describes it as a reference price for a board or device."
+    },
+    {
+      "q": "Is INT8 a separate parameter count?",
+      "a": "No. The developer lists 3.0B total for both versions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EdgeInstant/EdgeIn-Omni-2B · Hugging Face",
+      "publisher": "EdgeInstant (Modellkarte)",
+      "url": "https://huggingface.co/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "EdgeInstant/EdgeIn-Omni-2B",
+      "publisher": "EdgeInstant (Quellprojekt)",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The public reference path"
+    },
+    {
+      "t": "p",
+      "x": "The GitHub instructions for a voice conversation specify an NVIDIA GPU, the CUDA Toolkit, a C++ compiler and a supported Python version. That is the route documented for the public reference runtime. It does not establish that every device in the provider's measurement table runs that same package. A hardware choice needs a verified runtime for the device and for the functions the buyer intends to use. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How to read the Rockchip numbers"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant reports average response delays of 0.8 to 1.4 seconds for an RK3576 board and 0.5 to 0.7 seconds for an RK3588. It says the platforms in that table use chip-optimized inference programs. A reference price for a board is not a quote for an assembled system. Intelligenz Welt did not buy hardware or repeat the benchmarks. The measurements should not be treated as a promise about the application's own workload. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The regular and INT8 packages are different choices"
+    },
+    {
+      "t": "p",
+      "x": "The README gives 6.9 GB size and 7.5 GB memory for the regular package, and 3.5 GB size and 5.7 GB memory for INT8. These are separate provider figures, not measurements of any hardware selected by the reader. Both versions have 3.0 billion parameters according to EdgeInstant. It documents INT8 for voice conversation with the bundled runtime, not for Transformers or vLLM. The smaller download should not override that compatibility difference. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Record where the clock starts"
+    },
+    {
+      "t": "p",
+      "x": "A comparison should keep the device, runtime, package and workload in the same record. Timing a short text generation is different from timing a response in a voice session. EdgeInstant says the first startup compiles CUDA kernels. Measuring startup as part of one run and excluding it from another would make those observations hard to compare. Interactive tests can also record whether the conversation is already running when the input arrives. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What still needs testing"
+    },
+    {
+      "t": "p",
+      "x": "Published board examples do not settle a purchase decision on their own. A model may fit without meeting a useful response time. An isolated timing result may also tell little about how stable the setup is across inputs. The documentation supplies examples and requirements; it does not guarantee performance in the reader's environment. [1][2]"
+    }
+  ]
+}

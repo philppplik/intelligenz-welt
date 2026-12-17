@@ -1,0 +1,96 @@
+{
+  "slug": "youtu-vl2-32b-kontext",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What 256K context means for Tencent's Youtu-VL 2.0",
+  "dek": "Tencent lists 262,144 tokens. Its longer 512K and one-million-token measurements are latency results, not quality evaluations.",
+  "published": "2026-12-18T00:27:20+01:00",
+  "modified": "2026-12-18T00:27:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Youtu-VL 2.0",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "Tencent's model card states 262,144 tokens, or 256K",
+    "Published quality results differ by benchmark",
+    "512K and one million tokens refer to latency measurements"
+  ],
+  "hero": {
+    "alt": "Tencent logo beside illustrated documents on a long path",
+    "caption": "AI-generated background with the official Tencent company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does the report certify quality at one million tokens?",
+      "a": "No. It labels the larger points as latency results."
+    },
+    {
+      "q": "Is 15.2 trillion the amount in the last stage?",
+      "a": "No. Tencent gives it as the overall training total."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Youtu-VL-A4B-Base · Hugging Face",
+      "publisher": "Tencent (Modellkarte)",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+      "publisher": "Youtu Foundation Model Team (Forschungsbericht)",
+      "url": "https://arxiv.org/abs/2611.40926v1",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Where 256K comes from"
+    },
+    {
+      "t": "p",
+      "x": "Tencent lists 262,144 tokens for Youtu-VL2.0-32B-A4B-Base and calls it 256K. Its report describes a pretraining schedule with several stages and increasing context lengths. The team reports 15.2 trillion pretraining tokens across the schedule. That is not the amount used in the final long-context stage alone. It is also distinct from the model-card length: total training tokens and context per request represent different properties. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The task matters for interpreting a quality score"
+    },
+    {
+      "t": "p",
+      "x": "The model card lists RULER at 256K and MRCR v2 over the 128K to 256K range. Youtu is below the three listed alternatives at the particular RULER 256K row and above them on the displayed MRCR v2 row for the longer range. These different results are a reason to read the task label alongside the score. Neither is a general accuracy guarantee for a large document. The comparison comes from Tencent's report, not a replication by Intelligenz Welt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the longer plots show"
+    },
+    {
+      "t": "p",
+      "x": "Tencent also shows latency measurements at 512K and one million tokens. The card explicitly says those points are not accuracy results beyond the 256K training window. Measuring time to the first token is different from testing whether a model can locate and use an important piece of evidence buried in a long document. A visible timing point is not sufficient evidence for claiming a reliable million-token application. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Compare text and image inputs deliberately"
+    },
+    {
+      "t": "p",
+      "x": "The report distinguishes text-only timing plots from vision-language timing plots. A test for one use case should record what type of input it sends and where important information appears. A visual cue near the beginning may present another test from a written clue near the end. Holding the scoring rule and output budget steady helps separate the effect of longer inputs from other changes. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The latency tests also used a fixed output length, which matters when comparing request durations. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains untested"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt compared the model card and report. It did not load the weights, submit a long request or measure latency. The published numbers provide a way to frame a workload test. They do not establish that a specific application meets its accuracy or duration requirement. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "youtu-vl2-32b-moe",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Youtu-VL 2.0: Was 32B und A4B wirklich zählen",
+  "meta": "Tencent zählt 32 Milliarden Parameter für sein Basismodell und rund vier Milliarden aktive je Token. Warum der Engram-Speicher gesondert ausgewiesen ist.",
+  "dek": "Tencent zählt 32 Milliarden Parameter für sein Basismodell und rund vier Milliarden aktive je Token. Warum der Engram-Speicher gesondert ausgewiesen ist.",
+  "short_answer": "Tencent nennt für Youtu-VL2.0-32B-A4B-Base 32 Milliarden Parameter und etwa vier Milliarden aktive pro Token. Text und Bildmerkmale laufen durch einen gemeinsamen Decoder. Ein separat gezählter Engram-Speicher arbeitet an Textpositionen. Die Parameterzahlen beschreiben die Architektur und ersetzen weder eine Speicherrechnung noch einen Test konkreter multimodaler Aufgaben.",
+  "published": "2026-12-18T00:27:19+01:00",
+  "modified": "2026-12-18T00:27:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Youtu-VL 2.0",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "48 Decoder-Schichten laut Tencent",
+    "Text und aufbereitete Bildmerkmale im selben Decoder",
+    "32B ohne die im Bericht separat gezählte Engram-Tabelle",
+    "Etwa 4B aktiv pro Token ist keine Speicheranforderung"
+  ],
+  "hero": {
+    "alt": "Tencent-Logo über einer Illustration verteilter Expertenknoten",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Tencent. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Ein Decoder für Text und Bildmerkmale"
+    },
+    {
+      "t": "p",
+      "x": "Der Forschungsbericht beschreibt einen Qwen3-VL-Bildencoder. Seine Merkmale werden aufbereitet, bevor sie mit Text durch denselben autoregressiven Decoder laufen. Dieser Decoder hat 48 Schichten. Gemeinsam verarbeitete Eingaben bedeuten nicht, dass der gesamte Rechenweg für Text- und Bildpositionen identisch ist. Tencent beschreibt getrennte Pfade innerhalb der gemeinsamen Architektur, um einen Teil der Kapazität nach Eingabeart zuzuordnen. Der Bericht bezieht die beschriebenen Messungen auf das Basismodell, nicht auf einen beliebigen späteren Dienst. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Experten ausgewählt werden"
+    },
+    {
+      "t": "p",
+      "x": "Tencent beschreibt zunächst eine dichte Schicht und danach Schichten mit einer Auswahl aus 128 Experten. Je Token werden laut Modellkarte acht aus dem gemeinsamen Pool ausgewählt. Zusätzlich gibt es gemeinsam genutzte Experten, die nach Eingabeart aufgeteilt sind. Damit bedeutet gemeinsam nicht, dass alle Tokens dieselben Teile des Netzes nutzen. Ungefähr vier Milliarden aktive Parameter pro Token sind die vom Anbieter genannte Größenordnung, keine feste VRAM-Angabe oder Messung von Antwortzeiten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die 32B nicht alle Tabellen umfassen"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht schließt die Engram-Tabelle mit 8,41 Milliarden Parametern aus den 32 Milliarden aus. Tencent beschreibt jeden Zugriff auf diesen Zusatzspeicher als auf Textpositionen beschränkt. Die Hub-Ansicht nennt 40B, während die Modellkarte 32B ausweist. Die explizite Auslassung der Tabelle erklärt, warum eine alleinstehende Größenangabe hier eine Zählkonvention braucht. Wie Hugging Face das angezeigte Feld im Detail berechnet, ist durch die Textquellen nicht belegt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Architektur für die Planung bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Gesamtparameter, pro Token genutzte Parameter und separat gespeicherte Tabellen beantworten unterschiedliche Fragen. Für ein Gerät zählt neben den Gewichten, welche Teile die Laufzeit lädt und wie viel zusätzlichen Zustand sie benötigt. Für einen eigenen Vergleich müssten deshalb Dateiformat und Speicher unter einer konkreten Eingabe gemeinsam notiert werden. Die Architektur liefert keine allgemeingültige Speicherzahl für Text, Bilder und lange Kontexte. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt bfloat16, während der Bericht die separat gespeicherte Engram-Tabelle genauer beschreibt. Daher ist auch das Datenformat pro Teil zu prüfen und nicht einfach aus einer gemeinsamen Kurzbezeichnung für alle Dateien abzuleiten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Stand der Prüfung"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat den Forschungsbericht mit der Modellkarte verglichen. Sie hat keine Expertenauswahl beobachtet und keinen Checkpoint geladen. Die Angaben zu Schichten, Routing und der Rolle der Tabelle stammen vom Entwickler. Ein tatsächlicher Vorteil bei einer Aufgabe wäre separat zu messen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Youtu-VL-A4B-Base · Hugging Face",
+      "publisher": "Tencent (Modellkarte)",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+      "publisher": "Youtu Foundation Model Team (Forschungsbericht)",
+      "url": "https://arxiv.org/abs/2611.40926v1",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wieso steht im Hub 40B?",
+      "a": "Die Seite zeigt diesen Wert. Tencent zählt die Engram-Tabelle im Bericht getrennt; die genaue Hub-Zählweise ist nicht bestätigt."
+    },
+    {
+      "q": "Muss nur ein 4B-Netz geladen werden?",
+      "a": "Die aktive Teilmenge ist keine Angabe über die zu ladenden Dateien."
+    }
+  ],
+  "related": [
+    "youtu-vl2-32b-a4b-base-start",
+    "youtu-vl2-32b-kontext",
+    "youtu-vl2-32b-runtime"
+  ],
+  "internal_link_proposals": [
+    "inkling-interaction-start",
+    "matilda-quokka-1-40b-start",
+    "tencent"
+  ],
+  "backlink_proposals": [
+    "inkling-interaction-start",
+    "matilda-quokka-1-40b-start"
+  ]
+}

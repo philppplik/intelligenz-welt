@@ -1,0 +1,98 @@
+{
+  "slug": "edgein-omni-2b-vollduplex",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What full duplex changes in EdgeIn-Omni-2B",
+  "dek": "EdgeInstant says its model keeps listening while it speaks. Acknowledgements, interruptions and replacements are different tests.",
+  "published": "2026-12-18T00:24:06+01:00",
+  "modified": "2026-12-18T00:24:06+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EdgeInstant",
+    "EdgeIn-Omni-2B",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "The interaction mode is designed to keep listening during playback",
+    "The 86% result came from EdgeInstant's evaluation",
+    "A pause does not prove a correction carried through"
+  ],
+  "hero": {
+    "alt": "EdgeInstant logo over two illustrated sound waves",
+    "caption": "AI-generated background with the official EdgeInstant company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is interruption accuracy the same as response time?",
+      "a": "No. Measure them separately."
+    },
+    {
+      "q": "Does the result establish performance in every audio setup?",
+      "a": "No. Microphone, playback and the test cases affect what a comparison means."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EdgeInstant/EdgeIn-Omni-2B · Hugging Face",
+      "publisher": "EdgeInstant (Modellkarte)",
+      "url": "https://huggingface.co/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "EdgeInstant/EdgeIn-Omni-2B",
+      "publisher": "EdgeInstant (Quellprojekt)",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "docs/release/evaluation.md",
+      "publisher": "EdgeInstant (Evaluationsdokumentation)",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B/blob/main/docs/release/evaluation.md",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Listening while answering"
+    },
+    {
+      "t": "p",
+      "x": "A turn-based interaction treats the user's input and the model's reply as separate steps. EdgeInstant describes a full-duplex mode that continues taking speech input during output. Its goal is to distinguish a brief acknowledgement from an interruption or a new question. Detecting a sound is only part of that job. A model should respond differently to a listener saying they understand and a listener correcting the direction of the answer. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the benchmark measures"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant reports 86% correctly handled interruptions on Full-Duplex-Bench v1.5. That is a provider result in the documented evaluation, not an independent result on the reader's device. It does not establish transcription quality for all speakers or general correctness of the response. It also does not tell you, by itself, how much time passes before the original speech stops or the corrected reply begins. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Listen for what happens after the interruption"
+    },
+    {
+      "t": "p",
+      "x": "Suppose someone corrects a place name while asking for directions. If the voice pauses but continues using the old place, one part of the interaction worked and another did not. If someone only says they understand and the model cuts off the answer, that is a different error. A useful evaluation keeps these cases apart and checks whether the next answer reflects the correction rather than relying only on the fact that speech stopped. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the audio setup matters"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant documents a conversation runtime alongside the model. It recommends headphones so a microphone does not capture the model's own output. Playback leaking into input changes the signal the model receives and can make a short user interjection harder to distinguish. Record the setup when comparing results. An interruption test made in a quiet setup is not necessarily transferable to one with a speaker playing next to the microphone. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains unverified"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt read the provider's design and evaluation documentation without running a session. An application test can separate interruption handling, delays and whether corrections carry over to the next answer. None of those measurements is a substitute for the others. The published score is a starting point rather than a guarantee of performance with a particular speaker or device. [1][2][3]"
+    }
+  ]
+}

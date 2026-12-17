@@ -1,0 +1,92 @@
+{
+  "slug": "edgein-omni-2b-modalitaeten",
+  "lang": "en",
+  "type": "explainer",
+  "title": "EdgeIn-Omni-2B: what goes in and comes out",
+  "dek": "EdgeInstant lists text, speech, image and video input, with text and speech output. A conversation runtime is not the same as a single request.",
+  "published": "2026-12-18T00:24:06+01:00",
+  "modified": "2026-12-18T00:24:06+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EdgeInstant",
+    "EdgeIn-Omni-2B",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "Inputs include text, speech, images and video",
+    "Documented outputs are text and speech",
+    "The voice loop and individual generation examples use different routes"
+  ],
+  "hero": {
+    "alt": "EdgeInstant logo over illustrated cards for text, sound and images",
+    "caption": "AI-generated background with the official EdgeInstant company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can EdgeIn-Omni-2B generate video?",
+      "a": "Video is listed as input. The documented outputs are text and speech."
+    },
+    {
+      "q": "Does local inference prove a whole app is offline?",
+      "a": "No. Check what the surrounding application does with data."
+    }
+  ],
+  "sources": [
+    {
+      "title": "EdgeInstant/EdgeIn-Omni-2B · Hugging Face",
+      "publisher": "EdgeInstant (Modellkarte)",
+      "url": "https://huggingface.co/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "EdgeInstant/EdgeIn-Omni-2B",
+      "publisher": "EdgeInstant (Quellprojekt)",
+      "url": "https://github.com/EdgeInstant/EdgeIn-Omni-2B",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Four input types and two kinds of output"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant lists text, speech, images and video as input. It documents text and speech as output. A model can use an image to answer a question in text without being able to generate images. Video input similarly does not mean video output. Before choosing an integration, identify what the application needs to send and what its next step needs to receive. Those are separate decisions about the interface. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the provider describes the model"
+    },
+    {
+      "t": "p",
+      "x": "The developer describes an Encoder, Thinker and Talker arrangement. The model card says the model aligns input modalities in a shared representation and generates speech in the Talker. An architecture description is not a compatibility table for every API or package. A successful example with one photograph would not establish the useful duration or frame rate for a video stream. An application would need to verify those conditions against its own inputs. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Conversation and single requests differ"
+    },
+    {
+      "t": "p",
+      "x": "The reference project describes a server for voice conversation and separate examples for using Transformers. The inputs accepted by a particular interface should be verified separately from the overall model description. The regular model and INT8 distribution also differ in runtime compatibility. A team should not infer that they have identical options from the shared part of the model name. Check the precise mode and package before treating two results as comparable. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Local processing is a property of a setup"
+    },
+    {
+      "t": "p",
+      "x": "EdgeInstant describes running perception, reasoning and speech generation locally. That does not establish how a separate application handles content if it adds services or external tools. A data-flow check should distinguish steps that stay on the device from steps performed by components supplied by the application. The model being designed for a device does not automatically make every surrounding component offline. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains untested"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt checked the model card and the reference project without running text, speech, image or video requests. Record the input and output type, package and runtime for each test. This makes it possible to distinguish a problem in a particular interface from a broader model limitation. [1][2]"
+    }
+  ]
+}

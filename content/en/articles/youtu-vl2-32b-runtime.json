@@ -1,0 +1,102 @@
+{
+  "slug": "youtu-vl2-32b-runtime",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Running Youtu-VL 2.0: what Tencent documents",
+  "dek": "Tencent describes SGLang and Transformers routes. Its eight-GPU timing setup is not a hardware requirement for every deployment.",
+  "published": "2026-12-18T00:27:20+01:00",
+  "modified": "2026-12-18T00:27:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Youtu-VL 2.0",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "Separate SGLang and Transformers routes are documented",
+    "The Transformers example loads custom repository code",
+    "Eight GPUs describe a test setup, not a general minimum"
+  ],
+  "hero": {
+    "alt": "Tencent logo beside two illustrated server racks",
+    "caption": "AI-generated background with the official Tencent company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does seeing the weights prove stock runtime support?",
+      "a": "No. Tencent documents separate software requirements and custom code."
+    },
+    {
+      "q": "Were inference or memory tested independently?",
+      "a": "No. This review checked the published documentation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Youtu-VL-A4B-Base · Hugging Face",
+      "publisher": "Tencent (Modellkarte)",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+      "publisher": "Youtu Foundation Model Team (Forschungsbericht)",
+      "url": "https://arxiv.org/abs/2611.40926v1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "LICENSE.txt",
+      "publisher": "Tencent (Lizenzbedingungen)",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base/resolve/main/LICENSE.txt",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Separate the checkpoint and the runtime"
+    },
+    {
+      "t": "p",
+      "x": "Tencent ships the weights along with custom modeling code. The model card points to a serving guide for SGLang and separately gives a Transformers route. Treat these as distinct environments. A deployment plan should identify the implementing software, the revision of the model package and the input types documented for that route. A weight file being available does not show that an existing server can run it without changes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Review the Transformers dependencies"
+    },
+    {
+      "t": "p",
+      "x": "Tencent specifies CUDA-capable PyTorch, compatible torchvision and attention libraries. It says the KDA implementation requires Flash Linear Attention even for text-only inference. The example also allows repository model code to load. That setting is not an independent security review. For a use permitted by the model terms, it is worth checking the exact revision, dependencies and provenance before executing code, and keeping production credentials out of a trial environment. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Start with the base model's intended task"
+    },
+    {
+      "t": "p",
+      "x": "Tencent says the checkpoint is intended for raw prompts and few-shot continuation. A sample generation request is not evidence that the model has been tuned as a conversational assistant. The card gives examples involving text and images, but an application still needs to determine how it will assess the outputs and what format its users need. The existence of a template does not settle that decision. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the latency setup actually measured"
+    },
+    {
+      "t": "p",
+      "x": "The provider's comparison used BF16 on eight GPUs in one node. It ran one request at a time and generated 256 tokens. Those conditions belong to the reported results. They do not establish eight GPUs as a minimum or prove that a single accelerator works. A workload test should record context length, the number of concurrent requests and memory use alongside startup success. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "For reproducibility, record whether elapsed time includes loading the model or starts only after the server is ready. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What has not been verified here"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt read the guides and license without running repository code, downloading model weights, or testing an endpoint. Technical compatibility remains separate from permission to use the release. In particular, a successful installation would not settle the condition Tencent publishes concerning use within the EU. [1][2][3]"
+    }
+  ]
+}

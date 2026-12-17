@@ -1,0 +1,96 @@
+{
+  "slug": "youtu-vl2-32b-moe",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What 32B and A4B count in Tencent's Youtu-VL 2.0",
+  "dek": "Tencent reports 32B parameters and roughly 4B active per token. Its technical report counts a separate Engram table outside that headline total.",
+  "published": "2026-12-18T00:27:20+01:00",
+  "modified": "2026-12-18T00:27:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Youtu-VL 2.0",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "A shared 48-layer decoder processes text and visual features",
+    "The report excludes a separate Engram table from 32B",
+    "About 4B active per token does not specify system memory requirements"
+  ],
+  "hero": {
+    "alt": "Tencent logo over an illustration of routed expert nodes",
+    "caption": "AI-generated background with the official Tencent company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Why does the Hub display 40B?",
+      "a": "The public card and interface differ; the report confirms separate counting, not the exact Hub calculation."
+    },
+    {
+      "q": "Can a deployment size memory from the active count?",
+      "a": "Not from the active count alone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Youtu-VL-A4B-Base · Hugging Face",
+      "publisher": "Tencent (Modellkarte)",
+      "url": "https://huggingface.co/tencent/Youtu-VL-A4B-Base",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory",
+      "publisher": "Youtu Foundation Model Team (Forschungsbericht)",
+      "url": "https://arxiv.org/abs/2611.40926v1",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "One decoder for text and visual features"
+    },
+    {
+      "t": "p",
+      "x": "Tencent's technical report describes a Qwen3-VL vision encoder. Its processed features join text inputs in a shared autoregressive decoder. The decoder has 48 layers. Shared contextual processing does not mean identical use of every component: Tencent also describes dedicated capacity for the different input types. The report's configurations and measurements concern the base checkpoint, not every product that might later use the architecture. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What active parameters mean here"
+    },
+    {
+      "t": "p",
+      "x": "The first decoder layer uses a dense feed-forward network. Later layers route each token to eight of 128 experts, alongside shared experts separated by input type. Tencent reports about four billion active parameters per token for the overall checkpoint. That describes the computation selected for a token; it is not the number of parameters that exist or a direct estimate of the memory needed to store the complete package. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A separate table changes the scope of the count"
+    },
+    {
+      "t": "p",
+      "x": "Tencent's report says the Engram table adds 8.41 billion parameters and is not counted in the 32B total. It describes applying the lookup at text positions and excluding its contribution at visual positions. The public Hub interface displays 40B while the model card uses 32B. Tencent's counting distinction matters here, but it does not independently verify how the Hub display is computed. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the numbers leave out"
+    },
+    {
+      "t": "p",
+      "x": "A load or serving plan has to account for the files the runtime reads and the memory it needs during requests. Total checkpoint parameters, active parameters and a separately stored table inform different parts of that plan. An evaluation can record both the input type and memory seen under load. The architecture alone does not establish a capacity figure for a deployment serving long multimodal requests. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The card lists bfloat16 for the model, while the report describes the separate table using its own storage format. A memory estimate should not silently apply the same format to everything. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What was verified"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt compared the public model card with the research report. It did not load the model, observe the routing or measure performance. The architecture and parameter counts are the developer's descriptions. Any improvement on the reader's tasks needs a separate evaluation. [1][2]"
+    }
+  ]
+}
