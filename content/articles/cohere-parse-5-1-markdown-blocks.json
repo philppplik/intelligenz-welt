@@ -1,0 +1,103 @@
+{
+ "slug": "cohere-parse-5-1-markdown-blocks",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "rubric_id": 7,
+ "title": "Cohere Parse 5.1: Markdown, Blöcke und Koordinaten",
+ "meta": "Die Parse API nimmt Seitenbilder statt PDF-Dateien. Was der Markdown-Modus, die Blockausgabe und Koordinaten für die Weiterverarbeitung bedeuten.",
+ "dek": "Die Parse API nimmt Seitenbilder statt PDF-Dateien. Was der Markdown-Modus, die Blockausgabe und Koordinaten für die Weiterverarbeitung bedeuten.",
+ "short_answer": "Cohere Parse 5.1 nimmt Bilder einzelner Dokumentseiten an. Markdown ist die Standardausgabe, mit HTML-Tabellen und Bildreferenzen. Die API-Referenz nennt außerdem eine geordnete Blockausgabe mit Positionen, wo sie verfügbar sind. Beide Formen beschreiben die geparste Seite und sind kein frei definierbares Geschäftsdatenschema für fertige Datensätze.",
+ "published": "2026-12-17T02:14:53+01:00",
+ "modified": "2026-12-17T02:14:53+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Cohere",
+  "Parse 5.1",
+  "Dokumentenparser"
+ ],
+ "key_takeaways": [
+  "Die veröffentlichte API nimmt Seitenbilder an, keine PDFs",
+  "Markdown ist Standard, Tabellen sind darin HTML",
+  "Der Blockmodus ordnet Text, Bild und Tabelle nach Bereichen",
+  "Koordinaten sind kein Konfidenzwert; MAX_TOKENS kann Kürzung melden"
+ ],
+ "hero": {
+  "alt": "Cohere-App-Icon vor illustrierten Papierseiten und rechteckigen Blöcken",
+  "caption": "KI-generierter Hintergrund mit App-Icon von Cohere. Keine Produktaufnahme.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Was tatsächlich an den Endpunkt geht"
+  },
+  {
+   "t": "p",
+   "x": "Die veröffentlichten Unterlagen dokumentieren für /v2/parse den Eingabetyp image_url. Das kann eine erreichbare Bildadresse oder eine Data-URI mit Base64-Bild sein. Ein PDF als Datei oder URL ist nach der API-Referenz kein unterstützter Eingabetyp. Wer ein mehrseitiges Dokument bearbeiten will, muss darum die Seiten vorher rendern und die Ergebnisse anschließend den richtigen Seiten zuordnen. Die API nennt 20 MB Dateigröße und Grenzen von 50 Megapixeln beziehungsweise 200 MB für das dekodierte Bild, je nachdem, welche Grenze zuerst greift. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Markdown zur Anzeige"
+  },
+  {
+   "t": "p",
+   "x": "Im Standardmodus liefert jede Antwortseite einen Markdown-Inhalt. Tabellen erscheinen darin als HTML, Bilder können als Verweise mit passenden Einträgen in der Antwort auftauchen. Ein Programm kann solche Verweise getrennt auf eine eigene Seitendarstellung abbilden. Aus einem verarbeiteten Text folgt aber nicht, dass sämtliche visuellen Merkmale wie Schriftgröße, Kopfzeile oder Fußzeile als eigene Objekte gekennzeichnet sind. Genau diese Unterscheidung nennt der Modellleitfaden als Grenze. [1][3]"
+  },
+  {
+   "t": "h2",
+   "x": "Geordnete Blöcke zur Verarbeitung"
+  },
+  {
+   "t": "p",
+   "x": "Für eine elementweise Auswertung beschreibt die technische Referenz den Modus blocks. Die Antwort enthält dann eine geordnete Liste der gefundenen Bereiche, etwa Text, Bild oder Tabelle. Positionsrahmen werden laut Referenz ergänzt, wo verfügbar. Im Markdown-Beispiel zeigt die Referenz für ein Bild auch normalisierte Koordinaten. Dass der Leitfaden allgemeines strukturiertes JSON verneint, ist deshalb kein Grund, die dokumentierte Blockausgabe zu übergehen. Die Blöcke sind ein festes Antwortformat der API; sie sind kein Versprechen, frei definierte Zielfelder wie eine vollständige Buchungsposition zu liefern. [1][2][3]"
+  },
+  {
+   "t": "p",
+   "x": "Bei mehrspaltigen Seiten ist die Reihenfolge des Textes eine andere Frage als seine Position auf dem Blatt. Koordinaten können helfen, eine Stelle wiederzufinden. Für die Übergabe an ein Suchsystem muss die Anwendung trotzdem entscheiden, welche Textteile zusammengehören und ob eine Abbildung eine eigene Beschreibung im Suchindex erhält. [1][3]"
+  },
+  {
+   "t": "h2",
+   "x": "Was die Anwendung prüfen sollte"
+  },
+  {
+   "t": "p",
+   "x": "Für eine spätere Sichtkontrolle ist es hilfreich, einen Block zur gerenderten Originalseite zurückverfolgen zu können. Dazu sollte die Anwendung Seitenbezug und Koordinaten zusammen ablegen. Ein vorhandener Positionsrahmen garantiert nicht, dass der Text richtig erkannt oder die Tabelle vollständig ist. Cohere nennt keine Konfidenzwerte für einzelne Extraktionen. Die API-Referenz nennt außerdem den Abschlussstatus MAX_TOKENS für eine am Ausgabelimit gekürzte Antwort. Wer Text weitergibt, sollte deshalb auf gekürzte Seiten und nicht auflösbare Bildverweise achten. Eigene Testdokumente hat die Redaktion nicht übertragen. [1][3]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Parse | Cohere",
+   "publisher": "Cohere (API-Referenz)",
+   "url": "https://docs.cohere.com/reference/parse",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Document Parsing - quickstart | Cohere",
+   "publisher": "Cohere (Schnellstart)",
+   "url": "https://docs.cohere.com/docs/parse-quickstart",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Parse (Details and Application) | Cohere",
+   "publisher": "Cohere (Modellleitfaden)",
+   "url": "https://docs.cohere.com/docs/parse",
+   "accessed": "2026-12-17"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Sind Blöcke ein frei auswählbares JSON-Schema?",
+   "a": "Nein. Die API legt die Form der Blöcke fest. Die Übertragung in eigene Geschäftsfelder ist ein nachgelagerter Schritt."
+  },
+  {
+   "q": "Sind Bildrahmen immer vorhanden?",
+   "a": "Nein. Die Referenz sagt, dass Koordinaten ergänzt werden, wo sie verfügbar sind."
+  }
+ ],
+ "related": [
+  "paddleocr-vl-1-8-dokumentenparser-benchmarks-durchsatz",
+  "cohere-transcribe-2-offene-spracherkennung-14-sprachen"
+ ]
+}
