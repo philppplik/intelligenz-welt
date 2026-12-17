@@ -1,0 +1,95 @@
+{
+  "slug": "llama-cpp-1-2-service-modus-modellverwaltung",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "llama.cpp 1.2: Lokale Modelle als Dienst verwalten",
+  "meta": "llama.cpp 1.2 ergänzt den Server um einen Dienstmodus mit Kontrollsocket. Der Release ändert auch Modellfreigabe und Statusmeldungen der Responses-API.",
+  "dek": "Version 1.2.0 von llama.cpp ergänzt einen eigenen Weg zur Verwaltung eines laufenden Dienstes. Für Anwendungen ändern sich auch die Warteoption beim Entladen und die Kennzeichnung vorzeitig gestoppter Antworten.",
+  "short_answer": "llama.cpp 1.2.0 ergänzt den lokalen Inferenzserver um einen Dienstmodus mit Kontrollsocket und Verwaltungsbefehlen. Beim Entladen eines Modells kann der Aufruf auf den Abschluss warten. Die Responses-API kennzeichnet einen Stopp am Limit als unvollständig. Die Release Notes belegen die Schnittstellen, aber keine allgemeine Beschleunigung.",
+  "published": "2026-12-17T10:35:00+01:00",
+  "modified": "2026-12-17T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "llama-cpp",
+    "lokale-ki",
+    "inferenz",
+    "modellverwaltung"
+  ],
+  "key_takeaways": [
+    "Der Inferenzserver bekommt einen Dienstmodus mit Kontrollsocket.",
+    "Beim Entladen eines Modells gibt es eine Warteoption.",
+    "Ein Stopp am Limit wird über die Responses-API als unvollständig gemeldet.",
+    "Der Release nennt Änderungen an Speichernutzung, liefert dafür aber keinen allgemeinen Vergleich."
+  ],
+  "hero": {
+    "alt": "Blaue konzentrische Ellipsen vor einem Punktraster.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "llama.cpp 1.2.0 erweitert den lokalen Inferenzserver um einen Dienstmodus. Laut den Versionshinweisen gibt es dafür einen Kontrollsocket, eigene Verwaltungsbefehle und Servicerouten. Das ist vor allem für Teams interessant, die auf einem Rechner mehrere Anwendungen mit lokalen Sprachmodellen versorgen wollen. Eine Anwendung stellt weiterhin Inferenzanfragen; daneben bekommt der Betrieb einen ausdrücklich benannten Weg, den laufenden Dienst zu verwalten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Verwaltung und Antworten sind verschiedene Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein Modell entlädt, kann in dieser Version optional warten, bis der Vorgang abgeschlossen ist. Das ist etwa bei einem geplanten Modellwechsel relevant. Eine Anwendung kann das Ende des Verwaltungsvorgangs abwarten, statt allein aus einer angenommenen Wartezeit zu schließen, dass der Dienst für den nächsten Schritt bereit ist. Die Versionshinweise halten außerdem fest, dass der Dienstmodus die Vorgaben für die maximale Modellanzahl und den Speicherpuffer berücksichtigt. Das sind Regeln für den Betrieb, keine pauschalen Empfehlungen zur geeigneten Modellzahl [1]."
+    },
+    {
+      "t": "p",
+      "x": "Für Programme, die die Responses-Schnittstelle verwenden, kommt eine weitere Änderung hinzu. Wenn ein Limit die Ausgabe stoppt, meldet der Server den Abschluss als unvollständig. Eine Oberfläche kann so eine Antwort, die an einer Grenze abgebrochen ist, anders anzeigen als eine regulär beendete Antwort. Die Release Notes nennen außerdem ein gesondertes Ereignis für die fertig übertragenen Argumente eines Funktionsaufrufs. Ob ein aufgerufenes Werkzeug tatsächlich erfolgreich war, lässt sich aus diesem Ereignis allein nicht ableiten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Speicher und Zwischenergebnisse"
+    },
+    {
+      "t": "p",
+      "x": "Bei Modellen mit mehreren Experten erweitert der Release die Zwischenspeicherung. Die Entwickler nennen unter anderem die Wiederverwendung von Arbeitsspeicher aus der Verarbeitung der Eingabe bei der folgenden Ausgabe und eine Änderung bei der Suche nach Experten. Bei spekulativer Ausgabe können das Entwurfsmodell und das Zielmodell Rechenpuffer teilen. Welche Unterschiede das auf einem bestimmten Rechner macht, hängt unter anderem von Modell, Hardware und Arbeitslast ab [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Die Grundlage sind die offiziellen Versionshinweise, keine eigenen Messungen. Wer eine vorhandene Anwendung aktualisiert, sollte vor allem die Fälle prüfen, die sich an der Schnittstelle unterscheiden: ein Entladen mit wartendem Aufruf, eine Antwort, die an einem Limit endet, und den Abschluss der Argumentübertragung bei Funktionsaufrufen. Diese Prüfungen betreffen unterschiedliche Zustände. Im Test sollte man sie einzeln auslösen und jeweils prüfen, wie der angeschlossene Client reagiert. Eine vollständig übertragene Antwort zum Verwaltungsaufruf sagt beispielsweise noch nichts über die Qualität der nächsten Modellantwort aus [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "v1.2.0",
+      "publisher": "GitHub / ggml-org",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was bringt die Änderung für App-Entwickler?",
+      "a": "Die Responses-Schnittstelle kennzeichnet Stopps am Limit als unvollständig."
+    },
+    {
+      "q": "Ist ein bestimmter Geschwindigkeitsgewinn belegt?",
+      "a": "Nein, der Artikel beschreibt Änderungen aus den Release Notes und keine unabhängige Messung."
+    }
+  ],
+  "related": [
+    "llama-cpp-1-0-stabile-api-semantische-versionen",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+    "ekodb-v1-datenbank-suche-cache-mcp-sdks"
+  ],
+  "internal_link_proposals": [
+    "llama-cpp-1-0-stabile-api-semantische-versionen",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+    "ekodb-v1-datenbank-suche-cache-mcp-sdks"
+  ],
+  "backlink_proposals": [
+    "llama-cpp-1-0-stabile-api-semantische-versionen",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu"
+  ]
+}
