@@ -1,0 +1,107 @@
+{
+  "slug": "tencent-hy-image-3-5-gruppenbilder",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Hy Image 3.5: So sind Gruppenbilder aufgebaut",
+  "meta": "Hy Image 3.5 kann mehrere zusammengehörige Bilder in einem Auftrag liefern. Wie Tencent das auswählt, sortiert und von internen Zwischenbildern trennt.",
+  "dek": "Hy Image 3.5 kann mehrere zusammengehörige Bilder in einem Auftrag liefern. Wie Tencent das auswählt, sortiert und von internen Zwischenbildern trennt.",
+  "short_answer": "Hy Image 3.5 kann im stabilen TokenHub-Endpunkt mehrere Bilder als Gruppe liefern. Die Anwendung beschreibt die gewünschten Bilder im Text und kann den Gruppenmodus ausdrücklich wählen. Tencent unterscheidet interne Bilddurchläufe von der Zahl der ausgelieferten Bilder. Die API kann auch Teilerfolg melden und führt die verfügbaren Ausgaben in der Antwort auf.",
+  "published": "2026-12-17T06:16:46+01:00",
+  "modified": "2026-12-17T06:16:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Hunyuan",
+    "Bildgenerierung"
+  ],
+  "key_takeaways": [
+    "Gruppenmodus kann ausdrücklich gewählt werden",
+    "Eine erlaubte Automatik garantiert keine Gruppe",
+    "60 interne Bilder sind keine Zusage für 60 ausgelieferte Bilder",
+    "Teilweise erfolgreiche Aufträge können verwendbare Resultate enthalten"
+  ],
+  "hero": {
+    "alt": "Hunyuan-Icon vor mehreren beleuchteten Bildrahmen auf einer illustrierten Wand",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Tencent Hunyuan. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Wann eine Gruppe statt eines Einzelbilds entsteht"
+    },
+    {
+      "t": "p",
+      "x": "Tencent dokumentiert für stabile Anfragen den Modus multi. Ein Auftrag kann so mehrere Bilder enthalten, die in der Beschreibung zusammengehören. Die Anleitung nennt als Beispiel zwei Illustrationen auf Basis einer Figurenreferenz. Standardmäßig schaltet die Schnittstelle ohne ausdrückliche Vorgabe nicht automatisch in den Gruppenmodus. Wer die Automatik erlaubt, erhält trotzdem keine Garantie, dass der Dienst für genau diese Beschreibung eine Gruppe auswählt. Für eine Anwendung, die eine Liste erwartet, ist die Wahl des Modus daher eine eigene Entscheidung. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Zahl der Leitfaden nennt"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation begrenzt den internen Prozess auf bis zu drei Durchläufe mit jeweils bis zu 20 Bildern. Insgesamt kann der Prozess also bis zu 60 Bilder einschließlich Zwischenbildern umfassen. Tencent weist ausdrücklich darauf hin, dass daraus keine Lieferung von 60 fertigen Bildern folgt. Die Zahl lässt sich weder als Menge für eine geplante Bildserie noch als Preis für einen Auftrag verwenden. Für den weiteren Ablauf ist entscheidend, was tatsächlich in der Antwort steht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in der Antwort steht"
+    },
+    {
+      "t": "p",
+      "x": "Die API führt ausgelieferte Bilder in einer Ergebnisliste auf, laut Anleitung in Anzeigereihenfolge. Für Gruppenbilder dokumentiert Tencent außerdem eine eigene Bildkennung. Der Auftragsstatus kann einen Teilerfolg melden, bei dem Bilder geliefert werden, obwohl der Auftrag nicht vollständig erfolgreich war. Ein Programm sollte daher alle tatsächlichen Bildresultate lesen und nicht nur die erste Position. Umgekehrt sagt eine gefüllte Liste allein nicht, dass alle gewünschten Motive vorhanden sind. Das lässt sich nur an der inhaltlichen Vorgabe überprüfen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der dokumentierte Unterschied zwischen Auftrag und Ergebnis ist auch für die Benutzeroberfläche wichtig. Nach einem Teilerfolg kann die Anwendung die vorhandenen Resultate zeigen und den Auftrag trotzdem als teilweise offen kennzeichnen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Gruppe für die Produktion bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Eine mögliche Anwendung wäre eine Serie mit drei Motiven für eine Produktseite. Ein gemeinsamer Auftrag liefert Material zu einer zusammengehörigen Beschreibung. Ob Farben, Ausschnitt und Textposition über die Motive tatsächlich konstant bleiben, steht aber nicht im Statusfeld. Wer die Bilder später weitergibt, kann die gewünschten Motive mit den lieferbaren Einträgen abgleichen und unerfüllte Bilder getrennt behandeln. Da Tencent die URLs der stabilen Ausgabe als temporär beschreibt, sollte ein freigegebenes Ergebnis zudem nicht nur als URL aufbewahrt werden, wenn es später noch gebraucht wird. Die Redaktion hat keine Gruppe erzeugt. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "大模型服务平台 TokenHub Hy 生图调用指南_腾讯云",
+      "publisher": "Tencent Cloud (API-Leitfaden)",
+      "url": "https://cloud.tencent.cn/document/product/1823/135745",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "图像生成模型调用概览",
+      "publisher": "Tencent Cloud (TokenHub-Übersicht)",
+      "url": "https://www.tencentcloud.com/zh/document/product/1300/83707",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum nur ein Bild trotz Gruppenidee?",
+      "a": "Ohne ausdrücklichen Gruppenmodus ist die automatische Gruppenwahl standardmäßig aus. Auch eine erlaubte Automatik entscheidet anhand der Anfrage."
+    },
+    {
+      "q": "Was sollte ein Programm bei Teilerfolg tun?",
+      "a": "Die vorhandenen Bilder prüfen und festhalten, welche der gewünschten Motive fehlen. Der Status allein ersetzt den Abgleich nicht."
+    }
+  ],
+  "related": [
+    "tencent-hy3d-3-6-3d-assets",
+    "nano-banana-3-google-bildmodell-ebenen-transparenz"
+  ],
+  "internal_link_proposals": [
+    "tencent",
+    "tencent-hy3d-3-6-3d-assets",
+    "tencent-hy3d-3-6-flash",
+    "hunyuan3d-2-1"
+  ],
+  "backlink_proposals": [
+    "tencent",
+    "tencent-hy3d-3-6-3d-assets"
+  ]
+}

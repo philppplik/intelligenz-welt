@@ -1,0 +1,113 @@
+{
+  "slug": "tencent-hy-image-3-5-preview-unterschiede",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Hy Image 3.5 und Preview: Größen und Endpunkte",
+  "meta": "Die stabile Ausgabe und die Preview von Hy Image 3.5 haben eigene TokenHub-Endpunkte. Was bei 2K, 4K und mehrstufiger Bearbeitung zu beachten ist.",
+  "dek": "Die stabile Ausgabe und die Preview von Hy Image 3.5 haben eigene TokenHub-Endpunkte. Was bei 2K, 4K und mehrstufiger Bearbeitung zu beachten ist.",
+  "short_answer": "Hy Image 3.5 und die gleichnamige Preview teilen sich eine Modellfamilie, besitzen aber verschiedene TokenHub-Endpunkte. Die stabile ID begrenzt die Fläche auf 4.194.304 Pixel. Die Preview dokumentiert bei expliziter Größe bis 4.096 mal 4.096 Pixel und erlaubt eine Bearbeitung über mehrere Nachrichtenrunden. Das automatische Größenlimit ist nicht dasselbe wie die maximal explizit angeforderte Bildgröße.",
+  "published": "2026-12-17T06:16:46+01:00",
+  "modified": "2026-12-17T06:16:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Hunyuan",
+    "Bildgenerierung"
+  ],
+  "key_takeaways": [
+    "Stabil und Preview: unterschiedliche Kennungen und Endpunkte",
+    "Stabile API: maximal 4.194.304 Pixel Fläche",
+    "Preview: bis 4.096 mal 4.096 bei expliziter Größenwahl",
+    "Mehr-Runden-Nachrichtenhistorie ist für die Preview dokumentiert"
+  ],
+  "hero": {
+    "alt": "Hunyuan-Icon vor illustrierten Rahmen in unterschiedlichen Seitenverhältnissen",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Tencent Hunyuan. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Kennungen und zwei Pfade"
+    },
+    {
+      "t": "p",
+      "x": "Die stabile Version heißt im TokenHub-Leitfaden hy-image-v3.5, die Preview hy-image-v3.5-preview. Der stabile Pfad endet auf /generation, der Preview-Pfad auf /v35-generation. Beide Anfragen laufen laut Tencent synchron und liefern ein Ergebnis ohne separate Statusabfragen. Das ähnliche Format der Nachrichten bedeutet nicht, dass dieselben Optionen auf beiden Pfaden gelten. Der offizielle Modellüberblick führt beide getrennt; der Research-Index kennzeichnet die neue Präsentation als stabile Ausgabe. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Grenze für stabile Bilder gilt"
+    },
+    {
+      "t": "p",
+      "x": "Für die stabile Version nennt die technische Tabelle Breite und Höhe zwischen 256 und 8.192 Pixeln, aber höchstens 4.194.304 Pixel Gesamtfläche. Das entspricht einem Quadrat von 2.048 mal 2.048 Pixeln. Eine einzelne lange Kante darf also mehr als 2.048 Pixel haben, solange die Gesamtfläche und die übrigen Parameter passen. Tencent rät bei ausdrücklicher Größe zu Vielfachen von 16 und sagt, dass die tatsächlich gelieferte Datei maßgeblich ist. Wird keine genaue Größe übergeben, dienen die Klassen 1K und 2K als Flächenstufen, nicht als Zusage genau bestimmter Pixelmaße. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo 4K dokumentiert ist"
+    },
+    {
+      "t": "p",
+      "x": "Für die Preview nennt Tencent bei ausdrücklicher Größe bis zu 16.777.216 Pixel Gesamtfläche, entsprechend 4.096 mal 4.096 Pixeln im Quadrat. Für die automatische Auswahl beschreibt der Leitfaden dort dagegen Größenstufen bis 2K. Wer eine große quadratische Leinwand braucht, sollte daher nicht nur auf den Modellnamen oder die automatische Stufe schauen, sondern auf den konkreten Größenvertrag der gewählten Route. Der Leitfaden für stabile Anfragen gibt für diese Leinwand nicht dieselbe Freigabe. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die getrennten Endpunkte haben auch verschiedene Fristen für bereitgestellte Dateien. Für die stabile Route nennt der in diesem Abschnitt maßgebliche Leitfaden 24 Stunden, für die Preview standardmäßig 12. Ein temporärer Link ist dadurch kein dauerhaftes Archiv. Die Redaktion empfiehlt, freigegebene Resultate im eigenen Projekt abzulegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei mehreren Bearbeitungsschritten zählt"
+    },
+    {
+      "t": "p",
+      "x": "Die Preview beschreibt eine mitgeschickte Nachrichtenhistorie für weitere Bearbeitungsschritte. Für die stabile Route beschreibt Tencent einen Einzelaufruf mit Text und optionalen Referenzen. Eine Anwendung kann gewünschte Bearbeitungsschritte getrennt organisieren, ohne daraus einen bestätigten stabilen Verlauf über mehrere API-Runden abzuleiten. Die stabile Anleitung nennt dafür eigene Funktionen wie Gruppenbilder und Transparenz. Wer einen bestehenden Ablauf umstellt, sollte zurückgegebene Pixelmaße und Ergebnisstruktur separat kontrollieren. Die Redaktion hat keinen solchen Wechsel ausgeführt und keine Größenmessung vorgenommen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "大模型服务平台 TokenHub Hy 生图调用指南_腾讯云",
+      "publisher": "Tencent Cloud (API-Leitfaden)",
+      "url": "https://cloud.tencent.cn/document/product/1823/135745",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "图像生成模型调用概览",
+      "publisher": "Tencent Cloud (TokenHub-Übersicht)",
+      "url": "https://www.tencentcloud.com/zh/document/product/1300/83707",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "腾讯混元",
+      "publisher": "Tencent Hunyuan (Research-Index)",
+      "url": "https://hunyuan.tencent.com/research",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist 2K in jedem Fall genau 2.048 mal 2.048?",
+      "a": "Nein. Die Stufe beschreibt eine Flächenklasse. Das Verhältnis und die tatsächliche Ausgabedatei bleiben relevant."
+    },
+    {
+      "q": "Kann eine stabile Bildkante länger als 2.048 Pixel sein?",
+      "a": "Laut Parametertabelle ja, wenn Gesamtfläche und alle weiteren Grenzen eingehalten werden."
+    }
+  ],
+  "related": [
+    "tencent-hy3d-3-6-3d-assets",
+    "nano-banana-3-google-bildmodell-ebenen-transparenz"
+  ],
+  "internal_link_proposals": [
+    "tencent",
+    "tencent-hy3d-3-6-3d-assets",
+    "tencent-hy3d-3-6-flash",
+    "hunyuan3d-2-1"
+  ],
+  "backlink_proposals": [
+    "tencent",
+    "tencent-hy3d-3-6-3d-assets"
+  ]
+}
