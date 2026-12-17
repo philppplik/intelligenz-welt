@@ -1,0 +1,101 @@
+{
+  "slug": "google-gnm-v4-gmr-kopfmodell",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Google GMR v4: From a face crop to parameters for a 3D head",
+  "dek": "Google GMR v4 estimates shape, expression and camera-relative pose for GNM Head. What the numbers describe and what the model does not render.",
+  "published": "2026-12-17T13:14:21+01:00",
+  "modified": "2026-12-17T13:14:21+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "facial animation"
+  ],
+  "key_takeaways": [
+    "GMR supplies parameters, rather than a rendered image",
+    "253 shape coefficients and 383 expression coefficients, plus pose and translation",
+    "Two TFLite signatures, one with additional camera intrinsics",
+    "The file size does not establish runtime memory use"
+  ],
+  "hero": {
+    "alt": "Official Google app icon against an illustrated three-dimensional head mesh",
+    "caption": "AI-generated background with the Google app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "What does identity mean in the GMR output?",
+      "a": "It refers to the coefficients describing head shape, not an identification of the person in the image."
+    },
+    {
+      "q": "Does a GMR download include a finished avatar scene?",
+      "a": "No. The parameters have to be used with the matching GNM head model; rendering is a separate step."
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/gmr-v4 · Hugging Face",
+      "publisher": "Google (GMR-Modellkarte)",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/GNM",
+      "publisher": "Google (GNM-Projekt)",
+      "url": "https://github.com/google/GNM",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "GNM Head: A Generative aNthropometric Model of the human head",
+      "publisher": "Forschungsbericht zu GNM Head",
+      "url": "https://arxiv.org/abs/2607.23687",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "gmr-v4",
+      "publisher": "Hugging Face (GMR-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/gmr-v4",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Parameters rather than a finished scene"
+    },
+    {
+      "t": "p",
+      "x": "Google's GNM Mesh Regressor takes a 252-by-252 RGB crop of one face. The result is a set of parameter groups for GNM Head, a model of head geometry with separate controls for shape, expression and pose. GMR estimates values from the image. The downstream head model uses those values to produce geometry. Lighting, surface materials and a finished rendered scene are not part of GMR's documented output. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the parameter groups contain"
+    },
+    {
+      "t": "p",
+      "x": "The model card lists 253 coefficients for the head shape and 383 for the facial expression. It also specifies rotation matrices for four joints and a three-dimensional translation relative to the camera. The shape field is called identity in the output. That label denotes a geometric component of the head model, not a person's name or a comparison against an identity database. Google says biometric identification and surveillance are outside the model's intended use. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "When camera information is available"
+    },
+    {
+      "t": "p",
+      "x": "Google documents two TFLite signatures. The default takes only the image. The second also accepts a matrix of camera intrinsics in the pixel coordinates of the crop. That matrix is not a requirement for the image-only signature. When comparing results from different systems, it helps to know which signature was used and how the image was cropped. The technical report on GNM Head explains the background of the shape model. It is not an independent test of this specific v4.0 download. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "A camera matrix used for the uncropped image is not necessarily the same as the matrix required for the cropped coordinate system. The model card describes the second signature in terms of the crop. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the download does not establish"
+    },
+    {
+      "t": "p",
+      "x": "The Hub metadata lists a TFLite model, a checksum and companion metadata. Google puts the model file at about 1.87 GB. That is the size quoted for the model, not the total memory used to estimate parameters, calculate geometry and render an avatar. The card also says GMR does not include a multi-person detector or temporal smoothing. An attractive render is not proof that the geometry matches the source image. We did not run the weights or check their memory and latency on a target device. [1][4]"
+    }
+  ]
+}

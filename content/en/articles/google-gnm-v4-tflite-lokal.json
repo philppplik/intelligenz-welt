@@ -1,0 +1,115 @@
+{
+  "slug": "google-gnm-v4-tflite-lokal",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Google GNM v4: What the open TFLite downloads include",
+  "dek": "GLR, GMR and the GNM Expression Mapper have separate TFLite files and metadata. What the open license covers and which costs remain local.",
+  "published": "2026-12-17T13:14:21+01:00",
+  "modified": "2026-12-17T13:14:21+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "facial animation"
+  ],
+  "key_takeaways": [
+    "Separate TFLite files, metadata and checksums in the Hub",
+    "Apache 2.0 according to the three model cards",
+    "No hosted per-call price documented in the reviewed sources",
+    "Download sizes do not show peak runtime memory"
+  ],
+  "hero": {
+    "alt": "Official Google app icon against illustrated model files and a neutral head sculpture",
+    "caption": "AI-generated background with the Google app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Do I need to download all three components?",
+      "a": "No. They are separate downloads, and the required combination depends on the task."
+    },
+    {
+      "q": "Is Hugging Face's metadata API an inference service for these models?",
+      "a": "No. The checked API responses list repository details, not model predictions."
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/glr-v4 · Hugging Face",
+      "publisher": "Google (GLR-Modellkarte)",
+      "url": "https://huggingface.co/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/gmr-v4 · Hugging Face",
+      "publisher": "Google (GMR-Modellkarte)",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/gnm-expression-mapper-v4 · Hugging Face",
+      "publisher": "Google (Expression-Mapper-Modellkarte)",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "glr-v4",
+      "publisher": "Hugging Face (GLR-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "gmr-v4",
+      "publisher": "Hugging Face (GMR-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "gnm-expression-mapper-v4",
+      "publisher": "Hugging Face (Mapper-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/GNM",
+      "publisher": "Google (GNM-Projekt)",
+      "url": "https://github.com/google/GNM",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Downloading weights is different from calling a model API"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face lists TFLite files, companion metadata and checksums for GLR, GMR and the Expression Mapper. The Hub metadata API describes those repositories. It is not an interface that returns facial landmarks or other predictions. The model cards list Apache 2.0 for the weights; neither those cards nor the linked GNM project documents a hosted inference route with a per-call price. The ability to download the files is not the same as having a free compute service. [1][2][3][4][5][6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "File sizes vary by task"
+    },
+    {
+      "t": "p",
+      "x": "Google lists about 33 MB for GLR-Small, about 1.59 GB for GLR-Large, roughly 1.87 GB for GMR and 2.58 MiB for the mapper. These are figures from the model cards, not measurements of peak memory or hardware requirements. An application does not necessarily need every file. A landmark tool might need only GLR; an application that already computes GNM expression coefficients can consider the mapper separately. A full animation system still needs to prepare inputs and display its results. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Metadata helps keep components compatible"
+    },
+    {
+      "t": "p",
+      "x": "The model metadata and cards distinguish the expected inputs and the meaning of the outputs. That matters if two files can be loaded by the same runtime but solve different tasks. The mapper expects the defined GNM v4.0 expression basis, not a face crop or an arbitrary vector. Some of Google's example helpers fetch weights on first use. Developers who want a fully local workflow can check that the correct files are already present before attempting an offline run. A public download does not establish that every sample starts offline. [1][2][3][4][5][6]"
+    },
+    {
+      "t": "h2",
+      "x": "Which work stays with the application"
+    },
+    {
+      "t": "p",
+      "x": "A local deployment needs storage and compute as well as processing around the model. A developer should separate the time to prepare an image, estimate model outputs and render the result. The license for the model weights also does not authorize the collection or retention of arbitrary face images. An application using voluntary input should separately consider which images it needs, which records it retains and how it handles intermediate data. We checked the documentation without downloading weights, processing face images or measuring runtime. [1][2][3][7]"
+    }
+  ]
+}

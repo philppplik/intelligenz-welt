@@ -1,0 +1,101 @@
+{
+  "slug": "google-gnm-v4-expression-mapper",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Google GNM Expression Mapper: What its OpenXR controls mean",
+  "dek": "Google's mapper converts 383 GNM expression coefficients to 68 OpenXR controls. It does not take a photo, and eight gaze channels stay at zero.",
+  "published": "2026-12-17T13:14:21+01:00",
+  "modified": "2026-12-17T13:14:21+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "facial animation"
+  ],
+  "key_takeaways": [
+    "383 specifically defined inputs, 68 OpenXR outputs",
+    "Other expression bases require conversion",
+    "Eight gaze channels are always zero and do not measure eye direction",
+    "The published runtime covers only the mapper"
+  ],
+  "hero": {
+    "alt": "Official Google app icon against illustrated sliders and stylized facial shapes",
+    "caption": "AI-generated background with the Google app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can the mapper read a photo?",
+      "a": "No. It needs expression coefficients from the GNM v4.0 head model."
+    },
+    {
+      "q": "Does the output work with every OpenXR device?",
+      "a": "The sources do not establish that. The output follows one Android extension, and support needs to be checked for the target device."
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/gnm-expression-mapper-v4 · Hugging Face",
+      "publisher": "Google (Expression-Mapper-Modellkarte)",
+      "url": "https://huggingface.co/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/gmr-v4 · Hugging Face",
+      "publisher": "Google (GMR-Modellkarte)",
+      "url": "https://huggingface.co/google/gmr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "XR_ANDROID_face_tracking(3)",
+      "publisher": "Khronos (OpenXR-Spezifikation)",
+      "url": "https://registry.khronos.org/OpenXR/specs/1.1/man/html/XR_ANDROID_face_tracking.html",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "gnm-expression-mapper-v4",
+      "publisher": "Hugging Face (Mapper-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/gnm-expression-mapper-v4",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Translating one representation of expression into another"
+    },
+    {
+      "t": "p",
+      "x": "The GNM v4.0 head model represents facial expression with 383 coefficients. Other animation systems use separate controls for individual face and tongue shapes. Google's Expression Mapper connects those representations. It produces 68 values between zero and one in the order defined for Android's OpenXR face-tracking extension: 63 face controls and five tongue controls. Khronos documents the named interface as a specific OpenXR extension. That does not establish that every OpenXR device implements it or can use the output without integration. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the mapper takes as input"
+    },
+    {
+      "t": "p",
+      "x": "The model expects the full expression basis for GNM v4.0 Head. A list of 383 values from a different expression model is not necessarily a valid input, even if its length matches. Google's card says other GNM versions or other head models require a basis conversion. GMR can supply the corresponding expression coefficients, but it also returns shape and pose. The mapper uses the expression group only. It cannot estimate a face or extract a person's identity from a photo. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why a zero value is not a gaze measurement"
+    },
+    {
+      "t": "p",
+      "x": "The card says eight gaze channels always return zero. That is an implementation choice, not evidence that the person being animated is looking straight ahead. A downstream system should distinguish those deliberately inactive channels from controls that were estimated. It should also keep head pose separate from the face shapes the mapper translates. The order matters: a value can be valid numerically and still drive the wrong part of a rig if the receiving application assigns it to the wrong control. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "A drawing or a pose shown on screen is produced by the receiving rig, not by the mapper itself. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A small model, not an end-to-end avatar test"
+    },
+    {
+      "t": "p",
+      "x": "Google lists a 2.58 MiB TFLite file. The Hub record also lists companion metadata and a checksum. The speed figure in the model card measures the mapper in Google's stated LiteRT setup, without overhead from a Python wrapper. It does not include camera capture, expression estimation, rendering or the cost of passing values across an application. The mapper processes each input independently, without built-in temporal smoothing. We did not run the model or measure an animation pipeline. [1][4]"
+    }
+  ]
+}

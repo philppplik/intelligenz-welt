@@ -1,0 +1,95 @@
+{
+  "slug": "google-gnm-v4-glr-landmarks",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Google GLR v4: What its 729 facial landmarks tell you",
+  "dek": "Google GLR v4 estimates 729 points in a cropped image. What the coordinates and uncertainty describe, and how the two TFLite variants differ.",
+  "published": "2026-12-17T13:14:21+01:00",
+  "modified": "2026-12-17T13:14:21+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "GNM v4.0",
+    "facial animation"
+  ],
+  "key_takeaways": [
+    "729 points in a face crop, including 66 tongue points",
+    "Pixel coordinates and estimated uncertainty are separate outputs",
+    "Small and large TFLite files are separate downloads",
+    "Single-face, single-frame model, with no built-in temporal smoothing"
+  ],
+  "hero": {
+    "alt": "Official Google app icon against a faceted head and a field of points",
+    "caption": "AI-generated background with the Google app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does GLR return a 3D head?",
+      "a": "No. Its documented outputs are two-dimensional landmarks and their estimated spatial uncertainty."
+    },
+    {
+      "q": "Does low variance prove that a point is correct?",
+      "a": "No. It is a model estimate, not a separate validation of that point."
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/glr-v4 · Hugging Face",
+      "publisher": "Google (GLR-Modellkarte)",
+      "url": "https://huggingface.co/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "glr-v4",
+      "publisher": "Hugging Face (GLR-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/google/glr-v4",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/GNM",
+      "publisher": "Google (GNM-Projekt)",
+      "url": "https://github.com/google/GNM",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the landmarks represent"
+    },
+    {
+      "t": "p",
+      "x": "The GNM Landmark Regressor takes a crop of a single face. Google's model card specifies a 448-by-448 RGB input and 729 two-dimensional points: 663 for the face and 66 for the tongue. These are positions in the supplied crop, not depths in a three-dimensional reconstruction. The coordinates are in the crop's pixel space, with the top left as origin. An application drawing the points over an original image needs to account for the way that crop was produced. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the uncertainty represents"
+    },
+    {
+      "t": "p",
+      "x": "GLR reports the estimated spatial variance for each landmark. A smaller value indicates lower estimated uncertainty. It does not prove that a particular point is correct. A point can also fall outside the crop. In an animation pipeline, a point's location and the confidence a developer places in that location are separate decisions. An obscured feature may call for different handling from a clear feature, even when the model provides a coordinate for each. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Small and large versions"
+    },
+    {
+      "t": "p",
+      "x": "Google lists two TFLite versions for the same task. It puts GLR-Small at about 33 MB and GLR-Large at roughly 1.59 GB. The card describes the smaller version for constrained devices and the larger one for uses such as offline fitting. The Hugging Face listing contains separate model and metadata files for each. File size does not establish frame rate on a particular device. A device comparison should also distinguish the time needed to find and crop the face from the time spent running GLR itself. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Those differences matter for a mobile application, where capture, pre-processing and display all consume part of the available time. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What an animation still needs"
+    },
+    {
+      "t": "p",
+      "x": "Google describes GLR as a single-frame, single-face model. It does not have its own multi-person detector or temporal smoothing. A developer working with a voluntarily recorded test video can check crop stability and landmark motion separately. An application that needs three-dimensional head geometry would use other components: Google's GNM project describes the parametric head model separately from point estimation. Biometric identification and surveillance are outside the model's stated scope. We checked the published documentation without running the weights or processing any faces. [1][3]"
+    }
+  ]
+}
