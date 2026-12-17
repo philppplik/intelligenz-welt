@@ -1,0 +1,95 @@
+{
+  "slug": "mistral-5-preview-vllm",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Mistral 5: What the vLLM fork provides when self-hosted",
+  "dek": "Mistral's vLLM fork is the NemoChonk reference implementation. What an OpenAI-compatible local interface provides, and what it does not establish.",
+  "published": "2026-12-17T18:23:05+01:00",
+  "modified": "2026-12-17T18:23:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral AI",
+    "Mistral 5",
+    "NemoChonk"
+  ],
+  "key_takeaways": [
+    "Mistral documents the vLLM fork as the reference runtime",
+    "OpenAI-compatible describes the interface, not the provider",
+    "Nano and Flash use different documented configurations",
+    "We did not deploy a server or measure speed"
+  ],
+  "hero": {
+    "alt": "Official Mistral icon against an illustrated server and workstation",
+    "caption": "AI-generated background with the Mistral app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is the local interface Mistral's La Plateforme?",
+      "a": "No. This article describes a server run by the team using the published fork."
+    },
+    {
+      "q": "Does image input imply image output?",
+      "a": "No. The model cards list text and images as input, and text as output."
+    }
+  ],
+  "sources": [
+    {
+      "title": "mistral/Mistral5-NemoChonk-Preview",
+      "publisher": "Mistral (vLLM-Referenzimplementierung)",
+      "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview · Hugging Face",
+      "publisher": "Mistral (Flash-Modellkarte)",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
+      "publisher": "Mistral (Nano-Modellkarte)",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the reference implementation does"
+    },
+    {
+      "t": "p",
+      "x": "The model cards recommend the Mistral-maintained vLLM fork for inference. The repository adds the model implementations and execution kernels needed by the two checkpoints. It also names its tokenizer and parsers for features such as reasoning and tool calls. Finding an existing vLLM server is not by itself evidence that each new checkpoint will load without changes. Mistral calls this repository a reference implementation and says performance work is ongoing. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What an OpenAI-compatible interface means here"
+    },
+    {
+      "t": "p",
+      "x": "The fork describes starting a server that uses an OpenAI-compatible API format. A compatible client can be pointed at the server the team runs. The wording describes the interface, not who hosts it. It does not prove that every client option will work or that an existing application will move without changes. The server's model name can also depend on the name configured at startup, rather than being identical to the public repository path in every setup. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What still needs configuration"
+    },
+    {
+      "t": "p",
+      "x": "The project documents different paths for different NVIDIA generations, for precompiled components and for building from source. It also describes deploying Nano on a single accelerator and distributing Flash across multiple accelerators in its reference configurations. Settings for one route should not be copied to the other simply because both models belong to the same family. The server format on its own does not establish hardware support, operating-system compatibility or timing for a particular system. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "An integration can also check text inputs and image inputs separately. A response in the expected format is not evidence that the content is correct. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What to record before a trial"
+    },
+    {
+      "t": "p",
+      "x": "A team can record the weight revision, model name, server build and accelerator configuration separately. It should also note whether images are part of the intended input. Both cards list text and images in, with text out. A useful check distinguishes whether the client can submit the intended payload and parse its response from whether the deployment can handle the intended load. We did not start a server, make it accessible or run the models. Keep the model's weight license separate from the code license when recording the deployment. [1][2][3]"
+    }
+  ]
+}

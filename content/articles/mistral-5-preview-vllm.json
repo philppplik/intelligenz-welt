@@ -1,0 +1,113 @@
+{
+  "slug": "mistral-5-preview-vllm",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Mistral 5: Was der vLLM-Fork lokal bereitstellt",
+  "meta": "Mistrals vLLM-Fork dient als Referenz für NemoChonk. Was die OpenAI-kompatible Schnittstelle bietet und was das über Cloud-Zugang aussagt.",
+  "dek": "Mistrals vLLM-Fork dient als Referenz für NemoChonk. Was die OpenAI-kompatible Schnittstelle bietet und was das über Cloud-Zugang aussagt.",
+  "short_answer": "Mistral dokumentiert seinen vLLM-Fork als Referenz für Flash und Nano Preview. Der selbst betriebene Server kann eine OpenAI-kompatible Schnittstelle bereitstellen. Das bezeichnet ein Format für Anfragen und Antworten. Es ist weder ein OpenAI-Dienst noch ein Zugangsbeleg für Mistrals eigene Plattform. Gewichte und Servercode bleiben getrennt.",
+  "published": "2026-12-17T18:23:05+01:00",
+  "modified": "2026-12-17T18:23:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral AI",
+    "Mistral 5",
+    "NemoChonk"
+  ],
+  "key_takeaways": [
+    "vLLM-Fork als Referenz für lokale Ausführung",
+    "OpenAI-kompatibles Format bedeutet keinen OpenAI-Dienst",
+    "Nano und Flash haben getrennte dokumentierte Serverkonfigurationen",
+    "Keine selbst gestarteten Server oder Laufzeitmessung"
+  ],
+  "hero": {
+    "alt": "Mistral-Icon vor einem illustrierten Server und einem Arbeitsrechner",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Mistral. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Wofür die Referenzimplementierung da ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten empfehlen den von Mistral gepflegten vLLM-Fork für die Inferenz. Das Projekt ergänzt die Laufzeit um Modellimplementierungen und spezielle Wege zur Ausführung der Gewichte. Es führt außerdem den Mistral-Tokenizer und Parser für strukturierte Modellausgaben an. Ein vorhandener Standardserver ist damit nicht automatisch ein Nachweis, dass beide Checkpoints unverändert darin laufen. Das Projekt bezeichnet den Fork ausdrücklich als Referenzimplementierung und weist auf laufende Leistungsarbeit hin. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was OpenAI-kompatibel hier bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Der Fork beschreibt einen selbst gestarteten Server mit einer Schnittstelle im OpenAI-Format. Ein passender Client kann mit einem eigenen Server sprechen; er muss dafür auf die tatsächlich verwendete Adresse zeigen. Die Bezeichnung sagt etwas über das Format, nicht darüber, wer den Dienst betreibt, ob jeder Clientparameter unterstützt wird oder ob eine Anwendung ohne Anpassung umziehen kann. Auch der Modellname in einer Anfrage kann laut Projekt von der beim Start gewählten Bezeichnung abhängen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was lokal konfiguriert werden muss"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenz unterscheidet zwischen verschiedenen NVIDIA-Generationen, zwischen vorkompilierten Komponenten und einem eigenen Build sowie zwischen der Verteilung auf eine oder mehrere GPUs. Die konkreten Schritte hängen von Modell und Umgebung ab. Nano und Flash stehen in der Anleitung getrennt; insbesondere der für Flash dokumentierte Parallelbetrieb sollte nicht als Voraussetzung für Nano gelesen werden. Umgekehrt reicht eine dokumentierte Einzelkarte für Nano nicht als Beleg für Flash. Das Projekt nennt eine Schnittstelle, liefert aber keine Zusage für beliebige Betriebssysteme und Hardware. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt die eigentliche Clientanbindung. Ein vertrauenswürdiger Test sollte zunächst reine Textanfragen und danach, falls benötigt, Bilder getrennt betrachten. Wenn eine Anwendung aus einem Antwortfeld eine Aktion ableitet, muss sie den Inhalt selbst prüfen, statt allein auf das erwartete Format zu vertrauen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor dem ersten eigenen Lauf zu sichern ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team kann Modellkennung, Gewichtsstand, Serverversion und Hardware getrennt notieren. Dazu gehört die Frage, ob das Produkt mit Bildern arbeiten soll, denn beide Karten nennen Text und Bild als Eingang, Text aber als Ausgabe. Praktisch lohnt es sich, erst die erwarteten Antworten eines Clients gegen die dokumentierte Schnittstelle abzugleichen und danach die gewünschte Last zu messen. Die Redaktion hat keine lokalen Prozesse gestartet und keinen Server erreichbar gemacht. Die Lizenz für den Servercode und die Gewichtslizenz sind aus den jeweiligen Repositories getrennt zu übernehmen. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "mistral/Mistral5-NemoChonk-Preview",
+      "publisher": "Mistral (vLLM-Referenzimplementierung)",
+      "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview · Hugging Face",
+      "publisher": "Mistral (Flash-Modellkarte)",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
+      "publisher": "Mistral (Nano-Modellkarte)",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der lokale Endpunkt La Plateforme?",
+      "a": "Nein. Hier geht es um den im Fork beschriebenen selbst betriebenen Server."
+    },
+    {
+      "q": "Kann ich Text und Bilder zurückbekommen?",
+      "a": "Die Karten nennen Text und Bilder als Eingabe, Text als Ausgabe."
+    }
+  ],
+  "related": [
+    "mistral-5-flash-nano-preview-start",
+    "mistral-5-preview-hardware",
+    "mistral-5-preview-lizenz"
+  ],
+  "internal_link_proposals": [
+    "mistral-ai",
+    "mistral-large-4-le-chonk-offene-gewichte",
+    "mistral-large-4-open-weights"
+  ],
+  "backlink_proposals": [
+    "mistral-ai",
+    "mistral-large-4-le-chonk-offene-gewichte"
+  ]
+}

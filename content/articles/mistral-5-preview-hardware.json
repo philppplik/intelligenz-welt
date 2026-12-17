@@ -1,0 +1,125 @@
+{
+  "slug": "mistral-5-preview-hardware",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Mistral 5 Preview: Welche GPUs die Doku nennt",
+  "meta": "Mistral nennt für Nano eine H100 oder H200, für Flash mehrere GPUs. Die dokumentierten Konfigurationen im Vergleich, ohne eigene Leistungsmessung.",
+  "dek": "Mistral nennt für Nano eine H100 oder H200, für Flash mehrere GPUs. Die dokumentierten Konfigurationen im Vergleich, ohne eigene Leistungsmessung.",
+  "short_answer": "Mistral nennt für Nano Preview eine H100 oder H200. Flash Preview benötigt in den dokumentierten Konfigurationen mehrere GPUs. Auf Blackwell unterscheidet der vLLM-Fork zwei GPUs als Minimum und vier als Empfehlung. Die Zahlen beschreiben den Referenzaufbau. Sie sind kein Nachweis für die Leistung auf einem anderen Rechner.",
+  "published": "2026-12-17T18:23:04+01:00",
+  "modified": "2026-12-17T18:23:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral AI",
+    "Mistral 5",
+    "NemoChonk"
+  ],
+  "key_takeaways": [
+    "Nano: eine H100 oder H200 laut Modellkarte",
+    "Flash: mehrere GPUs; bei Blackwell zwei als Minimum, vier empfohlen",
+    "Checkpoint-Größen im Fork: rund 58 und 241 GiB",
+    "Keine eigene Laufzeit- oder Speichermessung"
+  ],
+  "hero": {
+    "alt": "Mistral-Icon vor zwei illustrierten Serverracks",
+    "caption": "KI-generierter Hintergrund mit App-Icon von Mistral. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Nano: eine Rechenzentrumskarte"
+    },
+    {
+      "t": "p",
+      "x": "Die Nano-Modellkarte nennt eine H100 oder H200. Im Projekt zur Ausführung ist Nano außerdem mit einer Blackwell-GPU aufgeführt. Das Wort Nano beschreibt die kleinere Variante dieser Modellfamilie, nicht einen nachgewiesenen Betrieb auf einem gewöhnlichen Laptop. Wer bereits eine konkrete Maschine hat, sollte Modellkarte und Laufzeitprojekt auf genau diese Umgebung beziehen. Aus einer dokumentierten H100-Konfiguration folgt keine Zusage für andere Grafikkarten mit einer ähnlichen Bezeichnung oder für ältere Treiber. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Flash: Mindestaufbau und Empfehlung unterscheiden"
+    },
+    {
+      "t": "p",
+      "x": "Für Flash listet Mistral acht H100, vier H200 oder zwei B200 beziehungsweise B300. Das Laufzeitprojekt präzisiert für Blackwell zwei als Minimum, vier als Empfehlung. Für Hopper nennt es vier H200 oder acht H100. Beide Quellen widersprechen sich damit an dieser Stelle nicht: Eine dokumentierte Mindestzahl ist keine allgemeine Empfehlung für den Betrieb. Die Modelle sind als Preview veröffentlicht, und die Implementierung wird laut Projekt weiterhin für Leistung angepasst. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Downloadgröße ist eine andere Angabe"
+    },
+    {
+      "t": "p",
+      "x": "Der Fork beschreibt den Checkpoint für Nano mit rund 58 GiB und den von Flash mit rund 241 GiB. Die Hub-Einträge führen vier beziehungsweise 13 Safetensors-Teile auf. Diese Größen helfen dabei, die Ablage und Übertragung einzuplanen. Sie sind nicht die Menge an Grafikspeicher, die eine vollständige Anwendung in jeder Situation braucht. Zusatzdateien wie Tokenizer und Konfiguration dienen der richtigen Zuordnung der Gewichte, und der Server muss außerdem Platz für seine laufenden Anfragen haben. Die Redaktion hat weder den Download noch die Speicherbelegung gemessen. [3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Zudem nennt die dokumentierte Größenklasse nichts über den Aufwand vor dem Start, etwa das Bereitstellen der Daten auf mehreren Laufwerken. Die vier Nano-Teile und die 13 Flash-Teile sind Paketteile des jeweiligen Checkpoints. Sie dürfen nicht mit der Anzahl benötigter GPUs verwechselt werden. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was aus den Angaben folgt"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Entwicklungsumgebung wählt, kann mit der für sein Modell ausdrücklich genannten Hardware und dem dazu dokumentierten Laufzeitpfad anfangen. Mehr Parallelität oder ein anderes Kontextziel sollte separat gegen die eigene Umgebung geprüft werden. Der Referenztext beschreibt mehrere Software- und Kernelpfade. Ein Ergebnis unter einem davon ist nicht automatisch auf den anderen übertragbar. Diese Gegenüberstellung ist eine Lesart der Dokumentation, kein Gerätevergleich und keine Beschaffungsempfehlung. Sie gibt auch keine Aussage zu Mietpreisen bei Cloud-Anbietern ab. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview · Hugging Face",
+      "publisher": "Mistral (Flash-Modellkarte)",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "mistralai/NemoChonk-Nano-95B-A7B-Preview · Hugging Face",
+      "publisher": "Mistral (Nano-Modellkarte)",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "mistral/Mistral5-NemoChonk-Preview",
+      "publisher": "Mistral (vLLM-Referenzimplementierung)",
+      "url": "https://github.com/mistral/Mistral5-NemoChonk-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "NemoChonk-Flash-422B-A24B-Preview",
+      "publisher": "Hugging Face (Flash-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "NemoChonk-Nano-95B-A7B-Preview",
+      "publisher": "Hugging Face (Nano-Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist eine beliebige einzelne GPU für Nano belegt?",
+      "a": "Nein. Die Quellen nennen konkrete Rechenzentrumskarten und Runtime-Pfade."
+    },
+    {
+      "q": "Sind 241 GiB der belegte Grafikspeicher von Flash?",
+      "a": "Nein. Es ist die ungefähre Checkpoint-Größe laut Fork, keine gemessene Spitzenbelegung."
+    }
+  ],
+  "related": [
+    "mistral-5-flash-nano-preview-start",
+    "mistral-5-preview-lizenz",
+    "mistral-5-preview-vllm"
+  ],
+  "internal_link_proposals": [
+    "mistral-ai",
+    "mistral-large-4-le-chonk-offene-gewichte",
+    "mistral-large-4-open-weights"
+  ],
+  "backlink_proposals": [
+    "mistral-ai",
+    "mistral-large-4-le-chonk-offene-gewichte"
+  ]
+}
