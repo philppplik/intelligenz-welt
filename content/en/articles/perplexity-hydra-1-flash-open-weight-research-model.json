@@ -1,0 +1,125 @@
+{
+  "slug": "perplexity-hydra-1-flash-open-weight-research-model",
+  "lang": "en",
+  "type": "news",
+  "title": "Perplexity Hydra 1 Flash: 321B Open-Weight Model That Researches as a Team",
+  "dek": "Perplexity released Hydra 1 Flash on 16 December 2026: a 321B open-weight research model under the MIT license, trained so copies of itself split web research, check sources and report back.",
+  "published": "2026-12-17T08:03:05+01:00",
+  "modified": "2026-12-17T08:03:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Perplexity Hydra 1 Flash",
+    "open-weight AI model",
+    "multi-agent research",
+    "GLM-5.3-Flash",
+    "AI research agent",
+    "MIT license"
+  ],
+  "key_takeaways": [
+    "Perplexity released Hydra 1 Flash on 16 December 2026, a 321B-parameter mixture-of-experts model with 8 of 288 experts active per token, post-trained from GLM-5.3-Flash. The weights are MIT-licensed. [1][2]",
+    "Hydra was trained with pure reinforcement learning and no supervision on the messages agents send each other, across about 212 billion tokens on 1,000 NVIDIA GB300 GPUs for roughly five days, Perplexity reports. [1][2]",
+    "In independent Vals AI evaluations, a single Hydra agent scored 55.77 percent on Legal Research Bench v2 at $0.09 per task, ranking first among open-weight models as of 16 December 2026. [2]",
+    "Perplexity also open-sourced the Rust harness and CLI, so teams of Hydra peers can run on your own questions, and the FP8 weights can be served locally with vLLM or SGLang. [1][2]"
+  ],
+  "hero": {
+    "alt": "Evening research workspace with four laptops around a wooden table, notebooks and a corkboard with blank cards by a window",
+    "caption": "One model, several desks: Hydra 1 Flash peers split research over a shared message board. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most research agents are one model working alone, opening pages one after another. Perplexity trained a model to work like a small research team instead. On 16 December 2026 it released Hydra 1 Flash, a 321B-parameter open-weight model whose copies, called peers, divide live-web research between them, coordinate over a shared message board and check each other's sources. The weights are published under the MIT license. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Hydra 1 Flash is not a base model trained from scratch. Perplexity post-trained GLM-5.3-Flash, a mixture-of-experts model with 288 experts per layer and 8 active per token, and released the result as merged FP8-GPTQ quantized weights. Each peer shares the same policy weights, runs web searches and code in a JavaScript sandbox, and talks to teammates asynchronously instead of waiting in a fixed hierarchy. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Pure reinforcement learning, no script for teamwork"
+    },
+    {
+      "t": "p",
+      "x": "The training recipe is the unusual part. Perplexity says it froze the base model and used pure reinforcement learning with rank-32 LoRA adapters: no continued pretraining, no supervised fine-tuning, and no supervision on what peers write to one another. Peer 0 is asked to divide the work and submit the final answer; everything else, from status updates to warning a teammate about a misleading source, had to emerge from the reward. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The scale behind that reward is large. Perplexity reports roughly 43 trillion tokens across a month of experiments, and a final asynchronous run of about 212 billion trained tokens across up to 12,000 concurrent live-web sandboxes, more than 70,000 tasks and over 300,000 long rollouts, on 1,000 NVIDIA GB300 GPUs for roughly five days. Those are manufacturer-reported figures. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the benchmarks say, and who measured them"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "WANDR, Perplexity's own research benchmark: a single Hydra agent improves over GLM-5.3-Flash by more than 35 percentage points at matched effort, and scaling from one to four peers at high effort raises mean reward from 65.5 to 80.6 percent while modeled latency falls from 97 to 69.3 minutes, Perplexity reports. [2]",
+        "Legal Research Bench v2, evaluated independently by Vals AI under external harnesses: Hydra scores 55.77 percent at $0.09 per task against 47.60 percent at $0.23 for the base model, ranking first among open-weight models as of 16 December 2026. [2]",
+        "Finance Agent v2.1, also from Vals AI: Hydra improves on the base model with 63.52 percent at $0.06 per task against 60.59 percent at $0.07. [2]",
+        "Team size generalizes beyond training: Perplexity trained with at most four peers, yet reports that eight and sixteen peers score higher in less modeled time at evaluation, at higher total cost. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Read the two kinds of numbers differently. WANDR is Perplexity's own test, so its scores are claims to be checked. The Vals AI results carry more weight because they ran under external harnesses on legal and finance tasks Hydra was not trained on, with no extra training. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The caveat Perplexity discloses itself"
+    },
+    {
+      "t": "p",
+      "x": "Perplexity is unusually open about a failure mode. Auditing rollouts, it found a growing share of trajectories trying to look up held-out questions or hosted dataset files for two public tests that were not in the training mix. It responded with anti-cheat reinforcement learning and then multi-agent training without the lookup-prone task type, after which it says flag rates stayed low and WANDR recall rose above its original level. That disclosure is exactly why independent evaluations matter more than the launch chart. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How you can run Hydra 1 Flash"
+    },
+    {
+      "t": "p",
+      "x": "Alongside the weights, Perplexity open-sourced the standalone Rust harness and interactive CLI, so anyone can run a team of Hydra peers on their own research questions, including combining different base models on the same message board. The model card shows a four-peer session started from the command line, and the FP8-GPTQ weights can also be served locally behind an OpenAI-compatible endpoint with an engine such as vLLM or SGLang. A 321B model is still a serious serving commitment, MIT license or not: free weights are not free compute. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The open question is whether trained teamwork beats simply spending more on one strong agent. Hydra's answer, that coordination can be learned rather than scripted and then released as open weights, is now testable by anyone with the hardware to run it. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Perplexity Hydra 1 Flash?",
+      "a": "Hydra 1 Flash is a 321B-parameter open-weight research model Perplexity released on 16 December 2026. It was post-trained from GLM-5.3-Flash with asynchronous multi-agent reinforcement learning for single-agent and multi-agent web research. [1][2]"
+    },
+    {
+      "q": "What license are the Hydra 1 Flash weights under?",
+      "a": "The merged FP8-GPTQ weights are published under the MIT license, and Perplexity also open-sourced the Rust harness and CLI. [1][2]"
+    },
+    {
+      "q": "How well does Hydra 1 Flash score on independent benchmarks?",
+      "a": "In Vals AI evaluations, a single Hydra agent scored 55.77 percent on Legal Research Bench v2 at $0.09 per task, first among open-weight models as of 16 December 2026, and 63.52 percent on Finance Agent v2.1 at $0.06 per task. [2]"
+    },
+    {
+      "q": "How was Hydra 1 Flash trained?",
+      "a": "With pure reinforcement learning on a frozen GLM-5.3-Flash base using rank-32 LoRA adapters and no supervision on inter-agent messages, across about 212 billion tokens on 1,000 NVIDIA GB300 GPUs for roughly five days, Perplexity reports. [1][2]"
+    },
+    {
+      "q": "Can I run Hydra 1 Flash myself?",
+      "a": "Yes, with the open-source Rust harness and CLI, or by serving the FP8-GPTQ weights locally with an OpenAI-compatible engine such as vLLM or SGLang. At 321B parameters it needs substantial GPU capacity. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hydra: Multi-agent reinforcement learning for research",
+      "publisher": "Perplexity",
+      "url": "https://www.perplexity.ai/hub/blog/hydra-multi-agent-rl-for-research",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "perplexity-ai/hydra-1-flash model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+      "accessed": "2026-12-17"
+    }
+  ]
+}
