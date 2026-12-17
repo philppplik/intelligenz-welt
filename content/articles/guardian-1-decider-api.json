@@ -1,0 +1,110 @@
+{
+ "slug": "guardian-1-decider-api",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "rubric_id": 7,
+ "title": "Guardian 1 Decider: Kennung, Alias und Antwort",
+ "meta": "Guardian 1 Decider liefert einen Zahlenwert statt eines Berichts. Wie sich Modellversionen, Decisions API und OpenRouter unterscheiden.",
+ "dek": "Guardian 1 Decider liefert einen Zahlenwert statt eines Berichts. Wie sich Modellversionen, Decisions API und OpenRouter unterscheiden.",
+ "short_answer": "Guardian 1 Decider nimmt einen Inhalt und eine Ja-Nein-Frage entgegen. Die direkte Decisions API liefert dafür einen Wahrscheinlichkeitswert. Für laufende Prüfungen empfiehlt Perplexity die feste Kennung statt des mitwandernden Alias. OpenRouter führt die vollständige Kennung. Sein Modelleintrag belegt keinen identischen Vertrag für Anfragen und Antworten.",
+ "published": "2026-12-17T01:15:23+01:00",
+ "modified": "2026-12-17T01:15:23+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Perplexity",
+  "Guardian 1 Decider",
+  "Entscheidungsmodelle"
+ ],
+ "key_takeaways": [
+  "Feste Kennung guardian-1-decider, auch mit Perplexity-Präfix",
+  "Der Alias folgt der neuesten Guardian-Version",
+  "Die Antwort auf einen Alias verrät laut Dokumentation keine konkrete Version",
+  "Ein technischer Fehler ist keine negative Antwort"
+ ],
+ "hero": {
+  "alt": "Perplexity-Symbol vor abstrakten Signalstapeln",
+  "caption": "KI-generierter Hintergrund mit App-Icon von Perplexity. Keine Produktaufnahme.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Was die direkte API erwartet"
+  },
+  {
+   "t": "p",
+   "x": "Guardian 1 Decider verwendet laut Perplexity denselben Endpunkt wie die anderen Decisions-Modelle. In der direkten API heißt der geprüfte Inhalt state. Dazu kommt eine benannte Frage, bei Ja-Nein-Prüfungen mit dem Typ noul. Die Antwort enthält unter dem Namen der Frage einen Wert für die Wahrscheinlichkeit eines Ja. Das unterscheidet das Angebot von einem frei formulierten Chatbericht. Die Referenz erklärt weitere Fragetypen für die API als Ganzes. Daraus sollte man nicht ableiten, dass jedes Modell für jede Aufgabe gleich gut geeignet ist. [1][4]"
+  },
+  {
+   "t": "p",
+   "x": "Eine zusätzliche Unterscheidung betrifft Fehlermeldungen und Ergebnisse. Wenn eine Anfrage abgelehnt wird oder keine auswertbare Antwort zurückkommt, ist das fachlich keine Antwort mit dem Wert null. Die Anwendung sollte diesen Zustand separat erfassen, damit ein technischer Ausfall nicht als unauffällige Sicherheitsprüfung in der Statistik landet. Das ist eine redaktionelle Empfehlung."
+  },
+  {
+   "t": "h2",
+   "x": "Welche Kennung fest bleibt"
+  },
+  {
+   "t": "p",
+   "x": "Der Guardian-Leitfaden nennt guardian-1-decider als feste Version. Die direkte API akzeptiert auch perplexity/guardian-1-decider. Der Alias guardian-decider-latest soll dagegen auf das jeweils neueste Guardian-Modell zeigen. Bei einem Wechsel können laut Dokumentation für dieselbe Anfrage andere Werte entstehen. Das ist relevant, wenn sich eine dokumentierte Prüfung auf eine feste Schwelle stützt. Besonders wichtig: Laut Leitfaden gibt das Antwortfeld model den gesendeten Namen zurück. Wer einen Alias übergibt, erfährt daraus nicht, welche konkrete Version geantwortet hat. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Warum das für die Abnahme zählt"
+  },
+  {
+   "t": "p",
+   "x": "In einem prüfbaren Ablauf gehört zu jedem Ergebnis, welche Frage und welche Modellkennung der Bewertung zugrunde lagen. So lässt sich später unterscheiden, ob sich ein Signal wegen neuer Protokolldaten, wegen einer anders formulierten Frage oder wegen eines Modellwechsels geändert hat. Wer einen neuen Stand ausprobieren will, kann ihn zunächst getrennt von der aktiven Prüfung auswerten. Das ist eine redaktionelle Empfehlung für den Betrieb, keine Aussage über bessere Werte des neuen Modells. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was OpenRouter dokumentiert"
+  },
+  {
+   "t": "p",
+   "x": "OpenRouter führt perplexity/guardian-1-decider, nennt Perplexity als einzigen Anbieter und weist ein Kontextfenster von 262.144 Token aus. Das ist die Angabe für diesen Zugangsweg. Aus der Modellseite folgt nicht, dass alle Felder, Grenzwerte und Antwortformen auf beiden Wegen identisch sind. Die Auswahl einer Route sollte sich danach richten, welche Schnittstelle, Abrechnung und Datenbedingungen zu einer Organisation passen. Die Redaktion hat keine Anfrage abgesendet und kann die Interoperabilität nicht aus einem Kontotest bestätigen. [3]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Guardian - Perplexity",
+   "publisher": "Perplexity (Guardian-Dokumentation)",
+   "url": "https://docs.perplexity.ai/docs/decisions/guardian",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Perplexity Guardian 1 Decider for cybersecurity",
+   "publisher": "Perplexity (Launch)",
+   "url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Guardian 1 Decider - API Pricing & Providers | OpenRouter",
+   "publisher": "OpenRouter",
+   "url": "https://openrouter.ai/perplexity/guardian-1-decider",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Answer questions - Perplexity",
+   "publisher": "Perplexity (API-Referenz)",
+   "url": "https://docs.perplexity.ai/api-reference/decisions-post",
+   "accessed": "2026-12-17"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist OpenRouter ein zweiter Modellanbieter?",
+   "a": "OpenRouter listet für diese Kennung nur Perplexity als Anbieter. Es ist ein anderer Zugangsweg, nicht der Nachweis eines unabhängigen Modellbetriebs."
+  },
+  {
+   "q": "Ist der Score ein Bericht?",
+   "a": "Nein. Guardian liefert bei der beschriebenen Ja-Nein-Prüfung einen Wert, keinen eigenständigen Untersuchungsbericht."
+  }
+ ],
+ "related": [
+  "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+  "google-gemini-decision-2-decisions-api-start",
+  "perplexity-hydra-1-flash-webrecherche-modell-start"
+ ]
+}

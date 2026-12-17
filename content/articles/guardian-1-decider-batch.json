@@ -1,0 +1,98 @@
+{
+ "slug": "guardian-1-decider-batch",
+ "lang": "de",
+ "section": "praxis",
+ "type": "explainer",
+ "rubric_id": 7,
+ "title": "Guardian 1 Decider: So arbeitet die Batch API",
+ "meta": "Perplexitys Batch API verarbeitet bis zu 50.000 Decisions-Anfragen in einem Stapel. Was die Zielfrist von 24 Stunden für die Planung bedeutet.",
+ "dek": "Perplexitys Batch API verarbeitet bis zu 50.000 Decisions-Anfragen in einem Stapel. Was die Zielfrist von 24 Stunden für die Planung bedeutet.",
+ "short_answer": "Perplexity bietet Guardian 1 Decider auch über die Batch API an. Ein Stapel enthält laut Anbieter bis zu 50.000 Decisions-Anfragen. Perplexity nennt 24 Stunden als Ziel für den Abschluss. Das passt zur nachträglichen Sichtung, ist aber kein Ersatz für einen Alarm, der bei einem laufenden Vorfall sofort vorliegen muss.",
+ "published": "2026-12-17T01:15:23+01:00",
+ "modified": "2026-12-17T01:15:23+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Perplexity",
+  "Guardian 1 Decider",
+  "Entscheidungsmodelle"
+ ],
+ "key_takeaways": [
+  "Bis zu 50.000 Anfragen in einer JSONL-Datei laut Anbieter",
+  "24 Stunden sind Zielwert, keine in der Ankündigung zugesagte Frist",
+  "Batch-Anfragen zählen nicht zum Sekundenlimit der direkten API",
+  "Abgeschlossene Zeilen liefern die Struktur der direkten API"
+ ],
+ "hero": {
+  "alt": "Perplexity-Symbol vor stilisierten Archivboxen auf einer Zeitleiste",
+  "caption": "KI-generierter Hintergrund mit App-Icon von Perplexity. Keine Produktaufnahme.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Wann ein späteres Ergebnis reicht"
+  },
+  {
+   "t": "p",
+   "x": "Perplexity nennt die Batch API als eigenen Zugang neben seinen direkten Decisions-Anfragen und dem Eintrag bei OpenRouter. Der Stapel ist für Arbeit gedacht, die nicht sofort fertig sein muss. Beispiele im Beitrag sind die Sichtung älterer Protokolle, nächtliche Prüfungen und Auswertungen mit großen Fallzahlen. Der Zeitbedarf hängt also nicht allein davon ab, wie schnell ein Modell auf eine einzelne Frage antworten kann. Auch das Warten in der Warteschlange zählt für den Nutzer. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Welche Grenzen veröffentlicht sind"
+  },
+  {
+   "t": "p",
+   "x": "Ein Stapel besteht laut Perplexity aus einer Datei im Format JSONL mit bis zu 50.000 Decisions-Anfragen. Jeder Eintrag hat eine eigene Kennung. Die abgeschlossenen Einträge liefern nach Anbieterangaben dieselbe JSON-Struktur wie eine direkte Decisions-Antwort. Batch-Anfragen werden nicht auf das Sekundenlimit der direkten API angerechnet. Perplexity nennt 24 Stunden als Zielwert für den Abschluss. Das Wort Ziel ist wichtig: Der geprüfte Beitrag stellt es nicht als garantierte Antwortfrist für einzelne Aufträge dar. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Ein Stapel lässt sich etwa nach Tagen statt nach der Größe einzelner Logdateien organisieren. Das erleichtert die Zuordnung, wenn später nur ein Zeitraum erneut geprüft werden soll. Für den Nachweis einer vollständigen Sichtung ist eine separate Liste sinnvoll: Welche Fälle wurden eingereicht, für welche liegt eine Antwort vor und welche laufen noch oder müssen geprüft werden?"
+  },
+  {
+   "t": "h2",
+   "x": "Was im Betrieb separat bleibt"
+  },
+  {
+   "t": "p",
+   "x": "Für eine rückblickende Prüfung kann ein Team den betrachteten Zeitraum und die Fragen vorab notieren. Die Kennung liefert die Zuordnung zwischen Antwort und Ausgangsfall. Die fachliche Bewertung bleibt ein eigener Schritt: Ein vorliegender Score zeigt lediglich, dass eine Modellantwort für den Eintrag existiert. Die Untersuchung eines verdächtigen Ereignisses braucht weiterhin die Originalaufzeichnungen und eine verantwortliche Person. So bleibt der technische Abschluss eines Stapels vom Abschluss einer fachlichen Untersuchung getrennt. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Wo die direkte API sinnvoller ist"
+  },
+  {
+   "t": "p",
+   "x": "Wer während eines laufenden Vorfalls sofort ein Signal braucht, sollte seine Zeitplanung nicht auf die genannte Batch-Zielfrist stützen. Eine Stapelverarbeitung passt eher zu Aufgaben, für die am nächsten Arbeitsschritt eine Liste vorliegen soll. Ein möglicher Fall ist die Nachsichtung einer Woche bereits abgeschlossener Protokollmeldungen. Zeitkritische Alarme brauchen unabhängig davon einen eigenen Meldeweg. Die Redaktion hat weder einen Stapel eingereicht noch gemessen, wie lange ein Auftrag mit einer bestimmten Menge von Einträgen tatsächlich dauert. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Perplexity Guardian 1 Decider for cybersecurity",
+   "publisher": "Perplexity (Launch)",
+   "url": "https://www.perplexity.ai/hub/blog/perplexity-guardian-1-decider-for-cybersecurity",
+   "accessed": "2026-12-17"
+  },
+  {
+   "title": "Guardian - Perplexity",
+   "publisher": "Perplexity (Guardian-Dokumentation)",
+   "url": "https://docs.perplexity.ai/docs/decisions/guardian",
+   "accessed": "2026-12-17"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Kann ich anstelle von Live-Alarmen einen Batch einsetzen?",
+   "a": "Dafür ist die veröffentlichte Zielfrist nicht gedacht. Der Batch ist für nachgelagerte Arbeit vorgesehen, etwa die Sichtung älterer Logs."
+  },
+  {
+   "q": "Was ist am Ergebnis gleich?",
+   "a": "Perplexity beschreibt pro abgeschlossener Zeile dasselbe JSON-Format wie bei einer direkten Decisions-Antwort."
+  }
+ ],
+ "related": [
+  "cloudflare-clef-2-entscheidungsmodell-workers-ai",
+  "google-gemini-decision-2-decisions-api-start",
+  "perplexity-hydra-1-flash-webrecherche-modell-start"
+ ]
+}
