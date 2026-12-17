@@ -1,0 +1,92 @@
+{
+  "slug": "inkling-interaction-parallele-ausgabe",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How Inkling Interaction talks while work runs",
+  "dek": "Thinking Machines describes a separate stream for background work. Here is how it returns to the conversation and what it does not prove.",
+  "published": "2026-12-17T21:22:09+01:00",
+  "modified": "2026-12-17T21:22:09+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Thinking Machines Lab",
+    "Inkling Interaction",
+    "real-time AI"
+  ],
+  "key_takeaways": [
+    "The main stream is designed to stay active during background work",
+    "Branch results can return to the conversation",
+    "The playground's Inkling 2 Small backend is distinct from the interaction model"
+  ],
+  "hero": {
+    "alt": "Official provider icon over illustrated signal paths branching and rejoining",
+    "caption": "AI-generated background with the official Thinking Machines Lab company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does background work always stop the conversation?",
+      "a": "The design is meant to run both in parallel; this was not independently measured here."
+    },
+    {
+      "q": "Can a spoken update prove that work finished?",
+      "a": "No. Look for the actual result or completion event."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing Inkling Interaction - Thinking Machines Lab",
+      "publisher": "Thinking Machines Lab (Start und Technik)",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Interaction Models: A Scalable Approach to Human-AI Collaboration - Thinking Machines Lab",
+      "publisher": "Thinking Machines Lab (Forschungsvorschau)",
+      "url": "https://thinkingmachines.ai/blog/interaction-models/",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "A conversation has more than one stream"
+    },
+    {
+      "t": "p",
+      "x": "Thinking Machines' research preview describes small time-aligned steps. Rather than waiting for a complete user message and then only generating a reply, an interaction model is meant to keep taking input while making output. Inkling Interaction follows that design, according to its developer. The main stream handles the ongoing conversation. A separate stream can work on a sketch while participants are still explaining what they want to see in it. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How a result comes back"
+    },
+    {
+      "t": "p",
+      "x": "The launch post describes a system that branches. A short-lived branch can use a tool or start a longer session in a backend model. When a result arrives, it can rejoin the main stream. Think of a diagram taking shape while a speaker clarifies which two pieces should connect. The timing of clarification, interruption, and updated output depends on the implementation. The published architecture describes a mechanism rather than a guarantee that every step will be handled correctly. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which model does which work"
+    },
+    {
+      "t": "p",
+      "x": "Thinking Machines says the playground uses Inkling 2 Small as a separate backend at low reasoning effort, and lists that model at 594 billion total parameters. It separately reports about 410 billion total parameters for the interaction model. These are not interchangeable descriptions or a single model size to report by adding them together. The company discusses custom backend choices under its restricted API preview, not as a general playground option. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A continuous reply is not a completion signal"
+    },
+    {
+      "t": "p",
+      "x": "A model that continues speaking might still be listening or waiting for a result. A status message is not proof that an artifact exists or that a step succeeded. An application can distinguish a visible result from the description of work in progress. For example, a first diagram could be shown while a second request is still unresolved. Recording those states separately makes it easier to tell what actually happened. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What has not been measured here"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt read the launch post and research description. It did not run a session, measure timing, or test what happens when a request changes while a branch is active. The demos illustrate the design. They do not establish reliability or latency for an untested workflow. [1][2]"
+    }
+  ]
+}
