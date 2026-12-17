@@ -1,0 +1,114 @@
+{
+  "slug": "embeddinggemma-biomed-vektoren",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "EmbeddingGemma Biomedicine: Was 768 Dimensionen sind",
+  "meta": "Google dokumentiert 768-dimensionale Vektoren und kürzere Varianten. Wie Encoder, Vektorgröße und Speicher voneinander zu unterscheiden sind.",
+  "dek": "Google dokumentiert 768-dimensionale Vektoren und kürzere Varianten. Wie Encoder, Vektorgröße und Speicher voneinander zu unterscheiden sind.",
+  "short_answer": "EmbeddingGemma for Biomedicine gibt standardmäßig Vektoren mit 768 Zahlen aus. Google dokumentiert auch kürzere Vektoren und getrennt ladbare Text- und Bildencoder. Die Länge beeinflusst den Platzbedarf eines Indexes, sagt aber nicht automatisch etwas über seine Suchgüte aus. Die Parameterzahl des Checkpoints und die Zahl der Vektordimensionen sind verschiedene Angaben.",
+  "published": "2026-12-17T18:32:33+01:00",
+  "modified": "2026-12-17T18:32:33+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google DeepMind",
+    "EmbeddingGemma for Biomedicine",
+    "Medizinische Informationssuche"
+  ],
+  "key_takeaways": [
+    "768 Dimensionen sind die Standardgröße einer Ausgabe",
+    "512 und 256 Dimensionen sind dokumentierte kürzere Varianten",
+    "Modellparameter und Vektordimensionen beschreiben verschiedene Dinge",
+    "Kein eigener Abruf- oder Speichertest"
+  ],
+  "hero": {
+    "alt": "Google-App-Icon vor illustrierten abstrakten Punkten im Suchraum",
+    "caption": "KI-generiertes Symbolbild mit offiziellem Google-App-Icon. Keine echten Patientenbilder oder Patientendaten.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Drei verschiedene Größen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt 740 Millionen Parameter für den vollständigen Checkpoint. Je nach Eingang sind laut Google 270 Millionen für Text oder 440 Millionen für Text und Bilder nötig. Die Parameter gehören zu den Modellteilen, die den Eingang verarbeiten. Die 768 Dimensionen bezeichnen dagegen die Zahl der ausgegebenen Werte je Repräsentation. Ein größerer Checkpoint bedeutet somit nicht, dass jede Ausgabe mehr Werte enthält. Google nennt EmbeddingGemma 2 als Ausgangspunkt der Architektur; das ist eine verwandte, aber separate Modellkarte. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum kürzere Vektoren überhaupt interessant sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte dokumentiert gekürzte Darstellungen mit 512 oder 256 Dimensionen. Bei gleicher Speicherung je Zahl enthält ein 256er-Vektor ein Drittel so viele Zahlen wie ein 768er. Diese Rechnung bezieht sich nur auf die Vektoren. Ein Suchindex kann darüber hinaus Texte, Referenzen und weitere Daten zum schnellen Auffinden verwalten. Man sollte deshalb nicht behaupten, der Speicherbedarf des gesamten Systems sinke automatisch in demselben Verhältnis. Die Modellkarte weist einen mittleren Unterschied auf den eigenen Benchmarks aus, keine zugesagte Güte für einen bestimmten Bestand. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei Text und Bildern gemeinsam ist"
+    },
+    {
+      "t": "p",
+      "x": "Google beschreibt einen gemeinsamen Raum für Text und medizinische Bilder. Unterschiedliche Encoder verarbeiten die Eingaben, während die Ausgabe eine gemeinsame Größe und Bedeutung für die Suche haben soll. Damit bleibt aber die Frage offen, ob ein bestimmtes Bild oder eine konkrete Passage passend abgebildet wurde. Kürzere und längere Vektoren sollte eine Anwendung in ihrem Suchindex nicht unbemerkt mischen. Bei einem Vergleich ist außerdem zu dokumentieren, welche Modellversion, Indexversion und Darstellung verwendet wurden. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt für gemischte Eingaben ein gemeinsames Kontextfenster, nicht ein separates Fenster je Datentyp. Diese Eingabegrenze ist wiederum etwas anderes als die Zahl der Werte in einem Ergebnisvektor. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Messung fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat keine Vektoren berechnet und keinen Index auf Speichervolumen oder Trefferquote geprüft. Herstellerangaben zu Speicher und Genauigkeit betreffen die in der Karte dokumentierten Aufbauten und Datensätze. Bei einer eigenen Anwendung ist die Wahl der Vektorlänge eine Abwägung zwischen Speicher, Geschwindigkeit und nützlichen Treffern. Ein veröffentlichter Durchschnitt kann lokale Unterschiede überdecken. Ein Zahlenvergleich zur Indexgröße ist deshalb kein Hinweis auf klinische Eignung. Auch eine kleine Vektordatei kann aus sensiblen Daten entstanden sein und ist nicht automatisch frei zur Weitergabe. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/embeddinggemma-biomed · Hugging Face",
+      "publisher": "Google DeepMind (Modellkarte)",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "publisher": "Google (Ankündigung)",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/embeddinggemma-2 · Hugging Face",
+      "publisher": "Google (EmbeddingGemma-2-Modellkarte)",
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann man mit kurzen Vektoren den gesamten Index sicher auf ein Drittel verkleinern?",
+      "a": "Nein. Die Rechnung gilt für die Zahlen je Vektor, nicht für Speicherstrukturen und Begleitdaten."
+    },
+    {
+      "q": "Ersetzt eine kürzere Darstellung eine Datenschutzprüfung?",
+      "a": "Nein. Die Vektorlänge sagt nichts darüber, welche Daten verarbeitet werden dürfen."
+    }
+  ],
+  "related": [
+    "embeddinggemma-biomed-start",
+    "embeddinggemma-biomed-medizinische-suche",
+    "embeddinggemma-biomed-zugang"
+  ],
+  "internal_link_proposals": [
+    "embeddinggemma-300m",
+    "medgemma-2-offenes-modell-medizin-tool-calling",
+    "google-deepmind",
+    "ollama-rag-dokumente"
+  ],
+  "backlink_proposals": [
+    "embeddinggemma-300m",
+    "medgemma-2-offenes-modell-medizin-tool-calling"
+  ]
+}

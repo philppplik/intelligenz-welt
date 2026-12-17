@@ -1,0 +1,95 @@
+{
+  "slug": "embeddinggemma-biomed-vektoren",
+  "lang": "en",
+  "type": "explainer",
+  "title": "EmbeddingGemma for Biomedicine: What 768 dimensions mean",
+  "dek": "Google documents 768-dimensional embeddings and shorter options. How encoder size, vector length and index storage differ.",
+  "published": "2026-12-17T18:32:35+01:00",
+  "modified": "2026-12-17T18:32:35+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google DeepMind",
+    "EmbeddingGemma for Biomedicine",
+    "medical information retrieval"
+  ],
+  "key_takeaways": [
+    "The default output has 768 dimensions",
+    "The card documents 512- and 256-dimensional representations",
+    "Parameter count is different from the number of values per vector",
+    "No independent retrieval or storage measurements here"
+  ],
+  "hero": {
+    "alt": "Official Google app icon against illustrated points in a search space",
+    "caption": "AI-generated illustration with the official Google app icon. No real patient images or data.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Will an entire index shrink to a third if I use 256 dimensions?",
+      "a": "That is not established. The arithmetic covers the vector values, not auxiliary data or indexing structures."
+    },
+    {
+      "q": "Does reducing the dimensions resolve privacy requirements?",
+      "a": "No. Vector length does not determine which information an application may process."
+    }
+  ],
+  "sources": [
+    {
+      "title": "google/embeddinggemma-biomed · Hugging Face",
+      "publisher": "Google DeepMind (Modellkarte)",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "publisher": "Google (Ankündigung)",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/embeddinggemma-2 · Hugging Face",
+      "publisher": "Google (EmbeddingGemma-2-Modellkarte)",
+      "url": "https://huggingface.co/google/embeddinggemma-2",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Three different sizes"
+    },
+    {
+      "t": "p",
+      "x": "Google's model card lists 740 million parameters for the complete checkpoint. It lists 270 million for text only, or 440 million for text and images. Those parameters belong to the components that process input. The 768 dimensions describe how many values are returned per representation. A larger complete checkpoint therefore does not mean each output contains more numbers. The model card identifies EmbeddingGemma 2 as the architectural base, with its own separate model listing. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why shorter vectors can matter"
+    },
+    {
+      "t": "p",
+      "x": "The card documents shorter representations of 512 or 256 dimensions. If stored at the same precision, a 256-dimensional vector uses one third as many numbers as a 768-dimensional one. That arithmetic is about vectors alone. A search index may also store original text, links, supporting fields and structures used to look up results efficiently. The entire system does not necessarily shrink by the same ratio. Google's model card reports an average difference on its own tests, not a guaranteed score for a particular document collection. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What text and image representations have in common"
+    },
+    {
+      "t": "p",
+      "x": "Google describes a shared space for text and medical images. Separate encoders process the inputs, with outputs meant to be comparable in that space. The size and format do not tell a reader whether a particular image or passage was represented well. An application should avoid quietly mixing representations of different lengths in the same index. When comparing results, it helps to record the model revision, index version and representation choice separately. Those are technical controls, not evidence of clinical usefulness. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The input context limit is separate from the number of values output. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What this article did not measure"
+    },
+    {
+      "t": "p",
+      "x": "We did not generate vectors or run retrieval or storage measurements. Google's size and performance figures come from the setups and datasets it describes. For a particular application, vector length is one choice affecting storage, speed and which items the search finds. A benchmark average can hide differences across data collections. Smaller vectors do not establish medical suitability, nor do they settle how sensitive data should be handled. A numerical representation may still be derived from information subject to confidentiality or access rules. [1][2]"
+    }
+  ]
+}

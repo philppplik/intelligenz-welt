@@ -1,0 +1,91 @@
+{
+  "slug": "embeddinggemma-biomed-medizinische-suche",
+  "lang": "en",
+  "type": "explainer",
+  "title": "EmbeddingGemma for Biomedicine: Searching images and text",
+  "dek": "Google's embedder represents medical images and text in one search space. Why a result still needs a link back to its source material.",
+  "published": "2026-12-17T18:32:35+01:00",
+  "modified": "2026-12-17T18:32:35+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google DeepMind",
+    "EmbeddingGemma for Biomedicine",
+    "medical information retrieval"
+  ],
+  "key_takeaways": [
+    "One representation space for image and text inputs",
+    "The application's search collection is separate from the model",
+    "Similarity is not a clinical finding",
+    "MedGemma 2 is a separate possible downstream component"
+  ],
+  "hero": {
+    "alt": "Official Google app icon against illustrated image tiles and text pages",
+    "caption": "AI-generated illustration with the official Google app icon. No real patient images or data.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does the embedder know my organization's records?",
+      "a": "No. The application has to provide and govern its own search corpus."
+    },
+    {
+      "q": "Can the embedder write a report?",
+      "a": "No. Its documented output is a numerical vector."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "publisher": "Google (Ankündigung)",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "google/embeddinggemma-biomed · Hugging Face",
+      "publisher": "Google DeepMind (Modellkarte)",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Health AI Developer Foundations  |  Google for Developers",
+      "publisher": "Google (HAI-DEF-Dokumentation)",
+      "url": "https://developers.google.com/health-ai-developer-foundations",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What a shared search space changes"
+    },
+    {
+      "t": "p",
+      "x": "An image file and a text page look different in an archive. Google's model card describes representing both in a common numerical space. That can let an application search images with a text query or connect a reference image with descriptive material, provided those items are in its own index. The model does not contain the records of a particular hospital or archive. The people operating an application have to choose, supply and review the material available for search. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A result needs a way back to its source"
+    },
+    {
+      "t": "p",
+      "x": "A related item is easier to assess if the user can see where it came from. A document might point back to a particular passage with its date and edition. An image might have a source description or a record in the archive. If the application passes along only similarity scores, the context needed for review can disappear. Related passages might even come from two editions of the same text. Keeping a route back to the original is a search design principle, not a clinical recommendation. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "MedGemma has a different role"
+    },
+    {
+      "t": "p",
+      "x": "Google discusses using this embedder with MedGemma 2. In such a system, one component retrieves material and a separate model can write text based on what was retrieved. The embedding model itself does not write an answer. If retrieval misses a relevant passage or finds an obsolete one, a downstream model can still produce fluent prose. Readability is not proof that its sources were complete or current. The original sources therefore remain distinct from any text produced after the search. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What a search hit cannot establish"
+    },
+    {
+      "t": "p",
+      "x": "A hit is not a diagnosis, a treatment recommendation or evidence that two medical cases will follow the same course. Google describes the model as a development tool and its demos as illustrations rather than finished or approved products. An example with public documents can show the search mechanism without verifying deployment on confidential records. We did not process medical records or measure retrieval performance. This article describes information retrieval, not a treatment choice or a recommendation for an individual patient. [1][2][3]"
+    }
+  ]
+}
