@@ -1,0 +1,98 @@
+{
+  "slug": "matilda-quokka-1-lokal",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Running Matilda Quokka 1: software and memory",
+  "dek": "Quokka's Relay layer needs model-specific runtime support. Maincode estimates about 78 GB for its bfloat16 weights alone.",
+  "published": "2026-12-17T19:27:07+01:00",
+  "modified": "2026-12-17T19:27:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Maincode",
+    "Matilda Quokka 1",
+    "open weights"
+  ],
+  "key_takeaways": [
+    "Safetensors compatibility does not implement Relay",
+    "Transformers uses model code from the repository",
+    "vLLM requires Maincode's plugin"
+  ],
+  "hero": {
+    "alt": "Official Maincode logo over illustrated green server modules",
+    "caption": "AI-generated background with the official Maincode company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Will 80 GB definitely suffice?",
+      "a": "No. The figure refers to weights, not memory use for a complete workload."
+    },
+    {
+      "q": "Has stock vLLM support been verified?",
+      "a": "Maincode's documented route uses its plugin; no stock run was verified."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Maincode/Matilda-Quokka-1-40B · Hugging Face",
+      "publisher": "Maincode (Modellkarte)",
+      "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "MaincodeHQ/matilda-quokka",
+      "publisher": "Maincode (Runtime-Projekt)",
+      "url": "https://github.com/MaincodeHQ/matilda-quokka",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Matilda-Quokka-1-40B",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/Maincode/Matilda-Quokka-1-40B",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The file format is only one part of compatibility"
+    },
+    {
+      "t": "p",
+      "x": "Matilda Quokka 1 is published in the Hugging Face Transformers format. The Hub lists multiple Safetensors shards. That naming tells a deployment team how weights are stored, not whether an existing engine implements the operations the model expects. Maincode describes a custom Relay layer. Its model card warns that stock builds of the listed engines do not load the model without additional support. A capacity estimate alone cannot settle that dependency. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the Transformers route implies"
+    },
+    {
+      "t": "p",
+      "x": "Maincode's instructions rely on model code from the Hub repository. The trust setting named in those instructions allows external code to run; it is not a statement about your organisation's security review. A deployment team can review the source and provenance, fix the revision it evaluates, and test in an isolated environment without production credentials. Intelligenz Welt read the guide without executing the repository code. It has not verified that the instructions run unmodified in a particular environment. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the vLLM route implies"
+    },
+    {
+      "t": "p",
+      "x": "Maincode documents a model-specific plugin for vLLM and publishes the runtime project separately. The project supplies image recipes. A ready-made image packages the supporting components; it does not turn the architecture into a stock vLLM model. A test should make clear which runtime, plugin, and model revision were actually used. Other engines listed on the model card have their own support requirements, and a guide for one is not evidence of compatibility for another. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What 78 GB does and does not cover"
+    },
+    {
+      "t": "p",
+      "x": "Maincode estimates about 78 GB for the bfloat16 weights, with the Relay kept in float32. A live service needs additional memory, including storage for state from previously processed tokens. Context length, concurrency, and runtime settings affect what the deployment actually uses. The model card's estimate is therefore not proof that any accelerator of a particular nominal capacity will run an intended workload. A short test and a production-length test answer different questions. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to record in a trial"
+    },
+    {
+      "t": "p",
+      "x": "Keep the model revision and the runtime versions alongside observations. Start-up success distinguishes a working setup from one that only looks compatible on paper. A separate representative workload shows memory use and response rates under the conditions that matter. Include input size and concurrency when comparing results. Intelligenz Welt did not run either test and does not treat Maincode's weight estimate as a hardware recommendation. [1][2]"
+    }
+  ]
+}

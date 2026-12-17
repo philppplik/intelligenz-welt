@@ -1,0 +1,121 @@
+{
+  "slug": "matilda-quokka-1-lokal",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Matilda Quokka 1 lokal: Runtime und Speicher",
+  "meta": "Matilda Quokka 1 braucht angepasste Laufzeitsoftware. Maincode nennt rund 78 GB für die BF16-Gewichte. Der gesamte Speicherbedarf kann höher sein.",
+  "dek": "Matilda Quokka 1 braucht angepasste Laufzeitsoftware. Maincode nennt rund 78 GB für die BF16-Gewichte. Der gesamte Speicherbedarf kann höher sein.",
+  "short_answer": "Die Gewichte von Matilda Quokka 1 sind öffentlich. Die Relay-Schicht macht das Modell aber zu einer Sonderarchitektur. Transformers lädt dafür Modellcode aus dem Repository, vLLM benötigt ein Plugin. Maincodes ungefähr 78 GB beziehen sich auf die Gewichte in bfloat16, nicht auf den Verbrauch mit langem Kontext oder parallelen Sitzungen.",
+  "published": "2026-12-17T19:27:06+01:00",
+  "modified": "2026-12-17T19:27:06+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Maincode",
+    "Matilda Quokka 1",
+    "Offene Gewichte"
+  ],
+  "key_takeaways": [
+    "Bekanntes Gewichtformat genügt nicht für die Relay-Architektur",
+    "Transformers verwendet Modellcode des Repositorys",
+    "vLLM braucht das Maincode-Plugin",
+    "78 GB ist eine Gewichtsangabe, kein kompletter Speicherplan"
+  ],
+  "hero": {
+    "alt": "Offizielles Maincode-Logo vor illustrierten Servermodulen",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Maincode. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Dateiformat ist nicht Laufzeitkompatibilität"
+    },
+    {
+      "t": "p",
+      "x": "Maincode veröffentlicht Matilda Quokka 1 im Format für Hugging Face Transformers. Das Hub-Repository enthält die Gewichte aufgeteilt in Safetensors-Dateien. Ein bekanntes Speicherformat bedeutet jedoch nicht, dass jede Software die Architektur kennt. Die Modellkarte nennt die Relay-Schicht als Grund für den angepassten Modellcode und warnt, dass Standardinstallationen der anderen genannten Engines das Modell nicht ohne Unterstützung laden. Eine Planung, die allein nach Dateiendung oder Parameterzahl erfolgt, kann daher bereits beim Start scheitern. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was für Transformers dokumentiert ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung beschreibt den Transformers-Weg mit Modellcode aus dem Hub-Repository. Die dort genannte Vertrauenseinstellung erlaubt es, externen Code auszuführen. Sie ist keine Freigabe der eigenen Organisation für diesen Code. Wer einen Einsatz prüft, sollte zuerst den Code und seine Herkunft kontrollieren, eine feste Version dokumentieren und einen isolierten Prüfaufbau ohne produktive Geheimnisse verwenden. Die Redaktion hat den beschriebenen Startweg gelesen und keinen Modellcode ausgeführt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was für vLLM dokumentiert ist"
+    },
+    {
+      "t": "p",
+      "x": "Für vLLM verweist Maincode auf ein Plugin und auf das eigene Repository mit den Rezepten für Containerbilder. Vor einem Einsatz sind sowohl das Plugin als auch die vLLM-Version zu prüfen. Ein Beispiel mit vorbereitetem Container ändert nicht die Tatsache, dass die Runtime speziell für dieses Modell ergänzt wird. Der Anbieter nennt weitere Engines auf der Modellkarte; daraus folgt keine Freigabe jeder Version oder jedes vorgefertigten Builds. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in den ungefähr 78 GB steckt"
+    },
+    {
+      "t": "p",
+      "x": "Die Zahl in der Modellkarte bezeichnet die Gewichte in bfloat16. Die Relay-Schicht bleibt laut Maincode in float32. Im Betrieb kommen weitere Speicherposten hinzu, darunter der Zustand für bereits verarbeitete Tokens. Reale Nutzung hängt unter anderem von Kontextlänge, Anzahl gleichzeitiger Anfragen und Einrichtung der Runtime ab. Ein Wert für die Gewichte beantwortet daher nicht, ob ein Beschleuniger eine geplante Last allein tragen kann. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch Modellgewichte und Serverkonfiguration sollten dabei als zwei getrennte Speicherfragen dokumentiert werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein getrennter Abnahmetest"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Bereitstellung lassen sich zunächst die untersuchte Revision, die Laufzeitsoftware und der verwendete Gerätetyp festhalten. Danach können ein kurzer Starttest und ein eigener Test mit repräsentativer Kontextlänge getrennt ausgewertet werden. Als Ergebnis sollte sichtbar bleiben, was auf der eigenen Hardware lief und welcher Wert nur aus Maincodes Unterlagen stammt. Die Redaktion hat weder Hardwarebedarf noch Durchsatz gemessen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Maincode/Matilda-Quokka-1-40B · Hugging Face",
+      "publisher": "Maincode (Modellkarte)",
+      "url": "https://huggingface.co/Maincode/Matilda-Quokka-1-40B",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "MaincodeHQ/matilda-quokka",
+      "publisher": "Maincode (Runtime-Projekt)",
+      "url": "https://github.com/MaincodeHQ/matilda-quokka",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Matilda-Quokka-1-40B",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/Maincode/Matilda-Quokka-1-40B",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reicht ein System mit 80 GB sicher aus?",
+      "a": "Nein. Die Modellkarte nennt die Größe der Gewichte, aber keinen Nachweis für eine konkrete Last auf einem Gerät."
+    },
+    {
+      "q": "Kann vLLM das Modell ohne Erweiterung laden?",
+      "a": "Die dokumentierte Route verlangt das Maincode-Plugin."
+    }
+  ],
+  "related": [
+    "matilda-quokka-1-40b-start",
+    "matilda-quokka-1-retrofit",
+    "matilda-quokka-1-benchmarks"
+  ],
+  "internal_link_proposals": [
+    "mistral-5-nano-preview",
+    "mistral-5-preview-vllm",
+    "ibm-granite-switch-4-2-preview"
+  ],
+  "backlink_proposals": [
+    "mistral-5-nano-preview",
+    "mistral-5-preview-vllm"
+  ]
+}
