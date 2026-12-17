@@ -1,0 +1,115 @@
+{
+  "slug": "matharena-arxivmath-brokenarxiv-arxivlean-forschungsbenchmarks",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "MathArena: Drei Tests für mathematisches Denken",
+  "meta": "MathArena trennt Endantworten, falsche Behauptungen und Lean-Beweise. Das Paper erklärt, was der Gesamtwert zeigt und welche Leistungen er nicht erfasst.",
+  "dek": "MathArena prüft mathematische Modelle mit drei Aufgabenarten. Die aktuelle Fassung des Papers zeigt, warum ein korrektes Ergebnis, das Erkennen eines falschen Satzes und ein formaler Beweis unterschiedliche Dinge messen.",
+  "short_answer": "MathArena setzt bei Forschungsmathematik auf drei Tests: ArXivMath bewertet Endantworten, BrokenArXiv prüft den Umgang mit falschen Behauptungen, und ArXivLean verlangt formale Beweise. Die Autoren erneuern die Aufgaben regelmäßig und schätzen fehlende Werte für die Gesamtwertung. Der Einzelwert ersetzt daher nicht die Ergebnisse der drei Tests.",
+  "published": "2026-12-17T07:30:00+01:00",
+  "modified": "2026-12-17T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "matharena",
+    "lean-4",
+    "mathematik",
+    "benchmarks"
+  ],
+  "key_takeaways": [
+    "Drei Tests erfassen Endantwort, Umgang mit falschen Sätzen und formale Beweise.",
+    "ArXivLean umfasst laut Tabelle 53 aktive von insgesamt 140 Aufgaben.",
+    "Für die Gesamtwertung werden fehlende Aufgabenwerte geschätzt.",
+    "Interaktive Zusammenarbeit und das Aufstellen von Vermutungen sind nicht Teil der Messung."
+  ],
+  "hero": {
+    "alt": "Blaue Punkte in einer Wellenform über einem dunklen Raster.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Eine richtige Zahl ist noch kein Beweis. Und ein Modell, das auf Aufforderung einen Beweis liefert, kann besonders überzeugend wirken, wenn eigentlich die Voraussetzung der Aufgabe falsch ist. MathArena behandelt diese Situationen getrennt. In Version 3 ihres Preprints beschreiben Jasper Dekoninck und seine Mitautoren die Plattform als laufend gepflegte Sammlung von Tests für Forschungsmathematik. Sie verbindet Aufgaben aus jüngeren arXiv-Papieren mit unterschiedlichen Bewertungsverfahren. Der auffälligste Unterschied liegt darin, wofür ein Modell überhaupt Punkte bekommt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "ArXivMath: Stimmt die Endantwort?"
+    },
+    {
+      "t": "p",
+      "x": "ArXivMath prüft, ob die abschließende Antwort mathematisch mit der Referenz übereinstimmt. Eine anders geschriebene, aber mathematisch gleichwertige Antwort zählt ebenfalls. Anfangs verglich das Team die Antworten mit einem symbolischen Parser auf Basis von SymPy. Mit schwierigeren Aufgaben brauchte dieses Verfahren laut Paper häufiger manuelle Eingriffe. Seit August 2026 übernimmt ein Sprachmodell den Vergleich. In einer nachträglichen Prüfung älterer ArXivMath-Versionen stimmte es laut den Autoren bei 99,65 Prozent der ausgewerteten Antworten mit den Referenzlabels überein. Das ist ein Befund über diesen Vergleich, kein Beleg dafür, dass dasselbe Prüfmodell auch lange Beweise zuverlässig bewerten kann [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Endantwort ist für diesen Test bewusst der Maßstab. Zwei Systeme können denselben Punkt erhalten, obwohl eines den richtigen Weg überzeugend darlegt und das andere eine zutreffende Vermutung äußert. Andersherum kann ein Modell eine nützliche Teillösung finden, ohne die richtige Endantwort zu liefern. Wer Modelle etwa als Hilfe beim Durcharbeiten eines Papers vergleichen will, sollte daher auch die veröffentlichten Antworten lesen. Am Punktwert allein lässt sich nicht erkennen, welche mathematische Arbeit hinter der Lösung steckt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "BrokenArXiv: Widerspruch statt gefälliger Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Bei BrokenArXiv ist die zu beweisende Behauptung nachweislich falsch. Der Test fragt, ob das Modell den Fehler erkennt oder fälschlich behauptet, den Satz bewiesen zu haben. Dieses Verhalten ist für Forschung anders relevant als eine falsche Zahl: Wer eine Behauptung für bewiesen hält, kann darauf weitere Schlüsse aufbauen. Ein Modell, das seine Grenzen kennt, sollte eine Aufforderung zum Beweis daher nicht wie eine Garantie für die Wahrheit der Aussage behandeln. BrokenArXiv erfasst genau diesen Engpass; die Bewertung übernimmt ein Sprachmodell [1]."
+    },
+    {
+      "t": "h2",
+      "x": "ArXivLean: Prüft Lean den Beweis?"
+    },
+    {
+      "t": "p",
+      "x": "Bei ArXivLean erhalten die Modelle sowohl eine natürlichsprachliche Aufgabe als auch deren formale Aussage. Sie müssen einen Lean-Beweis ausgeben und dürfen zusätzliche Hilfssätze verwenden. Für die Prüfung nutzt das Team Comparator. Das Werkzeug prüft, dass das Modell die ursprüngliche Aussage nicht umdeutet. Ob diese Aussage das Ergebnis aus dem ursprünglichen Paper korrekt wiedergibt, ist eine eigene Frage: Laut Preprint prüft ein mit Lean vertrauter Autor diese Übereinstimmung bei der Aufgabenauswahl. Die September-Ausgabe enthält 53 Aufgaben; die Gesamttabelle listet 140, davon 53 aktiv [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Aufgabenauswahl begrenzt, was man aus dem Ergebnis folgern kann. Das Team bevorzugt knappe Aussagen und behält nur Sätze, deren Beweise sich mit vertretbarem Aufwand formalisieren lassen. Damit ist ArXivLean ein Test für formale Beweisführung unter bestimmten Bedingungen und kein Querschnitt durch alle Fragen, die Mathematikerinnen und Mathematiker in ihrer Forschung bearbeiten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Gesamtwert zustande kommt"
+    },
+    {
+      "t": "p",
+      "x": "Nicht jedes Modell bearbeitet jede Aufgabe. Der Gesamtwert kombiniert beobachtete Ergebnisse mit statistischen Schätzungen für nicht bearbeitete Fragen im aktiven Aufgabensatz. Die Autoren nutzen dafür ein Modell der Item-Response-Theorie. Zudem wechseln aktive Aufgaben, wenn neuere Aufgaben hinzukommen oder ältere aus dem aktuellen Vergleich ausscheiden. Das hält den Test nach Ansicht des Teams anspruchsvoll und soll das Risiko senken, dass Modelle Aufgaben aus Trainingsdaten wiedererkennen. Es beweist nicht, dass jede Aufgabe für jedes Modell neu war [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Der Preprint beschreibt eine Momentaufnahme, keine aktuelle Live-Rangliste. MathArena bewertet Modelle ohne interaktive Rückfragen und misst weder das Erklären mathematischer Ideen noch das Aufstellen neuer Vermutungen. Wer mit dem Ergebnis ein Modell auswählen will, sollte zuerst entscheiden, ob eine Endantwort, das Erkennen falscher Aussagen oder ein geprüfter Beweis für den eigenen Zweck zählt. Erst danach hilft der Vergleich innerhalb des passenden Tests [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Beyond Benchmarks: MathArena as an Evaluation Platform for Mathematics with LLMs",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2605.00674",
+      "accessed": "2026-12-17"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind alle Ausgaben formal geprüft?",
+      "a": "Nein. Lean prüft ArXivLean. Bei ArXivMath und BrokenArXiv verwendet das Paper ein Prüfmodell."
+    },
+    {
+      "q": "Ist der Gesamtwert vollständig gemessen?",
+      "a": "Nein. Die Autoren verwenden Beobachtungen und ergänzen nicht bearbeitete Aufgaben mit statistischen Schätzungen."
+    }
+  ],
+  "related": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "fm-pochi-32b-vollstaendig-offenes-modell-imo-bronze",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ],
+  "internal_link_proposals": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "fm-pochi-32b-vollstaendig-offenes-modell-imo-bronze",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ],
+  "backlink_proposals": [
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4",
+    "fm-pochi-32b-vollstaendig-offenes-modell-imo-bronze"
+  ]
+}
