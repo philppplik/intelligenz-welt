@@ -1,0 +1,101 @@
+{
+  "slug": "gpt-live-1-2-modus",
+  "lang": "en",
+  "type": "explainer",
+  "title": "GPT-Live-1.2: What full-duplex video changes",
+  "dek": "The model can follow shared video during a conversation. Here is how that differs from attaching a photo, and why video still is not an output.",
+  "published": "2026-12-18T17:30:26+01:00",
+  "modified": "2026-12-18T17:30:26+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenAI",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "Audio and shared video can be processed while the model speaks",
+    "Video is input only",
+    "The application should show when the camera is active"
+  ],
+  "hero": {
+    "alt": "GPT-Live-1.2 icon between two-way sound waves and a camera aperture",
+    "caption": "AI-generated background with the GPT-Live-1.2 app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does it produce a new video clip?",
+      "a": "No. Video is input. The output is audio or text."
+    },
+    {
+      "q": "Can a caller switch off the camera mid-call?",
+      "a": "Yes. The developer guide describes that transition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPT-Live-1.2 Model | OpenAI API",
+      "publisher": "OpenAI (Modellkarte)",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Getting started with GPT-Live | OpenAI API",
+      "publisher": "OpenAI (GPT-Live-Anleitung)",
+      "url": "https://developers.openai.com/api/docs/guides/live",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video | OpenAI",
+      "publisher": "OpenAI (Ankündigung)",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "It does not have to stop listening to speak"
+    },
+    {
+      "t": "p",
+      "x": "OpenAI describes a GPT-Live architecture that listens while speaking. Version 1.2 adds the caller's shared video. A person can show something or correct a statement during the same conversation. This is not a video generator. The model page lists audio and text output, while the camera stream only enters the session as input. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "That differs from attaching one photo"
+    },
+    {
+      "t": "p",
+      "x": "One photo captures one moment. Live video can provide input as the task unfolds, which may help when a person wants to discuss several visible steps. It also introduces several ways to miss a detail. A camera might move, a hand could cover an object or text might be too small. Continuity of the stream does not guarantee that every visible detail will be understood. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "How sound and video are connected"
+    },
+    {
+      "t": "p",
+      "x": "The developer guide describes sending microphone audio and video over the same WebRTC connection. A caller can turn the camera on or off during the conversation. An application should make that state apparent and test the transition. In particular, responses should not leave the impression that the assistant can still see a live view after the camera has stopped sending one. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "An interruption can help or get in the way"
+    },
+    {
+      "t": "p",
+      "x": "A well-timed prompt might help someone through a visible step. Too many interruptions can obstruct the task. The model page describes a setting for how readily the assistant replies during pauses. That is not a substitute for defining the intended interaction. Try a caller who needs to finish a sentence, corrects a detail while the model speaks, or pauses to complete a physical task. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the specification does not say"
+    },
+    {
+      "t": "p",
+      "x": "The sources establish the described data flow and supported modalities. They do not promise a fixed reaction time for every connection or device. Test video off, signal loss and unclear scenes before relying on this behaviour. This review did not record sessions or run its own timing tests. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Use a harmless image that changes during the test. That gives a clear way to tell whether a response used the current view or an older one."
+    }
+  ]
+}

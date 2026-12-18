@@ -1,0 +1,107 @@
+{
+  "slug": "gpt-live-1-2-praxis",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What GPT-Live-1.2 delegates to the backend",
+  "dek": "GPT-Live handles the conversation while a backend can look up data or perform work. Permissions and an interruption still need separate handling.",
+  "published": "2026-12-18T17:30:38+01:00",
+  "modified": "2026-12-18T17:30:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenAI",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "GPT-Live handles the conversation; its backend handles delegated tasks",
+    "The application is responsible for permissions and confirmations",
+    "An interruption does not automatically cancel backend work"
+  ],
+  "hero": {
+    "alt": "GPT-Live-1.2 icon above illustrated sound and video paths branching to a backend",
+    "caption": "AI-generated background with the GPT-Live-1.2 app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does a spoken confirmation prove that a task completed?",
+      "a": "No. The application has to check the actual outcome."
+    },
+    {
+      "q": "Will an interruption cancel a running task?",
+      "a": "Not automatically. The application decides whether to finish or cancel."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Getting started with GPT-Live | OpenAI API",
+      "publisher": "OpenAI (GPT-Live-Anleitung)",
+      "url": "https://developers.openai.com/api/docs/guides/live",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "GPT-Live-1.2 Model | OpenAI API",
+      "publisher": "OpenAI (Modellkarte)",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Introducing GPT-Live-1.2 with full-duplex video | OpenAI",
+      "publisher": "OpenAI (Ankündigung)",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Pricing | OpenAI API",
+      "publisher": "OpenAI (Preisliste)",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Conversation and task execution are separate roles"
+    },
+    {
+      "t": "p",
+      "x": "OpenAI describes GPT-Live as the part that listens, replies and asks for help when needed. A backend can find information or use tools. This allows the conversation to continue while an application looks something up. It does not establish authority to make any change. The application should verify whether information was found or a task actually completed before the voice tells the caller it did. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Two documented options for the backend"
+    },
+    {
+      "t": "p",
+      "x": "The guide separates Responses delegation through a supported OpenAI model from client delegation to a service connected by the application. The mode is chosen at session creation. In either approach, the system responsible for the work should check permissions and handle any required confirmations. A plausible spoken answer is not the same as evidence that something happened. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "An interruption does not necessarily stop the work"
+    },
+    {
+      "t": "p",
+      "x": "A caller may change their mind while speaking. The guide says a delegated task can continue; the application decides whether it should finish or be cancelled. Distinguish steps that are reversible from those which need a clear confirmation before being committed. A cancellation should refer to the actual task and the caller should be able to tell what has stopped or already finished. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Start with an innocuous test"
+    },
+    {
+      "t": "p",
+      "x": "An application can look up an approved piece of information, then receive a new version of the question. Check whether it incorrectly returns the old answer as current. Test missing permissions, no result and delayed completion as separate cases. If video is used, check that only information necessary for the intended backend task is passed along. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Measure the two stages separately"
+    },
+    {
+      "t": "p",
+      "x": "The voice session's time is distinct from backend model or tool work. OpenAI lists backend charges separately. A useful evaluation tracks the duration and cost of both, and whether the caller received the correct final outcome. Intelligenz Welt did not make paid calls or perform actions in another system to test this. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "A trial can include some questions that do not need backend work. Unnecessary delegation can add cost and make even a simple call feel slower for the caller."
+    }
+  ]
+}

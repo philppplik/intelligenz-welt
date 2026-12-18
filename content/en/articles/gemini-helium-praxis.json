@@ -1,0 +1,113 @@
+{
+  "slug": "gemini-helium-praxis",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Gemini Helium changes PDF and video defaults",
+  "dek": "Helium starts from rendered PDF pages and automatically chooses a video processing path. Check which representation the model receives.",
+  "published": "2026-12-18T17:33:49+01:00",
+  "modified": "2026-12-18T17:33:49+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "Rendered page images are the PDF default",
+    "Requested extracted text counts as text tokens",
+    "Helium chooses a video processing mode automatically"
+  ],
+  "hero": {
+    "alt": "Official Gemini icon between illustrated document pages and film strips",
+    "caption": "AI-generated background with the Gemini app icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does page-image processing mean it cannot read text?",
+      "a": "No. It can read text visually, but does not receive the extracted text layer by default."
+    },
+    {
+      "q": "Is automatic video processing a Live API connection?",
+      "a": "No. It describes how submitted videos are processed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Document understanding - Gemini API | Google AI Studio",
+      "publisher": "Google (Dokumentverarbeitung)",
+      "url": "https://ai.google.dev/gemini-api/docs/document-processing",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Video understanding - Gemini API | Google AI Studio",
+      "publisher": "Google (Videoverarbeitung)",
+      "url": "https://ai.google.dev/gemini-api/docs/video-understanding",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Release notes - Gemini API | Google AI Studio",
+      "publisher": "Google (Gemini-API-Änderungsprotokoll)",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Gemini Helium - Gemini API | Google AI Studio",
+      "publisher": "Google (Modellkarte)",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-helium",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Gemini Developer API pricing - Gemini API | Google AI Studio",
+      "publisher": "Google (Gemini-API-Preise)",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The same PDF can reach the model in a different form"
+    },
+    {
+      "t": "p",
+      "x": "Google's document guide says Helium receives rendered page images by default. It can still read text visually from those images. That differs from supplying the embedded text extracted from the original PDF as well. A small footnote or tightly spaced passage can behave differently in a workflow that no longer includes the text layer by default. The model page still lists documents as input and text as output. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Treat the two PDF layers separately"
+    },
+    {
+      "t": "p",
+      "x": "If you need layout and literal wording, consider page images and extracted text as separate forms of input. The guide documents including both, or requesting the extracted text without page images. Explicitly requested extracted text counts as text token usage. A decision to change these options can affect what a model retrieves and what appears in the usage report. [1][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Video is no longer processed in one default mode"
+    },
+    {
+      "t": "p",
+      "x": "Google describes an automatic choice for Helium. Shorter clips use static processing, described as sampling frames at one frame per second. Longer videos use a mode that navigates the timeline based on the prompt. That can help when only parts of a recording are relevant. A quick motion or rapidly changing title can still require a targeted test rather than assuming the default catches it. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Test with an answer you already know"
+    },
+    {
+      "t": "p",
+      "x": "Before comparing PDFs, decide whether the output must quote a phrase, locate a table value or describe the visual layout. For video, use a sample with known timestamps and see whether the requested moment is identified. Keeping those tasks separate makes it easier to determine whether changes in the result come from the page image, extracted text or chosen video route. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Use files that are approved for the test"
+    },
+    {
+      "t": "p",
+      "x": "These settings do not guarantee that every scan, clip or small text fragment will be interpreted correctly. They also do not give permission to upload private material. Start with approved test files or synthetic examples. Intelligenz Welt did not upload documents or record response quality, elapsed time or charges under load. [1][2][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Compare usage with the old workflow as well. A different token count on the same file is not necessarily a change in unit rates."
+    }
+  ]
+}
