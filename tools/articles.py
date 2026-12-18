@@ -48,6 +48,7 @@ def disclosure(hero):
     return DISCLOSURE
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from share import share_block, SHARE_CSS
+from article_media import CSS as MEDIA_CSS, POSITIONS, chart_error, chart_html
 import mdpages
 import report as ireport
 CSS = ('<style>.ed .crumbs{font-size:14px;color:var(--mut);margin:0 0 14px}.ed .crumbs a,.ed .byline a,.ed .src a,.ed .more a,.ed .body a,.ed .note a{text-decoration:underline;text-underline-offset:3px}'
@@ -153,7 +154,11 @@ def load(now, reserved):
             if b.get('t') == 'figure':
                 if not os.path.exists(os.path.join(ROOT, 'content/images', b.get('file', ''))): err(s, 'missing figure file %s' % b.get('file'))
                 if not b.get('alt') or not b.get('caption'): err(s, 'figure needs alt and caption')
+                if b.get('align', 'center') not in POSITIONS: err(s, 'figure align must be center, left or right')
                 valid_credit(b, s, 'figure')
+            elif b.get('t') == 'chart':
+                problem = chart_error(b, len(a['sources']))
+                if problem: err(s, problem)
             elif b.get('t') not in ('p', 'h2', 'h3', 'ul', 'ol', 'quote', 'table', 'callout', 'code'): err(s, 'unknown block type %r' % b.get('t'))
         if pub > now: print('articles: skip (scheduled)', s); continue
         a['_pub'], a['_mod'] = pub, mod
@@ -177,10 +182,13 @@ def body_html(a):
             out.append('<div class="tw"><table class="data">%s<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>' % (cap, ''.join('<th scope="col">%s</th>' % inline(c) for c in b['head']), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % inline(c) for c in r) for r in b['rows'])))
         elif t == 'callout': out.append('<aside class="callout"><b>%s</b><p>%s</p></aside>' % (E(b.get('title', 'Hinweis')), inline(b['x'])))
         elif t == 'code': out.append('<pre><code>%s</code></pre>' % E(b['x']))
+        elif t == 'chart': out.append(chart_html(b, inline, len(a['sources'])))
         elif t == 'figure':
+            pos = b.get('align', 'center')
+            cls = 'fig' + (' fig-'+pos if pos in ('left', 'right') else '')
             w, h = jpeg_size(os.path.join(ROOT, 'content/images', b['file']))
             cap = E(b['caption']) + (credit_html(photo_credit(b)) if photo_credit(b) else (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else ''))
-            out.append('<figure class="fig"><img src="/assets/editorial/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (E(b['file']), E(b['alt']), w, h, cap))
+            out.append('<figure class="%s"><img src="/assets/editorial/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (cls, E(b['file']), E(b['alt']), w, h, cap))
     return '\n'.join(out)
 
 def words(a):
@@ -274,7 +282,7 @@ def article_page(a, arts, head, foot):
 
 CRCSS = 'sup.cr{font-size:.72em;line-height:0;white-space:nowrap}sup.cr a{text-decoration:none;padding:0 .12em;border-radius:3px}sup.cr a:hover,sup.cr a:focus-visible{background:#dbeafe;text-decoration:underline}.ed .src li{scroll-margin-top:90px;padding:2px 6px;margin-left:-6px;border-radius:5px}.ed .src li:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea;animation:qflash 2.2s ease-out}sup.cr a:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea}sup.cr a[id]{scroll-margin-top:120px}.ed .src .bk{margin-left:.5em;font-size:.9em;text-decoration:none;white-space:nowrap}.ed .src .bk:hover,.ed .src .bk:focus-visible{text-decoration:underline}@keyframes qflash{0%{background:#9cc4f2}100%{background:#dbeafe}}@media(prefers-reduced-motion:reduce){.ed .src li:target{animation:none}}'
 CSS = CSS.replace('</style>', '.ed figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style>', 1)
-CSS = CSS.replace('</style>', CRCSS + '</style>', 1)
+CSS = CSS.replace('</style>', CRCSS + MEDIA_CSS + '</style>', 1)
 CSS = CSS.replace('</style>', '.adnote{margin:14px 0;padding:10px 14px;border:1px solid #7fb0ea;background:#eff6ff;border-radius:8px;font-size:.95em;line-height:1.5}.adnote strong{text-transform:uppercase;letter-spacing:.04em;margin-right:.4em}</style>', 1)
 CSS = CSS.replace('</style>', SHARE_CSS % ('mut', 'soft', 'ac') + '</style>', 1)
 
