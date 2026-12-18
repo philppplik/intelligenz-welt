@@ -49,7 +49,7 @@ def patch_homepage_sections(h):
     labCard=cards([(PILLAR,'KI lokal nutzen','Ollama, LM Studio und Hugging Face: Modelle auf dem eigenen Rechner starten.'),(GUIDE,RAM_TITLE,'Modellgrößen einschätzen und mit deutschen Prompts selbst vergleichen.'),('/wissen/','KI-Wissen','Weitere Ratgeber mit Beispielen und Primärquellen.'),('/rubriken/','Nach Themen lesen','Modelle, Forschung, Praxis und mehr.')])
     grid_marker='<section id="archiv" aria-labelledby="neueste-artikel">'
     if grid_marker not in h: raise RuntimeError('IW homepage archive anchor missing')
-    return h.replace(grid_marker,'<section class="iwl-more" aria-labelledby="iwl-home"><h2 id="iwl-home">KI selbst ausprobieren</h2>'+labCard+'</section>'+grid_marker,1)
+    return h.replace(grid_marker,'<section class="iwl-more" aria-labelledby="iwl-home"><div class="iw-rail-left"><div class="iw-rail-panel"><h2 id="iwl-home">KI selbst ausprobieren</h2>'+labCard+'</div></div></section>'+grid_marker,1)
 
 
 def classify(article, topic):

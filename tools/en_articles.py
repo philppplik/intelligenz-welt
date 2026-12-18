@@ -121,10 +121,24 @@ def img(a, card=False):
     return '<img src="%s" alt="%s" width="1600" height="900"%s%s>' % (source,esc(a['hero']['alt']),opt,' loading="lazy"' if card else ' fetchpriority="high"')
 
 
+def story_card(a):
+    return ('<article class="p-card">'+img(a,True)+'<h2><a href="'+path(a)+'">'+esc(a['title'])+'</a></h2><p>'
+            +esc(a['dek'])+'</p><time datetime="'+esc(a['published'])+'">'+dateview(a)+'</time></article>')
+
+
 def cards(articles):
     if not articles:
         return '<p>No English articles yet. <a class="p-link" href="/en/feed.xml">Subscribe to the English RSS feed</a> for new articles and selected portraits.</p>'
-    return '<div class="p-grid en-stories">'+''.join('<article class="p-card">'+img(a,True)+'<h2><a href="'+path(a)+'">'+esc(a['title'])+'</a></h2><p>'+esc(a['dek'])+'</p><time datetime="'+esc(a['published'])+'">'+dateview(a)+'</time></article>' for a in articles)+'</div>'
+    return '<div class="p-grid en-stories">'+''.join(map(story_card,articles))+'</div>'
+
+
+def home_featured(articles):
+    main=''.join(map(story_card,articles[:3]))
+    sidebar=''
+    if articles[3:]:
+        sidebar=('<aside class="iw-rail-right" aria-label="Also new"><div class="iw-rail-panel">'
+                 '<p class="iw-rail-label">Also new</p>'+''.join(map(story_card,articles[3:]))+'</div></aside>')
+    return '<div class="p-grid en-stories en-home-featured">'+main+sidebar+'</div>'
 
 
 def home_articles(articles):
@@ -139,7 +153,7 @@ def home_articles(articles):
                               f'<time datetime="{esc(a["published"])}">{dateview(a)}</time></li>' for a in rest)+'</ul></section>')
     jump = '<a class="p-link" href="#en-home-archive">Jump to earlier articles ↓</a> · ' if rest else ''
     return (f'<p class="en-home-count">{len(articles)} published {"article" if len(articles)==1 else "articles"} · '
-            +jump+'<a class="p-link" href="/en/articles/">Article index →</a></p>'+cards(lead)+more)
+            +jump+'<a class="p-link" href="/en/articles/">Article index →</a></p>'+home_featured(lead)+more)
 
 
 def page(a):
