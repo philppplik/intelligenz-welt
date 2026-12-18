@@ -1,0 +1,108 @@
+{
+  "slug": "muse-glimmer-1-5-formate",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Which Muse Glimmer 1.5 weight format fits?",
+  "dek": "Meta lists BF16, NVFP4, GGUF and packed INT4 at different sizes. The format and runtime matter more than the smallest number on the download page.",
+  "published": "2026-12-18T22:33:05+01:00",
+  "modified": "2026-12-18T22:33:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Muse Glimmer",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "Download figures are 59.6, 17.4, 19.2 and 18.2 GB respectively",
+    "The GGUF repository contains multiple components",
+    "None of the figures establishes runtime RAM or VRAM"
+  ],
+  "hero": {
+    "alt": "Meta logo between illustrated stacks of model files of different sizes",
+    "caption": "AI-generated background with the official Meta company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does a 17.4 GB download fit in 18 GB of VRAM?",
+      "a": "The download figure is not a runtime memory requirement."
+    },
+    {
+      "q": "Is 19.2 GB the text model alone?",
+      "a": "No. It refers to Meta's full GGUF repository."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Get the model - Meta Model API",
+      "publisher": "Meta (Download- und Formattabelle)",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/get-the-model",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "meta-models/Muse-Glimmer-1.5-30B · Hugging Face",
+      "publisher": "Meta (Modellkarte)",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "meta-models/Muse-Glimmer-1.5-30B at main",
+      "publisher": "Hugging Face (BF16-Dateiliste)",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Run Muse Glimmer locally with Muse Inference - Meta Model API",
+      "publisher": "Meta (Muse Inference)",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/muse-inference",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Four formats for different ways of running the model"
+    },
+    {
+      "t": "p",
+      "x": "Meta lists 59.6 GB for BF16, 17.4 GB for NVFP4, 19.2 GB for the complete GGUF repository and 18.2 GB for packed INT4. These are provider download figures. It lists BF16 for options including vLLM, SGLang and Transformers, NVFP4 for vLLM or SGLang on NVIDIA Blackwell, GGUF for llama.cpp and packed INT4 for conversions and research. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the GGUF repository has several pieces"
+    },
+    {
+      "t": "p",
+      "x": "Meta describes the GGUF repository as containing a text model, a vision projector and a DFlash2 draft model. Their purposes differ. The text model alone does not establish working image support. The draft model is for a compatible speculative decoding path, not a new main model. A file comparison should say whether it includes all parts or only the ones needed for the intended use. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Packed INT4 is not interchangeable with every runtime file"
+    },
+    {
+      "t": "p",
+      "x": "The download guide describes packed INT4 as storing the trained four-bit weights and points to GGUF or Muse Inference for running them. It does not say these files are interchangeable regardless of runtime. Pick a format with the intended input type, software version and hardware in mind rather than relying on the smallest download figure. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Runtime memory is a separate quantity"
+    },
+    {
+      "t": "p",
+      "x": "A runtime needs resources for the loaded weights and for context, perception and temporary state. The larger the workload, the less the download figure says about the live memory requirement. Meta's local guide explicitly notes that more context uses more memory. Measure the intended context size rather than treating a 17.4 GB download as a fixed VRAM requirement. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A useful first evaluation"
+    },
+    {
+      "t": "p",
+      "x": "Record whether the test needs text alone or image inputs too, then check which runtime supports the selected format. A small trial should measure on-disk size, loading and memory during requests separately. Intelligenz Welt did not download the weights or test hardware. The format mapping comes from Meta's guidance, not an independent comparison. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Include a draft model in the resource estimate only if the intended runtime uses it. If you are not evaluating speculative decoding, do not present that extra file as part of an ordinary text-only setup."
+    }
+  ]
+}
