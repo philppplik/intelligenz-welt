@@ -1,0 +1,96 @@
+{
+  "slug": "smolswarm-9b-nachrichtenbrett",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How SmolSwarm-9B uses a shared message board",
+  "dek": "Each instance works on the same math problem. The board shares intermediate findings but does not verify the final answer.",
+  "published": "2026-12-18T13:33:31+01:00",
+  "modified": "2026-12-18T13:33:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Hugging Face",
+    "SmolSwarm-9B",
+    "language models"
+  ],
+  "key_takeaways": [
+    "Multiple instances approach the same math problem",
+    "The shared board is supplied by the surrounding setup",
+    "Fine-tuning uses selected collaboration traces"
+  ],
+  "hero": {
+    "alt": "Hugging Face logo between illustrated notes on a shared board",
+    "caption": "AI-generated background with the official Hugging Face company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does the board pick the correct answer automatically?",
+      "a": "No. The experiment records each member's own final answer."
+    },
+    {
+      "q": "Does a checkpoint download include an operating team?",
+      "a": "No. Instantiation and message exchange are separate parts of the setup."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "publisher": "Hugging Face (Projektbeitrag)",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "HuggingFaceSwarms/SmolSwarm-9B · Hugging Face",
+      "publisher": "Hugging Face (Modellkarte)",
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the participants share"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face's experiment gives several copies of the model the same math problem. Each works from its own perspective. A shared message board allows participants to leave a proposed approach, an intermediate result, or a question. Other participants can read and respond. That is different from comparing entirely independent answers after all the work is done. The board does not decide which mathematical statement is true. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Sharing an answer is not the same as checking it"
+    },
+    {
+      "t": "p",
+      "x": "A message can expose an overlooked case or point to a shorter proof. It can also repeat an unsupported claim. In the published setup, each participant submits its own final answer. The evaluation does not award the team a point by picking the majority answer. A team applying the idea to a different workload would still need to test whether messages improve checking rather than simply spreading the same mistake. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How traces became training data"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face collected trajectories from teams of four copies of the base model working on competition mathematics. It filtered for successful traces with evidence of interaction and fine-tuned on 4,119 selected trajectories. That is a record of what the researchers retained. It does not show that every later team run will use the board well. Copying a posted number and independently checking it are different outcomes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A connected team is part of the experimental setup"
+    },
+    {
+      "t": "p",
+      "x": "A downloaded checkpoint does not on its own create the shared message board or launch several team members. The runtime supplies those parts. Frequent messages may also add work or cause a participant to wait. Too few messages can hide a useful finding. A useful evaluation therefore tracks the quality of answers and the amount of work separately. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A message count cannot tell whether a proof was checked. A study needs to distinguish the work it observes from the number of notes it records. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Scope of this article"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt reviewed the documented math experiment without launching a team or connecting tools. The report does not establish that unreviewed automation is safe or that the same pattern gives a quality improvement in every other kind of task. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "slug": "smolswarm-9b-teamgroesse",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Why SmolSwarm's four-versus-sixteen result is separate",
+  "dek": "The project's swarm-size sweep compares output tokens and math scores. Its derived latency is not measured production response time.",
+  "published": "2026-12-18T13:33:31+01:00",
+  "modified": "2026-12-18T13:33:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Hugging Face",
+    "SmolSwarm-9B",
+    "language models"
+  ],
+  "key_takeaways": [
+    "Four versus sixteen is a separate swarm-size sweep",
+    "The comparison counts output tokens, not all costs",
+    "Derived latency is not measured production time"
+  ],
+  "hero": {
+    "alt": "Hugging Face logo between small and large illustrated groups of model nodes",
+    "caption": "AI-generated background with the official Hugging Face company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can I use the token reduction as a price reduction?",
+      "a": "No. Other kinds of work and cost are outside that count."
+    },
+    {
+      "q": "Does every four-agent result come from the same experiment?",
+      "a": "No. The card distinguishes the chart and main evaluation."
+    }
+  ],
+  "sources": [
+    {
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "publisher": "Hugging Face (Projektbeitrag)",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "HuggingFaceSwarms/SmolSwarm-9B · Hugging Face",
+      "publisher": "Hugging Face (Modellkarte)",
+      "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The main table and the size sweep answer different questions"
+    },
+    {
+      "t": "p",
+      "x": "The model card's main table compares four fine-tuned instances with four unchanged instances. The project also reports a sweep across several team sizes. The card specifically says the four-agent points in the chart can differ from the main Team@4 evaluation. The four-versus-sixteen comparison changes both training and team size. It should not be reported as another score from the matched four-member table. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the output-token comparison counts"
+    },
+    {
+      "t": "p",
+      "x": "In a four-versus-sixteen comparison, the blog reports 75,600 output tokens per problem for the four trained participants and about 360,000 for the sixteen base participants. The card describes its separate chart as roughly 4.7 times fewer output tokens at similar accuracy. These figures measure the specific workload and the outputs counted. They do not include all inputs or infrastructure costs and cannot be read as an invoice or a speed multiplier. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why part of the latency is derived"
+    },
+    {
+      "t": "p",
+      "x": "The authors describe replaying execution at fixed rates for prefill and decoding, while accounting for dependencies between participants. That estimate is not a stopwatch result from a production service. A server may schedule the participants differently or may not have enough resources for every member to run at once. If some work waits for a message, adding participants does not automatically make every part run in parallel. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Use the comparison for the question it addresses"
+    },
+    {
+      "t": "p",
+      "x": "A matched team size helps isolate the effect of changing the model within the documented setup. A size sweep helps ask which combinations are worth testing under a specific load. A deployment decision still depends on the rate of correct answers, resource use and timing on the intended hardware. Fewer output tokens on a math suite do not establish the same reduction for another workload. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A larger team may add useful investigation or simply duplicate the same work. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What this review checked"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt read the reported comparisons and definitions without timing a run or measuring memory. Report output tokens, total inputs and elapsed time separately in a new comparison. An improvement to one quantity is not evidence of the same improvement to the others. [1][2]"
+    }
+  ]
+}
