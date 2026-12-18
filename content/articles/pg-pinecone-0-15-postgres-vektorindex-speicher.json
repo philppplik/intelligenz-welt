@@ -1,0 +1,99 @@
+{
+  "slug": "pg-pinecone-0-15-postgres-vektorindex-speicher",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "pg_pinecone 0.15: Weniger Speicher beim Indexbau",
+  "meta": "pg_pinecone 0.15 komprimiert Vektoren beim Bau großer Postgres-Indizes. Pinecone meldet weniger Spitzenspeicher, bei etwas längerer Bauzeit im Test.",
+  "dek": "Pinecone ändert den Bau großer Vektorindizes in Postgres. Der Anbieter nennt deutlich weniger Spitzenspeicher in einer Messung. Die Zahl zur Suche mit engen Filtern gehört dagegen zu einer Änderung seit Version 0.14.",
+  "short_answer": "pg_pinecone 0.15 verwendet beim Bau großer Indizes eine speichersparende Strategie mit komprimierten Vektoren. Bei zehn Millionen Vektoren meldet Pinecone 1,6 statt 32,5 GB Spitzenspeicher und rund zehn Prozent längere Bauzeit. Die separat gemeldete schnellere Suche mit engen Filtern geht auf Version 0.14 zurück.",
+  "published": "2026-12-18T10:40:00+01:00",
+  "modified": "2026-12-18T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "pinecone",
+    "postgres",
+    "vektorsuche",
+    "indexbau"
+  ],
+  "key_takeaways": [
+    "Große Indexbauten nutzen komprimierte Vektoren.",
+    "Kleinere Bauten behalten die bisherige Strategie.",
+    "Der Hersteller vergleicht Spitzenspeicher, Bauzeit und Trefferquote.",
+    "Die Änderung für enge Filter kam laut Pinecone bereits mit Version 0.14."
+  ],
+  "hero": {
+    "alt": "Versetzte blaue Bögen bilden eine Reihe.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Pinecone hat am 17. Dezember pg_pinecone 0.15 vorgestellt. Die Postgres-Erweiterung bringt Vektorindizes in die Datenbank. Die neue Version adressiert einen Engpass beim Aufbau großer Indizes: Vektoren werden für diesen Arbeitsschritt komprimiert, statt sie vollständig im Arbeitsspeicher zu halten. Damit zielt die Änderung auf den Bedarf während der Erstellung. Sie ist keine pauschale Aussage über die Größe der Datenbank oder die Speichernutzung jeder späteren Suche [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Anderer Aufbau für große Tabellen"
+    },
+    {
+      "t": "p",
+      "x": "Wenn eine Tabelle für den regulären Aufbau im Speicher zu groß ist, wechselt pg_pinecone laut Anbieter auf ein anderes Verfahren. Es zieht eine Stichprobe, lernt daraus die Komprimierung und kodiert anschließend die Vektoren in einem Durchlauf. Im Speicher bleiben die komprimierten Vektoren. Kleinere Indexbauten laufen weiter nach dem bisherigen Verfahren. In einem Test mit zehn Millionen Vektoren und je 768 Dimensionen ging der Spitzenspeicher nach Herstellerangaben von 32,5 auf 1,6 GB zurück. Der Bau dauerte rund zehn Prozent länger. Die Trefferquote unter den ersten zehn Ergebnissen lag laut Anbieter bei 0,989 gegenüber 0,990 [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Enge Filter sind ein anderer Test"
+    },
+    {
+      "t": "p",
+      "x": "Im selben Beitrag nennt Pinecone auch kürzere Abfragezeiten für enge Filter. Diese Änderung ist laut Blog bereits seit 0.14 verfügbar: Der Index kann die betreffenden Anfragen direkt bearbeiten, statt alle zum Filter passenden Zeilen einzeln zu prüfen. Die gemeldeten 16 bis 25 Millisekunden im Vergleich zu 96 bis 143 beziehen sich auf die Medianwerte eines eigenen Tests. Der Datensatz hatte eine Million Vektoren mit je 768 Dimensionen; der Filter traf zwei Prozent der Zeilen. Die Zeitwerte sind deshalb nicht als Effekt der neuen Komprimierung zu lesen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was für ein eigenes Projekt zählt"
+    },
+    {
+      "t": "p",
+      "x": "Version 0.15 ergänzt außerdem standardisierte Postgres-Fehlercodes und Hinweise auf mögliche Korrekturen. Die Erweiterung ist laut Anbieter unter Apache 2.0 verfügbar und läuft auf PostgreSQL 17 und 18. Wer einen bestehenden Indexbau verkleinern will, sollte die gemeldeten Werte zunächst als Hinweis betrachten: Die Verteilung der eigenen Vektoren, die Größe der Tabelle und das Zeitfenster für den Aufbau sind die entscheidenden Bedingungen. Für eine Suchanwendung lohnt sich daneben ein eigener Vergleich mit den Filtern, die später tatsächlich verwendet werden [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Die Werte stammen aus Messungen von Pinecone, nicht aus einem unabhängigen Test. Sie beschreiben zwei konkrete Versuche. Ob die neue Strategie beim eigenen Aufbau denselben Vorteil bringt, lässt sich daraus nicht sicher vorhersagen [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "pg_pinecone v0.15.0: Speed Up, Memory Down! | Pinecone",
+      "publisher": "Pinecone",
+      "url": "https://www.pinecone.io/blog/pg-pinecone-v0-15/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wird jeder Index komprimiert aufgebaut?",
+      "a": "Laut Pinecone wechselt die Erweiterung nur bei zu großen Tabellen auf die speichersparende Strategie."
+    },
+    {
+      "q": "Sind die schnelleren Filter neu in 0.15?",
+      "a": "Pinecone datiert die Änderung für enge Filter auf Version 0.14."
+    }
+  ],
+  "related": [
+    "ekodb-v1-datenbank-suche-cache-mcp-sdks",
+    "duckdb-dux-vorschau-lokale-ki-sql-editor",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ],
+  "internal_link_proposals": [
+    "ekodb-v1-datenbank-suche-cache-mcp-sdks",
+    "duckdb-dux-vorschau-lokale-ki-sql-editor",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ],
+  "backlink_proposals": [
+    "ekodb-v1-datenbank-suche-cache-mcp-sdks",
+    "duckdb-dux-vorschau-lokale-ki-sql-editor"
+  ]
+}
