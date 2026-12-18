@@ -77,6 +77,20 @@ class TestEnglishArticles(unittest.TestCase):
         self.assertNotIn(SLUG,(self.out/'sitemap.xml').read_text())
         self.assertFalse((self.out/('artikel/'+SLUG)).exists())
 
+    def test_home_contains_all_published_articles_once_without_edition_kicker(self):
+        slugs = ['fixture-story-'+str(n) for n in range(9)]
+        for s in slugs:
+            folder=self.root/'content/en/images'
+            shutil.copyfile(folder/(SLUG+'.jpg'),folder/(s+'.jpg'))
+            (self.root/'content/en/articles'/(s+'.json')).write_text(json.dumps(dict(ARTICLE,slug=s)))
+        en_pilot.main(self.out,FIXED)
+        home=(self.out/'en/index.html').read_text()
+        self.assertNotIn('English edition',home)
+        self.assertIn('9 published articles',home)
+        self.assertIn('Earlier articles',home)
+        for s in slugs:
+            self.assertEqual(home.count('href="/en/articles/'+s+'/"'),1)
+
     def test_future_article_is_not_exposed(self):
         future=dict(ARTICLE,published='2026-12-15T09:00:00+01:00',modified='2026-12-15T09:00:00+01:00')
         self.write(future); en_pilot.main(self.out,FIXED)

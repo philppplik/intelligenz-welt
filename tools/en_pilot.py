@@ -81,8 +81,8 @@ def main(out, now=None, *, strict=True):
      s=s.replace('</head>',alt(de_path(g,x['slug']),p)+'</head>',1)
      s=s.replace('<div class="p-topline">','<p class="p-source"><a href="%s" hreflang="en" lang="en">English version</a></p><div class="p-topline">'%p,1)
      df.write_text(s)
- hub='<div class="p-topline">English edition</div><h1>AI news, companies and models</h1><p class="p-lead">English articles and a selection of our German AI portraits, with primary sources and clear limits. The rest of the site is in German.</p>'
- hub+='<section aria-label="English articles"><h2>Latest English articles</h2>'+A.cards(articles[:3])+'<p><a class="p-link" href="/en/articles/">All English articles →</a></p></section><h2>Company and model portraits</h2>'
+ hub='<h1>AI news, companies and models</h1><p class="p-lead">English articles and a selection of our German AI portraits, with primary sources and clear limits. The rest of the site is in German.</p>'
+ hub+='<section aria-labelledby="en-home-stories"><h2 id="en-home-stories">Articles</h2>'+A.home_articles(articles)+'</section><h2>Company and model portraits</h2>'
  hub+='<div class="p-grid">'+''.join('<article class="p-card">%s<span class="p-type">%s</span><h2><a href="%s">%s</a></h2><p>%s</p><a class="p-link" href="%s">Read the portrait →</a></article>'%(mark(x),KIND[g][0],p,E(x['name']),E(t['summary']),p) for g,x,t,p in made)+'</div>'
  hub+='<p class="p-note">Vendor claims are not independent measurements. Source dates are shown on every page. <a href="/ki-modelle/" hreflang="de" lang="de">All portraits (German)</a> · <a href="/en/feed.xml">RSS feed (English)</a></p>'
  write('/en/','AI news, companies and models','English articles and selected AI portraits from Intelligenz Welt, with primary sources.',hub,{'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en','name':'AI news, companies and models','url':BASE+'/en/'},None,A.CSS)
