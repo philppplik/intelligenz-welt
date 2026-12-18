@@ -1,0 +1,96 @@
+{
+  "slug": "fi-1-preview-roboter-transfer",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What Fi-1-Preview transferred between robot arms",
+  "dek": "FEAGINE reports using the same weights with new arms without collecting new demonstrations. The control interfaces still needed adapting.",
+  "published": "2026-12-18T11:33:28+01:00",
+  "modified": "2026-12-18T11:33:28+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FEAGINE",
+    "Fi-1-Preview",
+    "robotics"
+  ],
+  "key_takeaways": [
+    "FEAGINE distinguishes hardware transfer from task transfer",
+    "The company adapted controllers without collecting new demonstrations",
+    "Simulation with fixed hardware does not verify transfer to another arm"
+  ],
+  "hero": {
+    "alt": "FEAGINE logo between two illustrated lab arms",
+    "caption": "AI-generated background with the official FEAGINE company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does zero-shot mean no integration whatsoever?",
+      "a": "No. FEAGINE adapted the control interfaces for the tested machines."
+    },
+    {
+      "q": "Does the simulator replace a physical evaluation?",
+      "a": "No. It answers different questions about the model's behaviour."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fi-1-Preview | Zero-shot transfer across robots and tasks | Feagine Robotics",
+      "publisher": "FEAGINE (Technical launch post)",
+      "url": "https://feagine.com/en/blog/fi1",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "FEAGINE opens its Fi-1 robotics API. Why does its chart say 86.5% when the leaderboard says 84.7%?",
+      "publisher": "AINRK (Vergleich der Ergebnisaufzeichnungen)",
+      "url": "https://ainrk.com/en/article/article-32293",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Hardware transfer and task transfer are different"
+    },
+    {
+      "t": "p",
+      "x": "One experiment changes the robot arm and gripper while testing a kind of manipulation the model has seen before. Another asks about a task absent from training. FEAGINE describes these as separate tests. Neither statement alone means a completely new task works on arbitrary new hardware. A useful comparison starts by asking what changed and what stayed fixed. That determines which conclusion the experiment can support. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What no new demonstrations means"
+    },
+    {
+      "t": "p",
+      "x": "FEAGINE says it adapted the control interface for each tested new robot but did not record new demonstrations on those machines. Keeping the model weights fixed did not eliminate integration work. Connecting the controller and deciding which motions a machine can safely perform are separate from retraining the model. Calling an evaluation zero-shot does not settle any of those practical decisions for another robot. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the contact point matters"
+    },
+    {
+      "t": "p",
+      "x": "The company describes using the gripper's fingertip as a shared reference for vision and motion. Two robots might use different wrist movements to move the same handle along the same path. A shared point of contact explains why the approach could carry between some configurations. It does not establish that a different mechanical design has the same geometry or can make the same contact. FEAGINE's description concerns the rigid arms and grippers it tested. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Simulation and physical transfer do not answer the same question"
+    },
+    {
+      "t": "p",
+      "x": "The company's simulation benchmark keeps the robot configuration fixed while changing conditions during or before a task. Its physical demonstrations examine different aspects of transfer. A simulation score under disturbances therefore does not verify that a different arm works. When evaluating a reported result, note whether it came from a real machine or a simulator before comparing it with a separate hardware experiment. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A demonstration on one device cannot establish which components of a failed run would change on another. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Scope of this review"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt checked the written technical description without connecting or moving a robot. A real installation still needs checks specific to the machine, workspace and intended task. The published examples do not establish universal compatibility or replace controlled evaluation and safeguards on the device. [1][2]"
+    }
+  ]
+}
