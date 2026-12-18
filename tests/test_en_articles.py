@@ -88,6 +88,11 @@ class TestEnglishArticles(unittest.TestCase):
         self.assertNotIn('English edition',home)
         self.assertIn('9 published articles',home)
         self.assertIn('Earlier articles',home)
+        self.assertEqual(home.count('id="iw-home-rails"'),1)
+        self.assertEqual(home.count('aria-label="Also new"'),1)
+        self.assertEqual(home.count('id="en-tools-title"'),1)
+        self.assertIn('href="/werkzeuge/lokale-ki-rechner/" hreflang="de"',home)
+        self.assertNotIn('id="iw-home-rails"',(self.out/'en/articles/index.html').read_text())
         for s in slugs:
             self.assertEqual(home.count('href="/en/articles/'+s+'/"'),1)
 

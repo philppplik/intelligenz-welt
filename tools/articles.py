@@ -480,16 +480,17 @@ def home_news(arts, rows, total):
          '<a class="hp-lead" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">'
          '<div class="hp-lead-copy">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
     if side:
-        h += '<div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
+        h += '<aside class="iw-rail-right" aria-label="Auch aktuell"><div class="iw-rail-panel"><div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
         for a in side:
             h += '<a href="/artikel/%s/"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="" loading="lazy" decoding="async"></a>' % (a['slug'], tag(a), E(a['title']), fmt_t(a), thumb(a))
-        h += '</div>'
+        h += '</div></div></aside>'
     items = [{'@type': 'ListItem', 'position': i+1, 'url': f'{BASE}/artikel/{a["slug"]}/', 'name': a['title']} for i, a in enumerate((arts[:HOME_FEATURED] + rows)[:10])]
     return h + '</section>' + home_archive(rows, 1, total, first=True) + '</div>' + ld_script({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items})
 
 
 def patch_home(out, arts):
     from home_pager import archive_intro, route, write_pages
+    from iw_home_rails import HOME_RAILS_CSS
     f = os.path.join(out, 'index.html')
     if not arts or not os.path.exists(f): return
     arts = sorted(arts, key=lambda a: a['_pub'], reverse=True)
@@ -500,7 +501,7 @@ def patch_home(out, arts):
     if not m: raise RuntimeError('Homepage editorial anchor not found')
     t = t[:m.start()] + home_news(arts, chunks[0], len(chunks)) + t[m.end():]
     t = t.replace('<h2 class="sec">Modell-Radar', m.group(1) + '<h2 class="sec">Modell-Radar', 1)
-    t = t.replace('</head>', HOME_CSS + '</head>', 1)
+    t = t.replace('</head>', HOME_CSS + HOME_RAILS_CSS + '</head>', 1)
     open(f, 'w', encoding='utf-8').write(t)
     shutil.copyfile(os.path.join(ROOT, 'tools', 'iw_home.css'), os.path.join(out, 'assets', 'iw-home.css'))
     head, foot = template(out)

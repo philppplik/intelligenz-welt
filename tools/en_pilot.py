@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import portraits as P
 import en_articles as A
+from iw_home_rails import HOME_RAILS_CSS
 ROOT=P.ROOT;E=P.E;BASE='https://intelligenz-welt.de'
 KIND={'companies':('Companies','unternehmen','companies'),'models':('AI models','ki-modelle','models')}
 import datetime
@@ -19,6 +20,16 @@ def mark(x):
  lg=x.get('logo')
  if not lg or not lg.get('asset'):return P.portrait_mark(x,True)
  en=dict(x);en['logo']=dict(lg,label=LOGO_EN[lg['label']]);return P.portrait_mark(en,True)
+def en_tools():
+ links=[('/werkzeuge/lokale-ki-rechner/','Local AI memory calculator','Estimate RAM and VRAM needs. (German)'),
+        ('/ki-chat/','AI demos','Try sample tasks in the AI lab. (German)'),
+        ('/tools/','AI tools directory','Explore writing, coding and research tools. (German)')]
+ return ('<aside class="iw-rail-left iw-en-tools" aria-labelledby="en-tools-title"><div class="iw-rail-panel">'
+         '<h2 id="en-tools-title">Try AI tools</h2><div class="p-grid">'+''.join(
+         '<a class="p-card" href="%s" hreflang="de"><strong>%s</strong><small>%s</small></a>'%(url,E(title),E(desc))
+         for url,title,desc in links)+'</div></div></aside>')
+
+
 def main(out, now=None, *, strict=True):
  out=Path(out);d=load_portraits();en=json.loads((ROOT/'content/en/pilot.json').read_text())
  articles=A.load(ROOT, now, strict=strict);titles=en['source_titles'];rev=en['reviewed']
@@ -41,7 +52,8 @@ def main(out, now=None, *, strict=True):
   x='<meta name="description" content="%s"><link rel="canonical" href="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:locale" content="en_US"><link rel="stylesheet" href="/assets/portraits.css">%s<script type="application/ld+json">%s</script>'%(E(desc),BASE+p,E(title),E(desc),BASE+p,alt(de_url,p) if de_url else '',ldj)
   h=h.replace('</head>',x+extra+'</head>')
   t=out/(p.strip('/')+'/index.html');t.parent.mkdir(parents=True,exist_ok=True)
-  t.write_text(h+top+'<main id="main"><div class="w portraits">'+inner+'</div></main>'+foot)
+  rail_class=' iw-rail-home' if p=='/en/' else ''
+  t.write_text(h+top+'<main id="main"><div class="w portraits'+rail_class+'">'+inner+'</div></main>'+foot)
  def refs(keys):
   return '<section class="p-panel"><h2>Sources &amp; date</h2><ol class="p-source">'+''.join('<li><a href="%s" rel="noopener">%s</a><br>Checked: %s</li>'%(E(d['sources'][k]['url']),E(titles[k]),fdate(d['sources'][k]['accessed'])) for k in dict.fromkeys(keys))+'</ol><p class="p-source">Editorial summary with AI assistance, translated from the German original and edited under the responsibility of Philipp Paulik. No own performance test. Vendor claims apply to the stated source date.</p></section>'
  pages=[];made=[]
@@ -82,10 +94,10 @@ def main(out, now=None, *, strict=True):
      s=s.replace('<div class="p-topline">','<p class="p-source"><a href="%s" hreflang="en" lang="en">English version</a></p><div class="p-topline">'%p,1)
      df.write_text(s)
  hub='<h1>AI news, companies and models</h1><p class="p-lead">English articles and a selection of our German AI portraits, with primary sources and clear limits. The rest of the site is in German.</p>'
- hub+='<section aria-labelledby="en-home-stories"><h2 id="en-home-stories">Articles</h2>'+A.home_articles(articles)+'</section><h2>Company and model portraits</h2>'
+ hub+=en_tools()+'<section aria-labelledby="en-home-stories"><h2 id="en-home-stories">Articles</h2>'+A.home_articles(articles)+'</section><h2>Company and model portraits</h2>'
  hub+='<div class="p-grid">'+''.join('<article class="p-card">%s<span class="p-type">%s</span><h2><a href="%s">%s</a></h2><p>%s</p><a class="p-link" href="%s">Read the portrait →</a></article>'%(mark(x),KIND[g][0],p,E(x['name']),E(t['summary']),p) for g,x,t,p in made)+'</div>'
  hub+='<p class="p-note">Vendor claims are not independent measurements. Source dates are shown on every page. <a href="/ki-modelle/" hreflang="de" lang="de">All portraits (German)</a> · <a href="/en/feed.xml">RSS feed (English)</a></p>'
- write('/en/','AI news, companies and models','English articles and selected AI portraits from Intelligenz Welt, with primary sources.',hub,{'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en','name':'AI news, companies and models','url':BASE+'/en/'},None,A.CSS)
+ write('/en/','AI news, companies and models','English articles and selected AI portraits from Intelligenz Welt, with primary sources.',hub,{'@context':'https://schema.org','@type':'CollectionPage','inLanguage':'en','name':'AI news, companies and models','url':BASE+'/en/'},None,A.CSS+HOME_RAILS_CSS)
  A.render(articles,out,write)
  # Own sitemap + feed for /en/ (plan: one sitemap and one feed per language).
  import email.utils as _eu
