@@ -6,14 +6,12 @@ Legal/system pages get no slots. Usage: ads_slots.py OUT
 """
 import pathlib, re, sys
 
-from house_ads import build as house_campaigns
-
 LOADER = '<script async src="https://lp.intelligenz-welt.de/_ads/serve.js"></script>'
 SLOT = '<div data-ad-slot="%s"></div>'
 RAIL = '<div class="adrail"><div class="adrail-in">%s</div></div>'
 SKIP = {'impressum', 'datenschutz', 'cookies', 'kontakt', 'korrekturen', 'abmelden', 'tagesbericht-anmelden',
         'tagesbericht-bestaetigt', 'berichte', 'suche', 'werben', 'werbung', 'transparenz', 'quellen',
-        'redaktion', 'portrait-pdf', 'analysen', 'assets', 'ueber-uns', 'redakteur', 'entdecken', 'discover'}
+        'redaktion', 'portrait-pdf', 'analysen', 'assets', 'ueber-uns', 'redakteur'}
 FOOT = '<footer class="iwf"'
 PORTRAIT_WRAPPER = re.compile(r'<div class="w portraits(?: [^"]*)?">')
 
@@ -124,8 +122,7 @@ def main(out):
         h = p.read_text(encoding='utf-8')
         r = patch(h, len(rel) == 1)
         if r: p.write_text(r, encoding='utf-8'); n += 1
-    house_campaigns(out)
-    print('ads_slots: %d pages plus bilingual house ads' % n)
+    print('ads_slots: %d pages' % n)
 
 if __name__ == '__main__':
     main(sys.argv[1])
