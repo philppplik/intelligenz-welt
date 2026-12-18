@@ -1,0 +1,114 @@
+{
+  "slug": "streamduo-benchmark",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What StreamDuo's two video benchmarks measure",
+  "dek": "OVO-Bench and the realtime subset of StreamingBench test different tasks. Keep the reported author scores separate from an independent runtime test.",
+  "published": "2026-12-18T18:33:18+01:00",
+  "modified": "2026-12-18T18:33:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PolyU VCLab",
+    "StreamDuo",
+    "video understanding"
+  ],
+  "key_takeaways": [
+    "Report the OVO-Bench and StreamingBench subset separately",
+    "A query sees only the video available at its timestamp",
+    "The 0.68-second result describes one author's answer-stage measurement"
+  ],
+  "hero": {
+    "alt": "PolyU logo above an illustrated video evaluation desk without measurement labels",
+    "caption": "AI-generated background with the official PolyU university logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Do the reported scores apply to every stream?",
+      "a": "No. The authors evaluated named benchmarks and specific settings."
+    },
+    {
+      "q": "Is 0.68 seconds an end-to-end guarantee?",
+      "a": "No. It is the answer stage in a particular test."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "publisher": "Chen et al. (Preprint)",
+      "url": "https://arxiv.org/abs/2612.26075",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "PolyU-VCLab/StreamDuo",
+      "publisher": "PolyU VCLab (Projekt)",
+      "url": "https://github.com/PolyU-VCLab/StreamDuo",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Paper page - Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "publisher": "Hugging Face (Paper-Index)",
+      "url": "https://huggingface.co/papers/2612.26075",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "VCLab-PolyU/StreamDuo-4B · Hugging Face",
+      "publisher": "PolyU VCLab (StreamDuo-4B-Modellkarte)",
+      "url": "https://huggingface.co/VCLab-PolyU/StreamDuo-4B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "VCLab-PolyU/StreamDuo-8B · Hugging Face",
+      "publisher": "PolyU VCLab (StreamDuo-8B-Modellkarte)",
+      "url": "https://huggingface.co/VCLab-PolyU/StreamDuo-8B",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Which scores belong to which test"
+    },
+    {
+      "t": "p",
+      "x": "The paper reports overall OVO-Bench scores of 72.65% for 4B and 74.51% for 8B. Its StreamingBench table only covers the Real-Time Visual Understanding subset, where it reports 82.67% and 83.31%. These are results published by the authors. Do not combine them into an average or present them as two measurements of the same task. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Question timestamps are part of the evaluation"
+    },
+    {
+      "t": "p",
+      "x": "The authors limit inputs to the video prefix available when each question is asked. Questions about earlier events and questions about the current scene therefore have different available evidence. A clip test with access to every frame, including the ending, is not the same evaluation. A reproduction must match the query timestamps and the chosen benchmark subsets. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the baseline rows matter"
+    },
+    {
+      "t": "p",
+      "x": "The paper includes Qwen3-VL with four frames and StreamDuo without the additional distillation step. Those rows help separate gains associated with the input representation from gains associated with training. They do not establish performance beyond the described setup. A difference should name both rows it compares, including the version and the task, so that someone else can check the comparison. [1][2][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Answer-stage time is not end-to-end latency"
+    },
+    {
+      "t": "p",
+      "x": "For one 360-second OVO-Bench sample, Table 4 reports 1,974 context tokens, 0.65 seconds to the first token and 0.68 seconds of question-answering latency for 8B. It does not combine camera, networking, updating captions and answer generation into one guaranteed time. The specific sample and pipeline stage belong next to the number. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What an independent trial would record"
+    },
+    {
+      "t": "p",
+      "x": "Give both sizes matching questions and the same video prefix. Record recognition of earlier events, current details and time taken for each step separately. Include a case where sampling could skip a brief scene and note how the system reports uncertainty. Intelligenz Welt did not run the benchmarks or reproduce their timings. [1][2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "It is particularly useful to report questions about current frames separately from questions that need caption memory. Gains in one category can hide a drop in the other when only an average is reported. A useful comparison records the task category and input window for each result, so that the overall score has context."
+    }
+  ]
+}

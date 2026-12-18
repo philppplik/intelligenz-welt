@@ -1,0 +1,114 @@
+{
+  "slug": "streamduo-videogedaechtnis",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How StreamDuo remembers earlier video without raw frames",
+  "dek": "StreamDuo keeps recent frames and represents older events with captions. That can preserve useful context, but it does not preserve every visual detail.",
+  "published": "2026-12-18T18:33:18+01:00",
+  "modified": "2026-12-18T18:33:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PolyU VCLab",
+    "StreamDuo",
+    "video understanding"
+  ],
+  "key_takeaways": [
+    "Up to four recent frames and captions for older content",
+    "Separate training teachers, one reader at inference",
+    "Captions can lose visual details"
+  ],
+  "hero": {
+    "alt": "PolyU logo between illustrated recent frames and cards for earlier events",
+    "caption": "AI-generated background with the official PolyU university logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can captions reconstruct all earlier frames?",
+      "a": "No. They may omit details that were visible in the original."
+    },
+    {
+      "q": "Does the benchmark use later frames to answer earlier questions?",
+      "a": "The documented protocol restricts each query to the video seen by that timestamp."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "publisher": "Chen et al. (Preprint)",
+      "url": "https://arxiv.org/abs/2612.26075",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Paper page - Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "publisher": "Hugging Face (Paper-Index)",
+      "url": "https://huggingface.co/papers/2612.26075",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "VCLab-PolyU/StreamDuo-4B · Hugging Face",
+      "publisher": "PolyU VCLab (StreamDuo-4B-Modellkarte)",
+      "url": "https://huggingface.co/VCLab-PolyU/StreamDuo-4B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "VCLab-PolyU/StreamDuo-8B · Hugging Face",
+      "publisher": "PolyU VCLab (StreamDuo-8B-Modellkarte)",
+      "url": "https://huggingface.co/VCLab-PolyU/StreamDuo-8B",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "PolyU-VCLab/StreamDuo",
+      "publisher": "PolyU VCLab (Projekt)",
+      "url": "https://github.com/PolyU-VCLab/StreamDuo",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The past does not have to stay in context as video"
+    },
+    {
+      "t": "p",
+      "x": "StreamDuo separates what it knows about a video into two views. The cards specify up to four recent frames sampled at one frame per second. Earlier material is represented with compact captions instead of retaining another set of raw frames. This can let a later answer refer to both what is visible now and what happened earlier in the same video. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the authors split the two views"
+    },
+    {
+      "t": "p",
+      "x": "The team's experiments suggest visual history can help recall while distracting from the current view. Captions are a way of keeping context from earlier in the video with less visual material. That does not prove that text is a better representation in every case. If a number appeared briefly and the caption omitted it, the missing detail would not automatically be recovered from the caption. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Two teachers do not mean two answer models"
+    },
+    {
+      "t": "p",
+      "x": "The cards describe a history teacher that reads captions and a realtime teacher that sees recent frames. Both start from the Qwen3-VL-Instruct checkpoint for their model size. They provide distinct training signals. When answering, one reader combines the two views according to the model cards. This does not require the user to combine two separate answers at inference. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "The time of the question is part of the task"
+    },
+    {
+      "t": "p",
+      "x": "A question about a current change mostly needs the frames still in view. A later question about the same event may need the caption memory. When comparing methods, record the time of the question. A method that sees the end of a clip in advance has an unfair advantage over one that is constrained to what has actually happened so far. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Use tests that distinguish the two sources"
+    },
+    {
+      "t": "p",
+      "x": "Include a small detail visible earlier, an event relevant much later and a clear scene change. Check what the system observed, what it recovered from a caption and what it missed. That is more useful than one good demonstration. Intelligenz Welt did not process its own videos or test a production live application. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "A good record also shows whether the necessary detail was present in the caption at all."
+    }
+  ]
+}
