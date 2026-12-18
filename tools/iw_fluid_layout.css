@@ -1,0 +1,77 @@
+/* IW shell: give dense information room without widening prose or stretching ads. */
+:root{
+  --iw-page-max:2200px;
+  --iw-page-gutter:clamp(20px,2.25vw,56px);
+  --iw-grid-gap:clamp(16px,1.35vw,30px);
+}
+
+@media(min-width:1200px){
+  /* Full edition shell, not nested content or stand-alone embeds. */
+  :is(body,body>main,body>header,body>footer)>.w,
+  body>main.w,
+  body .iwt-in{
+    max-width:var(--iw-page-max);
+    padding-inline:var(--iw-page-gutter);
+  }
+  body>header .w.nav{column-gap:clamp(24px,2vw,44px)}
+  body>footer.iwf .iwf-top{gap:clamp(32px,4vw,96px)}
+  body>footer.iwf .iwf-cols{gap:clamp(24px,3vw,72px)}
+
+  .w.iw-rail-home>.grid{
+    grid-template-columns:minmax(0,1fr) minmax(300px,clamp(320px,24%,420px));
+    gap:var(--iw-grid-gap);
+  }
+  .w.iw-rail-home>.grid>*{min-width:0}
+  .w .tw{min-width:0;max-width:100%;overflow-x:auto}
+  .w .news-archive-feed{column-gap:var(--iw-grid-gap)}
+  .w .hp-card-grid{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:var(--iw-grid-gap)}
+  .w .cards,.w .p-grid:not(.en-home-featured),.w .iwd-grid{
+    grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));
+    gap:var(--iw-grid-gap);
+  }
+  .w .p-grid.en-home-featured{gap:var(--iw-grid-gap)}
+  .w .p-layout{grid-template-columns:minmax(0,1fr) minmax(300px,clamp(320px,25%,460px));gap:var(--iw-grid-gap)}
+  .w :is(.p-panel,.mr,.co-rich) :is(p,li){max-inline-size:76ch}
+
+  /* UI, long-form guides and legal text can stay narrower than directories. */
+  body>main.w:has(.lfit) .lfit{max-width:min(1080px,100%)}
+  body>main.w.iw-rss-doc{max-width:min(1140px,100%)}
+
+  /* Widen narrative story pictures and keep prose, tables and ads in the reading column. */
+  article.art.ed:has(>.body),article.en-article{max-width:min(1050px,100%)}
+  article.art.ed:has(>.body){--iw-story-measure:720px}
+  article.en-article{--iw-story-measure:760px}
+  article.art.ed:has(>.body)>:not(figure),article.en-article>:not(figure){
+    max-width:var(--iw-story-measure);
+    margin-inline:auto;
+  }
+  article.art.ed:has(>.body)>.tag{display:table;margin-inline-start:max(0px,calc((100% - var(--iw-story-measure))/2))}
+  article.art.ed:has(>.body)>.share{margin-inline:auto!important}
+  article.art.ed:has(>.body)>.tw,article.en-article>.tw{max-width:var(--iw-story-measure);overflow-x:auto}
+}
+
+@media(min-width:1540px){
+  /* Rails spend the same width budget as the shell, never the space needed by prose or ads. */
+  body .w.iw-rail-home{
+    --side-width:clamp(200px,12vw,270px);
+    --side-gap:clamp(12px,1.2vw,28px);
+    max-width:calc(min(100%,var(--iw-page-max)) - 2 * (var(--side-width) + var(--side-gap) + var(--iw-page-gutter)));
+    padding-inline:0;
+  }
+  .w.iw-rail-home .iw-rail-panel .p-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+  .w .news-archive-feed{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Five columns still fit on a phone. Nothing is hidden behind a sideways swipe. */
+@media(max-width:620px){
+  .tw .iw-radar-table{table-layout:fixed;font-size:12px;line-height:1.4}
+  .tw .iw-radar-table :is(th,td){padding:8px 3px;overflow-wrap:anywhere;white-space:normal;vertical-align:top}
+  .tw .iw-radar-table th{font-size:9px;letter-spacing:0;text-transform:none}
+  .tw .iw-radar-table th:nth-child(1){width:7%}
+  .tw .iw-radar-table th:nth-child(2){width:38%}
+  .tw .iw-radar-table th:nth-child(3){width:18%}
+  .tw .iw-radar-table th:nth-child(4){width:15%}
+  .tw .iw-radar-table th:nth-child(5){width:22%}
+  .tw .iw-radar-table td:nth-child(n+4){font-size:clamp(10px,2.85vw,12px);font-variant-numeric:tabular-nums}
+  .tw .iw-radar-table .bar{min-width:0;margin-top:3px}
+}

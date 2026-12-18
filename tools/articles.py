@@ -261,7 +261,7 @@ def article_page(a, arts, head, foot):
     hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''))
     mins = max(2, round(words(a) / 200))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(a['_mod']))) if a['_mod'] != a['_pub'] else ''
-    srcset = ' srcset="/assets/editorial/%s-800.jpg 800w, %s 1600w" sizes="(max-width:800px) 100vw, 760px"' % (s, img_rel) if has800 else ''
+    srcset = ' srcset="/assets/editorial/%s-800.jpg 800w, %s 1600w" sizes="(min-width:1200px) 1010px, (max-width:800px) 100vw, 760px"' % (s, img_rel) if has800 else ''
     facts = ''.join('<li>%s</li>' % inline(k) for k in a['key_takeaways'])
     method = ''
     if a.get('method'): method += '<h2>Methode</h2>' + ''.join('<p>%s</p>' % inline(x) for x in ([a['method']] if isinstance(a['method'], str) else a['method']))

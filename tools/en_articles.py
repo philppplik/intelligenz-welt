@@ -120,7 +120,7 @@ def dateview(a):
 
 def img(a, card=False):
     source = public_img(a, card)
-    opt = (' srcset="%s 800w, %s 1600w" sizes="(max-width: 800px) 100vw, 760px"' % (public_img(a,True),public_img(a))) if a['_thumb'] and not card else ''
+    opt = (' srcset="%s 800w, %s 1600w" sizes="(min-width: 1200px) 1050px, (max-width: 800px) 100vw, 760px"' % (public_img(a,True),public_img(a))) if a['_thumb'] and not card else ''
     return '<img src="%s" alt="%s" width="1600" height="900"%s%s>' % (source,esc(a['hero']['alt']),opt,' loading="lazy"' if card else ' fetchpriority="high"')
 
 

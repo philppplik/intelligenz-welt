@@ -77,6 +77,11 @@ RV.load_logos(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 CSS+=RV.CSS_COMMON+RV.CSS_WEB
 CSS+='\n/* Deutsche Silbentrennung (html lang=de): nur Fliesstext, nie Ueberschriften, Zitate, Code, Navigation */\np,li,dd,figcaption,td,h1,h2,h3,h4,h5,h6{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;hyphenate-limit-lines:2;overflow-wrap:break-word}\nblockquote,blockquote p,pre,code,kbd,samp,a.btn,button,nav,nav *,.nav *,.menu *,.crumbs,.crumbs *,.tags,.tags *,.chip,.badge,th{-webkit-hyphens:manual;hyphens:manual}\n'
 open(OUT+'/style.css','w').write(CSS)
+# A versioned IW-only asset, inherited by every route made from the site shell.
+from pathlib import Path
+_fluid_css = (Path(__file__).resolve().parents[1] / 'tools' / 'iw_fluid_layout.css').read_bytes()
+_fluid_asset = 'iw-fluid-layout-' + hashlib.sha256(_fluid_css).hexdigest()[:12] + '.css'
+(Path(OUT) / 'assets' / _fluid_asset).write_bytes(_fluid_css)
 NAVL=[('/news/','KI-News'),('/modelle/','Modell-Radar'),('/suche/','Suche'),('/ueber-uns/','Über uns')]
 def page(path,title,desc,body,ld=None,typ='website',og=None,act='',robots='index,follow,max-image-preview:large'):
     url=BASE+path
@@ -90,6 +95,7 @@ def page(path,title,desc,body,ld=None,typ='website',og=None,act='',robots='index
 <header><div class="w nav"><a class="logo" href="/"><img src="/assets/branding/logo.svg" alt="" width="30" height="30"><span>Intelligenz<b>Welt</b></span></a><nav class="menu" id="menu" aria-label="Hauptnavigation">%s</nav><span class="sp"></span><a class="sic" href="/suche/" aria-label="Suche" title="Suche"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></a><button type="button" class="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></div></header><script>document.documentElement.classList.add("js");(function(){var b=document.querySelector(".burger"),m=document.getElementById("menu");if(!b)return;b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Menü schließen":"Menü")});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("open")){m.classList.remove("open");b.setAttribute("aria-expanded","false");b.setAttribute("aria-label","Menü");b.focus()}})})()</script>
 %s
 <footer><div class="w c"><div><b style="color:#fff;font-size:17px">Intelligenz Welt</b><p style="max-width:300px">KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p></div><div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a><a href="/feed.xml">RSS-Feed</a></div><div><h4>Rechtliches</h4><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a><a href="/kontakt/">Kontakt</a></div></div><div class="w" style="margin-top:24px">© %d Intelligenz Welt</div></footer></body></html>'''%(esc(title),esc(desc),url,robots,esc(title),esc(desc),url,typ,ldj,nav,body,NOW.year)
+    h = h.replace('</head>', '<link rel="stylesheet" href="/assets/'+_fluid_asset+'"></head>', 1)
     if path == '/news/':
         style_version = hashlib.sha256(CSS.encode('utf-8')).hexdigest()[:12]
         h = h.replace('href="/style.css"', 'href="/style.css?v='+style_version+'"', 1)
@@ -125,7 +131,7 @@ def mtable(n, portraits=None):
         if portraits is not None:
             return model_label(m['id'], m['id'], portraits)
         return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(m['url']), esc(m['id']))
-    return '<div class="tw"><table><tr><th>#</th><th>Modell</th><th>Aufgabe</th><th>Likes</th><th>Downloads</th></tr>'+''.join('<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s<div class="bar"><i style="width:%d%%"></i></div></td><td>%s</td></tr>'%(i+1,label(m),esc(m['tag'] or '–'),f"{m['likes']:,}".replace(',','.'),m['likes']*100//mx,f"{m['dl']:,}".replace(',','.')) for i,m in enumerate(models[:n]))+'</table></div>'
+    return '<div class="tw"><table class="iw-radar-table"><thead><tr><th scope="col">#</th><th scope="col">Modell</th><th scope="col">Aufgabe</th><th scope="col">Likes</th><th scope="col">Downloads</th></tr></thead><tbody>'+''.join('<tr><td>%d</td><td><b>%s</b></td><td>%s</td><td>%s<div class="bar"><i style="width:%d%%"></i></div></td><td>%s</td></tr>'%(i+1,label(m),esc(m['tag'] or '–'),f"{m['likes']:,}".replace(',','.'),m['likes']*100//mx,f"{m['dl']:,}".replace(',','.')) for i,m in enumerate(models[:n]))+'</tbody></table></div>'
 upd='<span class="upd"><span class="dot"></span>Aktualisiert %s · automatisch aus %d Quellen</span>'%(NOW.strftime('%d.%m.%Y %H:%M'),len({i['src'] for i in ai}))
 def home_table():
     parts=mtable(16).split('<tr><td>')
