@@ -10,7 +10,7 @@ CONSENT = ('Ja, ich melde mich für den kostenlosen PDF-Zugang zur täglichen Ta
  'Der Versand der E-Mails erfolgt über den Dienstleister Resend (PLUS FIVE FIVE, Inc., USA); eine Übermittlung in die USA kann dabei stattfinden; '
  'Details in der <a href="/datenschutz/#tagesbericht-anmeldung">Datenschutzerklärung</a>.')
 
-CONSENT_NL = ('Ja, ich möchte zusätzlich den Wochenrückblick von Intelligenz Welt erhalten (sonntags per E-Mail). '
+CONSENT_NL = ('Ja, ich möchte zusätzlich den Wochenrückblick von Intelligenz Welt erhalten (freitags per E-Mail). '
  'Diese Einwilligung ist freiwillig und unabhängig vom PDF-Zugang; ich kann sie jederzeit gesondert widerrufen, '
  'z. B. über den Abmeldelink in jeder Wochenrückblick-Mail oder per E-Mail an <a href="mailto:philipp.l.paulik@gmail.com">philipp.l.paulik@gmail.com</a>.')
 
