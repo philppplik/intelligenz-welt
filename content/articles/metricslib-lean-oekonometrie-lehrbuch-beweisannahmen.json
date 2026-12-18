@@ -1,0 +1,115 @@
+{
+  "slug": "metricslib-lean-oekonometrie-lehrbuch-beweisannahmen",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "MetricsLib: Was KI-Beweise in Lean wirklich zeigen",
+  "meta": "MetricsLib formalisiert Ökonometrie in Lean 4. Ein Preprint zeigt, wie Coding-Agenten Lehrbuchsätze prüfen und warum Annahmen extra geprüft werden müssen.",
+  "dek": "MetricsLib macht Standardresultate der Ökonometrie in Lean wiederverwendbar. Der Aufbau mit Coding-Agenten zeigt, wie leicht ein formal korrekter Beweis an der ursprünglichen Frage vorbeigehen kann.",
+  "short_answer": "MetricsLib übersetzt Teile eines Ökonometrie-Lehrbuchs in Lean 4. Die Autoren nutzten Coding-Agenten und überprüften deren Arbeit. Dabei fielen kleinere Ungenauigkeiten im Lehrbuch und zu schwache Formalisierungen auf. Der entscheidende Unterschied: Lean prüft, ob ein Beweis aus den notierten Annahmen folgt, nicht ob diese dem Lehrbuch entsprechen.",
+  "published": "2026-12-18T07:30:00+01:00",
+  "modified": "2026-12-18T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "metricslib",
+    "lean-4",
+    "ökonometrie",
+    "beweise"
+  ],
+  "key_takeaways": [
+    "MetricsLib orientiert sich an den Kapiteln 2 bis 13 von Bruce Hansens Econometrics.",
+    "Die Bibliothek ergänzt mathematische Bausteine aus mathlib für konkrete ökonometrische Beweise.",
+    "In frühen Fassungen setzten Agenten teilweise voraus, was sie beweisen sollten.",
+    "Geprüft werden muss auch, ob die formale Aussage dem Lehrbuch entspricht."
+  ],
+  "hero": {
+    "alt": "Blaue Rauten ober- und unterhalb einer gedachten Mittellinie.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Beweis kann in Lean durchlaufen und dennoch nicht die Frage beantworten, die im Lehrbuch stand. Das zeigt ein Preprint von James Brand, Paul Goldsmith-Pinkham und Apoorva Lal zur Bibliothek MetricsLib. Sie haben Teile von Bruce Hansens Lehrbuch Econometrics formalisiert, mit Coding-Agenten wie Codex und Claude Code und unter Aufsicht der Autoren. Ziel ist eine Bibliothek, aus der sich Beweise für neue Forschungsfragen zusammensetzen lassen. Der Bericht ist auch deshalb interessant, weil er frühe Fehlversuche dokumentiert [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum Ökonometrie eigene Bausteine braucht"
+    },
+    {
+      "t": "p",
+      "x": "Die allgemeine Lean-Bibliothek mathlib enthält Ergebnisse aus Algebra, Maßtheorie, Wahrscheinlichkeit und Statistik. Einige nützliche Resultate liegen dort aber nicht in einer Form vor, die Ökonometriker direkt verwenden. Ein Beispiel im Paper ist der zentrale Grenzwertsatz: Für eine einzelne Zufallsgröße gibt es eine Grundlage, für Zufallsvektoren mussten die Autoren weitere Bausteine ergänzen. Sie bauen dabei auf mathlib auf und verbinden Zwischenschritte wie das Cramér-Wold-Prinzip zu einem mehrdimensionalen Grenzwertsatz für unabhängige, gleich verteilte Vektoren mit endlichen zweiten Momenten [1]."
+    },
+    {
+      "t": "p",
+      "x": "Das Lehrbuch dient dabei als Wegweiser. Das Repository folgt den Kapiteln 2 bis 13, von bedingten Erwartungen und linearer Projektion über Regression und Bootstrap bis zur verallgemeinerten Momentenmethode, kurz GMM. Dadurch können Leser bei einem bekannten Satz anfangen, statt nach einem ihnen unbekannten Namen im Lean-Code zu suchen. Die Projektseite verbindet laut Paper Lehrbuchsätze mit ihren formalen Aussagen, Abhängigkeiten und Beweiserklärungen. Für die Wiederverwendung ist das wichtig: Wer eine Aussage importiert, muss wissen, welche Voraussetzungen übernommen werden und auf welchen anderen Ergebnissen sie beruht [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wenn das Lehrbuch zu viel behauptet"
+    },
+    {
+      "t": "p",
+      "x": "Beim Formalisieren fiel den Agenten laut Bericht unter anderem eine zu starke Formulierung zur effizienten GMM auf. Der gedruckte Satz legt nahe, dass eine andere Gewichtungsmatrix den Schätzer in jedem Fall im Sinne der asymptotischen Varianz schlechter macht. Die Autoren weisen darauf hin, dass sich die Matrix in manchen Zielfunktionen ändern lässt, ohne den resultierenden Schätzer zu ändern. Eine strikte Verschlechterung folgt dann nicht allein daraus, dass die Matrix anders aussieht. Die Autoren beschreiben solche Funde als kleinere Korrekturen, nicht als Umsturz etablierter Resultate [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wenn der Agent zu wenig beweist"
+    },
+    {
+      "t": "p",
+      "x": "Das Problem trat auch umgekehrt auf. Bei einer frühen Fassung eines Satzes zur Konsistenz der zweistufigen Kleinste-Quadrate-Schätzung setzte der Agent die Konsistenz bereits in der formalen Aussage voraus. Unter dieser Annahme ist der Beweis leicht; er erklärt aber nicht, unter welchen eigenständigen Voraussetzungen der Schätzer konsistent ist. Das Paper zeigt die frühe Version neben der korrigierten Aussage. Lean macht hier keinen Fehler: Es prüft den Schluss aus den tatsächlich notierten Voraussetzungen. Ob das die richtigen Voraussetzungen sind, ist eine andere Frage [1]."
+    },
+    {
+      "t": "p",
+      "x": "In einem großen Repository können solche Unterschiede leicht untergehen. Das Team berichtet von wiederholten Prüfungen in frischen Sitzungen und davon, dass Agenten lieber neue Ergebnisse schrieben, als vorhandene zu importieren. Explizite Anforderungen zur Wiederverwendung und laufende Kontrolle halfen nach Einschätzung der Autoren dabei. Daraus lässt sich keine allgemeine Fehlerquote für Coding-Agenten ableiten. Die dokumentierten Beispiele zeigen aber, an welcher Stelle eine Prüfung ansetzen muss: bei der formalen Aussage ebenso wie beim Beweis [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was schon mit der Bibliothek gemacht wurde"
+    },
+    {
+      "t": "p",
+      "x": "Der Preprint stellt drei Anwendungen aus jüngeren Forschungsarbeiten vor. Dazu gehören eine Zerlegung von Verzerrungen in Regressionsschätzungen bei unterschiedlichen Behandlungseffekten, eine Bedingung für die Umkehr einer Rangfolge und eine Charakterisierung zur Identifikation. Die Autoren verbinden dafür grundlegende Ergebnisse aus MetricsLib und mathlib mit zusätzlichen Argumenten. Das ist ein anderes Ziel als ein Wettbewerb, bei dem ein Modell möglichst viele voneinander getrennte Aufgaben löst: Die einmal geprüften Bausteine sollen auch beim nächsten Satz in einem anderen Forschungsprojekt noch brauchbar sein [1]."
+    },
+    {
+      "t": "callout",
+      "x": "MetricsLib wird hier anhand des Preprints beschrieben. Die Codezeilenzahl und die Anekdoten zur Agentenarbeit sind keine unabhängige Prüfung der Bibliothek. Ein erfolgreich geprüfter Satz ist ein guter Ausgangspunkt. Wer sich auf ihn stützt, sollte zusätzlich die formalen Annahmen mit der eigenen Forschungsfrage abgleichen [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Formalizing fundamentals of econometrics in Lean",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.25815",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was formalisiert MetricsLib?",
+      "a": "Standardresultate aus Ökonometrie, etwa zu Regression, Vektor-Grenzwertsätzen und GMM."
+    },
+    {
+      "q": "Was prüft Lean dabei?",
+      "a": "Ob der formale Beweis die notierte Aussage unter ihren notierten Annahmen herleitet."
+    }
+  ],
+  "related": [
+    "matharena-arxivmath-brokenarxiv-arxivlean-forschungsbenchmarks",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4"
+  ],
+  "internal_link_proposals": [
+    "matharena-arxivmath-brokenarxiv-arxivlean-forschungsbenchmarks",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4"
+  ],
+  "backlink_proposals": [
+    "matharena-arxivmath-brokenarxiv-arxivlean-forschungsbenchmarks",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ]
+}
