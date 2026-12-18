@@ -15,6 +15,7 @@ SKIP = {'impressum', 'datenschutz', 'cookies', 'kontakt', 'korrekturen', 'abmeld
         'tagesbericht-bestaetigt', 'berichte', 'suche', 'werben', 'werbung', 'transparenz', 'quellen',
         'redaktion', 'portrait-pdf', 'analysen', 'assets', 'ueber-uns', 'redakteur', 'entdecken', 'discover'}
 FOOT = '<footer class="iwf"'
+PORTRAIT_WRAPPER = re.compile(r'<div class="w portraits(?: [^"]*)?">')
 
 def insert(html, items):
     """items: list of (pos, slotname); insert back to front."""
@@ -107,7 +108,7 @@ def listing_items(html):
 def patch(html, is_home):
     if 'data-ad-slot' in html or FOOT not in html or '</body>' not in html:
         return None
-    items = portrait_items(html) if 'class="w portraits"' in html else article_items(html) if '<article' in html else (home_items(html) if is_home else listing_items(html))
+    items = portrait_items(html) if PORTRAIT_WRAPPER.search(html) else article_items(html) if '<article' in html else (home_items(html) if is_home else listing_items(html))
     if not items:
         return None
     html = insert(html, items)

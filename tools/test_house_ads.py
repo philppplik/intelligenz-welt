@@ -4,7 +4,8 @@ import unittest
 from pathlib import Path
 
 import house_ads as house
-from ads_slots import main as apply_ads
+from ads_slots import main as apply_ads, patch as patch_slots
+from exit_intent import attach as attach_exit_hint
 
 
 HEAD = '<!doctype html><html><head><title>Fixture</title></head><body>'
@@ -65,6 +66,23 @@ class HouseAds(unittest.TestCase):
         card_page = house.insert_home(preview, 'en')
         self.assertLess(card_page.index('Articles'), card_page.index('iwha-group'))
         self.assertLess(card_page.index('iwha-group'), card_page.index('Company and model portraits'))
+
+    def test_rail_variant_does_not_remove_english_studio_inventory(self):
+        stories = '<section>' + '<article><h2>Story</h2></article>' * 8 + '</section>'
+        template = HEAD + '<main id="main"><div class="w portraits{classes}"><h1>Title</h1>' + stories + '</div></main>' + TAIL
+        without_rails = patch_slots(template.format(classes=''), False)
+        with_rails = patch_slots(template.format(classes=' iw-rail-home'), False)
+        self.assertEqual(with_rails.replace(' iw-rail-home', ''), without_rails)
+        for name in ('top', 'inline', 'inline2', 'bottom'):
+            self.assertIn(f'data-ad-slot="{name}"', with_rails)
+        self.assertIn('_ads/serve.js', with_rails)
+
+    def test_release_exit_pass_skips_only_house_landing_pages(self):
+        for lang, motifs in house.MOTIFS.items():
+            for i, _ in enumerate(motifs):
+                page = house.landing(lang, i)
+                self.assertEqual(attach_exit_hint(page, house.route(lang, i)), page)
+        self.assertIn('id="iw-exit"', attach_exit_hint(DE, '/'))
 
     def test_missing_target_fails_before_writing_house_ads(self):
         with tempfile.TemporaryDirectory() as d:
