@@ -1,0 +1,118 @@
+{
+  "slug": "stepaudio-3-chat-audio",
+  "lang": "en",
+  "type": "explainer",
+  "title": "StepAudio 3 Chat takes audio and replies in text",
+  "dek": "StepAudio 3 Chat handles individual audio or text turns. Conversation context, transcription and token charges are separate design choices.",
+  "published": "2026-12-18T19:34:23+01:00",
+  "modified": "2026-12-18T19:34:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "StepFun",
+    "StepAudio",
+    "AI audio"
+  ],
+  "key_takeaways": [
+    "Audio or text input, text output",
+    "The production ID goes in model for Chat Completions",
+    "An answer is different from a transcript or a live call"
+  ],
+  "hero": {
+    "alt": "StepFun logo between an illustrated waveform and response cards",
+    "caption": "AI-generated background with the official StepFun company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does Chat speak its answer?",
+      "a": "StepFun lists text responses. Realtime is the route for a spoken conversation."
+    },
+    {
+      "q": "Is every repeated input billed at the cache rate?",
+      "a": "No. The reduced rate applies to a cache hit."
+    }
+  ],
+  "sources": [
+    {
+      "title": "StepAudio 3 release, migration, and pricing - StepFun Documentation",
+      "publisher": "StepFun (internationale GA-Ankündigung)",
+      "url": "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StepAudio 3 Realtime - StepFun Documentation",
+      "publisher": "StepFun (Realtime- und Chat-Übersicht)",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Audio Models - StepFun Documentation",
+      "publisher": "StepFun (internationaler Audiokatalog)",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/audio",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Chat Completions API - StepFun Documentation",
+      "publisher": "StepFun (Chat-Completions-Referenz)",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/chat/chat-completion-create",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Pricing and Rate Limits - StepFun Documentation",
+      "publisher": "StepFun (internationale Preisdetails)",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "One audio message is not a live call"
+    },
+    {
+      "t": "p",
+      "x": "StepFun describes Chat as a model for individual turns in Chat Completions. The model overview lists audio or text input and text responses. It can be considered when an application needs to answer a recorded question in writing. Realtime is different: it can respond with speech during an ongoing call. Streamed text does not turn a series of requests into a bidirectional voice conversation. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "An answer is not a verbatim transcript"
+    },
+    {
+      "t": "p",
+      "x": "A transcription service aims to reproduce what a person said. The Chat model is described as understanding an audio input and responding to its content. A team should decide whether the task needs a transcript, a summary or an answer. An articulate response can still be wrong for a transcription job. Conversely, reproducing the input words does not answer a question about the recording. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Conversation history is the application's responsibility"
+    },
+    {
+      "t": "p",
+      "x": "StepFun contrasts a Chat message list managed by the application with the session history in Realtime. A test should explicitly include any earlier turns needed to understand the next question. The model may otherwise lack context that looks obvious to a person using the interface. Test one audio message and a multi-turn exchange separately, even if both call the same model. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Production identifier and token price"
+    },
+    {
+      "t": "p",
+      "x": "The announcement names stepaudio-3-chat in model. An older reference example still uses Preview; the dated announcement gives the production identifier. The international table lists USD 0.50 for input cache misses, USD 0.10 for input cache hits and USD 3.50 for output, per million tokens. Similar input does not guarantee that the lower rate applies. [1][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Start with a clear question"
+    },
+    {
+      "t": "p",
+      "x": "A practical check can use one approved recording with a question that has a known answer. Compare it with the same question in text and apply the same scoring rule. Intelligenz Welt did not upload audio or measure usage. A team should confirm its region's pricing and account access before planning a larger test. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What should drive the choice"
+    },
+    {
+      "t": "p",
+      "x": "Choose for the expected output. Chat is the closer fit when a written response will be used elsewhere. A string of audio requests should not be treated as proof that a system can handle a live call. [2][3]"
+    }
+  ]
+}

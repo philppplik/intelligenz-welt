@@ -1,0 +1,118 @@
+{
+  "slug": "stepaudio-3-realtime-sitzung",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How a StepAudio 3 Realtime session works",
+  "dek": "The Realtime model speaks during a live conversation. A persistent WebSocket, interruption handling and session duration are separate things to test.",
+  "published": "2026-12-18T19:34:23+01:00",
+  "modified": "2026-12-18T19:34:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "StepFun",
+    "StepAudio",
+    "AI audio"
+  ],
+  "key_takeaways": [
+    "Persistent WebSocket for Realtime",
+    "Audio and text output, rather than Chat's text replies",
+    "Check interruptions separately from establishing a connection"
+  ],
+  "hero": {
+    "alt": "StepFun logo between an illustrated microphone and two continuous sound waves",
+    "caption": "AI-generated background with the official StepFun company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does full duplex guarantee every interruption is interpreted correctly?",
+      "a": "No. It is a supported behaviour that still needs testing in the intended scenario."
+    },
+    {
+      "q": "Is USD 0.125 a minute of generated output?",
+      "a": "No. StepFun lists it per session minute."
+    }
+  ],
+  "sources": [
+    {
+      "title": "StepAudio 3 release, migration, and pricing - StepFun Documentation",
+      "publisher": "StepFun (internationale GA-Ankündigung)",
+      "url": "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "StepAudio 3 Realtime - StepFun Documentation",
+      "publisher": "StepFun (Realtime- und Chat-Übersicht)",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Bidirectional Realtime Voice - StepFun Documentation",
+      "publisher": "StepFun (Realtime-Referenz)",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/realtime/chat",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Audio Models - StepFun Documentation",
+      "publisher": "StepFun (internationaler Audiokatalog)",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/audio",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Pricing and Rate Limits - StepFun Documentation",
+      "publisher": "StepFun (internationale Preisdetails)",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "A live conversation instead of one recording"
+    },
+    {
+      "t": "p",
+      "x": "StepAudio 3 Realtime processes ongoing audio and can respond with audio and text. The model guide describes a persistent WebSocket. Chat Completions receives individual messages and returns text. An audio input alone therefore does not make the two routes interchangeable. Use the documented Realtime interface where listening and speaking belong to the same ongoing connection. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What full duplex is intended to do"
+    },
+    {
+      "t": "p",
+      "x": "StepFun says a user can speak while the model is speaking. The guide describes voice activity detection, natural interruption and backchannel handling. This is a documented feature, not an independent result. Test a brief acknowledgement, a deliberate interruption and a pause separately. If a system treats every small acknowledgement as cancellation, the conversation can still fail even with a full-duplex connection. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What session state is for"
+    },
+    {
+      "t": "p",
+      "x": "The guide describes built-in conversation history in Realtime and a message list maintained by the application in Chat. It does not guarantee permanent memory across connections or recovery after a failure. An application should define how it starts, closes and handles a dropped connection. That matters for expected replies and for measuring how long the session is actually open. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "How the session is priced"
+    },
+    {
+      "t": "p",
+      "x": "StepFun lists USD 0.125 per session minute internationally. Its price table counts speech from both participants and rounds partial seconds up. The unit is not the duration of the model's final audio alone. Check the reported session duration rather than substituting the length of any exported result. Intelligenz Welt did not start a paid session or measure a charge. [2][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "How to move off Preview"
+    },
+    {
+      "t": "p",
+      "x": "The production ID is stepaudio-3-realtime in model. StepFun dates preview retirement to December 31 in UTC+8. Start an approved check with harmless sample dialogue. Let the user and model take turns, correct a detail mid-call and end the connection. Merely connecting does not establish that the application handles the desired conversational flow. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains unmeasured"
+    },
+    {
+      "t": "p",
+      "x": "The sources document the model, connection and rates. They do not guarantee speech latency on every network. A team should verify how its own usage records represent a failed or dropped connection before using a duration estimate for a large rollout. [2][3][5]"
+    }
+  ]
+}
