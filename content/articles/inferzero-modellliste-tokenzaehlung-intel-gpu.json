@@ -1,0 +1,99 @@
+{
+  "slug": "inferzero-modellliste-tokenzaehlung-intel-gpu",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Inferzero: Modellliste und Tokenzählung im neuen Release",
+  "meta": "Inferzero ändert die Modellliste, zählt Eingabetoken vor der Inferenz und berücksichtigt auf Linux freien Speicher. Was der Projekttest belegt.",
+  "dek": "Das Inferzero-Update spart beim Ermitteln von Modellgrößen einen Arbeitsschritt. Es ergänzt einen Endpunkt zum Zählen von Eingabetoken und dokumentiert die Grenzen der eigenen Messungen.",
+  "short_answer": "Inferzero 2026.12.17.01 beschleunigt laut Projekt die Modellliste, indem es Gewichte für die Größenberechnung nicht mehr umwandelt. Ein neuer Endpunkt zählt Eingabetoken ohne Generierung. Die genannten Laufzeiten stammen von einem Laptop und jeweils einem Lauf. Nicht alle Änderungen wurden auf separaten Grafikkarten geprüft.",
+  "published": "2026-12-18T10:30:00+01:00",
+  "modified": "2026-12-18T10:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "inferzero",
+    "intel-arc",
+    "inferenz",
+    "token"
+  ],
+  "key_takeaways": [
+    "Die Modellliste rechnet Gewichte für die Größenanzeige nicht mehr um.",
+    "Eingabetoken lassen sich vor der eigentlichen Anfrage zählen.",
+    "Speicherplanung unter Linux berücksichtigt freien statt gesamten Speicher auf separaten Karten.",
+    "Das Projekt dokumentiert Einschränkungen der eigenen Tests."
+  ],
+  "hero": {
+    "alt": "Blaue Elemente und Bögen sind abwechselnd auf zwei Ebenen angeordnet.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Inferzero hat am 17. Dezember die Version 2026.12.17.01 veröffentlicht. Neben Änderungen für einzelne Modelle fällt vor allem auf, dass die Laufzeit die Modellliste anders berechnet und Eingabetoken separat zählt. Beides betrifft Arbeit, die anfällt, bevor überhaupt eine Antwort erzeugt wird. Das Projekt nennt außerdem Änderungen für die Speicherplanung auf separaten Grafikkarten und macht kenntlich, welche davon es auf der entsprechenden Hardware noch nicht selbst getestet hat [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Modellliste früher warten ließ"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Modellliste und der automatischen Wahl der Kontextgröße wandelt Inferzero die Gewichte nicht mehr bloß um, um ihre Größe zu bestimmen. Beim ersten Auflisten von 31 Modellen gingen laut Release Notes auf einem Laptop 973 Sekunden auf 51 zurück. Beim nächsten Aufruf waren es 118 gegenüber 11 Sekunden. Der Hersteller nennt ausdrücklich je einen Lauf; eine Aussage darüber, wie groß der Gewinn auf anderen Rechnern ist, lässt sich daraus nicht ableiten. Das Team meldet, dass die ermittelten Größen und die Gewichte auf der GPU gleich blieben. Die Änderung betrifft den Arbeitsaufwand für die Liste, nicht das Tempo der generierten Antwort [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Eingaben vorab zählen"
+    },
+    {
+      "t": "p",
+      "x": "Ein zusätzlicher Endpunkt zählt die Token einer Chat-Anfrage, ohne sie auszuführen. Er berücksichtigt laut Versionseintrag auch Werkzeuge, Bilder und Audio. Das hilft einer Anwendung, die Größe einer Eingabe vor der Generierung abzuschätzen. Wenn die Anfrage ein anderes als das geladene Modell nennt, melden beide dokumentierten Zählendpunkte den Status 409. Für Clients ist das ein eigener Fall neben der erfolgreichen Zählung. Die Zählung liefert keine Prognose dafür, wie lang die Antwort wird [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Freier Speicher ist nicht die Kartengröße"
+    },
+    {
+      "t": "p",
+      "x": "Unter Linux plant Inferzero bei separaten Grafikkarten mit freiem Speicher anstelle der gesamten Kapazität. Dadurch kann die Planung berücksichtigen, dass etwa eine zweite Anwendung die Karte bereits belegt. Bei fehlendem Speicher für die Verarbeitung eines Bildes oder Audioclips soll der Server die betreffende Anfrage verständlich ablehnen und weiterlaufen. Das Projekt nennt außerdem eine bekannte Abweichung bei bestimmten auf mehrere Karten aufgeteilten Modellen im Vergleich zur Ausführung auf einer Karte. Ein Update bedeutet also nicht, dass die Ausführung über mehrere Karten stets dasselbe Ergebnis liefert [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Laut Projekt lief der eigene Test auf einem Core Ultra 5 125H. Änderungen für separate Karten wurden dort teilweise simuliert; der Release nennt einen gesonderten Beitragstest mit vier B50 unter Linux. Das Linux-Paket startete im Projekttest, ein Modell lief damit in diesem Test nicht. Für eine Umstellung sind eigene Messungen repräsentativer Eingaben aussagekräftiger als der einzelne Lauf der Modellliste [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "2026.12.17.01",
+      "publisher": "GitHub / Inferzero",
+      "url": "https://github.com/rizagp/inferzero/releases/tag/2026.12.17.01",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Macht das Update Modellantworten schneller?",
+      "a": "Die genannten Zeitvergleiche betreffen das Auflisten von Modellen, nicht die Antwortgenerierung."
+    },
+    {
+      "q": "Zählt der Endpunkt auch Bildanfragen?",
+      "a": "Laut Versionshinweisen berücksichtigt der neue Endpunkt Werkzeuge, Bilder und Audio."
+    }
+  ],
+  "related": [
+    "llama-cpp-1-2-service-modus-modellverwaltung",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+    "cloudflare-infire-rust-inferenz-engine-open-source"
+  ],
+  "internal_link_proposals": [
+    "llama-cpp-1-2-service-modus-modellverwaltung",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+    "cloudflare-infire-rust-inferenz-engine-open-source"
+  ],
+  "backlink_proposals": [
+    "llama-cpp-1-2-service-modus-modellverwaltung",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu"
+  ]
+}
