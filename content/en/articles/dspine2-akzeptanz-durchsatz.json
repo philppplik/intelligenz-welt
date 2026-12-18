@@ -1,0 +1,96 @@
+{
+  "slug": "dspine2-akzeptanz-durchsatz",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Why 4.02 tokens is not a DSpine2 speed multiplier",
+  "dek": "Tencent reports output tokens per verification step. Its SGLang metric counts a target bonus token, and it is not a throughput measurement.",
+  "published": "2026-12-18T08:26:39+01:00",
+  "modified": "2026-12-18T08:26:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "DSpine2",
+    "speculative decoding"
+  ],
+  "key_takeaways": [
+    "4.02 output tokens per verification step is a provider result",
+    "The documented counter includes a target bonus token",
+    "Performance per second needs an elapsed-time comparison"
+  ],
+  "hero": {
+    "alt": "Tencent logo between illustrated meters without numeric markings",
+    "caption": "AI-generated background with the official Tencent company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Are all 4.02 tokens accepted draft proposals?",
+      "a": "No. The documented SGLang counter includes a target bonus token."
+    },
+    {
+      "q": "Can I use the number for capacity planning on its own?",
+      "a": "No. Workload, concurrency and elapsed time still matter."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 · Hugging Face",
+      "publisher": "Tencent (DSpine2-Modellkarte)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Tencent/DSpine",
+      "publisher": "Tencent (DSpine-Quellprojekt)",
+      "url": "https://github.com/Tencent/DSpine",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The count is per verification step"
+    },
+    {
+      "t": "p",
+      "x": "Tencent reports an overall average of 4.02 output tokens per verification step. It lists temperature 0.6, top-p 0.95 and top-k 20 for the results. The model card says that the listed SGLang metric also includes the target model's bonus token. That is why the figure is not simply a count of accepted draft proposals. It is also not tokens per second. A per-step count does not establish a percentage improvement in elapsed time. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The task mix can change the average"
+    },
+    {
+      "t": "p",
+      "x": "The model card reports 4.82 for code editing and 3.37 for chat and writing. Both come from Tencent's own evaluation. Neither means every request in that category will match the average. A team mostly serving chat should check its own task mix instead of borrowing a higher average from code editing. Comparisons with another draft also need a consistent definition of what each reported count includes. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The clock includes work on both sides"
+    },
+    {
+      "t": "p",
+      "x": "The draft must produce proposals and the target still has to verify them. Both consume time and resources. Scheduling, memory and the number of ongoing requests can affect the end-to-end result. An application can finish more tokens in one step without finishing one second of work in the same number of steps as before. That is why a serving comparison needs elapsed time and completed work rather than just a response counter. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What to keep fixed in a comparison"
+    },
+    {
+      "t": "p",
+      "x": "Compare the same target checkpoint with and without the draft on the same workload. Keep prompt size, sampling, output limits and concurrency comparable. Record time to first token separately from later output speed and total request time. A single request provides a different view from sustained work at a realistic level of concurrency. The result should state which of those conditions it actually covered. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The same comparison should distinguish input processing from generation time. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains unverified"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt read Tencent's card and project without timing a run. It did not infer a fourfold speedup, a measured output rate or a specific latency. Results for other model pairings in the wider DSpine project are not automatically results for this checkpoint. [1][2]"
+    }
+  ]
+}

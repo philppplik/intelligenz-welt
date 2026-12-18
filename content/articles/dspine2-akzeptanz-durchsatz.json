@@ -1,0 +1,115 @@
+{
+  "slug": "dspine2-akzeptanz-durchsatz",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "DSpine2: Warum 4,02 Tokens kein Tempofaktor sind",
+  "meta": "Tencent meldet 4,02 Ausgabetokens pro Prüfschritt für DSpine2. Was das Bonus-Token damit zu tun hat und welche Messwerte für den Betrieb noch fehlen.",
+  "dek": "Tencent meldet 4,02 Ausgabetokens pro Prüfschritt für DSpine2. Was das Bonus-Token damit zu tun hat und welche Messwerte für den Betrieb noch fehlen.",
+  "short_answer": "Tencent nennt für DSpine2 4,02 Ausgabetokens pro Prüfschritt insgesamt. Die angegebene SGLang-Metrik zählt das Bonus-Token des Zielmodells mit und misst nicht nur akzeptierte Entwurfsvorschläge. Mehr Tokens pro Schritt können helfen, sind aber keine Zeitmessung. Ob der Durchsatz steigt, hängt vom vollständigen Ablauf und der Last ab.",
+  "published": "2026-12-18T08:26:38+01:00",
+  "modified": "2026-12-18T08:26:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "DSpine2",
+    "Spekulatives Decoding"
+  ],
+  "key_takeaways": [
+    "4,02 Ausgabetokens je Prüfschritt nach Tencent",
+    "SGLang-Metrik schließt Bonus-Token des Zielmodells ein",
+    "Aufgabenspalten liefern unterschiedliche Werte",
+    "Durchsatz braucht eine Zeitmessung mit gleicher Last"
+  ],
+  "hero": {
+    "alt": "Tencent-Logo zwischen illustrierten Messinstrumenten ohne Zahlen",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Tencent. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was die 4,02 tatsächlich messen"
+    },
+    {
+      "t": "p",
+      "x": "Tencent nennt 4,02 Ausgabetokens pro Prüfschritt im Gesamtdurchschnitt. Die Modellkarte führt dazu Temperatur 0,6, Top-p 0,95 und Top-k 20 auf. Sie nennt ausdrücklich eine SGLang-Metrik, die das Bonus-Token des Zielmodells mitzählt. Die Zahl ist deshalb nicht als reine Zahl akzeptierter Vorschläge des kleineren Modells zu beschreiben. Ein Ergebnis pro Prüfschritt ist zudem kein Ergebnis pro Sekunde. Ein Faktor für die Laufzeit folgt weder aus der Dezimalzahl noch aus dem Modellnamen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich der Wert je nach Aufgabe ändert"
+    },
+    {
+      "t": "p",
+      "x": "Die Tabelle zeigt beispielsweise 4,82 für Code Editing und 3,37 für Chat und Schreiben. Das sind Ergebnisse aus verschiedenen Spalten der Anbieterprüfung, keine Werte für jede Eingabe dieser Art. Ein System, das hauptsächlich Unterhaltungen verarbeitet, sollte nicht ohne Prüfung mit dem höheren Wert einer anderen Testgruppe rechnen. Auch ein Vergleich mit einem anderen Entwurf braucht dieselbe Zählweise und vergleichbare Verteilung der Aufgaben. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Arbeit die Uhr trotzdem misst"
+    },
+    {
+      "t": "p",
+      "x": "Bei spekulativer Dekodierung entstehen die Vorschläge nicht kostenlos. Der kleinere Checkpoint braucht Rechenzeit, und der größere muss die Vorschläge verarbeiten und prüfen. Der reale Ablauf hängt auch von Speicher und Planung der Anfragen ab. Selbst wenn in einem Schritt mehr Tokens weiterverwendet werden, kann der Schritt selbst länger dauern. Ein Belastungstest muss daher die Gesamtdauer und die Anzahl fertiggestellter Anfragen pro Zeit berücksichtigen, nicht nur einen Zähler in der Modellantwort. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein fairer Test zusammenhält"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Vergleich kann dieselbe Version des Zielmodells einmal ohne und einmal mit DSpine2 geprüft werden. Eingaben, Sampling, Ausgabelänge und Zahl gleichzeitiger Anfragen sollten vergleichbar bleiben. Logisch getrennt zu erfassen sind die Zeit bis zum ersten Token, das Tempo der weiteren Ausgabe und die gesamte Bearbeitungsdauer. Eine kleine Auswertung einzelner Anfragen gibt noch keine Antwort darauf, wie der Server mit mehreren laufenden Anfragen zurechtkommt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "In einer Auswertung sollte der Bericht außerdem angeben, ob die Vorbereitungszeit für lange Eingaben mitgezählt oder separat ausgewiesen wurde. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bislang nicht belegt ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat die Modellkarte und das Quellprojekt gelesen. Sie hat keinen eigenen Laufzeitvergleich durchgeführt und aus den 4,02 weder eine Vervierfachung des Durchsatzes noch eine bestimmte Antwortlatenz abgeleitet. Veröffentlichte Werte anderer DSpine-Beispiele sind nicht automatisch Werte für die hier beschriebene Paarung. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 · Hugging Face",
+      "publisher": "Tencent (DSpine2-Modellkarte)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Tencent/DSpine",
+      "publisher": "Tencent (DSpine-Quellprojekt)",
+      "url": "https://github.com/Tencent/DSpine",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 4,02 reine akzeptierte Draft-Vorschläge?",
+      "a": "Nein. Die dokumentierte Metrik schließt ein Bonus-Token des Ziels ein."
+    },
+    {
+      "q": "Ist das derselbe Wert wie Tokens pro Sekunde?",
+      "a": "Nein. Ein Prüfschritt ist kein Zeitmaß."
+    }
+  ],
+  "related": [
+    "tencent-dspine2-start",
+    "dspine2-entwurfsmodell-dfly2",
+    "dspine2-langkontext"
+  ],
+  "internal_link_proposals": [
+    "tencent-dfly2-spekulative-dekodierung-sparse-modelle",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+    "youtu-vl2-32b-a4b-base-start"
+  ],
+  "backlink_proposals": [
+    "tencent-dfly2-spekulative-dekodierung-sparse-modelle",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face"
+  ]
+}

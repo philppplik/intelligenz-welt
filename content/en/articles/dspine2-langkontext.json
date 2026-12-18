@@ -1,0 +1,96 @@
+{
+  "slug": "dspine2-langkontext",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What DSpine2's 5.12 long-context result measures",
+  "dek": "Tencent reports more output tokens per verification step at 64K to 128K. That does not measure answer quality or total request time.",
+  "published": "2026-12-18T08:27:53+01:00",
+  "modified": "2026-12-18T08:27:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "DSpine2",
+    "speculative decoding"
+  ],
+  "key_takeaways": [
+    "Tencent reports training on 128K-token sequences",
+    "5.12 output tokens per verification step at 64K to 128K",
+    "The reported count is not a quality or latency measurement"
+  ],
+  "hero": {
+    "alt": "Tencent logo along an illustrated signal path with document cards",
+    "caption": "AI-generated background with the official Tencent company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does 5.12 mean a 5.12-times speedup?",
+      "a": "No. It is an average per verification step in a context band."
+    },
+    {
+      "q": "Can the draft inherit any context limit of the target?",
+      "a": "The documented range for the pairing has to be checked separately."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 · Hugging Face",
+      "publisher": "Tencent (DSpine2-Modellkarte)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Qwen/Qwen4-35B-A3B-FP8 · Hugging Face",
+      "publisher": "Qwen (Zielmodellkarte)",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Which input lengths Tencent tested"
+    },
+    {
+      "t": "p",
+      "x": "Tencent says it trained DSpine2 on 128K-token sequences and reports results in context bands. The model card lists 3.76 output tokens per verification step at up to 4K, increasing to 5.12 at 64K to 128K. Between those bands it reports 3.88, 4.15 and 4.47. The pattern establishes what Tencent recorded in its test groups under the stated settings. It does not predict an exact result for an individual long request. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the counter includes"
+    },
+    {
+      "t": "p",
+      "x": "The card says the documented SGLang metric counts the target's bonus token. It therefore should not be treated as a count of accepted draft proposals alone. More output tokens per step do not establish that the output draws on the right passage in a long document. That takes a quality test with an answer criterion. It is possible to score the timing and the usefulness of the outcome separately. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why a long request can still take longer"
+    },
+    {
+      "t": "p",
+      "x": "More input can require more preparation before output begins. Cached state and concurrent requests also affect the setup. A higher output count in each verification step does not directly reduce time to first token. Separate preparation time from the rate of subsequent output in a comparison, and record the size of the input alongside both. Those measures answer different questions about the same long request. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The example configuration has its own limit"
+    },
+    {
+      "t": "p",
+      "x": "Tencent's SGLang setup uses a context setting of 131,072. That is the setting for the published combination. A length advertised for the standalone target does not show that this draft was tested beyond the reported range. Keep the length documented for the actual pairing separate from assumptions based on the target's capabilities. A working result in one band is not proof for an untested band. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The results also depend on the published sampling settings. A benchmark with different settings or a different mix of documents needs its own measurements. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What was verified here"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt checked the draft card and its target reference. It did not run a long request, measure timing or grade answers. The published results provide a starting point for a comparison, not a verdict on a particular long-document workload. [1][2]"
+    }
+  ]
+}

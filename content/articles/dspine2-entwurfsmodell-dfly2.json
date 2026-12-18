@@ -1,0 +1,127 @@
+{
+  "slug": "dspine2-entwurfsmodell-dfly2",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "DSpine2, Qwen4 und DFly2: Welche Rolle zählt?",
+  "meta": "DSpine2 entwirft Tokens für Qwen4-35B-A3B-FP8. Was der Checkpoint übernimmt und warum die Ergebnisse zu DFly2 nicht auf ihn übertragbar sind.",
+  "dek": "DSpine2 entwirft Tokens für Qwen4-35B-A3B-FP8. Was der Checkpoint übernimmt und warum die Ergebnisse zu DFly2 nicht auf ihn übertragbar sind.",
+  "short_answer": "DSpine2 ist ein Entwurfscheckpoint für Qwen4-35B-A3B-FP8, nicht der Antwortgeber allein. Tencent koppelt ihn an Zustände des Zielmodells. DFly2 ist ein anderes Verfahren, das Intelligenz Welt separat behandelt hat. Ähnlichkeiten beim Teilen von Kontextzuständen machen Checkpoints, Zielmodelle und Messergebnisse aus beiden Veröffentlichungen nicht austauschbar.",
+  "published": "2026-12-18T08:27:52+01:00",
+  "modified": "2026-12-18T08:27:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "DSpine2",
+    "Spekulatives Decoding"
+  ],
+  "key_takeaways": [
+    "DSpine2 entwirft, Qwen4-35B-A3B-FP8 prüft im dokumentierten Aufbau",
+    "DSpine2 verwendet Informationen aus dem Zustand des Zielmodells",
+    "DFly2 ist eine getrennte Forschungsarbeit",
+    "Ergebnisse verschiedener Verfahren nicht zusammenziehen"
+  ],
+  "hero": {
+    "alt": "Tencent-Logo über zwei illustrierten, getrennten Verarbeitungspfaden",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Tencent. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Das Zielmodell bleibt notwendig"
+    },
+    {
+      "t": "p",
+      "x": "Tencent nennt DSpine2 einen separat trainierten Entwurfscheckpoint. Das veröffentlichte Beispiel lädt Qwen4-35B-A3B-FP8 als Ziel und DSpine2 als Entwerfer. Die kleinere Datei ist also kein allein lauffähiger Ersatz für Qwen als Antwortmodell. Ihre Rolle besteht darin, Vorschläge zur Prüfung zu liefern. Wenn ein Nutzer das Ergebnis beurteilt, muss klar bleiben, dass die Prüfung vom getrennten Zielmodell kommt. Dieser Unterschied entscheidet auch darüber, welche Dateien und Bibliotheken zu einem Aufbau gehören. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was den Entwurf mit dem Ziel verbindet"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt, dass DSpine2 Teile des Zustands des Zielmodells mitnutzt. Sie nennt den Cache der sparsamen Aufmerksamkeit und zusätzliche Informationen aus Gated-DeltaNet-Zuständen. Tencent führt außerdem einen Mechanismus zur Bewertung späterer Entwurfspositionen an. Das beschreibt eine Kopplung für die konkret dokumentierte Paarung. Ein ähnlich großer Entwurf ist deshalb nicht automatisch ein austauschbarer Vorschlagsgenerator für jedes andere Ziel. Die Redaktion hat keine andere Paarung ausprobiert. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was an DFly2 anders ist"
+    },
+    {
+      "t": "p",
+      "x": "Der IW-Bestandsartikel beschreibt DFly2 als getrennte Forschungsarbeit. Dort teilen die Entwurfsschichten die ausgewählten Cache-Positionen mit den gekoppelten Zielschichten. Die dort diskutierten Tests betrafen andere Ziele und andere Versuchsbedingungen. Auch wenn beide Arbeiten Zustände des Zielmodells nutzen, lässt sich aus einem DFly2-Resultat kein Wert für DSpine2 ableiten. Namen, Modelle und Messergebnisse sollten im Quellenverzeichnis sowie in Architekturvergleichen getrennt bleiben. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Missverständnisse die Kennung vermeidet"
+    },
+    {
+      "t": "p",
+      "x": "In der Kennung des Tencent-Repositories kommt Qwen4-35B-A3B vor. Sie ist dennoch nicht die Kennung des Qwen-Zielrepositories. Eine Anwendung, die zur Fehlersuche nur den Familiennamen protokolliert, kann später nicht unterscheiden, ob der Entwurf oder das Ziel neu geladen wurde. Für einen Vergleich bietet es sich an, beide Versionen und die Verbindung zwischen ihnen aufzuschreiben. Nur so lässt sich später nachvollziehen, welche Paarung überhaupt geprüft wurde. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Das Quellprojekt führt auch eigene DSpine-Beispiele mit anderen Qwen-Versionen. Sie dürfen nicht allein wegen desselben Projektnamens dem hier behandelten Checkpoint zugeschlagen werden. Maßgeblich für DSpine2 ist die Modellkarte mit der dort ausdrücklich angegebenen Zielkennung. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was redaktionell offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat die Modellkarte, das Zielmodell und die ältere DFly2-Berichterstattung verglichen. Sie hat weder die Qualität der finalen Antworten noch die Kompatibilität mit anderen Zielmodellen gemessen. Aus dem gemeinsamen Verfahren spekulativer Dekodierung folgt keine Gleichheit aller Implementierungen. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 · Hugging Face",
+      "publisher": "Tencent (DSpine2-Modellkarte)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Qwen/Qwen4-35B-A3B-FP8 · Hugging Face",
+      "publisher": "Qwen (Zielmodellkarte)",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Tencent/DSpine",
+      "publisher": "Tencent (DSpine-Quellprojekt)",
+      "url": "https://github.com/Tencent/DSpine",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "DFly2: Spekulative Dekodierung ohne eigenen Zwischenspeicher | Intelligenz Welt",
+      "publisher": "Intelligenz Welt (DFly2-Einordnung)",
+      "url": "https://intelligenz-welt.de/artikel/tencent-dfly2-spekulative-dekodierung-sparse-modelle/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich nur die DSpine2-Datei als Qwen-Modell starten?",
+      "a": "Die veröffentlichte Anleitung beschreibt sie als Draft neben einem Ziel, nicht als Ersatz."
+    },
+    {
+      "q": "Sind DFly2 und DSpine2 dieselbe Veröffentlichung?",
+      "a": "Nein. Beide gehören zur spekulativen Dekodierung, betreffen aber getrennte Arbeiten."
+    }
+  ],
+  "related": [
+    "tencent-dspine2-start",
+    "dspine2-akzeptanz-durchsatz",
+    "dspine2-langkontext"
+  ],
+  "internal_link_proposals": [
+    "tencent-dfly2-spekulative-dekodierung-sparse-modelle",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+    "youtu-vl2-32b-a4b-base-start"
+  ],
+  "backlink_proposals": [
+    "tencent-dfly2-spekulative-dekodierung-sparse-modelle",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face"
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "slug": "dspine2-sglang",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What Tencent's DSpine2 SGLang setup requires",
+  "dek": "The documented setup pairs DSpine2 with Qwen4-35B-A3B-FP8. The small draft file does not describe the full system's memory needs.",
+  "published": "2026-12-18T08:27:53+01:00",
+  "modified": "2026-12-18T08:27:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "DSpine2",
+    "speculative decoding"
+  ],
+  "key_takeaways": [
+    "SGLang reference route with a pinned plugin and an FP8 CUDA GPU",
+    "The download size is for the draft alone",
+    "Generic vLLM and MLX examples do not verify this checkpoint"
+  ],
+  "hero": {
+    "alt": "Tencent logo above illustrated server racks and a compact model block",
+    "caption": "AI-generated background with the official Tencent company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can I use the general repository examples as compatibility proof?",
+      "a": "No. They do not establish support for this particular checkpoint."
+    },
+    {
+      "q": "Was local operation independently verified?",
+      "a": "No. The review checked the public documentation only."
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 · Hugging Face",
+      "publisher": "Tencent (DSpine2-Modellkarte)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Tencent/DSpine",
+      "publisher": "Tencent (DSpine-Quellprojekt)",
+      "url": "https://github.com/Tencent/DSpine",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Qwen4-35B-A3B-DSpine2-b8",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Qwen/Qwen4-35B-A3B-FP8 · Hugging Face",
+      "publisher": "Qwen (Zielmodellkarte)",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "LICENSE.txt",
+      "publisher": "Tencent (Lizenzdatei)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/resolve/main/LICENSE.txt",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Two checkpoints with different jobs"
+    },
+    {
+      "t": "p",
+      "x": "Tencent's documented setup names both the Qwen target and a separate DSpine2 draft. Hugging Face reports about 1.22 GB for the draft's Safetensors data. That is neither the size of the target nor a measured memory figure for the running server. Hardware planning must account for the target, draft and request state. The smaller file on its own does not tell an operator which GPU can run the pair reliably. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Requirements in the model-specific guide"
+    },
+    {
+      "t": "p",
+      "x": "The DSpine2 card lists Python 3.11 or later and a CUDA GPU with FP8 support. It points to a pinned plugin revision and names SGLang 1.0.0 for that setup. The example uses custom repository code. A team can review the specific revision and dependencies before executing them. Intelligenz Welt did not install anything or verify compatibility on a particular machine. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the general repository does not prove"
+    },
+    {
+      "t": "p",
+      "x": "The wider DSpine project describes other configurations and mentions vLLM and MLX. That does not establish support for this Qwen4-DSpine2 pairing in those environments. The generic README also names a different SGLang version from the checkpoint card. For this release, the model-specific instructions are the better evidence for the documented pairing. Neither source independently confirms operation in the reader's setup. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Make a comparison reproducible"
+    },
+    {
+      "t": "p",
+      "x": "Keep the versions of the target, draft, plugin and serving software with any results. Compare the same workload against the target without speculative decoding. Separate observations made during startup from those made while multiple requests are running. Inference settings and the context limit belong in the record, even if the hardware itself does not change. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "The hardware record should also describe the request state in the tested workload. A cold startup and a server with several ongoing requests can expose different memory limits. Neither can be read directly from the draft download size. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A public file is not a hosted service"
+    },
+    {
+      "t": "p",
+      "x": "The weights carry Apache 2.0. Hugging Face does not list a hosted Inference Provider for this draft. Intelligenz Welt did not test an endpoint, check an invoice or run the model. The published reference setup identifies what is documented; it is not an API quote or a successful deployment report. [1][3][5]"
+    }
+  ]
+}

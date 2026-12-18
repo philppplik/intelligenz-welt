@@ -1,0 +1,115 @@
+{
+  "slug": "dspine2-langkontext",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "DSpine2 bei Langkontext: Was 5,12 belegt",
+  "meta": "Tencent meldet bei 64K bis 128K mehr Ausgabetokens pro Prüfschritt. Was der Langkontextvergleich nicht über Antwortqualität und Laufzeit aussagt.",
+  "dek": "Tencent meldet bei 64K bis 128K mehr Ausgabetokens pro Prüfschritt. Was der Langkontextvergleich nicht über Antwortqualität und Laufzeit aussagt.",
+  "short_answer": "Tencent trainierte DSpine2 laut Modellkarte auf Sequenzen mit 128K Tokens. Über die getesteten Kontextbereiche steigt die gemeldete Zahl der Ausgabetokens pro Prüfschritt. Das belegt keine höhere Antwortqualität und keine kürzere gesamte Bearbeitungszeit. Der letzte 64K-bis-128K-Bereich ist eine Testgruppe, keine Freigabe des Entwurfs für jede Kontextlänge des Zielmodells.",
+  "published": "2026-12-18T08:27:52+01:00",
+  "modified": "2026-12-18T08:27:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "DSpine2",
+    "Spekulatives Decoding"
+  ],
+  "key_takeaways": [
+    "Training auf 128K-Sequenzen laut Modellkarte",
+    "5,12 Ausgabetokens pro Prüfschritt in der Gruppe 64K bis 128K",
+    "Keine Messung der Antwortqualität durch diesen Zähler",
+    "Grenze des dokumentierten Beispiels ist eine eigene Angabe"
+  ],
+  "hero": {
+    "alt": "Tencent-Logo auf einem langen illustrierten Signalpfad mit Dokumenten",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Tencent. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Welche Kontexte Tencent betrachtet"
+    },
+    {
+      "t": "p",
+      "x": "Die DSpine2-Modellkarte beschreibt Training auf Sequenzen mit 128K Tokens. Die Auswertung teilt Eingaben in Bereiche ein. Tencent meldet 3,76 Ausgabetokens pro Prüfschritt bei bis zu 4K und 5,12 im Bereich 64K bis 128K. Dazwischen liegen laut Tabelle 3,88, 4,15 und 4,47. Damit steigt der ausgewiesene Wert in dieser Testreihe mit der Länge. Das ist ein Ergebnis für gruppierte Eingaben unter den angegebenen Bedingungen und kein Messwert für eine bestimmte Anfrage. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Zähler enthalten ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt als Zähldefinition für die dokumentierte SGLang-Metrik auch das Bonus-Token des Zielmodells. Die Langkontextwerte sollten deshalb nicht als Zahl reiner akzeptierter Entwurfsvorschläge wiedergegeben werden. Die beobachtete Änderung zeigt, wie viele Ausgabetokens die Prüfschritte in der Messung lieferten. Sie sagt nichts darüber aus, ob eine Antwort die zutreffende Stelle in einem langen Dokument verwendet hat. Dafür wäre eine eigene Messung mit einem festgelegten Ziel notwendig. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum lange Eingaben trotz mehr Tokens länger brauchen können"
+    },
+    {
+      "t": "p",
+      "x": "Eine lange Eingabe bringt zunächst mehr Material mit, das der Server verarbeiten muss. Danach spielen Größe des zwischengespeicherten Zustands und die Zahl paralleler Anfragen eine Rolle. Ein besserer Durchschnitt für den Entwurf ändert nicht automatisch die Dauer bis zur ersten Ausgabe. Bei einem Vergleich der Langkontextwerte ist getrennt zu erfassen, wie lange die Eingabe vorbereitet wird und wie schnell danach neue Ausgabetokens erscheinen. Das gilt auch dann, wenn beide Tests denselben Entwurf verwenden. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Grenze das Beispiel verwendet"
+    },
+    {
+      "t": "p",
+      "x": "Tencent gibt im SGLang-Beispiel 131.072 als Kontextgrenze an. Das betrifft die gezeigte Kombination und Einstellung. Eine anders angegebene Kontextfähigkeit des Qwen-Zielmodells ist keine Bestätigung, dass derselbe DSpine2-Entwurf über diesen Bereich hinaus geprüft wurde. Ein Betriebsteam sollte dokumentierte Tests von einer möglichen, aber nicht gezeigten Konfiguration trennen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt die Sampling-Einstellungen für ihre Zahlen. Wer ein anderes Sampling oder eine andere Aufgabenverteilung einsetzt, kann die veröffentlichten Gruppenwerte nicht ohne Prüfung als Prognose übernehmen. Auch die Zahl der Schritte kann pro Anfrage verschieden sein. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Redaktion verifiziert hat"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat Modellkarte und Zielverweis gelesen, keine langen Anfragen ausgeführt und keine Qualität oder Laufzeit gemessen. Das Material belegt Unterschiede zwischen den veröffentlichten Kategorien, nicht die Eignung für die eigene Sammlung langer Dokumente. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Qwen4-35B-A3B-DSpine2-b8 · Hugging Face",
+      "publisher": "Tencent (DSpine2-Modellkarte)",
+      "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Qwen/Qwen4-35B-A3B-FP8 · Hugging Face",
+      "publisher": "Qwen (Zielmodellkarte)",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist 5,12 eine Beschleunigung um Faktor 5,12?",
+      "a": "Nein. Das ist ein Mittelwert pro Prüfschritt in einer Kontextgruppe."
+    },
+    {
+      "q": "Belegt die Zielmodellgrenze einen gleich großen Draft-Kontext?",
+      "a": "Nein. Der dokumentierte Draft-Aufbau und sein Testbereich sind separat zu betrachten."
+    }
+  ],
+  "related": [
+    "tencent-dspine2-start",
+    "dspine2-entwurfsmodell-dfly2",
+    "dspine2-akzeptanz-durchsatz"
+  ],
+  "internal_link_proposals": [
+    "tencent-dfly2-spekulative-dekodierung-sparse-modelle",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+    "youtu-vl2-32b-a4b-base-start"
+  ],
+  "backlink_proposals": [
+    "tencent-dfly2-spekulative-dekodierung-sparse-modelle",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face"
+  ]
+}
