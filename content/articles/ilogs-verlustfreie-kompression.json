@@ -1,0 +1,118 @@
+{
+  "slug": "ilogs-verlustfreie-kompression",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Wie ilogs Text mit einem Sprachmodell komprimiert",
+  "meta": "ilogs verwendet Token-Wahrscheinlichkeiten zum Speichern, nicht zum Kürzen des Textes. Was beim Packen und beim exakten Wiederherstellen passiert.",
+  "dek": "ilogs verwendet Token-Wahrscheinlichkeiten zum Speichern, nicht zum Kürzen des Textes. Was beim Packen und beim exakten Wiederherstellen passiert.",
+  "short_answer": "ilogs nutzt ein kleines Sprachmodell für Wahrscheinlichkeiten und arithmetische Kodierung für die kompakte Speicherung. Häufig erwartete Token verbrauchen dabei weniger Bits, werden aber nicht verworfen. Die Wiederherstellung benötigt den passenden Checkpoint und kompatible Kodierung. Die Software soll die Ausgangsbytes rekonstruieren, anstatt den Inhalt zusammenzufassen.",
+  "published": "2026-12-18T14:32:53+01:00",
+  "modified": "2026-12-18T14:32:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "Textkompression"
+  ],
+  "key_takeaways": [
+    "Wahrscheinlichkeiten ändern den Speicherbedarf, nicht den Text",
+    "Kompakter Code und passendes Modell ermöglichen Wiederherstellung",
+    "Beim Entpacken müssen Vorhersagen schrittweise wiederholt werden",
+    "Binärdateien nutzen laut Anleitung einen anderen Pfad"
+  ],
+  "hero": {
+    "alt": "Voyage-AI-Logo zwischen illustriertem Textstrom und kompaktem Datenarchiv",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Voyage AI. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Vorhersagen ändern nicht den Inhalt"
+    },
+    {
+      "t": "p",
+      "x": "Das Sprachmodell in ilogs gibt verschiedenen Fortsetzungen Wahrscheinlichkeiten. Der Kodierer kann häufig erwartete Token sparsamer aufschreiben. Selten erwartete Token brauchen eher mehr Platz, werden aber nicht verworfen. Für einen Satz mit vorhersehbaren Wiederholungen kann der Platzbedarf daher sinken, obwohl alle Zeichen wiederherstellbar bleiben. Was zählt, ist die Vorhersage für den tatsächlich vorhandenen Text, nicht der Text, den ein Modell gern geschrieben hätte. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was arithmetische Kodierung dabei macht"
+    },
+    {
+      "t": "p",
+      "x": "Man kann sich vorstellen, dass mögliche Fortsetzungen unterschiedlich breite Abschnitte eines Zahlenbereichs erhalten. Bei einer gut vorhersagbaren Fortsetzung muss weniger Information gespeichert werden, um ihre Wahl später eindeutig zu erkennen. Die tatsächliche Implementierung zerlegt das Problem in Schritte und rechnet mit festen Zahlenformaten. Der gespeicherte Code und dieselbe Folge an Wahrscheinlichkeiten reichen gemeinsam zum Zurücklesen aus. Keins von beiden wäre allein ausreichend. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum Entpacken länger dauern kann"
+    },
+    {
+      "t": "p",
+      "x": "Beim Packen liegt der Eingabetext bereits vor. Die Software kann daher viele bekannte Positionen gleichzeitig bewerten. Beim Entpacken entsteht der Text erst wieder; die nächste Vorhersage hängt von zuvor wiederhergestellten Token ab. Voyage beschreibt Segmentierung und parallele Verarbeitung, mit denen mehrere Teile gleichzeitig bearbeitet werden können. Die Abhängigkeit zwischen unmittelbar aufeinanderfolgenden Token in einem Segment verschwindet dadurch nicht. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum Modellstand und Zahlenformat wichtig sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten beschreiben feste Ganzzahlarithmetik für die genaue Wiederholung der Berechnung. Laut Anleitung enthält das Archiv Angaben zu Modell und Prüfsummen. Beim Entpacken genügt es nicht, irgendein Sprachmodell für denselben Text zu verwenden. Es muss genau die kompatible Wahrscheinlichkeitstabelle liefern. Die Anleitung nennt dafür einen Selbsttest und Fehlerhinweise, wenn ein erforderlicher Modellstand oder Tokenizer nicht passt. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei ungeeigneten Dateien passiert"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung beschreibt einen eigenen Pfad für binäre und sehr kleine Eingaben. Auch schon komprimierte Dateien dürfen nicht als gleichwertige Testfälle für den Textpfad behandelt werden. Ein praktischer Test sollte prüfen, ob das Ergebnis auf genau den Daten Platz spart, für die das Werkzeug vorgesehen ist. Danach gehört ein vollständiger Vergleich der wiederhergestellten Datei mit der ursprünglichen Datei dazu. Die Redaktion hat dabei keine eigenen Archive erzeugt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die genaue Prüfung unterscheidet dieses Verfahren von einem Leser, der mit KI nur den Inhalt zusammenfasst. Ein inhaltlich ähnliches Ergebnis wäre bei der Archivierung kein ausreichender Ersatz für die Originaldatei."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Schreibt das Modell eine Zusammenfassung?",
+      "a": "Nein. Die Eingabebytes sollen exakt zurückkommen."
+    },
+    {
+      "q": "Kann ein anderes Modell die Daten wiederherstellen?",
+      "a": "Nicht als freier Ersatz. Kodierer und Modellzustand müssen zusammenpassen."
+    }
+  ],
+  "related": [
+    "voyage-ai-ilogs-start",
+    "ilogs-benchmark",
+    "ilogs-checkpoints"
+  ]
+}

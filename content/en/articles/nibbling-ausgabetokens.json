@@ -1,0 +1,102 @@
+{
+  "slug": "nibbling-ausgabetokens",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What Nibbling's 35% fewer output tokens means",
+  "dek": "Baseten's token savings depend on the benchmark set and effort level. Output length alone does not measure latency, quality or price.",
+  "published": "2026-12-18T14:29:36+01:00",
+  "modified": "2026-12-18T14:29:36+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Baseten",
+    "Nibbling",
+    "model weights"
+  ],
+  "key_takeaways": [
+    "35% fewer output tokens at high effort on the reported public tests",
+    "Held-out tasks from training environments use a separate result",
+    "Output length, score, latency and price are different measures"
+  ],
+  "hero": {
+    "alt": "Baseten logo above two illustrated output paths of different lengths",
+    "caption": "AI-generated background with the official Baseten company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is 35% fewer output tokens the same as a 35% speedup?",
+      "a": "No. The count is not a measurement of elapsed time."
+    },
+    {
+      "q": "Is 74.0 from the same benchmark group?",
+      "a": "No. That result is from held-out tasks in the training environments."
+    }
+  ],
+  "sources": [
+    {
+      "title": "baselabs/nibbling · Hugging Face",
+      "publisher": "Base Labs (Modellkarte)",
+      "url": "https://huggingface.co/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Open-source post-training of Inkling 2 Small | Base Labs",
+      "publisher": "Base Labs (Forschungsbericht)",
+      "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Open-source post-training of Inkling 2 Small",
+      "publisher": "Baseten (Startbeitrag)",
+      "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Which comparison yielded 35%"
+    },
+    {
+      "t": "p",
+      "x": "The model card discusses 15 public benchmarks outside the teachers' training environments. At high effort it gives 44.5 versus 45.0 points and 35% fewer output tokens than Inkling 2 Small. At the highest effort it lists 45.3 versus 44.4 and 36% fewer output tokens. These are separate settings. The shorter output accompanies a slightly lower score in one and a slightly higher score in the other. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Held-out tasks from training environments are a separate result"
+    },
+    {
+      "t": "p",
+      "x": "For held-out tasks from ten training environments, Baseten reports 74.0 against 62.0 at high effort, with 40% fewer output tokens. Holding out tasks from familiar environments is not the same as testing public tasks outside the teachers' training. A summary should say which group produced which result and not borrow a higher score gain from one experiment for the other. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why an output count is not a speed or price"
+    },
+    {
+      "t": "p",
+      "x": "Output tokens count generated text under the conditions reported. They do not automatically capture input processing, startup, scheduling or time waiting for results. A 35% cut in output cannot be converted directly into a reduction in total latency or cost. Those would require a documented environment, elapsed-time measurements and an applicable charging rule. A public API rate was not established in the reviewed materials. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How to evaluate shorter answers on a workload"
+    },
+    {
+      "t": "p",
+      "x": "Keep the same set of questions, effort setting and scoring rule for both options. A short answer helps only if it still supplies the information the task requires. Report score, output length and timing separately. Comparing averages can be useful, but it can also hide individual cases where the model does more work or omits necessary information. Inspect those cases rather than assuming the overall change applies everywhere. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Scope of this review"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt read the model card, report and announcement without running the weights. It did not independently reproduce any scores or measure speed. The published comparisons support a description of the evaluation, not a promise about a request whose conditions have never been tested. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The card lists more than one effort setting for each model. A comparison across settings can help a team decide whether it wants to prioritise a score or a shorter output on its own tasks."
+    }
+  ]
+}

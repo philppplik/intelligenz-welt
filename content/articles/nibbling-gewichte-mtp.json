@@ -1,0 +1,122 @@
+{
+  "slug": "nibbling-gewichte-mtp",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Nibbling: Was die 24 Shards und MTP-Datei zeigen",
+  "meta": "Die Dateiliste trennt 24 Haupt-Shards von einem MTP-Shard. Was der Bericht zu Quantisierung sagt und was offen bleibt, bevor man die Gewichte lädt.",
+  "dek": "Die Dateiliste trennt 24 Haupt-Shards von einem MTP-Shard. Was der Bericht zu Quantisierung sagt und was offen bleibt, bevor man die Gewichte lädt.",
+  "short_answer": "Das Nibbling-Repository listet 24 fortlaufend nummerierte Haupt-Shards und eine separate Datei namens mtp.safetensors. Der technische Bericht beschreibt quantisierungsbewusstes Nachtraining, nicht bloß eine nachträgliche Konvertierung. Die öffentlich sichtbaren Dateiangaben erlauben eine Bestandsaufnahme, aber keinen Rückschluss auf einen getesteten Speicherbedarf oder Unterstützung durch jede Modelllaufzeit.",
+  "published": "2026-12-18T14:30:19+01:00",
+  "modified": "2026-12-18T14:30:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Baseten",
+    "Nibbling",
+    "Modellgewichte"
+  ],
+  "key_takeaways": [
+    "24 sichtbare Haupt-Shards und eine separate MTP-Datei",
+    "Quantisierungsbewusstes Training ist mehr als Konvertierung",
+    "Trainingsinfrastruktur ist kein veröffentlichtes Betriebsprofil",
+    "Keine eigene Messung von Laden oder Speicherverbrauch"
+  ],
+  "hero": {
+    "alt": "Baseten-Logo über illustrierten Modellpartitionen und separatem Datenblock",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Baseten. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was im Hub tatsächlich steht"
+    },
+    {
+      "t": "p",
+      "x": "Die Hauptgewichte erscheinen als Folge von 24 Safetensors-Dateien. Daneben steht mtp.safetensors als gesonderte Datei. Aus diesem Namen folgt nicht, dass jede Ausführungsumgebung die Datei versteht oder intern gleich nutzt. Der sichtbare Bestand liefert eine Grundlage für Planung und Archivierung, keine geprüfte Anleitung für jede Hardware. Für geschützte Dateien gilt weiterhin das Gate. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Nachtraining statt bloßer Konvertierung"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht nennt quantisierungsbewusstes Training und beschreibt eine Trennung zwischen höherpräzisen Hauptgewichten beim Lernen und quantisierten Werten in Teilen des Vorwärtslaufs. Damit wurde nicht nur eine vorhandene Datei in ein anderes Format geschrieben. Technische Angaben zu Präzision im Training sagen aber noch nicht, wie jeder Teil des veröffentlichten Checkpoints in einem bestimmten Laufzeitprogramm abgelegt, geladen oder ausgeführt wird. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die 394 GB aus dem Bericht messen"
+    },
+    {
+      "t": "p",
+      "x": "Die im Bericht erwähnten 394 GB beziehen sich auf Gewichte, die bei der dort beschriebenen Infrastruktur ausgeliefert wurden. Diese Angabe steht in der Erklärung zu Aktualisierungen während des Trainings. Sie sollte nicht als Speicheranforderung eines öffentlich getesteten Betriebsprofils gelesen werden. Beim Ausführen können unter anderem Daten für Aufteilung, Laufzeitpuffer und Kontext hinzukommen. Eine Dateigröße allein beantwortet diese Fragen nicht. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Betriebsteam vorher prüfen würde"
+    },
+    {
+      "t": "p",
+      "x": "Zu einem belastbaren Plan gehören eine freigegebene Modellrevision, eine bestätigte Laufzeit und die Dokumentation für deren genaue Version. Es sollte erkennbar sein, welche Dateien zum Basispfad gehören und unter welchen Umständen ein Zusatzpfad unterstützt wird. Eine brauchbare Messung trennt Plattenbedarf, Speicher bei Start und Speicher unter der vorgesehenen Last. Das ist verlässlicher als aus der Zahl der Shards auf die notwendige Hardware zu schließen. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Redaktion nicht getan hat"
+    },
+    {
+      "t": "p",
+      "x": "Die Redaktion hat das öffentliche Inventar, die Metadaten und den technischen Bericht geprüft. Sie hat die Forschungsbedingungen nicht angenommen, keine Gewichte geladen und keine Ausgabe auf eigener Hardware erzeugt. Die Angaben zu Dateistruktur und Trainingsaufbau sind belegt; Laufzeitkompatibilität und praktische Speichergrenzen wurden hier nicht unabhängig gemessen. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Liste ist außerdem nützlich, wenn zwei Personen über denselben Modellstand sprechen wollen. Eine notierte Revision ist eindeutiger als allein der Modellname und hilft, eine spätere Änderung des Inventars zu erkennen."
+    },
+    {
+      "t": "p",
+      "x": "Dabei ist der angezeigte Dateibestand von der Verfügbarkeit einer bestimmten lokalen Kopie zu unterscheiden."
+    }
+  ],
+  "sources": [
+    {
+      "title": "baselabs/nibbling at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/baselabs/nibbling/tree/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "nibbling",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Open-source post-training of Inkling 2 Small | Base Labs",
+      "publisher": "Base Labs (Forschungsbericht)",
+      "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "baselabs/nibbling · Hugging Face",
+      "publisher": "Base Labs (Modellkarte)",
+      "url": "https://huggingface.co/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die 394 GB ein garantierter Laufzeitbedarf?",
+      "a": "Nein. Sie beschreiben ausgelieferte Gewichte in der Trainingsinfrastruktur."
+    },
+    {
+      "q": "Läuft MTP überall automatisch?",
+      "a": "Aus der sichtbaren Datei folgt keine Unterstützung durch eine bestimmte Laufzeit."
+    }
+  ],
+  "related": [
+    "baselabs-nibbling-start",
+    "nibbling-ausgabetokens",
+    "nibbling-nachtraining"
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "ilogs-checkpoints",
+  "lang": "en",
+  "type": "explainer",
+  "title": "ilogs-lm or ilogs-lm-long: Which checkpoint fits?",
+  "dek": "The default and Long checkpoints share a Qwen3 base. Their published results trade smaller archives against longer creation and recovery times.",
+  "published": "2026-12-18T14:32:53+01:00",
+  "modified": "2026-12-18T14:32:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "text compression"
+  ],
+  "key_takeaways": [
+    "13 layers in the default checkpoint and 20 in Long",
+    "A common Qwen3 base and one compression tool",
+    "Long is denser and slower in the published results"
+  ],
+  "hero": {
+    "alt": "Voyage AI logo between illustrated stacks with different layer counts",
+    "caption": "AI-generated background with the official Voyage AI company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can I choose the model when decompressing?",
+      "a": "The archive records the model it requires."
+    },
+    {
+      "q": "Is Long always the better choice?",
+      "a": "No. The published space saving comes with a substantially longer restore time."
+    }
+  ],
+  "sources": [
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Two checkpoints within one compressor"
+    },
+    {
+      "t": "p",
+      "x": "Both cards name Qwen3-0.6B-Base, which originally has 28 layers. Voyage kept 13 layers for ilogs-lm and lists 368 million parameters. It kept 20 layers for ilogs-lm-long and lists 470 million parameters. Both were further trained for compression. The names identify checkpoints inside one tool rather than different services with separate subscriptions. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the extra computation goes"
+    },
+    {
+      "t": "p",
+      "x": "The default card describes attention through bounded windows. Two Long layers attend to the full segment while others use windows. Additional context can help predict recurring patterns further back in the segment. It is not a control for sending a longer chat question. It concerns the input text, the way it is split, and the work required to reproduce each token. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Compare equal segment lengths first"
+    },
+    {
+      "t": "p",
+      "x": "At 16K-token segments, the cards report 12.7 for the default model and 14.6 for Long on the test mix. The estimated times per GB are eight versus 27 minutes to compress and twelve minutes versus 1.7 hours to decompress. The Long card lists a ratio of 15.0 at 32K, with about 32 minutes to compress and 2.4 hours to recover. These are not estimates for an arbitrary local system. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Choose the model when creating an archive"
+    },
+    {
+      "t": "p",
+      "x": "The guide describes choosing the checkpoint at compression time. On recovery, the package looks up the model named in the archive. Do not assume the faster checkpoint can be substituted later for an archive written with Long. What matters is whether the intended recovery environment has a compatible runtime and the required model, not only whether it has a package called ilogs. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Pick based on operating limits"
+    },
+    {
+      "t": "p",
+      "x": "If completion time is more important than the last reduction in size, the default is a closer candidate within this family. If a seldom-read archive makes storage more important, run a separate trial with Long. Even then, set a recovery time limit. Use a sample approved for testing, record size and timings on that sample, and include a restore test before relying on the archive. Intelligenz Welt did not reproduce those comparisons. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "For a useful plan, write down the acceptable restore time separately from the desired archive size."
+    },
+    {
+      "t": "p",
+      "x": "See the German model profiles: [ilogs-lm](/ki-modelle/ilogs-lm/) and [ilogs-lm-long](/ki-modelle/ilogs-lm-long/)."
+    }
+  ]
+}

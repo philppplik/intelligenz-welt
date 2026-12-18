@@ -1,0 +1,102 @@
+{
+  "slug": "nibbling-nachtraining",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How three teachers shaped one Nibbling checkpoint",
+  "dek": "Base Labs describes three specialist teachers, on-policy distillation and further reinforcement learning. The released model is a single checkpoint.",
+  "published": "2026-12-18T14:29:37+01:00",
+  "modified": "2026-12-18T14:29:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Baseten",
+    "Nibbling",
+    "model weights"
+  ],
+  "key_takeaways": [
+    "Three specialist teachers, one released student checkpoint",
+    "On-policy work starts with trajectories from the student",
+    "Output length was an explicit training target"
+  ],
+  "hero": {
+    "alt": "Baseten logo between three illustrated paths that merge into one",
+    "caption": "AI-generated background with the official Baseten company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Do all three teachers run for each request?",
+      "a": "The teachers are part of training. Nibbling is released as one checkpoint."
+    },
+    {
+      "q": "Is this a new base architecture?",
+      "a": "The card describes the architecture and tokenizer as unchanged."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nibbling: Open-source post-training of Inkling 2 Small",
+      "publisher": "Baseten (Startbeitrag)",
+      "url": "https://www.baseten.co/blog/nibbling-open-source-post-training-of-inkling-2-small/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Open-source post-training of Inkling 2 Small | Base Labs",
+      "publisher": "Base Labs (Forschungsbericht)",
+      "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "baselabs/nibbling · Hugging Face",
+      "publisher": "Base Labs (Modellkarte)",
+      "url": "https://huggingface.co/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Three teachers do not mean three models at inference"
+    },
+    {
+      "t": "p",
+      "x": "Baseten describes teachers for software engineering, knowledge work, and scientific and visual reasoning. Each started from the same underlying model. Training targeted its own tasks and penalised long answers. The released Nibbling checkpoint is not a menu of three assistants. The specialisations explain how the weights were trained, not how many models must process each request. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What on-policy means here"
+    },
+    {
+      "t": "p",
+      "x": "Multi-teacher on-policy distillation transfers signals from specialised teachers to one student. On-policy means the student generates the trajectories used for that training signal. This differs from simply asking a student to learn a fixed collection of written teacher responses. Base Labs then describes further reinforcement learning, ending with one set of modified weights derived from Inkling 2 Small. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Shorter answers were an explicit objective"
+    },
+    {
+      "t": "p",
+      "x": "The model card says the teachers were trained with a response length penalty. Baseten reports output token counts alongside scores at several effort settings. Keeping these measures apart matters: a concise answer can retain essential information or leave some of it out. A training choice is not itself evidence of accuracy on the next task. Checking the resulting answers is still necessary. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One comparison in the technical report"
+    },
+    {
+      "t": "p",
+      "x": "On held-out tasks from ten training environments, the high-effort scores were 62.0 for the starting model, 74.7 for the teachers and 74.0 for Nibbling, according to Base Labs. This comparison is specific to that set of tasks. It is not a claim that the student always tracks the teachers. The report separately lists public benchmarks to examine results outside the teachers' training. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the report establishes"
+    },
+    {
+      "t": "p",
+      "x": "The public report documents the selection and audit of training environments, teacher training and steps leading to the final checkpoint. A reader can inspect that sequence. That does not substitute for running an independent training comparison or evaluating a new workload. Intelligenz Welt did not reproduce the training. The card describes unchanged architecture and tokenizer, so the central change is in the weights. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "This sequence makes the report useful for readers comparing recipes. It gives them a way to distinguish the effect of a training choice from a redesign of the underlying model."
+    }
+  ]
+}

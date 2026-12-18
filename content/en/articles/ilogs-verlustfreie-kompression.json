@@ -1,0 +1,108 @@
+{
+  "slug": "ilogs-verlustfreie-kompression",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How ilogs uses a language model to compress text",
+  "dek": "The model predicts which tokens are likely. Arithmetic coding stores that sequence compactly without dropping any of the information in the input.",
+  "published": "2026-12-18T14:32:54+01:00",
+  "modified": "2026-12-18T14:32:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "text compression"
+  ],
+  "key_takeaways": [
+    "Probabilities affect size, not which text survives",
+    "A short code and compatible model work together",
+    "Decoding needs to reproduce each segment's history"
+  ],
+  "hero": {
+    "alt": "Voyage AI logo between an illustrated text stream and a dense data archive",
+    "caption": "AI-generated background with the official Voyage AI company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does it summarise the text to save space?",
+      "a": "No. It aims to recover the exact input bytes."
+    },
+    {
+      "q": "Can another model recover the archive?",
+      "a": "Not as an arbitrary replacement. The probabilities and coding rules must match."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Prediction does not change the input"
+    },
+    {
+      "t": "p",
+      "x": "The language model assigns probabilities to possible continuations. Arithmetic coding can spend fewer bits on expected tokens. Unexpected ones can cost more space but are not discarded. A repetitive stretch of text can therefore take fewer bits while remaining recoverable. The compressor is interested in how easily the actual input can be predicted, not in generating a new version of it. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What arithmetic coding contributes"
+    },
+    {
+      "t": "p",
+      "x": "Imagine giving each possible continuation a different slice of a numerical interval. A wide slice for an expected continuation requires less precise information to identify it later. The actual implementation breaks this into steps and operates with fixed formats. The stored code and the reproduced sequence of probabilities are needed together to recover the original. Neither would provide that recovery on its own. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Decompression has a different timing problem"
+    },
+    {
+      "t": "p",
+      "x": "The compressor knows the whole input and can score many positions at once. To decompress, it needs previously recovered tokens to get the probabilities for the next ones. Voyage splits the input into segments and handles many segments together. That helps use the GPU without removing the dependency between successive predictions within each segment. It helps explain why the provider reports different compress and decompress times. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the exact model matters"
+    },
+    {
+      "t": "p",
+      "x": "The model cards describe integer arithmetic for reproducing calculations exactly. The guide says the archive stores model and checksum information. A different language model that understands the same text is not a free substitute. The reader has to compute the compatible set of probabilities. The guide describes a startup self-test and errors for a mismatch of weights or tokenizer. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What about files outside the intended input"
+    },
+    {
+      "t": "p",
+      "x": "The guide describes a separate path for binary data and very small inputs. Already compressed data is not a like-for-like test of the language model's text path. A useful trial measures space on representative files, then performs a full byte comparison after recovery. Intelligenz Welt read the documentation without creating or independently restoring any archives. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "This exact check distinguishes archiving from making a summary. A restored file that says roughly the same thing but contains different bytes does not satisfy the compression objective."
+    }
+  ]
+}

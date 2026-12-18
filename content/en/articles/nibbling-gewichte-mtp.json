@@ -1,0 +1,108 @@
+{
+  "slug": "nibbling-gewichte-mtp",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What Nibbling's 24 shards and MTP file show",
+  "dek": "The repository lists 24 main weight shards and a separate MTP file. Its training report does not establish memory needs for every runtime.",
+  "published": "2026-12-18T14:29:37+01:00",
+  "modified": "2026-12-18T14:29:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Baseten",
+    "Nibbling",
+    "model weights"
+  ],
+  "key_takeaways": [
+    "24 main shards and a separate MTP file are listed",
+    "Quantization-aware training is not just conversion",
+    "Training infrastructure does not establish deployment memory"
+  ],
+  "hero": {
+    "alt": "Baseten logo above illustrated model partitions and a separate data block",
+    "caption": "AI-generated background with the official Baseten company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is 394 GB a guaranteed runtime requirement?",
+      "a": "No. It describes weights served in the training environment."
+    },
+    {
+      "q": "Does the MTP file work in every runtime?",
+      "a": "The file listing does not establish that it is supported by a particular runtime."
+    }
+  ],
+  "sources": [
+    {
+      "title": "baselabs/nibbling at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/baselabs/nibbling/tree/main",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "nibbling",
+      "publisher": "Hugging Face (Hub-Metadaten)",
+      "url": "https://huggingface.co/api/models/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Nibbling: Open-source post-training of Inkling 2 Small | Base Labs",
+      "publisher": "Base Labs (Forschungsbericht)",
+      "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "baselabs/nibbling · Hugging Face",
+      "publisher": "Base Labs (Modellkarte)",
+      "url": "https://huggingface.co/baselabs/nibbling",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the repository lists"
+    },
+    {
+      "t": "p",
+      "x": "The main weights appear as a sequence of 24 Safetensors files. The repository also lists a separate mtp.safetensors file. The name does not establish that every runtime can load the extra file or uses it in the same way. This inventory can inform a deployment check, but it is not a tested setup procedure for every GPU. Restricted files remain subject to gated access. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Nibbling did more than convert a file"
+    },
+    {
+      "t": "p",
+      "x": "Base Labs describes quantization-aware training. Its technical report separates higher-precision weights used for learning from quantized values in parts of the forward pass. This is a further training step, not merely a conversion of an existing file. Precision during training does not tell a reader what every part of the published weights will consume once loaded by a particular runtime. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What the 394 GB in the report describes"
+    },
+    {
+      "t": "p",
+      "x": "The report's 394 GB figure refers to weights served as part of the training infrastructure. It appears in the discussion of distributing weight updates. Do not read it as a verified memory requirement for an ordinary deployment. The runtime can also need memory for splitting the model, processing context and temporary work. The on-disk inventory cannot account for those choices. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Checks before adopting a runtime"
+    },
+    {
+      "t": "p",
+      "x": "Identify the exact revision and check the documentation for the selected runtime version. The team should understand which files the normal path loads and when an additional component is supported. Measure disk space, memory at startup and memory during the intended workload separately. These checks are more useful than estimating GPU requirements from the number of shards. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What Intelligenz Welt did not test"
+    },
+    {
+      "t": "p",
+      "x": "This review looked at the public inventory, Hub metadata and technical report. It did not accept the research terms, obtain the weights or run the model. The file structure and development approach are documented. Compatibility, memory ceilings and throughput in a particular installation are not findings of this review. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "The listing also makes it easier for two teams to identify the same release. Record a revision rather than relying only on the model name, which can stay constant after an update."
+    }
+  ]
+}

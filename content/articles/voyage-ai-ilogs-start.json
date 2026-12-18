@@ -1,0 +1,140 @@
+{
+  "slug": "voyage-ai-ilogs-start",
+  "lang": "de",
+  "section": "news",
+  "type": "news",
+  "rubric_id": 1,
+  "title": "Voyage AI veröffentlicht ilogs für Text und Logs",
+  "meta": "ilogs komprimiert Text und Logs verlustfrei mit einem Sprachmodell. Zwei Checkpoints tauschen bei Voyage AI Archivgröße gegen mehr Rechenzeit.",
+  "dek": "ilogs komprimiert Text und Logs verlustfrei mit einem Sprachmodell. Zwei Checkpoints tauschen bei Voyage AI Archivgröße gegen mehr Rechenzeit.",
+  "short_answer": "Voyage AI hat ilogs veröffentlicht, einen verlustfreien Kompressor für Logs und Text. Die beiden Checkpoints ilogs-lm und ilogs-lm-long gehören zu demselben Werkzeug. In den veröffentlichten Tests speichert die Long-Variante dichter, braucht aber mehr Zeit für Kompression und Wiederherstellung. Die Zahlen gelten für einen beschriebenen Datenmix und keine eigenen Messungen.",
+  "published": "2026-12-18T14:33:36+01:00",
+  "modified": "2026-12-18T14:33:36+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "Textkompression"
+  ],
+  "key_takeaways": [
+    "Ein Werkzeug, zwei Checkpoints",
+    "Verlustfreie Wiederherstellung der Eingabebytes",
+    "Long spart im Anbietertest Platz, braucht aber länger",
+    "Kein unmittelbarer Ersatz für schnelle gzip-Workflows"
+  ],
+  "hero": {
+    "alt": "Voyage-AI-Logo vor illustrierten Textströmen, die sich zu einem Archiv bündeln",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Voyage AI. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Ein Werkzeug mit zwei Checkpoints"
+    },
+    {
+      "t": "p",
+      "x": "Voyage AI stellte ilogs am 15. Dezember 2026 vor. Es ist ein Werkzeug zur verlustfreien Kompression von Logs und Text und kein Chatmodell für Textanfragen. Die Modellkarten nennen ilogs-lm als Standard und ilogs-lm-long als Variante, die zugunsten kleinerer Archive mehr Rechenzeit benötigt. Das Projekt stellt beide Gewichtsstände neben dem gemeinsamen Paket bereit. Der Quellcode ist mit Apache 2.0 gekennzeichnet. [1][2][3][4][5] Beide Hub-Einträge weisen Apache 2.0 aus und sind laut Metadaten nicht gated. [6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum beim Entpacken nichts fehlen soll"
+    },
+    {
+      "t": "p",
+      "x": "Das Sprachmodell schätzt Wahrscheinlichkeiten für das nächste Token. Ein arithmetischer Kodierer kann gut vorhersagbare Folgen mit weniger Bits speichern. Beim Entpacken müssen Modell und Kodierer zusammen dieselben Token wiederfinden. Der Anbieter beschreibt eine Wiederherstellung der ursprünglichen Bytes, keine KI-Zusammenfassung des Textes oder Entfernung ausgewählter Stellen. Das Archiv nennt das dafür nötige Modell. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Zahlen Voyage für beide nennt"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem veröffentlichten Mix aus Logs von Coding-Agenten und Wikipedia melden die Modellkarten für 16K-Segmente ein Verhältnis von 12,7 für ilogs-lm und 14,6 für ilogs-lm-long. Mit einem H100 und acht CPU-Kernen sind für die Standardvariante etwa acht und zwölf Minuten je GB für Kompression und Wiederherstellung angegeben. Für Long nennt die Karte 27 Minuten und 1,7 Stunden. Das sind für den beschriebenen Datenmix geschätzte Zeiten des Anbieters. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das kein Ersatz ist"
+    },
+    {
+      "t": "p",
+      "x": "Voyage beschreibt ilogs ausdrücklich als deutlich langsamer als gzip. Es gibt keinen belegten pauschalen Geschwindigkeitsvorteil gegenüber Standardkompressoren. Ob das kleinere Archiv den Rechenaufwand wert ist, hängt unter anderem von den Eingangsdaten, dem Speichervolumen und der zulässigen Dauer einer Wiederherstellung ab. Eine Akte, die selten geöffnet wird, stellt andere Bedingungen als ein Log, das für eine laufende Störung sofort verfügbar sein muss. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zum praktischen Vergleich gehört"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung beschreibt einen lokalen Betrieb mit NVIDIA-GPU, Apple Silicon oder CPU unter den dort genannten Bedingungen. Für eine Entscheidung wäre ein eigens freigegebener Datenmix nötig, auf dem das Team Archivgröße und Zeit getrennt messen kann. Es sollte außerdem die Wiederherstellung auf einem zweiten vorgesehenen Rechner prüfen. Die Redaktion hat das Projekt und die Modellkarten gelesen, aber keine eigenen Leistungsdaten erhoben. [1][2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Zur Einordnung gehört auch die Auswahl des Dateityps. Die Anleitung führt für binäre und sehr kleine Eingaben einen anderen Pfad auf. Die Testergebnisse für Text sind deshalb nicht ohne Weiteres auf beliebige Dateien übertragbar."
+    },
+    {
+      "t": "p",
+      "x": "Zu den Modellporträts: [ilogs-lm](/ki-modelle/ilogs-lm/) und [ilogs-lm-long](/ki-modelle/ilogs-lm-long/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "voyage-ai/ilogs",
+      "publisher": "Voyage AI (Quellprojekt)",
+      "url": "https://github.com/voyage-ai/ilogs",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm",
+      "publisher": "Hugging Face (Metadaten ilogs-lm)",
+      "url": "https://huggingface.co/api/models/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm-long",
+      "publisher": "Hugging Face (Metadaten ilogs-lm-long)",
+      "url": "https://huggingface.co/api/models/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist ilogs ein Chatangebot?",
+      "a": "Nein. Das Sprachmodell arbeitet in einem Kompressor für Text und Logs."
+    },
+    {
+      "q": "Sind 12,7 und 14,6 garantierte Verhältnisse?",
+      "a": "Nein. Die Werte stammen aus dem vom Anbieter beschriebenen Datenmix."
+    }
+  ],
+  "related": [
+    "ilogs-benchmark",
+    "ilogs-checkpoints",
+    "ilogs-lokaler-ablauf"
+  ]
+}

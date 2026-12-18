@@ -1,0 +1,114 @@
+{
+  "slug": "ilogs-lokaler-ablauf",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Testing ilogs locally: What to check before archiving",
+  "dek": "The guide covers GPUs, Apple silicon and CPUs. Before relying on an archive, test recovery with the required checkpoint and environment.",
+  "published": "2026-12-18T14:32:55+01:00",
+  "modified": "2026-12-18T14:32:55+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "text compression"
+  ],
+  "key_takeaways": [
+    "Start with approved sample data and a recovery target",
+    "Record the actual runtime and model revision",
+    "Test a byte-for-byte restore in the intended environment"
+  ],
+  "hero": {
+    "alt": "Voyage AI logo above an illustrated local workstation and data archive",
+    "caption": "AI-generated background with the official Voyage AI company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does first use require internet access?",
+      "a": "The default setup downloads weights. The guide describes a prepared bundle for an offline machine."
+    },
+    {
+      "q": "Can I verify an archive by looking at the first few lines?",
+      "a": "No. Verify the full recovery and all bytes."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "voyage-ai/ilogs",
+      "publisher": "Voyage AI (Quellprojekt)",
+      "url": "https://github.com/voyage-ai/ilogs",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Start with an approved sample"
+    },
+    {
+      "t": "p",
+      "x": "Use a small sample that represents the files you intend to keep. Define acceptable storage and recovery times first. Operational logs can contain confidential information or personal data. Compressing them does not change access requirements or retention rules. A synthetic example or a specifically approved test sample can make a better starting point than the entire operational archive. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What the guide calls a supported environment"
+    },
+    {
+      "t": "p",
+      "x": "Voyage lists Linux and macOS with Python 3.11 or newer and a C compiler. It describes NVIDIA GPUs, Apple silicon and CPU paths with different speeds. Support does not mean a CPU laptop will reproduce an H100 result. Free GPU memory and the exact software environment also matter. Keep a record of the runtime the first test actually selected. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Account for downloading the model"
+    },
+    {
+      "t": "p",
+      "x": "The guide describes downloading a pinned model revision on normal first use and checking it by hash. It also describes a prepared model bundle for offline machines. Processing inputs locally does not mean installation or initial setup is always network-free. Before approving a setup, confirm how the dependencies and the selected weights will get into the target environment. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Make recovery its own check"
+    },
+    {
+      "t": "p",
+      "x": "The archive records the model it requires, and the guide mentions hashes for the weights and tokenizer. A trial should include restoring a new archive and restoring it on another machine intended for that purpose. Comparing all bytes is more meaningful than inspecting only the first few lines. Keep originals until the agreed checks are complete and in line with applicable retention rules. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Decide if a faster tool makes more sense"
+    },
+    {
+      "t": "p",
+      "x": "If a log will often be needed in a hurry, fast recovery may matter more than the smallest possible archive. For a rarely read archive, decide whether the space saving justifies the time and maintenance for a compatible decoder. Voyage says ilogs is slower than gzip. Intelligenz Welt did not install the package or process private logs or archives. [1][2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Keep a short record of the working environment and checkpoint. That record is especially useful if the first real restore happens after a machine has been replaced."
+    }
+  ]
+}

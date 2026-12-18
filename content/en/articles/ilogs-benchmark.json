@@ -1,0 +1,108 @@
+{
+  "slug": "ilogs-benchmark",
+  "lang": "en",
+  "type": "explainer",
+  "title": "ilogs benchmarks: What Voyage AI actually measured",
+  "dek": "Voyage AI compares classical and neural compressors on a mix of logs and Wikipedia. Dataset, hardware, archive size and restore time all matter.",
+  "published": "2026-12-18T14:32:54+01:00",
+  "modified": "2026-12-18T14:32:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "text compression"
+  ],
+  "key_takeaways": [
+    "A specified input mix and hardware configuration",
+    "Archive size does not measure recovery time",
+    "No general speed advantage over gzip is established"
+  ],
+  "hero": {
+    "alt": "Voyage AI logo above illustrated benchmark marks without invented measurements",
+    "caption": "AI-generated background with the official Voyage AI company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Are the per-GB times raw benchmark results?",
+      "a": "Voyage describes estimates and calibration for one GB."
+    },
+    {
+      "q": "Will the same times apply on another computer?",
+      "a": "That depends on the input, checkpoint, settings and machine."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Which inputs Voyage used"
+    },
+    {
+      "t": "p",
+      "x": "Voyage used samples from six coding-agent sessions and eight Wikipedia slices. Its published mix gives coding-agent logs three quarters of the weight and Wikipedia one quarter. This is not a random selection of file types. The report describes weaker gains on some other inputs and discusses numerical system logs separately. Results for this mix cannot predict the outcome for a spreadsheet, an existing compressed archive or a much smaller file. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What a ratio of 12.7 actually means"
+    },
+    {
+      "t": "p",
+      "x": "The ratio divides input bytes by archive bytes. A higher number means less storage for the same input. For identical inputs, ratios of 12.7 and 14.6 imply that the second archive would be around 13% smaller than the first. That is arithmetic based on reported ratios, not a new experiment. It says nothing about how long either would take to decompress. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Note the hardware behind the times"
+    },
+    {
+      "t": "p",
+      "x": "Voyage names eight CPU cores with 16 threads, with one H100 for language-model methods. It estimates times per GB using measurements on smaller samples and calibration. Loading the model has its own cost. That cost can matter more for a small, one-off archive than for a large batch. Do not transfer those GPU timings directly to a CPU or Mac. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "The card and guide give different Long estimates"
+    },
+    {
+      "t": "p",
+      "x": "The Long card lists 27 minutes to compress and 1.7 hours to decompress with 16K segments. The summary table in the guide lists about 26 minutes and 1.9 hours. Both are provider estimates. The reviewed descriptions do not reconcile the difference, so neither should be rounded into one exact prediction. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Speed comparisons need their baselines"
+    },
+    {
+      "t": "p",
+      "x": "At an equal ratio of 10, Voyage reports ilogs runs 138 times as fast as the fastest named baseline that reaches that ratio, Yan et al. This is not a gzip comparison. The announcement explicitly says ilogs is still much slower than gzip. A local comparison should name the alternative and level used, then record compression and recovery separately. Intelligenz Welt did not run that comparison. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Store those results with the input description and settings. That makes a different run easier to compare."
+    }
+  ]
+}

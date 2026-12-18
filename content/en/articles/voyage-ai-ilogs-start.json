@@ -1,0 +1,130 @@
+{
+  "slug": "voyage-ai-ilogs-start",
+  "lang": "en",
+  "type": "news",
+  "title": "Voyage AI releases ilogs for text and logs",
+  "dek": "Voyage AI's ilogs uses a language model for lossless compression. Its two checkpoints trade archive size against compression and recovery time.",
+  "published": "2026-12-18T14:33:36+01:00",
+  "modified": "2026-12-18T14:33:36+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "text compression"
+  ],
+  "key_takeaways": [
+    "One compressor with two model checkpoints",
+    "Decoding is intended to restore the exact input bytes",
+    "Long is smaller and slower in the provider's comparison"
+  ],
+  "hero": {
+    "alt": "Voyage AI logo above illustrated text streams converging into an archive",
+    "caption": "AI-generated background with the official Voyage AI company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is ilogs a chat model?",
+      "a": "No. The model runs inside a compressor for logs and text."
+    },
+    {
+      "q": "Are the ratios guaranteed?",
+      "a": "No. They describe results on Voyage's test mix."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "voyage-ai/ilogs",
+      "publisher": "Voyage AI (Quellprojekt)",
+      "url": "https://github.com/voyage-ai/ilogs",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm",
+      "publisher": "Hugging Face (Metadaten ilogs-lm)",
+      "url": "https://huggingface.co/api/models/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs-lm-long",
+      "publisher": "Hugging Face (Metadaten ilogs-lm-long)",
+      "url": "https://huggingface.co/api/models/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "One tool, two checkpoints"
+    },
+    {
+      "t": "p",
+      "x": "Voyage AI announced ilogs on December 15, 2026. It is a lossless compressor for logs and text, not a chat model for direct prompts. The cards identify ilogs-lm as the default and ilogs-lm-long as a version that spends more time making smaller archives. Both checkpoints accompany the same tool. The project repository lists Apache 2.0 for its source code. [1][2][3][4][5] The Hub metadata lists both checkpoints as ungated under Apache 2.0. [6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "Why decoding should restore the original"
+    },
+    {
+      "t": "p",
+      "x": "The language model gives probabilities to possible next tokens. An arithmetic coder can record predictable sequences with fewer bits. The decoder must reproduce the same predictions to recover the same sequence. Voyage describes restoring the input bytes, not generating a summary or dropping material the model considers unnecessary. The archive identifies the model it needs. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What the two cards report"
+    },
+    {
+      "t": "p",
+      "x": "On a mix of coding-agent logs and Wikipedia, the cards report a 12.7 compression ratio with 16K-token segments for ilogs-lm, versus 14.6 for ilogs-lm-long. With one H100 and eight CPU cores, the default figures are eight and twelve minutes to compress and decompress a GB. The Long card reports 27 minutes and 1.7 hours. These are the provider's estimated times for the described data mix. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What it does not replace"
+    },
+    {
+      "t": "p",
+      "x": "Voyage says ilogs is still much slower than gzip. The results do not support a general speed advantage over standard compressors. Whether a smaller archive warrants more work depends on the input, the volume stored and the longest acceptable recovery. A seldom-accessed research archive is different from an operational log needed immediately during an outage. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "How to frame a local comparison"
+    },
+    {
+      "t": "p",
+      "x": "The guide describes local execution with NVIDIA, Apple silicon or CPU under its stated requirements. A team deciding between options should gather an approved sample of the intended input, then measure archive size and time separately. It should also test whether it can restore the files on an intended recovery machine. Intelligenz Welt reviewed the project and cards without producing independent performance results. [1][2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "The guide also treats file types differently. It describes a separate path for binary and very small inputs. That is another reason to keep the published text comparison separate from tests on arbitrary files."
+    },
+    {
+      "t": "p",
+      "x": "See the German model profiles: [ilogs-lm](/ki-modelle/ilogs-lm/) and [ilogs-lm-long](/ki-modelle/ilogs-lm-long/)."
+    }
+  ]
+}

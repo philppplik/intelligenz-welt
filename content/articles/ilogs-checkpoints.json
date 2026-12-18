@@ -1,0 +1,122 @@
+{
+  "slug": "ilogs-checkpoints",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "ilogs-lm oder ilogs-lm-long: Welche Variante passt?",
+  "meta": "Standard und Long stammen aus Qwen3-0.6B-Base, dienen aber verschiedenen Archivzielen. Die Modellkarten zeigen, wie viel Zeit kleinere Archive kosten.",
+  "dek": "Standard und Long stammen aus Qwen3-0.6B-Base, dienen aber verschiedenen Archivzielen. Die Modellkarten zeigen, wie viel Zeit kleinere Archive kosten.",
+  "short_answer": "ilogs-lm und ilogs-lm-long sind zwei aus Qwen3-0.6B-Base abgeleitete Checkpoints für denselben Kompressor. Das Standardmodell hat laut Modellkarte 13 Schichten und 368 Millionen Parameter, Long 20 Schichten und 470 Millionen. Das kleinere Modell ist in Voyage AIs Vergleich schneller, während Long auf dem beschriebenen Datenmix kleinere Archive erzeugt.",
+  "published": "2026-12-18T14:32:53+01:00",
+  "modified": "2026-12-18T14:32:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyage AI",
+    "ilogs",
+    "Textkompression"
+  ],
+  "key_takeaways": [
+    "13 Schichten bei Standard und 20 bei Long",
+    "Beide sind Ableger derselben Qwen3-Basis",
+    "Long komprimiert im beschriebenen Test stärker",
+    "Zum Öffnen braucht das Archiv das passende Modell"
+  ],
+  "hero": {
+    "alt": "Voyage-AI-Logo zwischen zwei unterschiedlich dichten illustrierten Schichtenstapeln",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Voyage AI. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Modelle, keine zwei Produkte"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten führen dieselbe Basis auf, Qwen3-0.6B-Base mit ursprünglich 28 Schichten. Für ilogs-lm behielt Voyage 13 Schichten und nennt 368 Millionen Parameter. Für ilogs-lm-long behielt der Anbieter 20 Schichten und nennt 470 Millionen Parameter. Beide wurden für die Kompression weiter trainiert. Die Namen bezeichnen Modelle innerhalb von ilogs, keine unabhängig zu abonnierenden Dienste. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wohin die zusätzliche Arbeit geht"
+    },
+    {
+      "t": "p",
+      "x": "Beim Standardmodell arbeitet die Aufmerksamkeit laut Karte mit begrenzten Fenstern. Bei Long schauen zwei Schichten auf den vollständigen Kontext des jeweiligen Segments, andere nutzen Fenster. Mehr Kontext kann wiederkehrende Strukturen über längere Abstände vorhersagbarer machen. Er ist hier keine Möglichkeit, dem Kompressor längere Fragen zu stellen. Relevant sind die Texteingabe, die Segmentierung und das Zusammenspiel mit dem Kodierer. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Vergleich bei gleicher Segmentlänge"
+    },
+    {
+      "t": "p",
+      "x": "Bei 16K-Token-Segmenten stehen in den Karten 12,7 für Standard und 14,6 für Long auf dem Testmix. Die Schätzungen pro GB liegen bei acht gegen 27 Minuten für das Packen und zwölf Minuten gegen 1,7 Stunden für das Entpacken. Long bei 32K-Segmenten erreicht laut seiner Karte 15,0 und benötigt rund 32 Minuten beziehungsweise 2,4 Stunden. Das sind keine Zusagen für ein bestimmtes lokales System. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Variante bei der Kompression wählen"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung beschreibt die Modellwahl beim Erstellen des Archivs. Beim Öffnen schaut die Software nach, welches Modell gebraucht wird. Deshalb sollte ein Team nicht davon ausgehen, dass das schnellere Modell später das mit Long geschriebene Archiv auf dieselbe Weise dekodiert. Ausschlaggebend ist die Verfügbarkeit des passenden Modells mitsamt kompatibler Laufzeit, nicht nur die Bezeichnung des Werkzeugs. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Auswahl an Anforderungen festmachen"
+    },
+    {
+      "t": "p",
+      "x": "Wenn Zeiten wichtiger sind als die letzte Einsparung an Speicher, ist Standard der nähere Kandidat innerhalb der Familie. Wenn ein Archiv selten gelesen wird und Speicherplatz besonders wertvoll ist, lohnt ein separater Durchlauf mit Long. Auch dann sollte eine konkrete Obergrenze für die Wiederherstellung gelten. Mit anonymisierten oder ausdrücklich freigegebenen Testdaten lassen sich Größe und Zeit prüfen, bevor ein Team seine Aufbewahrung darauf aufbaut. Die Redaktion hat diese Auswahl nicht nachgetestet. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Eine zusätzliche Trennung hilft bei der Entscheidung: Das Verhältnis beschreibt die Größe, nicht den Zeitaufwand. Auch bei gleichem Datensatz sollte die Frage nach dem tolerierbaren Zeitfenster getrennt von der gewünschten Archivgröße beantwortet werden."
+    },
+    {
+      "t": "p",
+      "x": "Zu den Modellporträts: [ilogs-lm](/ki-modelle/ilogs-lm/) und [ilogs-lm-long](/ki-modelle/ilogs-lm-long/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "imodels/ilogs-lm · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "imodels/ilogs-lm-long · Hugging Face",
+      "publisher": "Voyage AI (ilogs-lm-long-Modellkarte)",
+      "url": "https://huggingface.co/imodels/ilogs-lm-long",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "ilogs: 26x Faster Lossless Compression with LLMs",
+      "publisher": "Voyage AI (Startbeitrag)",
+      "url": "https://blog.voyageai.com/2026/12/15/way-faster-lossless-compression-with-llms/",
+      "accessed": "2026-12-18"
+    },
+    {
+      "title": "Guide · ilogs docs",
+      "publisher": "Voyage AI (Anleitung)",
+      "url": "https://voyage-ai.github.io/ilogs/docs/",
+      "accessed": "2026-12-18"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann man den Checkpoint erst beim Entpacken wählen?",
+      "a": "Nein. Das Archiv zeichnet auf, welches Modell es zum Wiederherstellen benötigt."
+    },
+    {
+      "q": "Ist Long generell besser?",
+      "a": "Nein. Die Modellkarten berichten kleinere Archive bei deutlich längerer Wiederherstellung."
+    }
+  ],
+  "related": [
+    "voyage-ai-ilogs-start",
+    "ilogs-benchmark",
+    "ilogs-lokaler-ablauf"
+  ]
+}
