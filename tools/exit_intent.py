@@ -115,8 +115,6 @@ def attach(html, path):
     """Inject the dialog before </body> on every page except the reports page itself."""
     if path.rstrip('/') in {'/embed-rss-feed/de', '/embed-rss-feed/en'}:
         return html  # Standalone feed widgets must have no dialog or scripts.
-    if path.startswith('/entdecken/'):  # Standalone German house-ad landing pages.
-        return html
     if path.startswith('/en/'):  # English pilot: the dialog is German-only
         return html
     if path.rstrip('/') in {p.rstrip('/') for p in (REPORT_PAGE, *NO_DIALOG)} or MARKER in html or '</body>' not in html:
