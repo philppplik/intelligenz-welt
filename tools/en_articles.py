@@ -23,7 +23,10 @@ CITE = re.compile(r'\[\^?(\d+)(?:\s*(?:,|–|-)\s*\d+)*\]')
 CSS = '''<style>
 .en-stories{margin:24px 0 36px}.en-stories .p-card{padding:18px}.en-stories img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.en-stories time,.en-article .en-byline{color:var(--mut);font-size:.86rem}.en-article{max-width:780px;margin:0 auto;padding:0 0 32px;overflow-wrap:anywhere}.en-article figure{margin:24px 0}.en-article figure img{display:block;width:100%;height:auto;border-radius:12px}.en-article figcaption{color:var(--mut);font-size:.85rem;margin-top:8px}.en-article a,.en-stories .p-link{text-decoration:underline;text-underline-offset:3px}.en-article h2{margin:28px 0 10px}.en-article .tw,.en-article pre{max-width:100%;overflow-x:auto}.en-article details{border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:8px 0}.en-article .cr a{padding-inline:1px}.en-article blockquote{margin-inline:0;padding:8px 16px;border:1px solid var(--line);border-radius:8px}.en-article .callout{padding:12px 16px;background:var(--soft);border:1px solid var(--line);border-radius:8px}.en-article .en-dek{font-size:1.2rem;color:var(--mut)}
 .en-home-archive{margin:26px 0 36px}#en-home-archive{scroll-margin-top:88px}.en-home-archive ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;gap:0 24px}.en-home-archive li{display:flex;flex-direction:column;gap:3px;border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.en-home-archive li a{font-weight:650}.en-home-archive li a:hover{text-decoration:underline}.en-home-archive time,.en-home-count{font-size:.9rem;color:var(--mut)}@media(max-width:650px){.en-home-archive ul{grid-template-columns:minmax(0,1fr)}}
-</style>'''
+.en-home-archive .en-home-more summary{display:list-item;width:fit-content;max-width:100%;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--acd);font-weight:700;padding:8px 12px}
+.en-home-more summary:hover{text-decoration:underline;text-underline-offset:3px}.en-home-more summary:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.en-home-more:not([open]) .en-home-less,.en-home-more[open] .en-home-expand{display:none}
+</style><noscript><style>body:has(.en-home-archive)>header{position:static}</style></noscript>'''
 esc = shared.E
 
 
@@ -121,10 +124,24 @@ def img(a, card=False):
     return '<img src="%s" alt="%s" width="1600" height="900"%s%s>' % (source,esc(a['hero']['alt']),opt,' loading="lazy"' if card else ' fetchpriority="high"')
 
 
+def story_card(a):
+    return ('<article class="p-card">'+img(a,True)+'<h2><a href="'+path(a)+'">'+esc(a['title'])+'</a></h2><p>'
+            +esc(a['dek'])+'</p><time datetime="'+esc(a['published'])+'">'+dateview(a)+'</time></article>')
+
+
 def cards(articles):
     if not articles:
         return '<p>No English articles yet. <a class="p-link" href="/en/feed.xml">Subscribe to the English RSS feed</a> for new articles and selected portraits.</p>'
-    return '<div class="p-grid en-stories">'+''.join('<article class="p-card">'+img(a,True)+'<h2><a href="'+path(a)+'">'+esc(a['title'])+'</a></h2><p>'+esc(a['dek'])+'</p><time datetime="'+esc(a['published'])+'">'+dateview(a)+'</time></article>' for a in articles)+'</div>'
+    return '<div class="p-grid en-stories">'+''.join(map(story_card,articles))+'</div>'
+
+
+def home_featured(articles):
+    main=''.join(map(story_card,articles[:3]))
+    sidebar=''
+    if articles[3:]:
+        sidebar=('<aside class="iw-rail-right" aria-label="Also new"><div class="iw-rail-panel">'
+                 '<p class="iw-rail-label">Also new</p>'+''.join(map(story_card,articles[3:]))+'</div></aside>')
+    return '<div class="p-grid en-stories en-home-featured">'+main+sidebar+'</div>'
 
 
 def home_articles(articles):
@@ -134,12 +151,21 @@ def home_articles(articles):
         return cards(articles)
     more = ''
     if rest:
-        more = ('<section class="en-home-archive" aria-labelledby="en-home-archive"><h3 id="en-home-archive">Earlier articles</h3>'
-                '<ul>'+''.join(f'<li><a href="{path(a)}">{esc(a["title"])}</a>'
-                              f'<time datetime="{esc(a["published"])}">{dateview(a)}</time></li>' for a in rest)+'</ul></section>')
+        def listing(items):
+            return ('<ul>'+''.join(f'<li><a href="{path(a)}">{esc(a["title"])}</a>'
+                                  f'<time datetime="{esc(a["published"])}">{dateview(a)}</time></li>'
+                                  for a in items)+'</ul>')
+
+        visible, hidden = rest[:12], rest[12:]
+        more = ('<section class="en-home-archive" aria-labelledby="en-home-archive">'
+                '<h3 id="en-home-archive">Earlier articles</h3>'+listing(visible))
+        if hidden:
+            more += (f'<details class="en-home-more"><summary><span class="en-home-expand">Show more ({len(hidden)})</span>'
+                     '<span class="en-home-less">Show fewer articles</span></summary>'+listing(hidden)+'</details>')
+        more += '</section>'
     jump = '<a class="p-link" href="#en-home-archive">Jump to earlier articles ↓</a> · ' if rest else ''
     return (f'<p class="en-home-count">{len(articles)} published {"article" if len(articles)==1 else "articles"} · '
-            +jump+'<a class="p-link" href="/en/articles/">Article index →</a></p>'+cards(lead)+more)
+            +jump+'<a class="p-link" href="/en/articles/">Article index →</a></p>'+home_featured(lead)+more)
 
 
 def page(a):
