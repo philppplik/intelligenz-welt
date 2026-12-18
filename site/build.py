@@ -133,7 +133,7 @@ def home_table():
 def home_feed():
     parts=newsli(ai,14).split('<li>')
     return parts[0]+''.join(('<li class="xf">' if k>=7 else '<li>')+x for k,x in enumerate(parts[1:],1))
-home='''<div class="w"><div class="hero"><h1>Was in der KI-Welt gerade wirklich zählt.</h1><p>Aktuelle News zu LLMs, Agenten und Modellen, ein Live-Radar der meistdiskutierten Open-Source-Modelle und Artikel, die einordnen statt aufzuregen.</p><p style="margin-top:12px">%s</p></div>
+home='''<div class="w iw-rail-home"><div class="hero"><h1>Was in der KI-Welt gerade wirklich zählt.</h1><p>Aktuelle News zu LLMs, Agenten und Modellen, ein Live-Radar der meistdiskutierten Open-Source-Modelle und Artikel, die einordnen statt aufzuregen.</p><p style="margin-top:12px">%s</p></div>
 <div class="stats"><div class="stat"><b>%d</b><span>News im Archiv</span></div><div class="stat"><b>%d</b><span>Quellen live</span></div><div class="stat"><b>%d</b><span>Trendende Modelle</span></div></div>
 <div class="grid"><div><h2 class="sec">Modell-Radar: Trending auf Hugging Face <a href="/modelle/">Mehr →</a></h2>%s</div>
 <aside><h2 class="sec" style="margin-top:0">KI-Pulse <a href="/news/">Archiv →</a></h2>%s</aside></div></div>'''%(upd,len(ai),len({i['src'] for i in ai}),len(models),home_table(),home_feed())
