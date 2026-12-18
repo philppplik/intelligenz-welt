@@ -1,0 +1,129 @@
+{
+  "slug": "anthropic-rust-sdk-claude-api-public-beta-cargo",
+  "lang": "en",
+  "type": "news",
+  "title": "Anthropic's Official Rust SDK for the Claude API Is in Public Beta",
+  "dek": "Anthropic launched its official Rust SDK for the Claude API in public beta on 16 December 2026. Install it with cargo add anthropic, but pin the version: 0.2.0 already broke parts of 0.1.0 the same day.",
+  "published": "2026-12-17T14:00:49+01:00",
+  "modified": "2026-12-17T14:00:49+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Anthropic Rust SDK",
+    "Claude API Rust",
+    "cargo add anthropic",
+    "Claude SDK",
+    "Rust AI development",
+    "Anthropic"
+  ],
+  "key_takeaways": [
+    "Anthropic launched the Rust SDK for the Claude API in public beta on 16 December 2026, installed from crates.io with cargo add anthropic. [1][4]",
+    "The async client gives every request and response a Rust type and covers streaming, structured outputs, retries, pagination and OpenTelemetry tracing, Anthropic says. [1][2]",
+    "The anthropic crate changed hands: versions 0.0.9 and below were a community SDK with a different API, so old code does not carry over to Anthropic's 0.1.0 and later. [3][4]",
+    "Pin your version. Until 1.0, minor releases can include breaking changes, and 0.2.0 shipped three of them on launch day, 16 December 2026. [1][3]"
+  ],
+  "hero": {
+    "alt": "Evening developer desk by a window with a laptop and monitor showing blurred code blocks, mechanical keyboard, blank notebook, headphones, a wooden crate and a small metal gear",
+    "caption": "A crate on the desk: Anthropic's official Rust SDK for the Claude API is in public beta on crates.io. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Rust developers no longer need a community wrapper to call Claude. Anthropic launched its official Rust SDK for the Claude API in public beta on 16 December 2026, and the install is the one Rust users would guess: cargo add anthropic from crates.io. Anthropic says the client is async, every request and response has a type, and it covers streaming, structured outputs, retries, pagination and OpenTelemetry tracing. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the Anthropic Rust SDK covers"
+    },
+    {
+      "t": "p",
+      "x": "The documentation describes a full client rather than a thin HTTP wrapper. Streaming returns events as they arrive and can accumulate them into the finished message, tool inputs can be defined as Rust types with the JSON schema derived through schemars, and structured outputs parse Claude's JSON reply straight into your Rust type. Errors come back as a typed CallError you can match on, and a response that does not match its type returns a decode error you can still inspect field by field. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The operational defaults are spelled out. The SDK retries connection errors, timeouts and 408, 409, 429 and 5xx responses up to two times, follows the x-should-retry and retry-after headers when the API sends them, and times requests out after 10 minutes unless you change it. A test-util Cargo feature adds a mock client for unit tests, and an opentelemetry-0_33 feature emits a span per request. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Authentication works with an API key, Workload Identity Federation or an ant CLI profile, Anthropic says. The same SDK also targets Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud in both Anthropic-managed and Google-managed form, and Microsoft Foundry, each switched on through its own Cargo feature, so a team on one cloud does not compile the others. An admin feature adds the Admin API. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The anthropic crate changed owners"
+    },
+    {
+      "t": "p",
+      "x": "The crate name has history, and that is the first migration trap. Versions 0.0.9 and below were a community-built SDK by Abdelhamid Bakhta, who passed the name to Anthropic. From 0.1.0 the crate is Anthropic's own library with a different API, and the community version is archived, though it stays installable if you pin anthropic = \"0.0.9\" explicitly. Code and tutorials written for the old crate will not compile against the new one, so treat the move as a rewrite of your call sites, not a version bump. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Pin the version: 0.2.0 already broke 0.1.0"
+    },
+    {
+      "t": "p",
+      "x": "Public beta here means what it says. Anthropic warns that minor releases before version 1.0 can include breaking changes, and launch day proved it: the changelog shows 0.1.0 and 0.2.0 both dated 16 December 2026, with 0.2.0 listing three breaking changes. Beta telemetry destination fields moved under delivery_health.traces, ErrorDetails lost the variants for error codes that carry no data, and eight deprecated anthropic-beta header values were removed. [1][2][3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Install: cargo add anthropic, plus the Tokio runtime for the default HTTP client. [1][2][3]",
+        "Requirements: Rust 1.94.1 or later and a C compiler for the default TLS library. [2][3]",
+        "License: Apache 2.0, pre-release software; use of the Claude API itself is governed by your agreement with Anthropic. [3][4]",
+        "API version: this SDK version sends anthropic-version 2026-10-21 with every request. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Anthropic publishes no latency or throughput figures for the SDK and gives no date for version 1.0, so the honest summary is a complete, typed, first-party client whose interface can still move under you. For a Rust service that calls Claude today through a community crate or hand-rolled HTTP, the practical path is to pin an exact 0.2.x version, port one non-critical call, and read the changelog before every minor upgrade until 1.0 lands. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I install Anthropic's Rust SDK for the Claude API?",
+      "a": "Run cargo add anthropic to get it from crates.io, and add the Tokio runtime for the default HTTP client. You need Rust 1.94.1 or later and a C compiler for the default TLS library. [1][2][3]"
+    },
+    {
+      "q": "Is the anthropic crate on crates.io official now?",
+      "a": "Yes, from version 0.1.0. Versions 0.0.9 and below were a community SDK by Abdelhamid Bakhta with a different API; he passed the name to Anthropic and the community version is archived. [3][4]"
+    },
+    {
+      "q": "What does the Claude Rust SDK support?",
+      "a": "Typed requests and responses, streaming, tool use with schemas derived from Rust types, structured outputs, retries, pagination, OpenTelemetry tracing, a mock client for tests, and clients for Amazon Bedrock, Claude Platform on AWS, Claude Models on Google Cloud and Microsoft Foundry behind Cargo features. [1][2]"
+    },
+    {
+      "q": "Can minor releases of the Anthropic Rust SDK break my code?",
+      "a": "Yes. Anthropic says minor releases before version 1.0 can include breaking changes, and 0.2.0 shipped three breaking changes on 16 December 2026, the same day as 0.1.0. Pin an exact version and check the changelog before upgrading. [1][3]"
+    },
+    {
+      "q": "How can I authenticate with the Rust SDK?",
+      "a": "With an API key, Workload Identity Federation or an ant CLI profile, according to Anthropic's release notes. The README example reads the ANTHROPIC_API_KEY environment variable. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform release notes",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "Rust SDK",
+      "publisher": "Anthropic",
+      "url": "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/rust",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "anthropics/anthropic-sdk-rust",
+      "publisher": "Anthropic",
+      "url": "https://github.com/anthropics/anthropic-sdk-rust",
+      "accessed": "2026-12-17"
+    },
+    {
+      "title": "anthropic crate",
+      "publisher": "crates.io",
+      "url": "https://crates.io/crates/anthropic",
+      "accessed": "2026-12-17"
+    }
+  ]
+}
