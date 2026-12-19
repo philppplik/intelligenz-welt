@@ -1,0 +1,90 @@
+{
+  "slug": "dynamo-1-8-sidecar-routing-cpu-cache",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Dynamo 1.8: Sidecar und Routing über CPU-Caches",
+  "dek": "Dynamo 1.8.0 bringt Sidecar-Unterstützung für drei Inferenz-Engines aus dem Experimentierstatus. Auch der Router und die Planung der Auslastung ändern sich.",
+  "short_answer": "Dynamo 1.8.0 kann vLLM, SGLang und TensorRT-LLM über einen Sidecar anbinden, ohne die Engine selbst umzubauen. Der Router kann auch Präfixe im CPU-Speicher zum Zuordnen neuer Anfragen heranziehen. Der Planner verwendet aufgezeichnete Last zum Nachjustieren der Skalierung. Die Auswirkungen hängen vom jeweiligen Betrieb ab.",
+  "published": "2026-12-19T10:30:00+01:00",
+  "modified": "2026-12-19T10:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "dynamo",
+    "1",
+    "8",
+    "sidecar"
+  ],
+  "key_takeaways": [
+    "Sidecar verlässt den Experimentierstatus für drei Engines.",
+    "Der Router bezieht auch CPU-Cache ein.",
+    "Die gemeldete Speicherzahl betrifft den Indexzustand.",
+    "Der Planner kann aufgezeichnete Last erneut abspielen."
+  ],
+  "hero": {
+    "alt": "Zwei Reihen aus blauen Kacheln mit Bögen.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "NVIDIA Dynamo 1.8.0 ändert mehrere Teile der verteilten Inferenzplattform. Ein Schwerpunkt ist die Anbindung bestehender Engines. Der Sidecar verlässt für vLLM, SGLang und TensorRT-LLM laut Release Notes den Experimentierstatus. Ein zweiter Schwerpunkt ist die Nutzung bereits verarbeiteter Eingaben. Der Router kann bei der Verteilung einer Anfrage nun auch berücksichtigen, ob ein passendes Präfix noch im CPU-Speicher liegt. Das ist eine Erweiterung der Auswahl, kein Versprechen, dass jede Anfrage dadurch schneller ankommt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Bestehende Engine und Dynamo trennen"
+    },
+    {
+      "t": "p",
+      "x": "Der Sidecar läuft neben der unveränderten Engine und spricht über deren eigene Schnittstelle mit ihr. Betreiber können nach Angaben des Projekts ihre üblichen Startbefehle für die Engine behalten und dennoch das Routing von Dynamo nutzen. Für SGLang beschreibt das Projekt einen Sidecar pro Knoten, der die lokalen Listener als einen Dynamo-Worker registriert. Bei einer Migration ist die Frage daher nicht nur, ob ein Modell einen Text ausgibt. Betreiber müssen auch prüfen, ob alle gewünschten Instanzen erkannt werden und sich ihre bisherigen Metriken weiterhin auslesen lassen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wo das Präfix noch liegt"
+    },
+    {
+      "t": "p",
+      "x": "Bei Anfragen mit einem gemeinsamen Anfang können vorhandene Zwischenergebnisse wertvoll sein. Laut Versionshinweisen kann der Router einen Worker bevorzugen, der ein passendes Präfix nach dem Entfernen aus dem GPU-Speicher noch im CPU-Speicher hält. Daraus folgt nicht, dass CPU-Speicher in diesem Ablauf so schnell ist wie GPU-Speicher. Entscheidend ist, wie sich die Alternative zum erneuten Verarbeiten der Eingabe unter der eigenen Last verhält. Das Projekt meldet daneben eine Verringerung des Arbeitsspeichers im vLLM-Sidecar von 1.361 auf 941 MiB bei 8,4 Millionen Cache-Blöcken. Diese Zahl betrifft eine gesonderte Änderung am Indexzustand [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Gemessene Last statt eines angenommenen Tages"
+    },
+    {
+      "t": "p",
+      "x": "Der Planner kann aufgezeichnete Anfragen abspielen, um die Skalierung auf das Lastprofil einer laufenden Bereitstellung abzustimmen. Für einen Test zählen deshalb auch Lastspitzen und Zeiträume mit wenig Verkehr. Wer nur ein kurzes Fenster mit besonders gleichförmigen Anfragen auswählt, kann nicht voraussetzen, dass dieselben Einstellungen im restlichen Betrieb passen [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Die technischen Angaben und Zahlen kommen aus den Release Notes. Das Stück enthält keinen eigenen Lasttest. Für eine Einführung sollte derselbe Modellmix unter derselben Last verglichen werden, mit getrennten Messungen für Speicher, Durchsatz und Zeit bis zum ersten Token. Diese Kennzahlen beschreiben verschiedene Ziele; ein Gewinn bei einer davon kann mit Kosten an anderer Stelle einhergehen [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dynamo v1.8.0",
+      "publisher": "GitHub / NVIDIA Dynamo",
+      "url": "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss man für den Sidecar die Engine ändern?",
+      "a": "Laut Release Notes läuft der Sidecar neben einer unveränderten Engine."
+    },
+    {
+      "q": "Wofür werden Aufzeichnungen genutzt?",
+      "a": "Der Planner kann damit eine Skalierungsstrategie auf die beobachtete Last abstimmen."
+    }
+  ],
+  "related": [
+    "cloudflare-infire-rust-inferenz-engine-open-source",
+    "llama-cpp-1-2-service-modus-modellverwaltung",
+    "modal-server-deploy-beliebige-oci-container-cli-gpu"
+  ],
+  "seo_desc": "Dynamo 1.8.0 verbindet unveränderte Inferenz-Engines per Sidecar. Das Routing berücksichtigt Präfixe im CPU-Speicher, der Planner wertet Lastdaten aus."
+}
