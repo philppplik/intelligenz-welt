@@ -1,0 +1,90 @@
+{
+  "slug": "arize-phoenix-23-1-rest-projektkosten-webhook-schemas",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Arize Phoenix 23.1: Projektkosten und Webhook-Schemas",
+  "dek": "Version 23.1.0 macht Projektkosten nach Freigabe über bestehende REST-Routen abrufbar. Für angebundene Anwendungen ändern sich auch Ereignisdefinitionen und die Regeln für GraphQL-Abfragen.",
+  "short_answer": "Arize Phoenix 23.1.0 ergänzt Projektkosten auf bestehenden REST-Routen, sofern die Funktion aktiviert ist. Die OpenAPI-Beschreibung definiert Webhook-Ereignisse und bei GraphQL-Verbindungen ist eine begrenzte Seitenabfrage Pflicht. Die Versionshinweise zeigen die Schnittstellenänderungen, nennen aber keine Garantien für Vollständigkeit oder Abgleich mit Rechnungen.",
+  "published": "2026-12-19T10:40:00+01:00",
+  "modified": "2026-12-19T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "arize",
+    "phoenix",
+    "23",
+    "1"
+  ],
+  "key_takeaways": [
+    "Projektkosten erscheinen optional auf bestehenden REST-Routen.",
+    "OpenAPI beschreibt Webhook-Ereignisse.",
+    "GraphQL-Verbindungen brauchen ein Seitenlimit.",
+    "Der Release belegt keinen Abgleich mit Rechnungen."
+  ],
+  "hero": {
+    "alt": "Blaue Knoten führen aus zwei Reihen zu einem Mittelpunkt.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Arize Phoenix 23.1.0 erweitert mehrere Schnittstellen für Anwendungen, die Modellaufrufe auswerten. Projektkosten werden nach Aktivierung über bestehende REST-Routen zugänglich. Webhook-Ereignisse erhalten Schemas in der OpenAPI-Beschreibung. Zugleich müssen GraphQL-Verbindungen künftig eine begrenzte Anzahl erster Elemente angeben. Für Teams, die Phoenix aus eigener Software abfragen, sind das drei getrennte Änderungen: ein neuer Wert in vorhandenen Wegen, eine präzisere Beschreibung von Ereignissen und eine zusätzliche Bedingung für bestimmte Abfragen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Projektkosten sind ein freigegebener Wert"
+    },
+    {
+      "t": "p",
+      "x": "Die Versionshinweise bezeichnen Projektkosten als Opt-in. Ein angebundenes Programm sollte also nicht unterstellen, dass jede Instanz diese Werte ausgibt. Für eine interne Übersicht ist es sinnvoll, das Fehlen eines Kostenwerts anders darzustellen als einen ausgewiesenen Betrag von null. Das eine kann bedeuten, dass die Information nicht bereitsteht; das andere ist eine positive Aussage über den erfassten Betrag. Aus der bloßen Verfügbarkeit über REST folgt auch nicht, dass der Wert eine Rechnung ersetzt. Der Versionshinweis erläutert weder einen Rechnungsabgleich noch die Vollständigkeit für jede Provider-Konfiguration [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ereignisse genauer beschreiben"
+    },
+    {
+      "t": "p",
+      "x": "Die OpenAPI-Beschreibung enthält in dieser Version Schemas für Webhook-Ereignisse. Ein angebundenes Team kann damit prüfen, welche Form der Dienst beschreibt, statt allein aus einem einzelnen Beispiel auf die Struktur zu schließen. Trotzdem sollte es testen, wie das eigene Programm mit fehlenden Feldern oder zusätzlichen Daten umgeht. Ein Schema beschreibt die erwartete Form. Es ist kein Nachweis, dass ein bestimmtes Ereignis beim Empfänger tatsächlich rechtzeitig oder überhaupt angekommen ist [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Verbindungen brauchen eine Obergrenze"
+    },
+    {
+      "t": "p",
+      "x": "Für GraphQL führt Phoenix eine Pflicht zu einer begrenzten ersten Seite bei Verbindungsfeldern ein. Für eine Integration ist deshalb relevant, ob alte Abfragen diese Grenze bereits angeben. Eine Oberfläche, die viele Einträge lädt, kann die nächste Seite bei Bedarf nachfordern. Der Versionseintrag nennt auch eine Begrenzung der geschätzten Zahl paginierter Knoten pro Abfrage. Er liefert aber keinen Vergleich, um wie viel bestehende Anwendungen dadurch schneller oder langsamer werden [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Die Änderungen stammen aus dem offiziellen Release, nicht aus einem eigenen Test. Für die Migration helfen getrennte Testfälle: eine Instanz mit und eine ohne freigegebene Kosten, ein empfangenes Beispielereignis und eine Abfrage über mehrere Seiten. So lässt sich unterscheiden, ob ein Fehler in der Schnittstellenform, in der Datenerfassung oder in der Weiterverarbeitung liegt. Das hilft auch dann, wenn ein Bericht aus mehreren Projekten gespeist wird [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "arize-phoenix: v23.1.0",
+      "publisher": "GitHub / Arize",
+      "url": "https://github.com/Arize-ai/phoenix/releases/tag/arize-phoenix-v23.1.0",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind Projektkosten automatisch verfügbar?",
+      "a": "Laut Release Notes sind sie eine Opt-in-Funktion."
+    },
+    {
+      "q": "Ersetzt der gemeldete Wert eine Rechnung?",
+      "a": "Der Hersteller belegt im Release keinen Rechnungsabgleich."
+    }
+  ],
+  "related": [
+    "dash0-ai-observability-agenten-gespraeche-evals",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg",
+    "agentic-eval-aufbau-pflege-leitfaden"
+  ],
+  "seo_desc": "Arize Phoenix 23.1 ergänzt abrufbare Projektkosten und Webhook-Ereignisse in OpenAPI. Der Release führt auch feste Grenzen für GraphQL-Verbindungen ein."
+}
