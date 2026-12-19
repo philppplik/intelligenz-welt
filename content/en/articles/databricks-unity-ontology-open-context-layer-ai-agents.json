@@ -1,0 +1,135 @@
+{
+  "slug": "databricks-unity-ontology-open-context-layer-ai-agents",
+  "lang": "en",
+  "type": "news",
+  "title": "Databricks Unity Ontology: One Governed Context Layer for Every AI Agent",
+  "dek": "Databricks introduced Unity Ontology on 16 December 2026, an open context layer inside Unity Catalog that gives every MCP-compatible agent the same governed business definitions, with an initial open-source implementation.",
+  "published": "2026-12-19T17:58:12+01:00",
+  "modified": "2026-12-19T17:58:12+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Databricks Unity Ontology",
+    "Unity Catalog",
+    "AI agents",
+    "context layer",
+    "MCP",
+    "open source"
+  ],
+  "key_takeaways": [
+    "Databricks introduced Unity Ontology on 16 December 2026, evolving Genie Ontology into an open, governed context layer inside Unity Catalog that any MCP-compatible agent can use, not only Genie. [1][2]",
+    "The layer combines modeled knowledge such as Domains, Pages and Metric Views with automatically learned Ontology Snippets, and snippets inherit the permissions of the assets they came from, so agents only see context the calling user may see. [1][2]",
+    "An initial open-source implementation is available on the ontology branch of Unity Catalog OSS under Apache 2.0, with the core data model, APIs, bulk ingestion, MCP tools and a lightweight manager UI. The repository calls it a prototype coming in Unity Catalog 1.0 and warns that the APIs are still evolving. [2][3]",
+    "In an enterprise benchmark built with Turing, Databricks says Genie with this ontology answered 91% of business questions correctly versus 45% and 58% for two unnamed frontier agents, using fewer than half the tokens. That is a manufacturer result, not an independent test. [1][2]"
+  ],
+  "hero": {
+    "alt": "Evening data-team workspace with a laptop showing abstract blue connected node shapes, blank index cards and folders linked by a blue thread, a notebook, headphones and window light",
+    "caption": "Unity Ontology is meant to connect scattered business definitions into one governed context layer every agent can use. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Every company deploying several AI agents runs into the same quiet problem: each agent keeps its own idea of what the business means. A term like active customer gets defined in one agent's instructions, a skill file, a memory store and an MCP server, and a correction in one place never reaches the others. Databricks' answer, introduced on 16 December 2026, is Unity Ontology, an open, governed context layer built into Unity Catalog. It evolves the earlier Genie Ontology beyond Genie itself, so agents from any vendor can work from the same business definitions. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Context silos are the new data silos"
+    },
+    {
+      "t": "p",
+      "x": "Databricks frames the launch around a shift in where enterprise AI fails. Models can reason and write code, the company argues, but they guess at how a specific business works. It cites its own AI Index for the scale of the fragmentation: 75% of enterprises already use two or more AI models or agent harnesses, and 50% use three or more, with business context accumulating separately inside each stack. The result, in Databricks' telling, is inconsistent answers, tokens spent relearning what the business already knows, and a governance risk when context leaks. Those percentages are Databricks figures, not independently verified numbers. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Unity Ontology therefore puts the context layer in the same catalog as the data it describes. Modeled business knowledge such as Domains, Pages and Metric Views sits alongside automatically learned Ontology Snippets, captured from queries, dashboards, documents, BI tools and agent interactions. OntoRank, Databricks' ranking layer, evaluates the authority of learned and governed knowledge and gives priority to governed definitions when selecting context for a question. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How agents read, and write back"
+    },
+    {
+      "t": "p",
+      "x": "Any MCP-compatible agent can connect, from general-purpose assistants such as Claude and ChatGPT to agents embedded in business applications or built in-house. The Ontology MCP tools let an agent search the ontology, inspect asset metadata, submit feedback on what it used and draft new Pages. Databricks' worked example is a finance analyst asking about net revenue retention in EMEA: the agent retrieves the approved definition, a snippet pointing at the metric calculation and a snippet on regional filtering, reports which knowledge it used, and captures a new business rule as a draft Page for a finance steward to review and publish. Knowledge accumulates in the ontology instead of inside individual agents. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Govern once: Domains, Pages and Metric Views use the same Unity Catalog constructs, tags and permissions as the underlying data. Learned snippets inherit source permissions, so if a user loses access to a table, dashboard or document, their agents immediately stop seeing context derived from it. [1][2]",
+        "Traceability: every piece of context keeps its provenance, including governed Pages, metric definitions and learned snippets, so domain experts can inspect the sources behind an answer. [2]",
+        "Human control: agents contribute new context as drafts, and a person decides what gets published. Ontology Manager, now generally available, shows the ontology by domain with source traceability, health metrics, a draft review queue and gap recommendations. [1][2]",
+        "Context as code: the Ontology Management API lets teams manage Domains and Pages programmatically, with source control, pull-request review and deployment pipelines. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Open source, with a prototype caveat"
+    },
+    {
+      "t": "p",
+      "x": "The part of the announcement aimed at lock-in concerns is the open-source release. Databricks published an initial implementation of Unity Ontology inside Unity Catalog OSS rather than as a standalone project, arguing that an ontology apart from the catalog recreates the problem of context governed separately from data. The initial release includes the core ontology data model and APIs for Domains, Pages with full CRUD and a streamlined snippet model, a bulk ingestion API for connectors to external SaaS tools, the Ontology MCP tools and a lightweight Ontology Manager UI. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The repository itself is more cautious than the headline. Unity Catalog OSS describes Unity Ontology as a prototype available on the ontology branch and coming in Unity Catalog 1.0, under the Apache 2.0 license. In the open-source build, Pages and Typed Pages model classes, properties and relationships with RDF and OWL import and Turtle and OWL export, while Apache Ossie and OKF are listed as planned. Snippets sync from wikis, glossaries and Markdown folders through Python connectors, and every page link and snippet returned to an agent is filtered to the tables the caller may read. The project also warns that its APIs are currently evolving and should not be assumed stable. [3]"
+    },
+    {
+      "t": "p",
+      "x": "The managed product's standards story needs the same care. Databricks' press release lists import and export support for RDF, OWL, OKF and Apache Ossie, while the launch blog puts Ossie in parentheses as coming soon. Teams planning a migration should treat Ossie as forthcoming until the documentation says otherwise. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The 91 percent claim, and what it does not prove"
+    },
+    {
+      "t": "p",
+      "x": "Databricks supports the launch with one headline number: in an enterprise benchmark built with Turing, Genie powered by this ontology answered 91% of business questions correctly, versus 45% and 58% for two leading frontier agents, while using fewer than half the tokens. The announcement does not name the two comparison agents or describe the question set in the posts themselves, so the figure is best read as a manufacturer reference point for what governed context can do inside Databricks' own stack, not as an independent ranking of agents. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Availability is clearer. Unity Ontology is available across all Databricks workspaces, Ontology Manager is generally available, and existing Genie Ontology content, including snippets, Metric Views, Domains and Pages, carries over unchanged. What remains to be proven in the open is the part Databricks is betting the category on: that business context belongs inside the data catalog, governed once and portable through open standards, rather than inside whichever agent a company happens to use this year. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Databricks Unity Ontology?",
+      "a": "An open, governed context layer for enterprise AI, introduced on 16 December 2026 inside Unity Catalog. It combines modeled knowledge such as Domains, Pages and Metric Views with automatically learned Ontology Snippets, so every agent shares one understanding of the business. [1][2]"
+    },
+    {
+      "q": "Which agents can use Unity Ontology?",
+      "a": "Any MCP-compatible agent, including Claude, ChatGPT, coding and cowork agents, custom-built agents and third-party applications. Agents can retrieve governed context, submit feedback and draft new Pages for human review. [1][2]"
+    },
+    {
+      "q": "Is Unity Ontology open source?",
+      "a": "An initial implementation is available on the ontology branch of Unity Catalog OSS under Apache 2.0, with the core data model, APIs, bulk ingestion, MCP tools and a lightweight manager UI. The repository calls it a prototype coming in Unity Catalog 1.0 and warns that the APIs are still evolving. [2][3]"
+    },
+    {
+      "q": "How does Unity Ontology handle permissions?",
+      "a": "It is governed in Unity Catalog with the same domains, tags and permissions as the data. Learned snippets inherit source permissions, every request is checked against the calling user's access rights, and context derived from a source disappears for agents when the user loses access to that source. [1][2]"
+    },
+    {
+      "q": "How accurate is Genie with Unity Ontology?",
+      "a": "Databricks says Genie answered 91% of business questions correctly in an enterprise benchmark built with Turing, versus 45% and 58% for two unnamed frontier agents, using fewer than half the tokens. That is a manufacturer result, not an independent test. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Databricks Introduces Unity Ontology: Open, Governed Context Every Business Can Own",
+      "publisher": "Databricks",
+      "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-introduces-unity-ontology-open-governed-context-every",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Introducing Unity Ontology: the open, governed context layer for enterprise AI",
+      "publisher": "Databricks Blog",
+      "url": "https://www.databricks.com/blog/introducing-unity-ontology-open-governed-context-layer-enterprise-ai",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Unity Catalog: Open, Multimodal Catalog for Data, AI and Context",
+      "publisher": "Unity Catalog OSS on GitHub",
+      "url": "https://github.com/unitycatalog/unitycatalog",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
