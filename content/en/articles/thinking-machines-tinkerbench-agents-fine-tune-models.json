@@ -1,0 +1,125 @@
+{
+  "slug": "thinking-machines-tinkerbench-agents-fine-tune-models",
+  "lang": "en",
+  "type": "news",
+  "title": "TinkerBench: Can AI Agents Fine-Tune a Model Cheaper Than Themselves?",
+  "dek": "Thinking Machines Lab's TinkerBench gives agents 20 tasks and a $250 budget to fine-tune a small model end to end. The best agents lift performance by about 30% at roughly 1% of frontier inference cost, the lab says.",
+  "published": "2026-12-19T12:00:38+01:00",
+  "modified": "2026-12-19T12:00:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinkerBench",
+    "Thinking Machines Lab",
+    "AI agents",
+    "fine-tuning",
+    "Artificial Analysis",
+    "benchmarks"
+  ],
+  "key_takeaways": [
+    "Thinking Machines Lab has released TinkerBench, a benchmark of 20 tasks, developed with Proximal, that measures how well an agent can fine-tune a model end to end on Tinker. [1]",
+    "On each task the agent gets raw data and a fixed $250 budget in Tinker credits, picks an open-weight base model, builds training data and an eval, fine-tunes, and submits a checkpoint that is scored on a hidden evaluation set. [1][2]",
+    "Thinking Machines says that on average the best agents improve a model's task performance by 30%, and the resulting fine-tuned model completes the task at just 1% of a frontier model's inference cost. [1]",
+    "In Thinking Machines' own table, GPT-6.3 Astra in Codex leads with a Pareto lift of 31.4 out of 100, ahead of Fable 5.2 in Claude Code at 28.7; Artificial Analysis, which hosts the TinkerBench-AA leaderboard, reports 30.5 and 27.2 at launch under its own settings. [1][2]"
+  ],
+  "hero": {
+    "alt": "Evening machine-learning workshop with a laptop showing abstract blue shapes, a small desktop workstation beside a larger server rack, notebooks and window light",
+    "caption": "TinkerBench tests whether an agent can fine-tune a small model that matches frontier quality on one task at a fraction of the running cost. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most agent benchmarks ask whether a model can solve a task itself. TinkerBench asks a different question: can the agent build a smaller model that solves the task, better and far more cheaply? Thinking Machines Lab has released the benchmark, which measures how well an agent can fine-tune a model end to end on Tinker, its fine-tuning platform. Artificial Analysis published its companion leaderboard, TinkerBench-AA, on 18 December 2026. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How a TinkerBench task works"
+    },
+    {
+      "t": "p",
+      "x": "TinkerBench contains 20 tasks developed in collaboration with Proximal, chosen to reflect real uses of Tinker such as classification, knowledge extraction, forecasting and support agents. Every task describes a use case, provides raw data and gives the agent a fixed budget in Tinker credits. The agent picks an open-weight model from a list of available models, converts the raw data into usable training data, builds an eval to measure progress, fine-tunes the model on Tinker and submits a checkpoint. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The final checkpoint is evaluated on a hidden evaluation set measuring performance and cost, and the runs happen without internet access, which Thinking Machines says avoids contamination and keeps conditions fair between agents run at different times. One task asks the agent to train a small vision model that redraws a picture as SVG code, scored on how closely the rendered image matches the picture; another comes from the Inkling 2 Small release, where an agent trained Qwen3.5-4B to predict time series such as weather and Wikipedia page views. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Scoring rewards the cost tradeoff, not raw quality"
+    },
+    {
+      "t": "p",
+      "x": "Each fine-tuned model is scored by its Pareto lift: how much it improves the performance and cost tradeoff of the starting models, normalized against a hypothetical model that is perfectly capable and one thousand times cheaper. Artificial Analysis puts the same scale plainly: 0 means no gain from off-the-shelf models, and 100 means perfect quality at 1000x lower cost than the task limit. Thinking Machines reports the average Pareto lift over 3 independent runs with a $250 Tinker budget. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "That design means a checkpoint can score even when it is worse than the base model, as long as it is much cheaper. Artificial Analysis found that in 40% of their runs, open weights models shipped a checkpoint that scored lower on quality than the untrained base model but was cheaper to run, which was enough to earn a positive score in 88% of these cases. Among the top 5 models, only about 10% of runs were lower quality than the untrained baseline. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the first results show"
+    },
+    {
+      "t": "p",
+      "x": "Thinking Machines says that on average the best agents can fine-tune a model to improve its performance on a task by 30%, and that the resulting model completes the task at just 1% of a frontier model's inference cost. Across the 20 tasks, its fine-tuned models were between 10 and 218 times less expensive on inference and scored similar to the best closed-source models, according to the lab. These are the benchmark author's own results, not an independent Intelligenz Welt test. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Thinking Machines' expanded table puts GPT-6.3 Astra in Codex 0.163.0 first with a Pareto lift of 31.4, a performance gain of +28.2 and a 29x cost reduction, at $242 of Tinker spend and 6.5 hours average completion time. [1]",
+        "Fable 5.2 in Claude Code 2.1.154 follows at 28.7 with a 23x cost reduction, then Opus 5.5 in Claude Code at 26.9 and Gemini 4 Neon in Antigravity at 24.2, in the same table. [1]",
+        "Artificial Analysis reports its own launch numbers under its settings: GPT-6.3 Astra (max) leads TinkerBench-AA with 30.5, then Claude Fable 5.2 (max) with 27.2 and Gemini 4 Neon (xhigh) with 23.4. The two sets of scores come from different runs and should not be mixed. [2]",
+        "At the bottom of Thinking Machines' table, Sonnet 5, DeepSeek V4.1 Flash 1214 and Inkling 2 Small sit near a Pareto lift of 11, so the spread between the best and weakest trainer setups is roughly threefold. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Two behavior findings stand out. Thinking Machines says higher-scoring agents tend to spend more time evaluating and working on data, rather than only training. Artificial Analysis adds that the top models from OpenAI, Anthropic and Google start from the same base model, Inkling 2 Mini, in 70% of runs, while open weights models make more varied choices, and that budget use ranged from Grok 4.7 using 23% of its budget per task to Gemini 4 Neon using 92% on average. Spending more did not necessarily help: GPT-6.3 Astra spent around $63 less on Tinker per task than Gemini 4 Neon and still achieved a 7 point higher Pareto Lift Score, according to Artificial Analysis. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What is public, and what to watch"
+    },
+    {
+      "t": "p",
+      "x": "Thinking Machines is releasing 10 of the 20 tasks publicly on GitHub, Harbor Hub and Hugging Face, and has shared the full set with Artificial Analysis as the trusted eval partner that maintains the TinkerBench-AA leaderboard, including 10 held-out private tasks. A budget experiment on four tasks, from $10 up to $1,000, found performance improves as models spend more in training, so the $250 cap is part of what the headline scores measure. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Read carefully, TinkerBench is not a claim that small models replace frontier models. It measures one narrow, practical skill: given raw data, a budget and a fine-tuning platform, how good a specialist can an agent manufacture, and at what running cost? The lab's stated bet is a pluralist future of many custom expert models matching frontier models on their task at a fraction of the cost. Whether that holds outside these 20 tasks is exactly what the public half of the benchmark now lets others check. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is TinkerBench?",
+      "a": "TinkerBench is a benchmark from Thinking Machines Lab with 20 tasks, developed with Proximal, that measures how well an AI agent can fine-tune a model end to end on Tinker, from picking a base model and preparing data to submitting a checkpoint. [1]"
+    },
+    {
+      "q": "How is TinkerBench scored?",
+      "a": "By Pareto lift, from 0 to 100: how far the fine-tuned model pushes out the quality and cost frontier of the untrained starting models. A score of 100 would mean perfect quality at 1000x lower cost than the task limit. [1][2]"
+    },
+    {
+      "q": "Who leads TinkerBench at launch?",
+      "a": "GPT-6.3 Astra leads in both published tables: 31.4 in Thinking Machines' own expanded results and 30.5 on Artificial Analysis' TinkerBench-AA leaderboard, ahead of Fable 5.2 in each case. The scores come from different runs and settings. [1][2]"
+    },
+    {
+      "q": "How much budget does each agent get?",
+      "a": "A fixed $250 in Tinker credits per run, averaged over 3 independent runs in Thinking Machines' reporting. The lab also tested budgets from $10 to $1,000 on four tasks and found performance improves with more training spend. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TinkerBench: Measuring Agent Performance on Fine-Tuning Tasks",
+      "publisher": "Thinking Machines Lab",
+      "url": "https://thinkingmachines.ai/news/tinkerbench/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks",
+      "publisher": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/tinkerbench-aa",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
