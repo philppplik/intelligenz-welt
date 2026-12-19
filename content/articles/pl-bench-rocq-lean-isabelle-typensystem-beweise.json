@@ -1,0 +1,106 @@
+{
+  "slug": "pl-bench-rocq-lean-isabelle-typensystem-beweise",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "PL-Bench: Wie KI-Agenten formale Typbeweise lösen",
+  "dek": "Fünf Agenten bearbeiten formal formulierte Aufgaben aus der Forschung zu Programmiersprachen. Ein zweiter Vergleich hält den Agenten fest und wechselt zwischen Rocq, Lean 4 und Isabelle/HOL.",
+  "short_answer": "PL-Bench ist ein Test für formale Beweise über Typensysteme. Vier von fünf Agenten lösten laut Preprint mindestens 90 von 100 Rocq-Aufgaben innerhalb von fünf Stunden pro Aufgabe. Die Definitionen und Aussagen waren vorgegeben. Die Ergebnisse zeigen daher nicht, ob die Agenten allein die richtigen Aussagen formulieren können.",
+  "published": "2026-12-19T07:30:00+01:00",
+  "modified": "2026-12-19T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "pl",
+    "bench",
+    "rocq",
+    "lean"
+  ],
+  "key_takeaways": [
+    "100 Aufgaben bündeln 145 Sätze.",
+    "Vier Agenten lösten mindestens 90 Rocq-Aufgaben.",
+    "Der Assistentenvergleich verwendet ein festes Modell und eine feste Agentenumgebung.",
+    "Die Methode misst Beweise zu vorgegebenen Aussagen."
+  ],
+  "hero": {
+    "alt": "Eine Reihe blauer Rauten mit kurzen Linien.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Bei einem formalen Beweis ist nicht nur wichtig, welche Aussage geprüft wird, sondern wer sie formuliert. PL-Bench gibt den getesteten KI-Agenten diese Arbeit nicht mit auf. Der Preprint von Zihao Zhang und Kollegen untersucht, ob sie bereits formulierte Aussagen über Typensysteme mit einem Beweisassistenten nachweisen können. Die 100 Aufgaben bündeln 145 Sätze aus den Rocq-Artefakten von Forschungsarbeiten über Programmiersprachen. Die Ergebnisse berichten die Autoren für konkrete Kombinationen aus Modell, Agentenumgebung und Beweisassistent [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Arbeit der Agent übernehmen soll"
+    },
+    {
+      "t": "p",
+      "x": "Die Aufgaben enthalten die Definitionen und den Satz aus der jeweiligen Forschungsarbeit. Ein Agent soll den dazu passenden formalen Beweis schreiben. Die Themen reichen von Typsicherheit bis zur Korrektheit von Algorithmen, die Beweisassistenten zum Prüfen von Typen brauchen. Bei Typsicherheit geht es etwa darum, dass ein nach den Regeln korrekt typisiertes Programm nicht in einem unerwarteten Zustand stecken bleibt. Ein mechanisierter Beweis macht den Schluss innerhalb des vorgegebenen formalen Systems überprüfbar. Der Test fragt nicht, ob der Agent selbst herausfindet, welche Eigenschaft für eine neue Sprache überhaupt wichtig wäre [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Trennung ähnelt dem Unterschied zwischen einer Prüfungsaufgabe mit vorgegebenem Satz und einem Forschungsauftrag. Wer den Satz kennt, hat bereits eine Zielbeschreibung, an der sich jeder Versuch prüfen lässt. Wer erst eine sinnvolle Eigenschaft finden, Definitionen entwerfen oder eine Behauptung eingrenzen muss, trägt einen anderen Teil der Arbeit. Hohe Werte im Test lassen sich deshalb nicht ohne Weiteres auf den gesamten Forschungsprozess übertragen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "99 Aufgaben sind kein Einmalversuch"
+    },
+    {
+      "t": "p",
+      "x": "Bei fünf Stunden pro Rocq-Aufgabe lösten vier der fünf geprüften Agenten mindestens 90 Aufgaben. GPT-6.2 Astra in Codex erreichte 99, DeepSeek Flash in Claude Code 56. Das Paper unterscheidet die Treffer beim ersten Agentenaufruf von den Treffern innerhalb des gesamten Budgets. Diese Unterscheidung ist für die Praxis wichtig: Schon ein Agentenaufruf kann mehrere Prüfschritte enthalten. Für die Fünf-Stunden-Wertung durfte das Team dieselbe Sitzung innerhalb des Budgets fortsetzen. Das Ergebnis nach fünf Stunden beantwortet damit nicht die Frage, wie oft ein einziger Agentenaufruf genügt. Auch messen die Autoren kein einheitliches Modell in einer einheitlichen Umgebung über alle fünf Kombinationen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Agent, drei Beweisassistenten"
+    },
+    {
+      "t": "p",
+      "x": "Für einen getrennten Versuch übersetzte das Team die Aufgaben nach Lean 4 und Isabelle/HOL und verwendete für alle drei Fassungen GPT-6.2 Sol mit Codex. In diesem Vergleich wurden 97 Aufgaben in Rocq, 96 in Lean und 88 in Isabelle/HOL gelöst. Das zeigt einen Unterschied innerhalb dieses Aufbaus, aber keine allgemeine Rangfolge der Beweisassistenten. Die Ausgangsaufgaben stammen aus Rocq-Artefakten, und eine Übersetzung verändert die Umgebung und den verfügbaren Werkzeugkasten. Die Autoren diskutieren auch Unterschiede in den Trainingsdaten als Erklärung, konnten sie aber nicht als Ursache belegen [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Selbst die Darstellung von Variablen macht einen Unterschied"
+    },
+    {
+      "t": "p",
+      "x": "In einem Teilversuch variierten die Autoren bei 20 Rocq-Aufgaben, wie gebundene Variablen dargestellt werden. Innerhalb einer Stunde löste der Agent jeweils 15 Aufgaben mit Locally Nameless oder De-Bruijn-Indizes, gegenüber zehn mit benannten Variablen und sieben mit nominaler Darstellung. Nach fünf Stunden rückten die Ergebnisse zusammen. Für die Planung eines Projekts ist das ein Grund, nicht nur die Sprache des Assistenten zu betrachten. Auch die Darstellung eines mathematisch ähnlichen Problems kann beeinflussen, wie schnell ein Agent einen akzeptierten Beweis findet [1]."
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren vergleichen auch die Länge des Beweiscodes. Bei den vier erfolgreichsten Agenten waren mehr als vier Fünftel ihrer gelösten Aufgaben mit weniger Zeilen als in den Originalbeweisen ausgeführt. Weniger Zeilen bedeuten aber nicht automatisch, dass ein Beweis leichter zu lesen ist. Für die weitere Arbeit kann es wichtiger sein, ob die Zwischenschritte nachvollziehbar und die verwendeten Hilfssätze an anderer Stelle brauchbar sind [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Die Versuche stammen aus einem Preprint. Die Rocq-Originale waren Teil veröffentlichter Forschungsartefakte; das Team untersucht das Risiko von Trainingsüberlappung unter anderem an sechs jüngeren Aufgaben. Das schließt eine Überlappung für den ganzen Datensatz nicht aus. Zudem kann ein erneuter Lauf anders ausfallen. Stärker als eine pauschale Bestenliste ist hier der Vergleich der Bedingungen: Welcher Satz ist vorgegeben, welche Umgebung prüft ihn und wie lange darf der Agent an der Lösung arbeiten [1]?",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PL-Bench: Can LLM Agents Construct Mechanized Proofs of Type System Metatheory?",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.24169",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 145 Sätze gleich 145 Aufgaben?",
+      "a": "Nein. Die 145 Sätze sind in 100 Aufgaben gebündelt."
+    },
+    {
+      "q": "Wurde das Ergebnis für jeden Assistenten mit allen Modellen ermittelt?",
+      "a": "Nein. Den direkten Vergleich der drei Beweisassistenten führte das Team mit GPT-6.2 Sol in Codex durch."
+    }
+  ],
+  "related": [
+    "matharena-arxivmath-brokenarxiv-arxivlean-forschungsbenchmarks",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen",
+    "leanntbench-zahlentheorie-benchmark-474-aufgaben-lean-4"
+  ],
+  "seo_desc": "PL-Bench vergleicht KI-Agenten an 100 formalen Aufgaben. Das Paper zeigt, warum Aufgabenstellung, Beweisassistent und Zeitbudget für die Quote zählen."
+}
