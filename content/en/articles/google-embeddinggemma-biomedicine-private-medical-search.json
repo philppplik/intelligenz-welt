@@ -1,0 +1,131 @@
+{
+  "slug": "google-embeddinggemma-biomedicine-private-medical-search",
+  "lang": "en",
+  "type": "news",
+  "title": "EmbeddingGemma for Biomedicine: Private Medical Search on Local Hardware",
+  "dek": "Google released EmbeddingGemma for Biomedicine on 17 December 2026, an open embedding model that maps medical images, clinical text and single-cell data into one 768-dimensional space for private, offline search.",
+  "published": "2026-12-19T14:00:13+01:00",
+  "modified": "2026-12-19T14:00:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EmbeddingGemma for Biomedicine",
+    "Google DeepMind",
+    "health AI",
+    "embeddings",
+    "medical search",
+    "open weights"
+  ],
+  "key_takeaways": [
+    "Google released EmbeddingGemma for Biomedicine on 17 December 2026 as an open, lightweight multimodal embedding model for health AI developers, mapping medical images, clinical text and single-cell gene expression profiles into a shared embedding space. [1]",
+    "The model is modular: 270 million parameters for text only or 440 million for text and images, both projecting into the same 768-dimensional space and packaged in a 740-million-parameter unified checkpoint. [1][2]",
+    "Google says it needs roughly 550 MB of model weight memory for text only and 880 MB for text and images, with compressed on-device versions starting under 200 MB, so search can run inside a hospital network or on a smartphone. [1]",
+    "In Google's own model card, the model outperforms baselines on 32 of 33 primary biomedical benchmarks, including 26 of 27 imaging and clinical text tasks against MedSigLIP. These are manufacturer results, not an independent test. [1][3]"
+  ],
+  "hero": {
+    "alt": "Evening hospital research workstation with a laptop and monitor showing abstract blue chest X-ray and cellular shapes, a microscope, blank folders and window light",
+    "caption": "EmbeddingGemma for Biomedicine is built for private search across medical images, clinical text and single-cell data on local hardware. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Medical search has a privacy problem. The data that would make it useful, chest X-rays, mammograms, pathology slides, clinical notes and single-cell profiles, is exactly the data that often has to stay inside a hospital firewall. Google's answer, released on 17 December 2026, is EmbeddingGemma for Biomedicine, an open embedding model that turns those different kinds of data into vectors in one shared space, small enough to run locally. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "One embedding space for images, text and single cells"
+    },
+    {
+      "t": "p",
+      "x": "An embedding model does not answer questions. It converts inputs into numerical vectors so that similar things sit close together, which is what makes semantic search, classification, clustering and retrieval-augmented generation possible. EmbeddingGemma for Biomedicine brings the compact, on-device multimodal architecture of EmbeddingGemma 2 to biomedicine, mapping medical images, clinical text and single-cell gene expression profiles into a shared embedding space. Paired with open models like MedGemma 2, Google says, it enables on-premises retrieval workflows that ground downstream reasoning in local data without sensitive records leaving an organization's environment. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The developer documentation lists what goes into that space: 2D and multi-view medical images from radiology, mammography, dermatology, ophthalmology and histopathology, clinical text such as electronic health records, notes, guidelines and biomedical literature, and serialized single-cell profiles, all encoded into one shared 768-dimensional vector space. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Small enough for a workstation, or a phone"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Modular by design: load only the encoders a workload needs, 270 million parameters for text only or 440 million for text and images, packaged in a 740-million-parameter unified checkpoint that retains EmbeddingGemma 2's 300-million-parameter audio encoder for tooling compatibility. That audio encoder is unadapted for biomedical audio. [1][2]",
+        "An 8,192-token context window is, according to Google, large enough to embed a complete radiology report, a multi-resource FHIR patient summary, a full clinical guideline section or a four-view screening mammogram in a single pass. [1]",
+        "Memory stays modest: roughly 550 MB of model weight memory for text only and 880 MB for text and images, with compressed on-device versions starting under 200 MB via LiteRT-LM. [1]",
+        "Embeddings can be truncated from 768 down to 512 or 256 dimensions using Matryoshka Representation Learning, cutting vector index storage by up to 3x with, Google says, minimal quality loss. The model card puts the average biomedical drop at 256 dimensions at about 0.7 points. [1][3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The model is available on Hugging Face, the Gemini platform and Kaggle under the Health AI Developer Foundations Terms of Use, with on-device models via LiteRT Community on Hugging Face. Google lists support across Hugging Face Transformers, Sentence Transformers, LiteRT-LM, vLLM, SGLang, MLX, llama.cpp and Ollama. Note the terms: this is an open model under Google's health AI terms, not a standard open-source license, so the conditions matter before commercial use. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What Google's benchmarks claim"
+    },
+    {
+      "t": "p",
+      "x": "Across radiology, dermatology, ophthalmology, histopathology, clinical notes and transcriptomics, Google says EmbeddingGemma for Biomedicine outperforms baselines on 32 of 33 primary biomedical benchmarks in its model card, surpassing MedSigLIP, at nearly twice its active image-and-text size, on 26 of 27 imaging and clinical text tasks, and leading across all six single-cell linear-probe benchmarks over specialized single-cell models like scFoundation and Geneformer. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Two further results show how the pieces combine. Encoding all four views of a bilateral screening mammogram together raises zero-shot BI-RADS classification AUROC on VinDr-Mammo by 11.4 points over a single view, 75.29 versus 63.91, in Google's reporting. And across all 10 clinical and multimodal RAG benchmarks in the model card, retrieving with the new model improved MedGemma 2 26B A4B over no retrieval; on a synthetic longitudinal health-record question-answering benchmark, MedGemma 2 reached 95.0% accuracy using only the top five retrieved records, approaching the 97.4% upper bound from providing all relevant records directly. All of these are the manufacturer's own evaluations, on benchmarks Google chose, and the health-record test is explicitly synthetic. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits Google states itself"
+    },
+    {
+      "t": "p",
+      "x": "The model card is unusually direct about what this is not. EmbeddingGemma for Biomedicine does not provide any medical functionality and is not a finished product; its outputs out of the box are not intended to directly inform clinical diagnosis, patient management decisions or treatment recommendations, and any application built on it for a medical purpose must be independently validated and is subject to its own regulatory requirements. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Google also names the practical gaps. Imaging appearance, disease prevalence, documentation and hardware vary across institutions, so classifiers and indexes should be validated across local demographics, including skin tone, age, sex, severity and device. Public benchmarks may overestimate clinical generalization. And version 1 leaves out native 3D volumetric CT and MRI without 2D slicing, gigapixel whole-slide aggregation without patching, continuous waveforms such as raw ECG, and biomedical audio or video. The developer page sums it up plainly: the model is not clinical-grade and requires further adaptation and validation before production use. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That framing is the real story. EmbeddingGemma for Biomedicine is infrastructure, not a diagnosis tool: a small, open retrieval layer that lets a hospital or a research group search its own images, notes and cell data without sending them to an external server. Google points to Crane AI Labs in Uganda building offline, on-device retrieval so frontline health workers can search national clinical guidelines, referral notes and clinical imagery without an internet connection. Whether the benchmark lead holds on private institutional data is the test each adopter still has to run. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is EmbeddingGemma for Biomedicine?",
+      "a": "An open, lightweight multimodal embedding model from Google, released on 17 December 2026, that maps medical images, clinical text and single-cell gene expression profiles into one shared 768-dimensional embedding space for private, local search, classification, clustering and retrieval. [1][2]"
+    },
+    {
+      "q": "How big is EmbeddingGemma for Biomedicine?",
+      "a": "270 million parameters for text only or 440 million for text and images, inside a 740-million-parameter unified checkpoint. Google lists roughly 550 MB of model weight memory for text only and 880 MB for text and images, with compressed on-device versions starting under 200 MB. [1]"
+    },
+    {
+      "q": "Where can developers get it, and under what terms?",
+      "a": "On Hugging Face, the Gemini platform and Kaggle under the Health AI Developer Foundations Terms of Use, with on-device models via LiteRT Community. It is not released under a standard open-source license. [1]"
+    },
+    {
+      "q": "Can it be used for diagnosis?",
+      "a": "No. Google's model card says the model does not provide medical functionality, its outputs are not intended to directly inform diagnosis or treatment, and any medical application built on it must be independently validated and meet its own regulatory requirements. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing EmbeddingGemma for Biomedicine",
+      "publisher": "Google",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "EmbeddingGemma for Biomedicine | Health AI Developer Foundations",
+      "publisher": "Google for Developers",
+      "url": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "google/embeddinggemma-biomed",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/google/embeddinggemma-biomed",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
