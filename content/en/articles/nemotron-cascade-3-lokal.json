@@ -1,0 +1,108 @@
+{
+  "slug": "nemotron-cascade-3-lokal",
+  "lang": "en",
+  "type": "explainer",
+  "title": "A local Cascade-3 endpoint is not a hosted API",
+  "dek": "NVIDIA documents a self-hosted OpenAI-compatible endpoint. Check what it means for the runtime, costs and the workloads actually tested.",
+  "published": "2026-12-19T04:35:56+01:00",
+  "modified": "2026-12-19T04:35:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "The documented endpoint is self-hosted",
+    "Interface compatibility does not identify the operator",
+    "A configured context limit is not a runtime measurement"
+  ],
+  "hero": {
+    "alt": "NVIDIA logo above an illustrated local workstation and model block",
+    "caption": "AI-generated background with the official NVIDIA company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does a compatible client have to contact OpenAI?",
+      "a": "No. Where the request goes depends on the client configuration."
+    },
+    {
+      "q": "Does NVIDIA publish a verified hosted rate for this model?",
+      "a": "The reviewed release material documents local serving, not a verified hosted rate."
+    }
+  ],
+  "sources": [
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+      "publisher": "NVIDIA (Modellkarte und Benchmarks)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs Cascade-3 - NVIDIA Nemotron",
+      "publisher": "NVIDIA Research (Veröffentlichung)",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "publisher": "Hugging Face (Metadaten)",
+      "url": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "A compatible interface does not establish hosting"
+    },
+    {
+      "t": "p",
+      "x": "The model card describes running a deployment of your own. An OpenAI-compatible endpoint uses a familiar request format regardless of who operates it. It does not automatically send requests to OpenAI or identify a managed NVIDIA service. Before using a client, confirm its destination and separate the intended local test from any external provider already configured. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Read the context value as a configuration limit"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA lists 1,048,576 context tokens in the model configuration. That does not guarantee a response time or that the limit can be used on every machine. The 63.2 GB repository figure likewise does not say how much memory a specific request will take. A short successful reply does not establish support for the full configured context under the intended workload. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Define a safe first trial"
+    },
+    {
+      "t": "p",
+      "x": "The card includes a vLLM example. It documents one way to run the weights rather than proving compatibility with all hardware and software. Before running an external model, check the revision, bundled components and intended runtime. Start with a short approved sample that does not require confidential files or a production environment. Record the actual model configuration when comparing outcomes. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Separate model output from actions by tools"
+    },
+    {
+      "t": "p",
+      "x": "A model reply and an action taken by a tool are different events. The application should distinguish answering a question, reading data and making changes. Permissions should match the intended purpose. A straightforward first check can use a harmless task with a known answer and verify whether the application accurately reports what happened. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Local operation can still cost money"
+    },
+    {
+      "t": "p",
+      "x": "The reviewed sources do not establish a public hosted API rate for this checkpoint. Local work can require storage, GPU time and electricity. Separately connected services may have their own fees or terms. This review neither downloaded weights nor started an endpoint or made a paid request. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Measure loading and responding as separate steps. A loaded checkpoint does not show how long a larger request takes or whether the chosen runtime handles it reliably. Record the inputs and the actual system used so that the result can be checked again."
+    }
+  ]
+}

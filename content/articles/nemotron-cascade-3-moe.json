@@ -1,0 +1,118 @@
+{
+  "slug": "nemotron-cascade-3-moe",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Nemotron Cascade-3: Was 30B und 3B messen",
+  "meta": "Der Modellname nennt Gesamtgröße und aktive Parameter. Warum weniger aktive Experten weder kleinere Gewichte noch automatisch weniger RAM bedeuten.",
+  "dek": "Der Modellname nennt Gesamtgröße und aktive Parameter. Warum weniger aktive Experten weder kleinere Gewichte noch automatisch weniger RAM bedeuten.",
+  "short_answer": "Cascade-3 ist ein Mixture-of-Experts-Modell aus der Nemotron-Forschung. NVIDIA nennt rund 30 Milliarden Gesamtparameter und etwa drei Milliarden aktive Parameter. Der Index weist rund 31,58 Milliarden Gesamtparameter aus. Pro Token werden laut Modellkarte sechs von 128 gerouteten Experten gewählt. Diese Rechenangabe ist keine Aussage über Dateigröße, Speicherbedarf oder Geschwindigkeit.",
+  "published": "2026-12-19T04:35:56+01:00",
+  "modified": "2026-12-19T04:35:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "KI-Modell"
+  ],
+  "key_takeaways": [
+    "30B ist die Modellbezeichnung, der Index zählt genauer",
+    "A3B beschreibt ungefähr drei Milliarden aktive Parameter",
+    "Nicht alle gerouteten Experten sind je Token aktiv",
+    "Weder Dateigröße noch Laufzeit folgen direkt aus A3B"
+  ],
+  "hero": {
+    "alt": "NVIDIA-Logo über mehreren illustrierten Routen mit einer hellen Abzweigung",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von NVIDIA. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Modellname und Index sind verschiedene Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA nennt Cascade-3 ein 30B-A3B-Modell. Die Karte beziffert die Parameter aus dem Checkpoint-Index mit 31.577.937.344 und beschreibt drei Milliarden als ungefähr aktiv. Der Hub fasst den Gewichtsstand in seiner Größenanzeige als 32B zusammen. Diese Angaben lassen sich als gerundete Größenbezeichnungen und Indexwert auseinanderhalten. Die Zahl aktiver Parameter ist dagegen keine alternative Zählung des gesamten Modellbestands. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei Mixture-of-Experts ausgewählt wird"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA führt 128 geroutete Experten in der Modellkarte auf. Je Token werden sechs davon ausgewählt; die Karte nennt daneben einen geteilten Experten. Damit wird nicht bei jedem Token jeder dieser gerouteten Pfade genutzt. Bei einer anderen Eingabe können sich die benötigten Pfade ändern. Die Gewichte, die das Modell bereithält, sind deshalb nicht auf die Menge der in einem einzelnen Schritt aktiven Parameter zu reduzieren. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der übrige Aufbau dazu passt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt insgesamt 52 Schichten, darunter Mamba-, MoE- und Attention-Schichten. Die Zählung der gerouteten Experten bezieht sich auf den dafür vorgesehenen Architekturteil. Sie ersetzt keine Beschreibung der gesamten Verarbeitung. Ein Laufzeittest sollte daher nicht nur einzelne Experten betrachten, sondern einschließen, wie die gewählte Software die Modellteile bereithält und mit der vorgesehenen Eingabe umgeht. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Gemeinsame Basis bedeutet nicht dasselbe Modell"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA nennt Nemotron-3-Nano als gemeinsamen Ausgangspunkt für Cascade-2 und Cascade-3. Die neue Version ist weiter trainiert und hat eine eigene Checkpoint-ID. Eine vorhandene Einführung zu Cascade-2 organisiert die Herkunft, belegt aber nicht die Resultate für Cascade-3. Für einen Vergleich sind die tatsächlich geladenen Gewichte und dieselben Testbedingungen entscheidend. Erst dann lässt sich eine beobachtete Änderung der neuen Version zuordnen. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich aus A3B nicht ableiten lässt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell kann im Betrieb Speicher für Gewichte, Eingaben und temporäre Zustände brauchen. Je nach Laufzeit wird Speicher unterschiedlich belegt. Die Dateiliste zeigt rund 63,2 GB für das Repository und ist keine Angabe des Arbeitsspeichers. Intelligenz Welt hat nicht gemessen, wie schnell eine bestimmte Eingabe beantwortet wird. Für einen Vergleich zählen die genaue Laufzeit und der ausgewiesene Verbrauch. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Prüfung mit einem kurzen Eingabetext kann dafür nur der Anfang sein. Wenn ein großer Kontext nötig ist, sollte derselbe Lauf unter dieser Last wiederholt werden. So werden Parameterangaben nicht mit einer konkreten Betriebsgrenze verwechselt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+      "publisher": "NVIDIA (Modellkarte und Benchmarks)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs Cascade-3 - NVIDIA Nemotron",
+      "publisher": "NVIDIA Research (Veröffentlichung)",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "publisher": "Hugging Face (Metadaten)",
+      "url": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist Cascade-3 ein dichtes 3B-Modell?",
+      "a": "Nein. NVIDIA beschreibt es als wesentlich größeres Modell mit einer ausgewählten Teilmenge aktiver Experten."
+    },
+    {
+      "q": "Ist die gemeinsame Nano-Basis dieselbe Modellrevision?",
+      "a": "Nein. Cascade-3 ist ein gesondert nachtrainierter Checkpoint."
+    }
+  ],
+  "related": [
+    "sakana-namazu-small-30b-nemotron-3-nano",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+    "nvidia-nemotron-4-super-effiziente-agenten-modelle"
+  ]
+}

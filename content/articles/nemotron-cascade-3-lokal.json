@@ -1,0 +1,118 @@
+{
+  "slug": "nemotron-cascade-3-lokal",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Cascade-3 lokal: Was der dokumentierte Endpunkt ist",
+  "meta": "NVIDIAs Anleitung beschreibt einen selbst betriebenen OpenAI-kompatiblen Endpunkt. Was das für Modellformat, Kosten und die lokale Prüfung bedeutet.",
+  "dek": "NVIDIAs Anleitung beschreibt einen selbst betriebenen OpenAI-kompatiblen Endpunkt. Was das für Modellformat, Kosten und die lokale Prüfung bedeutet.",
+  "short_answer": "NVIDIA beschreibt für Cascade-3 eine eigene Bereitstellung mit einer OpenAI-kompatiblen Schnittstelle. Das beschreibt das Format des lokalen Endpunkts, nicht einen bestätigten gehosteten NVIDIA-Dienst. Die Modellkarte nennt einen Konfigurationswert von 1.048.576 Kontexttokens. Ein Start der Laufzeit oder ein großer Kontextwert belegt keine verlässliche Leistung für jede Eingabe und jedes Gerät.",
+  "published": "2026-12-19T04:35:56+01:00",
+  "modified": "2026-12-19T04:35:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "KI-Modell"
+  ],
+  "key_takeaways": [
+    "Endpunkt wird als eigene Bereitstellung dokumentiert",
+    "Schnittstellenkompatibilität sagt nichts über den Betreiber",
+    "Konfigurierter Kontext ist kein Leistungstest",
+    "Lokale Betriebskosten sind von einem API-Tarif zu trennen"
+  ],
+  "hero": {
+    "alt": "NVIDIA-Logo vor illustrierter lokaler Arbeitsstation und Modellblock",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von NVIDIA. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Kompatible Schnittstelle ist kein Hosting-Angebot"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt einen Weg zum Start einer eigenen Laufzeit. Ein OpenAI-kompatibler Endpunkt verwendet ein bekanntes Schnittstellenformat, unabhängig davon, wer den Dienst betreibt. Er bedeutet weder automatisch einen Aufruf bei OpenAI noch einen bestätigten gehosteten NVIDIA-Dienst. Ein Team sollte deshalb vor Einsatz den tatsächlichen Zielort seiner Anwendung prüfen und lokale Tests von bereits konfigurierten externen Anbietern trennen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Kontextwert bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Für die Modellkonfiguration nennt NVIDIA 1.048.576 Kontexttokens. Das ist eine Modellangabe, keine Zusage zur Wartezeit oder zur Ausführbarkeit auf jeder Hardware. Die Dateiablage von 63,2 GB sagt ebenfalls nicht, welchen Speicher eine konkrete Anfrage benötigt. Eine kurze lokale Antwort bestätigt noch nicht, dass der volle konfigurierte Kontext im vorgesehenen Aufbau verarbeitet werden kann. Eingabelänge und Laufzeit gehören separat in die Auswertung. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welcher Rahmen vor einem Versuch feststehen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte zeigt eine vLLM-Anleitung. Sie beschreibt eine mögliche Ausführung, nicht den einzig funktionierenden Weg oder eine universelle Empfehlung. Bevor ein Team Gewichte aus einer fremden Quelle ausführt, sollte es die Revision, mitgelieferte Komponenten und nötige Laufzeit prüfen. Für den ersten Versuch eignet sich ein freigegebener kurzer Test ohne Zugriff auf vertrauliche Dateien oder eine produktive Umgebung. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich ein verbundener Agent testen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modellaufruf und eine von einem Werkzeug ausgeführte Aktion sind verschiedene Dinge. Eine App sollte unterscheiden, ob sie eine Antwort erzeugt, Daten liest oder eine Änderung vornimmt. Rechte sind an den tatsächlichen Zweck zu binden. Für eine Orientierung reicht zunächst eine harmlose Aufgabe, bei der überprüfbar ist, welche Ausgabe richtig ist und ob die Anwendung den erwarteten Zustand korrekt meldet. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Kein verifizierter API-Preis ist nicht gleich kostenloser Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Die Unterlagen bestätigen keinen kommerziellen Preis eines gehosteten NVIDIA-Endpunkts für diesen Checkpoint. Für lokale Nutzung können dennoch Speicher, GPU-Zeit und Strom anfallen. Hinzu kommen mögliche Gebühren anderer Dienste, wenn diese bewusst eingesetzt werden. Intelligenz Welt hat keinen Endpunkt gestartet, keine Gewichte geladen und auch kein gegenteiliges Hosting-Angebot durch einen bezahlten Test überprüft. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen belastbaren Bericht sollten Start, Eingabeverarbeitung und fertige Antwort getrennt beobachtet werden. Ein erfolgreich geladener Checkpoint beantwortet noch nicht die Frage, ob eine längere Anforderung unter der vorgesehenen Last tatsächlich brauchbar funktioniert."
+    }
+  ],
+  "sources": [
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+      "publisher": "NVIDIA (Modellkarte und Benchmarks)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs Cascade-3 - NVIDIA Nemotron",
+      "publisher": "NVIDIA Research (Veröffentlichung)",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "publisher": "Hugging Face (Metadaten)",
+      "url": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss ein OpenAI-kompatibler Aufruf zu OpenAI gehen?",
+      "a": "Nein. Entscheidend ist die tatsächlich eingestellte Zieladresse."
+    },
+    {
+      "q": "Belegt NVIDIA einen gehosteten Cascade-3-Tarif?",
+      "a": "Die geprüften Quellen beschreiben lokale Bereitstellung und enthalten dafür keinen verifizierten gehosteten Tarif."
+    }
+  ],
+  "related": [
+    "sakana-namazu-small-30b-nemotron-3-nano",
+    "qwen4-35b-a3b-multimodal-moe-apache-hugging-face",
+    "nvidia-nemotron-4-super-effiziente-agenten-modelle"
+  ]
+}

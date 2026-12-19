@@ -1,0 +1,108 @@
+{
+  "slug": "nemotron-cascade-3-moe",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What 30B and 3B mean for Nemotron Cascade-3",
+  "dek": "The model name distinguishes total and active parameters. Fewer active experts do not establish download size, runtime memory or speed.",
+  "published": "2026-12-19T04:35:56+01:00",
+  "modified": "2026-12-19T04:35:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "30B is the designation; the index is more precise",
+    "A3B means roughly three billion active parameters",
+    "The model selects a subset of routed experts per token"
+  ],
+  "hero": {
+    "alt": "NVIDIA logo above several illustrated routes with one branch lit up",
+    "caption": "AI-generated background with the official NVIDIA company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Is it a dense 3B model?",
+      "a": "No. NVIDIA describes a much larger mixture-of-experts model with a smaller active subset."
+    },
+    {
+      "q": "Does the shared Nano base make the two Cascade releases identical?",
+      "a": "No. Cascade-3 has a separate post-trained checkpoint."
+    }
+  ],
+  "sources": [
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B · Hugging Face",
+      "publisher": "NVIDIA (Modellkarte und Benchmarks)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs Cascade-3 - NVIDIA Nemotron",
+      "publisher": "NVIDIA Research (Veröffentlichung)",
+      "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B/tree/main",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "publisher": "Hugging Face (Metadaten)",
+      "url": "https://huggingface.co/api/models/nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The label and the index count different things"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA calls Cascade-3 a 30B-A3B model. The card reports 31,577,937,344 parameters from its checkpoint index and approximately three billion active parameters. The Hub interface displays 32B. These figures can be reported as rounded model labels alongside the more precise index count. The active parameter figure is not a second count of the complete weights. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "How the mixture of experts selects routes"
+    },
+    {
+      "t": "p",
+      "x": "The card describes 128 routed experts, six of which are selected per token, and lists a shared expert. A token does not use every routed path. For another input, different paths can be needed. The weights in the model cannot therefore be reduced to the number of parameters active in a particular step. That distinction matters when choosing deployment resources. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the rest of the architecture fits"
+    },
+    {
+      "t": "p",
+      "x": "The model card lists 52 layers in all, including Mamba, mixture-of-experts and attention layers. The routed expert count relates to part of this design. It is not a description of the whole computation. An evaluation needs to account for how a runtime holds the model and handles the intended inputs instead of relying on an expert count alone. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A shared base is not the same checkpoint"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA names Nemotron 3 Nano as the base for Cascade-2 and Cascade-3. The new version was further trained and has its own checkpoint ID. A description of Cascade-2 can explain lineage, but it cannot establish the newer version's results. Record the exact weights and match test conditions before attributing a difference to the model. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What A3B does not tell you"
+    },
+    {
+      "t": "p",
+      "x": "A runtime may need memory for loaded weights, input and temporary state. Different software may handle them differently. The 63.2 GB repository listing is an on-disk figure, not the amount of working memory a request needs. Intelligenz Welt did not time the model or assess deployment usage. Test the runtime and workload you actually intend to use. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "A short text test is only a starting point. If the intended workload needs more context, compare the same configuration under that load. This keeps a parameter count distinct from a practical operating limit."
+    }
+  ]
+}
