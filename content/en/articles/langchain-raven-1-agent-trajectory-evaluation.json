@@ -1,0 +1,134 @@
+{
+  "slug": "langchain-raven-1-agent-trajectory-evaluation",
+  "lang": "en",
+  "type": "news",
+  "title": "LangChain raven-1: Grading Every AI Agent Run, With Evidence",
+  "dek": "LangChain released raven-1 on 16 December 2026, a trajectory model that evaluates agent runs of up to 5 million tokens, answers several questions at once and quotes the evidence behind each answer.",
+  "published": "2026-12-19T15:59:55+01:00",
+  "modified": "2026-12-19T15:59:55+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LangChain raven-1",
+    "agent evaluation",
+    "LangSmith",
+    "AI agents",
+    "trajectory model",
+    "LLM as a judge"
+  ],
+  "key_takeaways": [
+    "LangChain released raven-1 on 16 December 2026, a trajectory model built to evaluate agent trajectories spanning millions of tokens, answer multiple evaluation questions at once and point to the exact evidence behind each answer. [1]",
+    "In LangChain's internal benchmark, raven-1 scored 77.3 at a modeled cost of $1.14 per 1,000 trajectories, which the company describes as 90% of Claude Opus 5.5's accuracy at roughly 450x lower cost. Opus 5.5 scored 85.3 at $497 per 1,000 in the same setup. [1][2]",
+    "The system pairs a 70-million-parameter projection model that selects the relevant chunks of a trajectory with a pruned Qwen3.6-35B-A3B mixture-of-experts decision model that answers all questions from that compressed view. [2]",
+    "raven-1 is free in LangSmith Online Evaluators until 31 December 2026 and callable as langchain/raven-1 on OpenRouter and the Vercel AI Gateway, but the LangSmith evaluator is in beta and needs a Plus or Enterprise plan on LangSmith Cloud. [1][3]"
+  ],
+  "hero": {
+    "alt": "Evening developer workspace with a laptop showing abstract blue branching path lines, printed trace pages with a magnifying glass, headphones, a notebook and window light",
+    "caption": "raven-1 reads a full agent trajectory, keeps the passages that matter for each question and quotes evidence for its answers. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most teams running AI agents in production only evaluate a sample of what their agents actually do. The record of a single run, the trajectory of user messages, model replies, tool calls and tool results, routinely runs past hundreds of thousands of tokens, and grading every one of them with a frontier model is too slow and too expensive. LangChain's answer, released on 16 December 2026, is raven-1, a model built for exactly one job: evaluating agent trajectories. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why sampling agent runs misses failures"
+    },
+    {
+      "t": "p",
+      "x": "LangChain names three problems with online evaluation today. Length: long-running agents produce trajectories that blow past hundreds of thousands of tokens, and truncating or summarizing them to fit a context window can drop the parts that matter. Interpretability: if an evaluator flags user frustration inside a million-token trajectory, someone still has to dig through thousands of messages to find where it happened. Volume: at production scale, evaluating every trajectory with a frontier model is prohibitively expensive, so teams sample, and sampling finds individual errors while missing the patterns across all runs. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The scale is not hypothetical. In a sample of 700 threads from seven of LangChain's internal agents, 22 pass 1 million tokens, nearly all from coding, content and go-to-market agents, and the longest reaches 6.6 million tokens, according to the company. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A small model reads everything, a bigger one decides"
+    },
+    {
+      "t": "p",
+      "x": "raven-1 splits the work in two, based on the observation that only a small fraction of a trajectory is relevant to any given question. A 70-million-parameter projection model reads the whole trajectory in 128-token chunks and scores each chunk against the evaluation questions. The highest-ranked chunks, kept in their original order, form a compressed projection. In LangChain's example, that step cuts a coding trajectory from 23,300 tokens to 1,400 while keeping the user messages and the test rerun sequence that two different questions need. [2]"
+    },
+    {
+      "t": "p",
+      "x": "A decision model then reads that projection and answers every question in one request, identifying the passages that support each answer. It is fine-tuned from Qwen3.6-35B-A3B, a mixture-of-experts model, with eight of its 40 layers removed. It activates four routed experts per token for trajectory tokens and eight for question tokens, and reuses the trajectory's KV cache across all questions in a request. The two-step design is what lets raven-1 handle trajectories of up to 5 million tokens, LangChain says, with both models optimized to run on a single GPU. [2][3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Training data: 385,200 question and answer pairs for the decision model, 83% about coding and non-coding agent trajectories from NVIDIA's public Open-SWE-Traces and Nemotron-SFT-Agentic-v4 datasets, 13% synthetic questions about documents and 4% from public classification datasets. LangChain says raven-1 was trained without any customer traces. [1][2]",
+        "Evidence spans: behind each answer, raven-1 points to the exact text offsets in the trajectory's messages and tool calls that support it, so a developer can jump straight to the cited passage in LangSmith. [1]",
+        "Formats: LangSmith messages, OpenAI Chat Completions, OpenAI Responses, Anthropic Messages and ATIF, sent through the System One API as state plus questions, with structured answers back in one call. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What LangChain's benchmark claims, and what it does not"
+    },
+    {
+      "t": "p",
+      "x": "On LangChain's internal benchmark, raven-1 scored 77.3 at a modeled cost of $1.14 per 1,000 trajectories. The evaluation set covers trajectories from six internal agents and 23,767 question and answer pairs across 27 questions, with a median trajectory of 72,000 tokens and a 95th percentile of 1.6 million. Claude Opus 5.5 had the highest score LangChain measured, 85.3, at $497 per 1,000 trajectories. That is the basis for the headline claim of 90% of Opus 5.5's accuracy at roughly 450x lower cost. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Two details matter before quoting that ratio. First, these are the manufacturer's own numbers, on questions drawn from LangChain's own online evals, with modeled costs: raven-1 at its launch pricing of $0.00075 per request plus $0.0025 per million input tokens, with tokens beyond 200,000 billed at 20% of the standard rate, and competitors at provider list prices. Second, raven-1 is not the top scorer in its own table. Standard Jev 1.14 scored 4.9 points lower at nearly the same cost, its long-context variant scored higher at a higher cost, and Liquid d1.3-ultra scored 1.0 point higher overall, while raven-1 pulled ahead on trajectories over 1 million tokens. On evidence quality, 74.8% of the spans raven-1 returned matched the reference evidence in the same internal benchmark, which means roughly a quarter did not. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Access, limits and the fine print"
+    },
+    {
+      "t": "p",
+      "x": "raven-1 is built into LangSmith Online Evaluators and free there until 31 December 2026; the documentation puts the cutoff at 1 January 2027, 00:00 UTC. It can also be called as langchain/raven-1, with or without LangSmith, on OpenRouter and the Vercel AI Gateway. LangChain says it is zero data retention compliant and deployed exclusively in the US. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The LangSmith route has conditions. Trajectory model evaluators are in beta, require a LangSmith Plus or Enterprise plan on LangSmith Cloud, and are not available on bring-your-own-cloud or self-hosted installations. An organization admin has to turn raven-1 on before anyone can select it. Each evaluator supports up to 10 questions, runs only on threads rather than individual runs or datasets, processes at most 500 matching threads per execution, only counts runs from the past 7 days and does not backfill existing trajectories. Evidence is attached only for the passages the model is most confident in, so some feedback arrives without it. [3]"
+    },
+    {
+      "t": "p",
+      "x": "The bet underneath raven-1 is that evaluation becomes an index, not a sample: grade every trajectory on several dimensions at once, then filter the full production history for semantic issues like frustrated users, agents stuck in loops or failed tool recoveries, instead of running a model over millions of trajectories at query time. Whether the internal benchmark numbers hold on other teams' agents is the open question, and the free window until year end is clearly designed to let teams test exactly that. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is LangChain raven-1?",
+      "a": "A trajectory model released on 16 December 2026 that evaluates agent trajectories of up to 5 million tokens, answers multiple evaluation questions in one pass and points to the exact evidence behind each answer. [1][3]"
+    },
+    {
+      "q": "How does raven-1 work?",
+      "a": "A 70-million-parameter projection model reads the full trajectory in 128-token chunks and keeps the chunks most relevant to each question. A pruned Qwen3.6-35B-A3B mixture-of-experts decision model then answers all questions from that compressed projection and cites supporting passages. [2]"
+    },
+    {
+      "q": "How accurate and how cheap is raven-1?",
+      "a": "In LangChain's internal benchmark it scored 77.3 at a modeled $1.14 per 1,000 trajectories, against 85.3 at $497 per 1,000 for Claude Opus 5.5. LangChain describes that as 90% of Opus 5.5's accuracy at roughly 450x lower cost. These are manufacturer numbers, not an independent test. [1][2]"
+    },
+    {
+      "q": "Where can developers use raven-1, and what does it cost?",
+      "a": "Free in LangSmith Online Evaluators until 31 December 2026, and as langchain/raven-1 on OpenRouter and the Vercel AI Gateway. Launch pricing is $0.00075 per request plus $0.0025 per million input tokens, with tokens beyond 200,000 billed at 20% of the standard rate. The LangSmith evaluator is in beta and needs a Plus or Enterprise plan on LangSmith Cloud. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "raven-1: a model for evaluating agent trajectories",
+      "publisher": "LangChain",
+      "url": "https://www.langchain.com/blog/raven-1-evaluating-agent-trajectories",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "How we built raven-1 to evaluate million-token agent trajectories",
+      "publisher": "LangChain",
+      "url": "https://www.langchain.com/blog/how-we-built-raven-1-million-token-trajectories",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Set up trajectory model online evaluators",
+      "publisher": "LangChain Docs",
+      "url": "https://docs.langchain.com/langsmith/online-evaluations-trajectory-model",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
