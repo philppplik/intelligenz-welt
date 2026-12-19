@@ -1,0 +1,114 @@
+{
+  "slug": "anthropic-rattle-verified-rust-like-language-x86",
+  "lang": "en",
+  "type": "news",
+  "title": "Anthropic Rattle: A Rust-Like Language That Proves Code Down to x86",
+  "dek": "Anthropic has open-sourced Rattle, a Rust-like research preview that aims to verify programs all the way to their x86 executable bytes, while warning that it is unaudited and not for production.",
+  "published": "2026-12-19T09:57:54+01:00",
+  "modified": "2026-12-19T09:57:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Anthropic Rattle",
+    "formal verification",
+    "AI-written code",
+    "Rust",
+    "AnTT",
+    "x86"
+  ],
+  "key_takeaways": [
+    "Anthropic published the anthropics/rattle repository on 17 December 2026 under Apache 2.0 as a research preview that is not maintained and not accepting contributions. [1]",
+    "Rattle is a Rust-like, dependently typed language whose functions carry requires and ensures contracts in AnTT, Anthropic's proof assistant, with verified backends lowering MIR to an x86 Linux executable. [1]",
+    "Anthropic says its demos include a verified zlib about 1.5x as fast as libdeflate in a preliminary benchmark, over 230,000 translated Mathlib theorems in AnTT, and a formal x86 model that boots Linux on four processors. [1]",
+    "The limits are explicit: Rattle is not security audited, both Rattle and AnTT have known holes, the frontend is trusted, and proofs end at a model of x86 and Linux whose match with real machines is tested, not proved. [1][2]"
+  ],
+  "hero": {
+    "alt": "Evening systems-engineering workspace with a laptop showing abstract blue shapes, a circuit board, a brass padlock, a small server rack and window light",
+    "caption": "Anthropic's Rattle aims to prove programs correct down to the x86 executable bytes. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "If language models write most of the code, reading every line stops being a practical safety check. Anthropic's answer, published on GitHub on 17 December 2026, is to make the machine check a proof instead: Rattle is a Rust-like, dependently typed language built for end-to-end verification of general-purpose programs, in Anthropic's words, all the way down to their executable's bytes running on the target processor. It is also, in the first line of its README, a research preview that is not maintained and not accepting contributions. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How Rattle verification works"
+    },
+    {
+      "t": "p",
+      "x": "Rattle should feel familiar to Rust developers: Anthropic says its syntax, type system, MIR intermediate representation and standard library all follow Rust's. The new part is contracts. Functions are annotated with requires and ensures clauses expressed in AnTT, the dependent type theory and proof assistant that ships in the same repository. Anthropic's example is a Vec accessor with no bounds check, because each caller has to prove the index is in bounds. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Underneath, Rattle gives formal semantics to its MIR, lifts each contract into proof obligations over that representation, and lowers MIR into an x86 Linux executable through verified backends, each of which has to prove it preserves the program's semantics. A third component, a formal model of x86 processors and Linux processes in both Lean and AnTT, defines what the final bytes are proved against. Because the surface language has no defined semantics yet, the frontend's compilation of Rattle source to MIR is trusted rather than proved. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The demos Anthropic ships with Rattle"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "A verified compiler from a small expression language to x86 executables, whose theorem is that when Linux runs the emitted bytes, they print what the interpreter returns. [1]",
+        "A verified zlib that Anthropic says decompresses whole files about 1.5x as fast as libdeflate in its preliminary benchmark. Three implementations meet the same 500-line specification, and even the inline AVX-512 assembly is proved, according to Anthropic. [1]",
+        "A verified ray tracer, proved from physics over real numbers down to floating point, SIMD and threads, which Anthropic calls competitive with industry ray tracers on millions of shapes in preliminary results. [1]",
+        "Nearly all of Lean's Mathlib in AnTT: over 230,000 theorems translated and checked, plus a translated Generalized Riemann Hypothesis proof of 1.4 GB of proof terms that Anthropic notes has not been peer-reviewed yet. [1]",
+        "A formal x86 model on which Linux boots from reset to a shell on four processors, can boot a second Linux inside a virtual machine, and runs GCC, Python, Java, nginx and Doom, according to Anthropic. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Anthropic also states two speed goals rather than measured results: debug builds 10x faster than Rust and less than 100ms from an edit to a binary in incremental mode. It describes a fully verified, self-hosted O3 backend as competitive with LLVM O3. These are Anthropic's claims and targets, not independent Intelligenz Welt measurements. The repository also ships two skills in the Agent Skills format so developers can hand Rattle and AnTT to an AI coding tool. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What Rattle does not prove yet"
+    },
+    {
+      "t": "p",
+      "x": "Anthropic is unusually direct about the limits. Rattle is not security audited and should not be used for deployment or for verifying untrusted or malicious code. Both AnTT and Rattle have known holes, and there may be more, so neither should be used for production. Bootstrapping depends on AnTT, which is currently unverified, and the proofs end at a model of x86 and Linux whose match with the real ones is tested, not proved. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The threat model spells out the trusted base: AnTT's kernel, elaborator and cache, the frontend that lowers source to MIR, the definitions and standard library contracts, the machine model, the driver, the rattle executable itself, and Bazel with its caches. It also notes that a verified program can still abort by running out of stack, heap or threads, and that the backend theorem allows a stack overflow at any call, so you still need to run the program to know it makes progress. Contracts and specifications still need human review, because a contract can say less than it appears to. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Practical limits narrow it further. Rattle currently supports only x86-64 Linux with no glibc, assumes a monorepo-like setup driven by Bazel, and provides no package registry. [1] Read as research, though, the bet is clear and Anthropic states it plainly: formal verification is, in its view, a critical technology for correct and secure software when LLMs write most code, with smarter models mechanizing proofs for increasingly complex implementations. Rattle is a public reference for that future, not a toolchain to adopt today. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Anthropic Rattle?",
+      "a": "Rattle is a Rust-like, dependently typed programming language from Anthropic. Functions carry requires and ensures contracts in the AnTT proof assistant, and verified backends lower programs to x86 Linux executables, aiming to prove correctness down to the executable bytes. [1]"
+    },
+    {
+      "q": "Is Rattle ready for production use?",
+      "a": "No. Anthropic labels it a research preview that is not maintained, not accepting contributions and not security audited, and says both Rattle and AnTT have known holes and should not be used for production. [1]"
+    },
+    {
+      "q": "Which platforms does Rattle support?",
+      "a": "Anthropic says it currently supports only x86-64 Linux with no glibc, assumes a Bazel-driven monorepo setup, and provides no package registry. [1]"
+    },
+    {
+      "q": "What do Rattle proofs actually guarantee?",
+      "a": "Given a correct trusted base, the threat model says a verified executable has no undefined behavior, meets the main contract, and terminates if main is total and Linux answers its calls. It can still abort on resource exhaustion, and contracts still need human review. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rattle",
+      "publisher": "Anthropic on GitHub",
+      "url": "https://github.com/anthropics/rattle",
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Rattle threat model",
+      "publisher": "Anthropic on GitHub",
+      "url": "https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md",
+      "accessed": "2026-12-19"
+    }
+  ]
+}
