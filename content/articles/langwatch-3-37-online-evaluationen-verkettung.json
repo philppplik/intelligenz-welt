@@ -1,0 +1,90 @@
+{
+  "slug": "langwatch-3-37-online-evaluationen-verkettung",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "LangWatch 3.37: Online-Bewertungen verketten",
+  "dek": "Eine Bewertung kann in LangWatch 3.37 auf das Ergebnis einer anderen folgen. Der Release unterscheidet diese Reihenfolge vom Gateway für die Aufrufe des Prüfmodells.",
+  "short_answer": "LangWatch 3.37.0 kann Online-Bewertungen nach dem Ergebnis einer vorherigen Bewertung ausführen. Aufrufe des Instant Eval Judge können über das konfigurierte LangWatch-Gateway laufen. Ein Fix bindet die Beurteilung kleiner Gruppen an den zuvor zugeordneten Stand des Monitors. Die Release Notes nennen keine gemessenen Qualitäts- oder Kostenvorteile.",
+  "published": "2026-12-19T10:35:00+01:00",
+  "modified": "2026-12-19T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "langwatch",
+    "3",
+    "37",
+    "online"
+  ],
+  "key_takeaways": [
+    "Online-Bewertungen können zeitlich auf andere Ergebnisse folgen.",
+    "Gateway und Bewertungsfolge sind getrennte Funktionen.",
+    "Ein Fix betrifft den Revisionsstand des Monitors.",
+    "Die Release Notes nennen keine Qualitätsmessung."
+  ],
+  "hero": {
+    "alt": "Versetzte blaue Bögen über einem dunklen Raster.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LangWatch hat Version 3.37.0 veröffentlicht. Die Versionshinweise nennen eine neue Reihenfolge für Online-Bewertungen: Eine Bewertung kann nach dem Ergebnis einer anderen ausgeführt werden. Das ist für Anwendungen interessant, in denen mehrere Prüfungen unterschiedliche Fragen stellen. Ein Team könnte zum Beispiel erst prüfen, ob eine Antwort ein gefordertes Format einhält, und die fachliche Beurteilung als eigenen Schritt betrachten. Die Versionshinweise belegen, dass die zweite Bewertung zeitlich auf das erste Ergebnis folgen kann, nicht dass jede beliebige Verzweigungsregel angeboten wird [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Die Abfolge ist nicht das Urteil"
+    },
+    {
+      "t": "p",
+      "x": "Ein früher Prüfschritt kann erklären, warum eine spätere Prüfung überhaupt gestartet wurde. Das macht den ersten Schritt nicht automatisch zuverlässiger. Wenn ein Prüfmodell ein korrektes Ergebnis falsch einordnet, kann eine nachgelagerte Auswertung dieses falsche Signal weiterhin übernehmen. Für die Einrichtung bedeutet das, dass ein Team die Ergebnisse beider Stufen getrennt lesen sollte. Sonst bleibt bei einem unerwarteten Gesamtbild offen, ob schon die erste Prüfung unpassende Fälle auswählte oder erst die zweite Prüfung zu streng war [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Aufrufe über das Gateway"
+    },
+    {
+      "t": "p",
+      "x": "Der Instant Eval Judge kann seine Modellaufrufe laut Changelog über das LangWatch-Gateway leiten, wenn dieses entsprechend konfiguriert ist. Das ist eine andere Neuerung als die Reihenfolge der Bewertungen. Die Reihenfolge legt fest, wann ein Schritt läuft; das Gateway betrifft den Weg eines Aufrufs. Die Änderung allein sagt nichts darüber, welches Modell ein bestimmtes Projekt verwendet oder was eine einzelne Bewertung kostet. Solche Werte lassen sich aus dem kurzen Versionshinweis nicht ableiten [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Stand einer Regel zählt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Fix betrifft die Verarbeitung kleiner Gruppen von Aufgaben. Sie sollen mit der Revision des Monitors beurteilt werden, zu der sie zuvor zugeordnet wurden. Der Unterschied kann auffallen, wenn ein Team seine Regel ändert, während noch Aufgaben auf eine Bewertung warten. Ein älterer Lauf und ein Lauf mit geänderter Regel sind dann nicht zwangsläufig als gleicher Test zu lesen. Wer Ergebnisse über die Zeit vergleicht, hat deshalb einen Grund, auch die verwendete Fassung der Bewertungsregel festzuhalten [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Grundlage sind die Herstellerhinweise. Sie liefern keinen eigenen Vergleich der Urteilsqualität oder der Kosten. Für eine erste Prüfung bieten sich bekannte Beispielantworten an, darunter Fälle mit sauberem Format und falschem Inhalt. An solchen Fällen kann ein Team sehen, ob die Stufen tatsächlich unterschiedliche Fehler finden, statt einen einzigen Erfolg zweimal zu zählen [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "langwatch: v3.37.0",
+      "publisher": "GitHub / LangWatch",
+      "url": "https://github.com/langwatch/langwatch/releases/tag/langwatch%40v3.37.0",
+      "accessed": "2026-12-19"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss das Gateway für eine Bewertungsfolge aktiv sein?",
+      "a": "Der Release nennt das Gateway als optionale Route für Aufrufe des Instant Eval Judge, nicht als Voraussetzung der Abfolge."
+    },
+    {
+      "q": "Verbessert die Folge die Trefferquote?",
+      "a": "Dazu enthalten die Release Notes keine Messung."
+    }
+  ],
+  "related": [
+    "agentic-eval-aufbau-pflege-leitfaden",
+    "dash0-ai-observability-agenten-gespraeche-evals",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg"
+  ],
+  "seo_desc": "LangWatch 3.37 startet eine Online-Bewertung nach einem vorigen Ergebnis. Auf Wunsch laufen Modellaufrufe des Instant Eval Judge über das Gateway."
+}
