@@ -1,0 +1,128 @@
+{
+  "slug": "deepseek-3fs-vnext-kv-cache-100-pib-erasure-coding",
+  "lang": "en",
+  "type": "news",
+  "title": "DeepSeek 3FS vnext: 100 PiB of KV Cache on SSDs, Now Open Source",
+  "dek": "DeepSeek open-sourced the vnext branch of its 3FS storage system with erasure coding and a dedicated KVCache client. It reports about 100 PiB of cache on a 300-node SSD cluster and hit rates above 95%.",
+  "published": "2026-12-20T16:00:42+01:00",
+  "modified": "2026-12-20T16:00:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DeepSeek 3FS vnext",
+    "KV cache",
+    "erasure coding",
+    "AI inference storage",
+    "distributed file system",
+    "long context"
+  ],
+  "key_takeaways": [
+    "DeepSeek published the vnext branch of 3FS, its Fire-Flyer File System, under the MIT license with a 15-page system paper, Pandaily reported on 19 December 2026. Compared with the main branch, vnext adds erasure coding support and a dedicated KVCache client. [1][2]",
+    "In DeepSeek's production serving deployment, a dedicated 300-node 3FS instance stores about 100 PiB of KVCache on SSDs instead of DRAM, the company says in its repository. [1]",
+    "DeepSeek reports average aggregate read bandwidth of 6.3 TiB/s, peaking at 10.8 TiB/s, average writes of 530 GiB/s and a 14.7 ms median read latency for that cache cluster. These are the company's own production measurements. [1][2]",
+    "The large cache keeps hit rates averaging about 95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro over a full week, with cache lifetimes of at least 2.7 days for API workloads and 7.7 days for chatbot sessions, DeepSeek reports. [1]",
+    "Production cache chunks use a 10+2 erasure coding scheme, ten data fragments plus two parity fragments, while keeping disk utilization above 95%, according to the paper as reported by Pandaily. [2]"
+  ],
+  "hero": {
+    "alt": "Long data center aisle with tall black storage racks full of drive trays, thick blue cable bundles overhead and a rolling maintenance cart with spare drive caddies in the foreground",
+    "caption": "DeepSeek keeps about 100 PiB of KV cache on SSD storage racks instead of DRAM, and has now open-sourced the vnext branch of the 3FS system behind it. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Long conversations are expensive because a language model has to remember them. The key and value vectors for every token it has already processed, the KV cache, decide whether the next answer reuses earlier work or recomputes it. DeepSeek's answer is to move that memory out of DRAM and onto SSDs at enormous scale, and it has now published the storage system behind it: the vnext branch of 3FS, its Fire-Flyer File System, under the MIT license, together with a 15-page system paper. Pandaily reported the release on 19 December 2026. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What is new in vnext"
+    },
+    {
+      "t": "p",
+      "x": "3FS is a distributed file system built for AI training and inference workloads, combining modern SSDs with RDMA networks, strong consistency through chain replication and stateless metadata services backed by a transactional key-value store such as FoundationDB. Compared with the main branch, vnext adds two things. The first is erasure coding support. The second is a dedicated KVCache client: where cache data was previously stored as regular files, the new client talks to the storage service directly through its chunk API. [1]"
+    },
+    {
+      "t": "p",
+      "x": "That second change matters because a KV cache is not really a file workload. It is a stream of chunks that inference servers write once and read back by prefix, so addressing chunks directly removes a layer of filesystem bookkeeping from the hot path. DeepSeek also positions the cache tier as a cost-effective alternative to DRAM-based caching, with higher throughput and far larger capacity. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "100 PiB of cache, in DeepSeek's numbers"
+    },
+    {
+      "t": "p",
+      "x": "All of the following figures are DeepSeek's own production measurements, not independent benchmarks. In its serving deployment, a dedicated 300-node 3FS instance stores about 100 PiB of KVCache. Over one day it sustains average aggregate read bandwidth of 6.3 TiB/s, peaking at 10.8 TiB/s, and average write bandwidth of 530 GiB/s, peaking at 858 GiB/s, with a median read latency of 14.7 ms per request. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Hit rates average about 95.0% for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro across a full week, DeepSeek reports. [1]",
+        "Cache entries live for at least 2.7 days on API workloads and at least 7.7 days for chatbot sessions, so a returning conversation can still find its prefix cached. [1]",
+        "Across its deployments, DeepSeek says its training and inference clusters serve more than 100 trillion tokens per day and store roughly 1 exbibyte of data in total, according to the paper as reported by Pandaily. [2]",
+        "More than 10% of sampled conversations exceed 150,000 tokens, which is why cache capacity, not just cache speed, drives the design. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Erasure coding and the economics of a hit"
+    },
+    {
+      "t": "p",
+      "x": "Keeping 100 PiB of cache durable with full copies would waste most of the disks. Production cache chunks therefore use a 10+2 erasure coding scheme, ten data fragments plus two parity fragments, which tolerates fragment loss while keeping disk utilization above 95%, according to the paper as reported by Pandaily. The trade-off is familiar from storage engineering: rebuilding a lost fragment means reading the surviving pieces, so protection costs bandwidth exactly when the cluster is degraded. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The paper also spells out why DeepSeek invests so heavily in hit rate. Where cached input tokens cost a small fraction of uncached computation, raising the hit rate from 95% to 99% removes most of the remaining cache-miss recomputation and cuts user input costs by about 57%, by DeepSeek's calculation. In other words, the last few percentage points of cache hits are worth more than the first ninety, because they shrink the expensive miss slice from 5% to 1%. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What you can actually run"
+    },
+    {
+      "t": "p",
+      "x": "The code is public on GitHub under the MIT license, with a reproducible Ubuntu 24.04 Docker build environment, and the repository warns that a full build with tests wants roughly 32 GiB of RAM and 60 GiB of free disk. This is production infrastructure with production prerequisites: RDMA networking, FoundationDB metadata and modern SSDs are part of the design, not optional extras. So 3FS vnext is best read as a reference architecture with unusually concrete operating numbers, not as a drop-in cache for a small cluster. Whether other labs match that disclosure, and whether anyone reproduces the bandwidth and hit-rate figures outside DeepSeek's fleet, is the open question. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is DeepSeek 3FS vnext?",
+      "a": "The vnext branch of DeepSeek's Fire-Flyer File System, a distributed storage system for AI training and inference. Compared with the main branch it adds erasure coding support and a dedicated KVCache client that uses the chunk API directly, and it is published under the MIT license with a 15-page system paper. [1][2]"
+    },
+    {
+      "q": "How large is DeepSeek's KV cache cluster?",
+      "a": "DeepSeek reports a dedicated 300-node 3FS instance storing about 100 PiB of KVCache on SSDs, with average read bandwidth of 6.3 TiB/s, peaks of 10.8 TiB/s and a 14.7 ms median read latency. These are the company's own production measurements. [1]"
+    },
+    {
+      "q": "What hit rates does DeepSeek report?",
+      "a": "About 95.0% on average for DeepSeek-V4-Flash and 97.6% for DeepSeek-V4-Pro over a full week, with cache lifetimes of at least 2.7 days for API workloads and 7.7 days for chatbot sessions. [1]"
+    },
+    {
+      "q": "Why does 3FS vnext use 10+2 erasure coding?",
+      "a": "Ten data fragments plus two parity fragments protect production cache chunks against fragment loss while keeping disk utilization above 95%, according to the paper as reported by Pandaily, instead of paying for full extra copies. [2]"
+    },
+    {
+      "q": "Can I run 3FS vnext myself?",
+      "a": "The MIT-licensed code and a Docker build environment are public, but the design assumes RDMA networking, FoundationDB metadata and modern SSDs, and a full build with tests needs roughly 32 GiB of RAM and 60 GiB of disk. It is a reference architecture, not a small-cluster product. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "deepseek-ai/3FS, vnext branch: Fire-Flyer File System with erasure coding and KVCache client",
+      "publisher": "GitHub / DeepSeek",
+      "url": "https://github.com/deepseek-ai/3FS/tree/vnext",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "DeepSeek Open-Sources 3FS vnext Storage Architecture and System Paper",
+      "publisher": "Pandaily",
+      "url": "https://pandaily.com/deepseek-open-sources-3fs-vnext-storage-architecture-system-paper",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "3FS system paper (PDF, vnext branch)",
+      "publisher": "GitHub / DeepSeek",
+      "url": "https://github.com/deepseek-ai/3FS/blob/vnext/docs/3fs_paper.pdf",
+      "accessed": "2026-12-20"
+    }
+  ]
+}
