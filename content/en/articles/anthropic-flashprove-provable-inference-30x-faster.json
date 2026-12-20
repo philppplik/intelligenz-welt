@@ -1,0 +1,128 @@
+{
+  "slug": "anthropic-flashprove-provable-inference-30x-faster",
+  "lang": "en",
+  "type": "news",
+  "title": "Anthropic FlashProve: Proving Which AI Model Answered, 30x Faster",
+  "dek": "Anthropic updated FlashProve on 17 December 2026. Its zero-knowledge proofs of AI inference now run up to 30x faster, hide the model architecture, can prove safeguards ran and cover requests of up to 256k tokens.",
+  "published": "2026-12-20T08:06:40+01:00",
+  "modified": "2026-12-20T08:06:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Anthropic FlashProve",
+    "provable inference",
+    "zero-knowledge proofs",
+    "AI verification",
+    "zkSNARK",
+    "open source"
+  ],
+  "key_takeaways": [
+    "Anthropic released an update to FlashProve, its open-source research prototype for provable inference, on 17 December 2026. A provider commits to a model in advance and attaches a cryptographic proof that each reply is consistent with that model, without revealing the weights. [1]",
+    "Proving throughput is up to 30x higher than the November release, at up to 3,680 tokens per second per H100 on 1k-token requests, or 2,900 with architecture hiding, up from 110. Anthropic estimates the overhead at 3 to 5 times the cost of vLLM prefill, and verifying takes 0.3 to 0.6 seconds on one CPU core at 1k tokens. These are Anthropic figures. [1]",
+    "New in this release: architecture hiding, so a provider publishes only a class of architectures, proof that safeguards ran on the request and reply, contexts of up to 8k tokens in short mode or 256k in long mode, a bf16 proof of concept and a formally verified fast Rust verifier that also runs in a browser via WebAssembly. [1]",
+    "FlashProve 2, version 0.20.0, is on GitHub under Apache 2.0 with exceptions. The repository calls it research that is not maintained and takes no contributions, and Anthropic says the protocol has had no independent security audit. [1][2]"
+  ],
+  "hero": {
+    "alt": "Evening data center corridor with a sealed metal lockbox and padlock on a steel cart, rows of dark server cabinets with small blue lights, a coiled fiber spool and window light",
+    "caption": "FlashProve lets a provider prove a reply fits the model it committed to, without revealing the weights or, now, the architecture. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "When an AI service answers, the customer usually has to trust that the promised model actually produced the reply. Anthropic's FlashProve attacks that trust problem with cryptography. First released in November 2026 as an open-source research prototype, it lets a provider attach a proof that its replies are consistent with a model it committed to in advance, without revealing the weights. The update Anthropic published on 17 December 2026 is about making those proofs cheap and private enough for real workloads. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the proof actually guarantees"
+    },
+    {
+      "t": "p",
+      "x": "FlashProve is a commit-and-prove zkSNARK, a zero-knowledge proof system, aimed at prefill, the phase where a model processes a known token sequence in one parallel pass. In the setup Anthropic describes, the provider commits to its secret weights once, its normal inference server generates replies, and a separate recomputation server reruns the committed model over each batch of prompts and replies to produce the proof. The client then checks the proof with a verifier. Serving and proving stay separate, so the inference server does not need to be modified and replies do not wait for a proof. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The guarantee is weaker than it may sound, and Anthropic says so plainly. A proof shows that a reply is, on the whole, consistent with what an honest server could plausibly have sent. It does not guarantee a token-for-token match. The system proves a bound on a Divergence-From-Reference score, and that score is not a perfect measure: an honest reply may score badly and a manipulated one may score well. Confidence that a different model was not swapped in comes from proofs across many tokens and varied prompts, not from a single proof. Close variants can still pass. In Anthropic's tests, replies from a 4-bit version of a model generally passed checks against the committed 10-bit version on English text, while replies from an entirely different model almost never did. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "30x faster, with the caveats attached"
+    },
+    {
+      "t": "p",
+      "x": "The headline number is efficiency. Anthropic reports proving throughput of up to 3,680 tokens per second per H100 on 1k-token requests, and 2,900 tokens per second with architecture hiding, up from 110 tokens per second in the previous release. That is up to 30x higher, achieved while using more precise 10-bit and 12-bit integer versions of the model rather than 4-bit. The company estimates the overhead at 3 to 5 times the cost of vLLM prefill, or 4 to 7 times with architecture hiding, and puts verification at 0.3 to 0.6 seconds on one CPU core for a 1k-token request. All of these are Anthropic's own measurements, on Llama 4 Maverick. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Two comparisons deserve care. The previous release ran the prover on one H100 and produced one proof per request, proving that the next token was the model's greedy choice. This release proves a score bound over whole replies from an unmodified vLLM server, greedy or sampled from a seed fixed in advance, which Anthropic itself calls weaker than an exact match. Anthropic also revised its old baseline after finding a faster vLLM setup, which pushed the previous high-load overhead from about 95 times to about 170 times vLLM. And the new numbers are, in Anthropic's words, relatively optimistic: real traffic pads requests and proves the chat history again at each turn, so on synthetic loads the fast variant took 6 to 16 times vLLM serving time for chats and 160 to 190 times as long for long agent sessions. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Three variants: a fast 10-bit variant with public architecture and weight summary statistics that can fingerprint the model, a 12-bit architecture-hiding variant, and a bf16 variant that commits to the original weights without quantization. [1]",
+        "Longer contexts: up to 8k tokens in short-context mode on one GPU, or up to 256k tokens in long-context mode spread over several GPUs. The fast variant reaches 256k, while architecture hiding and bf16 reach 128k. At 256k, Anthropic reports the fast variant dropping to 247 tokens per second per H100. [1]",
+        "Repository numbers: the FlashProve 2 README lists the fastest variant at 3,680 tokens per second per H100 for 1K requests in batches of 344, with a 23.2 MB proof, measured on eight H100s with Llama 4 Maverick. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Hiding the architecture, proving the safeguards"
+    },
+    {
+      "t": "p",
+      "x": "The privacy additions matter for closed models. Previously, FlashProve assumed the model architecture was public. Now the provider publishes only a class of architectures, written in a domain-specific language that combines blocks such as attention, mixtures of experts and state-space layers, and the commitment and proofs are designed to hide which model in the class is in use. As a proof of concept, Anthropic hid two quite different models, Llama 4 Maverick and NVIDIA's Nemotron 3 Super, in one class. The same language can specify safeguard constraints, so a provider can commit to both a model specification and a safeguard specification and prove that the safeguards ran on the request and the reply. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The bf16 variant is a step toward proving the computation production models actually run. Instead of a quantized integer model, it commits to the original bf16 weights. It remains a research proof of concept: Anthropic fixes its own rounding rule rather than reproducing GPU arithmetic, so small differences remain. On the checking side, a new fast Rust verifier joins the formally verified Lean verifier. Using Aeneas, Anthropic proves its core logic accepts only what the Lean verifier accepts, while surrounding code and low-level optimizations are tested without that guarantee. The Rust verifier also compiles to WebAssembly, so it can run in a browser. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Research prototype, not a deployment"
+    },
+    {
+      "t": "p",
+      "x": "Anthropic is unusually explicit about the limits. The protocol relies only on the BLAKE2b hash function, modeled as a random oracle, which the authors call plausibly post-quantum, but it remains a research prototype with no independent security audit. The GPU prover's hiding is tested, not Lean-proven. In one of 15 checks at 128k tokens, a classifier told two models' proofs apart slightly better than chance, which Anthropic attributes most likely to luck. The protocol and implementation were largely designed and written by Claude under human direction, which is exactly why the authors lean on formal verification and open code for confidence. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The code matches that framing. FlashProve 2, version 0.20.0, is published on GitHub under Apache 2.0 with exceptions, and the README describes it as released research that is not maintained and takes no contributions. It also warns that no proof names the model: someone trusted who sees the commitment must vouch for the weights. So the December update does not put provable inference into production. What it does is move the cost from clearly impractical toward arguable, and add the two properties closed providers would need, hidden architecture and safeguard proofs, while leaving the audit and deployment questions open. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Anthropic FlashProve?",
+      "a": "An open-source research prototype for provable inference, first released in November 2026 and updated on 17 December 2026. A provider commits to a model in advance and attaches a cryptographic proof that each reply is consistent with that model, without revealing the weights. [1]"
+    },
+    {
+      "q": "How fast is the new FlashProve?",
+      "a": "Anthropic reports up to 3,680 tokens per second per H100 on 1k-token requests, or 2,900 with architecture hiding, up from 110 in the previous release. It estimates overhead at 3 to 5 times vLLM prefill cost, with verification at 0.3 to 0.6 seconds on one CPU core at 1k tokens. These are Anthropic figures, and the company calls them relatively optimistic for real traffic. [1]"
+    },
+    {
+      "q": "Does a FlashProve proof guarantee the exact model answered?",
+      "a": "No. It proves a bound on a divergence score, so a reply is shown to be consistent with the committed model as a whole, not matched token for token. Confidence against a model swap comes from many proofs across varied prompts, close variants can still pass, and no proof names the model, so a trusted party must vouch for the commitment. [1][2]"
+    },
+    {
+      "q": "What is new in the December 2026 FlashProve update?",
+      "a": "Architecture hiding through a published class of architectures, proof that safeguards ran on request and reply, contexts up to 8k tokens in short mode or 256k in long mode, a bf16 proof of concept, and a formally verified fast Rust verifier that also runs in a browser via WebAssembly. [1]"
+    },
+    {
+      "q": "Is FlashProve ready for production use?",
+      "a": "Anthropic calls it a research prototype with no independent security audit. Version 0.20.0 is on GitHub under Apache 2.0 with exceptions, and the repository says it is not maintained and takes no contributions. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Progress on FlashProve: New features and improved efficiency",
+      "publisher": "Anthropic",
+      "url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "FlashProve: A research prototype for zero-knowledge proofs of AI inference",
+      "publisher": "Anthropic on GitHub",
+      "url": "https://github.com/anthropics/FlashProve",
+      "accessed": "2026-12-20"
+    }
+  ]
+}
