@@ -1,0 +1,90 @@
+{
+  "slug": "logtide-1-9-trace-sampling-ki-gespraeche",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Logtide 1.9: Gespräche und Trace-Stichproben",
+  "dek": "Logtide ordnet zusammengehörige Modellaufrufe in einer Gesprächsansicht. Der Release ergänzt Warnregeln für Spans und eine Stichprobe, die vollständige Traces behält oder verwirft.",
+  "short_answer": "Logtide 1.9 gruppiert Traces über die Gesprächs-ID und ergänzt Regeln für Warnungen zu einzelnen Spans. Bei der Stichprobe werden vollständige Traces behalten oder verworfen. Hochgerechnete Kennzahlen sind markiert. Das Sampling behält fehlgeschlagene Traces laut Hersteller nicht automatisch; Nachrichtentexte erscheinen nur bei entsprechender Erfassung.",
+  "published": "2026-12-20T10:30:00+01:00",
+  "modified": "2026-12-20T10:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "logtide",
+    "1",
+    "9",
+    "trace"
+  ],
+  "key_takeaways": [
+    "Gespräche werden über eine ID gruppiert.",
+    "Texterfassung hängt vom SDK ab.",
+    "Stichproben behalten vollständige Spuren oder verwerfen sie.",
+    "Geschätzte Zählwerte werden gekennzeichnet."
+  ],
+  "hero": {
+    "alt": "Blaue Kacheln mit Bögen über einem Punktraster.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Logtide hat seine Trace-Ansicht in Version 1.9 überarbeitet. Der Versionsbeitrag beschreibt eine gefilterte Liste, Warnregeln und eine Ansicht für Gespräche mit KI-Assistenten. Für den Betrieb sind zwei Entscheidungen besonders wichtig: Welche Inhalte sendet die eigene Anwendung überhaupt, und welcher Teil der Spuren soll gespeichert werden? Die neue Ansicht erspart diese Entscheidungen nicht. Der Entwickler weist außerdem darauf hin, dass auf 1.9.0 noch am selben Tag Version 1.9.1 mit zwei Korrekturen folgte [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Gespräch kann aus vielen Traces bestehen"
+    },
+    {
+      "t": "p",
+      "x": "Wenn eine Anwendung jeden Gesprächsschritt als eigenen Trace erfasst, liegen die Daten eines Chats über mehrere Spuren verteilt. Logtide gruppiert sie anhand der Gesprächs-ID. Die Ansicht zeigt Gesprächsschritte, Modellaufrufe, Tokenzahlen und Fehler; vom Gesprächsschritt kann man zur jeweiligen Spur wechseln. Der Nachrichteninhalt ist nur vorhanden, wenn ihn das eingesetzte SDK tatsächlich erfasst. Laut Entwickler greifen vor dem Speichern dieselben Regeln zum Maskieren personenbezogener Daten wie für andere Inhalte. Daraus folgt keine Garantie, dass jede vertrauliche Angabe zuverlässig entfernt wird [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Eine Stichprobe löscht keine halben Spuren"
+    },
+    {
+      "t": "p",
+      "x": "Pro Projekt lässt sich laut Blog einstellen, welcher Anteil der Traces gespeichert wird. Die Auswahl verwendet die Trace-ID. Dadurch bleibt eine ausgewählte Spur vollständig, statt dass einzelne Teile derselben Spur fehlen. Logtide rechnet Zählwerte und Fehlerraten hoch und kennzeichnet diese Schätzungen. Der Unterschied ist praktisch: Eine Schätzung kann zeigen, wie oft ein Problem ungefähr auftrat. Sie kann den tatsächlichen Verlauf einer verworfenen Spur nicht wiederherstellen. Fehler werden bei diesem Verfahren nicht automatisch bevorzugt gespeichert [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Bei Warnungen zählt der Startzeitpunkt"
+    },
+    {
+      "t": "p",
+      "x": "Warnregeln können unter anderem an Fehlerrate, Durchsatz oder ein Latenzperzentil anknüpfen. Laut Anbieter wird ein Span erst gespeichert, wenn er endet, zählt aber zu dem Zeitraum, in dem er begann. Ein langer Vorgang kann deshalb bei einem zu kurzen Fenster durch die Regel fallen. Für die Einrichtung empfiehlt sich ein Test mit unterschiedlich langen Vorgängen, nicht nur mit kurzen Beispielanfragen. Erst dabei wird sichtbar, ob Warnung und Zeitfenster die Arbeit abdecken, die das Team beobachten will [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Grundlage ist die technische Produktankündigung, kein eigener Test. Wer seltene Fehler einzeln nachverfolgen muss, sollte die Auswahl der gespeicherten Spuren getrennt von der Hochrechnung beurteilen. Ein Team kann daher die Stichprobe für die allgemeine Übersicht anders einstellen als für die Fehlersuche. Selbst ein rechnerisch korrigierter Gesamtwert liefert nicht die fehlenden Einzelbelege [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Logtide 1.9.0: Traces Rebuilt (Plus Span Alerts and AI Conversations) | LogTide",
+      "publisher": "Logtide",
+      "url": "https://logtide.dev/blog/logtide-1-9-0/",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die Nachrichten immer lesbar?",
+      "a": "Nein, nur wenn die Anwendung die Inhalte erfasst."
+    },
+    {
+      "q": "Behält Logtide alle Fehler?",
+      "a": "Nicht bei der beschriebenen Stichprobe."
+    }
+  ],
+  "related": [
+    "dash0-ai-observability-agenten-gespraeche-evals",
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg",
+    "agentic-eval-aufbau-pflege-leitfaden"
+  ],
+  "seo_desc": "Logtide 1.9 führt KI-Gespräche aus mehreren Traces zusammen und kennzeichnet hochgerechnete Werte. Nicht jeder Fehler bleibt beim Sampling erhalten."
+}
