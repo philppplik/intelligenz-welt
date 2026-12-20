@@ -1,0 +1,126 @@
+{
+  "slug": "engineai-awaken-hi-sim-weights-humanoid-robot-data",
+  "lang": "en",
+  "type": "news",
+  "title": "EngineAI Awaken-HI: Open Humanoid Robot Weights, Closed Data",
+  "dek": "EngineAI published a simulation fine-tuned Awaken-HI checkpoint under Apache 2.0 and the Awaken-Human-Sim teleoperation dataset on 19 December 2026. The weights are open, the training data is not.",
+  "published": "2026-12-20T12:02:28+01:00",
+  "modified": "2026-12-20T12:02:28+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "EngineAI Awaken-HI",
+    "humanoid robot",
+    "vision-language-action model",
+    "robotics dataset",
+    "open weights",
+    "teleoperation"
+  ],
+  "key_takeaways": [
+    "EngineAI's Awaken-HI model repository now lists two checkpoints: the pretrained model and Awaken_HI-sim, fine-tuned on the Awaken-Human-Sim dataset for 18 tasks. The model weights are released under the Apache License 2.0, but running them also requires the separately licensed Qwen3-VL-2B-Instruct backbone. [1]",
+    "Awaken-Human-Sim, published on 19 December 2026, holds 1,795 human teleoperation demonstrations of a simulated T800 humanoid, 968,852 frames or about 8 hours 58 minutes at 30 Hz, split into 1,615 training and 180 held-out test episodes. These are EngineAI's figures. [2]",
+    "The dataset license is much tighter than the weights license: non-commercial academic research and teaching only, no redistribution, and prior written authorization from EngineAI for commercial use or for releasing models trained on the data. [2]",
+    "Awaken-HI builds on Awaken-Human, about 50,000 hours of first-person stereo video with synchronized whole-body motion across more than 100 skills. EngineAI reports a 93.75% mean success rate across eight real-robot tasks after full-corpus pretraining and T800 adaptation; that is the company's own evaluation, not an independent test. [1][3]"
+  ],
+  "hero": {
+    "alt": "Evening robotics test hall with a blue-grey robotic arm on a mobile base carrying a woven basket toward an open refrigerator, a parts cart with tools, crates, a chair and an oven unit by tall windows",
+    "caption": "Awaken-Human-Sim records whole-body tasks such as carrying a basket, opening a refrigerator and loading a cart in simulation. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Humanoid robot models usually arrive as a video. EngineAI has now put files behind the video: its Awaken-HI repository on Hugging Face lists a pretrained checkpoint and a second one, Awaken_HI-sim, fine-tuned on a new simulation dataset for 18 tasks, while the dataset itself, Awaken-Human-Sim, was published on 19 December 2026. The catch sits in the licenses. The weights are Apache 2.0, the data is not. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What Awaken-HI is"
+    },
+    {
+      "t": "p",
+      "x": "Awaken-HI is a vision-language-action model for humanoid loco-manipulation, meaning walking and handling objects as one task rather than two. According to EngineAI, it predicts human motion and retargeted robot actions with one shared action expert, so human trajectories directly supervise what the robot learns. The underlying corpus, Awaken-Human, pairs approximately 50,000 hours of first-person stereo video with synchronized whole-body human motion and covers more than 100 skills. The paper was submitted on 19 November 2026 and revised on 14 December. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "EngineAI reports that more human pretraining data reduced held-out action prediction error following an empirical scaling law and raised real-robot success. After full-corpus pretraining and adaptation to its T800 humanoid, the company reports a mean success rate of 93.75% across eight individual tasks, against 57.5% for pi0.5 and 58.75% for GR00T N1.7 in its own table, plus 90% on an industrial stocking task and 80% on household tidying. All of these are EngineAI's measurements on its own robot and task setup, not independent results. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The new simulation dataset, in numbers"
+    },
+    {
+      "t": "p",
+      "x": "Awaken-Human-Sim is smaller and more concrete than the 50,000 hour corpus. Human operators controlled a simulated T800 humanoid in EngineAI's SimLab environment across 18 whole-body tasks, from opening a refrigerator to loading and carrying a basket. Each frame pairs the robot's stereo view with its measured state, target action and current instruction. EngineAI lists 1,795 demonstrations spanning 968,852 frames, about 8 hours 58 minutes at 30 Hz, with two synchronized 224 by 224 RGB views per episode and 62 stages across the 18 tasks, packaged as one LeRobot v2.1 dataset with a 3.80 GB archive. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Split: 1,615 training episodes and 180 test episodes, 10 held-out episodes per task. Episodes are disjoint, but EngineAI notes a single collection session may contribute to both splits, and the test split supports offline evaluation only; closed-loop evaluation requires the simulator. [2]",
+        "Tasks include carrying a box, pushing a chair, opening an oven, a door and a refrigerator, picking up a power drill, pushing a cart and loading parts, and discarding a bottle. The cart task alone accounts for 232,338 frames, the largest share. [2]",
+        "Reference run: EngineAI says its Awaken-HI run on this data used 40,000 steps, a global batch of 32, 30 Hz actions and a 50-step horizon, with normalization statistics covering only the training split. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Open weights, closed data"
+    },
+    {
+      "t": "p",
+      "x": "The two releases pull in opposite directions. The model weights in the Awaken-HI repository are released under the Apache License 2.0, one of the most permissive licenses in common use, though each checkpoint must be loaded with the configuration and normalization statistics from its own directory, loading is strict about missing or unexpected parameters, and the Qwen3-VL-2B-Instruct weights are also required under their own terms. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The dataset is offered for non-commercial academic research and teaching only. You may train, fine-tune and evaluate models for those purposes, but you may not redistribute the dataset or modified subsets, and commercial use or the release of models trained or fine-tuned on the data, including weights, LoRA adapters and deltas, needs prior written authorization from EngineAI. Publishing methods and aggregate results without reproducing dataset content is allowed. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What this does and does not prove"
+    },
+    {
+      "t": "p",
+      "x": "For researchers, the practical gain is inspectability: a downloadable checkpoint pair, a documented teleoperation dataset with a held-out split, and a reference training configuration. What it does not establish is that the simulation checkpoint performs on real hardware; the dataset card itself separates offline test episodes from closed-loop evaluation in the simulator, and the headline 93.75% figure comes from EngineAI's separate real-robot evaluation after full-corpus pretraining, not from Awaken-Human-Sim alone. Anyone building on the release should also keep the license split straight: Apache 2.0 for the weights, a restrictive research license for the data, and separate terms again for the Qwen backbone. [1][2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What did EngineAI release in December 2026?",
+      "a": "A simulation fine-tuned Awaken-HI checkpoint, Awaken_HI-sim, alongside the pretrained checkpoint in its Hugging Face model repository, and the Awaken-Human-Sim teleoperation dataset, published on 19 December 2026. [1][2]"
+    },
+    {
+      "q": "What is Awaken-HI?",
+      "a": "A vision-language-action model for humanoid loco-manipulation that predicts human motion and retargeted robot actions with one shared action expert, pretrained on Awaken-Human, about 50,000 hours of first-person stereo video with synchronized whole-body motion across more than 100 skills. [1][3]"
+    },
+    {
+      "q": "How big is Awaken-Human-Sim?",
+      "a": "EngineAI lists 1,795 demonstrations and 968,852 frames, about 8 hours 58 minutes at 30 Hz, across 18 whole-body tasks, split into 1,615 training and 180 test episodes, in a 3.80 GB LeRobot v2.1 archive. [2]"
+    },
+    {
+      "q": "Can I use Awaken-HI commercially?",
+      "a": "The model weights are under the Apache License 2.0, but the Qwen3-VL-2B-Instruct backbone has its own terms, and the Awaken-Human-Sim dataset is non-commercial academic research and teaching only, with no redistribution and prior written authorization required for commercial use or releasing models trained on it. [1][2]"
+    },
+    {
+      "q": "How good is Awaken-HI on a real robot?",
+      "a": "EngineAI reports a 93.75% mean success rate across eight individual tasks after full-corpus pretraining and T800 adaptation, ahead of pi0.5 and GR00T N1.7 in its own table. That is the company's evaluation on its own robot, not an independent test, and the simulation dataset's test split supports offline evaluation only. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "EngineAI-Embodied/Awaken-HI model card",
+      "publisher": "EngineAI on Hugging Face",
+      "url": "https://huggingface.co/EngineAI-Embodied/Awaken-HI",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Awaken-Human-Sim dataset card",
+      "publisher": "EngineAI on Hugging Face",
+      "url": "https://huggingface.co/datasets/EngineAI-Embodied/Awaken-Human-Sim",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience (arXiv:2611.26420)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.26420",
+      "accessed": "2026-12-20"
+    }
+  ]
+}
