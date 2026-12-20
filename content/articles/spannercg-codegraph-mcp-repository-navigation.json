@@ -1,0 +1,90 @@
+{
+  "slug": "spannercg-codegraph-mcp-repository-navigation",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "SpannerCG: Codebeziehungen statt bloßer Dateisuche",
+  "dek": "Google stellt ein Werkzeug vor, das Beziehungen zwischen Codebestandteilen in Spanner ablegt. Ein Coding-Agent kann den Graphen per MCP abfragen, bevor er Dateien durchsucht.",
+  "short_answer": "SpannerCG baut aus Repositorien einen Codegraphen in Spanner. Coding-Agenten können Definitionen und Aufrufpfade über MCP abfragen. Google meldet in internen Tests bis zu 50 Prozent weniger Token und bis zu 65 Prozent weniger Werkzeugaufrufe. Die Höchstwerte beziehen sich auf die untersuchten Aufgaben.",
+  "published": "2026-12-20T10:40:00+01:00",
+  "modified": "2026-12-20T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "spannercg",
+    "codegraph",
+    "mcp",
+    "repository"
+  ],
+  "key_takeaways": [
+    "SpannerCG legt Codebeziehungen in einem Graphen ab.",
+    "Coding-Agenten können sie über MCP abfragen.",
+    "Die Tokenzahlen stammen aus Google-Tests.",
+    "Die laufende Pflege des Graphen gehört zur Bewertung."
+  ],
+  "hero": {
+    "alt": "Zwei Reihen blauer Knoten sind über einen Mittelpunkt verbunden.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Google Cloud stellt mit SpannerCG einen quelloffenen Indexer und ein MCP-Werkzeug für Coding-Agenten vor. Der Indexer baut einen Graphen aus dem Code eines Repositoriums. Ein Agent kann diesen Graphen abfragen, bevor er größere Mengen an Dateien liest. Der Anwendungsfall ist die Navigation: Wo ist eine Funktion definiert, welche Komponenten rufen sie auf, und welche Tests könnten von einer Änderung berührt sein? Der Graph soll die Suche nach solchen Beziehungen verkürzen. Er entscheidet nicht selbst, welche Änderung fachlich richtig ist [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was im Graphen liegt"
+    },
+    {
+      "t": "p",
+      "x": "SpannerCG erfasst laut Google unter anderem Syntaxstrukturen, Symboldefinitionen, Aufrufpfade und Beziehungen über Repositorien hinweg. Die Analyse der Quelldateien läuft lokal oder in der eigenen Build-Umgebung; der Graph liegt als strukturierte Metadaten in einer vom Kunden verwalteten Spanner-Instanz. Die Unterscheidung ist relevant: Quelldateien und daraus gewonnene Strukturinformationen sind nicht dasselbe. Auch Symbole, Verweise und Abhängigkeiten können für ein Projekt vertraulich sein. Die Beschreibung der Architektur ersetzt deshalb keine Prüfung darüber, welche Informationen ein konkreter Agent später in eine Modellanfrage übernimmt [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Was Google gemessen hat"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter verglich laut Blog gewöhnliche Dateisuche durch Agenten mit Abfragen über SpannerCG in eigenen A/B-Tests auf quelloffenen Repositorien. Google nennt bis zu 50 Prozent weniger Token und bis zu 65 Prozent weniger Werkzeugaufrufe. Das sind Höchstwerte. Die Ersparnis hing laut Anbieter unter anderem von Programmiersprache, Aufbau des Repositoriums, Modellaufwand und Ausgabelimits der Agentenumgebung ab. Ein kurzer Suchpfad für dieselbe Aufgabe ist ein anderer Befund als geringere Gesamtkosten einschließlich Aufbau, Pflege und Betrieb des Indexes [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wann sich ein Vergleich lohnt"
+    },
+    {
+      "t": "p",
+      "x": "Wer einen Versuch plant, kann dieselbe Aufgabe einmal mit normaler Dateisuche und einmal mit dem Graphen bearbeiten lassen. Neben den Tokenzahlen lohnt ein Blick auf die ausgewählten Dateien und Tests. Ein kleinerer Kontext ist nur dann hilfreich, wenn die für die Aufgabe nötigen Beziehungen darin noch vorkommen. Google sieht eine Aktualisierung des Indexes über die Build-Umgebung vor. Das macht den Stand des Graphen zu einer wichtigen Bedingung für einen Vergleich [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Zahlen und Funktionsbeschreibung stammen aus dem Anbieterblog. Ein Nutzen aus öffentlichen Repositorien lässt sich nicht direkt auf einen eigenen Dienst übertragen. Ein günstigerer Testlauf wäre daher erst ein Anlass, einen längeren Vergleich unter realer Last zu planen. Offene Quellen für das Werkzeug bedeuten außerdem nicht, dass der vorgesehene Betrieb ohne Spanner auskommt [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cut AI coding agent token costs with code graphs on Spanner | Google Cloud Blog",
+      "publisher": "Google Cloud",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wo speichert das Werkzeug den Graphen?",
+      "a": "Laut Google in einer kundenseitig verwalteten Spanner-Instanz."
+    },
+    {
+      "q": "Gelten bis zu 50 Prozent weniger Token allgemein?",
+      "a": "Nein. Es sind Höchstwerte aus eigenen Tests von Google."
+    }
+  ],
+  "related": [
+    "cocomem-coding-agenten-sitzungshistorie-durchsuchbar-lokal",
+    "ekodb-v1-datenbank-suche-cache-mcp-sdks",
+    "crush-1-0-charm-terminal-coding-agent-interaktives-terminal"
+  ],
+  "seo_desc": "SpannerCG indiziert Symbole und Aufrufpfade für Coding-Agenten. Google meldet geringeren Tokenbedarf in eigenen Tests, keine allgemeine Kostengarantie."
+}
