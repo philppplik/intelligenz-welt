@@ -1,0 +1,131 @@
+{
+  "slug": "liquid-ai-parattt-parallel-test-time-training-deep-memory",
+  "lang": "en",
+  "type": "news",
+  "title": "Liquid AI ParaTTT: Deep Model Memory That Trains 7.3x Faster",
+  "dek": "Liquid AI published ParaTTT on 18 December 2026, a way to parallelize test-time training layers whose memory is a small neural network. Its 340M model trained 7.3 times faster than TTT-MLP, the company reports.",
+  "published": "2026-12-20T14:00:03+01:00",
+  "modified": "2026-12-20T14:00:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Liquid AI ParaTTT",
+    "test-time training",
+    "recurrent language model",
+    "Gated DeltaNet",
+    "Mamba-2",
+    "long context memory"
+  ],
+  "key_takeaways": [
+    "ParaTTT, published by Liquid AI on 18 December 2026, estimates the memory updates for all tokens in parallel and then refines those estimates together. If the estimates stop changing, the result matches learning one token at a time exactly. [1][2]",
+    "Liquid AI reports 56,900 training tokens per second for its 340M ParaTTT model on eight AMD MI325X GPUs, against 7,800 for TTT-MLP, or 7.3 times the end-to-end throughput, and about half the throughput of Gated DeltaNet. These are the company's measurements. [1]",
+    "On document recall, Liquid AI's 1.3B ParaTTT model without attention layers recovered the requested field on 62.8% of SWDE web page examples, ahead of Gated DeltaNet at 59.0% and Mamba-2 at 56.7% in the same table, but well behind a same-size Transformer at 75.3%. [1]",
+    "More accuracy is not automatically better here: raising the same 1.3B model from two to ten refinement rounds while reading the prompt cut SWDE accuracy from 62.8% to 44.4%, because the model adapts to the approximation it saw in training. [1]",
+    "The official implementation is public under the MIT license with 340M and 1.3B configurations, but it ships code and configs, not pretrained checkpoints, and the paper's convergence proof covers conditions the trained models fall outside. [1][3]"
+  ],
+  "hero": {
+    "alt": "Evening archive reading room with tall shelves of blue-grey binders, a long oak table with parallel rows of blank paper folders and document boxes, a brass lamp, a blue mug and a magnifying glass by tall windows",
+    "caption": "ParaTTT lets a model memory learn from a whole document in parallel instead of one token at a time, then refine the updates together. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "What if a language model's memory were itself a small neural network that keeps learning while it reads? That is the idea behind test-time training layers, and on 18 December 2026 Liquid AI published ParaTTT, a method to make that learning run in parallel instead of token by token. The headline number is speed: the company's 340-million-parameter model trained 7.3 times as fast as the earlier TTT-MLP approach. The more interesting number may be what happened when the approximation got more accurate. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why deep memory was slow"
+    },
+    {
+      "t": "p",
+      "x": "With full attention, a model can look back at a product listing when you ask for the price, but it caches a key and a value for every token, so doubling the page doubles the cache. Recurrent models such as Mamba-2 and Gated DeltaNet instead compress what they have read into a fixed-size matrix and process chunks of tokens in parallel. A test-time training layer replaces that matrix with a small neural network, in Liquid AI's case a two-layer MLP, whose weights serve as the memory and update by gradient descent as each token arrives, including at inference time. The memory stays the same size as the document grows, and it can learn its own features, but each token has to wait for the previous update, which is exactly what GPUs are bad at. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How ParaTTT parallelizes the updates"
+    },
+    {
+      "t": "p",
+      "x": "ParaTTT starts with a guess of zero for every hidden gradient, the signal that tells the memory's first layer how to change, so at first only the readout layer learns. Each refinement round then has three parallel steps: compute the features for every token from the estimated earlier updates, run the exact gated delta rule to get the prediction error at every token, and backpropagate those errors into new gradient estimates. On the next round, token 16 can use all 15 revised updates, and the last token of a 4,096-token prompt can use all 4,095. When the gradients that come back agree with the ones put in, another round changes nothing. That fixed point is exactly what sequential, token-by-token learning would have produced. Training and prompt processing stop early, usually after two rounds, so the result is an approximation; generation then takes one exact gradient step per new token. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The paper, first submitted on 28 October 2026 and revised to version 3 on 16 December, proves geometric convergence for a two-layer variant under contraction conditions, meaning each round cuts the largest gradient error by at least a fixed fraction. Liquid AI is explicit that its trained models fall outside the proof's bounds on step size and decay, so in practice the error is measured rather than guaranteed. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Speed and recall, in Liquid AI's numbers"
+    },
+    {
+      "t": "p",
+      "x": "All of the following figures are Liquid AI's own measurements, with one model trained per configuration. On eight AMD MI325X GPUs, the 340M ParaTTT model processed 56,900 tokens per second during training on 4,096-token sequences, against 7,800 for TTT-MLP. That is the 7.3 times end-to-end gain, and about half the throughput of Gated DeltaNet, so the nonlinear memory still costs speed against the fastest linear alternative. A separate test of the memory computation alone took about 2 milliseconds for two rounds at 1.3% relative output error; the often quoted 38 times figure compares that with an interpolated 75 millisecond TTT-MLP estimate at the same error, not an end-to-end measurement. Generation stayed near 14 milliseconds per token from 1K to 128K context, one sequence at a time on a single MI325X. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "340M parameters, 15.7 billion training tokens, no attention layers: ParaTTT scored 41.9% on SWDE web page field extraction and 20.3% on FDA document extraction, ahead of Gated DeltaNet at 32.5% and 17.8% and Mamba-2 at 25.8% and 5.7% in the same table. The Transformer reference reached 54.6% and 28.4%. [1]",
+        "1.3B parameters, 100 billion training tokens: ParaTTT reached 62.8% on SWDE and 28.1% on FDA, against 59.0% and 27.0% for Gated DeltaNet, 56.7% and 21.5% for Mamba-2, and 75.3% and 31.9% for the same-size Transformer. [1]",
+        "Without a sliding-window attention branch, the rival LaCT approach collapsed to 0.1% on SWDE in Liquid AI's 340M experiment, while ParaTTT kept its 41.9%. With a 2,048-token window, all three models scored near 58% to 60%, which suggests much of that recall came from the window itself. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "The approximation the model learns to live with"
+    },
+    {
+      "t": "p",
+      "x": "The strangest result is about accuracy. Taking the trained 1.3B model and increasing the refinement rounds from two to ten while reading the prompt, which moves the computation closer to exact sequential learning, cut SWDE accuracy from 62.8% to 44.4%. A variant trained with varying round counts lost only 1.7 percentage points, from 63.6% to 61.9%. Liquid AI's reading is that the model adapts to the approximation it sees during training, so getting closer to the sequential computation can make its answers worse. For anyone deploying such a layer, the round count is part of the model, not a free quality knob to turn up later. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What you can actually download"
+    },
+    {
+      "t": "p",
+      "x": "The official implementation is public on GitHub under the MIT license, built on Flash Linear Attention, with the ParaTTT layer, Triton kernels, 340M and 1.3B configurations, an optional sliding-window attention branch and training scripts. The repository reports all 101 tests passing on an AMD Instinct MI325X. What it does not include is just as clear: no pretrained checkpoints are listed, and the TTT-MLP and LaCT baselines from the paper are not part of the release. So ParaTTT today is a trainable architecture and a set of research results, not a model you can download and chat with. Whether deep recurrent memory closes the remaining gap to Transformers on recall, at half of Gated DeltaNet's throughput, is the open question the next scale-up would have to answer. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is ParaTTT?",
+      "a": "A Liquid AI method, published on 18 December 2026, that parallelizes test-time training layers whose memory is a small neural network. It estimates all token updates in parallel and refines them in rounds; at the fixed point the result matches token-by-token learning exactly. [1][2]"
+    },
+    {
+      "q": "How much faster is ParaTTT than TTT-MLP?",
+      "a": "Liquid AI reports 56,900 against 7,800 training tokens per second for a 340M model on eight AMD MI325X GPUs, or 7.3 times the end-to-end throughput, and about half the throughput of Gated DeltaNet. The 38 times figure is an interpolated estimate for the memory computation alone. [1]"
+    },
+    {
+      "q": "Does ParaTTT beat Transformers on recall?",
+      "a": "No. In Liquid AI's own table, the 1.3B ParaTTT model scored 62.8% on SWDE extraction, ahead of Gated DeltaNet and Mamba-2, but the same-size Transformer reference reached 75.3%. [1]"
+    },
+    {
+      "q": "Why did more refinement rounds make ParaTTT worse?",
+      "a": "Raising the trained 1.3B model from two to ten rounds at prompt time cut SWDE accuracy from 62.8% to 44.4%. Liquid AI says the model adapts to the approximation seen in training, so a more exact computation can hurt. [1]"
+    },
+    {
+      "q": "Can I download a ParaTTT model?",
+      "a": "The MIT-licensed code, kernels and 340M and 1.3B configurations are public on GitHub, but no pretrained checkpoints are listed, and the paper's TTT-MLP and LaCT baselines are not included. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ParaTTT: Parallelizing Test-Time Training Layers with Deep Memories",
+      "publisher": "Liquid AI",
+      "url": "https://www.liquid.ai/blog/parattt",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "ParaTTT: Parallelizing Test-Time Training Layers with Deep Memories (arXiv:2610.38255)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2610.38255",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "ntumm120/paraTTT official implementation",
+      "publisher": "GitHub",
+      "url": "https://github.com/ntumm120/paraTTT",
+      "accessed": "2026-12-20"
+    }
+  ]
+}
