@@ -1,0 +1,128 @@
+{
+  "slug": "meta-gslm2-spracheinheiten",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "GSLM2: Wie aus Sprache diskrete Einheiten werden",
+  "meta": "SpidR 2.0 bildet gesprochene Sprache auf diskrete Einheiten ab. GSLM2 verarbeitet sechs ausgerichtete Spuren, keine Rohdatei und keinen Text.",
+  "dek": "SpidR 2.0 bildet gesprochene Sprache auf diskrete Einheiten ab. GSLM2 verarbeitet sechs ausgerichtete Spuren, keine Rohdatei und keinen Text.",
+  "short_answer": "GSLM2 verarbeitet Spracheinheiten statt Rohwellen oder geschriebenen Prompts. Der getrennte Encoder SpidR 2.0 erzeugt diskrete Spuren; die freigegebenen GSLM2-Modelle erwarten sechs ausgerichtete Spuren aus den Schichten fünf bis zehn. Die Verarbeitung der Kennungen und die Erzeugung hörbarer Sprache sind unterschiedliche Stufen. Das Forschungsprojekt ist deshalb kein gebrauchsfertiger Consumer-Sprachdienst.",
+  "published": "2026-12-20T12:47:54+01:00",
+  "modified": "2026-12-20T12:47:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "GSLM2",
+    "Sprachmodelle"
+  ],
+  "key_takeaways": [
+    "SpidR 2.0 erzeugt diskrete Sprachkennungen",
+    "GSLM2 verarbeitet sechs ausgerichtete Spuren",
+    "20 ms beschreibt den Abstand der Encodereinheiten, nicht die Antwortzeit",
+    "Hörbare Synthese ist eine eigene Stufe"
+  ],
+  "hero": {
+    "alt": "Offizielles Meta-Anbieterlogo zwischen einer blauen Kurve und diskreten Blöcken",
+    "caption": "KI-generierter Hintergrund mit offiziellem Anbieterlogo von Meta. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Der Encoder steht vor dem Sprachmodell"
+    },
+    {
+      "t": "p",
+      "x": "SpidR 2.0 nimmt gesprochene Sprache auf und stellt Zwischenrepräsentationen bereit. Die veröffentlichte Encoderkarte beschreibt zwölf Schichten und acht gelernte Codebücher mit je 256 Codes. Ein Codebuch ordnet Ausschnitten diskrete Kennungen zu. Das ist keine Abschrift der Wörter. Die Kennungen können auch Informationen aus dem Klang darstellen, die in geschriebenem Text nicht vollständig erhalten bleiben. Der Encoder ist deshalb eine andere Komponente als das Modell, das Folgen solcher Einheiten verarbeitet. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Sechs Spuren in der freigegebenen Modellfamilie"
+    },
+    {
+      "t": "p",
+      "x": "Die 6.5B-Karte nennt sechs ausgerichtete Spuren aus den Encoderschichten fünf bis zehn. Die Encoderkarte unterscheidet diesen GSLM2-Pfad von anderen Sprachmodellen im Projekt, die nur Schicht sieben verwenden. Acht verfügbare Codebücher und sechs verwendete Eingangsspuren sind daher keine gegensätzlichen Angaben. Eine Spalte oder Kennung ist außerdem kein festes Wort: Die Daten ergeben erst in Verbindung mit dem vorgesehenen Format und der zeitlichen Ausrichtung einen Modelleingang. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die zeitliche Angabe bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt bei 16 kHz einen Schritt von 320 Samples, also 20 Millisekunden. Das beschreibt den zeitlichen Abstand der Encoderrepräsentationen. Es ist keine Zusage, dass die Anwendung nach 20 Millisekunden eine hörbare Antwort liefert. Die Geschwindigkeit hängt von der ganzen Verarbeitungskette und dem verwendeten System ab. Aus der Zeitauflösung allein kann man auch nicht auf die Qualität eines Gesprächs oder der erzeugten Audiodatei schließen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie hörbare Sprache zur Kette passt"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschungsdokumentation unterscheidet das Modellieren der Einheiten von der Synthese mit Dauerschätzung und Vocoder. Darum ist ein Sprachmodellcheckpoint kein vollständiger Audioplayer oder gebrauchsfertiger Sprachassistent. Ein möglicher Versuch mit hörbarer Ausgabe muss angeben, welche weiteren Verarbeitungsschritte verwendet wurden. Ohne diese Angaben wäre ein Vergleich der hörbaren Qualität nur schwer dem Sprachmodell selbst zuzuordnen. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Frage sich mit einem Vergleich beantworten lässt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Test kann prüfen, ob unterschiedliche Einheiten für bestimmte sprachliche Aufgaben hilfreich sind. Die Studie trennt mehrere Messgrößen, darunter lexikalische und semantische Aufgaben. Ein gutes Ergebnis in einer Kategorie ist kein Beleg für korrekte Transkription oder geringe Verzögerung bei der Ausgabe. Intelligenz Welt hat keinen Encoderlauf und keine Sprachsynthese ausgeführt. [2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Eingabe dokumentiert sein sollte"
+    },
+    {
+      "t": "p",
+      "x": "Wer Ergebnisse vergleicht, sollte festhalten, von welcher Encoderversion die Einheiten stammen und welches Sprachmodell sie verarbeitet hat. Beide können das Resultat beeinflussen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "facebook/gslm2-6.5b · Hugging Face",
+      "publisher": "Meta (GSLM2-6.5B-Modellkarte)",
+      "url": "https://huggingface.co/facebook/gslm2-6.5b",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "facebook/spidr-2.0 · Hugging Face",
+      "publisher": "Meta (SpidR-2.0-Modellkarte)",
+      "url": "https://huggingface.co/facebook/spidr-2.0",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "facebookresearch/gslm2",
+      "publisher": "Meta (Forschungscode)",
+      "url": "https://github.com/facebookresearch/gslm2",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling",
+      "publisher": "GSLM2-Preprint (arXiv)",
+      "url": "https://arxiv.org/abs/2611.01143",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "GSLM2: Multi-Stream Speech Representation Learning and Generative Spoken Language Modeling",
+      "publisher": "GSLM2-Studie (Tabellen und Methoden)",
+      "url": "https://arxiv.org/html/2611.01143",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die Kennungen ausgeschriebene Wörter?",
+      "a": "Nein. Es sind diskrete Kennungen aus Sprachrepräsentationen."
+    },
+    {
+      "q": "Warum sind acht Codebücher und sechs Spuren vereinbar?",
+      "a": "Das eine ist die Ausstattung des Encoders, das andere sein für GSLM2 genutzter Eingang."
+    }
+  ],
+  "related": [
+    "meta-muse-realtime-voice-start",
+    "sov-omni-1-mini-salesforce-offenes-sprachmodell-stimme",
+    "meta-gslm2-start"
+  ]
+}
