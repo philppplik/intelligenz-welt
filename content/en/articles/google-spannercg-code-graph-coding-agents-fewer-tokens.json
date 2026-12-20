@@ -1,0 +1,119 @@
+{
+  "slug": "google-spannercg-code-graph-coding-agents-fewer-tokens",
+  "lang": "en",
+  "type": "news",
+  "title": "Google SpannerCG: A Shared Code Graph That Cuts Agent Tokens",
+  "dek": "Google open-sourced SpannerCG, a code-graph indexer and MCP tool on Spanner. In its internal A/B tests, coding agents used up to 50% fewer tokens and made up to 65% fewer tool calls than with file search.",
+  "published": "2026-12-20T17:57:47+01:00",
+  "modified": "2026-12-20T17:57:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Google SpannerCG",
+    "code graph",
+    "AI coding agents",
+    "Model Context Protocol",
+    "token costs",
+    "Google Cloud Spanner"
+  ],
+  "key_takeaways": [
+    "Google introduced Spanner code graph (SpannerCG) on 19 December 2026, an open-source code-graph indexer and MCP tool that builds queryable graphs of repositories on Spanner. [1]",
+    "In Google's internal A/B tests against standard agent file search on open-source repositories, SpannerCG let coding agents use up to 50% fewer tokens and make up to 65% fewer tool calls. Google says savings varied by codebase structure, language, reasoning effort and harness output limits. [1]",
+    "Google says agents using grep, find and full-file reads often spend 40% to 60% of their conversation turns and token budgets just searching for code, and that 50,000 tokens loaded early are re-sent and re-billed as cached tokens on every later turn. [1]",
+    "SpannerCG indexes syntax structures, symbol definitions, call paths and cross-repo dependencies, and connects over MCP to Claude Code, Google Antigravity and OpenAI Codex, with other MCP agents served through its CLI. [1][2]",
+    "The MIT-licensed software is free, but the shared team setup runs on a Spanner Enterprise instance autoscaling between 1 and 3 nodes. A local Spanner Omni route exists for single-machine evaluation. [2]"
+  ],
+  "hero": {
+    "alt": "Railway junction at dusk seen from above, many steel tracks branching and converging through switches under overhead wires and signal gantries, wet rails catching blue evening light",
+    "caption": "SpannerCG maps how code connects, so an agent can trace a call path through the graph instead of scanning every file. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "AI coding agents are expensive partly because they spend so much of their time looking for things. Google says agents using grep, find and full-file reads often spend 40% to 60% of their conversation turns and token budgets just searching for code in production codebases. Its answer, introduced on 19 December 2026, is Spanner code graph, or SpannerCG: an open-source code-graph indexer and Model Context Protocol (MCP) tool that gives agents a map of the repository instead of making them scan it file by file. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "From file scans to graph queries"
+    },
+    {
+      "t": "p",
+      "x": "SpannerCG indexes repository syntax structures, symbol definitions, call paths and cross-repo dependencies into a queryable graph stored in Google Cloud Spanner. When an agent traces execution flow, it queries the graph for precise code slices, caller chains and impact paths, which Google calls blast-radius analysis: which call chains, references and test suites a change touches, across multiple hops and even across repositories nobody has checked out locally. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The compounding effect is the economic core of the pitch. Coding sessions are stateful, so when an agent loads 50,000 tokens of raw files during early exploration, those tokens are re-sent and re-billed as cached tokens on every subsequent turn, Google notes. Replacing that repeated search with targeted graph retrieval therefore saves tokens on every later turn too, and because one platform team indexes each repository once, every developer and every agent on the team reuses the same graph. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What Google measured, and what it did not disclose"
+    },
+    {
+      "t": "p",
+      "x": "The headline numbers come from Google's own internal A/B tests comparing standard agent file search with SpannerCG across large multi-file open-source repositories: up to 50% fewer tokens and up to 65% fewer tool calls. Those are ceilings under Google's test conditions, not averages, and Google itself says savings varied based on codebase structure, language, model reasoning effort and agent harness output limits. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Google has not disclosed how many repositories, which models or which agent harnesses it tested, so the figures are not yet a repeatable benchmark, Chip Dispatch noted on 19 December 2026. [3]",
+        "Compiler-verified references through optional SCIP artifacts cover TypeScript and JavaScript, Python, Java, Kotlin, C#, Go, Rust, Ruby and C/C++. Every other supported language indexes with best-effort reference resolution, the project documentation says. [2]",
+        "Source code stays in the customer's perimeter: parsing happens locally or in CI/CD, and structural graph metadata lives in a customer-managed Spanner instance under existing security policies, customer-managed encryption keys and regional residency settings, Google says. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Free software, paid instance"
+    },
+    {
+      "t": "p",
+      "x": "SpannerCG is MIT-licensed, derived from the open-source CodeGraph project, and needs Node.js 22.16 or later. Platform teams run setup, census and index once per repository, commit a small spannercg.json carrying only the repo ID and exclude patterns, and keep the graph fresh with sync in CI/CD as pull requests merge. Developers install a plugin in Claude Code, Google Antigravity or OpenAI Codex, or connect other MCP-compatible agents through the CLI, and then query repositories they may never have cloned. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The catch is the database underneath. The shared production setup runs on a Spanner Enterprise edition instance that autoscales between 1 and 3 nodes, so the token saving has to clear a real, always-on instance bill plus the platform work of indexing and syncing. For evaluation, Google points individual developers to a local Spanner Omni route, including a 90-day Developer edition, which is the sensible way to measure tokens per task on your own most painful repository before committing a team. Whether the reported savings hold outside Google's tests is exactly what that trial has to show. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Google SpannerCG?",
+      "a": "Spanner code graph, an open-source code-graph indexer and MCP tool introduced by Google on 19 December 2026. It indexes syntax structures, symbol definitions, call paths and cross-repo dependencies into a queryable graph on Spanner, so coding agents query the graph instead of scanning files. [1]"
+    },
+    {
+      "q": "How much does SpannerCG cut token use?",
+      "a": "Up to 50% fewer tokens and up to 65% fewer tool calls in Google's internal A/B tests against standard agent file search on open-source repositories. Google says savings varied by codebase structure, language, reasoning effort and harness output limits, and it has not disclosed the repositories, models or harnesses tested. [1][3]"
+    },
+    {
+      "q": "Which coding agents work with SpannerCG?",
+      "a": "It connects natively over MCP to Claude Code, Google Antigravity and OpenAI Codex through plugins, and other MCP-compatible agents can connect through the @google-cloud/spannercg CLI. The CLI needs Node.js 22.16 or later. [1][2]"
+    },
+    {
+      "q": "Does my source code leave my environment?",
+      "a": "Google says source code remains within your perimeter: parsing occurs locally or in your CI/CD pipeline, and structural graph metadata is stored in your customer-managed Spanner instance under your security policies, encryption keys and regional residency settings. [1]"
+    },
+    {
+      "q": "What does SpannerCG cost to run?",
+      "a": "The software is MIT-licensed and free, but the shared team setup runs on a Spanner Enterprise instance autoscaling between 1 and 3 nodes, which is billed as a cloud service. A local Spanner Omni route, including a 90-day Developer edition, exists for single-machine evaluation. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cut AI coding agent token costs with code graphs on Spanner",
+      "publisher": "Google Cloud Blog",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner/",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "@google-cloud/spannercg: one shared code graph for your whole team, served from Google Cloud Spanner",
+      "publisher": "npm / Google Cloud",
+      "url": "https://npm.io/package/@google-cloud/spannercg",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "SpannerCG Cuts Coding Agent Token Use by Up to 50%",
+      "publisher": "Chip Dispatch",
+      "url": "https://chipdispatch.com/articles/google-opens-spannercg-reporting-up-to-50-fewer-agent-tokens",
+      "accessed": "2026-12-20"
+    }
+  ]
+}
