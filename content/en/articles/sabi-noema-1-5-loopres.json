@@ -1,0 +1,112 @@
+{
+  "slug": "sabi-noema-1-5-loopres",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What Sabi-Noema-1.5 runs twice with LoopRes",
+  "dek": "LoopRes passes through the middle layers a second time. A total of 96 layer visits does not mean 96 stored layers or more model parameters.",
+  "published": "2026-12-20T11:47:16+01:00",
+  "modified": "2026-12-20T11:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi",
+    "Sabi-Noema",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "64 stored layers and 96 layer visits, according to Sabi",
+    "The second pass covers the middle 32 layers",
+    "Separate states for each pass and 23 FP32 router tensors"
+  ],
+  "hero": {
+    "alt": "Official Sabi website icon above branching paths and stacked turquoise layers",
+    "caption": "AI-generated background with the icon from the Sabi website. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does LoopRes add a second 27B model?",
+      "a": "No. It reuses the middle layers."
+    },
+    {
+      "q": "Are 96 layer visits the same as 96 stored layers?",
+      "a": "No. Sabi distinguishes the stored layers from their execution."
+    }
+  ],
+  "sources": [
+    {
+      "title": "sabicap/sabi-noema-1.5 · Hugging Face",
+      "publisher": "Sabi (Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Introducing Sabi-Noema-1.5 ,  Sabi",
+      "publisher": "Sabi Research (Ankündigung)",
+      "url": "https://sabi.com/blog/sabi-noema-1-5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "loopres_adapter/ · sabicap/sabi-noema-1.5 at main",
+      "publisher": "Hugging Face (Router-Adapter)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main/loopres_adapter",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5-GGUF · Hugging Face",
+      "publisher": "Sabi (GGUF-Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "Two figures describe different things"
+    },
+    {
+      "t": "p",
+      "x": "Sabi describes 64 stored layers and 96 layer visits per token. The second pass covers the middle 32 layers. A visit is a computation, not another set of stored weights. Reusing those layers adds computations for the same group of weights. The figure 96 is therefore neither a parameter count nor a count of distinct layers stored in the download. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the router and state add"
+    },
+    {
+      "t": "p",
+      "x": "The card describes two LoopRes passes, with separate attention caches and Gated DeltaNet states for each pass. It also lists 23 FP32 router tensors. The BF16 repository identifies a separate adapter with a weight file and configuration. Sabi says it trained the router and carried out supervised fine-tuning, followed by model merging. This is a change to the model and execution path, not merely its file packaging. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the second pass matters"
+    },
+    {
+      "t": "p",
+      "x": "Sabi says unmodified standard runtimes execute each stored layer once. Getting text back does not show that the second pass and its separate states were used. An evaluation should document the runtime path before treating its result as comparable to a published report. That remains true for GGUF, even though Sabi says it preserved the router tensors in FP32 in that format. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What extra computation does not predict"
+    },
+    {
+      "t": "p",
+      "x": "The second pass changes the computation but does not determine latency on a reader's machine. Outcomes depend in part on how the runtime handles caching and what hardware and weight format it uses. Less text in an answer also does not necessarily mean lower latency. Those measurements need to be kept separate, along with any conditions that change between the two runs. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What a comparison can keep fixed"
+    },
+    {
+      "t": "p",
+      "x": "To compare runtime paths, use the same tasks, scoring and model revision. Mark results where the second pass was not verified. That makes differences in outputs easier to interpret and avoids comparing two modes as if they were identical. Intelligenz Welt did not run the model or independently measure latency or quality changes. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Why file size cannot settle this"
+    },
+    {
+      "t": "p",
+      "x": "Two copies with the same byte count can use different execution paths if their runtimes handle LoopRes differently. [1][4]"
+    }
+  ]
+}

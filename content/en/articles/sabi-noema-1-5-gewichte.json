@@ -1,0 +1,118 @@
+{
+  "slug": "sabi-noema-1-5-gewichte",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Sabi-Noema-1.5 weights: BF16, GGUF and LoopRes",
+  "dek": "Sabi lists BF16 with a separate router adapter and several GGUF files. A supported file format alone does not guarantee the intended second pass.",
+  "published": "2026-12-20T11:47:16+01:00",
+  "modified": "2026-12-20T11:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi",
+    "Sabi-Noema",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "Twelve BF16 shards and a separate router adapter",
+    "Separate GGUF release with several weight formats",
+    "Download size does not measure RAM use"
+  ],
+  "hero": {
+    "alt": "Official Sabi website icon above illustrated shelves of storage blocks",
+    "caption": "AI-generated background with the icon from the Sabi website. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Are the GGUF files a separate model launch?",
+      "a": "No. They are other distribution formats of the same model."
+    },
+    {
+      "q": "Does a successful start prove LoopRes is active?",
+      "a": "No. The second pass needs to be verified separately."
+    }
+  ],
+  "sources": [
+    {
+      "title": "sabicap/sabi-noema-1.5 · Hugging Face",
+      "publisher": "Sabi (Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5 at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "loopres_adapter/ · sabicap/sabi-noema-1.5 at main",
+      "publisher": "Hugging Face (Router-Adapter)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main/loopres_adapter",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5-GGUF · Hugging Face",
+      "publisher": "Sabi (GGUF-Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "LICENSE",
+      "publisher": "Sabi (Apache-Lizenzdatei)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/resolve/main/LICENSE",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the BF16 repository contains"
+    },
+    {
+      "t": "p",
+      "x": "The main repository lists twelve numbered Safetensors shards and a separate directory for the LoopRes adapter. It contains adapter weights and a configuration. Sabi lists 23 FP32 router tensors. Disk size and working memory are different measurements. The files make up a release as a whole: one shard or the adapter alone does not contain the complete model weights. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What comes in GGUF"
+    },
+    {
+      "t": "p",
+      "x": "Sabi publishes GGUF in a separate repository. Its card lists 16 GB for Q4_K_M, 27 GB for Q8_0 and 51 GB for BF16 in GGUF. A separate F16 vision projector is listed at 885 MB. These are file sizes, not hardware requirements for a particular workload. Sabi says the router tensors remain in FP32 across the GGUF variants. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the runtime matters"
+    },
+    {
+      "t": "p",
+      "x": "The two cards warn that a successful launch does not prove LoopRes is active. Sabi says unmodified standard runners execute each stored layer only once. The intended path requires a compatible runtime and verification that both passes run. Another setup may produce text without executing part of the documented computation. Intelligenz Welt did not install a runtime or run the weights. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the benchmark table is not a file comparison"
+    },
+    {
+      "t": "p",
+      "x": "The vendor measured capabilities using BF16. The GGUF card separately reports a comparison of a small number of cached decode steps. Agreement on those steps does not establish identical results on coding and document tasks with every download. A format comparison needs a test relevant to the intended use, as well as the file size and the runtime used to produce the result. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What the license covers"
+    },
+    {
+      "t": "p",
+      "x": "Both model cards list Apache 2.0. The license file in the BF16 repository is accessible. Anyone modifying or redistributing the weights should check its terms and notices for the copy in use. The license does not guarantee operation on specific hardware or set a price for hosted requests. [1][2][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What to keep separate in a deployment record"
+    },
+    {
+      "t": "p",
+      "x": "Distinguish file size, free space needed when preparing the weights and working memory used during a request. Note whether the second pass and the separate vision projector were in use. [1][3][4]"
+    }
+  ]
+}

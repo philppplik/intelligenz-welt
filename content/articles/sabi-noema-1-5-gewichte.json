@@ -1,0 +1,128 @@
+{
+  "slug": "sabi-noema-1-5-gewichte",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Sabi-Noema-1.5: BF16, GGUF und der zweite Durchlauf",
+  "meta": "Sabi bietet BF16 mit separatem Router-Adapter und GGUF in mehreren Formaten. Das Dateiformat allein stellt den vorgesehenen zweiten Durchlauf nicht sicher.",
+  "dek": "Sabi bietet BF16 mit separatem Router-Adapter und GGUF in mehreren Formaten. Das Dateiformat allein stellt den vorgesehenen zweiten Durchlauf nicht sicher.",
+  "short_answer": "Sabi stellt Sabi-Noema-1.5 als zwölf BF16-Safetensors-Shards mit separatem Router-Adapter bereit. Das GGUF-Repository bietet mehrere Genauigkeitsformate und einen optionalen Bildprojektor. Beide Veröffentlichungen nennen Apache 2.0. Ein kompatibles Dateiformat genügt für den vorgesehenen Modellbetrieb nicht: Der zweite Durchlauf muss von der Laufzeit unterstützt werden.",
+  "published": "2026-12-20T11:47:16+01:00",
+  "modified": "2026-12-20T11:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi",
+    "Sabi-Noema",
+    "KI-Modell"
+  ],
+  "key_takeaways": [
+    "Zwölf BF16-Shards plus separater Router-Adapter",
+    "GGUF separat mit mehreren Gewichtsformaten",
+    "Dateigröße ist keine RAM-Angabe",
+    "Unveränderte Laufzeiten können den zweiten Durchlauf auslassen"
+  ],
+  "hero": {
+    "alt": "Offizielles Sabi-Webicon vor illustrierten Regalen mit Speicherbausteinen",
+    "caption": "KI-generierter Hintergrund mit dem Webicon von Sabi. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was das BF16-Repository enthält"
+    },
+    {
+      "t": "p",
+      "x": "Im Hauptrepository stehen zwölf nummerierte Safetensors-Shards und das separate Verzeichnis für den LoopRes-Adapter. Es enthält eine Adapterdatei und eine Konfiguration. Die Modellkarte nennt 23 Router-Tensoren in FP32. Die Größen auf Datenträger und im Arbeitsspeicher sind unterschiedliche Angaben. Außerdem sind die Dateien zusammen als Modellrelease zu betrachten: Ein einzelner Shard oder der Adapter allein enthält nicht den vollständigen Gewichtsstand. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im GGUF-Angebot anders ist"
+    },
+    {
+      "t": "p",
+      "x": "Sabi führt GGUF in einem eigenen Repository. Die Karte nennt 16 GB für Q4_K_M, 27 GB für Q8_0 und 51 GB für BF16 im GGUF-Format. Hinzu kommt ein gesonderter F16-Bildprojektor mit 885 MB. Das sind veröffentlichte Dateigrößen, keine Aussage darüber, welche Hardware eine Aufgabe zuverlässig verarbeitet. Nach Angaben von Sabi bleiben die Router-Tensoren in allen GGUF-Fassungen in FP32. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Laufzeit dazugehört"
+    },
+    {
+      "t": "p",
+      "x": "Die veröffentlichten Karten warnen davor, aus einem erfolgreichen Start auf aktives LoopRes zu schließen. Laut Sabi führen unveränderte Standardversionen die gespeicherten Schichten nur einmal aus. Für den vorgesehenen Betrieb sind eine kompatible Laufzeit und der dokumentierte Nachweis beider Durchläufe wichtig. Eine andere Laufzeit kann Text ausgeben und trotzdem einen Teil des beschriebenen Rechenwegs auslassen. Intelligenz Welt hat keine Laufzeit installiert und keinen Pfad ausgeführt. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Benchmarkliste nicht zur Dateiliste gehört"
+    },
+    {
+      "t": "p",
+      "x": "Die Anbieterwerte für Fähigkeiten wurden mit BF16 erhoben. Die GGUF-Karte enthält einen separaten Vergleich weniger gespeicherter Decodierschritte. Eine Übereinstimmung auf diesen Schritten belegt nicht, dass Programmier- und Dokumentaufgaben mit jeder Datei dieselben Werte ergeben. Wer ein Format für einen Einsatz auswählt, sollte deshalb nicht nur nach Größe entscheiden, sondern einen für den Zweck passenden Test mit genau diesem Format heranziehen. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und öffentliche Nutzung"
+    },
+    {
+      "t": "p",
+      "x": "Beide Modellkarten nennen Apache 2.0. Die Lizenzdatei im BF16-Repository ist abrufbar. Wer die Dateien verändert oder weitergibt, sollte die Hinweise und Bedingungen der Lizenz für die konkret verwendete Kopie prüfen. Die Lizenz ist keine Funktionszusage für eine bestimmte Maschine und kein Preis für einen gehosteten Dienst. [1][2][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein eigener Bericht trennen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Eine Gegenüberstellung sollte zwischen Dateigröße, verfügbarer Kapazität beim Laden und Speicher während einer Anfrage unterscheiden. Das gilt besonders, wenn der zweite Schichtdurchlauf verwendet wird oder ein zusätzlicher Projektor geladen ist. Auch die geplante Eingabelänge gehört als eigene Angabe dazu. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "sabicap/sabi-noema-1.5 · Hugging Face",
+      "publisher": "Sabi (Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5 at main",
+      "publisher": "Hugging Face (Dateiliste)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "loopres_adapter/ · sabicap/sabi-noema-1.5 at main",
+      "publisher": "Hugging Face (Router-Adapter)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main/loopres_adapter",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5-GGUF · Hugging Face",
+      "publisher": "Sabi (GGUF-Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "LICENSE",
+      "publisher": "Sabi (Apache-Lizenzdatei)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/resolve/main/LICENSE",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die GGUF-Dateien ein zweiter Modell-Launch?",
+      "a": "Nein. Sie sind alternative Auslieferungsformate desselben Modells."
+    },
+    {
+      "q": "Belegt ein erfolgreicher Start den LoopRes-Pfad?",
+      "a": "Nein. Der zweite Durchlauf muss separat bestätigt werden."
+    }
+  ],
+  "related": [
+    "nariq-qwen3-8-27b-3bit-agenten",
+    "lokale-ki-modelle-ram-vram-kontext-speicher",
+    "sabi-noema-1-5-start"
+  ]
+}

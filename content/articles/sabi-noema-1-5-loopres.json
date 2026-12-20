@@ -1,0 +1,122 @@
+{
+  "slug": "sabi-noema-1-5-loopres",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Sabi-Noema-1.5: Was LoopRes zweimal ausführt",
+  "meta": "LoopRes lässt mittlere Schichten ein zweites Mal rechnen. Warum 96 Schichtdurchläufe nicht 96 gespeicherte Schichten oder mehr Modellparameter bedeuten.",
+  "dek": "LoopRes lässt mittlere Schichten ein zweites Mal rechnen. Warum 96 Schichtdurchläufe nicht 96 gespeicherte Schichten oder mehr Modellparameter bedeuten.",
+  "short_answer": "Sabi-Noema-1.5 verwendet LoopRes mit einem zweiten Durchlauf durch die mittleren Schichten. Sabi beschreibt 64 gespeicherte Schichten und 96 Schichtdurchläufe pro Token. Ein trainierter Router und eigene Zustände für den zweiten Durchlauf gehören zum Aufbau. Mehr Rechentiefe ist dabei weder eine Verdoppelung der Modellparameter noch eine Zusage über Geschwindigkeit.",
+  "published": "2026-12-20T11:47:16+01:00",
+  "modified": "2026-12-20T11:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi",
+    "Sabi-Noema",
+    "KI-Modell"
+  ],
+  "key_takeaways": [
+    "64 gespeicherte Schichten, laut Sabi 96 Schichtdurchläufe",
+    "Zweiter Durchlauf durch die mittleren 32 Schichten",
+    "23 Router-Tensoren in FP32 und getrennte Zustände",
+    "Eine Textausgabe belegt den zweiten Durchlauf nicht"
+  ],
+  "hero": {
+    "alt": "Offizielles Sabi-Webicon vor verzweigten Pfaden und gestapelten türkisfarbenen Schichten",
+    "caption": "KI-generierter Hintergrund mit dem Webicon von Sabi. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Zahlen für unterschiedliche Dinge"
+    },
+    {
+      "t": "p",
+      "x": "Sabi beschreibt 64 gespeicherte Schichten des Modells und 96 Schichtdurchläufe je Token. Der zweite Durchlauf betrifft die mittleren 32 Schichten. Ein Schichtdurchlauf ist eine Ausführung, keine zusätzliche Kopie aller Gewichte. Die wiederverwendeten Schichten bieten im beschriebenen Modell mehr Rechenschritte bei dieser Gruppe von Gewichten. Deshalb ist die Zahl 96 weder eine Parameterzahl noch die Anzahl getrennt gespeicherter Schichten im Download. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Router und der Zustand beitragen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt LoopRes mit zwei Durchläufen und separaten Zuständen für Attention-Cache und Gated DeltaNet je Durchlauf. Dazu kommen 23 Router-Tensoren in FP32. Das BF16-Repository führt einen eigenen Adapter mit Gewichtsdatei und Konfiguration. Laut Sabi wurden der Router trainiert und das Modell beaufsichtigt nachtrainiert, danach wurden Gewichte zusammengeführt. Der Ansatz betrifft also Modell und Ausführung, nicht nur die Verpackung der Datei. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der zweite Durchlauf wichtig ist"
+    },
+    {
+      "t": "p",
+      "x": "Laut Modellkarte führen unveränderte Standardlaufzeiten die gespeicherten Schichten nur einmal aus. Eine Ausgabe allein zeigt somit nicht, dass der zweite Durchlauf mit seinen getrennten Zuständen verwendet wurde. Wer einen Vergleich aus einem veröffentlichten Bericht nachbilden will, muss den verwendeten Laufzeitpfad mitdokumentieren. Das gilt auch beim Wechsel in das GGUF-Format, obwohl der Anbieter die Router-Tensoren dort weiterhin in FP32 bereitstellt. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich aus mehr Rechenschritten nicht ableiten lässt"
+    },
+    {
+      "t": "p",
+      "x": "Die zusätzliche Ausführung verändert den Rechenweg, sagt für sich aber nichts über die Latenz eines bestimmten Computers. Es kommt unter anderem darauf an, wie die Laufzeit den Cache behandelt und welches Format und welche Hardware zum Einsatz kommen. Ein kürzerer Antworttext ist ebenfalls nicht unmittelbar dasselbe wie eine kürzere Laufzeit. Diese Größen sind getrennt zu messen. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie eine vergleichbare Prüfung aussehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Ein Testbericht sollte dieselben Aufgaben, dieselbe Auswertung und dieselben Modellgewichte festhalten, wenn er nur unterschiedliche Laufzeitpfade vergleichen will. Ergebnisse ohne nachgewiesenen zweiten Durchlauf sollten entsprechend gekennzeichnet werden. Erst dann ist verständlich, was ein Unterschied zwischen den Ausgaben bedeuten könnte. Intelligenz Welt hat keinen Lauf ausgeführt und keine eigenen Werte zu Latenz oder Leistungsgewinn erhoben. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Dateivergleich hier nicht reicht"
+    },
+    {
+      "t": "p",
+      "x": "Die Größe des Checkpoints verrät nicht, wie viele der gespeicherten Schichten die Laufzeit ausführt. Auch zwei gleich große Kopien können sich in der tatsächlich genutzten Rechenfolge unterscheiden. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "sabicap/sabi-noema-1.5 · Hugging Face",
+      "publisher": "Sabi (Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Introducing Sabi-Noema-1.5 ,  Sabi",
+      "publisher": "Sabi Research (Ankündigung)",
+      "url": "https://sabi.com/blog/sabi-noema-1-5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "loopres_adapter/ · sabicap/sabi-noema-1.5 at main",
+      "publisher": "Hugging Face (Router-Adapter)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5/tree/main/loopres_adapter",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5-GGUF · Hugging Face",
+      "publisher": "Sabi (GGUF-Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bedeutet LoopRes ein zweites 27B-Modell?",
+      "a": "Nein. Der beschriebene Weg verwendet mittlere Schichten erneut."
+    },
+    {
+      "q": "Sind mit 96 Schichtdurchläufen 96 gespeicherte Schichten gemeint?",
+      "a": "Nein. Sabi unterscheidet gespeicherte Schichten von ihren Ausführungen."
+    }
+  ],
+  "related": [
+    "nariq-qwen3-8-27b-3bit-agenten",
+    "lokale-ki-modelle-ram-vram-kontext-speicher",
+    "sabi-noema-1-5-start"
+  ]
+}

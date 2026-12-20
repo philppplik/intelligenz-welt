@@ -1,0 +1,116 @@
+{
+  "slug": "sabi-noema-1-5-kontext",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Sabi-Noema-1.5: Was 256K Kontext bedeuten",
+  "meta": "256K Tokens sind das native Kontextfenster von Sabi-Noema-1.5. Laufzeit, zusätzliche Zustände und die konkrete Aufgabe setzen eigene Grenzen.",
+  "dek": "256K Tokens sind das native Kontextfenster von Sabi-Noema-1.5. Laufzeit, zusätzliche Zustände und die konkrete Aufgabe setzen eigene Grenzen.",
+  "short_answer": "Sabi nennt für Sabi-Noema-1.5 ein natives Kontextfenster von 256K Tokens. Wie viel davon ein Rechner in einer konkreten Laufzeit praktisch verarbeiten kann, ist eine getrennte Frage. LoopRes hält je Durchlauf eigene Zustände. Der veröffentlichte AA-LCR-Wert ist ein Ergebnis eines bestimmten BF16-Tests, kein allgemeiner Beleg für vollständige Erinnerung.",
+  "published": "2026-12-20T11:47:16+01:00",
+  "modified": "2026-12-20T11:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sabi",
+    "Sabi-Noema",
+    "KI-Modell"
+  ],
+  "key_takeaways": [
+    "256K beschreibt das native Tokenfenster",
+    "LoopRes nutzt getrennte Zustände je Durchlauf",
+    "AA-LCR-Werte stammen aus dem BF16-Aufbau des Anbieters",
+    "Nutzen an den benötigten Fundstellen prüfen"
+  ],
+  "hero": {
+    "alt": "Offizielles Sabi-Webicon vor einer Folge abstrakter Dokumentseiten",
+    "caption": "KI-generierter Hintergrund mit dem Webicon von Sabi. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Fenster statt Laufzeitversprechen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt 256K Tokens als nativen Kontext auf Basis von Qwen3.8-27B. Diese Zahl beschreibt eine Modelleigenschaft. Sie ist keine Zusage, dass jede Anwendung die gesamte Länge freigibt oder jeder Rechner eine entsprechend große Eingabe unter den gewünschten Bedingungen verarbeitet. Wie viele Textseiten in dieselbe Anzahl Tokens passen, hängt vom Text und seiner Aufteilung ab. Eine feste Seitenzahl ergibt sich aus dem Modellfenster nicht. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was beim zusätzlichen Durchlauf gespeichert wird"
+    },
+    {
+      "t": "p",
+      "x": "LoopRes lässt mittlere Schichten erneut rechnen. Sabi nennt dafür getrennte Zustände für den Attention-Cache und für Gated DeltaNet je Durchlauf. Diese Zustände gehören zur Inferenz. Sie sind nicht gleichbedeutend mit einem zusätzlichen Kontextfenster für den Nutzer. Eine Datei mit kleineren Gewichten kann weniger Platz auf dem Datenträger belegen, ohne dass alle Zwischenspeicher in demselben Verhältnis kleiner werden. Der konkrete Speicherbedarf bleibt eine Frage der Laufzeit und der Eingabe. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Langkontext-Zeile der Tabelle sagt"
+    },
+    {
+      "t": "p",
+      "x": "In AA-LCR berichtet Sabi 83,0 für Noema und 82,0 für Qwen3.8-27B. Die GGUF-Karte stellt klar, dass die veröffentlichten Fähigkeitstests mit BF16 liefen. Aus einer Zahl für eine bestimmte Reihe folgt nicht, dass das Modell jedes Detail eines beliebigen langen Dokuments gleich gut findet. Sie belegt auch keinen identischen Wert für eine quantisierte Kopie. Intelligenz Welt hat diese Zeile nicht unabhängig nachgemessen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein eigener Dokumenttest unterscheiden kann"
+    },
+    {
+      "t": "p",
+      "x": "Eine Prüfung kann dieselbe Textsammlung in kurzen und längeren Fassungen einsetzen und eindeutig überprüfbare Fundstellen verteilen. Neben der richtigen Antwort sollten genaue Belegstelle und der Umgang mit fehlendem Material bewertet werden. Dabei hilft ein unveränderter Satz Fragen: Wenn Eingabe, Frage und Auswahl gleichzeitig wechseln, ist ein Unterschied schwer einzuordnen. Der Test sollte festhalten, ob der zweite Durchlauf tatsächlich aktiv war. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann Kontext und Dauer auseinanderfallen"
+    },
+    {
+      "t": "p",
+      "x": "Mehrere Arbeitsschritte können länger laufen als eine einzelne Modellanfrage. Daraus folgt kein größeres natives Fenster. Umgekehrt bestätigt ein langes natives Fenster nicht, dass eine Anwendung frühere Arbeitsschritte automatisch verfügbar hält. Ein Testbericht sollte die Eingabelänge pro Anfrage getrennt von der gesamten Dauer und Zahl der Arbeitsschritte nennen. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo ein einzelner Wert wenig hilft"
+    },
+    {
+      "t": "p",
+      "x": "Bei langen Eingaben kann ein Test angeben, ob die gesuchte Stelle am Anfang, in der Mitte oder am Ende steht. Das macht Fehler leichter nachvollziehbar als eine einzelne Gesamtzahl. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "sabicap/sabi-noema-1.5 · Hugging Face",
+      "publisher": "Sabi (Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "sabicap/sabi-noema-1.5-GGUF · Hugging Face",
+      "publisher": "Sabi (GGUF-Modellkarte)",
+      "url": "https://huggingface.co/sabicap/sabi-noema-1.5-GGUF",
+      "accessed": "2026-12-20"
+    },
+    {
+      "title": "Introducing Sabi-Noema-1.5 ,  Sabi",
+      "publisher": "Sabi Research (Ankündigung)",
+      "url": "https://sabi.com/blog/sabi-noema-1-5",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 256K Tokens immer gleich viele Seiten?",
+      "a": "Nein. Das hängt vom Text und von seiner Aufteilung in Tokens ab."
+    },
+    {
+      "q": "Sind 83,0 in AA-LCR auch für GGUF belegt?",
+      "a": "Nein. Die Karte ordnet den Fähigkeitstest BF16 zu."
+    }
+  ],
+  "related": [
+    "nariq-qwen3-8-27b-3bit-agenten",
+    "lokale-ki-modelle-ram-vram-kontext-speicher",
+    "sabi-noema-1-5-start"
+  ]
+}
