@@ -1,0 +1,90 @@
+{
+  "slug": "github-agentic-workflows-1-4-15-opentelemetry-genai",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "GitHub Agentic Workflows: Neue GenAI-Telemetrie",
+  "dek": "Die Vorabversion 1.4.15 ändert die Standard-Telemetrie bei erneut kompilierten Workflows. Betroffen sind die JavaScript-Spuren, nicht alle Datenquellen des Projekts.",
+  "short_answer": "Die Vorabversion 1.4.15 von GitHub Agentic Workflows nutzt aktuelle GenAI-Konventionen für die eingebaute JavaScript-Telemetrie. Nach der Neukompilierung ändern sich Name, Position und Felder des Agenten-Spans. Erfolgreiche Spans melden UNSET statt OK. Historische Daten bleiben unverändert, deshalb müssen längere Auswertungen beide Formen unterscheiden.",
+  "published": "2026-12-20T10:35:00+01:00",
+  "modified": "2026-12-20T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "github",
+    "agentic",
+    "workflows",
+    "1"
+  ],
+  "key_takeaways": [
+    "Es handelt sich um eine Vorabversion.",
+    "Die Umstellung greift nach Neukompilierung.",
+    "Agentenfelder ziehen auf den Agenten-Span.",
+    "Frühere Daten bleiben unverändert."
+  ],
+  "hero": {
+    "alt": "Eine schräge Reihe überlappender blauer Bögen.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "GitHub Agentic Workflows ändert in der Vorabversion 1.4.15 seine eingebaute Agenten-Telemetrie. Die JavaScript-Laufzeit richtet den Standard an den aktuellen GenAI-Konventionen von OpenTelemetry aus. Der Effekt tritt laut Projekt ein, wenn ein Workflow mit dieser oder einer späteren Version neu kompiliert wird. Für bestehende Überwachung kann das relevant sein: Ein Workflow läuft womöglich wie erwartet weiter, während eine alte Abfrage einen Teil seiner Spuren nicht mehr findet [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Angaben jetzt stehen"
+    },
+    {
+      "t": "p",
+      "x": "Der Agenten-Span trägt jetzt standardmäßig den Namen invoke_agent mit dem Workflow-Namen und liegt auf derselben Ebene wie der Abschluss-Span. Zuvor war er dessen Kind. Gibt es einen eigenen Agenten-Span, stehen Angaben wie der Agentenname und das antwortende Modell dort statt zusätzlich im Abschluss-Span. Das Abfragemuster muss deshalb zur neuen Struktur passen. Fehlt der eigene Agenten-Span, enthält der Abschluss-Span laut Projekt weiterhin die Angaben zur Agentenoperation. Das ist eine dokumentierte Ausnahme, die bei Tests mit mehreren Workflows berücksichtigt werden sollte [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Kein OK bedeutet nicht automatisch einen Fehler"
+    },
+    {
+      "t": "p",
+      "x": "Erfolgreiche Spans der JavaScript-Laufzeit verwenden laut Versionsbeitrag den Status UNSET statt OK. Wer bisher eine Ansicht über explizite OK-Einträge definiert hat, kann deshalb nach der Umstellung einen anderen Wert sehen, ohne dass der Agent häufiger fehlschlägt. Umgekehrt lässt sich ein Dashboard nicht allein anhand einer unveränderten Aufrufzahl prüfen: Eine Abfrage zu Modellkosten oder Antwortgründen kann weiterhin auf einem Feld liegen, das am Abschluss-Span nicht mehr vorhanden ist [1]."
+    },
+    {
+      "t": "h2",
+      "x": "Alte und neue Daten treffen aufeinander"
+    },
+    {
+      "t": "p",
+      "x": "Frühere Exporte werden nicht rückwirkend neu geschrieben. Für einen Zeitraum, der über die Umstellung reicht, müssen Auswertungen daher beide Formen berücksichtigen, ohne dieselbe Kennzahl unter zwei Namen doppelt zu zählen. Der Versionsbeitrag nennt eine vorübergehende Kompatibilitätsoption. Sie gilt für die JavaScript-Laufzeit, nicht für die separate Instrumentierung der Go-Warteschlange oder des MCP-Gateways. Das richtige Migrationsfenster richtet sich also nach dem eigenen Workflow und den Abfragen, nicht allein nach dem Veröffentlichungsdatum [1]."
+    },
+    {
+      "t": "callout",
+      "x": "Der Bericht beschreibt eine Vorabversion. Ein sinnvoller Abgleich nimmt eine konkrete Testausführung und kontrolliert die zugehörigen Einträge vor und nach der Neukompilierung. Dabei sollten Fehleransicht, Tokenzählung und Zuordnung zum Agenten getrennt geprüft werden. Man kann dabei dieselbe Aufgabe mit denselben Eingaben in beiden Versionen ausführen. So bleibt erkennbar, ob ein fehlender Wert aus der neuen Form oder aus einem tatsächlichen Problem bei der Erfassung folgt [1].",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GitHub Agentic Workflows v1.4.15: OpenTelemetry GenAI changes | GitHub Agentic Workflows",
+      "publisher": "GitHub",
+      "url": "https://github.github.com/gh-aw/blog/2026-12-18-opentelemetry-genai-semantic-conventions/",
+      "accessed": "2026-12-20"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ändern sich gespeicherte historische Daten?",
+      "a": "Nein, die Änderung schreibt frühere Exporte nicht um."
+    },
+    {
+      "q": "Wann gilt das neue Format?",
+      "a": "Wenn ein Workflow mit 1.4.15 oder später neu kompiliert wird."
+    }
+  ],
+  "related": [
+    "spurdb-onehouse-offene-datenbank-agenten-traces-iceberg",
+    "dash0-ai-observability-agenten-gespraeche-evals",
+    "agentic-eval-aufbau-pflege-leitfaden"
+  ],
+  "seo_desc": "GitHub Agentic Workflows 1.4.15 ändert die OpenTelemetry-Ausgabe. Alte Dashboard-Abfragen müssen den neuen Agenten-Span und den Erfolgsstatus beachten."
+}
