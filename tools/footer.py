@@ -6,6 +6,8 @@ every footer link. Usage: footer.py OUT
 """
 import pathlib, sys
 
+GOOGLE_FAVORITES = "https://www.google.com/preferences/favorites?q=intelligenz-welt.de"
+
 CSS = """/* IW footer: brand block + link columns */
 footer.iwf{background:var(--dark);color:#94a3b8;margin-top:80px;padding:52px 0 28px;font-size:14px}
 footer.iwf a{display:block;margin:0;color:#cbd5e1}footer.iwf a:hover{color:#fff}
@@ -13,6 +15,8 @@ footer.iwf .iwf-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0
 footer.iwf .iwf-brand a.iwf-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:18px;letter-spacing:-.01em}
 footer.iwf .iwf-brand a.iwf-logo b{color:var(--ac);font-weight:700}
 footer.iwf .iwf-brand p{margin:14px 0 0;max-width:320px;line-height:1.6}
+footer.iwf .iwf-brand .iwf-favorites{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:8px 12px;border:1px solid #64748b;border-radius:8px;font-weight:600}
+footer.iwf .iwf-brand .iwf-favorites:focus-visible{outline:2px solid #fff;outline-offset:3px}
 footer.iwf .iwf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 footer.iwf h4{color:#fff;margin:0 0 14px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
 footer.iwf .iwf-cols a,footer.iwf .iwf-cols .iw-consent-open{padding:5px 0;line-height:1.4}
@@ -33,7 +37,7 @@ def main(out):
     about = '<a href="/ueber-uns/">Über uns</a><a href="/was-ist-intelligenz-welt/">Was ist Intelligenz Welt</a>' if (out / 'ueber-uns' / 'index.html').exists() else ''
     footer = ('<footer class="iwf"><div class="w"><div class="iwf-top"><div class="iwf-brand">'
         '<a class="iwf-logo" href="/"><img src="/assets/branding/logo.svg" alt="" width="28" height="28"><span>Intelligenz<b>Welt</b></span></a>'
-        '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p></div>'
+        '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p>@@FAVORITES@@</div>'
         '<div class="iwf-cols">'
         '<div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a><a href="/berichte/">Tagesausgabe (PDF)</a><a href="/embed-rss-feed/">Embed RSS Feed (DE/EN)</a><a href="https://www.aibeat.dev/news/intelligenz-welt-ai-news-and-model-radar" target="_blank" rel="noopener">Empfohlen: AIBeat</a>@@PORT@@<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a><a href="/api/">API-Dokumentation</a></div>'
         '<div><h4>Redaktion</h4>%s<a href="/redaktion/">Redaktion</a><a href="/transparenz/">KI-Transparenz</a><a href="/korrekturen/">Korrekturen</a><a href="/quellen/">Quellen</a></div>'
@@ -54,6 +58,10 @@ def main(out):
         port = '' if 'data-portrait-footer' in old else None
         has_port = 'data-portrait-footer' in old
         ft = footer % (about, year)
+        # Plain Google deep link: no requests to Google until the reader follows it.
+        english = f.relative_to(out).parts[0] == 'en'
+        label = 'Add to Google favorites' if english else 'Zu Google-Favoriten hinzufügen'
+        ft = ft.replace('@@FAVORITES@@', f'<a class="iwf-favorites" href="{GOOGLE_FAVORITES}" rel="noreferrer" lang="{"en" if english else "de"}">{label}</a>')
         ft = ft.replace('@@PORT@@', '<a href="/unternehmen/">Unternehmens-Portraits</a><a href="/ki-modelle/">KI-Modell-Portraits</a>' if has_port else '')
         t = t[:i] + ft + t[j:]
         t = t.replace('</head>', '<link rel="stylesheet" href="/assets/footer.css"></head>', 1)
