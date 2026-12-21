@@ -1,0 +1,116 @@
+{
+  "slug": "mistral-voxtral-3-1-realtime",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Voxtral 3.1 realtime: Under 500 ms for what?",
+  "dek": "Mistral lists under 500 ms for streaming transcription. Pauses, response generation and speech output are separate parts of a voice workflow.",
+  "published": "2026-12-21T15:58:22+01:00",
+  "modified": "2026-12-21T15:58:22+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mistral AI",
+    "Voxtral",
+    "Audio AI"
+  ],
+  "key_takeaways": [
+    "Mistral reports under 500 ms for streaming transcription",
+    "The number does not measure a complete spoken reply",
+    "Automatic end-of-turn detection and explicit flush are distinct"
+  ],
+  "hero": {
+    "alt": "Official Mistral provider icon over an illustrated audio pulse",
+    "caption": "AI-generated background with the official Mistral company logo. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Do the notes show that 3.1 is faster than 3.0?",
+      "a": "No. Both cite sub-500 ms transcription latency."
+    },
+    {
+      "q": "Does that number include speech output?",
+      "a": "No. It concerns transcription."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voxtral 3.1 audio model family in Public Preview | Mistral documentation",
+      "publisher": "Mistral (Release Notes 3.1)",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Voxtral Mini Transcribe Realtime 3.1 | Mistral documentation",
+      "publisher": "Mistral (Realtime-Modellseite)",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-transcribe-realtime-3-1",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Voxtral 3 audio model family released in Public Preview | Mistral documentation",
+      "publisher": "Mistral (Release Notes 3.0)",
+      "url": "https://docs.mistral.ai/resources/release-notes/2026-10-20-voxtral-3-audio-family-release",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Pricing | Mistral documentation",
+      "publisher": "Mistral (Preisliste, USD)",
+      "url": "https://docs.mistral.ai/inference/pricing",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "A model for live audio"
+    },
+    {
+      "t": "p",
+      "x": "Voxtral Mini Transcribe Realtime 3.1 returns text while audio is streaming. That distinguishes it from Mini and Small for recorded files. Mistral lists 46 languages and dialects and labels the model a public preview. Realtime refers to transcription. It does not mean this model produces the audible response of a complete voice assistant. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the latency figure stops"
+    },
+    {
+      "t": "p",
+      "x": "Mistral says realtime transcription takes under 500 milliseconds. That is not the interval from the start of speech to an audible reply. Network effects, response generation, other processing steps and speech synthesis can all add time. The 3.0 realtime release also listed sub-500 ms latency in October. These two claims do not show that 3.1 is faster. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Automatic detection and an explicit flush"
+    },
+    {
+      "t": "p",
+      "x": "The model page lists end-of-turn detection and on-demand flush. The first concerns automatic detection of the end of a speaker's turn. The second lets a client request completion of buffered transcription. The features answer different questions: when a system detects an ending and when an explicit signal asks it to finish an open segment. Neither establishes a uniform response time across recordings. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which timestamps a trial can keep separate"
+    },
+    {
+      "t": "p",
+      "x": "Record when text first appears, when it is finalized and, if applicable, when audible output starts. That helps isolate the part responsible for delays. Provisional text can still change. One fast measurement does not establish reliable turn detection or a consistent result across pauses of different lengths. Intelligenz Welt did not open a realtime session. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why realtime has its own billing rate"
+    },
+    {
+      "t": "p",
+      "x": "Mistral lists USD 0.008 per audio minute for the realtime model ID. That is not the rate for the Mini file model. When comparing workflows, identify whether each sample was streamed or uploaded as a file. This keeps a timing result and billing calculation attached to the correct model and access mode. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What a provider claim cannot establish"
+    },
+    {
+      "t": "p",
+      "x": "The reported figure does not guarantee latency from a particular location. Record the part of the workflow being timed and the conditions used in a test. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Network time should be labelled separately when the same workflow is tested from different locations. [1][2]"
+    }
+  ]
+}
