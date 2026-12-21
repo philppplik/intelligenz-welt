@@ -1,0 +1,115 @@
+{
+  "slug": "miniskydive-open-source-voice-desktop-agent-320ms",
+  "lang": "en",
+  "type": "news",
+  "title": "MiniSkydive: The Open-Source Desktop Agent That Acts as You Speak",
+  "dek": "MiniSkydive is an Apache-2.0 desktop agent that listens, watches your screen and starts acting before you finish the sentence. The project lists about 320 ms response latency and works with any vision model you bring.",
+  "published": "2026-12-21T14:00:37+01:00",
+  "modified": "2026-12-21T14:00:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MiniSkydive",
+    "voice desktop agent",
+    "computer use",
+    "open source AI agent",
+    "full-duplex voice",
+    "MCP"
+  ],
+  "key_takeaways": [
+    "MiniSkydive is an open-source desktop agent under Apache-2.0 that listens to your voice, watches screen changes continuously and starts acting before you finish speaking, stopping immediately when you interrupt. [1]",
+    "The project page lists about 320 ms response latency, up to 5 desktop actions per second, a 128K rolling context window and more than 200 retained interaction traces. These are the project's own figures. [2]",
+    "There is no built-in brain: you bring any OpenAI-compatible vision model, OpenAI Realtime or Google Gemini Live, while speech recognition runs on the device by default with SenseVoice-Small int8 at about 20 ms partial latency. [1]",
+    "Fast mode acts and replies without thinking delay; planning mode checks whether the task actually succeeded, recalls past screens and runs shell tools while new frames keep recording. [1]",
+    "Installers cover macOS 14+ on Apple Silicon, Windows 10/11 and Linux x86_64, plus an Android app and an MCP server and skill for other agent tools. First launch needs microphone, accessibility and screen recording permissions. [1]"
+  ],
+  "hero": {
+    "alt": "Broadcast microphone with pop filter and headphones on a stand in a blue acoustic-panel studio, evening city lights through a tall window",
+    "caption": "MiniSkydive turns speech into desktop action in real time, so the microphone, not the keyboard, is the interface. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most voice assistants take turns: you speak, they wait for silence, then they think and act. MiniSkydive removes the turn. The open-source desktop agent, released by the MiG-NJU group as an exploration of OpenAI's Skydive and reported on 21 December 2026, listens to your voice and watches your screen continuously, starts actions before you finish speaking, reacts when the screen updates and stops immediately whenever you interrupt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Act before you finish"
+    },
+    {
+      "t": "p",
+      "x": "That streaming loop is the whole idea. Partial speech becomes a partial transcript, the agent plans a command, the executor acts on the machine, and updated screen frames feed back into planning while session memory stores past actions and screenshots. The project page puts numbers on it: about 320 ms response latency, a peak of 5 desktop actions per second, a 128K rolling context window and more than 200 retained interaction traces. Read them as the project's own figures, because the page lists them without a test setup, model or machine. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Two modes split speed from care. Fast mode executes GUI actions and voice replies immediately, in the project's words without thinking delay. Planning mode checks whether the task actually succeeded, recalls past screens and runs shell tools while new frames keep recording in the background. On top sits a computer memory that aims to break app silos: anything accessible on the machine, from browsers and local files to docs, chats, terminals and IDEs, can be remembered and recalled by time range, with dialogue, actions and screenshots saved locally. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Bring your own model"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Vision brain: any OpenAI-compatible HTTP vision model through a chat completions endpoint with image input, configured by URL, model name and token, hot-swappable live without a restart. [1]",
+        "Realtime voice: OpenAI Realtime or Google Gemini Live over WebSocket for native full-duplex streaming, with context compression and session resumption on the Gemini path. [1]",
+        "Speech recognition: built-in on-device streaming ASR with SenseVoice-Small int8 by default, about 20 ms partial latency and no ASR API key, switchable to a remote API. [1]",
+        "Control surface: a toggleable virtual AI cursor shows where the agent is about to act, and you can draw on screen with a pen or marker and ask it to circle things. [1]",
+        "Platforms: native installers for macOS 14+ on Apple Silicon, Windows 10/11 and Linux x86_64, an Android app with ADB, and an MCP server plus skill so coding tools can use its computer-use abilities. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The bring-your-own-model design cuts both ways. MiniSkydive itself is Apache-2.0 and free, and local speech recognition means your voice need not leave the device, but your screenshots go wherever the vision endpoint you configure sends them. The project is explicit about the permissions that make this possible: on first launch you grant microphone, accessibility and screen recording access, and the project page tells users to review those permissions before use. An agent that can see and act on everything needs an interrupt, so Esc stops the current task, a double Esc pauses the always-on listening, and a shortcut mutes the microphone. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What to watch"
+    },
+    {
+      "t": "p",
+      "x": "MiniSkydive is a research exploration, not a finished product, and its headline numbers are unverified project claims rather than benchmark results. There is no task-success score on the pages we read, and how the 320 ms was measured is not stated. What is concrete is the architecture: streaming partial transcripts, screen feedback, a fast and a planning mode, local memory and an open licence, packaged for three desktop systems and a phone. If voice really becomes a desktop interface, this is a free, inspectable version of how it could work, and a reminder to check what permissions that convenience asks for. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is MiniSkydive?",
+      "a": "An open-source desktop agent under Apache-2.0 that you control by voice. It listens and watches your screen continuously, starts acting before you finish speaking and stops when you interrupt. [1]"
+    },
+    {
+      "q": "How fast is MiniSkydive?",
+      "a": "The project page lists about 320 ms response latency and up to 5 desktop actions per second. These are the project's own figures without a published test setup, so treat them as claims, not benchmarks. [2]"
+    },
+    {
+      "q": "Which AI model does MiniSkydive use?",
+      "a": "Whichever you bring: any OpenAI-compatible vision model, OpenAI Realtime or Google Gemini Live, configured by URL, model name and token. Speech recognition runs on the device by default with SenseVoice-Small int8. [1]"
+    },
+    {
+      "q": "Which systems does MiniSkydive run on?",
+      "a": "Installers are available for macOS 14+ on Apple Silicon, Windows 10/11 and Linux x86_64, plus an Android app. An MCP server and skill let other agent tools use its computer-use abilities. [1]"
+    },
+    {
+      "q": "What permissions does MiniSkydive need?",
+      "a": "Microphone, accessibility and screen recording permissions on first launch. The project page tells users to review them before use, and Esc stops the current task while a double Esc pauses always-on listening. [1][2]"
+    },
+    {
+      "q": "Is MiniSkydive free?",
+      "a": "The code is Apache-2.0 and free to use. You still need access to a vision model endpoint, which may cost money depending on the provider you choose. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MiG-NJU/MiniSkydive repository and README",
+      "publisher": "GitHub / MiG-NJU",
+      "url": "https://github.com/MiG-NJU/MiniSkydive",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "MiniSkydive project page",
+      "publisher": "MiniSkydive",
+      "url": "https://miniskydive.github.io/",
+      "accessed": "2026-12-21"
+    }
+  ]
+}
