@@ -1,0 +1,90 @@
+{
+  "slug": "ag-ui-langgraph-0-0-50-abbruch-stream-status",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "AG-UI: LangGraph-Adapter meldet Abbrüche klarer",
+  "meta": "AG-UI ändert im LangGraph-Adapter, wie bestätigte Stopps und abgerissene Streams gemeldet werden. Welche Statuswerte die Oberfläche unterscheiden muss.",
+  "dek": "Der neue TypeScript-Adapter @ag-ui/langgraph 0.0.50 trennt bestätigte Stopps von einem unerwarteten Stream-Ende. Das Release nennt außerdem Korrekturen im TypeScript-Client und Änderungen im Python-Adapter.",
+  "short_answer": "Der TypeScript-Adapter @ag-ui/langgraph 0.0.50 schließt offene Text-, Tool- und Denkabschnitte bei bestätigten Stopps. Endet der Stream mit offenen Abschnitten ohne bestätigten Stopp, meldet er einen Fehler. Oberflächen sollen das Ergebnisfeld eines beendeten Laufs lesen, statt das Endereignis automatisch als Erfolg zu interpretieren.",
+  "published": "2026-12-21T10:35:00+01:00",
+  "modified": "2026-12-21T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AG-UI",
+    "LangGraph",
+    "Streaming",
+    "TypeScript"
+  ],
+  "key_takeaways": [
+    "Ein bestätigter Stopp schließt offene Ereignisabschnitte.",
+    "Ein unerwartet endender Stream kann RUN_ERROR auslösen.",
+    "Expliziter Servererfolg hat Vorrang vor einem späten Abbruch.",
+    "Der Client trennt seinen Zustand zwischen Subscriptions."
+  ],
+  "hero": {
+    "alt": "Blaue Ereignispunkte laufen auf vier getrennte Endmarkierungen zu.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Der TypeScript-Adapter @ag-ui/langgraph 0.0.50 ändert, was die Oberfläche am Ende eines LangGraph-Laufs erfährt. Wenn ein Stopp bestätigt ist, beendet der Adapter offene Abschnitte für Text, Tool-Aufrufe und Modellüberlegungen. Bricht der Stream mit offenen Abschnitten ohne bestätigten Stopp ab, meldet er laut Release-Notiz RUN_ERROR. Zu diesem Paketstand nennt das Projekt außerdem @ag-ui/client 1.0.6 und ag-ui-langgraph 0.2.0 für Python. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Beendet kann auch abgebrochen heißen"
+    },
+    {
+      "t": "p",
+      "x": "Eine Oberfläche braucht eine Antwort auf zwei Fragen: Ist der Lauf vorbei, und mit welchem Ergebnis? Laut Release-Notiz sollen Clients bei RUN_FINISHED das Ergebnisfeld auf einen bestätigten Abbruch prüfen, bevor sie Erfolg anzeigen. Das gilt dort auch für Stopps aus einem anderen Lauf im selben Thread. Ein ausdrücklicher Servererfolg soll dagegen Vorrang vor einer spät eintreffenden Abbruchmeldung haben. Wird eine Unterbrechung im Graphen erreicht, bleibt die dafür konfigurierte Behandlung maßgeblich. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das betrifft den Alltag einer Oberfläche, die Text während der Ausgabe anzeigt. Ein halber Absatz kann auf dem Bildschirm stehen, obwohl kein vollständiges Resultat vorliegt. Ein leerer Ladeindikator reicht in diesem Zustand als Rückmeldung nicht. Die Anwendung sollte sichtbaren Teiltext, einen bestätigten Benutzerstopp und einen Fehler getrennt darstellen. Für ausstehende Abbruchantworten nach Stream-Ende nennt die Release-Notiz außerdem nun eine Obergrenze von fünf Sekunden. Das ist keine Zusage über die gesamte Laufzeit eines Agenten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Weitere Änderungen im Client und in Python"
+    },
+    {
+      "t": "p",
+      "x": "@ag-ui/client 1.0.6 startet jede Subscription vom Nachrichtenstand des Agenten, statt reducer-internen Zustand aus einer früheren Subscription mitzunehmen. Außerdem sollen bei einem Fehler gesammelte Aktualisierungen ausgegeben werden, bevor der Fehler gemeldet wird. Das betrifft den Nachrichtenfluss innerhalb des Clients und ist von der Entscheidung des LangGraph-Adapters über das Endereignis zu unterscheiden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Python-Adapter meldet das Projekt eine andere Änderung: Zustands-Snapshots wenden Kanal-Reducer einmal pro Schreibvorgang eines Graphknotens an; verschachtelte Abläufe sollen Schreibvorgänge nicht mehr doppelt zählen. Wer nur den TypeScript-Client aktualisiert, sollte daher nicht annehmen, dass damit automatisch auch der Python-Code ausgetauscht wurde. Für eine Prüfung der Oberfläche bieten sich drei Fälle an: reguläres Ende, bestätigter Stopp und unterbrochener Stream ohne Bestätigung. [1]"
+    },
+    {
+      "t": "callout",
+      "x": "Die Unterschiede sind aus der Release-Notiz abgeleitet. Die Behandlung in einer konkreten Oberfläche hängt davon ab, wie sie Ereignisse und das Ergebnisfeld auswertet. Es wurde keine Integration ausgeführt oder gemessen. Die Versionsangaben gelten für die genannten Pakete, nicht für alle LangGraph-Adapter. [1]",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Release 2026-12-20",
+      "publisher": "GitHub / AG-UI",
+      "url": "https://github.com/ag-ui-protocol/ag-ui/releases/tag/release%2F2026-12-20",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welches Paket betrifft die Stoppmeldung?",
+      "a": "Die beschriebene Änderung steht bei @ag-ui/langgraph 0.0.50 für TypeScript."
+    },
+    {
+      "q": "Heißt RUN_FINISHED automatisch Erfolg?",
+      "a": "Nein. Der Client soll das Ergebnisfeld prüfen und einen bestätigten Abbruch als solchen anzeigen."
+    }
+  ],
+  "related": [
+    "ably-ai-transport-1-3-ag-ui-temporal-streams",
+    "ui-sdk-agenten-komponenten-bedienen",
+    "github-agentic-workflows-1-4-15-opentelemetry-genai"
+  ]
+}
