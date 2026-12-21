@@ -1,0 +1,125 @@
+{
+  "slug": "kapture-kalam-hindi-speech-recognition-cpu-open-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "Kapture Kalam: A 74M Speech Model Built for How India Talks",
+  "dek": "Kapture CX released Kalam, a compact speech recognition family for Hindi, Indian English and Hinglish that runs in real time on a CPU. The bet is data, not size: about 55,000 hours of Indian speech, phone noise included.",
+  "published": "2026-12-21T12:00:00+01:00",
+  "modified": "2026-12-21T12:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Kapture Kalam",
+    "Hindi speech recognition",
+    "Hinglish ASR",
+    "open weights",
+    "Whisper",
+    "Indian English"
+  ],
+  "key_takeaways": [
+    "Kalam-base is a 74M-parameter speech recogniser for Hindi, Indian English and Hinglish, pre-trained on about 55,000 hours of Indian speech and released by Kapture CX on 21 December 2026 for free research download. [1][2]",
+    "It is built on OpenAI's Whisper-base with every weight trained further, holds 72.6M weights in the released checkpoint, and runs in real time on an ordinary CPU at about 76 MB as an int8 model, the company reports. [1]",
+    "In Kapture's own measurements, Kalam-base reached 13.6% word error rate on the Vaani Benchmark Hindi set and 11.3% on Indian English, ahead of every other team's open model listed there. All results are self-reported. [1]",
+    "On the FLEURS Hindi test, the same architecture tells the data story: Kalam-base scored 15.5% word error rate where OpenAI's whisper-base scored 103.7%, in Kapture's identical-settings comparison. [1]",
+    "The licence is CC BY-NC 4.0, so use is non-commercial only and commercial users are directed to Kapture CX. Kalam-tiny (39M) and Kalam-small (244M) complete the family. [1][3]"
+  ],
+  "hero": {
+    "alt": "Weathered blue telephone booth at dusk with a black handset, blank notebook and fountain pen on its shelf, wet street and blurred traffic behind",
+    "caption": "Kalam, Hindi for pen, is built to write down noisy phone speech as people actually speak it, code-switching included. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most speech models learn from clean studio recordings, then meet a real phone call: Hindi and English switching mid-sentence, regional accents, background chatter, a telephone network of varying quality. Kapture CX, a Bengaluru company that sells agentic AI for customer operations, released Kalam on 21 December 2026 to attack exactly that gap, and its argument is blunt: India's speech AI challenge cannot be solved simply by building bigger models. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Small model, Indian data"
+    },
+    {
+      "t": "p",
+      "x": "Kalam-base has 74M parameters, Whisper's nominal base size, and the released checkpoint holds 72.6M weights. It starts from OpenAI's whisper-base and trains every weight further, with no frozen layers and no adapters, on about 55,000 hours of Indian speech: read, conversational, broadcast, lecture and telephone-quality audio. Kalam means pen, and the family is pitched as small open models that write down Indian speech as people actually speak it. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The data recipe is the product. Kapture says publicly available Indian speech totals only around 56,000 hours, much of it without verified transcriptions and recorded in controlled environments, while India accounts for about 18% of the world's population. Its methodology recreates background chatter, traffic noise, poor-quality microphones and telephone audio degradation, combining public datasets with AI-generated customer conversations whose transcripts were verified by two independent systems. The model card adds the detail: machine-made transcripts are kept only where an independent recogniser agrees, about half the wideband audio passes through a simulated 8 kHz telephone channel, and verified silence windows teach the model to return empty text instead of invented words. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the scores do and do not say"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Vaani Benchmark V1.0, Hindi (5,050 clips, 102 districts): Kalam-base 13.6% word error rate, within 1 point of the best closed commercial systems on the public leaderboard and ahead of every other team's open model listed, including models 10 to 160 times its size, Kapture reports. [1]",
+        "Vaani Indian English (2,118 clips, 33 districts): 11.3% word error rate for Kalam-base. [1]",
+        "FLEURS Hindi, identical settings for every model: Kalam-base 15.5% against 103.7% for openai/whisper-base, the same architecture and parameter count trained on different data. [1]",
+        "Held-out sets overall: 16.3% word error rate across 9,194 utterances, and text produced on only 2.8% of 600 silence, noise or unintelligible clips. [1]",
+        "Throughput, in Kapture's load tests: about 11 times faster than real time on 8 laptop CPU threads, and up to 1,000 concurrent live calls on one AMD MI300X. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Read those numbers with the labels attached. Every result is self-reported and unverified, the Vaani figures were scored with the benchmark's official toolkit but will appear on the leaderboard only once the models are public, and Kalam-base's headline Vaani run used decoding settings that were not recorded. On the standard pipeline it scores 14.4% Hindi and 11.8% English instead, which still leaves it ahead of the other open models in the table, but shows how much a decoding choice moves the headline. Independent coverage makes the same point: the release cites no independent evaluation. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Three sizes, one licence catch"
+    },
+    {
+      "t": "p",
+      "x": "Kalam-base is the balance point. Kalam-tiny, at 39M parameters and 41 MB as int8, targets the smallest devices and the most calls per server, while Kalam-small, at 244M parameters fine-tuned for conversational Hindi, targets GPU serving and offline transcription and is the weaker choice for English-heavy audio. Output is deliberately plain: lowercase, no punctuation, numbers written as spoken words, Devanagari for Hindi with English loanwords sometimes staying in Latin script. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The catch is the licence. Kalam-base is released under CC BY-NC 4.0, non-commercial use only with attribution, and commercial users are told to contact Kapture CX, even though the Whisper base it builds on is Apache 2.0. So this is open weights for research and experimentation, not a free commercial building block, and anyone planning a product on it needs a conversation with Kapture first. For researchers working on Indian languages, though, a CPU-sized model trained for phone audio, code-switching and silence is a practical starting point that did not exist in the open before. [1][2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Kapture Kalam?",
+      "a": "A compact speech recognition family for Hindi, Indian English and Hinglish, released by Kapture CX on 21 December 2026. Kalam-base has 74M parameters, was pre-trained on about 55,000 hours of Indian speech, and is free to download for research. [1][2]"
+    },
+    {
+      "q": "How is Kalam different from Whisper-base?",
+      "a": "It starts from OpenAI's whisper-base and trains every weight further on Indian speech data, including simulated telephone audio and verified silence. In Kapture's identical-settings FLEURS Hindi test, Kalam-base scored 15.5% word error rate against 103.7% for whisper-base. [1]"
+    },
+    {
+      "q": "How accurate is Kalam-base?",
+      "a": "In Kapture's own measurements, 13.6% word error rate on the Vaani Benchmark Hindi set and 11.3% on Indian English, ahead of every other team's open model listed there. All results are self-reported, and on the standard pipeline the Hindi figure is 14.4%. [1]"
+    },
+    {
+      "q": "Can Kalam run without a GPU?",
+      "a": "Yes, Kapture reports real-time transcription on an ordinary CPU, about 76 MB as an int8 model and roughly 11 times faster than real time on 8 laptop CPU threads. [1]"
+    },
+    {
+      "q": "What sizes does Kalam come in?",
+      "a": "Kalam-tiny at 39M parameters for the smallest devices, Kalam-base at 74M as the balance of accuracy and speed, and Kalam-small at 244M fine-tuned for conversational Hindi and GPU serving. [1]"
+    },
+    {
+      "q": "Can I use Kalam commercially?",
+      "a": "Not under the published licence. Kalam-base is CC BY-NC 4.0, non-commercial use only with attribution, and commercial users are directed to contact Kapture CX. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "kapturecx/Kalam-base model card",
+      "publisher": "Hugging Face / Kapture CX",
+      "url": "https://huggingface.co/kapturecx/Kalam-base",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Kapture CX Pioneers a New Approach to Training AI Models for India",
+      "publisher": "PR Newswire / Kapture CX",
+      "url": "https://www.prnewswire.com/in/news-releases/kapture-cx-pioneers-a-new-approach-to-training-ai-models-for-india-302972696.html",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Kapture CX releases Kalam, a small AI speech recognition model for Hindi, Indian English and Hinglish",
+      "publisher": "AI Post India",
+      "url": "https://aipost.in/news/kapture-cx-kalam-ai-speech-recognition-model-hindi-hinglish/",
+      "accessed": "2026-12-21"
+    }
+  ]
+}
