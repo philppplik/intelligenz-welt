@@ -1,0 +1,90 @@
+{
+  "slug": "omega-1-8-3-studio-json-module-stream-abbruch",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Omega 1.8.3: Studio lädt lokale JSON-Module",
+  "meta": "Omega 1.8.3 lädt lokale JSON-Module im Projekt und ändert einen Fehlerfall bei unterbrochenen Modellstreams. Was das Patch für bestehende Abläufe bedeutet.",
+  "dek": "Future AGI behebt in Omega 1.8.3 zwei klar umrissene Probleme: Studio akzeptiert bestimmte JSON-Module, und ein erneuter Modellaufruf kann in einem abgegrenzten Abbruchfall wieder greifen.",
+  "short_answer": "Omega 1.8.3 lässt Studio JSON-Dateien laden, wenn Node sie als JSON auflöst und sie innerhalb der zugelassenen Ordner liegen. Zugleich soll eine bereits vorhandene Wiederholungsoption bei bestimmten Transportabbrüchen nach begonnener Ausgabe wieder greifen. Das Patch schafft weder beliebige Dateiimporte noch unbegrenzte Wiederholungen.",
+  "published": "2026-12-21T10:40:00+01:00",
+  "modified": "2026-12-21T10:40:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Omega",
+    "Future AGI",
+    "JSON",
+    "Agenten-Tools"
+  ],
+  "key_takeaways": [
+    "Studio lädt JSON-Module in den zugelassenen Ordnern.",
+    "Andere nicht JavaScript-basierte Formate bleiben ausgeschlossen.",
+    "Eine bestehende Wiederholungsoption greift wieder in einem bestimmten Fehlerfall.",
+    "Ein Patch ist kein Beleg für fehlerfreie Wiederaufnahme eigener Abläufe."
+  ],
+  "hero": {
+    "alt": "Vier überlappende blaue Dateikarten mit hellen Linien.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Omega 1.8.3 behebt einen Ladefehler in Studio: Projekte, die eine JSON-Datei als Modul einlesen, können laut Release-Notiz damit wieder gestartet werden. Der Patch vom 20. Dezember betrifft zum Beispiel JSON-Konfigurationen im Projekt und Abhängigkeiten, die ihre eigene Paketdatei benötigen. Daneben korrigiert Future AGI das Zusammenspiel einer Wiederholungsoption mit dem Standard-Wrapper für Modellaufrufe. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Dateien Studio jetzt annimmt"
+    },
+    {
+      "t": "p",
+      "x": "Der bisherige Studio-Worker verweigerte JSON-Module. Das konnte laut Projekt schon vor dem ersten Modellaufruf zu einem Fehler führen, wenn ein Projekt seine Einstellungen aus einer lokalen JSON-Datei lädt. In der neuen Version lädt der Worker Dateien mit der Endung .json, sofern Node sie als JSON auflöst und sie in einem zugelassenen Ordner liegen. Die Notiz nennt dafür sowohl direkte Importe als auch das Einlesen über einen von Node bereitgestellten Modul-Loader. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Es ist keine allgemeine Erweiterung auf beliebige Dateiformate. WebAssembly und native Erweiterungen nennt das Projekt ausdrücklich als weiterhin ausgeschlossen. Ist die JSON-Datei syntaktisch fehlerhaft, soll die Fehlermeldung den projektbezogenen Dateinamen nennen, aber nicht den Inhalt oder einen absoluten Dateipfad. Wer wegen des bisherigen Fehlers JSON-Einstellungen in eine JavaScript-Datei kopiert hat, kann prüfen, ob die einfachere Dateistruktur für das eigene Projekt wieder funktioniert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich bei unterbrochenen Antworten ändert"
+    },
+    {
+      "t": "p",
+      "x": "Die zweite Änderung betrifft Antworten, die bereits begonnen haben und dann durch einen Transportfehler abbrechen. Bisher konnte der Standard-Wrapper des Modellproviders einen solchen Abbruch beim ersten Versuch als endgültig einordnen. Laut Release-Notiz kann die vorhandene Wiederholungsoption in diesem Fall nun erneut senden. Bereits ausgeschöpfte interne Wiederholungen, andere endgültige Fehler und bestehende Vetos gegen erneutes Senden bleiben laut Projekt wirksam. Die teilweise ausgegebene Antwort wird dadurch nicht zum erfolgreich abgeschlossenen Lauf. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Teams sind das zwei getrennte Tests. Ein kleines Studio-Projekt mit lokaler JSON-Konfiguration prüft, ob der Start nicht mehr am Dateityp scheitert. Ein Lauf mit unterbrochener Modellantwort zeigt dagegen, ob das Projekt einen erneuten Versuch wie vorgesehen erkennt und ob die Oberfläche den Unterschied zum ersten Versuch verständlich darstellt. Wer nur den Starttest macht, hat über das Verhalten beim Modellabbruch nichts gelernt. [1]"
+    },
+    {
+      "t": "callout",
+      "x": "Die Aussagen beziehen sich auf das Patch 1.8.3 und die im Changelog beschriebenen Bedingungen. Es wurde weder ein Studio-Projekt gestartet noch ein Provider-Ausfall nachgestellt. Das Verhalten anderer Provider und eigener Wrapper ist damit nicht bestätigt. [1]",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Omega v1.8.3",
+      "publisher": "GitHub / Future AGI",
+      "url": "https://github.com/future-agi/omega/releases/tag/v1.8.3",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Lädt Studio damit jede Datei?",
+      "a": "Nein. Die Änderung bezieht sich auf von Node als JSON behandelte Dateien in zugelassenen Ordnern."
+    },
+    {
+      "q": "Werden alle Stream-Fehler wiederholt?",
+      "a": "Nein. Das Projekt nennt einen bestimmten Transportabbruch nach begonnener Ausgabe und unveränderte Vetos gegen erneutes Senden."
+    }
+  ],
+  "related": [
+    "crush-1-0-charm-terminal-coding-agent-interaktives-terminal",
+    "cocomem-coding-agenten-sitzungshistorie-durchsuchbar-lokal",
+    "github-agentic-workflows-1-4-15-opentelemetry-genai"
+  ]
+}
