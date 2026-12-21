@@ -1,0 +1,90 @@
+{
+  "slug": "xinference-5-1-xavier-kv-cache-praefix-wiederverwendung",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Xinference 5.1: Xavier teilt mehr KV-Cache",
+  "meta": "Xinference 5.1 erweitert mit Xavier die Wiederverwendung von KV-Cache. Was sich bei langen Prompts, Modell-Replikas und der Warteschlange konkret ändert.",
+  "dek": "Das Inferenzsystem Xinference erweitert in Version 5.1 sein Xavier-Modul. Unterstützte Mehr-GPU-Setups können mehr vorberechnete Zustände wiederverwenden. Die Release-Notiz nennt auch neue Anhaltspunkte zur Fehlersuche.",
+  "short_answer": "Xinference 5.1 erweitert den Xavier-Cache auf unterstützte Konfigurationen mit Tensor- und Pipeline-Parallelisierung. Gleichzeitige Anfragen können gemeinsame Präfixe wiederverwenden, und vLLM kann die Vorbereitung neuer Anfragen an fehlendem Cache und Replika-Last ausrichten. Wie viel Zeit das spart, hängt von Modell, Engine und Anfrageprofil ab.",
+  "published": "2026-12-21T10:30:00+01:00",
+  "modified": "2026-12-21T10:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xinference",
+    "Xavier",
+    "Inferenz",
+    "vLLM"
+  ],
+  "key_takeaways": [
+    "Xavier erweitert das Teilen von KV-Cache in unterstützten Setups.",
+    "Gleichzeitige Anfragen können Teile derselben Vorarbeit nutzen.",
+    "vLLM berücksichtigt fehlenden Cache und Replika-Auslastung.",
+    "Die Release-Notiz ersetzt keinen Lasttest."
+  ],
+  "hero": {
+    "alt": "Blaue Speicherblöcke sind in einer gestaffelten Reihe angeordnet.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Xinference 5.1.0 erweitert den Umgang mit bereits berechneten Eingabeteilen. Das Update betrifft Xavier, das in unterstützten Setups Cache-Zustände austauscht und die Verarbeitung zwischen Anfragevorbereitung und Antwortgenerierung übergibt. Die Release-Notiz vom 20. Dezember nennt dafür Konfigurationen mit Tensor- und Pipeline-Parallelisierung in vLLM, SGLang und TensorRT-LLM. Die genannten Funktionen sind an unterstützte Konfigurationen gebunden, nicht pauschal an jede Installation dieser Engines. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo gemeinsame Präfixe Arbeit sparen können"
+    },
+    {
+      "t": "p",
+      "x": "Einer Antwort geht die Berechnung des Prompts voraus. Die dabei aufgebauten Key- und Value-Zustände im KV-Cache kann die Engine bei passenden Eingaben wiederverwenden. Das ist etwa für mehrere Anfragen mit denselben langen Vorbemerkungen interessant. Laut Release-Notiz können gleichzeitige Chats in unterstützten Xavier-Installationen gemeinsame Präfixe und bereits laufende Vorbereitungsarbeit nutzen. Das setzt passende Anfangssequenzen voraus. Ein ähnliches Thema allein ergibt noch kein gemeinsames technisches Präfix. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für vLLM beschreibt das Projekt zusätzlich den Zugriff auf KV-Zustände anderer GPUs über NIXL. Bei einer getrennten Verarbeitung von Eingabe und Ausgabe muss der vorbereitete Zustand zur Antwortstufe gelangen. Die direkte Übergabe unterstützt nun laut Projekt auch mehrere KV-Cache-Gruppen, darunter die unterstützten DeepSeek-V4-Modelle. Das ist eine Angabe zur Kompatibilität. Daraus folgt keine pauschale Aussage über Geschwindigkeiten bei beliebigen DeepSeek-Deployments. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die neue Warteschlange berücksichtigt"
+    },
+    {
+      "t": "p",
+      "x": "Auf vLLM-Seite soll vor der Aufnahme in die Vorbereitungsstufe zählen, wie viel Eingabe voraussichtlich nicht im Cache liegt und wie stark eine Replika ausgelastet ist. Zudem kann ein Agent erwartete Wartezeiten auf Werkzeuge melden, damit sich Cache-Aufbewahrung und Vorbereitung daran orientieren. Dabei geht es um Hinweise für die Verteilung der Arbeit, nicht darum, dem Modell zusätzliche Rechenleistung oder mehr Kontext zu geben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine eigene Installation betreibt, kann mit denselben Prompts und gleichem Modell vor und nach dem Update vergleichen: Wie lange warten Anfragen, wann erscheint das erste Token und wie häufig wird der Cache tatsächlich wiederverwendet? Die Release-Notiz nennt neue vLLM-Messwerte für wartende und laufende Anfragen und für die Cache-Auslastung. Ein Durchlauf mit häufig wiederholtem Anfang sollte getrennt von einem Durchlauf mit überwiegend individuellen Anfragen betrachtet werden. [1]"
+    },
+    {
+      "t": "callout",
+      "x": "Der Release-Text beschreibt die Funktionen aus Sicht des Projekts. Er belegt weder eine feste Zeitersparnis noch identisches Verhalten aller Engines. Modell, Parallelisierung und Auslastung müssen zum Messaufbau passen. Für diese Meldung wurde kein eigener Durchsatztest durchgeführt. [1]",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "v5.1.0",
+      "publisher": "GitHub / Xinference",
+      "url": "https://github.com/xorbitsai/inference/releases/tag/v5.1.0",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Xavier in diesem Release?",
+      "a": "Xavier ist das Modul für Wiederverwendung und Übergabe vorberechneter Zustände in unterstützten Xinference-Setups."
+    },
+    {
+      "q": "Wird jeder Prompt schneller?",
+      "a": "Nein. Welche Wartezeit sich ändert, hängt vom Cache-Treffer, der Engine und der Auslastung ab."
+    }
+  ],
+  "related": [
+    "llama-cpp-1-0-stabile-api-semantische-versionen",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+    "logtide-1-9-trace-sampling-ki-gespraeche"
+  ]
+}
