@@ -1,0 +1,129 @@
+{
+  "slug": "chotu-tts-one-megabyte-streaming-text-to-speech-cpu",
+  "lang": "en",
+  "type": "news",
+  "title": "Chotu-TTS: A One-Megabyte Voice That Streams on One CPU Core",
+  "dek": "Chotu-TTS v0.3 is an Apache-2.0 English text-to-speech model in a single 0.99 MB ONNX file, vocoder included. It starts speaking after a word or two, offline, in Python or the browser.",
+  "published": "2026-12-21T17:58:10+01:00",
+  "modified": "2026-12-21T17:58:10+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Chotu-TTS",
+    "text to speech",
+    "streaming TTS",
+    "ONNX",
+    "on-device AI",
+    "voice agents"
+  ],
+  "key_takeaways": [
+    "Chotu-TTS is a tiny neural text-to-speech model for English: the whole model, vocoder included, is a single 0.99 MB ONNX file, small enough to bundle in a web page, a mobile app or firmware. [1]",
+    "It streams in both directions. Text can arrive word by word from an LLM while audio is already playing, because it needs only about eight phonemes of look ahead, roughly one or two words. [1][2]",
+    "The project reports about 98x real time on one core of an Intel Core i7-12700T, with the first audio chunk ready 4 to 5 ms after the first model call. Those are project measurements, and phones and WebAssembly will be slower. [1][2]",
+    "Eight built-in US and UK English voices are each an 896-byte vector, and any weighted blend of them is also a usable voice. There is no voice cloning in v0.3. [1][2]",
+    "Model and code are Apache-2.0, so commercial use is allowed, with one caveat: the browser worker bundles espeak-ng under GPL-3.0-or-later for pronunciation. [1]"
+  ],
+  "hero": {
+    "alt": "Miniature brass loudspeaker driver with a deep blue cone and copper coil wire on dark blue velvet beside a metal thimble, evening window light in a blurred workshop",
+    "caption": "A voice at thimble scale: Chotu-TTS fits a streaming English speech model, vocoder included, into 0.99 MB. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most speech models arrive by the tens of megabytes. Chotu-TTS, published on GitHub on 20 December 2026, goes the other way: a tiny neural text-to-speech model for English whose whole model, vocoder included, is a single 0.99 MB ONNX file. The project calls it smaller than a single photo and small enough to bundle in a web page, a mobile app or firmware. It needs no GPU, runs offline on one CPU core, and is built for LLM voice agents, on-device assistants, embedded and edge devices, and offline speech in the browser. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Streaming in both directions"
+    },
+    {
+      "t": "p",
+      "x": "The size is only half the trick. Most TTS systems wait for a complete sentence before making a sound. Chotu-TTS needs only about eight phonemes of look ahead, one or two words, so in a voice assistant it can begin speaking almost as soon as the LLM does. Feed text word by word and get audio chunk by chunk: speech starts before the sentence is finished. The model card puts it as streaming in both directions, with text arriving from an LLM while audio is already playing, and one continuous model state so there are no seams between pieces. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Inside the single file, text first becomes phonemes on the device. A few phonemes go in, and because the vocoder is inside the same ONNX graph, each call returns finished 24 kHz audio. Nine small state tensors carry what the model remembers between calls, so speech continues without a seam, and because that state is explicit you can pause, resume or run many independent streams from one loaded session. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Fast, with the measurement attached"
+    },
+    {
+      "t": "p",
+      "x": "The headline speed is about 100x faster than real time on one laptop core, so a 7-second sentence is generated in about 70 ms. The detailed table is more precise and more honest: the default 0.99 MB int8 file ran at 98x real time on one core of an Intel Core i7-12700T with ONNX Runtime 1.32, synthesizing a 6.8-second sentence, and the first audio chunk was ready 4 to 5 ms after the first model call. Expect lower figures on phones and in WebAssembly, the project says, and it has only been benchmarked on a desktop CPU and in desktop Chromium. Treat the numbers as project measurements, not an independent test. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Model files: 0.99 MB int8 default for browsers and embedded targets, 1.25 MB MatMul-only int8 at 93x real time, 3.69 MB fp32 reference at 74x, plus a 4.40 MB PyTorch checkpoint. [1]",
+        "Voices: eight built-in US and UK English voices, male and female, each an 896-byte vector. Blend any of them by weight to create a voice that is not in the list. [1][2]",
+        "Quality scores: UTMOS, an automatic estimate of naturalness on a 1 to 5 scale, runs from 4.46 for the top voices down to 4.01, as recorded in the model config. [1][2]",
+        "Runtimes: plain ONNX opset 17 for Python, C++, Rust, Swift, Kotlin and Go, plus WebAssembly in the browser. No PyTorch, no GPU, no API key. [1]",
+        "Integrations: Python wrapper and command line, real-time playback, an LLM voice-agent guide, a drop-in OpenAI-compatible POST /v1/audio/speech server, and browser files. [1][2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "One honest footnote on size: the model files ship in the repository, but the first run still fetches a 13 MB English pronunciation model. The one-megabyte claim is about the speech model itself, and the pronunciation frontend is a separate download you should budget for. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What to watch"
+    },
+    {
+      "t": "p",
+      "x": "The limits are stated plainly. English only, with US and UK pronunciation. Eight fixed voices and no voice cloning in v0.3, though blending softens that. No speed or pitch inputs, so time-stretch or resample the output if you need them. And a model this small occasionally mispronounces rare names and is less expressive than models hundreds of times larger. The comparison table in the README, whose figures for other models come from the original release and were not re-measured here, puts Chotu-TTS at about 0.8M parameters against roughly 15M to 82M for the next open systems listed. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Licensing is clean with one seam. The model and the code are Apache-2.0 and commercial use is allowed. The browser worker, however, bundles espeak-ng under GPL-3.0-or-later for pronunciation, so browser-facing distribution needs its own review. The weights were created by KingNish, and this repository packages the unmodified v0.3 weights with a Python wrapper, examples, guides and a browser demo. For voice agents where size, latency or running on-device matter most, that is a compelling trade. For maximum naturalness, larger models still win, and the project says so itself. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Chotu-TTS?",
+      "a": "A tiny neural text-to-speech model for English. The whole model, vocoder included, is a single 0.99 MB ONNX file that runs offline on one CPU core, in Python or in the browser via WebAssembly. [1]"
+    },
+    {
+      "q": "How fast is Chotu-TTS?",
+      "a": "The project reports 98x real time for the default file on one core of an Intel Core i7-12700T, with the first audio chunk ready 4 to 5 ms after the first model call. Phones and WebAssembly will be slower, and the figures are project measurements. [1][2]"
+    },
+    {
+      "q": "Why does streaming matter for voice agents?",
+      "a": "Most TTS waits for a complete sentence. Chotu-TTS needs only about eight phonemes of look ahead, one or two words, so it can start speaking while an LLM is still writing its answer, with no seams between pieces. [1][2]"
+    },
+    {
+      "q": "Which voices and languages does it support?",
+      "a": "English only, US and UK pronunciation, with eight built-in male and female voices. Each voice is an 896-byte vector and voices can be blended by weight. There is no voice cloning in v0.3. [1][2]"
+    },
+    {
+      "q": "Is Chotu-TTS free for commercial use?",
+      "a": "Yes, the model and code are Apache-2.0. One caveat: the browser worker bundles espeak-ng under GPL-3.0-or-later for pronunciation, so check that part before redistributing a browser build. [1]"
+    },
+    {
+      "q": "What are the limits?",
+      "a": "English only, fixed voices, no cloning, no speed or pitch control, and occasional mispronunciations of rare names. It is less expressive than much larger models, and the first run also fetches a 13 MB pronunciation model. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "zhu-j-faceonlive/Chotu-TTS repository and README",
+      "publisher": "GitHub / zhu-j-faceonlive",
+      "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Chotu-TTS v0.3 model card",
+      "publisher": "Hugging Face / Zhu-FaceOnLive",
+      "url": "https://huggingface.co/Zhu-FaceOnLive/Chotu-TTS-v0.3",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "zhu-j-faceonlive/Chotu-TTS: Streaming English TTS model under 1 MB",
+      "publisher": "HotRepo",
+      "url": "https://hotrepo.ai/zhu-j-faceonlive/Chotu-TTS",
+      "accessed": "2026-12-21"
+    }
+  ]
+}
