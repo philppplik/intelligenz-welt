@@ -1,0 +1,137 @@
+{
+  "slug": "nvidia-noca-open-computer-agent-secure-computer-use",
+  "lang": "en",
+  "type": "news",
+  "title": "NVIDIA NOCA: An Open Computer Agent Kept on a Short Leash",
+  "dek": "NVIDIA open-sourced NOCA, a research harness for computer-use agents that puts five deterministic controls outside the model, from credential separation to evidence-gated completion. The agent proposes, the harness decides.",
+  "published": "2026-12-21T09:58:00+01:00",
+  "modified": "2026-12-21T09:58:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA NOCA",
+    "computer-use agent",
+    "AI agent security",
+    "open source AI",
+    "OpenShell",
+    "OSWorld"
+  ],
+  "key_takeaways": [
+    "NVIDIA-Labs Open Computer Agent (NOCA) is an open-source research framework for secure computer use: models propose plans, actions and completion claims, while deterministic code outside the model's influence decides what the agent can reach, which proposals take effect, and when a task is complete. [1]",
+    "Five controls run outside the model: separation of authority, observation-bound actions, reconciliation instead of replay, exact-call approvals, and evidence-gated completion. Host credentials, including model keys, tool credentials and SSH logins, never enter the agent sandbox. [1]",
+    "The repository is an experimental toolkit, not a model. A Go CLI creates VMs and OpenShell sandboxes, a Python agent built on Pydantic AI plans and acts through desktop, browser and terminal controllers on an isolated target machine, and no model weights are bundled. [2]",
+    "In NVIDIA's own measurements with one attempt per task, NOCA with Claude Opus 5.5 reached 88.1% full success on OSWorld 1.0 (360 tasks) and 44.4% on OSWorld 2.1 (108 tasks), with 83.0% partial credit on the harder suite. These are vendor-reported results. [1]",
+    "NVIDIA states the limits plainly: the agent inherits the target account's full permissions, some controls only apply in the native runtime, and experiments measuring adversarial containment alongside task completion are still ongoing. [1]"
+  ],
+  "hero": {
+    "alt": "Steel-and-glass airlock door ajar in a blue-hour research facility corridor, sealed chamber and blank cabinets beyond, tall windows and polished concrete floor",
+    "caption": "NOCA treats a computer-use agent like a guest in an airlock: it may propose actions, but deterministic controls outside the model decide what passes. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A computer-use agent operates a machine the way a person does, through the desktop, browser and terminal. That reach is the point and the risk: it can use legacy apps and internal tools without custom integrations, but it also acts with a user's authority while reading web pages, documents or emails that could contain malicious instructions. NVIDIA's answer, published as NVIDIA-Labs Open Computer Agent (NOCA), starts from a blunt premise: the agent cannot be trusted to limit itself, so the limit must be enforced from outside it. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The model proposes, the harness decides"
+    },
+    {
+      "t": "p",
+      "x": "NOCA divides the work across four parts. OpenShell provides the sandbox that enforces filesystem, network and process policies on the agent. Host services, a model router, a tool relay and a file-transfer broker, hold the credentials and supply one only when a request needs it, so the agent never holds the credentials itself. Controllers on the target machine check each desktop, browser or terminal action against the target's current state before executing it. And the task runtime validates every model proposal, records each action, and uses evidence to decide when a task is complete. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The public repository matches that split. NOCA describes itself as an experimental toolkit for researchers studying secure computer use across desktop applications, browsers and terminals, with an example experiment running eight VMs, eight sandboxes and eight tasks in parallel from one terminal. The CLI, written in Go, creates and manages VMs and agent sandboxes, routes model requests, and starts and monitors tasks. The agent itself is a Python package built on Pydantic AI, published as a container image the CLI pulls and verifies. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Five controls, none of them a prompt"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Separation of authority: host credentials, including model keys, tool credentials and SSH logins, never enter the sandbox. Relayed tool calls and their approvals are signed and bound to their exact arguments, a sandbox can call only its own target's controllers, and network egress is limited to a declared allowlist. [1]",
+        "Observation-bound actions: each desktop observation has an identity and a version, and every proposed action carries them. Before execution, the controller checks that the observation is still current and runs a live preflight on focus, geometry and occlusion. If the interface has changed, the action is refused and the agent observes again. [1]",
+        "Reconciliation instead of replay: NOCA records each in-flight step before dispatch. After an interruption, the runtime marks the outcome as uncertain and resolves it from fresh observations, or asks a person, instead of replaying an action that might submit a form or send a file twice. [1]",
+        "Exact-call approvals: a human approval is bound to the exact call and its arguments, including the observation it was chosen from. If a task resumes after the target has changed, pending approvals are invalidated, and approvals for host-relayed tools can be used only once. [1]",
+        "Evidence-gated completion: a planner decomposes each request into a typed plan with explicit requirements, an assessor judges each requirement, and the runtime accepts success only when every satisfied requirement cites an eligible observation recorded during the run and no action has an unresolved outcome. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Strong scores, with the caveats attached"
+    },
+    {
+      "t": "p",
+      "x": "Security should not come at the cost of performance, NVIDIA argues, and it reports results from NOCA's task runtime on five benchmarks, each with one attempt per task, no best-of-N selection, graded by each benchmark's own evaluator. With Claude Opus 5.5, NOCA reached 88.1% full success on OSWorld 1.0 across 360 tasks, and 44.4% full success with 83.0% partial credit on OSWorld 2.1 across 108 tasks. On WebArena-Verified it reports a 76.4% pass rate on 678 of 812 tasks. These are vendor-reported measurements, and the models in the table are third-party frontier models, not NVIDIA weights, because NOCA bundles no model weights at all. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Independent coverage reads the same table more coolly. NeuralBrew, reporting on 20 December 2026, notes that NVIDIA does not publish a baseline row measuring the same models without the NOCA harness, so the post alone does not quantify the latency cost or the gain the controls deliver against a simpler harness, and that no blocking rate for prompt injections has been quantified yet. That is an outside assessment, but it points at exactly the numbers a buyer of this idea should ask for next. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the boundary ends"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA is unusually explicit about the limits. The controllers act through a user session, so the agent inherits that account's full access regardless of the task, and restricting one interface does not restrict the same effect through another: a command can run through the terminal controller or a terminal opened with desktop input, and data can leave through a browser, a command or the clipboard. Operators are told to give the target account only the access a workflow needs. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Which controls apply also depends on the entry point. NOCA's native runtime adds approvals, reconciliation and evidence-gated completion, while other agents driving the same controllers through Lite mode or direct requests run without them, even though OpenShell, host and controller protections still apply. And the security evaluation itself is unfinished: NVIDIA describes a method for measuring task completion and adversarial containment together, then states that experiments using this method are ongoing. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For researchers and engineering teams, that honesty is the product. NVIDIA-authored code is licensed under Apache 2.0, with third-party components keeping their own terms, and planning and execution roles can use different OpenAI-compatible endpoints, so the same controllers and isolation can compare different agents under the same declared access. NOCA v0.0.1 reached GitHub on 16 December 2026, with NVIDIA Research presenting the framework on 18 December, according to NeuralBrew. Treat it as what it says it is, an experimental test bench for where authority should sit, and its five controls are a checklist any team shipping computer-use agents can steal today. [2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is NVIDIA NOCA?",
+      "a": "NVIDIA-Labs Open Computer Agent, an open-source research framework for secure computer use. Models propose plans, actions and completion claims, while deterministic code outside the model's influence decides what the agent can reach, which proposals take effect, and when a task is complete. [1]"
+    },
+    {
+      "q": "What are NOCA's five security controls?",
+      "a": "Separation of authority, observation-bound actions, reconciliation instead of replay, exact-call approvals, and evidence-gated completion. Each runs outside the model, and host credentials such as model keys and SSH logins never enter the agent sandbox. [1]"
+    },
+    {
+      "q": "Does NOCA include a model?",
+      "a": "No. NOCA bundles no model weights. Its Python agent, built on Pydantic AI, uses OpenAI-compatible endpoints you configure, and planning and execution roles can use different models. [2]"
+    },
+    {
+      "q": "How well does NOCA score on OSWorld?",
+      "a": "In NVIDIA's own measurements with one attempt per task and Claude Opus 5.5, 88.1% full success on OSWorld 1.0 (360 tasks) and 44.4% full success, 83.0% with partial credit, on OSWorld 2.1 (108 tasks). These are vendor-reported results without a no-harness baseline. [1][3]"
+    },
+    {
+      "q": "What are NOCA's limits?",
+      "a": "The agent inherits the target account's full permissions, approvals, reconciliation and evidence-gated completion only apply in the native runtime, and experiments measuring adversarial containment alongside task completion are still ongoing. [1]"
+    },
+    {
+      "q": "Under what license is NOCA released?",
+      "a": "NVIDIA-authored project code is licensed under Apache 2.0, while third-party components retain their own license terms. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Five Controls That Help Keep Computer-Use Agents Within Scope",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "NVIDIA/NOCA: NVIDIA Open Computer Agent",
+      "publisher": "GitHub / NVIDIA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "NVIDIA releases NOCA under Apache 2.0: five controls outside the model",
+      "publisher": "NeuralBrew",
+      "url": "https://neuralbrew.ai/en/articles/2026/12/nvidia-noca-open-source-computer-agent-security-controls-osworld/",
+      "accessed": "2026-12-21"
+    }
+  ]
+}
