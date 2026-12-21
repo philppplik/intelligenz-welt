@@ -1,0 +1,116 @@
+{
+  "slug": "claude-5-6-api-wechsel",
+  "lang": "de",
+  "section": "praxis",
+  "type": "explainer",
+  "rubric_id": 7,
+  "title": "Claude 5.6: Was beim API-Wechsel brechen kann",
+  "meta": "Anthropic nennt Risiken beim Wechsel auf Claude 5.6. Gesprächsverlauf, Fortschrittsanzeige und strukturierte Ausgaben brauchen getrennte Prüfungen.",
+  "dek": "Anthropic nennt Risiken beim Wechsel auf Claude 5.6. Gesprächsverlauf, Fortschrittsanzeige und strukturierte Ausgaben brauchen getrennte Prüfungen.",
+  "short_answer": "Anthropic warnt bei Opus 5.6 und Sonnet 5.6 vor Migrationsbrüchen. Betroffen sind unter anderem nachträglich geänderte Systemtexte, Werkzeuge und frühere Nachrichten. Thinking-Zusammenfassungen werden erst nach der Verarbeitung geliefert. Für strukturierte Ausgaben und strikte Tool-Aufrufe nennt das Changelog einen neuen Stoppgrund, den bestehende Anwendungen erkennen und korrekt behandeln sollten.",
+  "published": "2026-12-21T21:01:48+01:00",
+  "modified": "2026-12-21T21:01:48+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Anthropic",
+    "Claude",
+    "KI-Modelle"
+  ],
+  "key_takeaways": [
+    "Gesprächshistorie, Werkzeuge und Systemtext nicht still als kompatibel voraussetzen",
+    "Thinking-Zusammenfassungen erscheinen später",
+    "Schema-Fehler nicht als erfolgreiche Ausgabe behandeln",
+    "Keine eigene Produktionsmigration"
+  ],
+  "hero": {
+    "alt": "Webicon der Claude Platform auf einer abstrakten Illustration in Terrakotta",
+    "caption": "KI-generierter Hintergrund mit dem Webicon der Claude Platform. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die Warnung betrifft vorhandene Arbeitsabläufe"
+    },
+    {
+      "t": "p",
+      "x": "Anthropic warnt für beide Modelle vor Problemen, wenn eine Anwendung den Systemtext, die Werkzeugliste oder frühere Nachrichten eines laufenden Gesprächs nachträglich ändert. Das betrifft bestimmte Abläufe und bedeutet nicht, dass jede ältere Anwendung fehlschlägt. Entscheidend ist, welche Teile die Anwendung zwischen zwei Anfragen verändert. Eine Prüfung der unveränderten ersten Anfrage alleine deckt ein Problem an einer späteren Stelle nicht ab. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum eine Kennung nicht die einzige Änderung ist"
+    },
+    {
+      "t": "p",
+      "x": "Beim Umstellen der Kennung kann ein Test mehrere Anfragen mit vorhandener Gesprächshistorie betrachten. Er sollte getrennt festhalten, wie eine neu begonnene Unterhaltung und eine fortgesetzte Unterhaltung behandelt werden. Für Sonnet kommt die Änderung bei Thinking hinzu. Das Changelog nennt als Beispiel für einen möglichen Bruch, dass eine Anwendung Thinking zuvor explizit ausgeschaltet hat. Nicht jede Parameterannahme lässt sich daher auf 5.6 übertragen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Fortschrittsanzeige sehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Thinking-Zusammenfassungen kommen bei den neuen Modellen laut Changelog erst nach Abschluss der Verarbeitung. Ein Status, der allein auf eine solche Zusammenfassung wartet, kann daher zu lange still bleiben. Eine Anwendung sollte ihren eigenen Lade- und Fehlerzustand vom Zeitpunkt eines Modelltextes unterscheiden. Ein fehlendes Zwischenereignis ist für sich kein Beleg für einen hängenden oder gescheiterten Aufruf. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein neuer Stoppgrund ist kein gültiges Ergebnis"
+    },
+    {
+      "t": "p",
+      "x": "Das Changelog nennt `schema_enforcement_failed` für Modelle nach Claude 5.5, wenn eine strukturierte Ausgabe oder ein strikter Werkzeugaufruf das erwartete Schema nicht erreicht. Ein Client sollte einen solchen Zustand nicht als fertige strukturierte Antwort behandeln. Ein Test mit freigegebenen Daten kann getrennt prüfen, ob der Fehler angezeigt wird, ob die Anwendung auf eine gültige Antwort wartet und wie sie einen Abbruch dokumentiert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was hier nicht getestet wurde"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt hat die Migrationshinweise geöffnet, aber weder einen Aufruf gemacht noch einen SDK-Wechsel für eine konkrete Anwendung ausgeführt. Für die Entscheidung zählen die eigenen Anfrageverläufe, Fehlerbehandlung und Produktionsbedingungen. Das Changelog benennt bekannte Fälle; es ist keine Zusicherung für jede Kombination von Einstellungen und Anwendungsversionen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Auswertung festhält"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer eigenen Auswertung gehört die vollständige Modellkennung in den Bericht. Zwei Modelle derselben Familie können denselben Listenpreis oder ähnliche Grenzen haben und trotzdem unterschiedliche Anforderungen an eine bestehende Anwendung stellen. Eine geprüfte Einstellung, eine beobachtete Ausgabe und eine Angabe des Herstellers sollten getrennt ausgewiesen werden. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform release notes - Claude Platform Docs",
+      "publisher": "Anthropic (API-Changelog)",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Claude Opus 5.6 migration guide - Claude Platform Docs",
+      "publisher": "Anthropic (Opus-Migration)",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#migration-checklist",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Claude Sonnet 5.6 migration guide - Claude Platform Docs",
+      "publisher": "Anthropic (Sonnet-Migration)",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migration-checklist",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reicht der bloße Wechsel der Modellkennung?",
+      "a": "Nicht in jedem Ablauf. Anthropic nennt mehrere mögliche Brüche."
+    },
+    {
+      "q": "Bestätigt ein fehlender Zwischenstatus einen Ausfall?",
+      "a": "Nein. Thinking-Zusammenfassungen werden erst später geliefert."
+    }
+  ],
+  "related": [
+    "mka-test-visuelle-wissensarbeit-kosten",
+    "claude-5-6-start",
+    "claude-opus-5-6-datenspeicherung"
+  ]
+}

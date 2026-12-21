@@ -1,0 +1,106 @@
+{
+  "slug": "claude-5-6-api-wechsel",
+  "lang": "en",
+  "type": "explainer",
+  "title": "What can break when moving an API to Claude 5.6",
+  "dek": "Anthropic flags changes to conversation history, progress display and structured outputs. Existing applications should check those separately.",
+  "published": "2026-12-21T21:01:48+01:00",
+  "modified": "2026-12-21T21:01:48+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Anthropic",
+    "Claude",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "Conversation edits can affect an existing client",
+    "Thinking summaries arrive after reasoning ends",
+    "A schema enforcement failure is not a successful structured response"
+  ],
+  "hero": {
+    "alt": "Claude Platform website icon over an abstract terracotta illustration",
+    "caption": "AI-generated background with the Claude Platform website icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Can every client switch the model ID alone?",
+      "a": "No. Anthropic lists workflows that can break."
+    },
+    {
+      "q": "Does a missing update prove a request failed?",
+      "a": "No. The timing of thinking summaries has changed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform release notes - Claude Platform Docs",
+      "publisher": "Anthropic (API-Changelog)",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Claude Opus 5.6 migration guide - Claude Platform Docs",
+      "publisher": "Anthropic (Opus-Migration)",
+      "url": "https://platform.claude.com/docs/en/models/opus-5-6/migration-guide#migration-checklist",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Claude Sonnet 5.6 migration guide - Claude Platform Docs",
+      "publisher": "Anthropic (Sonnet-Migration)",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migration-checklist",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "The warning covers existing workflows"
+    },
+    {
+      "t": "p",
+      "x": "Anthropic warns about possible breaks on both models when an application edits the system prompt, tool list or earlier messages in a conversation. This applies to specific workflows, rather than showing that every older client will fail. What matters is which parts the application changes between requests. Testing only the first message does not reveal changes that occur later in the conversation. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A model ID is not the only change"
+    },
+    {
+      "t": "p",
+      "x": "When changing the ID, a trial can cover several requests with conversation history. Record how a fresh conversation behaves and how an existing one continues. Sonnet also changes its thinking behavior. Anthropic gives previously disabling thinking as an example of a workflow that can break on 5.6. Earlier request parameters should not all be assumed to carry over. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What progress indicators can observe"
+    },
+    {
+      "t": "p",
+      "x": "According to the changelog, thinking summaries arrive after the reasoning ends. A status display that only waits for those messages can stay quiet for longer. Keep the application's loading and error states separate from a model summary. A missing intermediate event does not by itself prove that the request failed or stopped. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A stop reason is not a valid result"
+    },
+    {
+      "t": "p",
+      "x": "The changelog names schema_enforcement_failed for models later than Claude 5.5 when a strict tool call or structured output never matches the expected schema. Do not interpret it as a finished structured result. A test can check whether the client identifies the error, waits for a valid response where appropriate and reports a stopped request accurately. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What was not tested"
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt reviewed the migration documentation but did not make a request or migrate an SDK for a particular application. A decision should account for the application's own conversation patterns, error handling and runtime conditions. The stated changes do not establish compatibility for every combination of settings and client versions. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What to record in an evaluation"
+    },
+    {
+      "t": "p",
+      "x": "Record the full model ID when evaluating a version. Models in the same family can share a list price or a capacity limit while placing different demands on an existing application. Document which setting was checked, what the application actually returned and which claims come from the provider. [1]"
+    }
+  ]
+}

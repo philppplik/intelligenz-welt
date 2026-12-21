@@ -1,0 +1,112 @@
+{
+  "slug": "claude-sonnet-5-6-thinking",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Claude Sonnet 5.6 keeps thinking on",
+  "dek": "Sonnet 5.6 uses adaptive thinking and defaults to medium effort rather than high. That changes how existing API requests may behave.",
+  "published": "2026-12-21T21:01:48+01:00",
+  "modified": "2026-12-21T21:01:48+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Anthropic",
+    "Claude",
+    "AI models"
+  ],
+  "key_takeaways": [
+    "Thinking stays on in Sonnet 5.6",
+    "Default effort moves from high to medium",
+    "Effort does not set a context or latency guarantee"
+  ],
+  "hero": {
+    "alt": "Claude Platform website icon over an abstract terracotta illustration",
+    "caption": "AI-generated background with the Claude Platform website icon. Not a product photo.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "faq": [
+    {
+      "q": "Does medium mean thinking is off?",
+      "a": "No. Anthropic says adaptive thinking remains on."
+    },
+    {
+      "q": "Should a comparison record the version?",
+      "a": "Yes. Record the exact model ID and the requested effort level."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Claude Platform release notes - Claude Platform Docs",
+      "publisher": "Anthropic (API-Changelog)",
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Claude Sonnet 5.6 - Claude Platform Docs",
+      "publisher": "Anthropic (Sonnet-Modellseite)",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Claude Sonnet 5.6 migration guide - Claude Platform Docs",
+      "publisher": "Anthropic (Sonnet-Migration)",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide#migration-checklist",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Models overview - Claude Platform Docs",
+      "publisher": "Anthropic (Modellübersicht)",
+      "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "body": [
+    {
+      "t": "h2",
+      "x": "What changes from Sonnet 5.5"
+    },
+    {
+      "t": "p",
+      "x": "Anthropic documents always-on adaptive thinking for Claude Sonnet 5.6. The default effort is medium. The changelog identifies high as the old Sonnet 5.5 default. If an application did not set a level explicitly before, the same request is not necessarily configured the same way after the switch. A changed default does not establish a quality improvement on every task. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Thinking and effort are different settings"
+    },
+    {
+      "t": "p",
+      "x": "Thinking stays on according to the model page. Effort controls its depth. A lower level does not establish that thinking is disabled. An application that explicitly disabled thinking can encounter a behavior change or a request error. A migration review can first identify where the existing client passes those settings, then verify how the new model handles its intended use. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Capacity limits remain separate"
+    },
+    {
+      "t": "p",
+      "x": "Sonnet 5.6 lists one million context tokens and up to 128,000 output tokens. Effort is not another context window figure. It also does not guarantee a particular token count or response time. If these measures matter, record inputs, counted output and waiting time separately on representative approved work. Do not infer them from the default effort level alone. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "How to compare the new default"
+    },
+    {
+      "t": "p",
+      "x": "A team can use approved test tasks and compare the older and newer settings with the same scoring rule. This reduces the risk of attributing a changed benchmark to the model. Record the model ID and the effort actually used, or note that the request relied on the default. Intelligenz Welt did not call the API or measure quality or speed. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What may look different in an interface"
+    },
+    {
+      "t": "p",
+      "x": "Anthropic says thinking summaries arrive after reasoning ends. An interface that used them as a live progress signal should not mistake their later arrival for a failed request. The progress signal and error states are separate from the answer itself. The migration documentation describes the behavior but does not measure the effect in a particular interface. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What to record in an evaluation"
+    },
+    {
+      "t": "p",
+      "x": "Record the full model ID when evaluating a version. Models in the same family can share a list price or a capacity limit while placing different demands on an existing application. Document which setting was checked, what the application actually returned and which claims come from the provider. [1]"
+    }
+  ]
+}
