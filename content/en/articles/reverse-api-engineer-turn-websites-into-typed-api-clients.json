@@ -1,0 +1,119 @@
+{
+  "slug": "reverse-api-engineer-turn-websites-into-typed-api-clients",
+  "lang": "en",
+  "type": "news",
+  "title": "Reverse API Engineer Turns Websites Into Typed API Clients",
+  "dek": "Reverse API Engineer is a free MIT CLI that records the network traffic behind a website and has your coding model write a typed client for the endpoints it actually uses, in ten languages.",
+  "published": "2026-12-21T16:00:18+01:00",
+  "modified": "2026-12-21T16:00:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Reverse API Engineer",
+    "typed API client",
+    "web scraping",
+    "HAR capture",
+    "coding agents",
+    "open source CLI"
+  ],
+  "key_takeaways": [
+    "Reverse API Engineer turns a website into an API: you browse, or let an agent browse, network traffic is captured to a HAR file, and your configured model writes a clean, typed client for the endpoints the site actually uses. [1]",
+    "The generated client can be Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell, and the output is plain source files in your project, with no SDK to depend on. [1][2]",
+    "Three modes cover the workflow: manual, where you drive the browser; agent, where an AI agent captures autonomously; and engineer, which re-runs generation on a previous HAR capture. [1]",
+    "It plugs into the coding agent you already use, with a skill for Claude Code, Codex, Cursor and OpenCode, and backends including Claude, OpenCode, Codex, Cursor, Copilot and Hermes. [1]",
+    "The project is MIT-licensed and runs locally, but the caveats are real: generated code runs on your machine, so review it first, and sites with aggressive bot detection may block capture. [1][2]"
+  ],
+  "hero": {
+    "alt": "Steel patch panel with brass sockets and looping deep blue cables converging into one tidy bundle on a wooden workbench, evening city light through a workshop window",
+    "caption": "Many hidden connections, one tidy bundle: Reverse API Engineer collects a site's network traffic and returns a typed client. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Every website already has an API. It is just undocumented, built for its own frontend, and visible only in the network tab. Reverse API Engineer, an open-source CLI reported on 21 December 2026, makes that traffic the product: give it a website and a goal such as fetching all jobs from a careers page, browse the site yourself or let an agent browse, and it captures the network traffic to a HAR file. Your configured model then reads the traffic and writes a working, typed client for the endpoints the site actually uses. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Browse, capture, generate, review"
+    },
+    {
+      "t": "p",
+      "x": "The project site boils the loop down to four steps: browse, capture, generate, review. HAR records every request and response, the model writes the typed client, and you audit the output before committing it. The pitch is to skip the scraping layer entirely: no brittle selectors, no guessing endpoints, just a client that calls what the page itself calls. In the demo on the project site, a Steam charts request returns the top 100 games with names, live players and 24 hour peaks from two undocumented endpoints, in about a minute for 11 cents. That is the project's own demo figure, not an independent test. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The output language is your choice of ten: Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell. Runs are stored under your home directory with a local copy in your project, and the output is plain source files you can read and edit, with no SDK to depend on and no service that can go away, as the project puts it. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Three modes, your agent"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Manual: you drive a local Playwright browser, and the AI generates the client from the captured traffic. [1]",
+        "Agent: an AI agent drives capture autonomously through Playwright or Chrome DevTools MCP, or the Vercel agent-browser CLI. The chrome-mcp provider drives your real Chrome, so existing sessions and cookies carry over, and needs Node.js 20.19 or newer. [1]",
+        "Engineer: re-run generation on a previous capture, as long as that run saved a HAR file, which chrome-mcp runs do not. [1]",
+        "Backends: Claude is the default SDK, with OpenCode, Codex, Cursor, Copilot and Hermes as alternatives, plus Ollama through OpenCode for local models with tool calling and at least 64k context. [1]",
+        "Agent skill: one install command teaches Claude Code, Codex, Cursor and OpenCode to drive the CLI, so you can ask your coding agent for a typed client directly. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Install is one command with uv or pip, and agent mode needs no extra Python packages because capture runs through Node.js browser tooling. Platform support has a sharp edge: the secured cryptography dependency no longer supports Intel macOS or 32-bit Windows, so use Linux, Apple Silicon macOS or 64-bit Windows. Scriptable subcommands emit JSON for piping into other tools, with documented exit codes. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to watch"
+    },
+    {
+      "t": "p",
+      "x": "The licence and the locality are the clean parts: MIT, runs on your machine, and the project says captured traffic and generated clients never leave it, with no account, server or analytics. Treat that as the project's claim about its own tooling, and remember your configured model still reads the traffic, so what you capture, including cookies from a logged-in Chrome session, deserves care. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The caveats section is short and honest. Generated code runs locally via your coding agent, so review it before executing. Sites with aggressive bot detection may block capture or require manual interaction. And a client built on undocumented endpoints inherits their fragility: when the site changes its internal calls, the client breaks until you capture again. None of that removes the appeal. For data a site already serves its own pages, Reverse API Engineer replaces selector scraping with a typed client you own, as long as you use it on sites and data you are allowed to access and respect their terms. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Reverse API Engineer?",
+      "a": "A free, MIT-licensed CLI that turns websites into APIs. You browse, or let an agent browse, it captures network traffic to a HAR file, and your configured model writes a clean, typed client for the endpoints the site actually uses. [1]"
+    },
+    {
+      "q": "Which languages can the generated client use?",
+      "a": "Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C or PowerShell. The output is plain source files in your project, with no SDK to depend on. [1][2]"
+    },
+    {
+      "q": "How is this different from web scraping?",
+      "a": "Instead of parsing pages with brittle selectors, the client calls the same undocumented endpoints the site's own frontend uses, discovered from captured traffic. The trade-off is that internal endpoint changes can break the client until you capture again. [1][2]"
+    },
+    {
+      "q": "Which coding agents does it work with?",
+      "a": "A skill teaches Claude Code, Codex, Cursor and OpenCode to drive the CLI. Backends include Claude by default, plus OpenCode, Codex, Cursor, Copilot and Hermes, and local Ollama models through OpenCode. [1]"
+    },
+    {
+      "q": "Is Reverse API Engineer free and local?",
+      "a": "Yes. It is MIT-licensed, installs with uv or pip, and the project says everything happens on your machine with no account, server or analytics. Your configured model still reads the captured traffic. [1][2]"
+    },
+    {
+      "q": "What are the limits?",
+      "a": "Generated code runs locally, so review it before executing. Sites with aggressive bot detection may block capture or need manual interaction, and Intel macOS and 32-bit Windows are no longer supported. Use it only on sites and data you may access. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "kalil0321/reverse-api-engineer repository and README",
+      "publisher": "GitHub / kalil0321",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "accessed": "2026-12-21"
+    },
+    {
+      "title": "Turn websites into APIs: Reverse API Engineer project site",
+      "publisher": "Reverse API Engineer",
+      "url": "https://reverseapi.dev",
+      "accessed": "2026-12-21"
+    }
+  ]
+}
