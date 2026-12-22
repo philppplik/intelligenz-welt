@@ -1,0 +1,118 @@
+{
+  "slug": "apple-flito-technik",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Apple FLiTo: Ein Schritt bis zur 3D-Idee",
+  "dek": "Apple FLiTo lernt aus gerenderten Ansichten und dem Vergleich mit einem Lehrermodell. Wie das Bild zu latenten Tokens und danach zu 3D-Gaussians wird.",
+  "published": "2026-12-22T23:50:01+01:00",
+  "modified": "2026-12-22T23:50:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Apple",
+    "FLiTo",
+    "Bild zu 3D"
+  ],
+  "key_takeaways": [
+    "Ein Schritt beschreibt den Generator",
+    "LiTo dekodiert die latente Darstellung",
+    "Weitere Ansichten sind Schätzungen"
+  ],
+  "hero": {
+    "alt": "Helle Birne mit kleinen räumlichen Fragmenten auf bernsteinfarbenem Grund",
+    "caption": "KI-generiertes Symbolbild. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/apple-flito-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Ein Schritt bezeichnet den Generator"
+    },
+    {
+      "t": "p",
+      "x": "Apples FLiTo beginnt mit einem einzelnen Eingabebild. Der schnelle Generator soll die dafür benötigten latenten 3D-Tokens in einem Schritt bilden. Danach folgt die Dekodierung durch LiTo. Dieser Unterschied ist wichtig, weil ein schneller Generator nicht den Bildvorlauf, den Decoder und den Dateiexport ersetzt. Die publizierte Methode vergleicht eine Ein-Schritt-Variante und Varianten mit vier Schritten. Mit zusätzlicher Zeit für das Sampling kann sich die Ergebnisverteilung ändern. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Student lernt von langsameren Ausgaben"
+    },
+    {
+      "t": "p",
+      "x": "FLiTo nutzt Destillation, um einen schnelleren Generator aus einem aufwendigeren Lernaufbau abzuleiten. Apples Paper beschreibt einen Lehrervergleich, der die Verteilung des schnellen Modells an die des langsameren Modells bindet. Dazu kommen Lernsignale aus den Bildern, die sich aus den erzeugten Darstellungen rendern lassen. Damit geht es nicht nur darum, einen latenten Zahlenwert zu imitieren: Die Forschungsgruppe prüft auch, wie die Vorhersage in der ursprünglichen Ansicht und in weiteren Ansichten aussieht. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ansichten liefern unterschiedliche Lernsignale"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschungsarbeit unterscheidet Rekonstruktion der Eingabeansicht, semantische Ähnlichkeit zwischen Ansichten und Merkmale für die Verteilung gerenderter Bilder. Ein weiteres Signal schätzt menschliche Präferenzen. Solche Maße erfassen nicht alle dasselbe: Eine plausible neue Ansicht muss nicht möglichst genau wie die Vorderansicht aussehen. Gerade ein Objekt mit verschiedenen Seiten zeigt, warum ein rein optischer Vergleich derselben Bildperspektive nicht genügt, um eine brauchbare 3D-Darstellung zu beurteilen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was LiTo an den Generator anschließt"
+    },
+    {
+      "t": "p",
+      "x": "Der LiTo-Tokenizer dekodiert laut Karte die vorhergesagten Tokens zu 3D-Gaussians mit ansichtsabhängigem Aussehen. Die Dokumentation beschreibt daneben Mesh-Wege, die weitere Komponenten einsetzen können. Ein Betrachter, der nur nach der Downloadgröße des Generators schaut, erfasst diesen Ablauf deshalb nicht vollständig. Ebenso sollte ein Test unterscheiden, ob er das Token-Ergebnis, die direkt darstellbaren Gauss-Primitive oder ein weiterverarbeitetes Mesh vergleicht. Diese Ausgaben beantworten unterschiedliche Fragen über den Nutzen der Methode. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum eine Ansicht keine Vermessung ist"
+    },
+    {
+      "t": "p",
+      "x": "Eine einzelne Quelle enthält keine direkte Information über verdeckte Oberflächen. Ein 3D-Modell kann sie plausibel ergänzen, ohne den wirklichen Aufbau zu kennen. Die Arbeit zeigt Forschungsergebnisse in ihrem gewählten Aufbau. Sie beweist keine exakte Rekonstruktion eines konkreten Gegenstands und keine Verwendbarkeit als vermessenes Bauteil. Wo Geometrie oder Maßstab stimmen müssen, bleiben unabhängige Referenzen nötig. Intelligenz Welt hat weder die Gewichte ausgeführt noch eigene Abgleiche mit vermessenen Objekten vorgenommen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apple: FLiTo model card",
+      "url": "https://huggingface.co/apple/FLiTo",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    },
+    {
+      "title": "Apple researchers: FLiTo paper full text",
+      "url": "https://arxiv.org/html/2612.29504v1",
+      "accessed": "2026-12-22",
+      "publisher": "arXiv"
+    },
+    {
+      "title": "Apple: FLiTo code and demo documentation",
+      "url": "https://github.com/apple-aiml-research/ml-flito",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist die gesamte Verarbeitung nur ein Schritt?",
+      "a": "Nein. Ein Schritt beschreibt den Generator, nicht Dekodierung, Bildvorlauf oder Export."
+    }
+  ],
+  "related": [
+    "apple-flito-start",
+    "apple-flito-laufzeit",
+    "apple-flito-lizenz",
+    "apple-flito-qualitaet"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Apple FLiTo lernt aus gerenderten Ansichten und dem Vergleich mit einem Lehrermodell. Wie das Bild zu latenten Tokens und danach zu 3D-Gaussians wird.",
+  "short_answer": "FLiTo erzeugt aus einem Bild latente 3D-Tokens. Ein Schritt beschreibt nur den Generator; LiTo dekodiert die Darstellung anschließend. Apple kombiniert bei der Destillation einen Lehrervergleich mit Lernsignalen aus gerenderten Ansichten. Das Modell kann verdeckte Seiten plausibel ergänzen, ohne ihre tatsächliche Form aus dem Foto zu kennen.",
+  "internal_link_proposals": [
+    "apple-flito-start",
+    "apple-flito-laufzeit",
+    "apple-flito-lizenz",
+    "apple-flito-qualitaet"
+  ],
+  "backlink_proposals": [
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte"
+  ]
+}

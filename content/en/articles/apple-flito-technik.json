@@ -1,0 +1,104 @@
+{
+  "slug": "apple-flito-technik",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Apple FLiTo: How one step generates 3D latents",
+  "dek": "Apple FLiTo learns from rendered views and a teacher model. How an image becomes latent tokens before LiTo decodes them as three-dimensional Gaussians.",
+  "published": "2026-12-22T23:50:01+01:00",
+  "modified": "2026-12-22T23:50:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Apple",
+    "FLiTo",
+    "Bild zu 3D"
+  ],
+  "key_takeaways": [
+    "One step describes the generator",
+    "LiTo decodes the latent representation",
+    "New views are inferred rather than observed"
+  ],
+  "hero": {
+    "alt": "Pale pear dissolving into small spatial fragments against amber",
+    "caption": "AI-generated illustration. Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the overview](/en/articles/apple-flito-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "One step refers to the generator"
+    },
+    {
+      "t": "p",
+      "x": "Apple's FLiTo starts with one input image. Its faster generator is designed to produce the latent 3D tokens in one step. LiTo then decodes them. That distinction matters because fast generation does not eliminate image preparation, decoding or export. The paper compares a one-step variant with several four-step variants. Extra sampling steps change the method rather than simply adding time to an otherwise identical operation. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The student learns from a slower model"
+    },
+    {
+      "t": "p",
+      "x": "FLiTo uses distillation to derive a faster generator. The Apple paper describes a teacher comparison that keeps the faster model's distribution close to the slower teacher's, alongside signals from the renderings of generated objects. The objective is not merely to imitate a latent value. The research also considers what the predicted object looks like from the original viewpoint and from other rendered viewpoints. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Different views provide different training signals"
+    },
+    {
+      "t": "p",
+      "x": "The paper distinguishes reconstruction of the input view, semantic similarity across views and feature-distribution matching for rendered images. A separate signal estimates human preference. These objectives do not measure identical properties. A plausible new view should not necessarily resemble the front view pixel for pixel. An object with visibly different sides illustrates why comparing only the input perspective is not enough to judge the resulting 3D representation. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What LiTo adds after generation"
+    },
+    {
+      "t": "p",
+      "x": "The card says the LiTo tokenizer decodes predicted tokens into 3D Gaussians with view-dependent appearance. The documentation separately describes mesh paths that can require additional components. Looking only at the generator's download size misses that broader workflow. A test likewise needs to specify whether it compares latent tokens, renderable Gaussian primitives or a further processed mesh. They answer different questions about the method's practical use. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A single view is not a measurement"
+    },
+    {
+      "t": "p",
+      "x": "One input contains no direct information about concealed surfaces. A model can infer a plausible shape without knowing the object's actual structure. The paper reports results in its research setup, not exact reconstruction of a particular item or suitability as a measured part. Work that depends on scale or geometry still needs independent reference measurements. Intelligenz Welt did not run the weights or compare results to measured objects. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apple: FLiTo model card",
+      "url": "https://huggingface.co/apple/FLiTo",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    },
+    {
+      "title": "Apple researchers: FLiTo paper full text",
+      "url": "https://arxiv.org/html/2612.29504v1",
+      "accessed": "2026-12-22",
+      "publisher": "arXiv"
+    },
+    {
+      "title": "Apple: FLiTo code and demo documentation",
+      "url": "https://github.com/apple-aiml-research/ml-flito",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does one step include the export?",
+      "a": "No. It refers to generation, not decoding or file export."
+    }
+  ],
+  "related": [
+    "apple-flito-start",
+    "apple-flito-laufzeit",
+    "apple-flito-lizenz",
+    "apple-flito-qualitaet"
+  ]
+}

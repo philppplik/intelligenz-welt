@@ -1,0 +1,116 @@
+{
+  "slug": "apple-flito-qualitaet",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Apple FLiTo: What its quality tests measure",
+  "dek": "Apple evaluates FLiTo on 1,000 objects and reports better render metrics. Why that is not a geometry survey, and what the results imply for meshes.",
+  "published": "2026-12-22T23:50:01+01:00",
+  "modified": "2026-12-22T23:50:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Apple",
+    "FLiTo",
+    "Bild zu 3D"
+  ],
+  "key_takeaways": [
+    "1,000 objects in the research evaluation",
+    "FID does not measure millimetre error",
+    "Check the mesh path separately"
+  ],
+  "hero": {
+    "alt": "Pale clay bust fragmenting to the right against moss green",
+    "caption": "AI-generated illustration. Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the overview](/en/articles/apple-flito-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Each object provides one input view"
+    },
+    {
+      "t": "p",
+      "x": "Apple's paper describes 1,000 previously unseen objects from the designated test split. The evaluation provides a rendered input view for each object and compares additional views. That allows a controlled assessment of how a generated representation renders from other viewpoints. It does not establish results on arbitrary phone photos, crowded scenes or poorly isolated subjects. Intelligenz Welt did not process its own photographs with the model. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "FID measures image distributions"
+    },
+    {
+      "t": "p",
+      "x": "For novel views, Table 1 reports FID of 13.14 for Apple's one-step model, compared with 24.92 for MDT-dist and 28.35 for SAM3D-Distill. Lower is better on this metric, and Apple's summary reports reductions of about 47% and 53% respectively. This is a measure of image distributions, not percentage geometry accuracy. It cannot tell how many millimetres an unseen rear surface differs from the original. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The evaluation needs more than one metric"
+    },
+    {
+      "t": "p",
+      "x": "Alongside image distributions, the paper reports metrics for similarity, estimated preference and geometry-related properties. A strong individual score can miss other weaknesses. A more photographic novel view does not guarantee a usable transition between sides. A similar shape need not reproduce the surface well. The relevant row and column depend on the research question rather than on a single measure of overall quality. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "A mesh is a separate output step"
+    },
+    {
+      "t": "p",
+      "x": "The card treats Gaussians and mesh paths separately. For the optional mesh with a physically based material representation, the card calls the O-Voxel head work in progress. A generator's render comparison is therefore not evidence that an exported mesh is ready to use without correction. Mesh projects may depend on closed geometry, surfaces and clean processing rather than a convincing rendering from one camera angle. [1][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "A later test needs a defined goal"
+    },
+    {
+      "t": "p",
+      "x": "Eligible research evaluation can choose subjects with several known reference views and specify in advance whether geometry, cross-view consistency or visual similarity matters. That becomes important when a surface is hidden from the input. It helps separate a plausible inference from a shape error for the intended task. Apple's values apply to its reported setup. We did not reproduce the results or claim production readiness. [3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apple: FLiTo model card",
+      "url": "https://huggingface.co/apple/FLiTo",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    },
+    {
+      "title": "arXiv: FLiTo paper and version history",
+      "url": "https://arxiv.org/abs/2612.29504",
+      "accessed": "2026-12-22",
+      "publisher": "arXiv"
+    },
+    {
+      "title": "Apple researchers: FLiTo paper full text",
+      "url": "https://arxiv.org/html/2612.29504v1",
+      "accessed": "2026-12-22",
+      "publisher": "arXiv"
+    },
+    {
+      "title": "Apple: Machine Learning Research Model License",
+      "url": "https://huggingface.co/apple/FLiTo/raw/main/LICENSE",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    },
+    {
+      "title": "Apple: FLiTo code and demo documentation",
+      "url": "https://github.com/apple-aiml-research/ml-flito",
+      "accessed": "2026-12-22",
+      "publisher": "Apple"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does lower FID prove accurate geometry?",
+      "a": "No. It measures rendered image distributions, not exact physical shape."
+    }
+  ],
+  "related": [
+    "apple-flito-start",
+    "apple-flito-technik",
+    "apple-flito-laufzeit",
+    "apple-flito-lizenz"
+  ]
+}
