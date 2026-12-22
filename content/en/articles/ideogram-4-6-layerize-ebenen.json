@@ -1,0 +1,116 @@
+{
+  "slug": "ideogram-4-6-layerize-ebenen",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Ideogram 4.6 Layerize: What its layers contain",
+  "dek": "Ideogram 4.6 Layerize returns transparent objects and a background. How placement and drawing order fit together, and why hidden pixels are rebuilt.",
+  "published": "2026-12-23T00:25:39+01:00",
+  "modified": "2026-12-23T00:25:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ideogram",
+    "Layerize",
+    "Bildbearbeitung"
+  ],
+  "key_takeaways": [
+    "Keep placement and drawing order",
+    "Hidden pixels are reconstructed",
+    "Resolution is not transparency"
+  ],
+  "hero": {
+    "alt": "Pale paper rosette against a moss-green background",
+    "caption": "Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch overview](/en/articles/ideogram-4-6-layerize-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "A layer is more than a cutout"
+    },
+    {
+      "t": "p",
+      "x": "A cutout needs a place on the canvas. Without it, an object that started in the middle can land in a corner when the pieces are assembled. Fal's response lists layers in drawing order, with placement boxes. The background goes down first, then later layers are drawn on top. Runware describes pixel bounds and back-to-front ordering. Those are properties of each provider's response, not a promise that the two responses are interchangeable. [5][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The background is a second output"
+    },
+    {
+      "t": "p",
+      "x": "If a product covers part of a table, the covered pixels are not in the flat input. Layerize can build a replacement patch from visible context. That can save a retouching step, but the patch is not a photograph of what was there. To check it, turn the object layer off and look for repeated texture, broken lines or a shadow left behind. These examples are suggested checks rather than observed failure rates from a benchmark. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Decide what belongs together"
+    },
+    {
+      "t": "p",
+      "x": "The direct endpoint accepts an optional prompt. Ideogram illustrates this with a bicycle whose shadow should stay with the object. Without a prompt, the model chooses the split. A poster might benefit from separate layers for bicycle, lettering and backdrop; a variation of the same design might need the bicycle and shadow to move as one. An automatic split is a useful guess, not a record of how the designer originally grouped the artwork. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Resolution and transparency are different questions"
+    },
+    {
+      "t": "p",
+      "x": "Fal lists 1K and 2K, with an automatic option in its API reference. A resolution setting does not tell you whether an export preserves transparency. Runware lists PNG or WebP to retain alpha in the background and describes PNG object layers and SVG where editable text can be reconstructed. In a review copy, place the same cutout over two different colours so the original background cannot conceal a light or dark fringe. [2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Reassemble before you move anything"
+    },
+    {
+      "t": "p",
+      "x": "For review, first draw all layers in the provider's stated order and compare the result with the input at the same scale. Then move the most important object and inspect what it uncovers. A reconstruction can look convincing when everything is stacked correctly yet fail at the one edit you actually need. We did not run the endpoint, so we cannot put a number on reconstruction accuracy or say how often this distinction matters in practice. [1][3][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ideogram: API für Bildzerlegung",
+      "publisher": "Ideogram",
+      "url": "https://developer.ideogram.ai/api-reference/images/layerize/ideogram-4-6",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "fal: Layerize Modell und Preis",
+      "publisher": "fal",
+      "url": "https://fal.ai/models/ideogram/v4.6/layerize",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Runware: Layerize Modell und Preis",
+      "publisher": "Runware",
+      "url": "https://runware.ai/docs/models/ideogram-4-6-layerize",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Ideogram: Bild in Ebenen trennen",
+      "publisher": "Ideogram",
+      "url": "https://ideogram.ai/tools/image-to-layers/",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "fal: Layerize API-Referenz",
+      "publisher": "fal",
+      "url": "https://fal.ai/models/ideogram/v4.6/layerize/api",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it recover the original hidden pixels?",
+      "a": "No. The background is reconstructed, not recovered from the original."
+    }
+  ],
+  "related": [
+    "ideogram-4-6-layerize-start",
+    "ideogram-4-6-layerize-schrift",
+    "ideogram-4-6-layerize-preise",
+    "ideogram-4-6-layerize-workflow"
+  ]
+}
