@@ -1,0 +1,116 @@
+{
+  "slug": "mureka-v9-6-zieldauer",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Mureka V9.6: What target duration controls",
+  "dek": "Mureka documents a target duration between 120 and 300 seconds for V9.6. Which reference inputs cannot be combined with it and when no task is created.",
+  "published": "2026-12-22T22:46:07+01:00",
+  "modified": "2026-12-22T22:46:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Mureka",
+    "Kunlun Tech",
+    "KI-Musik"
+  ],
+  "key_takeaways": [
+    "120 to 300 seconds as an optional target",
+    "Reference combinations are route-specific",
+    "Do not apply the validation fee rule to unrelated failures"
+  ],
+  "hero": {
+    "alt": "Mechanical metronome with a pale pendulum on a green background",
+    "caption": "Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/mureka-v9-6-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "A number in seconds takes precedence over prose"
+    },
+    {
+      "t": "p",
+      "x": "The three direct references describe optional target duration for V9.6 and V9.5 as an integer from 120 to 300 seconds. Leaving it out or sending null retains automatic duration. A valid numeric target overrides duration stated in the prompt, according to the references. This is an output control, not the time the service takes. We did not generate tracks to measure how close their lengths come to the target. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A reference changes which controls can be combined"
+    },
+    {
+      "t": "p",
+      "x": "On the lyrics route, the reference disallows combining target duration with voice, audio or melody references. For prompt songs it names voice and audio references. For instrumentals it excludes the reference instrumental. A project needing both a numeric target and a template cannot infer that the combination works from two separate feature listings. The rule for the chosen route matters more than a general list for the model generation. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Invalid settings are rejected before task creation here"
+    },
+    {
+      "t": "p",
+      "x": "The documentation lists HTTP 400 for an unsupported value, model or combination. For those validation failures it says no task is created and no fee is charged. That is a narrow claim about those errors, not a policy for later failures, refunds or an intermediary's billing. An application should distinguish rejection from an accepted job that fails later. We did not make deliberately invalid calls to test the stated behaviour. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Compare automatic and targeted length separately"
+    },
+    {
+      "t": "p",
+      "x": "Automatic duration and a numeric target are different workflows when a track will be edited later. An evaluation should record the requested parameter and final audio length separately. Whether a track works at a transition or video ending is not determined by its duration alone. The developer docs establish a parameter, not constant quality, exact fit to a cue or the same control in the consumer app. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "The earlier model has the same parameter"
+    },
+    {
+      "t": "p",
+      "x": "The current references name V9.5 alongside V9.6. The November 17 changelog entry explicitly describes adding the option to two V9.5 routes before stating current support. That is neither a launch date for V9.6 nor a feature exclusive to the later model. Before switching for duration control, establish what the existing workflow lacks and which developer account can use the desired model ID. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mureka: Lyrics-to-song reference",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/api/operations/post-v1-song-generate.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Mureka: Prompt-to-song reference",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/api/operations/post-v1-song-easy-generate.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Mureka: Instrumental generation reference",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/api/operations/post-v1-instrumental-generate.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Mureka: API changelog",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/docs/en/changelog.html",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Mureka: Direct API pricing",
+      "publisher": "Mureka",
+      "url": "https://platform.mureka.ai/pricing",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the numeric target override the prompt?",
+      "a": "Yes, according to the references, provided the value and combination are supported."
+    }
+  ],
+  "related": [
+    "mureka-v9-6-start",
+    "mureka-v9-6-api-wege",
+    "mureka-v9-6-preise",
+    "mureka-v9-6-app-api"
+  ]
+}
