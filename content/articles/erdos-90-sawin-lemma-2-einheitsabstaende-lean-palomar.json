@@ -1,0 +1,108 @@
+{
+  "slug": "erdos-90-sawin-lemma-2-einheitsabstaende-lean-palomar",
+  "lang": "de",
+  "section": "analyse",
+  "type": "analysis",
+  "rubric_id": 8,
+  "title": "Erdős-Problem 90: Lean prüft Sawins Hilfssatz",
+  "meta": "Palomar prüft in Lean 4 einen Hilfssatz über Punktpaare im Abstand eins. Was Tyler Wildbergers Formalisierung zeigt und was vom Preprint getrennt bleibt.",
+  "dek": "Tyler Wildbergers Lean-Formalisierung prüft einen Schritt aus Will Sawins Arbeit zu Einheitsabständen. Das Register Palomar trennt den maschinellen Beweischeck von einem KI-gestützten Abgleich der Aussage.",
+  "short_answer": "Der Palomar-Eintrag zu Erdős-Problem 90 bescheinigt einen Lean-Beweis für Sawins Lemma 2. Die Aussage verbindet eine diskrete Ausgangsstruktur mit einer endlichen Punktmenge in der Ebene, in der bestimmte Punktpaare genau Abstand eins haben. Der Eintrag deckt weder den gesamten Preprint noch die Bestimmung der optimalen Schranke ab.",
+  "published": "2026-12-22T07:30:00+01:00",
+  "modified": "2026-12-22T07:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Lean 4",
+    "Palomar",
+    "Einheitsabstände",
+    "Erdős"
+  ],
+  "key_takeaways": [
+    "Geprüft wurde Sawins Lemma 2, eine Deklaration in Lean.",
+    "Der Hilfssatz liefert eine endliche ebene Punktmenge aus einer diskreten Ausgangsstruktur.",
+    "Die genaue Schranke der gesamten Arbeit ist nicht Gegenstand des Eintrags.",
+    "Palomar unterscheidet Kernelcheck, KI-Abgleich und menschliches Gutachten."
+  ],
+  "hero": {
+    "alt": "Blaue Punkte sind auf einem versetzten Raster durch Linien verbunden.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Lean-Register Palomar hat am 20. Dezember einen Eintrag zu Will Sawins Lemma 2 registriert. Tyler Wildberger stellte dafür einen Beweis zu einer einzelnen mathematischen Aussage bereit, die im Register unter Erdős-Problem 90 geführt wird. Das zugehörige Problem fragt, wie viele Punktpaare in der Ebene genau Abstand eins haben können. Das Prüfprotokoll bezieht sich auf den Hilfssatz, nicht auf die gesamte Arbeit von Sawin und nicht auf eine abschließende Antwort zur maximal möglichen Zahl. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der genaue Abstand zählt"
+    },
+    {
+      "t": "p",
+      "x": "Man kann die Frage mit einem Quadrat der Seitenlänge eins veranschaulichen. Die vier Seiten liefern je ein passendes Punktpaar. Seine Diagonalen zählen nicht, denn ihre Längen sind größer als eins. Dreht oder verschiebt man das Quadrat, ändert sich an dieser Zählung nichts. Sie hängt von den Abständen ab, nicht davon, ob die Punkte entlang von Koordinatenachsen liegen. Bei vielen Punkten ist die Schwierigkeit, eine Anordnung mit besonders vielen passenden Paaren zu finden, ohne dass dieselben Paare mehrfach gezählt werden. Gezählt werden die verschiedenen Paare, nicht die geometrischen Richtungen, in denen sie liegen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine untere Schranke lässt sich durch eine Familie von Punktmengen belegen, in denen mindestens so viele passende Paare vorkommen. Eine obere Schranke muss dagegen jede Anordnung abdecken. Sawins Preprint vom Mai gibt eine untere Schranke an und nennt daneben eine höhere obere Schranke aus früherer Forschung. Dass es Punktmengen mit vielen Einheitsabständen gibt, sagt deshalb noch nicht, ob eine andere Anordnung mit gleich vielen Punkten noch mehr liefern könnte. Diese Unterscheidung bleibt auch dann bestehen, wenn einzelne Schritte des Konstruktionsarguments formal geprüft sind. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welchen Übergang Lean abdeckt"
+    },
+    {
+      "t": "p",
+      "x": "Sawins Lemma 2 beginnt nicht mit den gesuchten Punkten in der Ebene. Es setzt eine diskrete additive Untergruppe in einem höherdimensionalen Raum voraus, deren von null verschiedene Vektoren einen Mindestabstand zum Ursprung haben. Außerdem verlangt es eine injektive additive Abbildung in die Ebene und eine endliche Auswahl kurzer Vektoren, deren Bilder dort Länge eins haben. Unter diesen Voraussetzungen garantiert der Hilfssatz eine nichtleere endliche ebene Punktmenge mit einer Obergrenze für ihre Größe und einer Untergrenze für die Zahl ihrer Einheitsabstände. Die Version im Register verlangt nicht, dass die Untergruppe vollen Rang hat. [1] [2]"
+    },
+    {
+      "t": "p",
+      "x": "Injektiv bedeutet in diesem Zusammenhang, dass getrennte Punkte der Ausgangsstruktur beim Abbilden nicht zusammenfallen. Additiv bedeutet, dass die Abbildung mit dem Zusammenzählen von Vektoren verträglich ist. Kurze Ausgangsvektoren sind für den Hilfssatz nur dann passend, wenn ihr Bild genau die geforderte Länge hat. Der Hilfssatz behauptet also nicht, dass jede Sammlung kurzer Vektoren automatisch zu vielen Einheitsabständen führt. Er legt fest, was aus geeigneten Eingangsdaten folgt. Die Frage, wie Sawin solche Eingangsdaten für seine untere Schranke gewinnt, gehört zur gesamten Arbeit und ist nicht durch diesen Registereintrag abgedeckt. [1] [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Ebenen der Prüfung"
+    },
+    {
+      "t": "p",
+      "x": "Palomar nennt die Deklaration `Erdos90.sawin_lattice_reduction`, eine festgehaltene Repository-Version und Lean 4.36.0. Laut Register vergleicht Comparator Lösungs- und Aufgabendatei mit dokumentierten Axiom- und Abhängigkeitsregeln. Den exportierten Beweis prüften der Lean-Kernel und die unabhängigen Kernel con-ron und nanoda. Das Prüfobjekt ist somit ein konkreter formaler Satz samt Beweis. Ein weiterer Schritt ist nötig, um zu beurteilen, ob dieser Satz tatsächlich den beabsichtigten mathematischen Hilfssatz aus dem Text wiedergibt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Diesen zweiten Schritt kennzeichnet Palomar als KI-gestützte Prüfung. Die öffentlichen Kommentare verlangen unter anderem eine klarere Beschreibung des Umfangs: Die Reduktion ist ein Schritt in Sawins Argument für die untere Schranke. Das ist ein Beispiel dafür, warum ein mathematisch erfolgreicher Kernelcheck und eine präzise Beschreibung für Leser verschiedene Aufgaben sind. Eine dritte Ebene wäre die menschliche Begutachtung der Arbeit. Das Register bezeichnet seinen automatisierten Abgleich ausdrücklich nicht als ein solches Gutachten und nicht als Beleg für die Neuheit des Ergebnisses. [1]"
+    },
+    {
+      "t": "callout",
+      "x": "Der Registereintrag bestätigt laut Palomar den gespeicherten Beweis zu einem Hilfssatz in der bezeichneten Version. Er enthält keinen neuen Nachweis für den optimalen Wert des Einheitsabstandsproblems. Die Kernel-Läufe wurden für diese Einordnung nicht wiederholt. [1] [2]",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sawin Lemma 2 Lattice Geometry of Unit Distances (Erdos Problem 90) : Palomar",
+      "publisher": "Palomar",
+      "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-12-20-000032",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "An explicit lower bound for the unit distance problem",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2605.20579",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist das gesamte Erdős-Problem damit gelöst?",
+      "a": "Nein. Der Registereintrag deckt Sawins Lemma 2 ab, einen Schritt seines Arguments für eine untere Schranke."
+    },
+    {
+      "q": "Welche Rolle spielte KI?",
+      "a": "Palomar kennzeichnet den Abgleich von formaler und informeller Aussage als KI-gestützt. Der maschinelle Beweischeck ist davon getrennt."
+    }
+  ],
+  "related": [
+    "erdos-matching-vermutung-k-3-faelle-lean-4-beweis",
+    "tverberg-partitionen-lean-palomar-sierksma-schranken",
+    "hyperlean-beweis-hypergraph-lean-4-formalisierungen"
+  ]
+}
