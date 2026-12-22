@@ -1,5 +1,7 @@
 # Intelligenz Welt: English publishing handoff
 
+For new generated covers, use the [cover art direction](COVER-ART.md) for both editions.
+
 **Scope:** `/en/` only. The German edition, daily PDF, and existing schedule are unchanged. English stories do not translate or replace German stories automatically.
 
 ## Live routes after the pipeline is deployed

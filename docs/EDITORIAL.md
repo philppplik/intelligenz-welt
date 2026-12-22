@@ -2,6 +2,8 @@
 
 Own articles live next to the auto-aggregated news. They are plain files; CI renders them on every push and every 3 hours.
 
+For new generated covers, use the [cover art direction](COVER-ART.md) for both editions.
+
 ## Layout
 - `content/articles/<slug>.json` - one article (format below)
 - `content/images/<slug>.jpg` - hero image, 1600x900 JPEG, max 350 KB, with the visible label "KI-generiert" burned into the pixels when AI-made. Optional `<slug>-800.jpg` (800x450) enables `srcset`.
