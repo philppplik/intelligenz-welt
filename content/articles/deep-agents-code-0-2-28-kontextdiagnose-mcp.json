@@ -1,0 +1,90 @@
+{
+  "slug": "deep-agents-code-0-2-28-kontextdiagnose-mcp",
+  "lang": "de",
+  "section": "tools",
+  "type": "news",
+  "rubric_id": 3,
+  "title": "Deep Agents Code: Kontextdiagnose nach Verbrauch",
+  "meta": "Deep Agents Code 0.2.28 sortiert Kontextverbrauch und zeigt Beiträge einzelner MCP-Werkzeuge. Was sich aus der Diagnose ablesen lässt und was nicht.",
+  "dek": "LangChains Terminalwerkzeug zeigt in Version 0.2.28 klarer, welche Teile einer Anfrage am meisten Kontext belegen. Das Release ändert zugleich, wie MCP-Werkzeuge bereitgestellt und angezeigt werden.",
+  "short_answer": "Deep Agents Code 0.2.28 sortiert die Ausgabe der Kontextdiagnose nach großen Beiträgen und nennt innerhalb teurer MCP-Server besonders aufwendige Werkzeuge. Standardmäßig nutzt das Release eine Form verzögerter Werkzeugbereitstellung, mit einer Ausnahme für Anthropics native Suche. Die Übersicht hilft bei der Diagnose, belegt aber keine pauschale Ersparnis.",
+  "published": "2026-12-22T10:35:00+01:00",
+  "modified": "2026-12-22T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Deep Agents Code",
+    "LangChain",
+    "MCP",
+    "Kontext"
+  ],
+  "key_takeaways": [
+    "Die Kontextdiagnose stellt größere Beiträge weiter oben dar.",
+    "Innerhalb teurer MCP-Server zeigt die Ausgabe aufwendige Werkzeuge.",
+    "Verzögert bereitgestellte Tools sind in der Werkzeugliste erkennbar.",
+    "Die Release-Notiz liefert keinen allgemeinen Wert für gesparte Tokens."
+  ],
+  "hero": {
+    "alt": "Vier gestapelte blaue Leisten zeigen Reihen heller Punkte.",
+    "caption": "KI-generiertes Symbolbild.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Deep Agents Code 0.2.28 baut mit `/context-doctor` die Diagnose für den Kontext einer Modellanfrage aus. Laut Release-Notiz sortiert LangChain in der Anzeige die Beiträge und nennt die größten Posten. Bei MCP-Servern, deren Werkzeuge viel Platz einnehmen, führt die Übersicht die aufwendigsten Werkzeuge auf. Außerdem soll sie benennen, welche Abschnitte unter sonstigem Prompt-Text zusammengefasst werden, und die Zahl der Skills pro Plugin ausweisen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Kontext ist mehr als der letzte Prompt"
+    },
+    {
+      "t": "p",
+      "x": "Zum Eingabetext eines Coding-Agenten können neben dem aktuellen Auftrag auch Werkzeugbeschreibungen und weitere Anweisungen gehören. Wenn viele Integrationen verfügbar sind, hilft eine Liste der Server allein nicht dabei, den größten Anteil zu finden. Ein einzelnes Werkzeug mit ausführlicher Beschreibung kann in einem gegebenen Aufbau mehr beitragen als mehrere knappe Beschreibungen. Die neue Aufschlüsselung soll diese Anteile zeigen und so unterscheiden helfen, ob ein auffälliger Posten aus einem Server, einem Plugin oder einem anderen Prompt-Abschnitt kommt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt nennt als Korrektur, dass die Diagnose zählen soll, was Anfragen tatsächlich senden. Für Abschnittszählungen nennt die Release-Notiz den Tokenizer von OpenAI. Das macht die Anzeige als Diagnose nachvollziehbarer, garantiert aber keine Übereinstimmung mit der Abrechnung beliebiger Modellanbieter. Auch sagt eine große Eingabezeile für sich nichts darüber aus, ob die Aufgabe anschließend richtig gelöst wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Werkzeuge sichtbar bleiben"
+    },
+    {
+      "t": "p",
+      "x": "Das Release aktiviert laut Projekt den MCP-Tool-Dispatch standardmäßig, außer bei Anthropics nativer Suche. Die Anzeige in `/tools` und `dcode tools list` weist verzögert bereitgestellte Werkzeuge aus. In den Traces und Kontextansichten erscheint außerdem eine Aufschlüsselung der MCP-Werkzeugsuche. Damit lässt sich die Unterscheidung zwischen angeschlossenen Werkzeugen und ihrem Anteil an einem bestimmten Anfragekontext leichter nachvollziehen. Sichtbarkeit in der Werkzeugliste ist nicht dasselbe wie eine Zusicherung, dass die vollständige Beschreibung bei jedem Aufruf in der Eingabe steckt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen eigenen Vergleich bieten sich zwei frische Sitzungen mit derselben Aufgabe an. In einer bleibt die Werkzeugauswahl wie gewohnt. In der anderen wird für die eigene Testumgebung ein nicht benötigter Server weggelassen. Die Diagnose kann dann zeigen, welche Eingabeposten sich verändern. Was dieser Vergleich nicht beantworten kann, ist die allgemeine Frage, wie viel Kontext das Update für andere Aufgaben spart. [1]"
+    },
+    {
+      "t": "callout",
+      "x": "Die Version bezieht sich auf das Terminalpaket deepagents-code. Die Änderungen wurden aus dessen Release-Notiz geprüft, nicht in einer installierten Sitzung durchgemessen. [1]",
+      "title": "Einordnung"
+    }
+  ],
+  "sources": [
+    {
+      "title": "deepagents-code==0.2.28",
+      "publisher": "GitHub / LangChain",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.28",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welcher Befehl zeigt den Kontext?",
+      "a": "Das Release nennt `/context-doctor` für die gegliederte Kontextdiagnose."
+    },
+    {
+      "q": "Belegt die Anzeige niedrigere Gesamtkosten?",
+      "a": "Nein. Dafür wären Messungen tatsächlicher Modellnutzung und die Abrechnung des jeweiligen Anbieters nötig."
+    }
+  ],
+  "related": [
+    "crush-1-0-charm-terminal-coding-agent-interaktives-terminal",
+    "cocomem-coding-agenten-sitzungshistorie-durchsuchbar-lokal",
+    "spannercg-codegraph-mcp-repository-navigation"
+  ]
+}
