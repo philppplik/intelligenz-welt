@@ -1,0 +1,112 @@
+{
+  "slug": "apus-reflex4-10m-kontext",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Reflex4-10M: Wo zehn Millionen Tokens gelten",
+  "dek": "Die Laufzeit von APUS Reflex4-10M hat getrennte Kontextpfade. Wie Textsuche und SSD-Auslagerung den Spezialmodus von Chat und Bildaufgaben unterscheiden.",
+  "published": "2026-12-22T22:26:16+01:00",
+  "modified": "2026-12-22T22:26:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "APUS",
+    "Reflex4-10M",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Unified erweitert den Textpfad über das native Fenster",
+    "FlashKV lagert Cacheblöcke auf NVMe aus",
+    "vLLM und SGLang bleiben bei rund einer Million"
+  ],
+  "hero": {
+    "alt": "Breites Band einer Vintage-Kassette vor petrolblauem Hintergrund",
+    "caption": "KI-generiertes Symbolbild. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/apus-reflex4-10m-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Drei verschiedene Angaben, drei verschiedene Pfade"
+    },
+    {
+      "t": "p",
+      "x": "APUS beschreibt für Reflex4-10M einen nativen Bereich von rund einer Million Tokens und einen erweiterten Pfad bis zehn Millionen. Dafür nennt die Modellkarte die eigene Laufzeit im Modus Unified. Für reguläre kurze Generierung und native Entscheidungen dokumentiert sie standardmäßig 8.192 und konfigurierbar bis 65.536 Tokens. Die Größen stehen für verschiedene Auftragsarten und Einstellungen. Wer nur die größte Zahl notiert, kann bei einem anderen Aufruf unbemerkt von ganz anderen Grenzen ausgehen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei einem langen Dokument anders ist"
+    },
+    {
+      "t": "p",
+      "x": "Für Dokumentfragen und lange Entscheidungen nennt der Anbieter nur Text. Jede Anfrage erhält laut Karte einen neuen Kontext. Das ist von dauerhaftem Gedächtnis über getrennte Anfragen zu unterscheiden. Die lange Eingabe belegt auch keine gleichmäßige Befolgung aller darin enthaltenen Hinweise. Die Karte weist ausdrücklich darauf hin, dass die Qualität des Auffindens vom Dokument und der Aufgabe abhängt. Wer auf eine bestimmte Stelle angewiesen ist, sollte deshalb die tatsächlich wiedergefundene Passage prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Auswahl statt gleichzeitiger Vollsicht"
+    },
+    {
+      "t": "p",
+      "x": "APUS beschreibt HASA als eine Auswahl relevanter früherer Positionen, getrennt nach den Köpfen des Attention-Cache. Oberhalb des nativen Fensters schreibt FlashKV beim Einlesen laut Karte ursprüngliche BF16-KV-Blöcke auf lokalen NVMe-Speicher. Beim Abruf wird zuerst der RAM-Cache geprüft; fehlende Blöcke kommen von der SSD. Die Aufteilung hält laut Anbieter rund 200 GiB KV-Daten bei maximaler Länge davon ab, vollständig im Grafikspeicher liegen zu müssen. Sie beseitigt Speicherzugriffe nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Andere Laufzeiten übernehmen nur einen Teil"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte trennt Unified von den Startmodi für vLLM und SGLang. Dort nennt APUS 131.072 Tokens als Voreinstellung und mit der angebotenen HASA-Erweiterung bis 1.048.576 für Chat und Werkzeugaufrufe. Der erweiterte NVMe-Pfad, der Entscheidungskopf und die internen Speicherplätze gehören laut Anbieter nicht zu diesen Modi. Ein eigenständiges FlashKV-System für umfassenderen Betrieb steht auf der Roadmap. Eine Roadmap ersetzt keine aktuell dokumentierte Laufzeitfunktion für vLLM oder SGLang. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie Kontextmessungen aussagekräftiger werden"
+    },
+    {
+      "t": "p",
+      "x": "Eine spätere Prüfung sollte genaue Eingabelänge, Modus und erwartete Belegstellen festhalten. Eingabeannahme, richtige Antwort und Fundstelle sind unterschiedliche Resultate. Eine Antwort auf einen kurzen Ausschnitt sagt wenig darüber aus, wie gut sich eine verstreute Information in einer langen Sammlung finden lässt. Auch benötigter Arbeitsspeicher und Antwortzeit gehören separat ins Protokoll. Diese Unterscheidung ist für die Planung belastbarer als die größte mögliche Tokenzahl allein. Die Redaktion hat hier keinen der Pfade ausgeführt. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "APUS: Reflex4-10M model card",
+      "publisher": "APUS",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Hugging Face: public files",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/tree/main",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind zehn Millionen Tokens im vLLM-Chat dokumentiert?",
+      "a": "Nein. APUS nennt diesen Wert nur für den erweiterten Textpfad in Unified."
+    }
+  ],
+  "related": [
+    "apus-reflex4-10m-start",
+    "apus-reflex4-10m-benchmarks",
+    "apus-reflex4-10m-gewichte",
+    "apus-reflex4-10m-entscheidungen"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Die Laufzeit von APUS Reflex4-10M hat getrennte Kontextpfade. Wie Textsuche und SSD-Auslagerung den Spezialmodus von Chat und Bildaufgaben unterscheiden.",
+  "short_answer": "APUS Reflex4-10M erreicht laut Hersteller bis zu zehn Millionen Tokens nur im spezialisierten Textpfad von Unified. Die Laufzeit wählt relevante Passagen aus und lagert Cacheblöcke auf NVMe aus. Kurze native Anfragen starten mit 8.192 Tokens, vLLM und SGLang unterstützen in der angebotenen Konfiguration höchstens rund eine Million.",
+  "internal_link_proposals": [
+    "apus-reflex4-10m-start",
+    "apus-reflex4-10m-benchmarks",
+    "apus-reflex4-10m-gewichte",
+    "apus-reflex4-10m-entscheidungen"
+  ],
+  "backlink_proposals": [
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slug": "apus-reflex4-10m-kontext",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Reflex4-10M: Where ten million tokens apply",
+  "dek": "APUS Reflex4-10M has separate context paths. Text retrieval and SSD offload make its ten-million-token mode different from ordinary chat or image requests.",
+  "published": "2026-12-22T22:26:16+01:00",
+  "modified": "2026-12-22T22:26:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "APUS",
+    "Reflex4-10M",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Unified extends the text path beyond the native window",
+    "FlashKV offloads cache blocks to NVMe",
+    "The documented vLLM/SGLang paths stop around one million"
+  ],
+  "hero": {
+    "alt": "Broad ribbon from a vintage cassette on a petrol-blue background",
+    "caption": "Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/apus-reflex4-10m-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Three limits describe three different paths"
+    },
+    {
+      "t": "p",
+      "x": "APUS describes a native range of about one million tokens and an extended path up to ten million. For the latter, the model card points to its Unified runtime. For ordinary short generation and native decisions it lists a default of 8,192 tokens, configurable up to 65,536. These are limits for different requests and settings. Recording only the largest number can give a misleading impression about capacity on another endpoint. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What changes for a long document"
+    },
+    {
+      "t": "p",
+      "x": "APUS documents text-only input for document questions and long decisions. Each request gets a fresh context. That is different from persistent memory across requests. A long input does not guarantee uniform use of all the material it contains. The card explicitly says retrieval quality depends on the document and task. When an answer rests on a specific passage, checking what evidence was found is a separate step from checking that the input was accepted. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Selecting passages is not reading everything at once"
+    },
+    {
+      "t": "p",
+      "x": "APUS describes HASA as selecting relevant earlier positions separately by attention cache head. Above the native window, FlashKV writes original BF16 KV blocks to local NVMe during input processing, according to the card. Reads check the RAM cache first and fetch missing blocks from SSD. APUS says this avoids keeping about 200 GiB of KV data entirely in GPU memory at maximum length. It does not eliminate storage access. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Other runtimes implement only part of the design"
+    },
+    {
+      "t": "p",
+      "x": "The card separates Unified from the vLLM and SGLang modes. For those modes, APUS lists a 131,072-token default and up to 1,048,576 for chat and tool calls with its HASA extension. APUS says those modes omit the extended NVMe path, decision head and internal memory slots. A standalone FlashKV engine for broader serving is on the roadmap. That does not make the same functions available in current vLLM or SGLang modes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How to make a context test useful"
+    },
+    {
+      "t": "p",
+      "x": "A later test should record input length, operating mode and the expected evidence. Input acceptance, a correct answer and the location of evidence are separate results. A short excerpt tells little about finding distributed information in a large collection. Memory use and response time should be logged separately as well. Those observations are more useful for planning than the largest advertised token count alone. We did not run any of the paths. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "APUS: Reflex4-10M model card",
+      "publisher": "APUS",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Hugging Face: public files",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/apus-ailab/APUS-Reflex4-10M/tree/main",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a vLLM chat inherit the ten-million limit?",
+      "a": "No. APUS documents that limit only for the extended Unified text path."
+    }
+  ],
+  "related": [
+    "apus-reflex4-10m-start",
+    "apus-reflex4-10m-benchmarks",
+    "apus-reflex4-10m-gewichte",
+    "apus-reflex4-10m-entscheidungen"
+  ]
+}
