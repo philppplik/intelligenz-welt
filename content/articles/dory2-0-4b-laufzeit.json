@@ -1,0 +1,124 @@
+{
+  "slug": "dory2-0-4b-laufzeit",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Dory2.0 4B: Was den Betrieb beeinflusst",
+  "dek": "Cache, Kontext und Vorschlagsdecodierung verändern den Aufwand bei Dory2.0 4B. Warum das gemessene Plus von 1,78 nicht für jede Auslastung gilt.",
+  "published": "2026-12-22T20:31:46+01:00",
+  "modified": "2026-12-22T20:31:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "Dory2.0 4B"
+  ],
+  "key_takeaways": [
+    "Der letzte Loop begrenzt den Attention-Cache, nicht den gesamten Speicher",
+    "Ein Loop schlägt Tokens vor, vier Loops prüfen",
+    "Der gemessene Faktor 1,78 gilt nur für einen dokumentierten Aufbau"
+  ],
+  "hero": {
+    "alt": "Dunkle Maschine mit zwei Rollen und horizontalen Pixelfragmenten",
+    "caption": "KI-generiertes Symbolbild. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/dory2-0-4b-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Der Kontext ist nicht die ganze Kapazitätsfrage"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA dokumentiert bis zu 256K Tokens Kontext. Das ist keine Zusage für den Speicherbedarf auf einem bestimmten Rechner oder für dieselbe Leistung über das gesamte Fenster. Dory2.0 kombiniert Attention mit Gated DeltaProduct. Letzteres arbeitet laut Forschungsbericht mit einem Zustand fester Größe je Kopf, aber die Attention-Schichten nutzen weiterhin einen Cache. Wer mehrere Aufträge gleichzeitig bedienen will, sollte die effektiven Eingabelängen und die gewünschte Parallelität getrennt von der maximal dokumentierten Kontextlänge betrachten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welchen Teil des Speichers der Cache begrenzt"
+    },
+    {
+      "t": "p",
+      "x": "Bei der von NVIDIA beschriebenen Variante speichert der Attention-KV-Cache nur den letzten Durchlauf. Dadurch bleibt dieser Cache unabhängig von der Loop-Zahl auf der Größe für einen Durchlauf. Das ist ausdrücklich keine Aussage über den gesamten Speicher: Die GDP-Schichten behalten einen eigenen Zustand pro Loop. Das Verfahren hat in den zehn ausgewiesenen Tests bei vier Loops einen mittleren Genauigkeitsverlust von etwa 1,4 Punkten. Es tauscht also einen Teil der Genauigkeit gegen einen kleineren Attention-Cache. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein schneller Lauf macht Vorschläge"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Selbst-Vorschlagsdecodierung schlägt eine Ausführung mit einem Loop mehrere Tokens vor. Der tiefere Lauf mit vier Loops prüft sie. Dazu ist laut NVIDIA kein separat trainiertes Entwurfsmodell erforderlich. Die Vorschlags- und Prüfphasen finden nacheinander statt. Deshalb zählt, wie viele Vorschläge der Prüflauf tatsächlich übernimmt. Der genannte Gewinn bezieht sich auf die Decodierung im Versuch und nicht pauschal auf die gesamte Dauer vom Eingang eines langen Prompts bis zur fertigen Antwort. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Ergebnis hängt an der Auslastung"
+    },
+    {
+      "t": "p",
+      "x": "Bei Stapelgröße eins nennt NVIDIA für die Decodierung gegenüber vier Loops ohne Vorschlagstechnik einen Durchsatzfaktor von 1,73 mit 1K-Prompts und 1,78 mit 8K-Prompts. Bei Stapelgröße 64 sinken die Faktoren auf 1,29 beziehungsweise 1,45. Die Zahlen dürfen deshalb nicht als garantierter Geschwindigkeitsvorteil für jede Hardware, jede Eingabelänge oder mehrere gleichzeitige Nutzer gelesen werden. Aussagekräftiger ist ein späterer Test mit dem eigenen Verhältnis aus langen und kurzen Anfragen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor einem Einsatz zu prüfen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarten beschreiben Unterstützung in vLLM und llama.cpp über konkrete Entwicklungsstände. Das ist kein Nachweis, dass jede stabile Standardinstallation dieselben Optionen bietet. Vor einem Einsatz müssen Betreiber die Version, das Gewichtsformat, den gewählten Cache, die Loop-Zahl und die Messgröße aufschreiben. Erst dann lassen sich Reserven für Speicher und Durchsatz nachvollziehbar planen. Intelligenz Welt hat keine Laufzeit installiert, keinen Dienst gestartet und keine eigene Latenz gemessen. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Research: Dory2.0 4B",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 GGUF model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: NVFP4 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gelten 1,78 für jede Last?",
+      "a": "Nein. NVIDIA meldet diesen Wert für die Decodierung bei Stapelgröße eins und 8K-Prompts."
+    }
+  ],
+  "related": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-architektur",
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Cache, Kontext und Vorschlagsdecodierung verändern den Aufwand bei Dory2.0 4B. Warum das gemessene Plus von 1,78 nicht für jede Auslastung gilt.",
+  "short_answer": "NVIDIA beschreibt einen Attention-Cache für den letzten Loop und einen Vorschlagslauf mit einem Loop, den vier Loops prüfen. Der höchste gemeldete Durchsatzfaktor von 1,78 gilt für die Decodierung mit Stapelgröße eins und 8K-Prompts. Mehr gleichzeitige Eingaben bringen im NVIDIA-Test einen kleineren Vorteil.",
+  "internal_link_proposals": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-architektur",
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte"
+  ],
+  "backlink_proposals": [
+    "ichnia-benchmarks",
+    "ichnia-gewichte"
+  ]
+}

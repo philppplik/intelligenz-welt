@@ -1,0 +1,112 @@
+{
+  "slug": "dory2-0-4b-architektur",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Dory2.0 4B: Was bei jedem Loop passiert",
+  "dek": "Dory2.0 4B wiederholt denselben Mittelblock. Warum mehr Schichtbesuche die Zahl der Gewichte nicht ändern und was NVIDIA mit Tiefendestillation meint.",
+  "published": "2026-12-22T20:31:46+01:00",
+  "modified": "2026-12-22T20:31:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "Dory2.0 4B"
+  ],
+  "key_takeaways": [
+    "Der Mittelblock umfasst 24 geteilte Schichten",
+    "52 Schichtbesuche bei einem und 124 bei vier Loops",
+    "Die Destillation verbessert den Ein-Loop-Wert in NVIDIAs Tests"
+  ],
+  "hero": {
+    "alt": "Helle konzentrische Ringe um eine dunkle Nabe auf indigoblauem Grund",
+    "caption": "KI-generiertes Symbolbild. Keine Produktaufnahme.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/dory2-0-4b-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Die Mitte des Modells wird erneut benutzt"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA beschreibt Dory2.0 4B als dichtes Hybridmodell. Ein Eingangsblock mit 14 Schichten bereitet die Darstellung vor. Ein gemeinsamer Mittelblock mit 24 Schichten wird je nach Einstellung ein- bis viermal durchlaufen. Der Ausgangsblock mit 14 Schichten läuft einmal. Damit besucht ein Token bei einem Durchlauf 52 und bei vier Durchläufen 124 Schichten. Das sind Ausführungen, keine 124 unterschiedlich trainierten Schichten. Die zusätzlichen Besuche führen nicht zu zusätzlichen Modellparametern. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Wiederholungen trotzdem verschieden sind"
+    },
+    {
+      "t": "p",
+      "x": "Der Block arbeitet bei jeder Runde mit einem überarbeiteten inneren Zustand. Laut NVIDIA fließt die gespeicherte Darstellung aus dem Eingangsblock wieder ein. Ein lernbares Tor bestimmt, wie viel der vorgeschlagenen Änderung in den nächsten Zustand übernommen wird. Weitere Signale unterscheiden die Position im aktuellen Ablauf vom gesamten Loop-Budget. So kann der zweite Durchlauf entweder der letzte Schritt oder erst die Hälfte sein. Das Modell wiederholt Rechenschritte, ohne zwangsläufig dieselben Zwischenwerte zu erzeugen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Arten von Verarbeitung im Hybridmodell"
+    },
+    {
+      "t": "p",
+      "x": "Die Forschung nennt 23 Gated-DeltaProduct-Schichten, sechs Attention-Schichten und 23 MLP-Schichten. Gated DeltaProduct arbeitet pro Kopf mit einem Zustand fester Größe. Das ist eine Aussage über diese Schichten, nicht über den gesamten Speicherbedarf. Drei der sechs Attention-Schichten liegen im wiederholten Block. Für eine Laufzeitmessung sind deshalb sowohl der längere Kontext als auch die eingestellte Zahl der Durchläufe wichtig. Aus der Anzahl besuchter Schichten allein lässt sich keine Antwortzeit in Sekunden ablesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein tieferer Lauf liefert Trainingssignale"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Tiefendestillation bewertet laut Forschungsbericht das Modell mit mehr Durchläufen Antworten, die eine flachere Ausführung erzeugt hat. Dadurch soll die flache Ausführung bessere Entscheidungen lernen. Der Ein-Loop-Mittelwert über 13 Tests steigt in der ausgewiesenen Auswertung von 38,5 auf 43,3. Der Abstand zu vier Durchläufen wird kleiner, verschwindet aber nicht. Diese Phase gehört zum Training des veröffentlichten Modells. Sie ist kein nachträgliches Lernen aus den Anfragen eines Nutzers. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich vom Vorgänger unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Dory1.0 beschrieb ebenfalls ein Modell mit wiederholter Berechnung. Für Dory2.0 nennt NVIDIA unter anderem den hybriden Schichtaufbau, die Anpassung des Zustands nach jedem Loop, Signale für das Budget und die neue Destillationsphase. Eine gleich klingende Einstellung macht die beiden Checkpoints deshalb nicht austauschbar. Ein späterer Vergleich muss Modellversion, Laufzeit, Loop-Zahl und gewählten Kontext nennen. Die Redaktion hat die gelieferten Gewichte nicht selbst ausgeführt und kann keinen Vorteil für einen bestimmten Rechner bestätigen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Research: Dory2.0 4B",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Dory1.0 research paper",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.03998",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Steigt mit jedem Loop die Parameterzahl?",
+      "a": "Nein. Der Mittelblock verwendet dieselben Gewichte erneut."
+    }
+  ],
+  "related": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte",
+    "dory2-0-4b-laufzeit"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Dory2.0 4B wiederholt denselben Mittelblock. Warum mehr Schichtbesuche die Zahl der Gewichte nicht ändern und was NVIDIA mit Tiefendestillation meint.",
+  "short_answer": "Dory2.0 4B wiederholt einen Mittelblock mit 24 Schichten pro Token bis zu viermal. Bei einem Loop besucht ein Token 52 Schichten, bei vier 124. Die Parameter bleiben gleich. Durch zusätzliche Trainingssignale aus tieferen Läufen lernt die flachere Ausführung laut NVIDIA, genauere Ergebnisse zu liefern.",
+  "internal_link_proposals": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte",
+    "dory2-0-4b-laufzeit"
+  ],
+  "backlink_proposals": [
+    "ichnia-benchmarks",
+    "ichnia-gewichte"
+  ]
+}

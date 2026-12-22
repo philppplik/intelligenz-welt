@@ -1,0 +1,110 @@
+{
+  "slug": "dory2-0-4b-benchmarks",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Dory2.0 4B: Reading benchmark gains by loop count",
+  "dek": "NVIDIA reports higher Dory2.0 4B scores with more loops. Where the biggest gain appears and why the numbers are not a general cost comparison.",
+  "published": "2026-12-22T20:31:46+01:00",
+  "modified": "2026-12-22T20:31:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "Dory2.0 4B"
+  ],
+  "key_takeaways": [
+    "The largest average gain comes from the second loop",
+    "Report AIME25 and SWE-bench Verified separately",
+    "Estimated cost per solved task is not API pricing"
+  ],
+  "hero": {
+    "alt": "Antique balance scale with offset pans against a moss-green background",
+    "caption": "Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/dory2-0-4b-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "The steps between one and four matter"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA's own average over 13 benchmarks is 43.3 at one loop, 55.0 at two, 57.8 at three and 58.6 at four. The first additional loop produces the largest gain in that average. The figures come from a single vendor evaluation. They do not show a constant improvement per loop or tell teams which setting is economical for every request. That requires measuring how often the result meets the team's own requirements. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two individual results give the average context"
+    },
+    {
+      "t": "p",
+      "x": "The report gives AIME25 scores of 74.8 at one loop and 94.6 at four. SWE-bench Verified moves from 47.1 to 65.5. A maths test and a coding test measure different capabilities. Their changes cannot be carried over to unseen tasks simply because they appear in the same table. The aggregate is not a single success rate: NVIDIA transforms GDPval's Elo rating before calculating the average. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Fewer output tokens do not guarantee savings"
+    },
+    {
+      "t": "p",
+      "x": "Across the 13 tests, NVIDIA reports a geometric mean of 34% fewer output tokens at two loops than at one, and 44% fewer at four. At the same time, more loops increase computation for each token. A shorter answer may offset that work, but it need not do so. A high score in an accuracy test does not establish seconds per job or cost in another workload. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The denominator is solved tasks"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA estimates generation costs across all attempts, including failures, then divides by the number of passes. Under that method, two loops cost less per solved task than one on ten of 13 benchmarks. Four loops do so on six tests. That is a comparison inside NVIDIA's setup, not a public tariff. A workload with different prompt lengths, output rules or success criteria can change the result. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How to make a later comparison fairer"
+    },
+    {
+      "t": "p",
+      "x": "A later evaluation should hold the checkpoint, tasks and success criteria constant across loop counts. Record success rate, computation time and output length separately before combining them into a ranking. Comparisons with another model also need its exact version and runtime environment. Intelligenz Welt is reporting NVIDIA's results and did not repeat the benchmarks or measure differences among the three weight packages. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Research: Dory2.0 4B",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 GGUF model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: NVFP4 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are these independent benchmark results?",
+      "a": "No. The reported figures come from NVIDIA’s own evaluation."
+    }
+  ],
+  "related": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-architektur",
+    "dory2-0-4b-gewichte",
+    "dory2-0-4b-laufzeit"
+  ]
+}

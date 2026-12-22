@@ -1,0 +1,110 @@
+{
+  "slug": "dory2-0-4b-laufzeit",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Dory2.0 4B: What affects inference in practice",
+  "dek": "Cache, context and speculative decoding change Dory2.0 4B's inference cost. Why NVIDIA's measured 1.78× throughput does not apply to every load.",
+  "published": "2026-12-22T20:31:46+01:00",
+  "modified": "2026-12-22T20:31:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "Dory2.0 4B"
+  ],
+  "key_takeaways": [
+    "Last-loop caching limits attention cache, not all memory",
+    "One loop drafts tokens and four loops verify",
+    "The reported 1.78× depends on test conditions"
+  ],
+  "hero": {
+    "alt": "Dark machine with two spools and horizontal pixel fragments",
+    "caption": "Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/dory2-0-4b-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Context is only part of the capacity question"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA documents up to 256K tokens of context. That is not a guarantee about memory on a given computer or even performance across the whole window. Dory2.0 combines attention with Gated DeltaProduct. The latter uses a fixed-size state per head according to the report, but the attention layers still use a cache. When serving multiple requests, consider actual prompt lengths and concurrency separately from the documented limit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Which memory the cache option limits"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA's last-loop option stores only the final pass in the attention KV cache. That keeps this cache at its one-loop size regardless of loop count. It is not a claim about total memory: the GDP layers retain a separate state per loop. At four loops the option costs about 1.4 points on average across the ten reported tests. It trades some accuracy for a smaller attention cache. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A shallower run drafts candidate tokens"
+    },
+    {
+      "t": "p",
+      "x": "In self-speculative decoding, a one-loop pass proposes multiple tokens and a four-loop pass verifies them. NVIDIA says it does not need a separately trained draft model. The draft and verification phases run in sequence, so accepted tokens matter to the gain. The result measures decoding in the reported experiment, not the entire time from ingesting a long prompt to completing an answer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Load changes the result"
+    },
+    {
+      "t": "p",
+      "x": "At batch size one, NVIDIA reports decoding throughput of 1.73× for 1K-token prompts and 1.78× for 8K-token prompts against ordinary four-loop decoding. At batch size 64, the factors fall to 1.29× and 1.45×. The numbers are not a speed guarantee for every machine, prompt length or concurrent workload. A later evaluation should reflect the actual mix of long and short requests. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What still needs checking before deployment"
+    },
+    {
+      "t": "p",
+      "x": "The model cards describe vLLM and llama.cpp support through specific development revisions. That does not establish that every stable installation offers the same options. Record the runtime, artifact, cache setting, loop count and metric before planning capacity. It then becomes possible to explain how much room a workload needs for memory and throughput. Intelligenz Welt did not install a runtime, start a service or measure latency. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Research: Dory2.0 4B",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 GGUF model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: NVFP4 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is all memory independent of the loop count?",
+      "a": "No. NVIDIA’s one-loop-size claim is about attention KV memory, not the whole model."
+    }
+  ],
+  "related": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-architektur",
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-gewichte"
+  ]
+}

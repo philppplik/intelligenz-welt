@@ -1,0 +1,128 @@
+{
+  "slug": "dory2-0-4b-gewichte",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Dory2.0 4B: BF16, GGUF and NVFP4 compared",
+  "dek": "Three public Dory2.0 4B packages serve different runtimes. The GGUF keeps BF16 weights, while the NVFP4 release uses mixed precision. What the cards say.",
+  "published": "2026-12-22T20:31:46+01:00",
+  "modified": "2026-12-22T20:31:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "NVIDIA",
+    "Nemotron",
+    "Dory2.0 4B"
+  ],
+  "key_takeaways": [
+    "This GGUF contains BF16 weights",
+    "The NVFP4 package uses several weight precisions",
+    "All three cards list OpenMDW 1.1"
+  ],
+  "hero": {
+    "alt": "Steel case with three fitted compartments against an aubergine background",
+    "caption": "Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/dory2-0-4b-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Three packages share one model name"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA publishes the checkpoint as BF16, GGUF and NVFP4. The GGUF card explicitly describes a BF16 export of the BF16 model for llama.cpp. The extension identifies packaging for that runtime, not a four-bit quantization. A project accustomed to smaller GGUF files should not infer similar memory needs from the filename alone. Suitability also depends on the intended runtime. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What changes in the quantized version"
+    },
+    {
+      "t": "p",
+      "x": "The NVFP4 card describes a quantized package with precision assigned per weight matrix. Its summary names NVFP4 and MXFP8, while the longer description also lists BF16 for some matrices. Activations remain BF16 according to the card. NVFP4 is the package name, not a claim that every matrix or operation uses four bits. Intelligenz Welt has not measured quality or speed for that combination. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "All three model cards name the same license"
+    },
+    {
+      "t": "p",
+      "x": "NVIDIA identifies OpenMDW License Agreement, version 1.1, on every card. That is not Apache 2.0. A public repository answers an access question, not which obligations apply to redistribution, product integration or modified weights. For that, the associated model terms matter rather than the license of a separate inference library. We checked the model cards and their stated download terms, not the legal status of a particular use. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "File listings are not a runtime test"
+    },
+    {
+      "t": "p",
+      "x": "The public Hugging Face metadata lists weight files for all three entries and reports no gating. The entries therefore were not simply placeholder cards without listed files. This does not establish working memory requirements, speed or suitability for a given computer. The cards describe specific runtime work. A comparison should record the runtime revision and hardware alongside the weight artifact. [2][3][4][5][6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "What the file format does not tell you"
+    },
+    {
+      "t": "p",
+      "x": "Loop count and weight package are separate choices. NVIDIA describes up to four passes through a shared block, while the cards describe the representation and packaging. Do not assume that results from one BF16 run carry over to NVFP4. Hold context, tasks and loop count steady first, and disclose whether differences might come from precision, runtime or hardware. We did not run any of the three packages. [1][2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NVIDIA Research: Dory2.0 4B",
+      "publisher": "NVIDIA Research",
+      "url": "https://research.nvidia.com/labs/nemotron/dory2.0/",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: BF16 GGUF model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "NVIDIA on Hugging Face: NVFP4 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Hugging Face Hub API: BF16 metadata",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Hugging Face Hub API: GGUF metadata",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "accessed": "2026-12-22"
+    },
+    {
+      "title": "Hugging Face Hub API: NVFP4 metadata",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "accessed": "2026-12-22"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the GGUF four-bit?",
+      "a": "No. NVIDIA calls it a BF16 export."
+    }
+  ],
+  "related": [
+    "dory2-0-4b-start",
+    "dory2-0-4b-architektur",
+    "dory2-0-4b-benchmarks",
+    "dory2-0-4b-laufzeit"
+  ]
+}
