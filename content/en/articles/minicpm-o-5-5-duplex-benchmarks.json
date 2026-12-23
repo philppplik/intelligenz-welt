@@ -1,0 +1,119 @@
+{
+  "slug": "minicpm-o-5-5-duplex-benchmarks",
+  "lang": "en",
+  "type": "explainer",
+  "title": "MiniCPM-o 5.5: What the duplex benchmarks measure",
+  "dek": "OpenBMB tested MiniCPM-o 5.5 on concurrent audio and video streams. Why the benchmark task matters and what the vendor's results do not establish.",
+  "published": "2026-12-23T18:43:08+01:00",
+  "modified": "2026-12-23T18:43:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "ModelBest",
+    "MiniCPM-o 5.5"
+  ],
+  "key_takeaways": [
+    "OmniLiveAct covers audio, video and tool requests. [4]",
+    "Benchmark and device figures are vendor results. [1]",
+    "No independent API latency test. [2]"
+  ],
+  "hero": {
+    "alt": "An analogue instrument with two waveforms on vermilion paper",
+    "caption": "Two waveforms represent the concurrent streams used in testing.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/minicpm-o-5-5-full-duplex-omnimodal-agent-api/)."
+    },
+    {
+      "t": "h2",
+      "x": "Two groups of tests ask different questions"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB separates its evaluation of MiniCPM-o 5.5 into live duplex interaction and foundational tasks for individual media. A model can give the right answer after seeing a completed video and still catch an important cue too late during a live exchange. The two kinds of evaluation should not be collapsed into one ranking. For a conversation, look at when inputs reach the model and whether the test expects the right response at the right moment. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Task Pass@1, vendor comparison across three runs. MiniCPM-o 5.5: 37.0%. Gemini 4 Live: 6.3%. Doubao-Seed-Realtime-1.0: 3.7%. Qwen3.8-Omni-Flash-Realtime: 2.3%."
+    },
+    {
+      "t": "h2",
+      "x": "An event may span two kinds of input"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB describes OmniLiveAct as a benchmark for events in continuous audio and video streams. Some cues are visual, some audible and others make sense only when put together. The task can also require asking for the appropriate tool at the correct time. OpenBMB describes 100 tasks, 135 candidate tools and a two-second allowance either side of the target time. Across three runs, it reports 37.0 percent for complete tasks and 42.8 percent for individual actions. One possible evaluation would give a spoken instruction that makes sense only in combination with a symbol on screen. That is an illustrative example, not a result we observed in the published benchmark. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A ranking is limited to the comparisons shown"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB cites Omni-StreamingEval and FDB v1.5 and reports advantages over Doubao-Seed-Realtime-1.0 and GPT-Live-1. Those are claims made in the model announcement. They apply to the stated benchmarks and setups, rather than to every language, device or session. A favourable comparison does not show how often an application misses a cue when someone interrupts a sentence or the picture freezes. That needs representative examples from the application itself. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "0.88 seconds is not time to a reply"
+    },
+    {
+      "t": "p",
+      "x": "In its own device optimisation, OpenBMB reports memory use of 7.58 GiB, down from 42.4 GiB, and 0.88 seconds of frame-level decision latency at the 95th percentile, down from 2.28 seconds. That is a defined measurement, not a delay until the first audible reply. Networking, buffering and playback add their own stages to a hosted connection. The reported measurements establish neither a minimum device specification nor a latency guarantee for the API launched on December 23. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How to design a relevant comparison"
+    },
+    {
+      "t": "p",
+      "x": "For a planned deployment, measure response time, correct interpretation of the event and completion of an allowed action separately. Record missed cues alongside unnecessary tool requests. Include examples with no event, a slow connection and signals that compete for attention. Those cases stop one fast answer from standing in for reliability. We reviewed the published comparisons, without running an independent benchmark or using the API to create a sample. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A public vLLM-Omni development contribution reports separate streaming checks. Running that implementation answers a different question from recognising an event in OmniLiveAct, or measuring latency through the commercially hosted endpoint. [3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "ModelBest — On-Device Open-Source Model Platform",
+      "url": "https://platform.modelbest.ai/console/docs/api/o5_5",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "[Model] Add MiniCPM-o 5.5 realtime duplex speech and function calling",
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12930",
+      "publisher": "vLLM-Omni",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "docs/OmniLiveAct.md",
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/OmniLiveAct.md",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does 0.88 seconds establish API latency?",
+      "a": "No. The vendor measured the 95th percentile of frame-level decision latency in its device optimisation. [1]"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-full-duplex-omnimodal-agent-api",
+    "minicpm-o-5-5-duplex-modi",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "slug": "minicpm-o-5-5-duplex-benchmarks",
+  "lang": "de",
+  "type": "explainer",
+  "title": "MiniCPM-o 5.5: Was die Duplex-Tests messen",
+  "dek": "OpenBMB testet MiniCPM-o 5.5 mit parallelen Audio- und Videoströmen. Warum die Aufgabe für einen Benchmark zählt und was die Anbieterwerte nicht belegen.",
+  "published": "2026-12-23T18:43:08+01:00",
+  "modified": "2026-12-23T18:43:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "ModelBest",
+    "MiniCPM-o 5.5"
+  ],
+  "key_takeaways": [
+    "OmniLiveAct umfasst Audio, Video und passende Aufrufe. [4]",
+    "Benchmarks und Gerätemessungen sind Anbieterangaben. [1]",
+    "Keine eigene Prüfung der API-Latenz. [2]"
+  ],
+  "hero": {
+    "alt": "Ein analoges Messgerät mit zwei Wellenformen auf vermilionrotem Papier",
+    "caption": "Zwei Wellenformen stehen für parallele Medienströme im Test. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/minicpm-o-5-5-api-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Gruppen von Tests beantworten andere Fragen"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB trennt die Auswertung von MiniCPM-o 5.5 in laufende Duplex-Interaktion und Grundfähigkeiten für einzelne Medien. Ein Modell kann nach einem fertig aufgenommenen Video korrekt antworten und im Live-Gespräch dennoch einen Hinweis zu spät erfassen. Die Gruppen sollte man deshalb nicht in einer Rangliste zusammenziehen. Für ein Gespräch ist entscheidend, welche Eingaben mit welcher zeitlichen Abfolge beim Modell eintreffen und ob die Auswertung eine Antwort im richtigen Moment braucht. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "Vollständige Aufgaben in OmniLiveAct"
+      ],
+      "rows": [
+        [
+          "MiniCPM-o 5.5",
+          "37,0 %"
+        ],
+        [
+          "Gemini 4 Live",
+          "6,3 %"
+        ],
+        [
+          "Doubao-Seed-Realtime-1.0",
+          "3,7 %"
+        ],
+        [
+          "Qwen3.8-Omni-Flash-Realtime",
+          "2,3 %"
+        ]
+      ],
+      "caption": "Task Pass@1 laut OpenBMB, drei zusammengefasste Durchgänge."
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Ereignis zwei Medien betreffen kann"
+    },
+    {
+      "t": "p",
+      "x": "In OmniLiveAct geht es laut OpenBMB um Ereignisse in kontinuierlichen Audio- und Videoströmen. Einige Hinweise sind sichtbar, andere hörbar, wieder andere ergeben sich erst aus beidem. Die Aufgabe umfasst auch, zum passenden Zeitpunkt ein geeignetes Werkzeug anzufragen. OpenBMB nennt 100 Aufgaben, 135 mögliche Werkzeuge und ein Zeitfenster von zwei Sekunden vor oder nach dem Zielereignis. Bei MiniCPM-o 5.5 meldet der Anbieter 37,0 Prozent vollständige Aufgaben und 42,8 Prozent einzelne Aktionen, jeweils über drei Durchgänge zusammengefasst. Ein denkbarer Prüffall wäre eine mündlich genannte Anweisung, die sich erst mit Blick auf ein angezeigtes Symbol eindeutig zuordnen lässt. Das ist ein redaktionelles Beispiel, kein im Anbieterbenchmark beobachtetes Ergebnis. [1, 4]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Rangfolge gilt für die gezeigten Vergleiche"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB nennt Omni-StreamingEval und FDB v1.5 und berichtet Vorteile gegenüber Doubao-Seed-Realtime-1.0 und GPT-Live-1. Das ist eine Aussage aus der Modellvorstellung. Sie gilt für die dort angegebenen Benchmarks und Aufbauten, nicht für jede Sprache, jedes Gerät oder jede laufende Sitzung. Selbst ein guter Vergleichswert beantwortet nicht, wie häufig eine Anwendung einen Hinweis übersieht, wenn jemand den Satz unterbricht oder wenn die Übertragung von Frames stockt. Dafür braucht es repräsentative Beispiele aus dem eigenen Einsatz. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "0,88 Sekunden sind keine Zeit bis zur Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite berichtet bei eigener Geräteoptimierung von 42,4 auf 7,58 GiB reduziertem Speicherverbrauch. Sie nennt außerdem 0,88 Sekunden statt 2,28 Sekunden für die Entscheidungsverzögerung auf Frame-Ebene am 95. Perzentil. Das ist eine benannte technische Messgröße und keine Zeit bis zum ersten hörbaren Antwortteil. Schon Netz, Puffer und Wiedergabe kommen bei der gehosteten API als eigene Abschnitte hinzu. Die Angaben belegen weder eine Geräteuntergrenze noch eine garantierte Latenz für den Zugang vom 23. Dezember. [1, 2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein eigener Vergleich aussehen kann"
+    },
+    {
+      "t": "p",
+      "x": "Für einen geplanten Einsatz sollte man Reaktionszeit, richtige Einordnung des Medienereignisses und erfolgreiche Ausführung einer erlaubten Aktion getrennt zählen. Ein versäumter Hinweis gehört ebenso ins Protokoll wie ein unnötiger Aufruf. Eine ausgeglichene Stichprobe kann ruhige Sequenzen, langsame Verbindungen und miteinander konkurrierende Hinweise enthalten. Das verhindert, dass eine einzelne schnelle Antwort als Ersatz für Zuverlässigkeit gilt. Wir haben die veröffentlichten Vergleiche eingeordnet, aber keine eigene Messreihe durchgeführt. [1, 2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein öffentlich einsehbarer vLLM-Omni-Entwicklungsbeitrag dokumentiert eigene Streaming-Checks. Ein solcher Lauf beantwortet eine andere Frage als die Erkennung eines passenden Ereignisses in OmniLiveAct oder die Verzögerung des kommerziellen API-Zugangs. [3, 4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenBMB: datierte Modellvorstellung",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "ModelBest: internationales WebSocket-Protokoll für MiniCPM-o 5.5",
+      "url": "https://platform.modelbest.ai/console/docs/api/o5_5",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "vLLM-Omni: Entwicklungsbeitrag zu Duplex-Sprache und Funktionen",
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12930",
+      "publisher": "vLLM-Omni",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "OpenBMB: Dokumentation zum OmniLiveAct-Benchmark",
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/main/docs/OmniLiveAct.md",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Belegen 0,88 Sekunden die API-Latenz?",
+      "a": "Nein. Der Herstellerwert betrifft die Entscheidung auf Frame-Ebene am 95. Perzentil bei einer Geräteoptimierung. [1]"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-duplex-modi",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "OpenBMB testet MiniCPM-o 5.5 mit parallelen Audio- und Videoströmen. Warum die Aufgabe für einen Benchmark zählt und was die Anbieterwerte nicht belegen.",
+  "short_answer": "OpenBMB prüft MiniCPM-o 5.5 in laufenden Medienströmen und in Einzelaufgaben. Der Anbieterbenchmark OmniLiveAct bewertet Ereignisse in Ton und Bild sowie passende Werkzeugaufrufe. Die genannte P95-Verzögerung von 0,88 Sekunden stammt aus einer Geräteoptimierung und ist keine vom Anbieter zugesicherte Zeit bis zur ersten hörbaren API-Antwort.",
+  "internal_link_proposals": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-duplex-modi",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud"
+  ],
+  "backlink_proposals": [
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud"
+  ]
+}

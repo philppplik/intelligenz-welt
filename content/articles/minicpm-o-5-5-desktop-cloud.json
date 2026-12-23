@@ -1,0 +1,152 @@
+{
+  "slug": "minicpm-o-5-5-desktop-cloud",
+  "lang": "de",
+  "type": "explainer",
+  "title": "MiniCPM-o 5.5: Was der Desktop lokal macht",
+  "dek": "CPM-o Desktop ist offen lizenzierter Anwendungscode. Wie sich lokale Funktionen, der Sprachendpunkt und die nicht öffentlich belegten Gewichte trennen.",
+  "published": "2026-12-23T18:43:08+01:00",
+  "modified": "2026-12-23T18:43:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "ModelBest",
+    "MiniCPM-o 5.5"
+  ],
+  "key_takeaways": [
+    "Desktop-Code und Modellgewichte sind getrennt. [2, 4]",
+    "Ton folgt dem eingerichteten Sprachendpunkt. [2]",
+    "Laufzeitarbeit belegt keinen öffentlichen Download. [3, 4, 5]"
+  ],
+  "hero": {
+    "alt": "Ein Stecker vor einer kompakten Konsole auf indigoblauem Grund",
+    "caption": "Ein Stecker steht für die Verbindung zwischen Desktop-Anwendung und Sprachdienst. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/minicpm-o-5-5-api-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Ein lokales Programm ist kein lokales Modell"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB veröffentlicht für MiniCPM-o 5.5 eine Desktop-Anwendung mit lokaler Laufzeit und Client. Das ist zunächst eine Aussage über den Anwendungscode. Die Dokumentation nennt für das Sprachmodell einen konfigurierten Endpunkt und verweist für den Zugang zu 5.5 auf die ModelBest-Plattform. Damit sind drei Dinge getrennt: das Programm am eigenen Rechner, der Standort des eingerichteten Sprachendpunkts und die Frage, ob passende Modellgewichte zum öffentlichen Download bereitstehen. [1, 2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Komponente",
+        "Geprüfter Stand"
+      ],
+      "rows": [
+        [
+          "Desktop-Code",
+          "Apache 2.0"
+        ],
+        [
+          "Sprachendpunkt",
+          "Konfiguriert; kann remote sein."
+        ],
+        [
+          "5.5-Gewichte",
+          "Kein öffentlicher Download verifiziert."
+        ]
+      ],
+      "caption": "Desktop-Dokumentation und Hub-Prüfung."
+    },
+    {
+      "t": "h2",
+      "x": "Vordergrund und Hintergrund haben eigene Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Die Desktop-Dokumentation beschreibt einen Vordergrund für die laufende Unterhaltung und einen Hintergrund für längere Aufgaben. Eine Nachrichtenverbindung zwischen beiden kann Aufgaben, Rückfragen, Fortschritt und Abbruchwünsche weitergeben. Der Hintergrund kann ein getrennt konfiguriertes Aufgabenmodell nutzen. Die Einstellung des Sprachendpunkts allein legt also nicht fest, welcher Dienst eine aufwendige Arbeit übernimmt. Wer die Anwendung einrichtet, sollte beide Verbindungen erfassen und für jeden Ausführungspfad festlegen, was er lokal lesen oder ändern darf. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Daten das Gerät verlassen können"
+    },
+    {
+      "t": "p",
+      "x": "Laut Entwickler geht Ton an den eingestellten Sprachendpunkt. Ist dieser nicht lokal, verlässt der Ton den Rechner. Transkription, Weckworterkennung, Stimmprüfung und Datenspeicherung sind laut Dokumentation standardmäßig lokal; optional gehostete Transkription kann einen weiteren Empfänger hinzufügen. Das ist kein pauschales Versprechen für jede Konfiguration. Vor einem Einsatz mit Kamera oder Bildschirmfreigabe sollte das Team zusätzlich den tatsächlichen Datenpfad für Bilder, Berechtigungen und Freigaben getrennt prüfen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vLLM-Beiträge belegen und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "In den öffentlich einsehbaren vLLM-Repositories gibt es getrennte Beiträge für multimodale Eingaben mit Textausgabe und für Echtzeitduplex mit Sprache und Funktionsaufrufen. Der erste beschreibt Tests mit lokalen Kopien der Gewichte. Der zweite nennt eine Implementierung für Streaming-Sprache. Solche Entwicklungsbelege zeigen, dass an einer Laufzeit gearbeitet wird, sind aber weder ein öffentlicher Gewichtsdownload noch der Nachweis einer stabilen Paketfreigabe. In der überprüften Hub-Suche war unter dem exakten Modellnamen kein Treffer zu finden. [3, 4, 5]"
+    },
+    {
+      "t": "h2",
+      "x": "Offen lizenzierter Client, offene Beschaffungsfrage"
+    },
+    {
+      "t": "p",
+      "x": "Der Desktop-Code steht laut seinem Repository unter Apache 2.0. Daraus folgt keine Apache-Lizenz für die Modellgewichte von Version 5.5 oder für die Nutzung des gehosteten Dienstes. Wer einen Betrieb ohne ausgehende Medienverbindung braucht, sollte vor der Auswahl den tatsächlichen Checkpoint, die Lizenz, das passende Laufzeitpaket und die Konfiguration der gesamten Medienkette prüfen. Wir haben für Version 5.5 keinen öffentlichen Gewichtsdownload verifiziert und keine eigene Installation oder Medienübertragung vorgenommen. Der Zugang über die API ersetzt diese Installation nicht. [1, 2, 4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenBMB: datierte Modellvorstellung",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "OpenBMB: CPM-o Desktop, Datenpfade und Lizenz",
+      "url": "https://github.com/OpenBMB/CPM-o-Desktop",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "vLLM: Entwicklungsbeitrag zur multimodalen Textausgabe",
+      "url": "https://github.com/vllm-project/vllm/pull/76852",
+      "publisher": "vLLM",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Hugging Face: Suche nach dem exakten Modellnamen",
+      "url": "https://huggingface.co/api/models?search=MiniCPM-o-5.5",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "vLLM-Omni: Entwicklungsbeitrag zu Duplex-Sprache und Funktionen",
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12930",
+      "publisher": "vLLM-Omni",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bleibt der Ton immer lokal?",
+      "a": "Nein. Laut Projekt geht der Ton an den konfigurierten Sprachendpunkt und verlässt bei einem Remote-Endpunkt den Rechner. [2]"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-duplex-modi",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "CPM-o Desktop ist offen lizenzierter Anwendungscode. Wie sich lokale Funktionen, der Sprachendpunkt und die nicht öffentlich belegten Gewichte trennen.",
+  "short_answer": "CPM-o Desktop bringt lokalen Anwendungscode, braucht aber einen konfigurierten Sprachendpunkt. Ist der Endpunkt remote, verlässt der Ton den Rechner. Apache 2.0 gilt für den Desktop-Code. Weder dessen Veröffentlichung noch die vLLM-Entwicklungsbeiträge belegen einen öffentlichen Download der Gewichte für MiniCPM-o 5.5.",
+  "internal_link_proposals": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-duplex-modi",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ],
+  "backlink_proposals": [
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "slug": "minicpm-o-5-5-duplex-modi",
+  "lang": "de",
+  "type": "explainer",
+  "title": "MiniCPM-o 5.5: Zwei Arten von Duplex",
+  "dek": "ModelBest trennt normalen Duplex und FC-Duplex am selben WebSocket. Wie Clients die Sitzung wählen und Werkzeugergebnisse an die Unterhaltung zurückgeben.",
+  "published": "2026-12-23T18:43:08+01:00",
+  "modified": "2026-12-23T18:43:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "ModelBest",
+    "MiniCPM-o 5.5"
+  ],
+  "key_takeaways": [
+    "Normaler Duplex ist Standard. [2]",
+    "FC-Duplex muss aktiv gewählt werden. [2]",
+    "Werkzeuge laufen in der Anwendung. [2]"
+  ],
+  "hero": {
+    "alt": "Ein alter Telefonhörer in Schleifenform auf ockerfarbenem Papier",
+    "caption": "Der zur Schleife gebogene Hörer steht für gleichzeitiges Sprechen und Zuhören. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Zum Startartikel](/artikel/minicpm-o-5-5-api-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Entscheidungen vor dem ersten Ton"
+    },
+    {
+      "t": "p",
+      "x": "Die internationale Anleitung führt beide Sitzungsarten auf demselben WebSocket-Endpunkt. Der Verbindungsparameter mode regelt, ob Frames mitkommen. Im Initialisierungsereignis session.init entscheidet fc_duplex über die Funktionsvariante. Ohne dieses Feld oder mit false bleibt es beim normalen Duplex. Die Auswahl ist für die laufende Verbindung festgelegt. Das ist beim Wechsel von einem Audiogespräch zu einer Kameraaufgabe relevant: Eine Oberfläche sollte nicht so tun, als ändere ein bloßer Schalter unbemerkt die bestehende Sitzung. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Sitzungswahl",
+        "Eigenschaft"
+      ],
+      "rows": [
+        [
+          "Normal",
+          "Standard. Keine Werkzeuge."
+        ],
+        [
+          "FC-Duplex",
+          "Explizit aktivieren. Werkzeuganfragen möglich."
+        ],
+        [
+          "Beide",
+          "Audio oder Audio mit Frames."
+        ]
+      ],
+      "caption": "Internationale Protokolldoku."
+    },
+    {
+      "t": "h2",
+      "x": "Der Standard ohne Funktionsaufruf"
+    },
+    {
+      "t": "p",
+      "x": "Im normalen Duplex kommt Audio über input.audio. Die Anwendung kann Text oder Ton empfangen; die Option use_tts schaltet die Sprachausgabe ein oder aus. Die laufenden Antwortteile kommen laut Anleitung als response.output.delta, der Turn endet mit response.done. Externe Ereignisse und Ergebnisse von Werkzeugen gehören nicht zu dieser Sitzungsart. Das kann gerade dann die passende Wahl sein, wenn eine App eine Unterhaltung abbildet, aber keine Aktionen außerhalb des Gesprächs ausführen soll. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Units im FC-Duplex"
+    },
+    {
+      "t": "p",
+      "x": "Im Funktionsmodus lautet das Audiofeld input.audio_base64. ModelBest beschreibt pro Unit eine Sekunde 16-kHz-Mono-Audio als rohe Float32-PCM-Daten in Little Endian. Auch bei Stille soll der Echtzeitclient weiter Units schicken. Im Omni-Modus kommt genau ein JPEG-Frame pro Unit mit gleichbleibender Auflösung hinzu. Fehler in der Framezahl können die Sitzung beenden. Aus der Dauer einer Unit lässt sich keine feste Zeit bis zur hörbaren Antwort ableiten. Man muss dafür die gesamte Medien- und Wiedergabekette messen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse sind Anwendungsdaten"
+    },
+    {
+      "t": "p",
+      "x": "Die Sitzungsdefinition enthält die verfügbaren Werkzeuge. Bei einer Anfrage liefert die API Ereignisse mit einer Kennung für den Aufruf. Die Anwendung wertet die Daten aus, führt einen erlaubten Aufruf selbst aus und gibt das Ergebnis mit derselben Kennung zurück. Laut Dokumentation bestätigt die nächste verarbeitete Unit den Eingang. Diese Bestätigung stammt vom Modellserver. Wenn es um eine echte Buchung oder Änderung geht, sollte die Anwendung zusätzlich den Zustand des Zielsystems prüfen und einen Fehler nicht als Erfolg übermitteln. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein erster Test unterscheiden sollte"
+    },
+    {
+      "t": "p",
+      "x": "Wir haben die Dokumentation ausgewertet, nicht die API belastet. Für eine eigene Prüfung lohnt es sich, Zeitpunkt der Verbindung, Empfang von session.created, erste Ausgabe, Ende eines Turns und eventuellen Werkzeugabschluss getrennt zu protokollieren. Das Protokoll unterscheidet auch Fehler vor und nach Verbindungsaufbau. Ein Test mit einem absichtlich abgelehnten Aufruf zeigt beispielsweise, ob die Anwendung beim Fehler im Gespräch bleibt und ob sie anschließend eine zu der Handlung passende Rückmeldung liefert. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Felder sind aus der internationalen Anleitung für die genaue Modellkennung abgeleitet. In älteren Anleitungen können Sitzungsversion und Modus anders heißen. Für Festlandchina gibt es eine eigene Anleitung zu 5.5; diese und die internationale Dokumentation nennen verschiedene Hostnamen. [1, 2, 3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ModelBest: internationaler Modellkatalog",
+      "url": "https://platform.modelbest.ai/models",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "ModelBest: internationales WebSocket-Protokoll für MiniCPM-o 5.5",
+      "url": "https://platform.modelbest.ai/console/docs/api/o5_5",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "ModelBest: Protokoll für MiniCPM-o 5.5 in Festlandchina",
+      "url": "https://platform.modelbest.cn/console/docs/api/o5_5",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Führt der Modellserver Werkzeuge selbst aus?",
+      "a": "Nein. Der Server kann den Aufruf anfragen; die Anwendung prüft ihn, führt ihn aus und kann das Ergebnis über dieselbe Kennung zurücksenden. [2]"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "ModelBest trennt normalen Duplex und FC-Duplex am selben WebSocket. Wie Clients die Sitzung wählen und Werkzeugergebnisse an die Unterhaltung zurückgeben.",
+  "short_answer": "Die internationale API von MiniCPM-o 5.5 startet standardmäßig im normalen Duplex. FC-Duplex wird beim Initialisieren ausdrücklich gewählt und erlaubt Werkzeuganfragen und externe Ereignisse. Audio oder Audio plus Frames sind davon getrennte Medienmodi. Der Modellserver fordert Werkzeuge an, die Anwendung entscheidet und führt zulässige Aktionen aus.",
+  "internal_link_proposals": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ],
+  "backlink_proposals": [
+    "minicpm-o-5-5-desktop-cloud",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ]
+}

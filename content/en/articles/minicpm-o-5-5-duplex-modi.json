@@ -1,0 +1,113 @@
+{
+  "slug": "minicpm-o-5-5-duplex-modi",
+  "lang": "en",
+  "type": "explainer",
+  "title": "MiniCPM-o 5.5 has two duplex modes",
+  "dek": "ModelBest uses one WebSocket for ordinary and function-calling duplex. How a client chooses a session and returns a tool result to the conversation.",
+  "published": "2026-12-23T18:43:08+01:00",
+  "modified": "2026-12-23T18:43:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "ModelBest",
+    "MiniCPM-o 5.5"
+  ],
+  "key_takeaways": [
+    "Ordinary duplex is the default. [2]",
+    "Function calling requires an explicit setting. [2]",
+    "The application executes the tools. [2]"
+  ],
+  "hero": {
+    "alt": "A vintage telephone handset folded into a loop on ochre paper",
+    "caption": "The looped handset represents speaking and listening at the same time.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/minicpm-o-5-5-full-duplex-omnimodal-agent-api/)."
+    },
+    {
+      "t": "h2",
+      "x": "Two choices before the first audio frame"
+    },
+    {
+      "t": "p",
+      "x": "The international guide describes both session types on one WebSocket endpoint. The connection's mode parameter tells the service whether to expect frames. In session.init, the fc_duplex setting selects the function-calling variant. An omitted or false value gives ordinary duplex. Both choices are fixed for the connection. A user interface that offers a move from audio to camera should account for that constraint rather than implying that a toggle silently changes an existing session. [2]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "International protocol guide. Ordinary: Default. No tool calls. FC duplex: Opt in. Tool requests are available. Both: Audio or audio with frames."
+    },
+    {
+      "t": "h2",
+      "x": "What ordinary duplex leaves out"
+    },
+    {
+      "t": "p",
+      "x": "In ordinary duplex, the client places audio in input.audio. The service can return text or sound; use_tts controls speech output. The guide names response.output.delta for updates and response.done for the end of a turn. Outside events and tool results do not belong to this session type. That can be the right choice for an application that needs a live exchange but has no work to perform in another system. It also gives the client less state to reconcile. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Units in function-calling duplex"
+    },
+    {
+      "t": "p",
+      "x": "In function-calling mode the audio field is input.audio_base64. ModelBest specifies one second of 16 kHz mono, raw little-endian float32 PCM per Unit. A real-time client keeps sending Units during silence. In omni mode it attaches exactly one JPEG frame per Unit at a fixed resolution. The wrong frame count can close the session. A one-second Unit is a packet requirement, not a promise that a user hears a reply within a second. Measure the full media and playback path. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "A tool result comes from the application"
+    },
+    {
+      "t": "p",
+      "x": "The session definition declares which tools the model may request. The API returns events with a call identifier. The client interprets the request, runs an allowed call itself and returns its result using the same identifier. According to the guide, the next processed Unit acknowledges receipt. That is an acknowledgment from the model server. For a real booking or update, the application still needs to check the destination and report a failed action as failed. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What a first test should distinguish"
+    },
+    {
+      "t": "p",
+      "x": "We reviewed the guide without running or loading the API. For a team's own evaluation, record connection time, receipt of session.created, first output, end of turn and any tool completion separately. The protocol distinguishes failures before and after connection. One useful dry run is a deliberately rejected read-only action. It tells you whether the client keeps the conversation going and accurately reflects the rejected action instead of treating a model response as evidence of success. [2]"
+    },
+    {
+      "t": "p",
+      "x": "These settings come from the international guide for the exact model identifier. Older guides can use different mode and version fields. Mainland China has a separate 5.5 guide, and it documents a different hostname from the international guide. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "models",
+      "url": "https://platform.modelbest.ai/models",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "ModelBest — On-Device Open-Source Model Platform",
+      "url": "https://platform.modelbest.ai/console/docs/api/o5_5",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "ModelBest 端侧开源模型开放平台",
+      "url": "https://platform.modelbest.cn/console/docs/api/o5_5",
+      "publisher": "ModelBest",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the model server run the tools?",
+      "a": "No. The server requests a call. The application checks and runs it, then can return the result with the same identifier. [2]"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-full-duplex-omnimodal-agent-api",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-desktop-cloud",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ]
+}

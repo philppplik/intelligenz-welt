@@ -1,0 +1,121 @@
+{
+  "slug": "minicpm-o-5-5-desktop-cloud",
+  "lang": "en",
+  "type": "explainer",
+  "title": "MiniCPM-o 5.5: What the desktop keeps local",
+  "dek": "CPM-o Desktop has open source code. What stays on the computer, what goes to the voice endpoint and why that does not settle weight access.",
+  "published": "2026-12-23T18:43:08+01:00",
+  "modified": "2026-12-23T18:43:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenBMB",
+    "ModelBest",
+    "MiniCPM-o 5.5"
+  ],
+  "key_takeaways": [
+    "Desktop code and model weights are separate. [2][4]",
+    "Audio goes to the configured voice endpoint. [2]",
+    "Runtime work does not establish public weight access. [3][4][5]"
+  ],
+  "hero": {
+    "alt": "A plug in front of a compact console on an indigo background",
+    "caption": "A plug represents the connection between the desktop application and the voice service.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/minicpm-o-5-5-full-duplex-omnimodal-agent-api/)."
+    },
+    {
+      "t": "h2",
+      "x": "A local app is not a local model"
+    },
+    {
+      "t": "p",
+      "x": "OpenBMB publishes a desktop client and local runtime for MiniCPM-o 5.5. That describes the application code. The guide also requires a configured voice endpoint and points to ModelBest for 5.5 access. Three things therefore need to be checked separately: where the desktop program runs, where its configured voice endpoint runs and whether the matching model weights are available for the public to download. A downloaded installer settles only the first of those. [1][2]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Desktop documentation and Hub check. Desktop code: Apache 2.0. Voice endpoint: Configured; can be remote. 5.5 weights: No public download verified."
+    },
+    {
+      "t": "h2",
+      "x": "Foreground and background do different jobs"
+    },
+    {
+      "t": "p",
+      "x": "The desktop documentation separates the live conversation in the foreground from longer-running work in the background. Messages between the two can carry requests, questions, progress and cancellations. The background can use a separately configured task model. Setting a voice endpoint does not decide which service carries out a longer task. When setting the app up, inventory both connections and decide what each execution path is allowed to read or change on the machine. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What data may leave the machine"
+    },
+    {
+      "t": "p",
+      "x": "According to its developer, audio goes to the configured voice endpoint. It leaves the device if that endpoint is remote. The guide says transcription, wake word detection, voiceprint checks and storage are local by default. Optional hosted transcription can add another recipient. Those defaults are not a blanket privacy assurance. Before using the camera or screen sharing, check where that media is sent, what permission was granted and what each configured service retains. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What upstream work does and does not establish"
+    },
+    {
+      "t": "p",
+      "x": "The public vLLM repositories have separate contributions for multimodal input with text output and for real-time duplex speech with function calling. The first describes using local copies of checkpoints for tests. The second describes an implementation for streaming speech. Development work is evidence of a runtime being built, not an official package release or a public weight download. The Hugging Face search for the exact model name returned no match when checked for this article. [3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Open client code leaves weight access unresolved"
+    },
+    {
+      "t": "p",
+      "x": "The desktop repository lists Apache 2.0 for its own code. That does not extend to the version 5.5 weights or set the terms of the hosted service. If media cannot leave the device, check for an actual checkpoint, its licence, a working runtime package and the configuration of the entire media path before choosing the model. We did not verify a public weight download for 5.5, install the application or send any media for this article. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "OpenBMB/CPM-o-Desktop",
+      "url": "https://github.com/OpenBMB/CPM-o-Desktop",
+      "publisher": "OpenBMB",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "[Model] Add MiniCPM-o 5.5 support for multimodal understanding",
+      "url": "https://github.com/vllm-project/vllm/pull/76852",
+      "publisher": "vLLM",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "models?search=MiniCPM-o-5.5",
+      "url": "https://huggingface.co/api/models?search=MiniCPM-o-5.5",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "[Model] Add MiniCPM-o 5.5 realtime duplex speech and function calling",
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12930",
+      "publisher": "vLLM-Omni",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the audio always stay on the device?",
+      "a": "No. Audio goes to the configured voice endpoint and leaves the device when that endpoint is remote, according to the project. [2]"
+    }
+  ],
+  "related": [
+    "minicpm-o-5-5-full-duplex-omnimodal-agent-api",
+    "minicpm-o-5-5-duplex-modi",
+    "minicpm-o-5-5-minutenpreise",
+    "minicpm-o-5-5-duplex-benchmarks"
+  ]
+}
