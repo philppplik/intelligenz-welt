@@ -4,9 +4,9 @@
   "section": "modelle",
   "type": "news",
   "title": "GLM-5.4: Z.ai baut sein Flaggschiff als Loop Transformer",
-  "dek": "Z.ai hat GLM-5.4 vorgestellt, sein erstes Flaggschiff mit Loop-Transformer-Architektur: 28 Schichten laufen zweimal durch, auf 750B-Skala. Der Hersteller stellt die Leistung in die Nähe von Modellen mit zwei bis drei Billionen Parametern.",
+  "dek": "Z.ai hat GLM-5.4 als Loop Transformer vorgestellt. Die API ist seit Dezember dokumentiert. Jetzt sind auch die Gewichte unter eigener Lizenz erhältlich.",
   "published": "2026-11-24T09:15:48+01:00",
-  "modified": "2026-11-24T09:15:48+01:00",
+  "modified": "2026-12-23T17:16:37+01:00",
   "author": "philipp-paulik",
   "tags": [
     "Z.ai",
@@ -20,7 +20,7 @@
     "Statt von Grund auf neu zu trainieren, wurde ein bestehendes Basismodell per Weitertraining in einen Loop Transformer umgewandelt; Z.ai nennt das den praktischen Hebel gegenüber Neutrainings.",
     "Drei Änderungen sollen laut Z.ai das Looping auf 750B-Skala effizienter machen: pro Token gesteuerte progressive Updates, ein hybrider KV-Cache und die Wiederverwendung der Sparse-Attention-Indizes aus dem ersten Durchlauf.",
     "Z.ai vergleicht ein 30B-Modell nach 200K-Langkontext-SFT mit aktiviertem Thinking-Modus und etwa zehn Prozent mehr Trainingsrechenaufwand. Die Loop-Variante gewinnt in diesem Autorentest; die Ausgabelänge sinkt auf mehreren Benchmarks um 10 bis 14 Prozent.",
-    "Verfügbar ist GLM-5.4 zunächst im GLM Coding Plan; API und offene Gewichte sollen folgen, Letztere erst nach einer Sicherheitshärtung (Herstellerangabe)."
+    "API seit 2. Dezember dokumentiert; die Herstellergewichte wurden am 23. Dezember öffentlich ohne Zugangsantrag gelistet. Das ist kein zweiter Modellstart."
   ],
   "hero": {
     "alt": "Abstrakter Themenhero: ein leuchtendes Band aus Datenströmen, das zweimal durch denselben Ring aus Schichten läuft und dabei heller wird",
@@ -60,7 +60,23 @@
     },
     {
       "t": "p",
-      "x": "GLM-5.4 ist ab sofort im GLM Coding Plan verfügbar; die API soll laut Ankündigung in Kürze folgen, offene Gewichte nach einer abschließenden Sicherheitshärtung. Als Schwäche nennt der Hersteller selbst sogenannte Marathon-Denkschleifen, in denen das Modell zu lange reflektiert, was die Genauigkeit jenseits seiner Parameterzahl aber weiter verbessere. Der Umwandlungspfad ist ein interessanter Forschungsansatz. Einen allgemeinen Kostenvorteil gegenüber Neutraining oder die Übertragbarkeit auf andere Basismodelle belegt diese einzelne Herstellerveröffentlichung jedoch nicht."
+      "x": "Z.ai stellte GLM-5.4 am 23. November zunächst für den GLM Coding Plan vor. In der Ankündigung stellte der Anbieter API-Zugang und die spätere Veröffentlichung der Gewichte nach weiterer Sicherheitshärtung in Aussicht. Als Schwäche nennt der Hersteller selbst lange Denkschleifen, in denen das Modell zu lange reflektiert. Die Veröffentlichung beschreibt einen Umwandlungspfad, belegt aber weder einen allgemeinen Kostenvorteil gegenüber Neutraining noch die Übertragbarkeit auf andere Basismodelle. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Update vom 23. Dezember: API und Gewichte"
+    },
+    {
+      "t": "p",
+      "x": "Z.ai dokumentiert die API-Freigabe im chinesischen Release-Log für den 2. Dezember. Die internationale API-Dokumentation nennt die Modellkennung glm-5.4. Das internationale Preisblatt listet je Million Tokens 1,40 US-Dollar für Eingabe, 0,26 US-Dollar für Eingabetokens bei einem Cache-Treffer und 4,40 US-Dollar für Ausgabe. Cache-Speicher ist dort vorübergehend kostenlos. Die drei Tokenpreise entsprechen den gelisteten Tarifen für GLM-5.3. Eine Preisänderung durch die Gewichte-Freigabe ist nicht belegt. [2, 3, 4]"
+    },
+    {
+      "t": "p",
+      "x": "Der erste im öffentlichen Repository zai-org/GLM-5.4 sichtbare Commit trägt den Zeitstempel 23. Dezember, 11:21:22 UTC. Die Dateien waren bei der Prüfung ohne Zugangsantrag gelistet. Die Modellkarte nennt 754 Milliarden Parameter. Der Hub führt MXFP8 und rund 780 GB für das gesamte Repository; die Gewichtsdateien sind als 282er-Satz bezeichnet. Die 780 GB bezeichnen die Dateigröße, nicht den Bedarf an Grafikspeicher. Es ist ein neuer Zugangsweg zum bereits im November vorgestellten Modell, kein zweiter Modellstart. Wir haben keine Gewichte heruntergeladen und die API nicht selbst aufgerufen. [5, 6, 7, 9]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Gewichte gilt die eigene GLM-5.4-Lizenz. Sie erlaubt unter ihren Bedingungen Nutzung und Weitergabe, verlangt den Erhalt der Lizenz- und Copyright-Hinweise und enthält eine Sonderregel für Model-as-a-Service-Anbieter: Übersteigt der gemeinsame Umsatz des Lizenznehmers und verbundener Unternehmen in einem beliebigen Zeitraum von zwölf aufeinanderfolgenden Monaten zehn Milliarden US-Dollar, ist bei erfüllter MaaS-Definition vor kommerzieller Nutzung eine Sicherheitsprüfung durch Z.ai erforderlich. Der Download ist deshalb nicht mit einer uneingeschränkten Standard-Open-Source-Lizenz gleichzusetzen. [8]"
     }
   ],
   "sources": [
@@ -69,6 +85,54 @@
       "publisher": "Z.ai",
       "url": "https://z.ai/blog/glm-5.4",
       "accessed": "2026-11-24"
+    },
+    {
+      "title": "Z.ai: API-Freigabe im chinesischen Änderungsprotokoll",
+      "publisher": "Z.ai",
+      "url": "https://docs.bigmodel.cn/cn/update/new-releases?release=2026-12-02",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Z.ai: internationale API-Dokumentation für GLM-5.4",
+      "publisher": "Z.ai",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Z.ai: internationales Preisblatt",
+      "publisher": "Z.ai",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Hugging Face: datierter Commitverlauf für GLM-5.4",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4/commits/main",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Hugging Face: Sichtbarkeit, Zugang und Format des Checkpoints",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/api/models/zai-org/GLM-5.4",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Z.ai: GLM-5.4-Dateiansicht",
+      "publisher": "Z.ai",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/tree/main",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Z.ai: Lizenztext für GLM-5.4",
+      "publisher": "Z.ai",
+      "url": "https://huggingface.co/zai-org/GLM-5.4/raw/main/LICENSE",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Z.ai: Modellkarte zu GLM-5.4",
+      "publisher": "Z.ai",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "accessed": "2026-12-23"
     }
   ],
   "faq": [
@@ -77,12 +141,12 @@
       "a": "Ein Transformer, bei dem ein Block gewichtsgeteilter Schichten mehrfach durchlaufen wird statt nur einmal. Das Modell gewinnt effektive Tiefe ohne zusätzliche Parameter. GLM-5.4 führt 28 Schichten zweimal aus."
     },
     {
-      "q": "Ist GLM-5.4 open source?",
-      "a": "Noch nicht. Z.ai kündigt an, die Gewichte nach einer Sicherheitshärtung verantwortungsvoll zu öffnen. Verfügbar ist das Modell zunächst im GLM Coding Plan, eine API soll folgen."
+      "q": "Sind die Gewichte von GLM-5.4 öffentlich?",
+      "a": "Ja, das Herstellerrepository ist ohne Zugangsantrag gelistet. Die Gewichte stehen unter der eigenen GLM-5.4-Lizenz, nicht unter einer uneingeschränkten Standard-Open-Source-Lizenz. Die API ist davon getrennt seit dem 2. Dezember dokumentiert."
     },
     {
       "q": "Wie belastbar sind die Leistungsangaben?",
-      "a": "Alle genannten Werte stammen aus dem Blog des Herstellers, inklusive der 30B-Ablation und der Durchsatzwerte. Eine unabhängige Reproduktion wurde für diesen Artikel nicht geprüft."
+      "a": "Die Leistungsangaben zur Architektur, Ablation und zum Durchsatz stammen aus dem Blog des Herstellers. Eine unabhängige Reproduktion wurde für diesen Artikel nicht geprüft."
     }
   ],
   "related": [
