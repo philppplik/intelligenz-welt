@@ -1,0 +1,127 @@
+{
+  "slug": "world-labs-martel-persistent-3d-world-single-image",
+  "lang": "en",
+  "type": "news",
+  "title": "World Labs Martel Builds a Persistent 3D World From One Image",
+  "dek": "World Labs published Martel on 21 December 2026, a research model that generates explicit 3D geometry and appearance from a single image, as Gaussian splats or a relightable mesh. No code or weights are offered.",
+  "published": "2026-12-23T17:56:58+01:00",
+  "modified": "2026-12-23T17:56:58+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "World Labs Martel",
+    "3D world model",
+    "Gaussian splats",
+    "spatial intelligence",
+    "Fei-Fei Li",
+    "Atlas"
+  ],
+  "key_takeaways": [
+    "World Labs published Martel on 21 December 2026. It adapts the Atlas world model to generate explicit 3D geometry and appearance at real-world scale from a single image, so every view renders from the same scene and objects stay in place. [1][2]",
+    "The basic unit is a 10-metre block. World Labs says Martel generates one such block from one image in a minute, then composes blocks over a coarse layout to cover larger areas, with scenes spanning 80-metre blocks in the technical report. [1][2]",
+    "Output comes in two forms: 3D Gaussian splats, which keep the lighting they were generated with, or a triangle mesh with physically based rendering materials that can be relit and opened in standard 3D tools. [1][2][3]",
+    "The geometry and appearance models are each 14-billion-parameter diffusion transformers starting from Atlas weights, trained on native 3D assets and 3D reconstructions including game worlds. [1][3]",
+    "Martel is a research exploration, not a product. Independent coverage notes that no code, weights or model access are offered for Martel, while Atlas code and weights are planned for early 2027. [1][3]"
+  ],
+  "hero": {
+    "alt": "Snowy village street at blue dusk with a cobbled path, snow-covered wooden crates, a pine tree, timber houses with warm windows and mountains behind",
+    "caption": "One image, one persistent village block: Martel generates explicit 3D geometry instead of inventing each view anew. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "World Labs published Martel on 21 December 2026, describing it as a research exploration that asks what happens if its Atlas world model generates worlds directly in 3D. Atlas represents a world through views, generating new camera views and assembling 3D from them. Martel takes the other route: it first builds geometry on a 3D grid of small cubes called voxels, then generates appearance on that geometry. Because every view is rendered from the same underlying 3D scene, objects stay in place as you explore and when you return. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "That persistence is the point of the work. The technical report, submitted to arXiv on 21 December 2026, frames the problem plainly: one conditioning image is consistent with many possible 3D worlds, and a persistent world requires committing to just one of them so unseen views resolve correctly. Martel is that commitment, a single explicit 3D hypothesis rather than a fresh improvisation for each camera angle. It is a plausible completion of what the image hides, not a recovery of the one true scene behind it. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Blocks first, then whole areas"
+    },
+    {
+      "t": "p",
+      "x": "The basic unit of a Martel world is a block. From one image, World Labs says, Martel generates a 10-metre block of that world in 3D in a minute, and different regions of the same image can become different blocks, for example two neighbouring houses in a snowy village street. To cover a larger area, it first generates a coarse voxel layout of the whole site so streets, buildings and hills line up, then fills that layout with detailed blocks refined jointly with their neighbours so there are no seams. The report demonstrates scenes spanning 80-metre blocks and layout tiling that extends generations past their edges. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Inputs are not limited to a photo. Martel can also generate from a top-down map labelling roads, sidewalks, buildings, trees and cars, alone or together with an image. Editing the map rebuilds only the part of the city that changed and keeps the rest as it was, which turns the map into a planning interface for a 3D world. The demos also cover furnished house interiors you can walk through, snowy villages, cities and desert temples. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Splats, meshes and relighting"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Gaussian splats: the world as a large set of semitransparent particles, with lighting baked into their appearance. Fast to render and walk through in a browser, but the light is fixed as generated. [1]",
+        "Triangle mesh with PBR materials: solid surfaces that standard 3D tools can open and edit, with colour, roughness, metalness and emissive detail describing how surfaces interact with light. That is what makes relighting possible, by moving the sun or turning street lights up and down. [1][3]",
+        "Object editing in 3D: copying, moving, rotating and scaling objects, enabled by the voxel layout. World Labs says all operations except regeneration run in real time; moving a stone tower and regenerating the patch it left is the slower case. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Underneath, Martel fine-tunes Atlas rather than starting from scratch. Its geometry and appearance models are 14-billion-parameter diffusion transformers starting from Atlas weights, and training mixes native 3D assets with RGB-D reconstructions brought into a common volumetric representation, which the team says gives a larger training set than explicit 3D assets alone. Sources span indoor and outdoor, urban and natural scenes, including game worlds reconstructed from rendered views, with the visuals of Pax Dei from partner Mainframe Industries as one source and, World Labs states, no player data involved. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Research, not a release"
+    },
+    {
+      "t": "p",
+      "x": "Read the announcement at the right altitude. Martel is explicitly a research exploration with a technical report; independent coverage notes that no code, weights or model access are offered for it, while World Labs plans to release Atlas code and weights in early 2027. The quality claims rest on the company's own demos and report, and the report's evidence is qualitative: committing to one explicit 3D state is what guarantees consistency across views, by construction, rather than by a measured win over Atlas on hidden regions. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The direction is still significant for anyone building spatial tools. World Labs calls it 3D as 3D, set against 3D as frames in Atlas and 3D as code from language-model agents, and expects the three to work together: code for structure, direct generation for organic detail, artists editing by hand. If that combination reaches a product, the output is not a video of a place but an editable asset of it, and that is a different thing to hand a game studio, an architect or a simulator. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is World Labs Martel?",
+      "a": "A research model published on 21 December 2026 that generates a persistent, explicit 3D world from a single image or a top-down map, adapting the Atlas world model to produce geometry and appearance directly in 3D. [1][2]"
+    },
+    {
+      "q": "How is Martel different from Atlas?",
+      "a": "Atlas represents worlds through generated camera views and assembles 3D from them. Martel generates the world directly in 3D, building voxel geometry first and appearance second, so every view renders from the same scene. [1]"
+    },
+    {
+      "q": "How big is a Martel world and how fast is it?",
+      "a": "The basic unit is a 10-metre block, which World Labs says Martel generates from one image in a minute. Blocks compose over a coarse layout for larger areas, and the technical report demonstrates scenes spanning 80-metre blocks. [1][2]"
+    },
+    {
+      "q": "What formats does Martel output?",
+      "a": "Either 3D Gaussian splats, which keep their generated lighting, or a triangle mesh with physically based rendering materials that can be relit and opened and edited in standard 3D tools. [1][3]"
+    },
+    {
+      "q": "Can I use Martel today?",
+      "a": "No. Martel is a research exploration with a technical report, and independent coverage notes no code, weights or model access are offered. World Labs plans to release Atlas code and weights in early 2027. [1][3]"
+    },
+    {
+      "q": "What was Martel trained on?",
+      "a": "Native 3D assets and 3D reconstructions across indoor, outdoor, urban and natural scenes, including game worlds reconstructed from rendered views. The visuals of Pax Dei are one source, with no player data involved, according to World Labs. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Martel: A Persistent 3D World Generator",
+      "publisher": "World Labs",
+      "url": "https://worldlabs.ai/blog/martel",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Martel: A Persistent 3D World Generator (arXiv:2612.35454)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.35454v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "World Labs Martel Builds Persistent 3D Worlds From One Image",
+      "publisher": "Radiance Fields",
+      "url": "https://radiancefields.com/martel-builds-persistent-3d-worlds-from-a-single-image",
+      "accessed": "2026-12-23"
+    }
+  ]
+}
