@@ -1,0 +1,127 @@
+{
+  "slug": "omnizpd-audio-video-token-prefill",
+  "lang": "de",
+  "type": "explainer",
+  "title": "OmniZPD kürzt die Eingabe für Video-KI",
+  "dek": "OmniZPD wählt aus Audio und Video relevante Tokens aus. Warum die gemeldete Beschleunigung nur die Eingabeverarbeitung und keine ganze Antwort betrifft.",
+  "published": "2026-12-23T09:05:35+01:00",
+  "modified": "2026-12-23T09:05:35+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Video",
+    "Modelle",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "20 Prozent beziehen sich auf Audio- und Videotokens",
+    "91,8 Prozent relativ zur Ausgangsgenauigkeit",
+    "2,79 ist ein Prefill-Faktor"
+  ],
+  "hero": {
+    "alt": "Versetzt liegende Filmschichten vor moosgrünem Grund",
+    "caption": "KI-generiertes Symbolbild",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Eine Auswahl vor der eigentlichen Antwort"
+    },
+    {
+      "t": "p",
+      "x": "OmniZPD soll die Eingabe für multimodale Modelle verkürzen, indem es nicht alle Audio- und Videotokens weiterreicht. Tokens sind hier die Einheiten, in denen das Modell Signale verarbeitet. Die Methode wählt sie anhand der Frage, des vorgegebenen Budgets und ihres Zusammenhangs mit anderen Audio- oder Bildteilen. Ein kurzes Geräusch kann für eine Frage genauso wichtig sein wie ein Ausschnitt, der sich über viele Bilder erstreckt. Die Methode darf solche Hinweise nicht allein nach der Länge aussortieren. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Grundmodell bleibt eingefroren"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren trainieren eine Auswahlkomponente und lassen das Grundmodell während dieses Trainings unverändert. Als Rückmeldung vergleichen sie unter anderem Antworten mit vollständigem und gekürztem Eingang. So soll die Auswahl mehr behalten als einfach jeden gleich weit entfernten Zeitschritt. Das Paper beschreibt auch einen einzelnen trainierten Selektor, der mehrere Budgets unterstützt. Die Idee ist damit ein Eingriff vor der Verarbeitung durch das Grundmodell, keine neue Version des Grundmodells. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was 91,8 Prozent hier bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Bei 20 Prozent der Audio- und Videotokens meldet Tabelle 1 über fünf Tests 91,8 Prozent der Genauigkeit bei voller Eingabe. Das ist ein relativer Wert. Er besagt nicht, dass das System 91,8 Prozent aller Fragen richtig beantwortete. Auf einzelnen Aufgaben fallen die Rohwerte verschieden aus. Die Vergleichszahl setzt deshalb sowohl dieselbe Testreihe als auch die Referenz mit voller Eingabe voraus. Ein anderes Modell ist mit dieser Zahl allein nicht sinnvoll vergleichbar. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "2,79 gilt für die Eingabephase"
+    },
+    {
+      "t": "p",
+      "x": "Auf OmniVideoBench sinkt laut Tabelle 6 die Prefill-Zeit von 1.508,5 auf 540,3 Millisekunden. Das entspricht im Paper dem Faktor 2,79. Das Prefill verarbeitet den Eingang und bereitet das Modell auf die Antwort vor. Die Ausgabe entsteht danach. Wer für ein Produkt Reaktionszeiten plant, muss zusätzlich erfassen, wann das erste sichtbare Ergebnis erscheint und wann die Ausgabe endet. Der genannte Faktor lässt sich nicht ohne Weiteres auf beide Zeitpunkte übertragen. [2]"
+    },
+    {
+      "t": "table",
+      "caption": "OmniVideoBench: Vergleich aus Tabelle 6 des Preprints [2]",
+      "head": [
+        "Eingabe",
+        "Audio- und Videotokens",
+        "Prefill"
+      ],
+      "rows": [
+        [
+          "Vollständige Eingabe",
+          "10.792",
+          "1.508,5 ms"
+        ],
+        [
+          "OmniZPD",
+          "2.159",
+          "540,3 ms"
+        ]
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Kürzer kann auch lückenhafter heißen"
+    },
+    {
+      "t": "p",
+      "x": "Die Technik verspricht einen Tausch: weniger Eingangsdaten gegen etwas geringere Genauigkeit relativ zur vollen Eingabe. Für eine schnelle Übersicht kann das vertretbar sein. Bei einer Frage nach einem sehr kurzen, aber wichtigen Signal sollte eine Prüfung auch seltene Szenen und mehrdeutige Beispiele enthalten. Relevant ist dann nicht nur der Durchschnitt, sondern ob das System gerade die benötigte Stelle behält. Wir haben den Preprint ausgewertet und keine Laufzeit nachgemessen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OmniZPD: Preprint-Eintrag",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.36580v1",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "OmniZPD: Auswertung und Prefill-Messung",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.36580v1",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist eine ganze Antwort dadurch 2,79-mal schneller?",
+      "a": "Das ist nicht belegt. Die Zahl gilt für die Verarbeitung der Eingabe im beschriebenen Test, nicht für die gesamte Antwortzeit."
+    }
+  ],
+  "related": [
+    "gpt-6-3-astra-audio-video-analyse-api",
+    "streamduo-videogedaechtnis",
+    "news-ueberblick-morgen-2026-12-23"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "OmniZPD wählt aus Audio und Video relevante Tokens aus. Warum die gemeldete Beschleunigung nur die Eingabeverarbeitung und keine ganze Antwort betrifft.",
+  "short_answer": "OmniZPD ist ein Forschungsverfahren, das Audio- und Videotokens vor der Verarbeitung auswählt. Bei 20 Prozent der Tokens meldet das Paper über fünf Tests 91,8 Prozent der Ausgangsgenauigkeit. Die auf einem gesonderten Test ausgewiesene Beschleunigung um den Faktor 2,79 betrifft nur das Prefill, nicht die gesamte Antwortzeit.",
+  "internal_link_proposals": [
+    "gpt-6-3-astra-audio-video-analyse-api",
+    "streamduo-videogedaechtnis",
+    "news-ueberblick-morgen-2026-12-23"
+  ],
+  "backlink_proposals": [
+    "gpt-6-3-astra-audio-video-analyse-api",
+    "streamduo-videogedaechtnis"
+  ]
+}
