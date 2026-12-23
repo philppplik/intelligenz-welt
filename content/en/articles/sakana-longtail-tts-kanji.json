@@ -1,0 +1,104 @@
+{
+  "slug": "sakana-longtail-tts-kanji",
+  "lang": "en",
+  "type": "explainer",
+  "title": "LongTail-TTS: How the model learns kanji readings",
+  "dek": "LongTail-TTS uses reading hints to build training examples but reads plain text. Why rare words in Japanese expose a gap between writing and speech.",
+  "published": "2026-12-23T13:41:07+01:00",
+  "modified": "2026-12-23T13:41:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sakana AI",
+    "LongTail-TTS",
+    "Sprachsynthese"
+  ],
+  "key_takeaways": [
+    "Rare words are unevenly represented",
+    "Ruby readings shape training examples",
+    "The released model reads plain text"
+  ],
+  "hero": {
+    "alt": "Pale book with fanned pages against red ochre",
+    "caption": "AI-generated illustration. Not a product photograph.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "[Read the launch article](/en/articles/sakana-longtail-tts-start/)."
+    },
+    {
+      "t": "h2",
+      "x": "Speech and writing offer different vocabularies"
+    },
+    {
+      "t": "p",
+      "x": "A reading model can learn pronunciation only from the examples available to it. The authors compare Japanese podcast transcripts with written text. On samples of the same size, the written corpus contains about 1.9 times as many distinct kanji words in the paper. That is a comparison of the selected datasets, not an estimate for all Japanese. It explains why adding more podcasts does not necessarily supply the readings of unusual words from written sources. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A whole word can change the reading"
+    },
+    {
+      "t": "p",
+      "x": "A word can contain familiar characters and still call for a reading that does not follow the usual pronunciation of each character. The same written sequence can have different readings depending on the word or sentence. The model card gives sample sentences, with the intended readings printed separately from the text given to both models. They illustrate the task. They do not establish how often a model would make mistakes in everyday use. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading hints stay with the teacher"
+    },
+    {
+      "t": "p",
+      "x": "Ruby in this setting is a small annotation that gives the intended pronunciation. In the paper, a teacher model received that reading when it created spoken training examples. This connects the written form, sentence context and spoken reading before training the released system. The system described by Sakana then receives the written sentence alone. The distinction is in how the training examples are prepared, not in a pronunciation field that users have to fill for every request. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Targeted examples are not a dictionary"
+    },
+    {
+      "t": "p",
+      "x": "The paper reports 59.3 million retained synthetic utterances after filtering HardToRead. That number counts retained audio examples, not distinct words. The design uses several sentences for a target reading. The authors use this collection alongside transcribed speech rather than treating it as an exhaustive dictionary. The count does not establish that the training collection or every voice used to generate it is included in the published checkpoint package. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What still needs a human check"
+    },
+    {
+      "t": "p",
+      "x": "An unfamiliar personal name can have several possible readings. The training design alone also cannot establish the correct pronunciation of a name drawn from another language. For a library or a research evaluation, flag the important words before running a test and compare their readings with a knowledgeable speaker. Correct pronunciation still leaves questions about emphasis and natural delivery. We did not evaluate any Japanese output ourselves for this article. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sakana AI: Modellkarte zu LongTail-TTS",
+      "publisher": "Sakana AI",
+      "url": "https://huggingface.co/SakanaAI/longtail-tts",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "arXiv: Paper und Einreichungsdatum",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2611.37197",
+      "accessed": "2026-12-23"
+    },
+    {
+      "title": "Sakana AI: Paper zu Kanji-Lesungen und Aussprachetests",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2611.37197v1",
+      "accessed": "2026-12-23"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do users need to add reading hints?",
+      "a": "The model card describes plain text. Ruby hints were part of generating training data."
+    }
+  ],
+  "related": [
+    "sakana-longtail-tts-start",
+    "sakana-longtail-tts-aussprachetest",
+    "sakana-longtail-tts-lizenz",
+    "sakana-longtail-tts-lokaler-betrieb"
+  ]
+}
