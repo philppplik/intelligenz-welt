@@ -1,118 +1,118 @@
 {
-  "slug": "drex-max-v2-5-cost-per-decision",
-  "lang": "en",
-  "type": "explainer",
-  "title": "Drex Max v2.5: what one decision costs",
-  "dek": "Only input tokens are billed, at $0.035 per million. What a task costs depends on the size of the request, not on the number of options.",
-  "published": "2026-12-24T23:33:42+01:00",
-  "modified": "2026-12-24T23:33:42+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Nace.AI",
-    "Drex Max",
-    "Preise"
-  ],
-  "key_takeaways": [
-    "The price is $0.035 per million input tokens and there is no output to bill. [1]",
-    "The 262,144 token context covers the whole request, shared by state, images and all questions. [2]",
-    "On the Decision Index a million tasks cost $119. [3]",
-    "For comparison, GLiDE v1.3 sits at $142 and Jev 1.16 at $156 per million tasks. [4]"
-  ],
-  "hero": {
-    "alt": "A mechanical counter with rotating brass number wheels on mustard yellow paper",
-    "caption": "What goes in is what gets counted.",
-    "ai_generated": true,
-    "credit": "Intelligenz Welt (AI-generated)"
+ "slug": "drex-max-v2-5-cost-per-decision",
+ "lang": "en",
+ "type": "explainer",
+ "title": "Drex Max v2.5: what one decision costs",
+ "dek": "Only input tokens are billed, at $0.035 per million. What a task costs depends on the size of the request, not on the number of options.",
+ "published": "2026-12-24T23:52:15+01:00",
+ "modified": "2026-12-24T23:52:15+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Nace.AI",
+  "Drex Max",
+  "Preise"
+ ],
+ "key_takeaways": [
+  "The price is $0.035 per million input tokens and there is no output to bill. [1]",
+  "The 262,144 token context covers the whole request, shared by state, images and all questions. [2]",
+  "On the Decision Index a million tasks cost $119. [3]",
+  "For comparison, GLiDE v1.3 sits at $142 and Jev 1.16 at $156 per million tasks. [4]"
+ ],
+ "hero": {
+  "alt": "A mechanical counter with rotating brass number wheels on mustard yellow paper",
+  "caption": "What goes in is what gets counted.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (AI-generated)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "A bill without output"
   },
-  "body": [
-    {
-      "t": "h2",
-      "x": "A bill without output"
-    },
-    {
-      "t": "p",
-      "x": "Language models bill output too, often at several times the input price. On Drex Max that line disappears: the model writes nothing, it returns probabilities. Billing is $0.035 per million input tokens, and output is explicitly not charged. For applications that need very short answers, that is the structural advantage. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "What counts as input"
-    },
-    {
-      "t": "p",
-      "x": "The 262,144 token context is one budget for the whole request. It covers the state once, all images, every question with its options, formatting and decision markers. A second question does not get its own allowance; it consumes the same one. Bundling many questions into one request saves calls, not tokens. [2]"
-    },
-    {
-      "t": "h2",
-      "x": "What a task costs"
-    },
-    {
-      "t": "p",
-      "x": "The price per task follows from the token price. Artificial Analysis reports $119 per million tasks for the index, which is about $0.00012 per task, our own arithmetic on the published figure. A request that fills the full 262,144 token window costs $0.0092 by our arithmetic. Both are worked examples, not vendor promises. [4][3]"
-    },
-    {
-      "t": "callout",
-      "title": "At a glance",
-      "x": "$0.035 per million input tokens, no output charge. 262,144 tokens for the whole request. $119 per million tasks on the index, against $142 for GLiDE v1.3 and $156 for Jev 1.16. [1][4][3]"
-    },
-    {
-      "t": "h2",
-      "x": "Where the arithmetic turns"
-    },
-    {
-      "t": "p",
-      "x": "The price per task depends on the size of the request, not on the number of options. Ten options instead of three barely cost more, a high resolution image costs noticeably more. Anyone controlling cost should work on image size and the number of questions rather than on the options. That is our reading of the documentation; we made no measurement of it. [2]"
-    },
-    {
-      "t": "p",
-      "x": "One thing stays open: the documentation names limits for the question count and the body size, but no ceiling for concurrent requests. Anyone sending many tasks in parallel should watch the error responses rather than rely on a number nobody published. [2]"
-    },
-    {
-      "t": "p",
-      "x": "A second worked example shows the direction: five questions with four options each in one request share a budget, while five separate requests pay for the state every time. Bundling saves tokens but costs the option of repeating a single question. [2]"
-    },
-    {
-      "t": "p",
-      "x": "For cost comparisons that means comparing price per task, not price per token. Two models at the same token price can differ by a factor of two if one needs twice the tokens for the same task. [3]"
-    },
-    {
-      "t": "p",
-      "x": "A last practical note: the vendor lists the same token price for every Drex Max version, retired ones included. Historical billing keeps the old name at the old price while new requests go to the current version. [1]"
-    }
-  ],
-  "sources": [
-    {
-      "title": "Nace.AI: Drex for browser agents, with model id, price and figures",
-      "url": "https://www.nace.ai/drex/browser-use",
-      "publisher": "Nace.AI",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace console: model reference with ids, aliases and limits",
-      "url": "https://console.nace.ai/docs/drex/reference/models",
-      "publisher": "Nace.AI",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Artificial Analysis: Drex Max v2.5 model page",
-      "url": "https://artificialanalysis.ai/decision-models/drex-max-v2-5",
-      "publisher": "Artificial Analysis",
-      "accessed": "2026-12-24"
-    },
-    {
-      "title": "Nace.AI: reading of the Artificial Analysis Decision Index for Drex Max",
-      "url": "https://www.nace.ai/drex/decision-index",
-      "publisher": "Nace.AI",
-      "accessed": "2026-12-24"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Do I pay for output?",
-      "a": "No. Output is not billed, only input tokens are. [1]"
-    },
-    {
-      "q": "What does a full-context request cost?",
-      "a": "$0.0092 by our arithmetic at 262,144 tokens. That is a worked example. [1]"
-    }
-  ]
+  {
+   "t": "p",
+   "x": "Language models bill output too, often at several times the input price. On Drex Max that line disappears: the model writes nothing, it returns probabilities. Billing is $0.035 per million input tokens, and output is explicitly not charged. For applications that need very short answers, that is the structural advantage. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "What counts as input"
+  },
+  {
+   "t": "p",
+   "x": "The 262,144 token context is one budget for the whole request. It covers the state once, all images, every question with its options, formatting and decision markers. A second question does not get its own allowance; it consumes the same one. Bundling many questions into one request saves calls, not tokens. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "What a task costs"
+  },
+  {
+   "t": "p",
+   "x": "The price per task follows from the token price. Artificial Analysis reports $119 per million tasks for the index, which is about $0.00012 per task, our own arithmetic on the published figure. A request that fills the full 262,144 token window costs $0.0092 by our arithmetic. Both are worked examples, not vendor promises. [4][3]"
+  },
+  {
+   "t": "callout",
+   "title": "At a glance",
+   "x": "$0.035 per million input tokens, no output charge. 262,144 tokens for the whole request. $119 per million tasks on the index, against $142 for GLiDE v1.3 and $156 for Jev 1.16. [1][4][3]"
+  },
+  {
+   "t": "h2",
+   "x": "Where the arithmetic turns"
+  },
+  {
+   "t": "p",
+   "x": "The price per task depends on the size of the request, not on the number of options. Ten options instead of three barely cost more, a high resolution image costs noticeably more. Anyone controlling cost should work on image size and the number of questions rather than on the options. That is our reading of the documentation; we made no measurement of it. [2]"
+  },
+  {
+   "t": "p",
+   "x": "One thing stays open: the documentation names limits for the question count and the body size, but no ceiling for concurrent requests. Anyone sending many tasks in parallel should watch the error responses rather than rely on a number nobody published. [2]"
+  },
+  {
+   "t": "p",
+   "x": "A second worked example shows the direction: five questions with four options each in one request share a budget, while five separate requests pay for the state every time. Bundling saves tokens but costs the option of repeating a single question. [2]"
+  },
+  {
+   "t": "p",
+   "x": "For cost comparisons that means comparing price per task, not price per token. Two models at the same token price can differ by a factor of two if one needs twice the tokens for the same task. [3]"
+  },
+  {
+   "t": "p",
+   "x": "A last practical note: the vendor lists the same token price for every Drex Max version, retired ones included. Historical billing keeps the old name at the old price while new requests go to the current version. [1]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Nace.AI: Drex for browser agents, with model id, price and figures",
+   "url": "https://www.nace.ai/drex/browser-use",
+   "publisher": "Nace.AI",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace console: model reference with ids, aliases and limits",
+   "url": "https://console.nace.ai/docs/drex/reference/models",
+   "publisher": "Nace.AI",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Artificial Analysis: Drex Max v2.5 model page",
+   "url": "https://artificialanalysis.ai/decision-models/drex-max-v2-5",
+   "publisher": "Artificial Analysis",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace.AI: reading of the Artificial Analysis Decision Index for Drex Max",
+   "url": "https://www.nace.ai/drex/decision-index",
+   "publisher": "Nace.AI",
+   "accessed": "2026-12-24"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I pay for output?",
+   "a": "No. Output is not billed, only input tokens are. [1]"
+  },
+  {
+   "q": "What does a full-context request cost?",
+   "a": "$0.0092 by our arithmetic at 262,144 tokens. That is a worked example. [1]"
+  }
+ ]
 }
