@@ -1,0 +1,100 @@
+{
+  "slug": "sensenova-decision-4b-vision-projector-and-context",
+  "lang": "en",
+  "type": "explainer",
+  "title": "When SenseNova Decision 4B needs the vision projector",
+  "dek": "The small GGUF files are not enough on their own. A shared projector and a 256,000 token context decide what the machine has to deliver.",
+  "published": "2026-12-24T20:47:19+01:00",
+  "modified": "2026-12-24T20:47:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseTime",
+    "SenseNova",
+    "Lokaler Betrieb"
+  ],
+  "key_takeaways": [
+    "The GGUF builds also need a vision projector of 0.672 GB. [1]",
+    "The model card asks for it even on text-only requests. [1]",
+    "The runtime uses the full 256,000 token window by default. [1]",
+    "When memory runs short, an environment variable or a shorter input helps. [1]"
+  ],
+  "hero": {
+    "alt": "A slide projector throws a narrow beam onto a bare wall on pale jade paper",
+    "caption": "The projector comes along even when only text goes in.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Two files, not one"
+    },
+    {
+      "t": "p",
+      "x": "The quantised builds of SenseNova Decision 4B are not a single file. The model card lists Q8 at 4.502 gigabytes and Q4 at 2.763 gigabytes, plus a shared vision projector of 0.672 gigabytes. Both paths must be passed at startup, even when only text is processed. Anyone who downloads the weight file alone and forgets the projector does not get a working call. This is where the 6.2 gigabytes from the release note and the file sizes on the model card part ways: the vendor figure is the memory the 8-bit build needs when loaded, not a file size, and the release note does not say which artefact it refers to. For the 4-bit build it names 3.24 gigabytes. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the context window means"
+    },
+    {
+      "t": "p",
+      "x": "The model is built for 256,000 tokens, and the bundled runtime uses that window in full by default. For memory planning this is the second lever next to the weights, because the cache grows with the length of the input. Classifying a single email needs none of it. Checking a long document or handing over a video with many frames comes closer to the limit. The model card names two ways out: shorten the input or reduce image dimensions. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "GGUF Q8 4.502 GB, Q4 2.763 GB, shared vision projector 0.672 GB. The release note puts the 8-bit build at 6.2 GB of GPU memory and the 4-bit build at 3.24 GB. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "How to limit the window"
+    },
+    {
+      "t": "p",
+      "x": "The model card names an environment variable that is set before startup and shrinks the window. Without it the runtime starts at the full size. For a first test on a smaller card that is easier than hunting for another quantisation. The card also advises shortening the input or reducing image size when memory runs out. Both are cheaper than a new card. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What else is in the package"
+    },
+    {
+      "t": "p",
+      "x": "The weight repository holds an entry point inference.py and the sensenova_decision package, plus examples for the individual task types. Five processor files come from a pinned revision of Qwen3.5-4B. With dependencies installed the examples run offline; without those files the script fetches them. Teams running the weights behind a firewall should mirror the repository completely and not only the large file. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "In practice: anyone classifying text only cannot skip the projector, but it costs little. Anyone checking images or video should choose the resolution deliberately, because it counts twice, once in the projector and once in the context. A test run with a real document from your own collection says more than any file size, because it shows where the window actually gets tight."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: SenseNova-Decision-4B model card",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "publisher": "SenseTime, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseTime: open-source release note for SenseNova Decision 4B",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "publisher": "SenseTime",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "GitHub: OpenSenseNova/SenseNova-Decision",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision",
+      "publisher": "GitHub (OpenSenseNova)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the GGUF file enough on its own?",
+      "a": "No. The shared vision projector of 0.672 GB must be passed along, even for text-only requests. [1]"
+    },
+    {
+      "q": "Can I lower the memory footprint?",
+      "a": "Yes, through an environment variable for the context window, or with shorter inputs and smaller images. [1]"
+    }
+  ]
+}

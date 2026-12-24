@@ -1,0 +1,100 @@
+{
+  "slug": "sensenova-decision-4b-output-formats",
+  "lang": "en",
+  "type": "explainer",
+  "title": "SenseNova Decision 4B: five output shapes instead of prose",
+  "dek": "The model does not answer in sentences. Five task types decide whether a probability, a score, a box or a time boundary comes back.",
+  "published": "2026-12-24T20:47:19+01:00",
+  "modified": "2026-12-24T20:47:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseTime",
+    "SenseNova",
+    "Entscheidungsmodell"
+  ],
+  "key_takeaways": [
+    "The output is JSON, not prose. [1]",
+    "Five task types: choice, true or false, ordered score, object in an image, event in a video. [1]",
+    "For choice tasks the distribution covers up to 255 candidates. [1]",
+    "The context window holds up to 256,000 tokens. [1]"
+  ],
+  "hero": {
+    "alt": "Punched cards feed into a single brass slot on mustard yellow paper",
+    "caption": "Fixed shapes instead of free text.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Why the shape of the output matters"
+    },
+    {
+      "t": "p",
+      "x": "A language model answers with sentences. Anyone who needs a measurement from that must read the sentence and interpret it, and precision gets lost on the way. SenseNova Decision 4B skips that step and returns the decision in a fixed shape. The model card describes this as structured prediction, extended with spatial and temporal grounding. In practice an application receives a number it can process directly instead of guessing what a sentence meant. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The five task types"
+    },
+    {
+      "t": "p",
+      "x": "The model card names five types. choice picks from given options and returns the selected option plus a distribution over up to 255 candidates. noul returns the probability that a statement is true. score places an input on a scale from 1 to 10 and reports level probabilities together with the expected value. bbox returns normalised box coordinates in an image. temporal_grounding returns the start and end of an event in seconds, plus normalised points and an estimate of localisation quality. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "choice: option plus distribution over 1 to 255 candidates. noul: probability between 0 and 1. score: ten levels plus expected value. bbox: normalised x1, y1, x2, y2. temporal_grounding: start and end in seconds with a quality estimate. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What an application does with it"
+    },
+    {
+      "t": "p",
+      "x": "A distribution instead of a single answer allows a threshold. Anyone who only decides automatically above a high probability can hand uncertain cases to a person. For true or false the output is a single number between zero and one, for the ordered score a number on a ten point scale. Boxes and time boundaries come back as pairs of numbers that can go straight into an interface or an edit plan. That is what the model is built for: a pre-check before something happens. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits of the shape"
+    },
+    {
+      "t": "p",
+      "x": "Anyone who needs a reason does not get one. The model returns probabilities, not arguments, and it only judges what it is given. The context holds up to 256,000 tokens, and the input is text, images or one video. It is not built for dialogue and not for free summaries. Teams that need both combine it with a language model and use the decision as a signal. The licence does not stand in the way, it is Apache 2.0. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "A practical example: an editorial team wants to know whether a headline fits an image. Instead of asking for a description, it hands over three candidates and receives the distribution. If the best value sits below a threshold, the case goes to a person. That branch is the reason for the fixed shape: the application decides the next step, not the model. Anyone setting the threshold too low notices it in wrong picks, not in a benchmark number."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: SenseNova-Decision-4B model card",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "publisher": "SenseTime, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseTime: open-source release note for SenseNova Decision 4B",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "publisher": "SenseTime",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache License 2.0 in the weight repository",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/LICENSE",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I get an explanation?",
+      "a": "No. The output holds probabilities and coordinates, not arguments. [1]"
+    },
+    {
+      "q": "How many options are possible?",
+      "a": "The distribution covers up to 255 candidates. [1]"
+    }
+  ]
+}

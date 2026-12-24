@@ -1,0 +1,143 @@
+{
+  "slug": "sensenova-decision-4b-ausgabeformate",
+  "lang": "de",
+  "type": "explainer",
+  "title": "SenseNova Decision 4B: fünf Ausgabeformen statt Fließtext",
+  "dek": "Das Modell antwortet nicht in Sätzen. Fünf Aufgabentypen legen fest, ob eine Wahrscheinlichkeit, ein Wert, ein Rechteck oder eine Zeitgrenze zurückkommt.",
+  "published": "2026-12-24T20:47:19+01:00",
+  "modified": "2026-12-24T20:47:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseTime",
+    "SenseNova",
+    "Entscheidungsmodell"
+  ],
+  "key_takeaways": [
+    "Die Ausgabe ist JSON, kein Fließtext. [1]",
+    "Fünf Aufgabentypen: Auswahl, Wahrheitswert, geordnete Bewertung, Objekt im Bild, Ereignis im Video. [1]",
+    "Bei der Auswahl gehen bis zu 255 Kandidaten in die Verteilung ein. [1]",
+    "Der Kontext umfasst bis zu 256.000 Token. [1]"
+  ],
+  "hero": {
+    "alt": "Gestanzte Lochkarten laufen in einen einzelnen Messingschlitz auf senffarbenem Grund",
+    "caption": "Feste Formen statt freier Text. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Warum die Form der Ausgabe zählt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Sprachmodell antwortet mit Sätzen. Wer daraus einen Messwert braucht, muss den Satz lesen und auswerten, und dabei gehen Prozentpunkte verloren. SenseNova Decision 4B überspringt diesen Schritt und gibt die Entscheidung in einer festen Form zurück. Die Modellkarte beschreibt das als strukturierte Vorhersage, ergänzt um räumliche und zeitliche Verortung. Der Unterschied ist praktisch: Eine Anwendung bekommt eine Zahl, die sie direkt weiterverarbeiten kann, ohne zu raten, was der Satz bedeutet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die fünf Aufgabentypen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt fünf Typen mit eigenen Bezeichnungen. choice wählt aus vorgegebenen Optionen und liefert die gewählte Option plus eine Verteilung über bis zu 255 Kandidaten. noul gibt die Wahrscheinlichkeit zurück, dass eine Aussage wahr ist. score ordnet eine Eingabe auf einer Skala von 1 bis 10 ein und nennt neben den Stufenwahrscheinlichkeiten den Erwartungswert. bbox liefert normierte Koordinaten eines Rechtecks im Bild. temporal_grounding gibt Anfang und Ende eines Ereignisses in Sekunden an, dazu normierte Punkte und eine Schätzung der Lokalisierungsgüte. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Typ",
+        "Ausgabe"
+      ],
+      "rows": [
+        [
+          "choice",
+          "Gewählte Option und Verteilung über 1 bis 255 Kandidaten"
+        ],
+        [
+          "noul",
+          "Wahrscheinlichkeit zwischen 0 und 1"
+        ],
+        [
+          "score",
+          "Wahrscheinlichkeiten für 10 Stufen und Erwartungswert"
+        ],
+        [
+          "bbox",
+          "Normierte Koordinaten x1, y1, x2, y2"
+        ],
+        [
+          "temporal_grounding",
+          "Start und Ende in Sekunden, normiert, plus Güte"
+        ]
+      ],
+      "caption": "Aufgabentypen laut Modellkarte, geprüft am 24. Dezember 2026. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Anwendung damit tut"
+    },
+    {
+      "t": "p",
+      "x": "Mit einer Verteilung statt einer einzelnen Antwort lässt sich eine Schwelle setzen. Wer nur bei hoher Wahrscheinlichkeit automatisch entscheidet, kann unsichere Fälle an einen Menschen geben. Beim Wahrheitswert ist die Ausgabe eine einzige Zahl zwischen null und eins, beim Erwartungswert eine Zahl auf einer Zehnerskala. Bei Rechtecken und Zeitgrenzen kommen Zahlenpaare zurück, die sich direkt in eine Oberfläche oder einen Schnittplan schreiben lassen. Genau dafür ist das Modell gebaut: als Vorstufe, die prüft, bevor etwas geschieht. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Grenzen der Form"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Begründung braucht, bekommt sie nicht. Das Modell liefert Wahrscheinlichkeiten, keine Argumente, und es bewertet nur, was ihm vorgelegt wird. Der Kontext reicht bis 256.000 Token, die Eingabe umfasst Text, Bilder oder ein Video. Für Dialoge ist das Modell nicht gedacht, und für freie Zusammenfassungen auch nicht. Wer beides braucht, kombiniert es mit einem Sprachmodell und nutzt die Entscheidung als Signal. Die Lizenz steht dem nicht im Weg, sie ist Apache 2.0. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel aus der Praxis: Eine Redaktion will wissen, ob eine Schlagzeile zu einem Bild passt. Statt eine Beschreibung zu erzeugen, übergibt sie drei Kandidaten und bekommt die Verteilung zurück. Liegt der beste Wert unter einer Schwelle, geht der Fall an eine Person. Genau diese Verzweigung ist der Grund für die feste Form: Die Anwendung entscheidet über den nächsten Schritt, nicht das Modell. Wer die Schwelle zu niedrig setzt, merkt das an den Fehlgriffen, nicht an der Benchmarkzahl."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte SenseNova-Decision-4B",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "publisher": "SenseTime, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseTime: Open-Source-Pressemitteilung zu SenseNova Decision 4B",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "publisher": "SenseTime",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache License 2.0 im Gewichts-Repository",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/LICENSE",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich eine Begründung bekommen?",
+      "a": "Nein. Die Ausgabe enthält Wahrscheinlichkeiten und Koordinaten, keine Argumente. [1]"
+    },
+    {
+      "q": "Wie viele Optionen sind möglich?",
+      "a": "Die Verteilung reicht über bis zu 255 Kandidaten. [1]"
+    }
+  ],
+  "related": [
+    "sensenova-decision-4b-bildprojektor-und-kontext",
+    "sensenova-decision-4b-decision-index-lesen",
+    "sensenova-decision-4b-apache-lizenz"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Das Modell antwortet nicht in Sätzen. Fünf Aufgabentypen legen fest, ob eine Wahrscheinlichkeit, ein Wert, ein Rechteck oder eine Zeitgrenze zurückkommt.",
+  "short_answer": "SenseNova Decision 4B gibt JSON zurück statt Fließtext. Fünf Aufgabentypen bestimmen die Form: eine Verteilung über bis zu 255 Optionen, eine Wahrheitswahrscheinlichkeit, ein Erwartungswert über zehn Stufen, ein Rechteck im Bild oder Anfang und Ende eines Ereignisses im Video. Anwendungen können die Ausgabe deshalb ohne Textverarbeitung weiterverwenden.",
+  "internal_link_proposals": [
+    "sensenova-decision-4b-bildprojektor-und-kontext",
+    "sensenova-decision-4b-decision-index-lesen",
+    "sensenova-decision-4b-apache-lizenz"
+  ],
+  "backlink_proposals": [
+    "sensenova-decision-4b-decision-index-lesen",
+    "sensenova-decision-4b-apache-lizenz"
+  ]
+}

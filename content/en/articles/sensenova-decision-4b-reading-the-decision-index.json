@@ -1,0 +1,94 @@
+{
+  "slug": "sensenova-decision-4b-reading-the-decision-index",
+  "lang": "en",
+  "type": "explainer",
+  "title": "How to read SenseTime’s Decision Index 0.4.1",
+  "dek": "The vendor reports 77.41 overall and a first place among models of similar size, on a benchmark it built itself and nobody has repeated.",
+  "published": "2026-12-24T20:47:19+01:00",
+  "modified": "2026-12-24T20:47:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseTime",
+    "SenseNova",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Overall score 77.41 on Decision Index 0.4.1. [1]",
+    "Vision Public 79.02, Text Public 75.80. [1]",
+    "The benchmark is SenseTime’s own construct. [1]",
+    "The latency figures of 41 and 125 milliseconds come from vendor tests. [2]"
+  ],
+  "hero": {
+    "alt": "A vintage analogue gauge with one needle over an unlabelled scale on brick red paper",
+    "caption": "One needle, a scale without labels.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "What is being measured"
+    },
+    {
+      "t": "p",
+      "x": "Decision Index 0.4.1 is SenseTime’s benchmark for decision tasks. The model judges given options, true or false statements, ordered levels, image locations and video segments. The index aggregates those tasks and splits them by text and vision. The model card reports 77.41 overall, 79.02 on the Vision Public part and 75.80 on Text Public. The vendor states that the vision score is the first place among models of comparable size. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the number alone says little"
+    },
+    {
+      "t": "p",
+      "x": "A benchmark the vendor builds itself measures first whether the model solves the vendor’s tasks. That is not worthless, because the tasks and the output formats are documented. It does not say whether the same tasks work as well in a different tool set, with different images or in another language. No independent repetition is documented. Anyone quoting the figure should always name its source. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Overall 77.41, Vision Public 79.02, Text Public 75.80. Median latency 41 milliseconds for text and 125 for vision, measured on a single data centre GPU the release note does not name. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Latency and its context"
+    },
+    {
+      "t": "p",
+      "x": "The release note reports a median of 41 milliseconds for text tasks and 125 milliseconds for vision tasks. Those figures come from its own tests on a single data centre GPU; which card it was is not stated. In one demonstration the model steered a racing game every 0.2 seconds from live footage. Such numbers show an order of magnitude, not performance on your hardware. Anyone needing one decision per second is served by these values; anyone needing one per frame in a video stream has to measure. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What to check yourself"
+    },
+    {
+      "t": "p",
+      "x": "Four questions help before deployment. First, how many of your own cases does the model decide correctly, measured on a sample with known answers. Second, how well is the probability calibrated, meaning does the stated confidence match the hit rate. Third, how does it behave on images from your domain. Fourth, how long does one call take on the hardware you plan to use. The benchmark figures answer none of these. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Another point: the tasks in the index are choice and scoring tasks with clear answers. Many everyday checks are borderline cases where two people decide differently. For those, a calibrated probability is more useful than a leaderboard, because it makes the doubt visible and lets the application decide whether to hand the case on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: SenseNova-Decision-4B model card",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "publisher": "SenseTime, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseTime: open-source release note for SenseNova Decision 4B",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "publisher": "SenseTime",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the Decision Index independent?",
+      "a": "No, it is a SenseTime benchmark. No external repetition is documented. [1]"
+    },
+    {
+      "q": "What do the latency figures say?",
+      "a": "Median 41 milliseconds for text and 125 for vision on a data centre GPU the note does not name. [2]"
+    }
+  ]
+}

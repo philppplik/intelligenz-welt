@@ -1,0 +1,165 @@
+{
+  "slug": "sensenova-decision-4b-start",
+  "lang": "de",
+  "type": "news",
+  "title": "SenseTime öffnet SenseNova Decision 4B für eigene Rechner",
+  "dek": "SenseTime veröffentlicht ein 4B-Modell, das Optionen bewertet statt Text zu schreiben. Die Gewichte sind offen, die 8-Bit-Fassung braucht 6,2 GB.",
+  "published": "2026-12-24T20:47:19+01:00",
+  "modified": "2026-12-24T20:47:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseTime",
+    "SenseNova",
+    "Open Weights",
+    "Entscheidungsmodell"
+  ],
+  "key_takeaways": [
+    "SenseTime hat SenseNova Decision 4B mit vier Milliarden Parametern unter Apache 2.0 veröffentlicht, ohne Zugangssperre. [1][4]",
+    "Das Modell schreibt keinen Text, sondern liefert Wahrscheinlichkeiten, Koordinaten oder Zeitgrenzen als JSON. [2]",
+    "Die 8-Bit-Fassung braucht laut Hersteller 6,2 GB Grafikkartenspeicher, die GGUF-Dateien messen 4,502 und 2,763 GB. [1][2]",
+    "Kommerzieller API-Zugang für Geschäftskunden kostet 0,042 US-Dollar je Million Eingabetokens, ein Selbstbedienungszugang ist nicht belegt. [1]"
+  ],
+  "hero": {
+    "alt": "Ein großer Messingkompass mit einer einzelnen Nadel auf violettem Grund",
+    "caption": "Ein Durchlauf, eine Entscheidung, kein Fließtext. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was SenseTime veröffentlicht hat"
+    },
+    {
+      "t": "p",
+      "x": "SenseTime hat SenseNova Decision 4B als offenes Modell mit vier Milliarden Parametern veröffentlicht. Die Mitteilung des Unternehmens und die Modellkarte datieren die Freigabe auf den 23. Dezember, das Release-Log auf GitHub auf den 22. Dezember. Die Gewichte liegen ohne Zugangssperre auf Hugging Face. Das Repository umfasst 87 Dateien mit zusammen rund 9,13 Milliarden Bytes; auf die eigentliche BF16-Gewichtsdatei entfallen 9,09 Gigabyte. Dazu kommen quantisierte Fassungen im GGUF-Format, die laut Modellkarte am 24. Dezember nachgereicht wurden. Das Repository selbst trägt Apache 2.0, der Lizenztext im Gewichtsordner ist die Apache-Lizenz 2.0. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Entscheidungen statt Fließtext"
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied zu einem Chatmodell liegt in der Ausgabe. Das Modell schreibt keinen Fließtext, sondern gibt JSON zurück: Wahrscheinlichkeiten für bis zu 255 vorgegebene Optionen, die Wahrscheinlichkeit, dass eine Aussage wahr ist, erwartete Punkte auf einer Skala von 1 bis 10, Koordinaten eines Rechtecks oder Anfang und Ende eines Ereignisses im Video. Die Modellkarte nennt dafür fünf Aufgabentypen: Auswahl, Wahrheitswert, geordnete Bewertung, Objektlokalisierung und zeitliche Lokalisierung. Der Kontext umfasst bis zu 256.000 Token, Eingaben sind Text, Bilder oder ein Video. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Aufgabe",
+        "Ausgabe des Modells"
+      ],
+      "rows": [
+        [
+          "Auswahl aus Optionen",
+          "Gewählte Option und Verteilung über 1 bis 255 Kandidaten"
+        ],
+        [
+          "Wahr oder falsch",
+          "Wahrscheinlichkeit zwischen 0 und 1"
+        ],
+        [
+          "Geordnete Bewertung",
+          "Wahrscheinlichkeiten für 1 bis 10 Stufen und Erwartungswert"
+        ],
+        [
+          "Objekt im Bild",
+          "Normierte Koordinaten x1, y1, x2, y2"
+        ],
+        [
+          "Ereignis im Video",
+          "Start- und Endzeit in Sekunden, normiert, plus Güte der Lokalisierung"
+        ]
+      ],
+      "caption": "Aufgabentypen und Ausgabeformate laut Modellkarte. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Hersteller misst"
+    },
+    {
+      "t": "p",
+      "x": "SenseTime meldet für den öffentlichen Benchmark Decision Index 0.4.1 einen Gesamtwert von 77,41. Auf dem Teil Vision Public steht 79,02, was nach Angabe des Unternehmens der erste Platz unter Modellen vergleichbarer Größe ist. Auf Text Public nennt die Modellkarte 75,80. Für die Laufzeit nennt die Mitteilung eigene Tests auf einer einzelnen Rechenzentrumskarte: median 41 Millisekunden für Textaufgaben und 125 Millisekunden für Bildaufgaben. In einer Demonstration steuerte das Modell ein Rennspiel alle 0,2 Sekunden anhand des laufenden Bildes. Alle diese Werte sind Angaben von SenseTime, eine unabhängige Nachprüfung ist nicht dokumentiert. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Lokal und kommerziell getrennt"
+    },
+    {
+      "t": "p",
+      "x": "Für den lokalen Betrieb nennt die Mitteilung drei Fassungen: 16 Bit, 8 Bit und 4 Bit. Die 8-Bit-Fassung braucht laut SenseTime 6,2 Gigabyte Grafikkartenspeicher und läuft auf einem Mac mini mit ausreichend gemeinsamem Speicher oder auf einem Rechner mit einer RTX 3060 mit 8 Gigabyte, die 4-Bit-Fassung kommt auf 3,24 Gigabyte. Die Modellkarte beziffert dagegen die GGUF-Dateien mit 4,502 Gigabyte für Q8 und 2,763 Gigabyte für Q4, dazu kommt ein gemeinsamer Bildprojektor mit 0,672 Gigabyte. Speicherbedarf und Dateigröße sind zwei verschiedene Größen; welche Fassung die Herstellerangabe meint, sagt die Mitteilung nicht. Getrennt davon bietet SenseTime kommerziellen API-Zugang für Geschäftskunden zu 0,042 US-Dollar je Million Eingabetokens an. Einen öffentlichen Selbstbedienungszugang und eine eigene API-Kennung nennt die Mitteilung nicht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür das gedacht ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Beispiele der Mitteilung zielen auf Prüfungen, nicht auf Dialoge. Das Modell soll vor der Ausführung eines Agentenbefehls erkennen, ob der Befehl zum Auftrag passt, etwa wenn ein Agent veraltete Testprotokolle löschen soll und dabei eine Datenbank zu erwischen droht. Es findet in Nachrichtenmaterial die Stellen, an denen eine Moderatorin im Bild ist, und liefert Anfang und Ende. In der Fertigung prüft es beschädigte Pakete oder verschimmeltes Obst, wobei sich die Kriterien über natürliche Sprache ändern lassen, ohne das Modell neu zu trainieren. Diese Anwendungen sind Beschreibungen des Anbieters. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Unabhängige Messungen fehlen. Der Decision Index ist ein Benchmark des Anbieters, und die Latenzwerte stammen aus einer eigenen Testumgebung mit einer nicht genannten Karte. Für die 4-Bit-Fassung nennt die Mitteilung 3,24 Gigabyte Grafikkartenspeicher, ordnet die Speicherangaben aber keiner Datei zu. Als Basismodell nennt die Modellkarte Qwen3.5-4B, die Sprachen sind Chinesisch und Englisch. Wer das Modell für eine Prüfaufgabe einsetzen will, sollte die Trefferquote auf dem eigenen Material messen, weil die Ausgabe als Wahrscheinlichkeit kommt und nicht als Antwort. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SenseTime: Open-Source-Pressemitteilung zu SenseNova Decision 4B",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "publisher": "SenseTime",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte SenseNova-Decision-4B",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "publisher": "SenseTime, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "GitHub: OpenSenseNova/SenseNova-Decision",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision",
+      "publisher": "GitHub (OpenSenseNova)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Apache License 2.0 im Gewichts-Repository",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B/raw/main/LICENSE",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Schreibt das Modell Antworten?",
+      "a": "Nein. Es gibt Wahrscheinlichkeiten, Koordinaten oder Zeitgrenzen als JSON zurück, keinen Fließtext. [2]"
+    },
+    {
+      "q": "Läuft das Modell auf einem Laptop?",
+      "a": "Der Hersteller nennt für die 8-Bit-Fassung 6,2 GB Speicher und als Beispiel eine RTX 3060 mit 8 GB. [1]"
+    },
+    {
+      "q": "Gibt es eine API?",
+      "a": "SenseTime nennt kommerziellen Zugang für Geschäftskunden zu 0,042 US-Dollar je Million Eingabetokens. Ein öffentlicher Selbstbedienungszugang ist nicht dokumentiert. [1]"
+    }
+  ],
+  "related": [
+    "sensenova-6-9-flash-start",
+    "sensenova-loop-9b-preview-open-source"
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "SenseTime veröffentlicht ein 4B-Modell, das Optionen bewertet statt Text zu schreiben. Die Gewichte sind offen, die 8-Bit-Fassung braucht 6,2 GB.",
+  "short_answer": "SenseTime hat SenseNova Decision 4B unter Apache 2.0 veröffentlicht. Das Modell mit vier Milliarden Parametern bewertet Text, Bilder und Video in einem Durchlauf und gibt Wahrscheinlichkeiten, Koordinaten oder Zeitgrenzen aus, keinen Fließtext. Die 8-Bit-Fassung braucht laut Hersteller 6,2 GB Speicher. Eine unabhängige Prüfung fehlt.",
+  "internal_link_proposals": [
+    "sensenova-6-9-flash-start",
+    "sensenova-loop-9b-preview-open-source",
+    "sensenova-6-9-flash-api-preise"
+  ],
+  "backlink_proposals": [
+    "sensenova-6-9-flash-start",
+    "sensenova-loop-9b-preview-open-source"
+  ]
+}
