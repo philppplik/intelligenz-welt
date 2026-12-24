@@ -1,0 +1,108 @@
+{
+ "slug": "drex-max-in-browser-agents",
+ "lang": "en",
+ "type": "explainer",
+ "title": "Drex Max in the browser: one probability per click",
+ "dek": "A browser agent makes dozens of decisions per task. The model takes the small ones: above the threshold it clicks, below it a person decides.",
+ "published": "2026-12-24T23:33:42+01:00",
+ "modified": "2026-12-24T23:33:42+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Nace.AI",
+  "Drex Max",
+  "Agenten"
+ ],
+ "key_takeaways": [
+  "Each question lists its options, and one pass scores them all. [1]",
+  "Up to eight images go into a request, alongside the typed questions. [1]",
+  "The vendor gives latency as 171 milliseconds per decision for v2. [1]",
+  "The OSWorld agent measurement comes from v2, not from v2.5. [1]"
+ ],
+ "hero": {
+  "alt": "A robotic hand poised above a large mechanical push button on deep cyan paper",
+  "caption": "One decision before every step.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (AI-generated)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Where the model fits the loop"
+  },
+  {
+   "t": "p",
+   "x": "Nace.AI describes the use like this: the agent you already run keeps its planner and its tools, and the decision model takes the small steps in between. Which element to click, whether a page has finished loading, which result to open: each question arrives with a list of options, and one pass scores them all. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "The threshold as a guard"
+  },
+  {
+   "t": "p",
+   "x": "Every answer is a calibrated probability. Set a threshold and the agent clicks only when the model is sure, handing the step to a person otherwise. That is the advantage over a language model whose answer must first be parsed: confidence is part of the output rather than an afterthought. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "What the vendor measures"
+  },
+  {
+   "t": "p",
+   "x": "For browser work Nace.AI gives its own figures. On OSWorld-Verified Drex Max v2 reaches 0.786 against 0.734 for Jev 1.14, on OSWorld-V2 0.746 against 0.687. The Mind2Web row of 89.2 against 81.2 belongs to v1.1 and to GPT-6 Luna Decisions. Latency is given as 171 milliseconds per decision through the API for v2; for v1.1 the vendor names 174 milliseconds per screenshot against 253 for Jev. [1]"
+  },
+  {
+   "t": "p",
+   "x": "The vendor also names a limit: the screenshot timings and vision tests were not repeated on later releases, and OSWorld not on v2.5. The figures therefore belong to v2 and v1.1. Anyone quoting the 3.2 times faster claim against v2 is quoting a vendor statement without an outside measurement. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "What fits in a request"
+  },
+  {
+   "t": "p",
+   "x": "Up to eight images go into a request, alongside the questions and their options. The 262,144 token context covers everything together, images included. A full resolution screenshot consumes more of it than one that was scaled down first. For agents running many steps, that is the lever on cost and throughput. [1][3]"
+  },
+  {
+   "t": "p",
+   "x": "One thing stays open: no source says how well the probabilities are calibrated on your own screens. Anyone setting a threshold in production should test it on a few hundred of their own decisions, or the threshold decides about errors nobody measured. [1]"
+  },
+  {
+   "t": "p",
+   "x": "In operation that means scaling screenshots down before sending, bundling unnecessary questions and setting the threshold per task. An agent using one threshold everywhere decides too confidently in one place and too timidly in another. [1]"
+  },
+  {
+   "t": "p",
+   "x": "A second lever is the number of questions per step. Asking three things at once gets three answers for the price of one pass, but a wrong screenshot then spoils all three at once. [1]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Nace.AI: Drex for browser agents, with model id, price and figures",
+   "url": "https://www.nace.ai/drex/browser-use",
+   "publisher": "Nace.AI",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Superobserver: report on the Drex Max v2.5 release",
+   "url": "https://superobserver.ai/story/nace-ai-drex-max-v2-5-decision-model-gemma-4/",
+   "publisher": "Superobserver",
+   "accessed": "2026-12-24"
+  },
+  {
+   "title": "Nace console: model reference with ids, aliases and limits",
+   "url": "https://console.nace.ai/docs/drex/reference/models",
+   "publisher": "Nace.AI",
+   "accessed": "2026-12-24"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does the model replace the planner?",
+   "a": "No. The agent keeps its planner and tools, the model takes the small decisions in between. [1]"
+  },
+  {
+   "q": "How many images per request?",
+   "a": "Up to eight, and they count against the same context budget as the questions. [1][3]"
+  }
+ ],
+ "meta": "A browser agent makes dozens of decisions per task. The model takes the small ones: above the threshold it clicks, below it a person decides."
+}

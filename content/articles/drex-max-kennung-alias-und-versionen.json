@@ -1,0 +1,160 @@
+{
+  "slug": "drex-max-kennung-alias-und-versionen",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Drex Max: Kennung, Alias und der Unterschied",
+  "dek": "Die Kennung pinnt eine Fassung, der Alias zeigt auf die aktuelle. Dazwischen liegen Preis, Verhalten und eine Dokumentation, die noch nicht gleich ist.",
+  "published": "2026-12-24T23:33:42+01:00",
+  "modified": "2026-12-24T23:33:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Nace.AI",
+    "Drex Max",
+    "API"
+  ],
+  "key_takeaways": [
+    "Eine Kennung mit Versionsnummer bleibt fest, solange die Fassung aktiv ist. [1]",
+    "Der Alias drex-latest kann an einem angekündigten Tag auf eine neue Fassung zeigen, samt neuem Preis. [1]",
+    "Die Antwort nennt im Feld für das Modell die Fassung, die geantwortet hat, und danach richtet sich die Rechnung. [1]",
+    "Ausgemusterte Kennungen werden auf drex-max-v2 weitergeleitet. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Brett mit gleichförmigen Messingschlüsseln an Haken, ein Haken leer, auf burgunderrotem Grund",
+    "caption": "Viele Schlüssel, ein aktuelles Schloss. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Arten, ein Modell zu benennen"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation unterscheidet zwei Wege. Eine Kennung mit Versionsnummer wie drex-max-v2 bleibt fest, solange die Fassung aktiv ist. Der Alias drex-latest zeigt auf die aktuelle Fassung und kann an einem vorher angekündigten Tag umziehen, wobei sich Preis und Verhalten ändern können. Wer plant, sollte die Kennung senden und den Wechsel selbst entscheiden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Antwort verrät"
+    },
+    {
+      "t": "p",
+      "x": "Die Antwort enthält im Feld für das Modell die Fassung, die tatsächlich geantwortet hat. Abgerechnet wird zum Preis dieser Fassung. Wer den Alias sendet, sieht also erst in der Antwort, welche Version gerechnet hat. Für Abrechnungen und Fehlersuche ist das der wichtigere Wert, nicht die gesendete Zeichenfolge. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ausgemusterte Kennungen"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation führt acht ausgemusterte Kennungen, darunter drex-v1.0, drex-v1.5, drex-max und drex-max-v1.1. Anfragen darauf werden von drex-max-v2 beantwortet, zu dessen Preis, und die Antwort meldet die neuere Fassung. Auch der alte Name nacedm-latest wird wie der Alias behandelt. Wer eine solche Kennung weiter sendet, bekommt keine Fehlermeldung, sondern ein anderes Modell. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Kennung",
+        "Ausgemustert am",
+        "Bedient von"
+      ],
+      "rows": [
+        [
+          "drex-v1.1",
+          "28.09.2026",
+          "drex-max-v2"
+        ],
+        [
+          "drex-v1.0",
+          "21.10.2026",
+          "drex-max-v2"
+        ],
+        [
+          "drex-v1.5",
+          "08.11.2026",
+          "drex-max-v2"
+        ],
+        [
+          "drex-max",
+          "08.11.2026",
+          "drex-max-v2"
+        ],
+        [
+          "drex-max-v1.1",
+          "25.11.2026",
+          "drex-max-v2"
+        ],
+        [
+          "drex-max-finance",
+          "05.12.2026",
+          "drex-max-v2"
+        ]
+      ],
+      "caption": "Auswahl aus der Tabelle ausgemusterter Kennungen, geprüft am 24. Dezember 2026. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Stand der Dokumentation"
+    },
+    {
+      "t": "p",
+      "x": "Hier liegt ein Widerspruch, den man kennen sollte. Die Produktseite nennt für das neue Modell die Kennung drex-max-v2.5 und schreibt, der Alias drex-latest zeige ebenfalls darauf. Die Modelldokumentation führt in ihrer Tabelle dagegen nur Drex Max v2, veröffentlicht am 11. Dezember, mit dem Alias drex-latest. Wer vor dem Aufbau einer Anbindung die Dokumentation liest, findet dort die neue Fassung noch nicht. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Praktisch heißt das: vor dem ersten Aufruf die Modellliste mit dem eigenen Schlüssel abfragen und prüfen, welche Kennung und welcher Alias dort stehen. Die Dokumentation nennt dafür einen Endpunkt, der die für den Schlüssel verfügbaren Modelle zurückgibt, samt Feld, das den Alias seiner Fassung zuordnet. Verlassen sollte man sich auf diese Antwort und nicht auf eine Produktseite. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Beispiel für den Unterschied: Wer den Alias sendet und den Preis in einer Kalkulation hinterlegt hat, kann nach einem Umzug einen anderen Preis zahlen, ohne eine Zeile im Code zu ändern. Weil die Antwort die Fassung nennt, lohnt es sich, dieses Feld zu protokollieren und in der Abrechnung auszuwerten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Wer beide Wege mischt, verliert die Kontrolle: Ein Teil der Abläufe pinnt die Fassung, ein anderer folgt dem Alias, und nach einem Umzug rechnen beide unterschiedlich ab. Eine Zeile in der Konfiguration, die den Modellnamen zentral setzt, verhindert das. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nace-Konsole: Modelldokumentation mit Kennungen, Aliasen und Limits",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "publisher": "Nace.AI",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Nace.AI: Drex für Browser-Agenten, mit Kennung, Preis und Messwerten",
+      "url": "https://www.nace.ai/drex/browser-use",
+      "publisher": "Nace.AI",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Soll ich den Alias oder die Kennung senden?",
+      "a": "Für feste Abläufe die Kennung mit Versionsnummer. Der Alias kann umziehen, samt Preis. [1]"
+    },
+    {
+      "q": "Was passiert mit einer alten Kennung?",
+      "a": "Sie wird von drex-max-v2 bedient, zum Preis dieser Fassung, und die Antwort meldet das neuere Modell. [1]"
+    }
+  ],
+  "related": [
+    "nace-drex-max-v2-5-entscheidungsmodell",
+    "drex-max-v2-5-preis-je-entscheidung",
+    "drex-max-v2-5-fremdmessung-und-anbieterzahlen",
+    "drex-max-im-browser-agenten"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Die Kennung pinnt eine Fassung, der Alias zeigt auf die aktuelle. Dazwischen liegen Preis, Verhalten und eine Dokumentation, die noch nicht gleich ist.",
+  "short_answer": "Bei Drex Max gilt: Eine Kennung mit Versionsnummer bleibt fest, der Alias drex-latest kann an einem angekündigten Tag auf eine neue Fassung zeigen, samt Preis. Die Antwort nennt die Fassung, die geantwortet hat, und danach richtet sich die Rechnung. Ausgemusterte Kennungen werden auf drex-max-v2 weitergeleitet.",
+  "internal_link_proposals": [
+    "nace-drex-max-v2-5-entscheidungsmodell",
+    "drex-max-v2-5-preis-je-entscheidung",
+    "drex-max-v2-5-fremdmessung-und-anbieterzahlen",
+    "drex-max-im-browser-agenten",
+    "nace-drex-max-v2-5-entscheidungsmodell",
+    "fortytwo-laser-blue-api-grenzen"
+  ],
+  "backlink_proposals": [
+    "drex-max-v2-5-fremdmessung-und-anbieterzahlen",
+    "drex-max-im-browser-agenten"
+  ]
+}

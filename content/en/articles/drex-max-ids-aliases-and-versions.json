@@ -1,0 +1,106 @@
+{
+  "slug": "drex-max-ids-aliases-and-versions",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Drex Max: model id, alias and why it matters",
+  "dek": "The id pins a version, the alias points at the current one. Between them sit price, behaviour and a documentation state that is not yet uniform.",
+  "published": "2026-12-24T23:33:42+01:00",
+  "modified": "2026-12-24T23:33:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Nace.AI",
+    "Drex Max",
+    "API"
+  ],
+  "key_takeaways": [
+    "An id with a version number stays pinned while that version is active. [1]",
+    "The drex-latest alias can move to a newer version on an announced date, with a new price. [1]",
+    "The response names the version that answered in its model field, and billing follows that. [1]",
+    "Retired ids are forwarded to drex-max-v2. [1]"
+  ],
+  "hero": {
+    "alt": "A board of identical brass keys on hooks with one hook empty, on burgundy paper",
+    "caption": "Many keys, one current lock.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Two ways to name a model"
+    },
+    {
+      "t": "p",
+      "x": "The documentation separates two routes. An id with a version number such as drex-max-v2 stays pinned while that version is active. The drex-latest alias points at the current version and can move on a date announced in advance, when price and behaviour may change. Anyone planning a deployment should send the pinned id and decide the move themselves. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the response reveals"
+    },
+    {
+      "t": "p",
+      "x": "The response names the version that actually answered in its model field, and billing follows that version’s price. Send the alias and you learn which version ran only from the response. For billing and debugging that field matters more than the string you sent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Retired ids"
+    },
+    {
+      "t": "p",
+      "x": "The documentation lists eight retired ids, among them drex-v1.0, drex-v1.5, drex-max and drex-max-v1.1. Requests to them are answered by drex-max-v2 at its price, and the response reports the newer version. The legacy name nacedm-latest is treated like the alias. Anyone still sending such an id gets no error, just a different model. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Pinned id: stays as long as the version is active. drex-latest: can move on an announced date with a new price. Retired ids: forwarded to drex-max-v2. The response model field names what answered. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The state of the documentation"
+    },
+    {
+      "t": "p",
+      "x": "Here sits a contradiction worth knowing. The product page gives the new model the id drex-max-v2.5 and says the drex-latest alias points to it as well. The model reference, by contrast, lists only Drex Max v2, released 11 December, with the drex-latest alias. Anyone reading the documentation before building an integration does not yet find the new version there. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "In practice that means querying the model list with your own key before the first call and checking which id and alias it returns, including the field that maps an alias to its version. Trust that answer rather than a product page. [1]"
+    },
+    {
+      "t": "p",
+      "x": "An example of the difference: send the alias and hard code the price, and after a move you pay a different price without changing a line. Because the response names the version, that field is worth logging and evaluating in billing. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Mixing both routes costs control: one part of the pipeline pins the version while another follows the alias, and after a move they bill differently. One configuration line that sets the model name centrally prevents that. [1]"
+    },
+    {
+      "t": "p",
+      "x": "A last practical note: the SDK sends the alias by default. Anyone wanting a pinned version has to set it explicitly, or the library decides which version runs. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Nace console: model reference with ids, aliases and limits",
+      "url": "https://console.nace.ai/docs/drex/reference/models",
+      "publisher": "Nace.AI",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Nace.AI: Drex for browser agents, with model id, price and figures",
+      "url": "https://www.nace.ai/drex/browser-use",
+      "publisher": "Nace.AI",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should I send the alias or the id?",
+      "a": "For stable pipelines the id with the version number. The alias can move, price included. [1]"
+    },
+    {
+      "q": "What happens with an old id?",
+      "a": "It is served by drex-max-v2 at that version’s price, and the response reports the newer model. [1]"
+    }
+  ]
+}
