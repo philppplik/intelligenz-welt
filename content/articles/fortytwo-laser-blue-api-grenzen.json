@@ -1,0 +1,146 @@
+{
+  "slug": "fortytwo-laser-blue-api-grenzen",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Laser Blue: was die Schnittstelle zulässt und was nicht",
+  "dek": "Der Katalog nennt Kontext, Ausgabe, sieben Stufen für den Denkaufwand und harte Grenzen: kein Video, kein Audio, kein Datei-Upload, kein Stop-Seed.",
+  "published": "2026-12-24T22:48:15+01:00",
+  "modified": "2026-12-24T22:48:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Fortytwo",
+    "Laser Blue",
+    "API",
+    "Grenzen"
+  ],
+  "key_takeaways": [
+    "Der Kontext umfasst 1.048.576 Token, die Ausgabe bis 393.216. [1]",
+    "Sieben Stufen für den Denkaufwand, wobei minimal und low gleich wirken, ebenso xhigh und max. [1]",
+    "Video, Audio und Dateien lehnt die Schnittstelle ab, selbst wenn die Modellkarte sie nennt. [1]",
+    "Rate Limits reichen von 30 bis 600 Anfragen je Minute über sechs Stufen. [2]"
+  ],
+  "hero": {
+    "alt": "Ein Messschieber mit Stahlanschlag auf einer Schiene vor kobaltblauem Grund",
+    "caption": "Ein Anschlag, an dem die Fahrt endet. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die Obergrenzen"
+    },
+    {
+      "t": "p",
+      "x": "Der Katalog nennt für Laser Blue 1.048.576 Token Kontext und 393.216 Token maximale Ausgabe, Denkschritte eingerechnet. Das ist deutlich mehr als bei den meisten Modellen im selben Preissegment. Wer lange Dokumente verarbeitet, sollte trotzdem zwei Dinge prüfen: ob die Ausgabe für die Aufgabe reicht und ob der Anbieter die Grenze in der Praxis durchsetzt. Ein Kontextfenster ist eine Zusage über die Annahme, nicht über die Qualität. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Sieben Stufen, drei davon doppelt"
+    },
+    {
+      "t": "p",
+      "x": "Der Denkaufwand lässt sich in sieben Stufen einstellen: none, minimal, low, medium als Voreinstellung, high, xhigh und max. Der Katalog schreibt dazu, dass minimal und low dasselbe Ergebnis liefern, ebenso xhigh und max. Praktisch sind es damit fünf Stufen. Empfohlen wird xhigh, also die vorletzte. Wer Kosten steuert, sollte die Stufen auf eigenen Aufgaben vergleichen, weil der Verbrauch mit dem Denkaufwand steigt und die Ausgabe mitbezahlt wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was nicht geht"
+    },
+    {
+      "t": "p",
+      "x": "Die Schnittstelle nimmt Text und Bilder, bis 256 Bilder je Anfrage, per HTTPS-Adresse oder als Base64-Daten. Video, Audio und Dateien lehnt sie ab, auch wenn die Modellkarte des Basismodells sie führt; solche Anfragen scheitern mit dem Fehlercode für nicht unterstützte Inhaltstypen. Auch bei den Abtastparametern gibt es Grenzen: stop und seed werden nicht unterstützt, frequency_penalty nur mit dem Wert null und logprobs nur mit false. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Grenze",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Kontext",
+          "1.048.576 Token"
+        ],
+        [
+          "Maximale Ausgabe",
+          "393.216 Token"
+        ],
+        [
+          "Bilder je Anfrage",
+          "bis 256"
+        ],
+        [
+          "Denkaufwand",
+          "sieben Stufen, fünf wirksam"
+        ],
+        [
+          "Nicht unterstützt",
+          "stop, seed, Video, Audio, Dateien"
+        ],
+        [
+          "Rate Limit",
+          "30 bis 600 Anfragen je Minute"
+        ]
+      ],
+      "caption": "Angaben aus Katalog und Launchseite, geprüft am 24. Dezember 2026. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Durchsatz und Werkzeuge"
+    },
+    {
+      "t": "p",
+      "x": "Die Rate Limits staffeln sich über sechs Stufen von 30 Anfragen je Minute in Stufe eins bis 600 in Stufe sechs, dazu ein Stundenlimit je Stufe. Werkzeugaufrufe laufen parallel, strukturierte Ausgabe folgt einem JSON-Schema mit strikter Prüfung, Streaming liefert die Nutzung im letzten Paket. Für Agenten ist das die Grundlage: Ohne parallele Werkzeugaufrufe und Schema wären mehrstufige Aufgaben kaum sauber zu bauen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis heißt das, die Eingabe vor dem Aufruf zu prüfen. Ein Agent, der PDFs weiterreicht, muss sie vorher in Text oder Bilder umwandeln, sonst scheitert der Aufruf. Wer aus einem Basismodell Fähigkeiten erwartet, die der Katalog für Laser Blue nicht nennt, sollte das an einer Testanfrage klären, bevor er eine Pipeline darauf baut. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt, den der Katalog offenlässt: Wie sich die sieben Stufen auf Latenz und Tokenverbrauch auswirken, steht dort nicht. Wer einen Agenten mit Zeitbudget baut, muss das selbst messen. Der Anbieter nennt keine Latenzwerte, und die Anbieterbenchmarks messen Qualität je Aufgabe, nicht Antwortzeit. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fortytwo: Modellkatalog mit Kennzahlen und Lizenz",
+      "url": "https://docs.fortytwo.network/docs/models",
+      "publisher": "Fortytwo",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Fortytwo: Launchseite Laser Blue mit Anbieterbenchmarks",
+      "url": "https://laser.fortytwo.network",
+      "publisher": "Fortytwo",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich ein Video als Eingabe senden?",
+      "a": "Nein. Die Schnittstelle nimmt Text und Bilder, Video und Audio lehnen beide Modelle ab. [1]"
+    },
+    {
+      "q": "Was bedeutet die Empfehlung xhigh?",
+      "a": "Der Katalog empfiehlt die vorletzte Stufe des Denkaufwands. Sie ist nicht die höchste, weil max dasselbe liefert wie xhigh. [1]"
+    }
+  ],
+  "related": [
+    "fortytwo-laser-blue-guthaben-und-abrechnung",
+    "fortytwo-modellkatalog-lizenzen"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Der Katalog nennt Kontext, Ausgabe, sieben Stufen für den Denkaufwand und harte Grenzen: kein Video, kein Audio, kein Datei-Upload, kein Stop-Seed.",
+  "short_answer": "Laser Blue nimmt Text und Bilder, mit 1.048.576 Token Kontext und bis 393.216 Token Ausgabe. Der Denkaufwand hat sieben Stufen, von denen mehrere gleich wirken. Video, Audio und Dateien lehnt die Schnittstelle ab, stop und seed werden nicht unterstützt, und die Rate Limits reichen über sechs Stufen von 30 bis 600 Anfragen je Minute.",
+  "internal_link_proposals": [
+    "fortytwo-laser-blue-guthaben-und-abrechnung",
+    "fortytwo-modellkatalog-lizenzen",
+    "fortytwo-laser-blue-selbstpruefung",
+    "agent-venus-benchmarks-einordnung"
+  ],
+  "backlink_proposals": [
+    "fortytwo-laser-blue-guthaben-und-abrechnung",
+    "fortytwo-modellkatalog-lizenzen"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "fortytwo-laser-blue-api-limits",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Laser Blue: what the API accepts and what it refuses",
+  "dek": "The catalogue names context, output and seven effort levels, and it sets hard limits: no video, no audio, no file upload, and no stop or seed parameter.",
+  "published": "2026-12-24T22:48:15+01:00",
+  "modified": "2026-12-24T22:48:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Fortytwo",
+    "Laser Blue",
+    "API",
+    "Grenzen"
+  ],
+  "key_takeaways": [
+    "The context holds 1,048,576 tokens, output up to 393,216. [1]",
+    "Seven effort levels, where minimal and low behave the same, as do xhigh and max. [1]",
+    "Video, audio and files are refused even where the base model card lists them. [1]",
+    "Rate limits run from 30 to 600 requests per minute across six tiers. [2]"
+  ],
+  "hero": {
+    "alt": "A brass machinist gauge with a steel stop block on a rail, on cobalt blue paper",
+    "caption": "A stop block that ends the travel.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "The ceilings"
+    },
+    {
+      "t": "p",
+      "x": "The catalogue gives Laser Blue 1,048,576 tokens of context and 393,216 tokens of maximum output, reasoning included. That is far more than most models in the same price band. Anyone processing long documents should still check two things: whether the output ceiling fits the task, and whether the limit holds in practice. A context window is a promise about what is accepted, not about quality. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Seven levels, three of them duplicates"
+    },
+    {
+      "t": "p",
+      "x": "Reasoning effort comes in seven steps: none, minimal, low, medium as the default, high, xhigh and max. The catalogue notes that minimal and low give the same reasoning, as do xhigh and max. In practice that is five levels. The recommendation is xhigh, the second highest. Anyone watching cost should compare levels on their own tasks, because consumption rises with effort and output is billed. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What does not work"
+    },
+    {
+      "t": "p",
+      "x": "The API takes text and images, up to 256 images per request, by HTTPS URL or as a base64 data URL. It refuses video, audio and files even where the base model card lists them; such requests fail with the unsupported content type error. Sampling has limits too: stop and seed are not supported, frequency_penalty only at zero and logprobs only at false. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Context 1,048,576 tokens, output up to 393,216. Up to 256 images. Seven effort levels, five distinct. No stop, no seed, no video, no audio, no files. Rate limits 30 to 600 requests per minute. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Throughput and tools"
+    },
+    {
+      "t": "p",
+      "x": "Rate limits run across six tiers from 30 requests per minute in tier one to 600 in tier six, with an hourly cap per tier. Tool calls run in parallel, structured output follows a JSON schema with strict validation, and streaming reports usage in the last chunk. For agents that is the foundation: without parallel tool calls and schemas, multi step tasks are hard to build cleanly. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "In practice that means checking the input before the call. An agent that passes PDFs along has to turn them into text or images first, or the request fails. Anyone expecting abilities from the base model that the catalogue does not list for Laser Blue should settle it with a test request before building a pipeline on it. [1]"
+    },
+    {
+      "t": "p",
+      "x": "One thing the catalogue leaves open: how the seven levels affect latency and token consumption. Anyone building an agent with a time budget has to measure it. The vendor publishes no latency figures, and its benchmarks measure quality per task, not response time. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fortytwo: model catalogue with limits and licence",
+      "url": "https://docs.fortytwo.network/docs/models",
+      "publisher": "Fortytwo",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Fortytwo: Laser Blue launch page with vendor benchmarks",
+      "url": "https://laser.fortytwo.network",
+      "publisher": "Fortytwo",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I send a video as input?",
+      "a": "No. The API takes text and images; both models refuse video and audio. [1]"
+    },
+    {
+      "q": "What does the xhigh recommendation mean?",
+      "a": "The catalogue recommends the second highest effort level. It is not the top one, because max behaves like xhigh. [1]"
+    }
+  ]
+}
