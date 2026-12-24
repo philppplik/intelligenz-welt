@@ -1,0 +1,179 @@
+{
+  "slug": "cowtracker2-start",
+  "lang": "de",
+  "type": "news",
+  "title": "CoWTracker2: Meta verfolgt Punkte und erkennt Eigenbewegung",
+  "dek": "Meta FAIR veröffentlicht einen Punkttracker, der wenige Punkte im Video verfolgt und sagt, ob sie sich in der Welt bewegt haben. Die Gewichte sind offen.",
+  "published": "2026-12-24T05:27:15+01:00",
+  "modified": "2026-12-24T05:27:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "FAIR",
+    "CoWTracker2",
+    "Computer Vision"
+  ],
+  "key_takeaways": [
+    "CoWTracker2 verfolgt beliebige Punkte durch ein Video und schätzt zusätzlich deren Bewegung in der Welt. [1][2]",
+    "Die Gewichte sind 3,9 Gigabyte gross und ohne Zugangsantrag abrufbar. [3][4]",
+    "Im Mittel erreicht das Modell 73,3 AJ auf vier Testdatensätzen, der Vorgänger 71,3. [2]",
+    "Die FAIR Noncommercial Research License verbietet kommerzielle Nutzung auch der Ergebnisse. [5]"
+  ],
+  "hero": {
+    "alt": "Eine fotografische Kugel sitzt am Kreuzungspunkt zweier Drahtgitter auf kobaltblauem Grund",
+    "caption": "Ein Punkt, viele Bilder. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was das Modell tut"
+    },
+    {
+      "t": "p",
+      "x": "CoWTracker2 verfolgt beliebige Abfragepunkte durch ein Video, vorwärts und rückwärts von jedem Bild aus, an ihrer subpixelgenauen Position. Für jeden Punkt und jedes Bild sagt es Position, Sichtbarkeit, Konfidenz und einen Bewegungszustand: ob sich der Punkt seit dem Abfragebild in der dreidimensionalen Welt bewegt hat. Das Papier ist am 22. Dezember auf arXiv erschienen, die Gewichte liegen seit dem 23. Dezember auf Hugging Face. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Zeitpunkt und Umfang"
+    },
+    {
+      "t": "p",
+      "x": "Das GitHub-Repository wurde am 22. Dezember um 17:40 UTC angelegt. Der Upload der Gewichte ist für den 23. Dezember um 04:38 UTC dokumentiert; spätere Änderungen betreffen nur die Zitation. Das Modell-Repository enthält eine Datei mit 3,9 Gigabyte in Float32 und ist ohne Zugangsantrag abrufbar. Einen gehosteten Dienst gibt es nicht, die Modellseite führt keinen Anbieter. [3][6][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Ergebnisse auf den Standardtests"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Datensatz",
+        "AJ",
+        "Delta",
+        "Sichtbarkeit"
+      ],
+      "rows": [
+        [
+          "DAVIS",
+          "70,0",
+          "81,7",
+          "93,5"
+        ],
+        [
+          "RGB-Stacking",
+          "87,7",
+          "94,5",
+          "96,1"
+        ],
+        [
+          "RoboTAP",
+          "74,1",
+          "84,4",
+          "94,8"
+        ],
+        [
+          "Kinetics",
+          "61,5",
+          "74,4",
+          "92,6"
+        ],
+        [
+          "Mittel",
+          "73,3",
+          "83,8",
+          "94,3"
+        ]
+      ],
+      "caption": "Zweidimensionales Tracking, Anbieterwerte aus dem Papier. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Im Mittel über die vier Datensätze erreicht CoWTracker2 73,3 AJ, 83,8 und 94,3. Der Vorgänger CoWTracker kommt auf 71,3, 81,8 und 93,3, der stärkste bisherige Vergleichswert auf 68,9. Trainiert wurde nur auf synthetischen Daten aus Kubric, also ohne echte Videodaten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte stehen unter der FAIR Noncommercial Research License. Sie erlaubt nichtkommerzielle Forschungsnutzung und verbietet kommerzielle Verwendung nicht nur des Modells, sondern auch seiner Ausgaben und Ergebnisse. Der Betrieb braucht Python 3.10 oder neuer, PyTorch ab 2.3 und eine CUDA-GPU; für ein Video mit 100 Bildern nennt das Repository rund 20 Gigabyte Grafikspeicher. [2][5][6]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Preis, eine gehostete Schnittstelle und eine quantisierte Fassung sind nicht dokumentiert. Eine unabhängige Nachprüfung der Werte fehlt ebenfalls. Wer das Modell für eigene Videos einsetzt, muss die Genauigkeit auf dem eigenen Material messen, weil alle Tabellen aus dem Papier stammen. [1][2][6]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Einordnung hilft ein Blick auf Aufwand und Nutzen. Das Modell braucht eine Datei mit 3,9 Gigabyte und eine GPU mit rund 20 Gigabyte Speicher, um ein kurzes Video zu verfolgen. Wer nur wenige Punkte braucht, fährt damit günstiger als mit einem dichten Verfahren, das das ganze Bild verarbeitet. Der Unterschied ist im Papier mit 19 gegen 47 Gigabyte beziffert. Für den Einstieg reicht das Demo-Skript mit dem mitgelieferten Beispielvideo. Ein Vergleich mit dem eigenen Material bleibt trotzdem nötig, weil die Beispielvideos des Projekts nichts über Ihre Aufnahmen sagen. Das gilt für jede Anwendung. [1][6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "publisher": "arXiv",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte facebook/cowtracker2",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten facebook/cowtracker2",
+      "url": "https://huggingface.co/api/models/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Änderungsverlauf der Gewichte",
+      "url": "https://huggingface.co/api/models/facebook/cowtracker2/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "FAIR Noncommercial Research License für CoWTracker2",
+      "url": "https://huggingface.co/facebook/cowtracker2/blob/main/LICENSE",
+      "publisher": "Meta, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "facebookresearch/cowtracker2: Code, Beispiele und Betriebshinweise",
+      "url": "https://github.com/facebookresearch/cowtracker2",
+      "publisher": "GitHub (facebookresearch)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Darf ich CoWTracker2 kommerziell nutzen?",
+      "a": "Nein. Die Lizenz beschränkt die Nutzung auf nichtkommerzielle Forschung und schliesst Ausgaben und Ergebnisse ein. [5]"
+    },
+    {
+      "q": "Gibt es eine API?",
+      "a": "Nein. Ein gehosteter Dienst ist nicht dokumentiert, die Modellseite führt keinen Anbieter. [2][3]"
+    }
+  ],
+  "related": [],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Meta FAIR veröffentlicht einen Punkttracker, der wenige Punkte im Video verfolgt und sagt, ob sie sich in der Welt bewegt haben. Die Gewichte sind offen.",
+  "short_answer": "Meta FAIR hat CoWTracker2 veröffentlicht, einen Punkttracker für Videos. Er verfolgt beliebige Abfragepunkte subpixelgenau und schätzt zusätzlich, ob ein Punkt in der Welt bewegt wurde. Die Gewichte sind 3,9 Gigabyte gross und offen abrufbar. Die Lizenz erlaubt nur nichtkommerzielle Forschung.",
+  "internal_link_proposals": [
+    "cowtracker2-bewegung-und-kamera",
+    "cowtracker2-sparse-warping",
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ],
+  "backlink_proposals": [
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ]
+}

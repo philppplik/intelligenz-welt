@@ -1,0 +1,105 @@
+{
+  "slug": "cowtracker2-benchmarks-in-context",
+  "lang": "en",
+  "type": "explainer",
+  "title": "CoWTracker2: what the tables show and where they stay silent",
+  "dek": "The leads are real but small and come from one source. We read the numbers with their metrics, their training data and their gaps.",
+  "published": "2026-12-24T05:27:15+01:00",
+  "modified": "2026-12-24T05:27:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "FAIR",
+    "CoWTracker2",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "The model leads the strongest previous tracker by 2.0 AJ on average, 4.5 on DAVIS. [1]",
+    "Training used synthetic data only, while some test sets are real footage. [1][2]",
+    "Lifted to 3D it reaches the best score on TAPVid-3D. [1]",
+    "Every figure comes from the authors, with no independent repetition. [1][2]"
+  ],
+  "hero": {
+    "alt": "A large analogue ruler with tick marks beside one bright dot on dark green paper",
+    "caption": "Accuracy in pixels.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "The three numbers and what they measure"
+    },
+    {
+      "t": "p",
+      "x": "The tables report AJ, delta and occlusion accuracy. AJ averages over thresholds and penalises points marked visible that have left the frame. Delta measures the share of points placed correctly within several pixel radii. Occlusion accuracy says how well hidden points are detected. A high AJ alone therefore does not mean individual points sit exactly. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The lead in numbers"
+    },
+    {
+      "t": "p",
+      "x": "Against the strongest previous tracker the paper reports 2.0 AJ on average and 4.5 on DAVIS. Against its own predecessor it is also 2.0 AJ on the mean, with individual leads of 2.3 on RGB-Stacking, 0.9 on RoboTAP and 0.6 on Kinetics. Most of the distance therefore comes from a dataset built from graspable objects with clear edges. [1][2]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Mean AJ: CoTracker3 64.5, AllTracker 68.9, CoWTracker 71.3, CoWTracker2 73.3. DAVIS lead over the strongest previous tracker: 4.5 AJ. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "From two dimensions to three"
+    },
+    {
+      "t": "p",
+      "x": "The model is not retrained for 3D tracking. Its tracks are lifted with a reconstruction network that estimates depth. With the same network the scores sit above the comparison methods, by 3.0, 2.8 and 3.4 points over the strongest of them according to the authors. The gain therefore comes from the tracks and not from a better reconstruction network. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the table stays silent"
+    },
+    {
+      "t": "p",
+      "x": "Every figure is a run by the authors. Independent repetition is missing, and the test sets are partly synthetic and partly real. Training uses Kubric only, meaning rendered scenes. Anyone planning to apply the model to surveillance video, medical images or sports footage cannot tell from the paper how it performs there. That gap can only be closed with your own test. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A second point concerns comparability. The authors report that the gain does not come from a stronger backbone and support that with control runs. In practice that means the lead is plausibly explained, but it remains a laboratory result on laboratory videos. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For your own measurements a rule of thumb helps: a difference of one AJ point sits within what another dataset or another resolution can cause. When comparing two trackers, use the same resolution, the same number of queries and the same frame rate. The repository names 384 by 640 pixels as the compute size, which sets a limit for fine structures. Fix the resolution before the test and do not change it midway. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "publisher": "arXiv",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: facebook/cowtracker2 model card",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "facebookresearch/cowtracker2: code, examples and runtime notes",
+      "url": "https://github.com/facebookresearch/cowtracker2",
+      "publisher": "GitHub (facebookresearch)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the numbers independently verified?",
+      "a": "No. Every figure comes from the authors own paper. [1]"
+    },
+    {
+      "q": "What was it trained on?",
+      "a": "Synthetic Kubric scenes only. [1][2]"
+    }
+  ]
+}

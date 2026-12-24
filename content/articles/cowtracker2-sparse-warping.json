@@ -1,0 +1,150 @@
+{
+  "slug": "cowtracker2-sparse-warping",
+  "lang": "de",
+  "type": "explainer",
+  "title": "CoWTracker2: Warping statt Korrelation für wenige Punkte",
+  "dek": "Das Modell überträgt ein Verfahren aus der dichten Spurverfolgung auf einzelne Punkte. Stützpunkte ringsum ersetzen den Kontext, der dabei verloren geht.",
+  "published": "2026-12-24T05:27:15+01:00",
+  "modified": "2026-12-24T05:27:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "FAIR",
+    "CoWTracker2",
+    "Computer Vision"
+  ],
+  "key_takeaways": [
+    "Warping liest Merkmale an der geschätzten Position, statt Fenster zu vergleichen. [1]",
+    "Stützpunkte um die Abfrage stellen den lokalen Kontext wieder her. [1][2]",
+    "Für wenige Punkte braucht das Modell 19 statt 47 Gigabyte auf DAVIS. [1]",
+    "Der Medianfehler liegt bei 0,16 Pixel, gegen 0,24 und 0,46 bei zwei Alternativen. [1]"
+  ],
+  "hero": {
+    "alt": "Ein biegsames Drahtnetz liegt über einer glatten grossen Kugel auf türkisfarbenem Grund",
+    "caption": "Merkmale werden an die geschätzte Stelle gezogen. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Schulen beim Tracking"
+    },
+    {
+      "t": "p",
+      "x": "Klassische Punkttracker vergleichen für jeden Punkt ein kleines Fenster mit Kandidaten im nächsten Bild. Das ist genau, kostet aber Rechenzeit und Speicher, weil viele Vergleiche anfallen. Die dichte Spurverfolgung nutzt stattdessen Warping: Sie liest die Merkmale des Zielbildes an der aktuell geschätzten Position und verschiebt die Schätzung schrittweise. Das ist einfacher, verliert aber den Zusammenhang zwischen benachbarten Punkten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Trick mit den Stützpunkten"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell verfolgt jeden Abfragepunkt zusammen mit einem Raster von Stützpunkten in seiner Umgebung. Ein Transformer über Punkte und Zeit liest diese Nachbarschaft und korrigiert die Position. Damit bekommt ein einzelner Abfragepunkt wieder Kontext, ohne dass das ganze Bild verarbeitet werden muss. Die Merkmale stammen aus einem vortrainierten Rückgrat und werden einmal pro Video berechnet. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das kostet und was es bringt"
+    },
+    {
+      "t": "p",
+      "x": "Bei wenigen Punkten ist das Verfahren sparsamer als die dichte Variante: Auf DAVIS nennt das Papier 19 statt 47 Gigabyte Speicherbedarf. Gleichzeitig ist es genauer. Der Medianfehler liegt bei 0,16 Pixel, gegen 0,24 mit bilinearer Interpolation und 0,46 mit einem Rasterausleser. 83,5 Prozent der Punkte liegen innerhalb eines halben Pixels, 9,2 Punkte mehr als bei der ersten und 27,9 mehr als bei der zweiten Alternative. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Variante",
+        "Medianfehler",
+        "Anteil innerhalb 0,5 Pixel"
+      ],
+      "rows": [
+        [
+          "CoWTracker2",
+          "0,16 Pixel",
+          "83,5 Prozent"
+        ],
+        [
+          "bilineare Interpolation",
+          "0,24 Pixel",
+          "74,3 Prozent"
+        ],
+        [
+          "Rasterausleser",
+          "0,46 Pixel",
+          "55,6 Prozent"
+        ]
+      ],
+      "caption": "Subpixelgenauigkeit auf 100 zurückgehaltenen Kubric-Szenen, Anbieterwerte; die Anteile der Alternativen sind aus den Abständen im Papier abgeleitet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Gewinn kommt nicht vom Rückgrat"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren prüfen, ob der Vorsprung von einem stärkeren Merkmalsgeber stammt. Mit dem Rückgrat des Vorgängers bleibt die Genauigkeit gleich, und das Modell läuft auch mit einem deutlich kleineren Bildmodell mit rund 300 Millionen Parametern. Bei gleichem Rückgrat, gleichen Daten und gleichem Zeitplan liegt der neue Kopf um 1,1 und 2,8 Punkte vor dem dichten Kopf und dem Korrelationskopf. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Zahlen stammen aus dem Papier der Autoren. Ein Vergleich auf eigenem Material fehlt, und die Trainingsdaten sind synthetisch. Wer das Verfahren übernimmt, sollte die Angaben zur Auflösung beachten: Das Modell rechnet auf 384 mal 640 Pixel, und feine Strukturen darunter gehen verloren. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Nachnutzung ist der Speicherbedarf der praktische Hebel. Wer viele Punkte über ein langes Video verfolgt, sollte die Zahl der Abfragen begrenzen und die Merkmale einmal berechnen, statt für jede Anfrage neu. Das Modell ist darauf ausgelegt: Die Merkmale entstehen einmal pro Video, die Abfragen laufen danach darüber. Ein Vergleich mit dem Vorgänger auf dem eigenen Material bleibt trotzdem nötig. Das gilt auch für die Zahl der Abfragen pro Bild. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "publisher": "arXiv",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte facebook/cowtracker2",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "facebookresearch/cowtracker2: Code, Beispiele und Betriebshinweise",
+      "url": "https://github.com/facebookresearch/cowtracker2",
+      "publisher": "GitHub (facebookresearch)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist an Warping anders als an Korrelation?",
+      "a": "Warping liest Merkmale an der geschätzten Position, Korrelation vergleicht Merkmalsfenster. [1]"
+    },
+    {
+      "q": "Warum werden Stützpunkte gebraucht?",
+      "a": "Sie stellen den lokalen Kontext wieder her, den ein einzelner Abfragepunkt allein nicht hat. [1]"
+    }
+  ],
+  "related": [
+    "cowtracker2-start",
+    "cowtracker2-bewegung-und-kamera",
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Das Modell überträgt ein Verfahren aus der dichten Spurverfolgung auf einzelne Punkte. Stützpunkte ringsum ersetzen den Kontext, der dabei verloren geht.",
+  "short_answer": "CoWTracker2 überträgt Warping von dichten auf einzelne Punkte. Statt Merkmalsfenster zu vergleichen, liest das Modell die Merkmale an der geschätzten Position und zieht sie iterativ nach. Stützpunkte rings um die Abfrage stellen den lokalen Kontext wieder her. Der Medianfehler liegt bei 0,16 Pixel.",
+  "internal_link_proposals": [
+    "cowtracker2-start",
+    "cowtracker2-bewegung-und-kamera",
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ],
+  "backlink_proposals": [
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "slug": "cowtracker2-bewegung-und-kamera",
+  "lang": "de",
+  "type": "explainer",
+  "title": "CoWTracker2: Bewegung im Bild ist nicht Bewegung in der Welt",
+  "dek": "Ein Punkt kann im Bild wandern, weil die Kamera schwenkt, und trotzdem stillstehen. Genau diese Unterscheidung ist der Kern des neuen Modells.",
+  "published": "2026-12-24T05:27:15+01:00",
+  "modified": "2026-12-24T05:27:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "FAIR",
+    "CoWTracker2",
+    "Computer Vision"
+  ],
+  "key_takeaways": [
+    "Der Bewegungszustand ist eine eigene Ausgabe und nicht aus der Bildverschiebung ableitbar. [1]",
+    "Bei Kamerafahrt hat ein stiller Punkt eine grosse Verschiebung, ein mitbewegtes Objekt eine kleine. [1]",
+    "Auf Sintel erreicht die Schätzung 87,5 AP und 86,9 Precision bei 80 Prozent Trefferquote. [1]",
+    "Für Kameraschätzung zählt nur, welche Punkte still sind: der Filter hebt die Genauigkeit von 77,6 auf 86,8. [1]"
+  ],
+  "hero": {
+    "alt": "Eine alte Filmkamera neben der Silhouette einer stillstehenden Schachfigur auf dunkelrotbraunem Grund",
+    "caption": "Die Kamera bewegt sich, das Objekt nicht. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Zwei Arten von Bewegung"
+    },
+    {
+      "t": "p",
+      "x": "Wer ein Video ansieht, sieht Verschiebungen im Bild. Ob sich etwas tatsächlich bewegt hat, ist eine andere Frage. Ein Punkt auf einer Hauswand wandert über den Bildschirm, wenn die Kamera schwenkt, bleibt aber im Raum stehen. Ein Punkt auf einem Objekt, das sich mit der Kamera mitbewegt, verschiebt sich im Bild kaum und bewegt sich doch. Das Papier trennt beide Fälle ausdrücklich. Die Modellkarte führt die Ausgaben als tracks, visible und moving. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Ausgabe definiert ist"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell gibt für jeden Punkt und jedes Bild einen Wert zwischen null und eins aus. Er beschreibt, ob sich der Punkt seit dem Abfragebild in einem festen Weltkoordinatensystem bewegt hat. Die Autoren stellen klar, dass dieser Wert keine Funktion der Bildverschiebung ist. Ein stiller Punkt bei Kamerafahrt hat eine grosse Verschiebung und einen Wert von null. Ein Punkt auf einem Objekt, das mit der Kamera zieht, hat eine kleine Verschiebung und einen Wert von eins. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das für Kameraschätzung zählt"
+    },
+    {
+      "t": "p",
+      "x": "Verfahren, die Kamerapositionen aus einem Video schätzen, müssen bewegte Bildinhalte aussortieren, sonst rechnen sie Bewegung in die Kamera ein. Das Modell liefert dafür genau die fehlende Angabe. In einem Versuch mit gleicher Startlösung und gleicher Optimierung erreichen die Spuren allein einen Mittelwert von 77,6 bei der Kameragenauigkeit, gegen 72,3 bei CoTracker3 und 75,9 bei CoWTracker. Behält man nur die Punkte, die das Modell als still markiert, steigt der Wert auf 86,8. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Eingabe für die Optimierung",
+        "Mittlere Genauigkeit bei 3 Grad"
+      ],
+      "rows": [
+        [
+          "Spuren von CoTracker3",
+          "72,3"
+        ],
+        [
+          "Spuren von CoWTracker",
+          "75,9"
+        ],
+        [
+          "Spuren von CoWTracker2",
+          "77,6"
+        ],
+        [
+          "nur als still markierte Punkte",
+          "86,8"
+        ]
+      ],
+      "caption": "Kameraschätzung mit gleicher Startlösung, Anbieterwerte aus dem Papier. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie gut die Schätzung ist"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem Sintel-Datensatz erreicht die Schätzung 87,5 AP und 86,9 Precision bei 80 Prozent Trefferquote. Die Vergleichsverfahren kommen nach Angabe der Autoren auf höchstens 78,3 und 72,4, darunter derselbe Zusatzkopf auf CoTracker3. Auf zurückgehaltenen Kubric-Szenen fällt der Abstand kleiner aus. Die Autoren führen das auf die synthetischen Trainingsdaten zurück. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenze liegt"
+    },
+    {
+      "t": "p",
+      "x": "Die Angabe ist eine Schätzung pro Punkt und Bild, keine Gewissheit. Bei Verdeckungen, dünnen Strukturen und schnellen Bewegungen bleibt sie fehleranfällig, und das Papier nennt für die 3D-Punktverfolgung eigene Fehlerquoten. Wer die Ausgabe für eine Entscheidung nutzt, sollte die Konfidenz mitlesen und nicht nur das Ja oder Nein. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein praktischer Hinweis: Die Ausgabe gilt pro Punkt und Bild, nicht pro Objekt. Wer wissen will, ob sich ein Fahrzeug bewegt, muss mehrere Punkte darauf auswerten und die Werte zusammenfassen. Das Papier gibt dafür keine Regel, weil es die Aufgabe pro Punkt definiert. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "publisher": "arXiv",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte facebook/cowtracker2",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der Bewegungszustand aus der Bildverschiebung berechenbar?",
+      "a": "Nein. Das Papier sagt ausdrücklich, dass er keine Funktion der Verschiebung ist. [1]"
+    },
+    {
+      "q": "Wofür braucht man ihn?",
+      "a": "Für Kameraschätzung in dynamischen Videos, weil bewegte Bildinhalte dort aussortiert werden müssen. [1]"
+    }
+  ],
+  "related": [
+    "cowtracker2-start",
+    "cowtracker2-sparse-warping",
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Ein Punkt kann im Bild wandern, weil die Kamera schwenkt, und trotzdem stillstehen. Genau diese Unterscheidung ist der Kern des neuen Modells.",
+  "short_answer": "CoWTracker2 sagt für jeden verfolgten Punkt, ob er sich seit dem Abfragebild in der Welt bewegt hat. Diese Angabe folgt nicht aus der Verschiebung im Bild, weil eine Kamerafahrt auch stille Punkte wandern lässt. Auf Sintel erreicht die Schätzung 87,5 AP. Für Kameraschätzung zählt nur, welche Punkte stillstehen.",
+  "internal_link_proposals": [
+    "cowtracker2-start",
+    "cowtracker2-sparse-warping",
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ],
+  "backlink_proposals": [
+    "cowtracker2-benchmarks-einordnung",
+    "cowtracker2-lizenz"
+  ]
+}

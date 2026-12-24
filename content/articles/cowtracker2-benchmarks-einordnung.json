@@ -1,0 +1,156 @@
+{
+  "slug": "cowtracker2-benchmarks-einordnung",
+  "lang": "de",
+  "type": "explainer",
+  "title": "CoWTracker2: was die Tabellen zeigen und wo sie schweigen",
+  "dek": "Die Vorsprünge sind real, aber klein und aus einer Quelle. Wir lesen die Zahlen mit ihren Metriken, ihren Trainingsdaten und ihren Lücken.",
+  "published": "2026-12-24T05:27:15+01:00",
+  "modified": "2026-12-24T05:27:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "FAIR",
+    "CoWTracker2",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "Im Mittel liegt das Modell 2,0 AJ vor dem stärksten bisherigen Tracker, auf DAVIS 4,5. [1]",
+    "Trainiert wurde nur auf synthetischen Daten, die Testdaten sind teilweise echt. [1][2]",
+    "Mit 3D-Hebung erreicht es den besten Wert auf TAPVid-3D. [1]",
+    "Alle Werte stammen von den Autoren, eine unabhängige Wiederholung fehlt. [1][2]"
+  ],
+  "hero": {
+    "alt": "Ein grosses analoges Lineal mit Strichmarken neben einem hellen Punkt auf dunkelgrünem Grund",
+    "caption": "Genauigkeit in Pixeln. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Die drei Zahlen und was sie messen"
+    },
+    {
+      "t": "p",
+      "x": "Die Tabellen nennen AJ, Delta und Sichtbarkeitsgenauigkeit. AJ mittelt über Schwellen und bestraft Punkte, die als sichtbar gelten, aber nicht mehr im Bild sind. Delta misst den Anteil korrekt platzierter Punkte innerhalb mehrerer Pixelradien. Die Sichtbarkeitsgenauigkeit sagt, wie gut Verdeckungen erkannt werden. Ein hoher AJ allein bedeutet deshalb nicht, dass einzelne Punkte exakt sitzen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Vorsprung in Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "Gegenüber dem stärksten bisherigen Tracker nennt das Papier 2,0 AJ im Mittel und 4,5 auf DAVIS. Gegenüber dem eigenen Vorgänger sind es ebenfalls 2,0 AJ im Mittel. Im Einzelnen liegt der Vorsprung dort auf RGB-Stacking bei 2,3, auf RoboTAP bei 0,9 und auf Kinetics bei 0,6. Der grösste Teil des Abstands entsteht also auf einem Datensatz, der aus greifbaren Objekten mit klaren Kanten besteht. [1][2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Verfahren",
+        "Mittel AJ",
+        "Mittel Delta",
+        "Mittel Sichtbarkeit"
+      ],
+      "rows": [
+        [
+          "CoTracker3 offline",
+          "64,5",
+          "77,0",
+          "90,1"
+        ],
+        [
+          "AllTracker",
+          "68,9",
+          "80,5",
+          "91,5"
+        ],
+        [
+          "CoWTracker",
+          "71,3",
+          "81,8",
+          "93,3"
+        ],
+        [
+          "CoWTracker2",
+          "73,3",
+          "83,8",
+          "94,3"
+        ]
+      ],
+      "caption": "Zweidimensionales Tracking auf vier Datensätzen, Anbieterwerte. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Von zwei auf drei Dimensionen"
+    },
+    {
+      "t": "p",
+      "x": "Für die 3D-Verfolgung wird das Modell nicht neu trainiert. Seine Spuren werden mit einem Rekonstruktionsnetz gehoben, das Tiefe schätzt. Mit demselben Netz liegen die Werte über denen der Vergleichsverfahren, nach Angaben der Autoren um 3,0, 2,8 und 3,4 Punkte über dem stärksten von ihnen. Der Zugewinn stammt damit aus den Spuren und nicht aus einem besseren Rekonstruktionsnetz. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Tabelle schweigt"
+    },
+    {
+      "t": "p",
+      "x": "Alle Werte sind Läufe der Autoren. Eine unabhängige Wiederholung fehlt, und die Testdatensätze sind teils synthetisch, teils echt. Das Training nutzt ausschliesslich Kubric, also gerenderte Szenen. Wer das Modell auf Überwachungsvideo, Medizinbildern oder Sportaufnahmen einsetzen will, weiss aus dem Papier nicht, wie es dort abschneidet. Diese Lücke lässt sich nur mit einem eigenen Test schliessen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die Vergleichbarkeit. Die Autoren berichten, dass der Gewinn nicht von einem stärkeren Rückgrat stammt, und belegen das mit Gegenproben. Für die Praxis heisst das: Der Vorsprung ist plausibel erklärt, aber er bleibt ein Laborbefund auf Laborvideos. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für eigene Messungen ist eine Faustregel nützlich: Ein Unterschied von einem AJ-Punkt liegt im Bereich dessen, was ein anderer Datensatz oder eine andere Auflösung ausmachen kann. Wer zwei Tracker vergleicht, sollte dieselbe Auflösung, dieselbe Abfragemenge und dieselbe Bildrate verwenden. Das Repository nennt 384 mal 640 Pixel als Rechengrösse, was feinen Strukturen eine Grenze setzt. Wer eigene Videos auswertet, sollte die Auflösung deshalb vor dem Test festlegen und nicht während der Auswertung ändern, sonst sind zwei Läufe nicht vergleichbar. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "publisher": "arXiv",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte facebook/cowtracker2",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "facebookresearch/cowtracker2: Code, Beispiele und Betriebshinweise",
+      "url": "https://github.com/facebookresearch/cowtracker2",
+      "publisher": "GitHub (facebookresearch)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die Werte unabhängig geprüft?",
+      "a": "Nein. Alle Zahlen stammen aus dem Papier der Autoren. [1]"
+    },
+    {
+      "q": "Worauf wurde trainiert?",
+      "a": "Nur auf synthetischen Szenen aus Kubric. [1][2]"
+    }
+  ],
+  "related": [
+    "cowtracker2-start",
+    "cowtracker2-bewegung-und-kamera",
+    "cowtracker2-sparse-warping",
+    "cowtracker2-lizenz"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Die Vorsprünge sind real, aber klein und aus einer Quelle. Wir lesen die Zahlen mit ihren Metriken, ihren Trainingsdaten und ihren Lücken.",
+  "short_answer": "CoWTracker2 liegt im Mittel 2,0 AJ vor dem stärksten bisherigen Tracker und 4,5 auf DAVIS. Die Werte stammen aus dem Papier der Autoren, trainiert wurde nur auf synthetischen Daten. Für die 3D-Verfolgung wird das Modell mit einem Rekonstruktionsnetz gehoben. Eine unabhängige Wiederholung fehlt.",
+  "internal_link_proposals": [
+    "cowtracker2-start",
+    "cowtracker2-bewegung-und-kamera",
+    "cowtracker2-sparse-warping",
+    "cowtracker2-lizenz"
+  ],
+  "backlink_proposals": [
+    "cowtracker2-sparse-warping",
+    "cowtracker2-lizenz"
+  ]
+}

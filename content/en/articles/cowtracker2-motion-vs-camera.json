@@ -1,0 +1,103 @@
+{
+  "slug": "cowtracker2-motion-vs-camera",
+  "lang": "en",
+  "type": "explainer",
+  "title": "CoWTracker2: motion in the frame is not motion in the world",
+  "dek": "A point can drift across the frame because the camera pans and still be at rest. That distinction is the core of the new model from Meta.",
+  "published": "2026-12-24T05:27:15+01:00",
+  "modified": "2026-12-24T05:27:15+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "FAIR",
+    "CoWTracker2",
+    "Computer Vision"
+  ],
+  "key_takeaways": [
+    "The motion state is a separate output and cannot be derived from image displacement. [1]",
+    "Under camera motion a static point has a large displacement and an object moving with the camera a small one. [1]",
+    "On Sintel the estimate reaches 87.5 AP and 86.9 precision at 80 percent recall. [1]",
+    "Camera estimation only needs the static points: filtering lifts accuracy from 77.6 to 86.8. [1]"
+  ],
+  "hero": {
+    "alt": "A vintage film camera beside a still chess-piece silhouette on dark russet paper",
+    "caption": "The camera moves, the object does not.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Two kinds of motion"
+    },
+    {
+      "t": "p",
+      "x": "Watching a video shows displacement in the frame. Whether something actually moved is a different question. A point on a wall travels across the screen when the camera pans but stays put in the room. A point on an object moving with the camera barely shifts in the frame and moves all the same. The paper separates the two cases explicitly, and the model card lists the outputs as tracks, visible and moving. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the output is defined"
+    },
+    {
+      "t": "p",
+      "x": "The model emits a value between zero and one for every point and frame. It describes whether the point moved since the query frame in a fixed world coordinate frame. The authors state that this value is not a function of image displacement. A static point under camera motion has a large displacement and a value of zero. A point on an object moving with the camera has a small displacement and a value of one. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why camera estimation needs it"
+    },
+    {
+      "t": "p",
+      "x": "Methods that recover camera poses from video must discard moving content, or they read motion into the camera. The model supplies exactly that missing signal. In one run with the same initialisation and the same optimisation, the tracks alone reach a mean camera accuracy of 77.6, against 72.3 for CoTracker3 and 75.9 for CoWTracker. Keeping only the points the model marks as static raises the score to 86.8. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Mean accuracy at 3 degrees: CoTracker3 tracks 72.3, CoWTracker 75.9, CoWTracker2 77.6, static-only points 86.8. Motion state on Sintel: 87.5 AP. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How good the estimate is"
+    },
+    {
+      "t": "p",
+      "x": "On Sintel the estimate reaches 87.5 AP and 86.9 precision at 80 percent recall. The authors put the competing methods at 78.3 and 72.4 at most, including the same head on CoTracker3. On held-out Kubric scenes the margin is smaller, which the authors attribute to synthetic training data. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the limit sits"
+    },
+    {
+      "t": "p",
+      "x": "The value is an estimate per point and frame, not a certainty. Occlusions, thin structures and fast motion remain error-prone, and the paper gives separate error rates for 3D point tracking. Anyone using the output for a decision should read the confidence alongside the yes or no. [1]"
+    },
+    {
+      "t": "p",
+      "x": "A practical note: the output applies per point and frame, not per object. To learn whether a car moves, several points on the car must be evaluated and combined. The paper gives no rule for that, because it defines the task per point. The same applies to animals and to any group of points. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CoWTracker2: Motion-Aware Sparse Point Tracking by Warping",
+      "url": "https://arxiv.org/abs/2612.37752",
+      "publisher": "arXiv",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: facebook/cowtracker2 model card",
+      "url": "https://huggingface.co/facebook/cowtracker2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the motion state be computed from image displacement?",
+      "a": "No. The paper states explicitly that it is not a function of displacement. [1]"
+    },
+    {
+      "q": "What is it good for?",
+      "a": "Camera estimation in dynamic video, where moving content has to be discarded. [1]"
+    }
+  ]
+}
