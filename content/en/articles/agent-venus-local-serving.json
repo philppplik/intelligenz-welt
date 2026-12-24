@@ -1,0 +1,131 @@
+{
+  "slug": "agent-venus-local-serving",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Agent-Venus locally: four GPUs, 256K context, open questions",
+  "dek": "The repository ships vLLM recipes for both models. The vendor says they rest on configuration checks rather than end-to-end inference.",
+  "published": "2026-12-24T04:57:18+01:00",
+  "modified": "2026-12-24T04:57:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ant Group",
+    "inclusionAI",
+    "Agent-Venus",
+    "vLLM"
+  ],
+  "key_takeaways": [
+    "The large model is documented for four GPUs with expert parallelism, the small one for a single GPU. [1]",
+    "Both recipes assume BF16 and a 262144 token context window. [1]",
+    "By our own arithmetic, 180 billion elements in BF16 need about 360 gigabytes of weights, 57 billion about 114 gigabytes. [2][3][4][5]",
+    "The vendor names domestically developed accelerators for post-training and serving. [6]"
+  ],
+  "hero": {
+    "alt": "Two stacks of magnetic tape reels of different heights on ochre paper",
+    "caption": "Two sizes, two memory profiles.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "What the repository specifies"
+    },
+    {
+      "t": "p",
+      "x": "Both start commands use vLLM, BF16 weights and a context window of 262144 tokens. The large model runs with tensor parallelism across four GPUs and expert parallelism enabled, the small one on a single GPU. The small model command also enables remote code execution and tells the operator to read the Python code in the model repository first. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Tool use gets dedicated parsers: qwen3_coder and qwen3 for the large model, qwen4 for both roles on the small one. Prefix caching is on in both recipes, and each ends with a call to the OpenAI-compatible model listing. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the vendor limits"
+    },
+    {
+      "t": "p",
+      "x": "The repository states that the examples are based on configuration checks and does not claim inference has been run on target hardware. Anyone planning a deployment should measure memory themselves instead of trusting the recipes. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Large model: four GPUs with expert parallelism, 262144 token context. Small model: one GPU, same context. Both assume BF16. Our own arithmetic puts the weights at roughly 360 GB and 114 GB before KV cache and reserve. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "The arithmetic behind the numbers"
+    },
+    {
+      "t": "p",
+      "x": "Two bytes per parameter is the usual estimate for BF16. From 180 billion stored elements that gives roughly 360 gigabytes, from 57 billion roughly 114 gigabytes. This is our calculation, not a vendor figure. It sits above what the 125 and 35 billion parameter counts would suggest, and it excludes KV cache, activations and reserve. [2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "A single 80 gigabyte GPU therefore does not fit the small model under this arithmetic. The vendor names domestically developed accelerators for 256K-context post-training, serving and sandboxed evaluation, without type or count. [6][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What is missing"
+    },
+    {
+      "t": "p",
+      "x": "No hosted endpoint with a price is published, and neither source names quantised builds. That leaves no vendor numbers for cost or latency, only the recipes. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "A simple test remains for practice: anyone starting the model on their own machine should measure memory with a short request first, not with the full 262144 token context window. Long contexts raise demand well beyond the weights, and the vendor gives no figures for that. A measurement run with your own tool set says more than any table. [1]"
+    },
+    {
+      "t": "p",
+      "x": "A second point concerns the tools. The parsers in the recipe are tuned to the Qwen base models they were written for. Anyone connecting a different interface must check the calls themselves, because the examples cover only the server start and say nothing about behaviour in operation. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/Agent-Venus: model card, training and evaluation",
+      "url": "https://github.com/inclusionAI/Agent-Venus",
+      "publisher": "GitHub (inclusionAI)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Agent-Venus-125BA6B model card",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Agent-Venus-35BA3B model card",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: metadata for Agent-Venus-125BA6B",
+      "url": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: metadata for Agent-Venus-35BA3B",
+      "url": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus: project page of the Venus Team",
+      "url": "https://www.inclusion-ai.org/Agent-Venus/",
+      "publisher": "Ant Group",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the small model run on one GPU?",
+      "a": "The recipe names one GPU. By our own arithmetic the BF16 weights need roughly 114 gigabytes, more than a common 80 gigabyte card. [1][4][5]"
+    },
+    {
+      "q": "Is there an API with a price?",
+      "a": "No hosted first-party endpoint with a price is documented. [2][3]"
+    }
+  ]
+}

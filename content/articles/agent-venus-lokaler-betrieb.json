@@ -1,0 +1,170 @@
+{
+  "slug": "agent-venus-lokaler-betrieb",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Agent-Venus lokal: vier GPUs, 256K Kontext, offene Fragen",
+  "dek": "Das Repository liefert vLLM-Rezepte für beide Modelle. Sie beruhen laut Anbieter auf Konfigurationsprüfungen, nicht auf durchgemessener Inferenz.",
+  "published": "2026-12-24T04:57:18+01:00",
+  "modified": "2026-12-24T04:57:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ant Group",
+    "inclusionAI",
+    "Agent-Venus",
+    "vLLM"
+  ],
+  "key_takeaways": [
+    "Das große Modell ist für vier GPUs mit Expertenparallelität dokumentiert, das kleine für eine GPU. [1]",
+    "Beide Rezepte gehen von BF16 und 262144 Token Kontext aus. [1]",
+    "Nach eigener Rechnung des Autors ergeben 180 Milliarden Elemente in BF16 rund 360 Gigabyte Gewichte, 57 Milliarden rund 114 Gigabyte. [2][3][4][5]",
+    "Der Anbieter nennt für Nachtraining und Betrieb selbst entwickelte Beschleuniger. [6]"
+  ],
+  "hero": {
+    "alt": "Zwei unterschiedlich hohe Stapel von Magnetbandspulen vor ockerfarbenem Grund",
+    "caption": "Zwei Größen, zwei Speicherprofile. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Was das Repository vorgibt"
+    },
+    {
+      "t": "p",
+      "x": "Beide Startbefehle nutzen vLLM, BF16-Gewichte und ein Kontextfenster von 262144 Token. Das große Modell läuft mit Tensorparallelität über vier GPUs und aktivierter Expertenparallelität, das kleine mit einer GPU. Beim kleinen Modell steht zusätzlich der Schalter für entfernten Code im Befehl, verbunden mit dem Hinweis, den Python-Code im Modell-Repository vorher zu lesen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Werkzeugnutzung sind eigene Parser gesetzt: qwen3_coder und qwen3 beim großen Modell, qwen4 für beide Rollen beim kleinen. Prefix-Caching ist in beiden Rezepten aktiviert. Die Beispiele enden mit einem Aufruf auf das OpenAI-kompatible Modellverzeichnis. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Anbieter selbst einschränkt"
+    },
+    {
+      "t": "p",
+      "x": "Im Repository steht der Satz, die Beispiele beruhten auf Konfigurationsprüfungen; eine durchgeführte Inferenz auf der Zielhardware wird nicht zugesichert. Wer den Betrieb plant, sollte den Speicherbedarf deshalb selbst messen, statt sich auf die Rezepte zu verlassen. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "GPUs laut Rezept",
+        "Kontext",
+        "Gewichte in BF16 nach eigener Rechnung"
+      ],
+      "rows": [
+        [
+          "Agent-Venus-125BA6B",
+          "vier, mit Expertenparallelität",
+          "262144 Token",
+          "rund 360 GB bei 180 Mrd. Elementen"
+        ],
+        [
+          "Agent-Venus-35BA3B",
+          "eine",
+          "262144 Token",
+          "rund 114 GB bei 57 Mrd. Elementen"
+        ]
+      ],
+      "caption": "Konfiguration aus dem Repository, Speicherwerte sind eine eigene Überschlagsrechnung ohne KV-Cache und Reserve. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Rechnung hinter den Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Byte pro Parameter sind bei BF16 der übliche Ansatz. Aus 180 Milliarden gespeicherten Elementen folgen rund 360 Gigabyte, aus 57 Milliarden rund 114 Gigabyte. Das ist unsere Rechnung, keine Anbieterangabe. Sie liegt über dem, was die Parameterzahlen von 125 und 35 Milliarden nahelegen würden, und sie enthält weder KV-Cache noch Aktivierungen oder Reserven. [2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine einzelne GPU mit 80 Gigabyte plant, kommt mit dem kleinen Modell nach dieser Rechnung nicht hin. Der Anbieter nennt für das Nachtraining mit 256K-Kontext, den Betrieb und die Auswertung selbst entwickelte Beschleuniger, ohne Typ oder Stückzahl. [6][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Ein gehosteter Zugang mit Preis ist nicht veröffentlicht, quantisierte Fassungen nennt keine der Quellen. Für Kosten und Latenz gibt es damit keine Anbieterzahlen, nur die Rezepte. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Praxis bleibt ein einfacher Test: Wer das Modell auf einer eigenen Maschine startet, misst den Speicher zuerst mit einer kurzen Anfrage und nicht mit dem vollen Kontextfenster von 262144 Token. Lange Kontexte erhöhen den Bedarf über die Gewichte hinaus deutlich, und der Anbieter nennt dazu keine Werte. Ein Messlauf mit dem eigenen Werkzeugsatz sagt mehr als jede Tabelle. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt betrifft die Werkzeuge. Die Parser im Rezept sind auf die Qwen-Grundmodelle abgestimmt, für die sie geschrieben wurden. Wer eine andere Schnittstelle anbindet, muss die Aufrufe selbst prüfen, weil die Beispiele nur den Start des Servers abdecken und keine Aussage über das Verhalten im Betrieb treffen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/Agent-Venus: Modellkarte, Training und Auswertung",
+      "url": "https://github.com/inclusionAI/Agent-Venus",
+      "publisher": "GitHub (inclusionAI)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Agent-Venus-125BA6B",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellkarte Agent-Venus-35BA3B",
+      "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten Agent-Venus-125BA6B",
+      "url": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-125BA6B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten Agent-Venus-35BA3B",
+      "url": "https://huggingface.co/api/models/inclusionAI/Agent-Venus-35BA3B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus: Projektseite des Venus Teams",
+      "url": "https://www.inclusion-ai.org/Agent-Venus/",
+      "publisher": "Ant Group",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Läuft das kleine Modell auf einer GPU?",
+      "a": "Das Rezept nennt eine GPU. Nach eigener Überschlagsrechnung brauchen die Gewichte in BF16 rund 114 Gigabyte, also mehr als eine übliche 80-Gigabyte-Karte. [1][4][5]"
+    },
+    {
+      "q": "Gibt es eine API mit Preis?",
+      "a": "Nein, eine gehostete Erstparteiapi mit Preis ist nicht dokumentiert. [2][3]"
+    }
+  ],
+  "related": [
+    "agent-venus-125b-35b-start",
+    "agent-venus-lizenzen-und-gewichte",
+    "agent-venus-harness-und-trainingsdaten",
+    "agent-venus-benchmarks-einordnung"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Das Repository liefert vLLM-Rezepte für beide Modelle. Sie beruhen laut Anbieter auf Konfigurationsprüfungen, nicht auf durchgemessener Inferenz.",
+  "short_answer": "Für den lokalen Betrieb dokumentiert das Agent-Venus-Repository zwei vLLM-Rezepte mit BF16 und 256K Kontext: vier GPUs für das große, eine für das kleine Modell. Der Anbieter schreibt selbst, die Beispiele beruhten auf Konfigurationsprüfungen. Ein gehosteter Zugang mit Preis fehlt, der Speicherbedarf folgt aus den Gewichtszahlen.",
+  "internal_link_proposals": [
+    "agent-venus-125b-35b-start",
+    "agent-venus-lizenzen-und-gewichte",
+    "agent-venus-harness-und-trainingsdaten",
+    "agent-venus-benchmarks-einordnung"
+  ],
+  "backlink_proposals": [
+    "agent-venus-harness-und-trainingsdaten",
+    "agent-venus-benchmarks-einordnung"
+  ]
+}

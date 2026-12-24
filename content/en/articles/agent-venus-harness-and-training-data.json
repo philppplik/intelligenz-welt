@@ -1,0 +1,107 @@
+{
+  "slug": "agent-venus-harness-and-training-data",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Agent-Venus: the harness shapes the training data",
+  "dek": "A different harness improved task success and token use at once, the vendor says. The GAIA2 gain, however, was measured with hints in place.",
+  "published": "2026-12-24T04:57:18+01:00",
+  "modified": "2026-12-24T04:57:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ant Group",
+    "inclusionAI",
+    "Agent-Venus",
+    "Training"
+  ],
+  "key_takeaways": [
+    "Three engines build and filter training data: environment, harness and curation. [1][2]",
+    "The vendor reports plus 10 percent when only the harness changes. [1]",
+    "The 5.92 percentage point GAIA2 gain was measured during data collection with hints. [1]",
+    "More than 15.8 percent of perfectly scored runs still contained execution errors. [1]"
+  ],
+  "hero": {
+    "alt": "A heavy clamp holds a small assembly on vermilion paper",
+    "caption": "The test harness as part of training.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Three engines, one loop"
+    },
+    {
+      "t": "p",
+      "x": "The vendor describes training as repeated rounds followed by a retest without hints. Three engines take part. The environment builds variants of the same task and moves evidence, for example deadlines into a linked record. The harness runs the task, checks the result and records which cues the agent saw, what it attempted and what changed. Curation decides which turns enter the loss at all. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The harness as a dial"
+    },
+    {
+      "t": "p",
+      "x": "In a first experiment the vendor changed only the harness and left model and tasks fixed. The project page reports plus 10 percent together with fewer interaction turns and fewer output tokens. The page does not name a unit beyond percent. The finding matters anyway, because it treats the measurement setup itself as a training variable. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The GAIA2 gain and its catch"
+    },
+    {
+      "t": "p",
+      "x": "The second experiment concerns GAIA2. The vendor reports plus 5.92 percentage points of task success, measured during data collection, when targeted hints were available. To test independent execution, environment and conversation were reset, the hints removed, and the original instructions and tool definitions kept. The 5.92 point gain is therefore not a clean benchmark result without help. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Harness-only change: plus 10 percent, fewer turns and tokens. GAIA2 during data collection with hints: plus 5.92 percentage points. At least 15.8 percent of perfectly scored runs had execution errors. More than 40 percent of tool calls flagged as errors were valid exploration. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What curation discards"
+    },
+    {
+      "t": "p",
+      "x": "Curation discards a valid solution only if another needs fewer output tokens, interaction turns or tool calls without raising either of the other two. The vendor also audits office workflows. At least 15.8 percent of runs with a perfect final state still contained execution errors, and more than 40 percent of tool calls flagged by a simple rule were valid exploratory actions. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Across two batches of search trajectories, 13.5 percent of the runs that passed the answer check failed later checks on execution, encoding or overall quality. From the retained trajectories, 7.07 percent of assistant turns were removed from the loss. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Three stages with ceilings"
+    },
+    {
+      "t": "p",
+      "x": "Post-training runs in three stages. Mid-training uses up to two billion trainable tokens per domain, safety examples included. Supervised fine-tuning caps each execution domain at one billion tokens, masking flawed turns while keeping their feedback as context. Safety annealing mixes safety examples with complete tasks at a ratio of 1 to 15 by trainable tokens. Safety examples make up 6.25 percent of trainable tokens in the final stage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "One example shows the idea: a plan is trained even though the tool call that follows fails, while the failed call itself is not. The error stays in context so the model can find another route. That is why errors may remain in the data without being rewarded. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agent-Venus: project page of the Venus Team",
+      "url": "https://www.inclusion-ai.org/Agent-Venus/",
+      "publisher": "Ant Group",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "inclusionAI/Agent-Venus: model card, training and evaluation",
+      "url": "https://github.com/inclusionAI/Agent-Venus",
+      "publisher": "GitHub (inclusionAI)",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the GAIA2 gain a benchmark result?",
+      "a": "No. The 5.92 percentage points were measured during data collection with hints. [1]"
+    },
+    {
+      "q": "Are failed turns trained?",
+      "a": "No, they are masked. Their feedback stays in the trajectory as context. [1]"
+    }
+  ]
+}

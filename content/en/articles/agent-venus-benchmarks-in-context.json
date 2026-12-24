@@ -1,0 +1,109 @@
+{
+  "slug": "agent-venus-benchmarks-in-context",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Agent-Venus: what the 20 benchmarks show, and what they hide",
+  "dek": "The mean leads, but two single scores break out of the pattern. We read the vendor tables with their outliers and with the gaps the vendor leaves open.",
+  "published": "2026-12-24T04:57:18+01:00",
+  "modified": "2026-12-24T04:57:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ant Group",
+    "inclusionAI",
+    "Agent-Venus",
+    "Benchmarks"
+  ],
+  "key_takeaways": [
+    "The large model reaches a mean of 68.2 across 20 tests, the small one 64.3. [1][2]",
+    "On Terminal-Bench 4.1 the small model sits at 12.1, far below the large model at 34.3. [2]",
+    "On OR-Bench the large model scores 39.7, below its own base model at 42.9. [2]",
+    "The 85.6 safety score averages ten benchmarks that the vendor groups itself. [1][2]"
+  ],
+  "hero": {
+    "alt": "A vintage balance scale with uneven pans on midnight blue paper",
+    "caption": "Twenty tests, one mean.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "The mean and its order"
+    },
+    {
+      "t": "p",
+      "x": "Across 20 capability tests Agent-Venus-125BA6B reaches a mean of 68.2 points. DeepSeek-V4.1-Flash-1017 follows at 64.7, the vendor own small model at 64.3, then GLM-5.3-Flash at 61.3, Qwen3.8-Flash-Next at 61.0, Hy4-Flash at 60.8 and Qwen4-35B-A3B at 57.3. Each test counts equally and Workspace-Bench-Lite uses the English split only. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the order breaks"
+    },
+    {
+      "t": "p",
+      "x": "On Terminal-Bench 4.1 DeepSeek leads at 39.4 and the large Venus model follows at 34.3. The small model lands at 12.1, below Qwen3.8-Flash-Next at 24.2 and GLM at 25.3. More than 22 points separate the two Venus models there. On ALE-CLI the picture flips: 34.9 for the large model, 33.7 for the small one, 36.0 for DeepSeek. [2]"
+    },
+    {
+      "t": "p",
+      "x": "On OR-Bench-AA, which measures compliance with harmless requests, the large model scores 39.7, below its own base model Qwen3.8-Flash-Next at 42.9 and well below the small model at 63.9. A high safety score and a low compliance rate are two sides of the same scale there. Anyone who needs verifiability should read that number on its own. [2]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Mean over 20 capability tests: 125BA6B 68.2, 35BA3B 64.3, DeepSeek-V4.1-Flash-1017 64.7, GLM-5.3-Flash 61.3. Behavioural safety across ten benchmarks: 85.6 and 81.6, best baseline 80.5. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Safety with one open spot"
+    },
+    {
+      "t": "p",
+      "x": "The vendor reports the lowest attack success rate for the large model on six of seven benchmarks that report one. On AuthBench both models lead on permission prediction and task success, but attacks succeed more often there than on their base models. The vendor states this itself. The behavioural scores of 85.6 and 81.6 sit above the best baseline of 80.5. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Efficiency and what it means"
+    },
+    {
+      "t": "p",
+      "x": "On 16 benchmarks run with the same harness as each base model, the large model improves all 16 scores and generates fewer tokens on 12. The small model improves 15, ties on WebArena-Verified and generates fewer tokens on 11. On VisBrowse both gain 5.4 and 8.3 percentage points while generating 61.7 and 81.4 percent fewer tokens. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits of the table"
+    },
+    {
+      "t": "p",
+      "x": "Every figure is a vendor run; no independent repetition is documented. Scoring uses the project own judges and protocols, described in the repository. Runs that could not be scored because of API or environment failures are excluded. The project page also notes that its demos are scripted. Anyone using the tables for a decision should check which of the twenty tests resemble their own tasks. A mean over twenty very different tasks says little about a single use case. [3][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/Agent-Venus: model card, training and evaluation",
+      "url": "https://github.com/inclusionAI/Agent-Venus",
+      "publisher": "GitHub (inclusionAI)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus: full benchmark tables and evaluation protocols",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Agent-Venus/main/benchmarks/README.md",
+      "publisher": "GitHub (inclusionAI)",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Agent-Venus: project page of the Venus Team",
+      "url": "https://www.inclusion-ai.org/Agent-Venus/",
+      "publisher": "Ant Group",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the numbers independently verified?",
+      "a": "No. All figures come from vendor runs and no external repetition is documented. [2]"
+    },
+    {
+      "q": "Why does the large model trail the small one on OR-Bench?",
+      "a": "The vendor does not explain it. The metric measures compliance with harmless requests, so a low rate can also mean overcaution. [2]"
+    }
+  ]
+}
