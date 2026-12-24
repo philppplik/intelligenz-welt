@@ -1,0 +1,98 @@
+{
+  "slug": "zonos3-small-prompt-steered-speech",
+  "lang": "en",
+  "type": "explainer",
+  "title": "ZONOS3-Small: delivery as a line in the prompt",
+  "dek": "Instead of sliders for pace and emotion, direction sits in the text: tags such as laughs or whispers and speaker labels steer how a voice sounds.",
+  "published": "2026-12-24T22:46:37+01:00",
+  "modified": "2026-12-24T22:46:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Zyphra",
+    "ZONOS3-Small",
+    "Sprachausgabe",
+    "Prompt"
+  ],
+  "key_takeaways": [
+    "Delivery, pauses and background sounds sit in the prompt as tags such as laughs or clears throat. [1]",
+    "A voice is cloned from up to 240 seconds of reference audio or designed from a description. [2]",
+    "Multi speaker scripts use speaker labels, and each role can carry its own reference. [1]",
+    "The recording format is steerable too, from a plain transcript to structured cards. [1]"
+  ],
+  "hero": {
+    "alt": "A stage microphone in front of a stack of marked up script pages and a pencil on deep teal paper",
+    "caption": "Stage directions in the text replace the sliders.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Direction lives in the text"
+    },
+    {
+      "t": "p",
+      "x": "On the earlier ZONOS3-Mini, controls for accent, pace and emotion sat on the model, and Zyphra says that cost naturalness. ZONOS3-Small moves direction into the prompt: a line such as slow, hoarse, close to the microphone sits in the system text and the model follows it. Anyone who has directed a voice actor recognises the shape. These are stage directions, only written down. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Inline tags add events inside the line. The announcement lists a laugh, a dog barking in the background, a throat clear with a pause, a furious delivery, or a name spelled out for pronunciation. For voice agents this is the practical part, because the text model in the middle can take over direction without calling a second interface. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Clone a voice or design one"
+    },
+    {
+      "t": "p",
+      "x": "A voice enters the model two ways. Cloning uses one or several reference clips, up to 240 seconds in total, with or without transcripts. Design starts from a written description, for example a whispering speaker close to the microphone. Both combine: a reference for the timbre, a description for the delivery. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The model card adds a detail that shows the effort behind it: during training the reference for a target was other audio from the same speaker, matched through 17 million mined same speaker clip pairs. There is no separate speaker embedding path, because it proved unstable over long training runs on the earlier model. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Several speakers, one file"
+    },
+    {
+      "t": "p",
+      "x": "Dialogue runs on speaker labels: each line carries a number, and each number can bring its own reference. Two voice conversations can therefore be generated in one pass instead of cutting two recordings together. Recording environment follows the same logic: a dry, close miked studio take is a sentence in the prompt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The same control, reversed"
+    },
+    {
+      "t": "p",
+      "x": "Recognition runs it backwards. The output format follows the prompt: a plain transcript, a clean YAML of utterance cards with time, speaker, delivery and background, or the original script with tags and short glosses. A newsroom that needs minutes gets them in a shape it can process instead of cleaning up text afterwards. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The limit is evidence. The examples come from the vendor’s announcement, and there is no independent measurement of how faithfully the tags hold. Anyone using this in production should run a few dozen sentences with the tags they need and check whether the output matches the direction. That is where the move into the prompt proves itself or does not. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zyphra: ZONOS3-Small announcement and model comparison",
+      "url": "https://www.zyphra.com/our-work/zonos3-small",
+      "publisher": "Zyphra",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hugging Face: ZONOS3-Small model card",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "publisher": "Zyphra, über Hugging Face",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a reference for every voice?",
+      "a": "No. A voice can be designed from a written description. A reference is the safer route for timbre. [1]"
+    },
+    {
+      "q": "Can two speakers be generated in one pass?",
+      "a": "Yes. Multi speaker scripts use speaker labels, and each role can carry its own reference. [1]"
+    }
+  ]
+}

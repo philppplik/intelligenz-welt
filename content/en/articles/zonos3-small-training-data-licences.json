@@ -1,0 +1,103 @@
+{
+  "slug": "zonos3-small-training-data-licences",
+  "lang": "en",
+  "type": "explainer",
+  "title": "ZONOS3-Small: where the training audio comes from",
+  "dek": "Zyphra published its speech data split by licence family, with hours and size for each. Labels for 731,672 hours are released as a separate set.",
+  "published": "2026-12-24T22:46:37+01:00",
+  "modified": "2026-12-24T22:46:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Zyphra",
+    "ZONOS3-Small",
+    "Trainingsdaten",
+    "Lizenzen"
+  ],
+  "key_takeaways": [
+    "Speech data is split by licence: 88,675 accepted hours under CC0, 133,856 under CC-BY, 4,787 under CC-BY-SA. [1]",
+    "A labels-only set adds 731,672 hours of references to audio hosted elsewhere. [1]",
+    "The training mix is 58 percent speech with transcripts and 35 percent text. [2]",
+    "For the chat tasks, 25,946,958 label rows are published. [1]"
+  ],
+  "hero": {
+    "alt": "Shelves of tape reels and an open card catalogue drawer on indigo paper",
+    "caption": "Provenance over volume: the data is split by licence.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Why the split matters"
+    },
+    {
+      "t": "p",
+      "x": "With speech models the provenance of training data is rarely checkable. Zyphra makes part of it checkable for ZONOS3-Small by publishing the speech data in separate repositories, one per licence family. Anyone who needs to know whether a model was trained on material they may pass on finds an answer there rather than a statement of intent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The three families"
+    },
+    {
+      "t": "p",
+      "x": "The first family holds 22 configurations under CC0 and public domain: 106,479 source hours, 88,675 accepted, 6.17 TiB of audio. The second holds 100 configurations under Apache 2.0, three CC-BY versions, MIT and ODC-BY: 200,674 source hours, 133,856 accepted, 11.66 TiB. The third holds 53 configurations under two CC-BY-SA versions: 12,964 source hours, 4,787 accepted, 0.70 TiB. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "CC0 and public domain: 88,675 accepted hours, 6.17 TiB. Apache, CC-BY, MIT, ODC-BY: 133,856 hours, 11.66 TiB. CC-BY-SA: 4,787 hours, 0.70 TiB. Labels only: 731,672 hours of references, no audio. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The fourth line is the interesting one: for 731,672 hours there are labels only, and the audio stays with the original hosts. Anyone using that data has to fetch the recordings there and follow the host terms. A dataset is therefore not automatically a file you download. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the mix contains"
+    },
+    {
+      "t": "p",
+      "x": "The announcement gives the pretraining shares: 58 percent speech with transcripts, about five million hours used in both directions, for speech generation and for recognition. 35 percent is text, instructions, conversation, web text and translation data at 1.1 trillion tokens. Four percent is raw audio with 2.2 million hours, 1.4 percent a corpus for speech and audio with about 330,000 hours, 0.8 percent a post-training set of about 19,000 hours. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The text share explains why the model follows instructions: a third of the data is text, and the speech data is rendered into a chat format at load time. One training record can appear as a speech target, as a transcription input, with or without speaker labels and over several turns. The same recording serves several tasks without being stored twice. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What it means in practice"
+    },
+    {
+      "t": "p",
+      "x": "For most users the licence of the weights decides, and that is Apache 2.0. The data licences matter to anyone retraining a model or reusing the datasets. Teams building a voice product for customers should still check whether the reference clips they clone from touch third party rights. The model licence does not cover the voice it works with. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "One thing stays open: the split says nothing about quality or balance. It says only what terms apply. Judging the model’s abilities still needs your own recordings, because the published scores come from the vendor. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: ZONOS3-Small model card",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "publisher": "Zyphra, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Zyphra: ZONOS3-Small announcement and model comparison",
+      "url": "https://www.zyphra.com/our-work/zonos3-small",
+      "publisher": "Zyphra",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I download the training data?",
+      "a": "Partly. Three families contain audio, the fourth holds labels only and points to recordings hosted elsewhere. [1]"
+    },
+    {
+      "q": "Does Apache 2.0 cover the data?",
+      "a": "No. It covers the weights. The data sits under the licences of each family, from CC0 to CC-BY-SA. [1]"
+    }
+  ]
+}
