@@ -1,0 +1,111 @@
+{
+  "slug": "zonos3-small-inference-hardware",
+  "lang": "en",
+  "type": "explainer",
+  "title": "ZONOS3-Small in production: one H100, 40 to 73 GiB",
+  "dek": "The model card lists three precision levels with memory, throughput and latency. Anyone hosting it decides between one card and two.",
+  "published": "2026-12-24T22:36:12+01:00",
+  "modified": "2026-12-24T22:36:12+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Zyphra",
+    "ZONOS3-Small",
+    "Inferenz",
+    "GPU"
+  ],
+  "key_takeaways": [
+    "The 8-bit version takes about 73 GiB and runs on one 80 GB H100. [1]",
+    "In 4 bits the footprint drops to about 40 GiB, yet the card still names an H100. [1]",
+    "First audio arrives after 70 milliseconds for one request, 220 for sixteen at once. [1]",
+    "For browsers and phones ZONOS3-Mini remains the recommendation. [2]"
+  ],
+  "hero": {
+    "alt": "A single server GPU card with a massive aluminium heatsink on deep moss green paper",
+    "caption": "One card carries the whole model in its 8-bit form.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Three levels, three memory profiles"
+    },
+    {
+      "t": "p",
+      "x": "The ZONOS3-Small model card describes operation at three precision levels, all for Hopper class sm_90a cards. The 8-bit version is the default: one 80 GB H100, about 73 GiB in memory, about 65 GiB on disk. The 4-bit NVFP4 version needs about 40 GiB for memory and download. Full bf16 precision spreads over two H100s with about 140 GiB together and takes about 120 GiB on disk. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "8 bit: one H100, ~73 GiB. 4 bit NVFP4: one H100, ~40 GiB. bf16: two H100s, ~140 GiB. Driver 570 or newer, Linux x86-64, Python 3.12 or newer. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Our own arithmetic supports the full precision figure: 61 billion parameters at two bytes each come to 122 billion bytes, about 113.6 GiB of bare weights. The card states roughly 120 GiB of download, and the remainder goes to codec, projector and packaging. That calculation is ours, not the vendor’s. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For operation the card names driver 570 or newer, CUDA 12.8 compatibility without a toolkit, Linux on x86-64 and Python 3.12 or newer. Anyone planning a workstation card below 80 GB finds no supported configuration in the card, not even for the 4-bit version, although its weights take about 40 GiB. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the throughput supports"
+    },
+    {
+      "t": "p",
+      "x": "The card reports numbers from its bundled benchmark script, measured on one H100 at 8 bits. A decode step takes 3.6 milliseconds for one stream and 10.9 milliseconds for sixteen. Prefill takes 15 milliseconds for 50 rows and 44 milliseconds for 1024. Time to first audio is 70 milliseconds for one request, 115 for four, 175 for eight and 220 for sixteen concurrent. Transcription reaches a real time factor of 0.010 on the LibriSpeech test-clean set with sixteen concurrent requests. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The announcement gives figures for full precision across two cards, with the codec on a third: a real time factor of 0.17 for a single speech request, 12.4 requests per second at 32 concurrent, and 0.28 seconds to first audio when streaming. In a voice agent loop, where the model handles recognition and speech and a text model sits in between, first audio arrives 0.6 to 0.85 seconds after the speaker stops. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Memory is not the only bottleneck"
+    },
+    {
+      "t": "p",
+      "x": "Up to 240 seconds of reference audio enter the context, spread across several clips and speakers, with or without transcripts. To keep that affordable a sixteen layer encoder compresses references by a factor of two and transcription or understanding audio by a factor of eight. According to the vendor that speeds up prefill for recognition and understanding about fivefold and training by 1.29. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Serving runs through SGLang, which the vendor says was supported from day one. Every task goes through one endpoint in the style of the OpenAI interface, with text and audio in both directions and both streamed. Anyone building the service does not have to write a server, only run an SGLang instance with the right model path. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Which level for what"
+    },
+    {
+      "t": "p",
+      "x": "For evaluation and small services the 8-bit version on one card is enough, because it gives up nothing measurable against bf16: cross entropy comes in at 5.960 against 5.961. The 4-bit version pays off when many requests run at once, since it promises higher concurrency at half the memory. Full precision stays for comparison with published figures. That judgement is ours; the card gives no throughput numbers for the 4-bit version. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For browsers, phones and laptops the smaller model remains the right choice, Zyphra writes itself. ZONOS3-Small is explicitly a server model, and the 40 to 73 GiB are the reason. Anyone who needs a voice locally on a device will not get there with this version, and that is not a matter of optimisation but of size. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: ZONOS3-Small model card",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "publisher": "Zyphra, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Zyphra: ZONOS3-Small announcement and model comparison",
+      "url": "https://www.zyphra.com/our-work/zonos3-small",
+      "publisher": "Zyphra",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a 48 GB card enough?",
+      "a": "The model card names an 80 GB H100 even for the 4-bit version, although the weights take about 40 GiB. A smaller card is not supported on paper. [1]"
+    },
+    {
+      "q": "Do I need a CUDA toolkit?",
+      "a": "No. The card names driver 570 or newer and CUDA 12.8 compatibility without a toolkit. [1]"
+    }
+  ]
+}

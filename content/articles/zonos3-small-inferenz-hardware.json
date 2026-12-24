@@ -1,0 +1,154 @@
+{
+  "slug": "zonos3-small-inferenz-hardware",
+  "lang": "de",
+  "type": "explainer",
+  "title": "ZONOS3-Small im Betrieb: eine H100, 40 bis 73 GiB",
+  "dek": "Die Modellkarte nennt drei Genauigkeitsstufen mit Speicherbedarf, Durchsatz und Latenz. Wer selbst betreibt, entscheidet damit über eine Karte oder zwei.",
+  "published": "2026-12-24T22:36:12+01:00",
+  "modified": "2026-12-24T22:36:12+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Zyphra",
+    "ZONOS3-Small",
+    "Inferenz",
+    "GPU"
+  ],
+  "key_takeaways": [
+    "Die 8-Bit-Fassung belegt rund 73 GiB und läuft auf einer H100 mit 80 GB. [1]",
+    "In 4 Bit sinkt der Bedarf auf rund 40 GiB, die Karte nennt trotzdem eine H100. [1]",
+    "Die erste Audiospur kommt bei einer Anfrage nach 70 Millisekunden, bei 16 gleichzeitigen nach 220. [1]",
+    "Für Browser und Telefone bleibt ZONOS3-Mini die Empfehlung. [2]"
+  ],
+  "hero": {
+    "alt": "Eine einzelne Server-Grafikkarte mit massivem Aluminium-Kühlkörper vor moosgrünem Grund",
+    "caption": "Eine Karte trägt das ganze Modell, in der 8-Bit-Fassung. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Drei Stufen, drei Speicherprofile"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte von ZONOS3-Small beschreibt den Betrieb in drei Genauigkeitsstufen, alle für Hopper-Karten der Klasse sm_90a. Die 8-Bit-Fassung ist die Voreinstellung: eine H100 mit 80 GB, rund 73 GiB im Speicher, rund 65 GiB auf der Platte. Die 4-Bit-Fassung in NVFP4 braucht rund 40 GiB, für Speicher und Download. Volle Genauigkeit in bf16 verteilt sich über zwei H100 mit zusammen rund 140 GiB und belegt rund 120 GiB auf der Platte. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Stufe",
+        "Karten",
+        "Speicher",
+        "Download"
+      ],
+      "rows": [
+        [
+          "8 Bit, Voreinstellung",
+          "1× H100 80 GB",
+          "rund 73 GiB",
+          "rund 65 GiB"
+        ],
+        [
+          "4 Bit NVFP4",
+          "1× H100 80 GB",
+          "rund 40 GiB",
+          "rund 40 GiB"
+        ],
+        [
+          "bf16",
+          "2× H100 80 GB",
+          "rund 140 GiB",
+          "rund 120 GiB"
+        ]
+      ],
+      "caption": "Angaben der Modellkarte, geprüft am 24. Dezember 2026. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine eigene Rechnung stützt die Zahl für volle Genauigkeit: 61 Milliarden Parameter mit zwei Byte je Parameter ergeben 122 Milliarden Byte, also rund 113,6 GiB reine Gewichte. Die Karte nennt rund 120 GiB Downloadgröße, der Rest entgeht auf Codec, Projektor und Verpackung. Diese Rechnung ist unsere, nicht die des Anbieters. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Betrieb nennt die Karte Treiber ab Version 570, kompatibel zu CUDA 12.8 ohne eigenes Toolkit, Linux auf x86-64 und Python ab 3.12. Wer eine Workstation mit einer Karte kleiner als 80 GB plant, findet in der Karte keine zugesagte Konfiguration, auch nicht für die 4-Bit-Fassung, obwohl deren Gewichte rund 40 GiB belegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Durchsatz hergibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt Messwerte aus dem mitgelieferten Benchmarkskript, erhoben auf einer H100 mit 8 Bit. Ein Dekodierschritt dauert 3,6 Millisekunden bei einem Strom und 10,9 Millisekunden bei sechzehn. Die Vorverarbeitung braucht 15 Millisekunden für 50 Zeilen und 44 Millisekunden für 1024. Die erste Audiospur liegt bei 70 Millisekunden für eine Anfrage, 115 bei vier, 175 bei acht und 220 bei sechzehn gleichzeitigen. Die Transkription erreicht auf dem Testdatensatz LibriSpeech test-clean bei sechzehn gleichzeitigen Anfragen einen Echtzeitfaktor von 0,010. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Ankündigung nennt Werte für volle Genauigkeit über zwei Karten, mit dem Codec auf einer dritten: ein Echtzeitfaktor von 0,17 für eine einzelne Sprachausgabe, 12,4 Anfragen je Sekunde bei 32 gleichzeitigen und 0,28 Sekunden bis zum ersten Ton im Streaming. In einer Sprachagentenschleife, in der das Modell Erkennung und Ausgabe übernimmt und ein Textmodell dazwischen sitzt, kommt der erste Ton 0,6 bis 0,85 Sekunden nachdem der Sprechende aufhört. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Speicher ist nicht der einzige Engpass"
+    },
+    {
+      "t": "p",
+      "x": "Bis zu 240 Sekunden Referenzaudio gehen in den Kontext, verteilt über mehrere Aufnahmen und Sprecher, mit oder ohne Transkript. Damit das bezahlbar bleibt, komprimiert ein sechzehnschichtiger Encoder Referenzen um Faktor zwei und Transkriptions- oder Verständnisaudio um Faktor acht. Nach Anbieterangaben beschleunigt das die Vorverarbeitung für Erkennung und Verständnis um etwa Faktor fünf und das Training um 1,29. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Ausgeliefert wird über SGLang, nach Anbieterangaben ab dem ersten Tag. Jede Aufgabe läuft über einen Endpunkt im Stil der OpenAI-Schnittstelle, Text und Audio gehen in beide Richtungen und werden gestreamt. Wer den Dienst selbst baut, muss also keinen eigenen Server schreiben, sondern eine SGLang-Instanz mit dem passenden Modellpfad betreiben. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Stufe wofür"
+    },
+    {
+      "t": "p",
+      "x": "Für Prüfungen und kleine Dienste reicht die 8-Bit-Fassung auf einer Karte, weil sie ohne Genauigkeitsverlust gegenüber bf16 auskommt: Die kreuzentropische Abweichung liegt bei 5,960 gegen 5,961. Die 4-Bit-Fassung lohnt sich, wenn viele Anfragen gleichzeitig laufen, denn sie verspricht höhere Nebenläufigkeit bei halbem Speicher. Volle Genauigkeit bleibt dem Vergleich mit veröffentlichten Werten vorbehalten. Diese Einordnung ist unsere, die Karte nennt für die 4-Bit-Fassung keine Durchsatzwerte. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Browser, Telefone und Laptops bleibt das kleinere Modell die richtige Wahl, schreibt Zyphra selbst. ZONOS3-Small ist ausdrücklich ein Server-Modell, und die 40 bis 73 GiB sind der Grund. Wer eine Stimme lokal auf einem Gerät braucht, kommt mit dieser Fassung nicht hin, und das ist keine Frage der Optimierung, sondern der Größe. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte ZONOS3-Small",
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Small",
+      "publisher": "Zyphra, über Hugging Face",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Zyphra: ZONOS3-Small, Ankündigung und Modellvergleich",
+      "url": "https://www.zyphra.com/our-work/zonos3-small",
+      "publisher": "Zyphra",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Reicht eine Karte mit 48 GB?",
+      "a": "Die Modellkarte nennt auch für die 4-Bit-Fassung eine H100 mit 80 GB, obwohl die Gewichte rund 40 GiB belegen. Eine kleinere Karte ist nicht zugesagt. [1]"
+    },
+    {
+      "q": "Brauche ich ein eigenes Toolkit für CUDA?",
+      "a": "Nein. Die Karte nennt Treiber ab 570 und Kompatibilität zu CUDA 12.8 ohne eigenes Toolkit. [1]"
+    }
+  ],
+  "related": [
+    "fortytwo-laser-blue-selbstpruefung",
+    "picsart-firegoat-video-mit-ton"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Die Modellkarte nennt drei Genauigkeitsstufen mit Speicherbedarf, Durchsatz und Latenz. Wer selbst betreibt, entscheidet damit über eine Karte oder zwei.",
+  "short_answer": "Die Modellkarte von ZONOS3-Small nennt drei Stufen: 8 Bit mit rund 73 GiB auf einer H100, 4 Bit mit rund 40 GiB und volle Genauigkeit mit rund 140 GiB auf zwei Karten. Die erste Audiospur kommt nach 70 Millisekunden, die Transkription läuft mit einem Echtzeitfaktor von 0,010. Für Telefone bleibt das kleinere Modell gedacht.",
+  "internal_link_proposals": [
+    "fortytwo-laser-blue-selbstpruefung",
+    "picsart-firegoat-video-mit-ton",
+    "zyphra-zonos3-small-offenes-audio-modell-tts-asr",
+    "cohere-transcribe-2-offene-spracherkennung-14-sprachen"
+  ],
+  "backlink_proposals": [
+    "fortytwo-laser-blue-selbstpruefung",
+    "picsart-firegoat-video-mit-ton"
+  ]
+}
