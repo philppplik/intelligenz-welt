@@ -1,0 +1,156 @@
+{
+  "slug": "picsart-firegoat-api-anbindung",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Firegoat per API: ein Endpunkt, zwei Wege zum Ergebnis",
+  "dek": "Alle Modelle der Plattform laufen über denselben Endpunkt. Für lange Läufe gibt es den Umweg über Auftrag und Abfrage, dazu SDKs und einen MCP-Server.",
+  "published": "2026-12-24T22:50:08+01:00",
+  "modified": "2026-12-24T22:50:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Picsart",
+    "Firegoat",
+    "API",
+    "MCP"
+  ],
+  "key_takeaways": [
+    "Ein Endpunkt für alle Modelle: POST /workflows/v1/models/execute mit der Kennung im Rumpf. [1]",
+    "Läuft eine Anfrage länger als etwa 20 Sekunden, wechselt man auf submit und fragt das Ergebnis ab. [1]",
+    "Zehn Parameter steuern einen Lauf, vier davon haben Voreinstellungen. [1]",
+    "SDKs gibt es für TypeScript und Python, dazu einen MCP-Server für Assistenten. [1][2]"
+  ],
+  "hero": {
+    "alt": "Ein altes Telefonklappenschrank-Pult mit gesteckten Kabeln auf schieferblauem Grund",
+    "caption": "Ein Pult, viele Verbindungen. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Ein Endpunkt für alles"
+    },
+    {
+      "t": "p",
+      "x": "Die Plattform adressiert Modelle über einen gemeinsamen Pfad: POST /workflows/v1/models/execute, mit der Kennung im Rumpf, etwa picsart-video-firegoat oder picsart-video-firegoat-turbo. Authentifiziert wird mit einem Schlüssel als Bearer-Token gegen api.picsart.com. Wer später das Modell wechselt, ändert die Kennung und nicht die Anbindung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Kurz synchron, lang über Auftrag"
+    },
+    {
+      "t": "p",
+      "x": "Ein Videolauf dauert selten unter 20 Sekunden. Deshalb nennt die Dokumentation zwei Wege: synchron, solange die Anfrage im Zeitlimit bleibt, und asynchron über submit, das sofort eine Kennung zurückgibt. Danach fragt man /workflows/v1/models/{taskId}/result ab, bis der Status abgeschlossen oder fehlgeschlagen meldet. Die SDKs kapseln das: generate wartet, submit und result trennen die Schritte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Parameter"
+    },
+    {
+      "t": "p",
+      "x": "Zehn Parameter beschreiben einen Lauf. Pflicht ist nur der Prompt. Alles andere hat Voreinstellungen: Auflösung 768P, Dauer 15 Sekunden, Seitenverhältnis 16:9, Prompt-Erweiterung ausgewogen. Dazu kommen Start- und Endbild, Bild-, Video- und Audio-Referenzen. Wer nichts setzt, bekommt also einen vollständigen Lauf und keine Fehlermeldung, was für Tests bequem und für Kosten überraschend ist. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Parameter",
+        "Voreinstellung"
+      ],
+      "rows": [
+        [
+          "prompt",
+          "Pflichtfeld"
+        ],
+        [
+          "resolution",
+          "768P"
+        ],
+        [
+          "duration",
+          "15 Sekunden"
+        ],
+        [
+          "aspectRatio",
+          "16:9"
+        ],
+        [
+          "promptExpansionMode",
+          "balanced"
+        ],
+        [
+          "startFrame, endFrame, Referenzen",
+          "keine"
+        ]
+      ],
+      "caption": "Parameter der Schnittstelle, geprüft am 24. Dezember 2026. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Antwort und Abrechnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Antwort enthält eine Adresse auf die erzeugte Datei und die Abrechnung im Feld für die Nutzung. Über REST kommt beides in einem Umschlag mit Aufgabenkennung und Status. Wer die Kosten im Blick behalten will, liest dieses Feld aus, statt aus Dauer und Tarif zu rechnen; die Abrechnung ist die Wahrheit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Assistenten als Zugang"
+    },
+    {
+      "t": "p",
+      "x": "Neben SDK und REST gibt es einen MCP-Server, über den Assistenten wie Claude, ChatGPT oder Cursor das Modell aufrufen. Der Assistent liest die Parameter, nennt den Preis und liefert das Ergebnis, ohne dass jemand eine Anbindung schreibt. Für Produktionsketten bleibt die Schnittstelle die belastbarere Wahl, weil sie sich protokollieren und begrenzen lässt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Neben der einheitlichen Schnittstelle nennt die Dokumentation einen zweiten Weg: Kompatibilitätsendpunkte, die die Parameter des jeweiligen Herstellers unverändert durchreichen, adressiert über den Workflownamen statt über die Modellkennung. Wer schon eine Anbindung an den Hersteller hat, kann sie behalten. Der Preis dafür ist, dass ein solcher Aufruf auf ein Modell festgelegt ist und beim Wechsel umgeschrieben werden muss. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Punkt bleibt offen: Die Dokumentation nennt keine Obergrenze für gleichzeitige Aufträge je Konto. Wer viele Clips parallel startet, sollte das langsam steigern und auf Fehlercodes achten, statt sich auf eine Zahl zu verlassen, die nicht veröffentlicht ist. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Picsart: API-Seite Firegoat 1.0 mit Tarifen",
+      "url": "https://picsart.com/api-platform/models/picsart-video-firegoat",
+      "publisher": "Picsart",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Picsart: API-Seite Firegoat 1.0 Turbo mit Tarifen",
+      "url": "https://picsart.com/api-platform/models/picsart-video-firegoat-turbo",
+      "publisher": "Picsart",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie lange dauert ein Lauf?",
+      "a": "Selten unter 20 Sekunden, deshalb gibt es den Weg über Auftrag und Abfrage. Eine zugesagte Dauer nennt die Dokumentation nicht. [1]"
+    },
+    {
+      "q": "Muss ich alle Parameter setzen?",
+      "a": "Nein. Nur der Prompt ist Pflicht, der Rest hat Voreinstellungen wie 768P und 15 Sekunden. [1]"
+    }
+  ],
+  "related": [
+    "picsart-firegoat-referenzen-und-frames",
+    "picsart-firegoat-kosten-nach-workflow",
+    "picsart-firegoat-in-den-anwendungen"
+  ],
+  "section": "modelle",
+  "rubric_id": 9,
+  "meta": "Alle Modelle der Plattform laufen über denselben Endpunkt. Für lange Läufe gibt es den Umweg über Auftrag und Abfrage, dazu SDKs und einen MCP-Server.",
+  "short_answer": "Alle Modelle der Picsart-Plattform laufen über einen Endpunkt: POST /workflows/v1/models/execute mit der Modellkennung im Rumpf. Kurze Läufe antworten direkt, längere gehen über Auftrag und Abfrage. Zehn Parameter steuern einen Lauf, SDKs gibt es für TypeScript und Python, dazu einen MCP-Server für Assistenten.",
+  "internal_link_proposals": [
+    "picsart-firegoat-referenzen-und-frames",
+    "picsart-firegoat-kosten-nach-workflow",
+    "picsart-firegoat-in-den-anwendungen",
+    "picsart-firegoat-video-mit-ton",
+    "agent-venus-benchmarks-einordnung"
+  ],
+  "backlink_proposals": [
+    "picsart-firegoat-kosten-nach-workflow",
+    "picsart-firegoat-in-den-anwendungen"
+  ]
+}

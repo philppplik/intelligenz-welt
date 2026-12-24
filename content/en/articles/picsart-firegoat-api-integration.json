@@ -1,0 +1,107 @@
+{
+  "slug": "picsart-firegoat-api-integration",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Firegoat by API: one endpoint, two ways to the result",
+  "dek": "Every model on the platform runs through the same endpoint. Long runs go through submit and poll, and there are SDKs and an MCP server.",
+  "published": "2026-12-24T22:50:08+01:00",
+  "modified": "2026-12-24T22:50:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Picsart",
+    "Firegoat",
+    "API",
+    "MCP"
+  ],
+  "key_takeaways": [
+    "One endpoint for every model: POST /workflows/v1/models/execute with the model ID in the body. [1]",
+    "Requests that run past about 20 seconds move to submit and polling. [1]",
+    "Ten parameters steer a run, four of them with defaults. [1]",
+    "SDKs cover TypeScript and Python, and an MCP server serves assistants. [1][2]"
+  ],
+  "hero": {
+    "alt": "A vintage telephone switchboard with patched cables on slate blue paper",
+    "caption": "One board, many connections.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (AI-generated)"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "One endpoint for everything"
+    },
+    {
+      "t": "p",
+      "x": "The platform addresses models through a shared path: POST /workflows/v1/models/execute with the model ID in the body, such as picsart-video-firegoat or picsart-video-firegoat-turbo. A key as bearer token authenticates against api.picsart.com. Switching models later means changing the ID, not the integration. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Short synchronously, long by job"
+    },
+    {
+      "t": "p",
+      "x": "A video run rarely finishes under 20 seconds. The documentation therefore offers two routes: synchronous while the request fits the time limit, and asynchronous through submit, which returns an ID immediately. After that you poll /workflows/v1/models/{taskId}/result until the status reports completed or failed. The SDKs wrap it: generate waits, submit and result keep the steps apart. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The parameters"
+    },
+    {
+      "t": "p",
+      "x": "Ten parameters describe a run, and only the prompt is required. Everything else has a default: 768P resolution, 15 seconds, 16:9, balanced prompt expansion. Start and end frames and image, video and audio references come on top. Anyone setting nothing still gets a complete run rather than an error, which is convenient for tests and surprising for cost. [1]"
+    },
+    {
+      "t": "callout",
+      "title": "At a glance",
+      "x": "Only prompt is required. Defaults: 768P, 15 seconds, 16:9, balanced expansion. Submit and poll for long runs. SDKs for TypeScript and Python, plus an MCP server. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Response and billing"
+    },
+    {
+      "t": "p",
+      "x": "The response carries a URL to the generated file and the charge in the usage field. Over REST both arrive in an envelope with a task ID and status. Anyone watching cost should read that field instead of multiplying duration by rate; the billing is the truth. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Assistants as an entry point"
+    },
+    {
+      "t": "p",
+      "x": "Besides SDK and REST there is an MCP server through which assistants such as Claude, ChatGPT or Cursor call the model. The assistant reads the parameters, quotes the price and returns the result without anyone writing an integration. For production chains the API remains the sturdier choice, because it can be logged and limited. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Besides the unified API the documentation names a second route: compatibility endpoints that pass the vendor’s own parameters through unchanged, addressed by workflow name rather than model ID. Anyone with an existing integration keeps it working. The cost is that such a call is tied to one model and has to be rewritten when switching. [1]"
+    },
+    {
+      "t": "p",
+      "x": "One thing stays open: the documentation names no ceiling for concurrent jobs per account. Anyone starting many clips in parallel should ramp up and watch the error codes rather than rely on a number nobody published. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Picsart: Firegoat 1.0 API page with rates",
+      "url": "https://picsart.com/api-platform/models/picsart-video-firegoat",
+      "publisher": "Picsart",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Picsart: Firegoat 1.0 Turbo API page with rates",
+      "url": "https://picsart.com/api-platform/models/picsart-video-firegoat-turbo",
+      "publisher": "Picsart",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does a run take?",
+      "a": "Rarely under 20 seconds, which is why submit and poll exists. The documentation promises no duration. [1]"
+    },
+    {
+      "q": "Do I have to set every parameter?",
+      "a": "No. Only the prompt is required, the rest defaults to 768P and 15 seconds. [1]"
+    }
+  ]
+}
