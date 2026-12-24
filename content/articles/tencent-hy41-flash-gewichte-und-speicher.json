@@ -1,0 +1,126 @@
+{
+  "slug": "tencent-hy41-flash-gewichte-und-speicher",
+  "lang": "de",
+  "type": "news",
+  "title": "Hy4.1 flash: Warum 12 Milliarden aktive Parameter kein Laptop-Modell ergeben",
+  "dek": "Die Gewichte für Hy4.1 flash brauchen rund 410 GiB in BF16 oder 201 GiB in INT4. Die Zahl aktiver Parameter sagt wenig über den Speicherbedarf im Betrieb.",
+  "published": "2026-12-24T06:35:19+01:00",
+  "modified": "2026-12-24T06:35:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Hy4.1 flash",
+    "Modellbetrieb"
+  ],
+  "key_takeaways": [
+    "Tencent nennt 220 Milliarden Parameter insgesamt und 12 Milliarden aktive Parameter pro Token. [1]",
+    "Je 132 Safetensors-Dateien summieren sich auf 410,28 GiB in BF16 und 200,60 GiB in INT4. [2][3]",
+    "SGLang dokumentiert Mehr-GPU-Konfigurationen. Die Dateisumme ist kein VRAM-Messwert. [4]"
+  ],
+  "hero": {
+    "alt": "Zwei unterschiedlich lange Balken stehen für die Gewichtsdateien in BF16 und INT4.",
+    "caption": "Redaktionelle Grafik zu Tencent Hy4.1 flash.",
+    "ai_generated": false,
+    "credit": "Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "Rechenarbeit und Speicher sind zwei verschiedene Dinge"
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur wählt bei einer Anfrage nur einen Teil ihrer Experten pro Token aus. Was pro Token aktiviert wird, beschreibt den Rechenpfad. Es heisst nicht, dass die restlichen Parameter bei der nächsten Anfrage entbehrlich sind. Tencent zählt zum Gesamtmodell auch rund 64 Milliarden Engram-Parameter. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Unterschied auf der Festplatte"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Gewichte",
+        "Safetensors",
+        "Summe"
+      ],
+      "rows": [
+        [
+          "BF16",
+          "132",
+          "410,28 GiB"
+        ],
+        [
+          "INT4",
+          "132",
+          "200,60 GiB"
+        ]
+      ],
+      "caption": "Eigene Summe der Bytegrössen aus den offiziellen Dateilisten, ohne Neben- und Konfigurationsdateien. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Der INT4-Download enthält rund 51 Prozent weniger Gewichtsdaten als der Standarddownload. Das bedeutet weder doppelte Geschwindigkeit noch gleiche Güte. SGLang beschreibt eine Mischung aus quantisierten und anders gespeicherten Teilen und dokumentiert mehrere GPU-Setups. Daten für den Kontext und die Laufzeit kommen nach dem Laden der Gewichte hinzu. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Womit ein Test beginnen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Vor einer Hardwarebestellung sollte ein Team sein geplantes Kontextlimit, parallele Anfragen und die erwartete Ausgabelänge festlegen. Ein kurzer Einzeltest kann zeigen, ob die Installation startet, sagt aber nicht, wie viele lange Anfragen gleichzeitig passen. Ein Vergleich sollte sowohl die Einzellatenz als auch den Gesamtdurchsatz bei der vorgesehenen Last messen. [4]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Nachschlagen: Modellporträt mit Gewichten, Lizenz und Betriebsgrenzen. [5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hy4.1 flash: Modellbeschreibung und Messwerte",
+      "publisher": "Tencent",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Dateiliste der BF16-Gewichte",
+      "publisher": "Tencent auf Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/Hy4.1-flash/tree/main",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Dateiliste der INT4-Gewichte",
+      "publisher": "Tencent auf Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/Hy4.1-flash-INT4/tree/main",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hy4.1 flash: Betrieb, Messaufbau und Hardware",
+      "publisher": "SGLang",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Modellporträt: Hy4.1 flash",
+      "url": "https://intelligenz-welt.de/ki-modelle/hy41-flash/",
+      "publisher": "Intelligenz Welt",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Läuft INT4 auf einem einzelnen Rechner?",
+      "a": "Der Name allein sagt es nicht. SGLang dokumentiert Mehr-GPU-Setups; die Modelle bleiben selbst nach der Quantisierung gross. [3][4]"
+    }
+  ],
+  "section": "modelle",
+  "meta": "Die Gewichte für Hy4.1 flash brauchen rund 410 GiB in BF16 oder 201 GiB in INT4. Die Zahl aktiver Parameter sagt wenig über den Speicherbedarf im Betrieb.",
+  "short_answer": "Tencent nennt 220 Milliarden Parameter insgesamt und 12 Milliarden aktive Parameter pro Token.",
+  "related": [],
+  "rubric_id": 9,
+  "internal_link_proposals": [
+    "tencent-hy41-flash-start",
+    "tencent-hy41-flash-workbuddy-und-osworld",
+    "tencent-hy41-flash-api-preise-und-kontext",
+    "tencent-hy41-flash-lizenz-und-maas"
+  ]
+}

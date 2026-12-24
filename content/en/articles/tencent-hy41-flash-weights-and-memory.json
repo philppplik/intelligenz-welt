@@ -1,0 +1,94 @@
+{
+  "slug": "tencent-hy41-flash-weights-and-memory",
+  "lang": "en",
+  "type": "analysis",
+  "title": "Hy4.1 flash weight sizes: why 12 billion active parameters do not tell you the memory bill",
+  "dek": "The two Tencent checkpoints use about 410 GiB and 201 GiB of storage for weight files alone. Serving the model adds other memory demands.",
+  "published": "2026-12-24T06:35:19+01:00",
+  "modified": "2026-12-24T06:35:19+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tencent",
+    "Hy4.1 flash",
+    "Model serving"
+  ],
+  "key_takeaways": [
+    "Tencent reports 220 billion total parameters and 12 billion active per token. [1]",
+    "The published weight shards total 410.28 GiB for BF16 and 200.60 GiB for INT4. [2][3]",
+    "The SGLang guide documents multi-GPU deployments; the file totals are not GPU memory measurements. [4]"
+  ],
+  "hero": {
+    "alt": "Two unequal bars represent the BF16 and INT4 weight files.",
+    "caption": "Editorial graphic about Tencent Hy4.1 flash.",
+    "ai_generated": false,
+    "credit": "Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "h2",
+      "x": "What active means"
+    },
+    {
+      "t": "p",
+      "x": "In a mixture of experts, the route taken for one token uses only a fraction of the model. Different tokens can use different experts. The total also includes about 64 billion Engram parameters. The active count is useful for describing the model’s compute path, not for deciding what must be available in a serving system. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What you actually download"
+    },
+    {
+      "t": "p",
+      "x": "Both repositories list 132 Safetensors weight shards. Adding the byte sizes gives 410.28 GiB for the standard release and 200.60 GiB for INT4, excluding configuration and other small files. That is about 51% less weight data. It is not a speed estimate. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What to measure before choosing hardware"
+    },
+    {
+      "t": "p",
+      "x": "The runtime needs room for weights, context caches and its own overhead. SGLang documents different hardware and settings for each precision. Start with an actual batch of representative requests, then vary input length, generated length and concurrency independently. Report time to first token separately from generation speed, and check the output quality when changing precision. [4]"
+    },
+    {
+      "t": "p",
+      "x": "See our model profile for checkpoint details, licence terms and serving limits. [5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hy4.1 flash: model description and results",
+      "publisher": "Tencent",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "BF16 weight files",
+      "publisher": "Tencent on Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/Hy4.1-flash/tree/main",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "INT4 weight files",
+      "publisher": "Tencent on Hugging Face",
+      "url": "https://huggingface.co/api/models/tencent/Hy4.1-flash-INT4/tree/main",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Hy4.1 flash: deployment, test setup and hardware",
+      "publisher": "SGLang",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.1-flash",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Model profile: Hy4.1 flash",
+      "url": "https://intelligenz-welt.de/ki-modelle/hy41-flash/",
+      "publisher": "Intelligenz Welt",
+      "accessed": "2026-12-24"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does INT4 mean every parameter is stored in four bits?",
+      "a": "No. The SGLang guide describes mixed precision, including four-bit routed experts. [4]"
+    }
+  ]
+}
