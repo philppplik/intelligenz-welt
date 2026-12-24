@@ -1,0 +1,128 @@
+{
+  "slug": "sensenova-decision-4b-open-source-local-gpu",
+  "lang": "en",
+  "type": "news",
+  "title": "SenseNova Decision 4B: Open-Source AI Judge Runs in 6.2 GB",
+  "dek": "SenseTime released SenseNova Decision 4B on 23 December 2026 under Apache 2.0. The 4B model scores options instead of writing text, and its 8-bit build needs 6.2 GB of GPU memory.",
+  "published": "2026-12-24T09:57:41+01:00",
+  "modified": "2026-12-24T09:57:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SenseNova Decision 4B",
+    "SenseTime",
+    "open source AI",
+    "decision model",
+    "local AI",
+    "Apache 2.0"
+  ],
+  "key_takeaways": [
+    "SenseTime released SenseNova Decision 4B on 23 December 2026 as open weights under Apache 2.0, with 8-bit and 4-bit GGUF builds following on 24 December. [1][2]",
+    "The model never writes open-ended text. One forward pass returns probabilities over up to 255 candidate answers, a score, a bounding box or event times in a video, as JSON. [1][3]",
+    "SenseTime says the 8-bit version loads in 6.2 GB of GPU memory, enough for an RTX 3060 8GB card, and the 4-bit version needs 3.24 GB. [2]",
+    "Vendor-reported Decision Index scores are 79.02 on Vision Public across 11 benchmarks and 75.80 on Text Public across 37 benchmarks. Independent latency and accuracy results were not published at release. [1][3]",
+    "SenseTime also sells enterprise API access at 0.042 dollars per million input tokens, while the downloadable weights are free for commercial use under Apache 2.0. [1][2]"
+  ],
+  "hero": {
+    "alt": "Warehouse conveyor belt with plain cardboard parcels and crates of oranges splitting into two paths, one crushed parcel set aside in a blue crate",
+    "caption": "Sort, score, route: SenseNova Decision 4B judges options in one pass instead of generating text. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "SenseTime released SenseNova Decision 4B on 23 December 2026, a lightweight open-source multimodal decision model for text, images and video. The weights and inference code are on Hugging Face and GitHub under Apache 2.0, and the quantized 8-bit and 4-bit GGUF builds became available on 24 December. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The twist is what the model refuses to do. It does not generate open-ended text at all. You hand it context, a question and candidate answers, and it returns probabilities, scores or locations as JSON. That makes it a judge and router for other systems, for example classifying an email, picking a tool call, checking whether an agent command matches the user request, or finding the moment a person appears in a long video. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One forward pass, five answer shapes"
+    },
+    {
+      "t": "p",
+      "x": "SenseNova Decision 4B extends the Qwen3.5 vision-language backbone with task-specific prediction heads, so a single forward pass yields the answer without autoregressive decoding. SenseTime says median decision latency in its local tests on a single data centre GPU was 41 milliseconds for text tasks and 125 milliseconds for vision tasks. Those are vendor measurements, and independent coverage notes that no third-party latency results were published at release. [1][2][3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Choice: a probability distribution over 1 to 255 candidate options for text, image or video questions. [1]",
+        "True or false and scoring: a probability that a statement is true, or probabilities for 1 to 10 ordered levels with an expected score. [1]",
+        "Grounding: normalized bounding box coordinates for one image, or start and end times for an event in one video, each with a localization quality estimate. [1]",
+        "Context: up to 256K tokens, exactly 262,144, shared across text and visual inputs, in Chinese and English. Images and video cannot be mixed in one request. [1][3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Small enough for a gaming GPU"
+    },
+    {
+      "t": "p",
+      "x": "The full BF16 safetensors file is 9.09 GB. SenseTime says the 8-bit quantized version needs just 6.2 GB of GPU memory to load and runs locally on a Mac mini with sufficient unified memory or a computer with an RTX 3060 8GB card, while the 4-bit version needs 3.24 GB. The GGUF downloads themselves are 4.502 GB for Q8 and 2.763 GB for Q4, plus a shared 0.672 GB vision projector. Long-context and video requests will use more memory than short text ones, so the load figure is a floor, not a guarantee for every workload. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "For teams that do not want to self-host, SenseTime offers commercial API access for enterprise customers at 0.042 dollars per million input tokens. The downloadable route costs nothing for the weights themselves: model weights, documentation and SenseNova inference code are Apache 2.0, with third-party components such as the upstream Qwen backbone keeping their own licences. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Strong vendor scores, thin outside evidence"
+    },
+    {
+      "t": "p",
+      "x": "SenseTime reports 79.02 on Decision Index 0.4.1 Vision Public across 11 benchmarks, which it ranks first among 4B-scale models, and 75.80 on Text Public across 37 benchmarks, for an overall 77.41. Inside the text suite, Tools and Automation scores 90.15 while Knowledge and Reasoning scores 65.30, a spread that fits a routing judge better than a knowledge engine. These are SenseTime runs on its own benchmark suite, so read them as vendor claims until outside tests land. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The grounding numbers show the same pattern. On deduplicated RefCOCO questions the card reports 90.97 percent accuracy at an IoU threshold of 0.5, but on four out-of-distribution grounding benchmarks micro accuracy falls to 64.50 percent. SenseTime also warns plainly that a high predicted probability does not guarantee a correct answer, that missing or near-identical options can skew results, and that image and video sampling can miss small objects and brief events. Its advice before deployment is to evaluate on an independent dataset and route uncertain predictions to a reviewer. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is SenseNova Decision 4B?",
+      "a": "A 4 billion parameter multimodal decision model from SenseTime, released on 23 December 2026. It takes text, images or video plus candidate answers and returns probabilities, scores, bounding boxes or event times as JSON. It does not generate open-ended text. [1][2]"
+    },
+    {
+      "q": "Is SenseNova Decision 4B open source?",
+      "a": "The model weights, documentation and SenseNova inference code are licensed under Apache 2.0, which permits commercial use. Third-party components, including the upstream Qwen backbone, retain their own licences. [1]"
+    },
+    {
+      "q": "Can SenseNova Decision 4B run on an 8GB graphics card?",
+      "a": "SenseTime says the 8-bit version loads in 6.2 GB of GPU memory and runs on an RTX 3060 8GB card, and the 4-bit version needs 3.24 GB. Long-context and video requests use more memory than short text ones. [1][2][3]"
+    },
+    {
+      "q": "How fast is SenseNova Decision 4B?",
+      "a": "SenseTime reports median latency of 41 milliseconds for text tasks and 125 milliseconds for vision tasks in its local tests on a single data centre GPU. Independent latency measurements were not published at release. [2][3]"
+    },
+    {
+      "q": "What does the SenseNova Decision 4B API cost?",
+      "a": "SenseTime lists enterprise API access at 0.042 dollars per million input tokens. Downloading and self-hosting the Apache 2.0 weights costs nothing for the weights themselves. [1][2]"
+    },
+    {
+      "q": "How accurate is SenseNova Decision 4B?",
+      "a": "SenseTime reports 79.02 on Decision Index Vision Public and 75.80 on Text Public, run on its own benchmark suite. Out-of-distribution grounding accuracy in its own table drops to 64.50 percent, and independent results were not available at release. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "sensenova/SenseNova-Decision-4B model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/sensenova/SenseNova-Decision-4B",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseTime Open-Sources SenseNova Decision 4B",
+      "publisher": "SenseTime",
+      "url": "https://www.sensetime.com/en/news/sensenova-decision-4b-open-source-20261224-1515",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "SenseNova-Decision-4B Review: Free 4B Judge, 6GB GPU Catch",
+      "publisher": "AI Core Updates",
+      "url": "https://aicoreupdates.com/article/sensenova-decision-4b-review-free-4b-judge-6gb-gpu-catch",
+      "accessed": "2026-12-24"
+    }
+  ]
+}
