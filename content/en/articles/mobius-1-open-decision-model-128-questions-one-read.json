@@ -1,0 +1,136 @@
+{
+  "slug": "mobius-1-open-decision-model-128-questions-one-read",
+  "lang": "en",
+  "type": "news",
+  "title": "MOBIUS 1.0: Open Decision Model Answers 128 Questions in One Read",
+  "dek": "The vLLM Semantic Router team released MOBIUS 1.0 on 24 December 2026 under Apache 2.0. It reads text, images, video or PDFs once and answers up to 128 questions with probabilities.",
+  "published": "2026-12-24T13:59:01+01:00",
+  "modified": "2026-12-24T13:59:01+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS 1.0",
+    "vLLM Semantic Router",
+    "decision model",
+    "open source AI",
+    "AI agents",
+    "guardrails"
+  ],
+  "key_takeaways": [
+    "MOBIUS 1.0 was released on 24 December 2026 under Apache 2.0 in BF16, FP8 and INT4. The first model, MOBIUS-1, has about 28.4 billion parameters including its vision tower. [1][2]",
+    "It answers 1 to 128 questions about one input from a single read, each with a probability and without generating text. Inputs can be text or JSON, images, video up to 10 minutes and PDFs up to 50 pages. [1][2]",
+    "Nine question types split into three core types, choice, yes or no and score, plus six extensions: extract, span, verify, relation, box and track. [1][3]",
+    "In the team's own test, eight core questions about a 2,000 token text took a median 333 ms against 299 ms for one question, and 128 took 1.5 seconds, in BF16 on one AMD Instinct MI325X. [1][2]",
+    "The reported expected calibration error is 0.03 on a held-back half of a public suite. That figure and the latency numbers are vendor measurements with no independent replication yet. [1][3]"
+  ],
+  "hero": {
+    "alt": "Railway junction at dusk with one main track branching into many diverging steel tracks, blue signal lamps, overhead gantries and a brick signal building in the distance",
+    "caption": "One track, many branches: MOBIUS reads an input once and answers many questions about it. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The vLLM Semantic Router team released MOBIUS 1.0 on 24 December 2026, describing it as open foundation decision models. The first model, MOBIUS-1, is published on Hugging Face under Apache 2.0 in BF16, FP8 and INT4 formats. It does not write answers. It reads a text, an image, a video or a PDF once and returns structured decisions, each with its probability, in a shape code can use directly. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That targets the layer around generative models rather than the models themselves. Routers choosing which model handles a request, agents deciding whether a step is safe, guardrails checking a reply and pipelines filing documents all need an option, a yes or no, or a score with a confidence value. MOBIUS is built for exactly those calls, and the team says its own voice agent already routes every turn with one MOBIUS read. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "128 questions, one read"
+    },
+    {
+      "t": "p",
+      "x": "A request can carry 1 to 128 questions about one input. The core reads the whole input once, attending in both directions, and reads each core question at its own readout position, so a question adds a few tokens rather than another pass over the input. Inputs are text or JSON, images up to 1.6 megapixels and 64 per request, videos up to 10 minutes and PDFs up to 50 pages, each PDF page read as an image together with its text layer. The context covers 65,536 positions for the input and the longest question. [1][3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Choice picks the best-fitting option from up to 255 and returns every option's probability. [1]",
+        "Yes or no says whether a statement is true, with its probability, and score rates a level on up to 10 levels with the expected level. [1]",
+        "Six extensions add extract for field values, span for labelled mentions, verify for checking an answer against its source, relation across 96 types, box for locating an object and track for following it through video. [1][2]",
+        "You describe options, labels and fields in plain words, with no fine-tuning, no prompt templates and no output parsing, according to the team. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The architecture explains the speed claim. MOBIUS-1 has about 28.4 billion parameters including the vision tower: a 26.51 billion parameter language model, the vision tower and adapter, and a 1.7 million parameter readout in place of the usual language-model head. The six extensions are branches on that frozen core, each with its own adapter and heads, read in a second pass. The team says loading them leaves the core's answers exactly the same, bit for bit. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the team's own numbers show"
+    },
+    {
+      "t": "p",
+      "x": "In the team's own measurements, eight core questions about a 2,000 token text took a median 333 ms, against 299 ms for one question, and 128 questions took 1.5 seconds. Those medians are BF16 on one AMD Instinct MI325X, the hardware the model was also trained on, and no independent replication had been published at release. Extensions cost extra: a box question adds about 350 ms on average, span about 200 ms and extract about 70 ms in the same setup. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Calibration is the second claim that matters for routing thresholds. The model card reports an expected calibration error of 0.03 on a held-back half of the public suite, which the announcement explains as a 0.9 meaning about nine times in ten. On the Jev Decision Index public suite, edition 0.3, the team reports 74.02 plus or minus 0.48 from its own measurement on a held-back half, with the official board score still to replace that figure. Treat both as vendor numbers until independent users reproduce them on their own data and hardware. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Open weights, three sizes of footprint"
+    },
+    {
+      "t": "p",
+      "x": "The licence is plain Apache 2.0, which permits commercial use and modification, and the weights come in three precisions. BF16 is the reference build and needs one GPU with about 64 GB of memory on CUDA or ROCm. FP8 serves in about 36 GiB and, the team says, gives the same answer as BF16 on 99.3 percent of questions. INT4 lists 15.7 GB of language-model weights and about 21 GiB of GPU memory at peak, unpacking each weight as its layer runs, so it uses less memory but runs slower. The six extensions add about 3.4 GB of weights and can be loaded selectively or not at all. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "There are also hosted routes for a first look: a free API and a Hugging Face Space that needs no key, plus a serving recipe for your own cluster through the vLLM Semantic Router runtime. Locally, the Transformers quick start loads the model with trust_remote_code, which is worth reviewing before running, as with any remote code. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The team's own limitations are specific. Span can return partial or empty values for some date and clock formats and on long documents and dense tables. Extract can pick the wrong one of several similar values, such as an invoice's line amounts. And only one copy of the remote code can load per Python process, a bug the card says version 1.1 fixes. For guardrails or compliance thresholds, the practical test is calibration on your own cases, not the headline 0.03. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is MOBIUS 1.0?",
+      "a": "An open foundation decision model family from the vLLM Semantic Router team, released on 24 December 2026 under Apache 2.0. MOBIUS-1 reads text, images, video or PDFs once and answers up to 128 questions with probabilities, without generating text. [1][2]"
+    },
+    {
+      "q": "How many parameters does MOBIUS-1 have?",
+      "a": "About 28.4 billion including the vision tower, made up of a 26.51 billion parameter language model, the vision tower and adapter, and a 1.7 million parameter readout. Each extension adds about 0.1 billion, relation about 0.3 billion. [1]"
+    },
+    {
+      "q": "What question types does MOBIUS 1.0 support?",
+      "a": "Nine: choice, yes or no and score from the core model, plus extract, span, verify, relation, box and track as extensions on the frozen core. Choice supports up to 255 options and relation 96 types. [1][2]"
+    },
+    {
+      "q": "How fast is MOBIUS 1.0?",
+      "a": "In the team's own test, eight core questions about a 2,000 token text took a median 333 ms and 128 took 1.5 seconds, in BF16 on one AMD Instinct MI325X. No independent replication had been published at release. [1][3]"
+    },
+    {
+      "q": "What hardware does MOBIUS-1 need?",
+      "a": "BF16 needs one GPU with about 64 GB of memory. The FP8 build serves in about 36 GiB, and INT4 lists 15.7 GB of weights with about 21 GiB at peak, running slower. [1]"
+    },
+    {
+      "q": "Is MOBIUS 1.0 open source?",
+      "a": "The weights are released under Apache 2.0 in BF16, FP8 and INT4, which permits commercial use and modification. A free API and a no-key Space are also offered for trying it. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "vllm-sr/mobius-1 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "MOBIUS 1.0: one read, every decision",
+      "publisher": "vLLM Semantic Router",
+      "url": "https://vllm-semantic-router.netlify.app/blog/mobius-1-0-one-read-every-decision",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "MOBIUS 1.0: vLLM Semantic Router Decision Model",
+      "publisher": "TSN",
+      "url": "https://tsnmedia.org/vllm-semantic-router-mobius-1/",
+      "accessed": "2026-12-24"
+    }
+  ]
+}
