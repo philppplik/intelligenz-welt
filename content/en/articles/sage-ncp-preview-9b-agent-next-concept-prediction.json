@@ -1,0 +1,136 @@
+{
+  "slug": "sage-ncp-preview-9b-agent-next-concept-prediction",
+  "lang": "en",
+  "type": "news",
+  "title": "Sage-NCP 9B Agent: Open Model Predicts Four Tokens as One Concept",
+  "dek": "InternLM released Sage-NCP-Preview-9B-Agent on 24 December 2026 under Apache 2.0. The 8.9B tool-use model plans a concept for the next four tokens, with a 262,144 token context.",
+  "published": "2026-12-24T12:00:54+01:00",
+  "modified": "2026-12-24T12:00:54+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP-Preview-9B-Agent",
+    "InternLM",
+    "Next Concept Prediction",
+    "open source AI",
+    "AI agents",
+    "tool use"
+  ],
+  "key_takeaways": [
+    "InternLM released the Sage-NCP-Preview 9B family on 24 December 2026 under Apache 2.0. The Agent checkpoint has 8.9 billion parameters and a 262,144 token context window. [1][2]",
+    "Next Concept Prediction means the model predicts a concept representation of the next four tokens alongside the next token itself, then still writes those tokens one at a time. [1]",
+    "Half of its 32 layers are concept predictor layers that process one pooled position per four tokens. For a 4,096 token prompt that is 1,024 positions, 75 percent fewer than a token level layer. [1][2]",
+    "In InternLM's own table the Agent leads four rival models on two of eight benchmarks, AutomationBench at 15.17 and tau3-Bench Banking at 20.62, and trails on the other six. [1][3]",
+    "Serving is the catch for now: the documented path is LMDeploy in BF16 on one NVIDIA H200, the API server defaults to 32,768 tokens per session, and vLLM support is still under upstream review. [1]"
+  ],
+  "hero": {
+    "alt": "Bookbinding workshop bench with four blank cream paper sheets folded into one stitched booklet signature, blue linen thread, brass tools and shelves of blank cloth-bound books by a tall window",
+    "caption": "Four sheets, one signature: Sage-NCP predicts a concept for the next four tokens before writing them. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "InternLM, the model team at Shanghai Artificial Intelligence Laboratory, released the Sage-NCP-Preview 9B family on 24 December 2026 under Apache 2.0. The Agent checkpoint is an 8.9 billion parameter dense model fine-tuned for reasoning and multi-step tool use, with thinking mode enabled by default and a context window of 262,144 tokens. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The agent loop is the familiar one, with the responsibility split stated plainly. The model requests a tool call, inspects the result and decides what to do next, while your application validates and executes each authorized call and returns the result. InternLM trained the checkpoint with supervised fine-tuning on reasoning and tool use examples, without reinforcement learning. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Thinking in four token concepts"
+    },
+    {
+      "t": "p",
+      "x": "The architecture is the news. Alongside ordinary next token prediction, Sage learns to predict a concept representation of the next four tokens, the Next Concept Prediction that gives NCP its name. The encoder averages the hidden states of tokens 1 to 4 into a concept, the predictor estimates the concept for tokens 5 to 8, and the decoder uses that prediction to generate tokens 5 to 8 one at a time. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Three parts: an 8 layer token encoder, a 16 layer concept predictor and an 8 layer token decoder, so half of the 32 layers work on concepts rather than tokens. [1][2]",
+        "Each group of four layers holds three Gated DeltaNet layers and one Multi-head Latent Attention layer. [1]",
+        "The predictor uses 32 codebooks of 128 vectors each, combined into a 4,096 dimensional concept vector. [1]",
+        "For a 4,096 token prompt, each concept predictor layer processes 1,024 positions, 75 percent fewer than a token level layer, while encoder and decoder still process every token. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "That design targets the cost of long inputs. In InternLM's own tests the Base checkpoint decoded 2.60 times as fast as Qwen3.5-9B-Base and used 42.8 GiB of peak GPU memory with 16 concurrent requests of 192K input tokens each. Those are vendor measurements of the Base checkpoint in a stress test, not of the Agent doing tool work, and the card says Agent throughput and memory depend on workload and serving setup. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "First on two benchmarks, behind on six"
+    },
+    {
+      "t": "p",
+      "x": "InternLM evaluated the Agent against Qwen3.5-9B, Ministral-3-8B-Reasoning-2512, Granite4.2-8B and Gemma 4 12B IT across eight tool use, coding and search benchmarks. It leads that field on exactly two: AutomationBench with a strict pass rate of 15.17 against Gemma's 10.50, and tau3-Bench Banking at 20.62 pass@1 against 11.34. Both wins are low in absolute terms, so the best model in the table still missed the strict AutomationBench criterion on about 85 percent of its 600 tasks. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "On the other six it trails at least one rival. Terminal-Bench v2.1 is the clearest gap, 16.46 pass@1 against 30.38 for Qwen3.5-9B, fourth of the five models. SkillsBench Text scores 19.04 against Gemma's 24.95, GDPval Text 53.45 against Granite's 57.95, and SWE-Bench Pro Verified 26.95 resolved against Granite's 32.83. Every score comes from InternLM's AgentCompass harness with one rollout per task, several benchmarks ran on text-only subsets, and independent evaluation had not yet happened at release. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Open weights, narrow serving path"
+    },
+    {
+      "t": "p",
+      "x": "The weights and bundled code are Apache 2.0, which permits commercial use and modification, and the family was pretrained on 20 trillion tokens of English and Chinese text, code, scientific documents and patents, according to independent coverage of the release. The release also includes ten intermediate pretraining checkpoints spanning 2 trillion to 20 trillion tokens, so researchers can inspect the ladder and not just the finish line. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Running it today means adopting InternLM's stack. The LMDeploy pipeline runs the Agent in BF16 on one NVIDIA H200, the weights take about 18 GB, the local API server handles one conversation at a time and defaults to 32,768 tokens per session, with the full 262,144 available only when raised manually within GPU memory. Sage-NCP support in vLLM is under upstream review, with a feature branch for Hopper GPUs or newer. The reference Transformers code recomputes the full prefix at each decoding step and needs trust_remote_code, which the card tells users to review first. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "InternLM's own limitations are blunt: the Agent accepts and generates text only, can make factual, mathematical and programming errors, and its benchmark results do not establish uniform accuracy across the full context window. Verify important answers, run generated code in isolation, and authorize each tool call before granting access to local resources or external services. The Preview in the name is doing honest work. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Sage-NCP-Preview-9B-Agent?",
+      "a": "An 8.9 billion parameter dense model from InternLM, released on 24 December 2026 and fine-tuned for reasoning and multi-step tool use with thinking enabled by default. Its context window is 262,144 tokens. [1][2]"
+    },
+    {
+      "q": "What is Next Concept Prediction?",
+      "a": "Alongside predicting the next token, the model predicts a concept representation of the next four tokens. A 16 layer concept predictor works on one pooled position per four tokens, and an 8 layer decoder then writes those tokens one at a time. [1]"
+    },
+    {
+      "q": "Is Sage-NCP-Preview-9B-Agent open source?",
+      "a": "The model weights and bundled code are released under the Apache License 2.0, which permits commercial use and modification. [1][2]"
+    },
+    {
+      "q": "How well does Sage-NCP-Preview-9B-Agent score?",
+      "a": "In InternLM's own table it leads four rival models on two of eight benchmarks, AutomationBench at 15.17 and tau3-Bench Banking at 20.62, and trails on the other six, including Terminal-Bench v2.1 at 16.46 against 30.38 for Qwen3.5-9B. Scores use one rollout per task and had no independent replication at release. [1][3]"
+    },
+    {
+      "q": "What hardware does Sage-NCP-Preview-9B-Agent need?",
+      "a": "The documented LMDeploy path runs BF16 on one NVIDIA H200, with about 18 GB for the weights plus environment space. The API server defaults to 32,768 tokens per session and serves one conversation at a time. [1]"
+    },
+    {
+      "q": "Does Sage-NCP-Preview-9B-Agent run in vLLM?",
+      "a": "Not in a stable release yet. Support is under upstream review in vLLM, with a feature branch targeting NVIDIA Hopper GPUs, H100 or H200, or newer. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "internlm/Sage-NCP-Preview-9B-Agent model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: an 8.9B tool-use model that predicts four tokens as one concept",
+      "publisher": "TAU-HOME.COM",
+      "url": "https://tau-home.com/en/post/sage-ncp-preview-9b-agent-next-concept-prediction-tool-use/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Sage-NCP 9B Agent: First on Two Benchmarks, Fourth on Terminal-Bench",
+      "publisher": "alfw.ai",
+      "url": "https://alfw.ai/article/sage-ncp-preview-9b-agent-mixed-benchmarks/",
+      "accessed": "2026-12-24"
+    }
+  ]
+}
