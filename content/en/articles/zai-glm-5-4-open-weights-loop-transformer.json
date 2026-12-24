@@ -1,0 +1,128 @@
+{
+  "slug": "zai-glm-5-4-open-weights-loop-transformer",
+  "lang": "en",
+  "type": "news",
+  "title": "Z.ai GLM-5.4 Open Weights: 754B Loop Transformer in 780 GB",
+  "dek": "Z.ai published GLM-5.4 open weights on Hugging Face on 23 December 2026. The 754 billion parameter Loop Transformer runs 28 layers twice, but self-hosting needs a data-centre node.",
+  "published": "2026-12-24T08:02:08+01:00",
+  "modified": "2026-12-24T08:02:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GLM-5.4",
+    "Z.ai",
+    "open weights",
+    "Loop Transformer",
+    "Hugging Face",
+    "AI model"
+  ],
+  "key_takeaways": [
+    "Z.ai published the GLM-5.4 open weights on Hugging Face on 23 December 2026, about a month after the model launched inside its own products on 23 November. [2][3]",
+    "The checkpoint holds 753.99 billion parameters in 780 GB of MXFP8 files across 282 safetensors files, including a 24-layer vision encoder. [2][3]",
+    "GLM-5.4 is Z.ai's first flagship on a Loop Transformer: 78 stored decoder layers do 106 layers of work per token because a 28-layer middle block runs twice. [1][2][3]",
+    "Context is 1,048,576 tokens with up to 128K output, and input covers text, images, video and files. The hosted API costs 1.40 dollars per million input tokens and 4.40 dollars per million output tokens. [2][3]",
+    "The custom GLM-5.4 License is permissive for most commercial use, but model-as-a-service operators above 1 billion dollars in group revenue over 12 months must pass a Z.ai security review first. [2][3]"
+  ],
+  "hero": {
+    "alt": "Data-centre aisle with tall dark server racks and a thick blue fibre cable looping in a circle in the foreground",
+    "caption": "Stored once, run twice: GLM-5.4 loops its middle layers instead of storing a deeper network. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Z.ai published the open weights of GLM-5.4 on Hugging Face on 23 December 2026. The model first launched on 23 November inside ZCode, Z.ai Chat and the GLM Coding Plan, while the public API and the weights were held back for extra security review. Now both routes are live: call glm-5.4 over the Z.ai API, or download the checkpoint and serve it yourself. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "On its model card, Z.ai calls GLM-5.4 its first flagship model built on the Loop Transformer architecture and says it reaches intelligence levels comparable to 2T to 3T parameter models. That comparison is the maker's own claim. Independent coverage notes there is no benchmark table on the model card and no independent evaluation of the full model in hand at publication, so the claim should be read as a vendor statement until outside tests land. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "78 layers stored, 106 layers run"
+    },
+    {
+      "t": "p",
+      "x": "A regular transformer runs each token through every layer once, so 106 layers of depth means 106 layers of weights in GPU memory. GLM-5.4 stores 78 physical decoder layers in three stages: 26 prelude layers run once, a 28-layer middle block runs twice with the same weights, and 24 coda layers run once at the end. Each token therefore gets 26 plus 28 plus 28 plus 24, which is 106 layers of processing from 78 layers on disk. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Looping is not free depth. Running the middle block again takes extra compute on every token, and simply repeating layers on an existing base model makes activation scales drift. Z.ai describes per-token gates for each pass, so the first pass writes conservatively to build global context and the second pass opens the gates to refine the state. Two shortcuts keep the second pass from doubling the 1M-token KV cache: it reuses the global cache from the first pass with only a fresh 128-token sliding window, and it reuses the sparse attention picks instead of recomputing them. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What is in the download"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Size: 753.99 billion parameters, including a 24-layer vision encoder and a one-layer prediction head, in 780,251,820,498 bytes of MXFP8 weights across 282 safetensors files. A BF16 copy runs to about 1.5 TB. [2][3]",
+        "Shape: a mixture-of-experts model where 8 of 256 routed experts plus one shared expert activate per token in each sparse layer, with about 32 billion parameters active per token by the vLLM recipe figure. [2][3]",
+        "Context and input: 1,048,576 tokens of context, up to 128K output, and text, images, video and files as input. [2][3]",
+        "Serving: the model card lists SGLang, vLLM, TokenSpeed and Transformers. Day-zero recipes target multi-GPU nodes, with the smallest listed vLLM setup at four GB300 GPUs or a node of eight B300s. [1][3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "That makes GLM-5.4 a data-centre download, not a single-card model. The weights alone take about 780 GB before any KV cache or runtime overhead, so the practical rental unit is a GPU node. For most builders, the honest comparison stays the hosted API at 1.40 dollars per million input tokens, 0.26 dollars cached and 4.40 dollars per million output tokens, the same prices as GLM-5.3, until quantised builds and stable engine releases land. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The licence line to read"
+    },
+    {
+      "t": "p",
+      "x": "Downloadable does not mean MIT. GLM-5.4 ships under its own GLM-5.4 License, tagged as other on Hugging Face, with permission to use, copy, modify, fine-tune, redistribute and sell. The condition sits in Clause 2: a model-as-a-service operator whose combined revenue with affiliates exceeds 1 billion dollars over any consecutive 12 months must pass a Z.ai security review before commercial use, with the scope reasonably determined by Z.ai. Independent coverage reports that threshold was cut from 10 billion dollars to 1 billion dollars in a licence update on release day itself. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "For ordinary self-hosters that gate is unlikely to bite, and the licence excludes end-user products that embed the model in specific features. Anyone planning to sell GLM-5.4 inference to third parties should still read Clause 2 before building on it. One more practical note from Z.ai's own documentation: thinking mode cannot be switched off on the API, and the company flags overly long marathon thinking loops as a known limitation, so simple requests can burn long hidden reasoning traces. [2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When were the GLM-5.4 open weights released?",
+      "a": "Z.ai published them on Hugging Face on 23 December 2026, about a month after GLM-5.4 launched inside Z.ai products on 23 November 2026. [2][3]"
+    },
+    {
+      "q": "How big is GLM-5.4?",
+      "a": "The checkpoint holds 753.99 billion parameters in about 780 GB of MXFP8 weights across 282 safetensors files, including a 24-layer vision encoder. A BF16 copy runs to about 1.5 TB. [2][3]"
+    },
+    {
+      "q": "What is the Loop Transformer in GLM-5.4?",
+      "a": "GLM-5.4 stores 78 decoder layers and runs a 28-layer middle block twice, so each token passes through 106 layers of compute. Z.ai says this reaches intelligence comparable to 2T to 3T parameter models, which is a vendor claim without independent verification so far. [1][2][3]"
+    },
+    {
+      "q": "Can I run GLM-5.4 on one GPU?",
+      "a": "No. The weights alone take about 780 GB, and day-zero serving recipes target multi-GPU nodes such as four GB300 GPUs or eight B300s. The hosted API is the practical route for most users. [2][3]"
+    },
+    {
+      "q": "What does the GLM-5.4 API cost?",
+      "a": "Z.ai lists 1.40 dollars per million input tokens, 0.26 dollars for cached input and 4.40 dollars per million output tokens, the same prices as GLM-5.3. Thinking mode cannot be switched off. [2][3]"
+    },
+    {
+      "q": "Is GLM-5.4 open source under MIT?",
+      "a": "No. It ships under a custom GLM-5.4 License. Most commercial use is permitted, but model-as-a-service operators above 1 billion dollars in group revenue over 12 months must pass a Z.ai security review first. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "zai-org/GLM-5.4 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "GLM-5.4 open weights: how looped layers work, the license, and hosting",
+      "publisher": "Flavio Copes",
+      "url": "https://flaviocopes.com/glm-5-4/",
+      "accessed": "2026-12-24"
+    },
+    {
+      "title": "Z.ai releases GLM-5.4's open weights: a 754B Loop Transformer in a 780 GB download",
+      "publisher": "GPUJournal",
+      "url": "https://gpujournal.ai/story/z-ai-glm-5-4-open-weights-dec-23",
+      "accessed": "2026-12-24"
+    }
+  ]
+}
