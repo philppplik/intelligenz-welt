@@ -1,0 +1,95 @@
+{
+  "slug": "ling-3-3-flash-dspark-draft-model",
+  "lang": "en",
+  "type": "news",
+  "title": "How the DSpark drafter fits into Ling-3.3-flash",
+  "dek": "DSpark is a separate checkpoint for speculative decoding with Ling-3.3-flash. It does not replace the main model or count as a second base model.",
+  "published": "2026-12-25T13:45:00+01:00",
+  "modified": "2026-12-25T13:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling",
+    "Open Weights",
+    "Multimodale KI"
+  ],
+  "key_takeaways": [
+    "The model card describes DSpark as a speculative decoding drafter. [1][2]",
+    "The main checkpoint remains part of the documented setup. [1]",
+    "The card lists serving paths both with and without the drafter. [1][3]"
+  ],
+  "hero": {
+    "alt": "Two offset film reels",
+    "caption": "Two offset film reels.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ling-3.3-flash has a companion download named Ling-3.3-flash-dspark. The model card assigns it a role in producing output. It is not a second general-purpose base model. The serving setup keeps the main Ling-3.3-flash checkpoint in place and adds the drafter. The developers also describe a version of their setup without the drafter, so the two paths can be tested separately. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A draft is a proposal"
+    },
+    {
+      "t": "p",
+      "x": "Speculative decoding lets a drafter propose a group of likely next tokens. The main path checks the proposed tokens. If many proposals are accepted, the runtime may need fewer separate decoding passes. If few are accepted, that advantage can shrink. The model card shows how its developers connect DSpark to the main checkpoint. It does not establish a speedup for every use of the model. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Even when draft tokens are accepted, the part of the request that feels slow may be somewhere else. Preparing a video or processing a long prompt can take time before any text starts to come back. Concurrent traffic can also change what limits the runtime. It helps to distinguish the wait for the first output token from the rate at which subsequent tokens arrive. Those measurements can point to different bottlenecks."
+    },
+    {
+      "t": "h2",
+      "x": "Compare against serving without DSpark"
+    },
+    {
+      "t": "p",
+      "x": "For a useful comparison, keep the hardware, inputs and output settings as close as possible. Start with the documented path without the drafter. Then enable DSpark and replay the same workload. Record memory, throughput and the spread of response times, not just their average. A gain for short requests can mask a slowdown for a smaller but important group of long requests. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The serving examples show large multi-GPU configurations. The draft checkpoint does not make the primary download smaller, because the serving recipe needs both downloads rather than swapping one for the other. That distinction matters when allocating disk and memory. The repositories establish access to the weights and the card describes running a service yourself. Neither shows that the developer operates a public hosted endpoint for this checkpoint. We did not run a speed comparison. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "A short classification and a long written answer also offer different chances to recover the cost of drafting. Report them separately before generalizing from a single throughput figure."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ling-3.3-flash model card",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "DSpark draft checkpoint",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash commit history",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash Hub metadata",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can DSpark replace the main download?",
+      "a": "No. The documented recipe loads the main Ling-3.3-flash checkpoint alongside it. [1][2]"
+    },
+    {
+      "q": "Is the example a public hosted API?",
+      "a": "No. It describes a self-hosted service, not an endpoint run by the developer. [1]"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "slug": "ling-3-3-flash-564b-25b-moe-explained",
+  "lang": "en",
+  "type": "news",
+  "title": "Ling-3.3-flash: 564B total, 25B active per token",
+  "dek": "The model card lists 564 billion parameters overall and 25 billion active per token. The smaller figure does not tell you how much memory is needed.",
+  "published": "2026-12-25T13:45:00+01:00",
+  "modified": "2026-12-25T13:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling",
+    "Open Weights",
+    "Multimodale KI"
+  ],
+  "key_takeaways": [
+    "The card rounds to 560 billion in its introduction and lists 564 billion in its architecture table. [1]",
+    "The 25 billion active parameters are a per-token figure. [1]",
+    "Hub metadata lists mostly FP8 parameters, with smaller BF16 and FP32 portions. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanical rotary selector",
+    "caption": "Mechanical rotary selector.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ling-3.3-flash is described with three numbers that are easy to confuse. The model card starts with 560 billion parameters. Its architecture table lists 564 billion total and 25 billion active. The Hub counts about 564.47 billion parameters across the Safetensors files. The first two descriptions of total size are rounded at different levels of precision. The active figure describes a different property. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What gets selected for a token"
+    },
+    {
+      "t": "p",
+      "x": "A mixture-of-experts model has multiple subnetworks for part of its computation. The model can route different tokens through different parts of the network. The 25 billion active parameters therefore do not identify a permanent subset that someone can download as a standalone 25B model. The next token may use a different route, so the serving system must still have access to the weights for the possible routes. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The card labels the architecture Hybrid-linear MoE. That label and the activation count describe the model design, not its observed speed. A distributed runtime can spend time moving information between accelerators or waiting on memory. The actual impact will depend on the workload, the precision used by the runtime and the layout of the hardware. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Files and accelerator memory answer different questions"
+    },
+    {
+      "t": "p",
+      "x": "The Hub records about 566.7 GB of Safetensors data. Most of the parameters are in F8_E4M3, an FP8 format. Smaller portions are listed as BF16 and FP32. Those are storage formats, so this is not a claim that every operation at runtime uses FP8. The figure also does not establish how much of a distributed checkpoint has to reside on any one card. [2]"
+    },
+    {
+      "t": "p",
+      "x": "A resource estimate has to include other working memory as well. Temporary buffers, long-context state and the way requests are batched all matter. The configurations described by the developers use multiple large GPUs. They are documented examples, not a minimum-hardware guarantee derived from the number of active parameters. We did not run a serving test. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For a practical comparison with a dense model, it helps to record the total loaded data, the time before the first output token and the rate of subsequent output. Those measurements answer different operational questions. The number of active parameters does not directly answer any of them."
+    },
+    {
+      "t": "p",
+      "x": "Also separate the first download from recurring requests. Loading a local copy and transferring hundreds of gigabytes over a network are different costs, neither of which is part of the per-token active count. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ling-3.3-flash model card",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash Hub metadata",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is this a 25B download?",
+      "a": "No. The active count describes the route for one token, not the size of the checkpoint. [1][2]"
+    },
+    {
+      "q": "How large are the Safetensors files?",
+      "a": "The Hub records 566,702,211,967 bytes, about 566.7 decimal GB. [2]"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "ling-3-3-flash-text-image-video-inputs",
+  "lang": "en",
+  "type": "news",
+  "title": "Ling-3.3-flash accepts text, images and video",
+  "dek": "The model card lists text, image and video input. A useful evaluation separates evidence in individual frames from events that unfold over time.",
+  "published": "2026-12-25T13:45:00+01:00",
+  "modified": "2026-12-25T13:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling",
+    "Open Weights",
+    "Multimodale KI"
+  ],
+  "key_takeaways": [
+    "The card lists text, still images and video as input modalities. [1]",
+    "The developer profile links inclusionAI to Ant Group. [2]",
+    "The documented serving instructions concern self-hosting. [1][3]"
+  ],
+  "hero": {
+    "alt": "Camera with optical filters",
+    "caption": "Camera with optical filters.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "inclusionAI describes Ling-3.3-flash as a native multimodal model. Its official card lists text, still images and video as inputs. This matters for an application that has to answer questions from visual evidence rather than text alone. The description does not establish whether a particular runtime will take the same file types or sample frames in the same way as the developer's setup. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "From a single image to a sequence of events"
+    },
+    {
+      "t": "p",
+      "x": "A question about one image can turn on a simple visual detail, such as which side of a scene contains an object. When there are several images, attribution becomes part of the answer: which image shows the detail? In video, order can matter as much as recognition. Knowing whether something happened before or after a movement requires more information than identifying the object in one useful frame."
+    },
+    {
+      "t": "p",
+      "x": "A poorly chosen test can blur those requirements. If the accompanying text gives away the answer, a correct response is weak evidence that the model used the visual input at all. A tiny event can also disappear if the client samples frames sparsely. Comparing otherwise identical questions with and without the relevant visual material helps show what the system is actually using. Checking the prepared frames can also expose an input failure."
+    },
+    {
+      "t": "h2",
+      "x": "What the release does not establish"
+    },
+    {
+      "t": "p",
+      "x": "The weights are publicly available. The card describes serving the model yourself and the history shows a Day-0 update to the instructions. Those facts do not establish a public video service run by the developer. Nor does support for video as an input establish video generation or make a live stream a supported interface for a given deployment. [1][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "A useful evaluation set isolates different problems: fine detail in one frame, attribution across several images, and order across events. Add cases where the needed evidence is contradictory or absent. Check an answer against the frame that should support it as well as against a score. That can distinguish a reasonable description from a response that found the actual evidence. We did not run the model on such a set for this report."
+    },
+    {
+      "t": "p",
+      "x": "One design pairs two clips from the same scene with opposite event ordering. This makes it harder to answer correctly from background cues or world knowledge alone."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ling-3.3-flash model card",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "inclusionAI organization",
+      "url": "https://huggingface.co/inclusionAI",
+      "publisher": "Ant Group / inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash commit history",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash Hub metadata",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Ling-3.3-flash generate video?",
+      "a": "The checked model card confirms video input. It does not establish video output. [1]"
+    },
+    {
+      "q": "Is there an official public video API?",
+      "a": "No such service was verified. The sources document downloads and serving examples. [1][4]"
+    }
+  ]
+}

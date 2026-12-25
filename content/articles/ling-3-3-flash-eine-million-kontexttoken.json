@@ -1,0 +1,103 @@
+{
+  "slug": "ling-3-3-flash-eine-million-kontexttoken",
+  "lang": "de",
+  "type": "news",
+  "title": "Ling-3.3-flash: Was eine Million Kontexttoken heißt",
+  "dek": "inclusionAI nennt eine Million Kontexttoken. Für lange Dokumente und Videos zählen daneben die Aufbereitung der Eingabe, der Speicher und die Wartezeit.",
+  "published": "2026-12-25T13:45:00+01:00",
+  "modified": "2026-12-25T13:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling",
+    "Open Weights",
+    "Multimodale KI"
+  ],
+  "key_takeaways": [
+    "Der Hersteller dokumentiert eine Million Kontexttoken als Modellgrenze. [1]",
+    "Es gibt ein Betriebsbeispiel für nativen 1M-Kontext auf mehreren GPUs. [1][2]",
+    "Die Modellkarte nennt auch Bild- und Videoeingaben; Token sind keine Sekunden. [1]"
+  ],
+  "hero": {
+    "alt": "Gefalteter Papierstreifen",
+    "caption": "Gefalteter Papierstreifen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ling-3.3-flash ist laut Modellkarte für einen Kontext von einer Million Token ausgelegt. Ein großer Kontext erweitert, was der Laufzeit bei einer Anfrage vorliegen kann. Er zeigt für sich genommen nicht, wie gut das Modell am Ende einen Satz am Anfang wiederfindet oder einen Widerspruch zwischen zwei weit auseinanderliegenden Passagen erkennt. Diese Unterscheidung gilt auch dann, wenn ein Testsystem die gesamte Eingabe annimmt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in den Kontext gelangt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Eingabe an ein multimodales System besteht nicht zwangsläufig aus einem einzigen Text. Sie kann Anweisungen, mehrere Dokumentteile, Bildmaterial, ausgewählte Videoframes und bisherige Antworten umfassen. Diese Bestandteile werden nicht alle auf dieselbe Weise vorbereitet. Wer eine Eingabe in Seitenzahlen oder Videominuten plant, muss deshalb erst prüfen, wie der verwendete Eingabepfad daraus Modellkontext macht. Eine Clip-Laufzeit ist keine Tokenzahl. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte zeigt einen nativen Ein-Million-Token-Aufbau für mehrere GPUs. Die Day-0-Historie gehört zur Betriebsdokumentation, nicht zum Nachweis einer einzigen Wartezeit für alle Eingaben. Ein Betreiber muss messen, wann die erste Antwort beginnt und wie viele gleichzeitige Anfragen bei langen Eingaben noch tragbar sind. Kurze Prüfungen ohne konkurrierende Anfragen können ein unrealistisch günstiges Bild zeigen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein langer Test aussagekräftiger wird"
+    },
+    {
+      "t": "p",
+      "x": "Für Dokumente eignet sich als erster Test ein bekanntes Detail, das einmal weit vorn und einmal weit hinten steht. Aussagekräftiger wird die Prüfung, wenn mehrere fast gleiche Werte vorkommen und die Antwort mit der passenden Fundstelle übereinstimmen muss. Eine Frage ohne Antwort im Material ist ebenfalls nützlich: Das Modell soll dann die Lücke benennen, statt einen plausiblen Wert zu erfinden."
+    },
+    {
+      "t": "p",
+      "x": "Für Bild- oder Videoaufgaben ist zusätzlich wichtig, ob der benötigte visuelle Hinweis nach der Aufbereitung überhaupt noch vorliegt. Wenn ein kurzer Vorgang zwischen zwei ausgewählten Frames liegt, ist ein falsches Ergebnis nicht automatisch eine Schwäche des Sprachmodells. Deshalb sollten Testprotokolle die Eingabe nach der Aufbereitung, die tatsächliche Kontextlänge und die Wartezeit erfassen. Die Redaktion hat den Grenzfall nicht selbst ausgeführt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Entscheidung zwischen einem einzigen langen Kontext und einer begrenzten Auswahl von Abschnitten bietet sich ein direkter Vergleich an. Beide Systeme sollten dieselben Fragen und dieselben Belege verwenden. Bei der kürzeren Variante kann die Auswahl das entscheidende Detail auslassen. Beim langen Kontext bleibt zu prüfen, ob das Modell unter vielen ähnlichen Stellen die richtige findet. Eine Auswertung nach Fragetyp zeigt, wo sich der zusätzliche Aufwand bezahlt macht."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ling-3.3-flash model card",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash commit history",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich aus 1M Token eine Clip-Länge berechnen?",
+      "a": "Nicht ohne die konkrete Aufbereitung: etwa die Anzahl der Frames und den übrigen Kontext. [1]"
+    },
+    {
+      "q": "Garantiert das Limit, dass Details erhalten bleiben?",
+      "a": "Nein. Die Zahl beschreibt den Kontextumfang, nicht die Zuverlässigkeit bei einer bestimmten Frage. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "inclusionAI nennt eine Million Kontexttoken. Für lange Dokumente und Videos zählen daneben die Aufbereitung der Eingabe, der Speicher und die Wartezeit.",
+  "related": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-564b-25b-moe",
+    "ling-3-3-flash-text-bild-video-eingaben",
+    "ling-3-3-flash-dspark-drafter-eigenbetrieb"
+  ],
+  "short_answer": "Die Modellkarte von Ling-3.3-flash nennt eine Million Kontexttoken für das multimodale Modell. Daraus lässt sich weder eine maximale Videodauer noch eine garantierte Trefferquote bei langen Eingaben ableiten. Für den praktischen Einsatz sollten Teams Aufbereitung, Wiederfinden von Details und Wartezeit getrennt prüfen.",
+  "internal_link_proposals": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-564b-25b-moe",
+    "ling-3-3-flash-text-bild-video-eingaben",
+    "ling-3-3-flash-dspark-drafter-eigenbetrieb"
+  ],
+  "backlink_proposals": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-564b-25b-moe"
+  ]
+}

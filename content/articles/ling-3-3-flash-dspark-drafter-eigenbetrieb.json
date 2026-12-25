@@ -1,0 +1,115 @@
+{
+  "slug": "ling-3-3-flash-dspark-drafter-eigenbetrieb",
+  "lang": "de",
+  "type": "news",
+  "title": "Ling-3.3-flash: Wo der DSpark-Drafter hilft",
+  "dek": "DSpark ist ein separater Zusatz für spekulatives Decoding mit Ling-3.3-flash. Er ersetzt das Hauptmodell nicht und ist kein zweites Basismodell.",
+  "published": "2026-12-25T13:45:00+01:00",
+  "modified": "2026-12-25T13:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling",
+    "Open Weights",
+    "Multimodale KI"
+  ],
+  "key_takeaways": [
+    "Die Modellkarte führt DSpark als Drafter für spekulatives Decoding. [1][2]",
+    "Der Hauptcheckpoint bleibt Teil der dokumentierten Konfiguration. [1]",
+    "Die Karte listet Betriebsbeispiele mit und ohne Drafter. [1][3]"
+  ],
+  "hero": {
+    "alt": "Zwei versetzte Filmspulen",
+    "caption": "Zwei versetzte Filmspulen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Mit Ling-3.3-flash gibt es einen zweiten Downloadnamen: Ling-3.3-flash-dspark. Laut Modellkarte übernimmt dieses Entwurfsmodell einen Teil des Ausgabewegs. Es ist kein eigenständiges neues Basismodell der Familie. Das Hauptmodell bleibt in der Konfiguration enthalten. Auch ohne DSpark ist ein Betriebsweg dokumentiert, sodass die beiden Varianten unter vergleichbaren Bedingungen ausprobiert werden können. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Vorschlagen ist nicht Entscheiden"
+    },
+    {
+      "t": "p",
+      "x": "Bei spekulativem Decoding kann ein Drafter mehrere mögliche nächste Token vorschlagen. Der Hauptpfad prüft diese Vorschläge in Gruppen. Passen viele davon, kann die Laufzeit mit weniger einzelnen Dekodierschritten auskommen. Passen wenige, fällt der mögliche Vorteil kleiner aus. Die vorliegenden Betriebsrezepte zeigen, wie die Entwickler DSpark einbinden; sie ersetzen keine Messung für ein beliebiges System. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein angenommener Vorschlag verkürzt auch nicht automatisch jede Anfrage. Wenn der größte Teil der Wartezeit auf die Aufbereitung eines Videos oder die Verarbeitung des langen Eingabetexts entfällt, betrifft der Drafter einen anderen Abschnitt. Gleichzeitige Anfragen können das Verhältnis ebenfalls ändern. Deshalb ist der Unterschied zwischen Zeit bis zum ersten Token und Ausgaberate nach dem ersten Token für diesen Vergleich besonders wichtig."
+    },
+    {
+      "t": "h2",
+      "x": "Erst den Hauptpfad messen"
+    },
+    {
+      "t": "p",
+      "x": "Eine faire Prüfung verwendet denselben Eingabebestand, dieselben Hardware-Ressourcen und vergleichbare Ausgabeeinstellungen. Als Ausgangspunkt eignet sich der dokumentierte Pfad ohne Drafter. Danach lässt sich der Zusatz aktivieren und dieselbe Last erneut ausführen. Neben dem Durchsatz gehören Speicherbedarf und die Streuung der Antwortzeiten ins Protokoll. Ein Vorteil im Mittel kann sonst eine langsamere Teilmenge langer Anfragen verdecken. [1]"
+    },
+    {
+      "t": "p",
+      "x": "inclusionAI zeigt Konfigurationen für große Mehr-GPU-Systeme. Der zusätzliche Checkpoint macht aus dem Hauptmodell keinen kleinen Download; er kommt zu ihm hinzu. Wer lediglich den Datenumfang des Modells prüfen oder eine Anwendung verwalten will, sollte daher zuerst die Hauptgewichte von dem optionalen Zusatz trennen. Öffentliche Gewichte und ein selbst gestarteter Dienst sind bestätigt, ein vom Anbieter betriebener öffentlicher Endpunkt nicht. Die Redaktion hat keinen Durchsatztest ausgeführt. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine zweite Frage ist, ob das zusätzliche Modell genügend Ausgabetoken spart, um seine eigene Arbeit und den zusätzlichen Speicher zu rechtfertigen. Bei einer kurzen Klassifikation können schon wenige Token die gesamte Antwort bilden; ein längerer Text bietet mehr Gelegenheiten, Vorschläge gesammelt zu prüfen. Die Zahl akzeptierter Vorschläge kann bei der Fehlersuche helfen, sollte aber als Betriebsmetrik zusammen mit Antwortzeiten betrachtet werden. Sie ist kein Beleg für bessere Antworten."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ling-3.3-flash model card",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "DSpark draft checkpoint",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash commit history",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash Hub metadata",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich nur den Drafter herunterladen und Ling damit ersetzen?",
+      "a": "Nein. Die dokumentierte Konfiguration lädt zusätzlich das Ling-3.3-flash-Hauptmodell. [1][2]"
+    },
+    {
+      "q": "Beschreibt das Rezept eine gehostete Schnittstelle?",
+      "a": "Nein. Das Beispiel zeigt Eigenbetrieb; ein öffentlicher Anbieter-Endpunkt ist damit nicht belegt. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "DSpark ist ein separater Zusatz für spekulatives Decoding mit Ling-3.3-flash. Er ersetzt das Hauptmodell nicht und ist kein zweites Basismodell.",
+  "related": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-564b-25b-moe",
+    "ling-3-3-flash-eine-million-kontexttoken",
+    "ling-3-3-flash-text-bild-video-eingaben"
+  ],
+  "short_answer": "DSpark ist ein zusätzlicher Checkpoint für Ling-3.3-flash. Er macht Vorschläge für Ausgabetoken, die der Hauptpfad bei der spekulativen Dekodierung prüft. Die Modellkarte zeigt auch einen Betrieb ohne DSpark. Ob sich der Zusatz lohnt, hängt von Laufzeit, Hardware und den Anfragen ab.",
+  "internal_link_proposals": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-564b-25b-moe",
+    "ling-3-3-flash-eine-million-kontexttoken",
+    "ling-3-3-flash-text-bild-video-eingaben"
+  ],
+  "backlink_proposals": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-564b-25b-moe"
+  ]
+}

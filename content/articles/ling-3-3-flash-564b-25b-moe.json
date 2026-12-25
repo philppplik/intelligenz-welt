@@ -1,0 +1,107 @@
+{
+  "slug": "ling-3-3-flash-564b-25b-moe",
+  "lang": "de",
+  "type": "news",
+  "title": "Ling-3.3-flash: 564 Milliarden Gewichte, 25 aktiv",
+  "dek": "Die Modellkarte nennt 564 Milliarden Parameter insgesamt und 25 Milliarden pro Token. Der kleinere Wert ist keine Angabe zum Speicherbedarf.",
+  "published": "2026-12-25T13:45:00+01:00",
+  "modified": "2026-12-25T13:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling",
+    "Open Weights",
+    "Multimodale KI"
+  ],
+  "key_takeaways": [
+    "Die Architekturtabelle nennt 564 Milliarden Parameter. In der Einleitung rundet das Team auf 560 Milliarden. [1]",
+    "Pro Token sind nach Herstellerangaben rund 25 Milliarden Parameter aktiv. [1]",
+    "Die Hub-Metadaten führen überwiegend FP8-Parameter sowie Anteile in BF16 und FP32. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanischer Drehwähler",
+    "caption": "Mechanischer Drehwähler.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Bei Ling-3.3-flash begegnen einem drei Zahlen zur Modellgröße. Die Einleitung der Modellkarte spricht von 560 Milliarden Parametern. In ihrer Architekturtabelle stehen 564 Milliarden insgesamt und 25 Milliarden aktiv. Die Hub-Metadaten zählen rund 564,47 Milliarden Parameter in den Safetensors-Dateien. Die ersten beiden Gesamtwerte lassen sich als gerundete Größenangaben lesen. Die Zahl zur Aktivierung beschreibt etwas anderes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Experte hier bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Ein Mixture-of-Experts-Modell verteilt Teile seiner Verarbeitung auf mehrere Teilnetze. Welche davon für ein einzelnes Token herangezogen werden, kann sich mit dem Eingabestück ändern. Die aktiven 25 Milliarden stehen deshalb nicht für ein dauerhaft ausgewähltes, eigenständiges und separat herunterladbares 25B-Modell. Der nächste Teil des Texts kann andere Teilnetze benötigen. Ein Betreiber muss folglich den Zugriff auf die Gewichte für wechselnde Routen einplanen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte ordnet die Architektur als Hybrid-linear MoE ein. Dieser Name und die Zahl aktiver Parameter sind nützliche Eckdaten, aber keine Durchsatzmessung. Rechenwerke können trotz rechnerisch geringerer Aktivierung auf Speicherzugriffe oder auf die Verteilung zwischen Grafikkarten warten. Wie stark dieser Effekt ausfällt, hängt von der Implementierung und der jeweiligen Last ab. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Dateien, Grafikspeicher und Rechenlast trennen"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten melden rund 566,7 GB in Safetensors-Dateien. Darin entfällt der größte Teil der Parameter auf F8_E4M3, ein FP8-Format. Kleinere Anteile sind als BF16 und FP32 geführt. Das ist eine Bestandsaufnahme des Downloads, keine Behauptung, dass im Betrieb alle Operationen in FP8 laufen. Auch eine Angabe in Bytes auf Datenträger ist nicht direkt mit der Belegung einer einzelnen Beschleunigerkarte gleichzusetzen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Neben dem Gewichtsspeicher gehören zur Kalkulation unter anderem temporäre Puffer, der Kontext mehrerer Anfragen und die Speicherverteilung der Laufzeit. Wer die Kosten abschätzt, sollte die gezeigten Mehr-GPU-Aufbauten als dokumentierte Beispiele lesen und nicht aus den 25 Milliarden aktiven Parametern eine Mindestkonfiguration ableiten. Die Redaktion hat keinen eigenen Hardwaretest durchgeführt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein sinnvoller Vergleich mit einem dichten Modell erfasst daher getrennt die geladenen Daten, die Rechenzeit für die erste Antwort und die Geschwindigkeit weiterer Ausgabetoken. Diese Messgrößen beantworten unterschiedliche Fragen. Eine kleine Aktivierungszahl allein beantwortet keine davon vollständig."
+    },
+    {
+      "t": "p",
+      "x": "Für Beschaffungsfragen ist außerdem wichtig, welche Art Speicher gerade gemeint ist. Eine Kopie auf SSD kann zusätzlich zur geladenen Fassung nötig sein. Netzübertragungen beim ersten Start wiederum bestimmen, wie lange das System ohne lokal vorbereiteten Modellbestand braucht. Diese Zeiten fallen nicht in jeder Anfrage an."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ling-3.3-flash model card",
+      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+      "publisher": "inclusionAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-3.3-flash Hub metadata",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist Ling-3.3-flash ein 25B-Download?",
+      "a": "Nein. Das ist die aktive Größe pro Token, nicht der Umfang der Gewichtsdaten. [1][2]"
+    },
+    {
+      "q": "Wie groß sind die Safetensors-Dateien zusammen?",
+      "a": "Die Hub-Metadaten melden 566.702.211.967 Bytes, rund 566,7 GB dezimal. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Die Modellkarte nennt 564 Milliarden Parameter insgesamt und 25 Milliarden pro Token. Der kleinere Wert ist keine Angabe zum Speicherbedarf.",
+  "related": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-eine-million-kontexttoken",
+    "ling-3-3-flash-text-bild-video-eingaben",
+    "ling-3-3-flash-dspark-drafter-eigenbetrieb"
+  ],
+  "short_answer": "Ling-3.3-flash wählt im Mixture-of-Experts-Modell für jedes Token einen Teil der Gewichte aus. inclusionAI nennt 25 Milliarden aktive Parameter pro Token; insgesamt sind es laut Architekturtabelle 564 Milliarden. Wie viel Arbeits- und Grafikspeicher nötig ist, folgt aus keiner der beiden Zahlen allein.",
+  "internal_link_proposals": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-eine-million-kontexttoken",
+    "ling-3-3-flash-text-bild-video-eingaben",
+    "ling-3-3-flash-dspark-drafter-eigenbetrieb"
+  ],
+  "backlink_proposals": [
+    "ling-3-3-flash-offene-gewichte",
+    "ling-3-3-flash-eine-million-kontexttoken"
+  ]
+}
