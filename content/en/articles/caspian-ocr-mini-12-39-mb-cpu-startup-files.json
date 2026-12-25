@@ -1,0 +1,93 @@
+{
+  "slug": "caspian-ocr-mini-12-39-mb-cpu-startup-files",
+  "lang": "en",
+  "type": "news",
+  "title": "Caspian OCR Mini: What fits in the first 12.39 MB",
+  "dek": "Pulse lists 12.39 MB for printed English at startup. Including every route in its balanced CPU profile brings the total to 40.73 MB of model files.",
+  "published": "2026-12-25T23:47:23+01:00",
+  "modified": "2026-12-25T23:47:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pulse Labs",
+    "OCR",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "12.39 MB covers the initial balanced CPU files for printed English. [1][2]",
+    "40.73 MB covers all balanced CPU routes. [1][2]",
+    "The full CPU and GPU manifest totals 116.91 MB according to the card. [2]"
+  ],
+  "hero": {
+    "alt": "Chip and folded paper",
+    "caption": "Chip and folded paper.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Pulse Labs lists 12.39 MB as the initial set of model files for the balanced CPU profile of Caspian OCR Mini 1.0.0. The developer says the files suffice for printed English. Including every route in the same CPU profile brings the file total to 40.73 MB. The smaller number does not cover every model weight or every document that a deployment might need to process. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the routing affects storage"
+    },
+    {
+      "t": "p",
+      "x": "Pulse describes a router that selects a recognizer after the system detects lines. The SDK fetches some specialists on demand. For the balanced CPU profile, the technical report describes a floating-point detector and dynamically quantized INT8 recognizers. A setup can start without every specialist that would be needed for a wider range of writing systems or for handwriting. The files that matter later depend on the routes used for that mix of documents. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the GPU figures are different"
+    },
+    {
+      "t": "p",
+      "x": "The model card gives 116.91 MB across 17 files in the manifest for all profiles. It lists 20.11 MB at startup and 79.19 MB with all routes in its CUDA profile, which uses FP32 graphs. Those figures are also sums of model files, not requirements for system memory or GPU memory. An installed system also includes runtime dependencies and storage for source images, intermediate data and outputs. Adding those pieces changes the deployment footprint even though the published weight sizes stay the same. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What offline planning calls for"
+    },
+    {
+      "t": "p",
+      "x": "The developer says the files work offline after download. A computer that will be disconnected still needs the files for the routes its documents require. Checking the language and content mix in advance is more useful than assuming the smallest startup bundle is enough for every job. The ability to run without a network connection is a property of those files and the software. It is not a separate license grant that changes what a business or a competitor may do with the weights. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "We matched the storage figures to the developer's report and model card. We did not measure installation size, memory use or the time required to obtain additional files on a new machine. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A reproducible inventory can record the model version together with the profile and the routes actually available on the computer. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pulse Labs: Caspian OCR Mini technical report",
+      "url": "https://engineering.runpulse.com/caspian-ocr-mini",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Caspian OCR Mini model card",
+      "url": "https://huggingface.co/pulse-ai/Caspian-OCR-Mini",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pulse Open-Weights Model License v1.2",
+      "url": "https://github.com/Pulse-Software-Corp/caspian-ocr-mini/blob/main/LICENSE",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does every recognizer come in the first download?",
+      "a": "No. In the documented CPU profile, the SDK fetches extra specialists as needed. [1][2]"
+    },
+    {
+      "q": "Do these numbers describe memory consumption?",
+      "a": "No. They count model files, not working memory or everything needed to install the system. [1][2]"
+    }
+  ]
+}

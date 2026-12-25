@@ -1,0 +1,95 @@
+{
+  "slug": "caspian-ocr-mini-handwriting-word-polygons",
+  "lang": "en",
+  "type": "news",
+  "title": "Caspian OCR Mini gives words a position on the page",
+  "dek": "Caspian OCR Mini returns a word position and confidence alongside the text. Pulse reports fewer exact word matches under a stricter polygon threshold.",
+  "published": "2026-12-25T23:47:23+01:00",
+  "modified": "2026-12-25T23:47:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pulse Labs",
+    "OCR",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The output combines word text, confidence and location. [1][2]",
+    "Pulse tested 184,676 reference words on 581 pages. [1][2]",
+    "A stricter polygon threshold reduces reported exact word recall. [1][2]"
+  ],
+  "hero": {
+    "alt": "Pen nib and stack of cards",
+    "caption": "Pen nib and stack of cards.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "When an OCR system recognizes a word, its position can still be inaccurate. The reverse can also happen: it locates a word but puts the wrong letters in the transcription. Caspian OCR Mini returns text, a confidence score and a polygon for each word. Pulse Labs looked at both dimensions in its test, comparing the text and its position to a reference. This distinction matters to an application that displays matches over the source document or lets someone correct words in place. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the reported score falls at a stricter threshold"
+    },
+    {
+      "t": "p",
+      "x": "Pulse tested 184,676 reference words on 581 held-out pages. At a minimum polygon intersection over union of 0.50, the developer reports 80.66% exact word recall. At 0.75, it reports 44.75%. Intersection over union measures the shared area as a share of the combined area. Pulse rematches output words and references at each threshold. The difference is not a count of newly misspelled words. It shows how the joint text-and-location criterion responds to stricter position requirements. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "When location matters most"
+    },
+    {
+      "t": "p",
+      "x": "For keyword search, a slightly shifted outline might still be useful if the intended word can be found. Someone trying to verify or correct a line of handwriting needs to see the right spot. Several words may be written close together. A reviewer should therefore be able to see the source image and should not treat the confidence number as the decision. A single confidence number does not fully explain a transcription error or a location error. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the benchmark does not establish"
+    },
+    {
+      "t": "p",
+      "x": "The report includes several document types, but the recall figures do not establish accuracy for every writing system, form layout or scan quality. The developer evaluated a defined set of pages with chosen scoring rules. A comparison on another collection would need to account for the document mix, legibility and tolerance for inaccurate word positions. We did not process a sample of pages. The weight files also do not use the SDK's Apache license. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "It also helps to record corrections by error type: wrong characters, missed words and correctly read words assigned to the wrong place. A misread amount in an invoice can matter far more than an imperfect outline around an unimportant word in a note. A single recall figure does not capture that difference. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pulse Labs: Caspian OCR Mini technical report",
+      "url": "https://engineering.runpulse.com/caspian-ocr-mini",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Caspian OCR Mini model card",
+      "url": "https://huggingface.co/pulse-ai/Caspian-OCR-Mini",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Pulse Open-Weights Model License v1.2",
+      "url": "https://github.com/Pulse-Software-Corp/caspian-ocr-mini/blob/main/LICENSE",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Apache License 2.0 for SDK and CLI",
+      "url": "https://github.com/Pulse-Software-Corp/caspian-ocr-mini/blob/main/LICENSE-CODE",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is confidence proof that the word is right?",
+      "a": "No. It is a model score, not an independent check of a page. [1][2]"
+    },
+    {
+      "q": "Do the two word recall figures use the same tolerance?",
+      "a": "No. Pulse changes the required overlap between word polygons. [1][2]"
+    }
+  ]
+}

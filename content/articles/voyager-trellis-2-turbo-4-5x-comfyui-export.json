@@ -1,0 +1,109 @@
+{
+  "slug": "voyager-trellis-2-turbo-4-5x-comfyui-export",
+  "lang": "de",
+  "type": "news",
+  "title": "TRELLIS.2 Turbo: Was hinter 4,55× in ComfyUI steckt",
+  "dek": "Voyager vergleicht Turbo mit schnelleren Exportknoten gegen den nativen ComfyUI-Ablauf. Der höchste Zeitvorteil ist kein isolierter Gewichtsvergleich.",
+  "published": "2026-12-25T23:50:25+01:00",
+  "modified": "2026-12-25T23:50:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyager",
+    "3D-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "47,20 gegenüber 10,37 Sekunden ergaben auf H100 bei 1024 etwa 4,55×. [1]",
+    "Getestet wurden neun aufgewärmte Läufe je Konfiguration. [1]",
+    "Verglichen werden Turbo plus Knotenpaket und der native Ablauf. [1][2]"
+  ],
+  "hero": {
+    "alt": "Stoppuhr und Werkbankzubehör",
+    "caption": "Stoppuhr und Werkbankzubehör.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die prominenteste Geschwindigkeitszahl für Voyager TRELLIS.2 Turbo ist ein Vergleich zweier vollständiger ComfyUI-Abläufe. Auf einer H100 bei 1024 nennt der Hersteller 47,20 Sekunden für den Standardablauf und 10,37 Sekunden für Turbo, ein Verhältnis von 4,55. Der Turbo-Lauf enthält die BF16-Gewichte und das Knotenpaket mit VoyagerFastExport. Der Standardlauf verwendet die nativen Knoten und den nativen Export. Ein solcher Vergleich misst den Unterschied der beiden Abläufe, nicht den Beitrag eines einzelnen Bestandteils. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in den Median eingeflossen ist"
+    },
+    {
+      "t": "p",
+      "x": "Voyager beschreibt neun aufgewärmte Läufe je Konfiguration. Ziel war ein texturiertes GLB mit rund 700.000 Dreiecken und Texturen mit 2.048 mal 2.048 Pixeln. Die Zielwerte helfen, einen Teil der Ausgabe vergleichbar zu halten. Sie beweisen keine Gleichheit der Geometrie oder Oberflächen. Der schnellste Faktor gehört in der Tabelle zur H100 bei 1024. Auf der L40S meldet Voyager je nach Einstellung 3,70 oder 3,10. Schon in den veröffentlichten Daten zeigt sich damit, dass ein einzelner Faktor kein Wertebereich für alle Rechner ist. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was passiert, wenn der Exporter gleich bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung sagt, dass bei nativer ComfyUI-Ausgabe der Export die Laufzeit dominiert. Ein bloßer Austausch der Gewichte bringt laut Karte in diesem speziellen nativen Aufbau keinen Zeitgewinn je Asset. Getrennt davon vergleicht Voyager im Python-Paket beide Gewichtssätze mit demselben Exporter. Dort meldet es etwa 1,3 bis 1,5× pro Asset auf H100. Diese Zahl beantwortet die engere Frage nach den Gewichten unter den Bedingungen dieser Messung. Sie lässt sich nicht als pauschaler Aufschlag mit den ComfyUI-Ergebnissen verrechnen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offenbleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt keine Messung auf einer typischen Verbraucher-GPU. Ein Kaltstart, andere Texturvorgaben oder unterschiedliche Exportformate sind ebenfalls keine Zeilen der Vergleichstabelle. Für einen Arbeitsablauf mit überprüfbarer Ausgabe wäre es sinnvoll, die Zeit bis zur Form, bis zur Textur und bis zum lesbaren Export getrennt zu erfassen. Intelligenz Welt hat keine eigene Generierung und keinen unabhängigen Zeitvergleich durchgeführt. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Ausgangsfrage verändert die Wahl der Kennzahl. Wer Entwürfe vergleicht, kann an der Zeit bis zu einer groben Form interessiert sein. Wer Dateien für eine Serie abnehmen muss, braucht einen Vergleich bis zu demselben exportierten Ergebnis. Bei neun warmen Läufen beschreibt der Median einen mittleren Durchlauf. Er beantwortet nicht, wie seltene Ausreißer aussehen oder wie sich eine Warteschlange mit vielen gleichzeitigen Aufträgen im laufenden Betrieb verhält. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager TRELLIS.2 Turbo model card and benchmark",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager ComfyUI node pack",
+      "url": "https://github.com/voyager-so/comfyui-voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager Python pipeline and component credits",
+      "url": "https://github.com/voyager-so/voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich den Faktor allein den Gewichten zuschreiben?",
+      "a": "Nein. Mit identischem Exporter meldet Voyager in seiner Python-Messung nur etwa 1,3 bis 1,5×. [1][3]"
+    },
+    {
+      "q": "Gilt der Spitzenwert auf allen GPUs?",
+      "a": "Nein. Voyager nennt auf der L40S 3,70× bei 512 und 3,10× bei 1024. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Voyager vergleicht Turbo mit schnelleren Exportknoten gegen den nativen ComfyUI-Ablauf. Der höchste Zeitvorteil ist kein isolierter Gewichtsvergleich.",
+  "related": [
+    "voyager-trellis-2-turbo-3d-gewichte-mit",
+    "voyager-trellis-2-turbo-512-1024-formstufen",
+    "voyager-trellis-2-turbo-vorschau-texturiertes-glb",
+    "voyager-trellis-2-turbo-mit-dateien-dinov3"
+  ],
+  "short_answer": "Voyager meldet einen bis zu 4,55-fachen Geschwindigkeitsvorteil für texturierte GLB-Dateien im eigenen ComfyUI-Vergleich. Das Ergebnis auf H100 bei 1024 verwendet Turbo-BF16 und VoyagerFastExport zusammen. Auf der L40S fällt der Faktor niedriger aus. Eine separate Messung mit gleichem Exporter ergibt für die Gewichte deutlich weniger.",
+  "internal_link_proposals": [
+    "voyager-trellis-2-turbo-3d-gewichte-mit",
+    "voyager-trellis-2-turbo-512-1024-formstufen",
+    "voyager-trellis-2-turbo-vorschau-texturiertes-glb",
+    "voyager-trellis-2-turbo-mit-dateien-dinov3"
+  ],
+  "backlink_proposals": [
+    "voyager-trellis-2-turbo-3d-gewichte-mit",
+    "voyager-trellis-2-turbo-512-1024-formstufen"
+  ]
+}

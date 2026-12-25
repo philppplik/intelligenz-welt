@@ -1,0 +1,93 @@
+{
+  "slug": "voyager-trellis-2-turbo-512-1024-shape-stages",
+  "lang": "en",
+  "type": "news",
+  "title": "TRELLIS.2 Turbo changes two shape stages",
+  "dek": "Voyager distilled the 512 shape stage itself and integrated a SMD-TRELLIS.2 LoRA for 1024. The structure and texture stages remain unchanged.",
+  "published": "2026-12-25T23:50:25+01:00",
+  "modified": "2026-12-25T23:50:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyager",
+    "3D-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The 512 shape stage uses Voyager's own distillation. [1][2]",
+    "The 1024 shape stage includes a SMD-TRELLIS.2 LoRA. [1][2]",
+    "Voyager describes the structure and texture stages as unchanged. [1][2]"
+  ],
+  "hero": {
+    "alt": "Wireframe ring and rough metal shell",
+    "caption": "Wireframe ring and rough metal shell.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The TRELLIS.2 Turbo name could suggest a new version of the whole 3D model. The Voyager card describes a more specific change: the release targets two shape stages. It is a Voyager release based on Microsoft TRELLIS.2, rather than a new Microsoft checkpoint. Voyager gives separate credits for the outside contributions. That distinction matters when a model has several components and a change in shape generation does not directly change texturing or export. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Voyager's own distillation for 512"
+    },
+    {
+      "t": "p",
+      "x": "The first change is to the 512 shape flow. Voyager says it trained a student from a teacher model and distilled this part to four steps without classifier-free guidance at inference. The intent is to reduce computation when producing a shape. The training notes in the model card apply to this stage rather than the entire model. The untextured 512 variations in the examples should therefore be read differently from a textured 1024 asset that has already been exported. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "An outside contribution merged for 1024"
+    },
+    {
+      "t": "p",
+      "x": "The 1024 shape flow uses the four-step shape LoRA from SMD-TRELLIS.2. The card credits the research team whose adaptation is merged into the supplied weights. This part is not a second original Voyager distillation. The texture flow runs with its original settings, and the structure stage is also unchanged. Someone reviewing a finished output can still look separately at the shape boundaries, the surface and the exported file. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What an early preview can answer"
+    },
+    {
+      "t": "p",
+      "x": "A shape preview may help choose a promising variant or check broad proportions. It does not show how a texture will sit on the finished model or how an exported object will look in the target program. A timing comparison should explain whether it stops after shape generation, after texturing or after GLB export. Voyager's published full ComfyUI figure includes its faster export. In a controlled comparison, what remains unchanged can matter as much as the name of the model being compared. [1][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "We checked the components against the model card and linked software documentation. We did not run a checkpoint, generate an asset or measure the relative quality of the shapes. [1][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "The material also separates examples of untextured variants from finished assets. Checking which output was saved makes a comparison reproducible and avoids treating an intermediate result as a complete export. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager TRELLIS.2 Turbo model card and benchmark",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager Python pipeline and component credits",
+      "url": "https://github.com/voyager-so/voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager ComfyUI node pack",
+      "url": "https://github.com/voyager-so/comfyui-voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Did Voyager develop both changes?",
+      "a": "Voyager distilled the 512 stage and incorporated the SMD team's work for 1024. [1][2]"
+    },
+    {
+      "q": "Does the entire pipeline run in four steps?",
+      "a": "No. Four steps apply to the two shape stages, not to structure and texture. [1][3]"
+    }
+  ]
+}

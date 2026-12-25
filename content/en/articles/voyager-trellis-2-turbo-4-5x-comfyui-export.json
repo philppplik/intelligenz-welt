@@ -1,0 +1,89 @@
+{
+  "slug": "voyager-trellis-2-turbo-4-5x-comfyui-export",
+  "lang": "en",
+  "type": "news",
+  "title": "TRELLIS.2 Turbo: What 4.55× in ComfyUI measures",
+  "dek": "Voyager compares Turbo and a fast exporter with the native ComfyUI workflow. The largest reported gain is not from swapping the weights alone.",
+  "published": "2026-12-25T23:50:25+01:00",
+  "modified": "2026-12-25T23:50:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyager",
+    "3D-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Voyager reports 47.20 versus 10.37 seconds on H100 at 1024, or about 4.55×. [1]",
+    "Each workflow ran nine times on a warm system. [1]",
+    "The test compares the full Voyager package with the native workflow. [1][2]"
+  ],
+  "hero": {
+    "alt": "Stopwatch and workbench parts",
+    "caption": "Stopwatch and workbench parts.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Voyager's headline speed result for TRELLIS.2 Turbo compares two complete ComfyUI workflows. On an H100 at 1024, the developer reports 47.20 seconds for stock and 10.37 seconds for Turbo, a ratio of 4.55. The Turbo run uses BF16 Turbo weights and Voyager's node pack with VoyagerFastExport. The stock run uses native nodes and native export. The result measures the difference between those workflows. It does not isolate the contribution of a single component. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the median was measured"
+    },
+    {
+      "t": "p",
+      "x": "Voyager reports nine warm runs per setup. The target was a textured GLB with about 700,000 triangles and 2048 by 2048 textures. Those targets make part of the output comparable. They do not prove that geometry or surface quality is equivalent. The highest ratio belongs to the 1024 row on H100. Voyager reports 3.70 or 3.10 on L40S depending on the setting. Even within the published table, a single speedup cannot stand in for every machine. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Holding the exporter fixed changes the question"
+    },
+    {
+      "t": "p",
+      "x": "Voyager says native GLB export dominates the stock ComfyUI timing. In that setup, swapping only the weights does not improve per-asset time, according to the card. In a separate test using its Python package, Voyager tested both weight sets with the same exporter. That test gave about 1.3 to 1.5× per asset on H100. This is a narrower comparison under its own conditions. It cannot be used as a multiplier to adjust the full ComfyUI results. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the table leaves open"
+    },
+    {
+      "t": "p",
+      "x": "The card does not report a result for a consumer GPU. It does not give a cold-start time or cover other texture targets and export formats. A project comparing complete turnaround times can track shape generation, texturing and a readable export separately. That makes it easier to see whether time saved in one stage still matters once another stage becomes the bottleneck. We did not run either workflow or measure speed independently. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "A project with a different finish line would need a different test. Someone choosing rough concepts may care about time to a shape; someone integrating assets cares about time to a validated export. A median of nine warm runs describes an ordinary run in that small sample, not slow outliers in a production queue. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager TRELLIS.2 Turbo model card and benchmark",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager ComfyUI node pack",
+      "url": "https://github.com/voyager-so/comfyui-voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager Python pipeline and component credits",
+      "url": "https://github.com/voyager-so/voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the full gain be attributed to the weights?",
+      "a": "No. Voyager reports about 1.3 to 1.5× in a separate Python test with the same exporter. [1][3]"
+    },
+    {
+      "q": "Does the fastest reported factor hold across GPUs?",
+      "a": "No. Voyager reports 3.70× at 512 and 3.10× at 1024 on L40S. [1]"
+    }
+  ]
+}

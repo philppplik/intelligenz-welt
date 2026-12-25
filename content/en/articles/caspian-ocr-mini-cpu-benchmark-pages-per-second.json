@@ -1,0 +1,83 @@
+{
+  "slug": "caspian-ocr-mini-cpu-benchmark-pages-per-second",
+  "lang": "en",
+  "type": "news",
+  "title": "Caspian OCR Mini: What 18.50 pages a second measures",
+  "dek": "Pulse reports 18.50 pages per second with 16 CPU workers in a warm test. That figure is neither the latency of one page nor a universal cost estimate.",
+  "published": "2026-12-25T23:47:23+01:00",
+  "modified": "2026-12-25T23:47:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pulse Labs",
+    "OCR",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Pulse used 16 receipts and 16 handwritten pages for its throughput test. [1][2]",
+    "18.50 pages per second is a warm throughput figure. [1][2]",
+    "The score of 73.88 comes from a separate seven-task accuracy evaluation. [1][2]"
+  ],
+  "hero": {
+    "alt": "Desk lamp over a test sheet",
+    "caption": "Desk lamp over a test sheet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Pulse Labs reports 18.50 pages per second for Caspian OCR Mini with 16 CPU workers, listed more precisely as 18.496 in its technical report and card. The workload mixes 16 receipts and 16 handwritten pages on a system that is already warm. It is not a measure of the delay for any one page on any computer that happens to have a CPU. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Throughput is not response time"
+    },
+    {
+      "t": "p",
+      "x": "Parallel workers can finish more pages per second even if the wait for an individual page does not fall. For four cores, Pulse lists 7.301 pages per second and a median latency of about 443 milliseconds. Those two numbers are compatible. Clearing a backlog of receipts is primarily a throughput question. Waiting after scanning one document is more of a latency question, and hard-to-read pages may vary. The size of the model files is not enough to predict either result. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A projected cost is not a tariff"
+    },
+    {
+      "t": "p",
+      "x": "The report projects $14.69 per million pages with 16 workers and $9.76 with four cores. Those numbers depend on the test setup and the infrastructure rates assumed by Pulse. Different hardware, idle time, input preparation, reprocessing and human review can change the total. Higher raw throughput does not automatically translate into a lower cost per accepted page. Neither projection is a public price for a hosted service. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Accuracy uses a different sample"
+    },
+    {
+      "t": "p",
+      "x": "Pulse reports 73.88 points across seven tasks on 1,269 held-out pages and documents, and 72.05 points across six public tasks covering 954 units. These are not the 32 pages in the throughput test. Both tables are relevant to a comparison, but they answer different questions. A test designed for a business process would need defined inputs, hardware, worker count, warmup conditions and acceptance rules. That could help distinguish how much material the system processes from how much of the output is actually usable. We checked the developer's results, without running a timing test or estimating costs for a different setup. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Capacity planning can separate a batch arriving all at once from pages arriving one by one throughout the day. Average batch throughput helps compare worker counts. An interactive service also needs per-page latency, tail behavior and the share of pages requiring review. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pulse Labs: Caspian OCR Mini technical report",
+      "url": "https://engineering.runpulse.com/caspian-ocr-mini",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Caspian OCR Mini model card",
+      "url": "https://huggingface.co/pulse-ai/Caspian-OCR-Mini",
+      "publisher": "Pulse Labs",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does throughput tell us the wait for one page?",
+      "a": "No. It counts completed pages across workers running in parallel. [1][2]"
+    },
+    {
+      "q": "Do the projected costs set a price for the service?",
+      "a": "No. They use the measured throughput and assumed infrastructure costs. [1][2]"
+    }
+  ]
+}

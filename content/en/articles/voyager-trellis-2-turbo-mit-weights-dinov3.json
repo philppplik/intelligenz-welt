@@ -1,0 +1,95 @@
+{
+  "slug": "voyager-trellis-2-turbo-mit-weights-dinov3",
+  "lang": "en",
+  "type": "news",
+  "title": "TRELLIS.2 Turbo has MIT weights and a separate encoder",
+  "dek": "Voyager lists BF16 and INT8 checkpoints under MIT. The DINOv3 image encoder needed for inference is a separate component and has its own terms.",
+  "published": "2026-12-25T23:50:25+01:00",
+  "modified": "2026-12-25T23:50:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Voyager",
+    "3D-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Voyager lists ComfyUI files at 10.3 and 5.3 GB. [1]",
+    "MIT covers the Turbo weights in the repository. [1][2]",
+    "DINOv3 is an external component with a separate license. [1][3]"
+  ],
+  "hero": {
+    "alt": "Open toolbox with metal parts",
+    "caption": "Open toolbox with metal parts.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Voyager TRELLIS.2 Turbo model card lists two ComfyUI weight packages. BF16 is 10.3 GB. INT8 is 5.3 GB and is described as a quantized version of the same Turbo weights. These figures count the individual files, not other components or GPU memory during a run. Voyager used BF16 weights for the full ComfyUI speed comparison. The storage size of the smaller file is not a measured performance result for that configuration. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What the MIT file covers"
+    },
+    {
+      "t": "p",
+      "x": "The repository includes a separate MIT license for the weights. Voyager credits the original Microsoft model and the integrated SMD-TRELLIS.2 weight contribution as MIT components. The inference code distributed separately with the SMD project is not included in Voyager's release, according to the card. In a project inventory, it helps to distinguish a component used in training or inference from software that is actually supplied in that download. A single license label for the whole setup would hide that distinction. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The image encoder has separate terms"
+    },
+    {
+      "t": "p",
+      "x": "Voyager identifies DINOv3 as a required image encoder. The Turbo weight bundle does not include it and the card refers readers to Meta's DINOv3 license. Voyager also lists separate shape and texture VAEs for the ComfyUI setup. Seeing MIT in Voyager's weight repository does not establish rights to every dependency. The exporter and the image encoder also have different jobs and should appear as different items in a deployment inventory. [1][2][4][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the smaller file tells us"
+    },
+    {
+      "t": "p",
+      "x": "The INT8 file takes less storage according to the card. That is not a speed measurement on a new GPU or a test of output quality against BF16. To compare those configurations, a test would need the same input, exporter, output target and timing endpoint. This makes it possible to distinguish a change in model packaging from a change in the rest of the pipeline. We checked the files and terms without downloading the weights or running inference. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "A practical record can list the format, source and terms for each dependency. The card offers a separately packaged layout for the Python route alongside the ComfyUI files. Different packages do not necessarily indicate different trained models. Splitting these details helps keep transfer size, dependencies and runtime requirements from being conflated. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Voyager TRELLIS.2 Turbo model card and benchmark",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MIT weight license",
+      "url": "https://huggingface.co/voyager-so/TRELLIS.2-Turbo/blob/main/LICENSE",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager Python pipeline and component credits",
+      "url": "https://github.com/voyager-so/voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Voyager ComfyUI node pack",
+      "url": "https://github.com/voyager-so/comfyui-voyager-trellis",
+      "publisher": "Voyager",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is INT8 a different generation of the model?",
+      "a": "Voyager lists it as a quantized package of its Turbo weights in ComfyUI layout. [1]"
+    },
+    {
+      "q": "Does MIT cover the whole setup?",
+      "a": "No. Voyager calls out separate Meta terms for the DINOv3 image encoder. [1][2][3]"
+    }
+  ]
+}
