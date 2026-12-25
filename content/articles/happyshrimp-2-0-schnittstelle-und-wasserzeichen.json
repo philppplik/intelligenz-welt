@@ -1,0 +1,148 @@
+{
+  "slug": "happyshrimp-2-0-schnittstelle-und-wasserzeichen",
+  "lang": "de",
+  "type": "explainer",
+  "section": "praxis",
+  "rubric_id": 9,
+  "title": "HappyShrimp 2.0: asynchron aufrufen, Wasserzeichen beachten",
+  "dek": "Die Schnittstelle nimmt nur asynchrone Aufträge an und hängt standardmäßig ein hörbares Wasserzeichen an. Beides hat Folgen für den Einbau.",
+  "published": "2026-12-25T05:48:51+01:00",
+  "modified": "2026-12-25T05:48:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Alibaba",
+    "HappyShrimp",
+    "API",
+    "Wasserzeichen",
+    "Praxis"
+  ],
+  "key_takeaways": [
+    "Der Aufruf geht an einen Endpunkt in Nordchina 2 und verlangt den Kopf für asynchrone Aufträge. [2]",
+    "Der Prompt ist auf 5.000 Zeichen begrenzt, der Titel auf 50, die Liedtexte auf 5.000. [2]",
+    "Ein hörbares Wasserzeichen am Ende ist voreingestellt und lässt sich abschalten. [2]",
+    "Ein synchroner Aufruf wird abgelehnt. [2]"
+  ],
+  "hero": {
+    "alt": "Ein Tonbandgerät mit aufgesetzter Signallampe auf einer Werkbank, vor petrolblauem Grund",
+    "caption": "Aufnehmen, prüfen, abholen. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer HappyShrimp 2.0 einbaut, hat es mit einem asynchronen Dienst zu tun. Der Aufruf geht an einen Endpunkt in der Region Nordchina 2 und muss den Kopf für asynchrone Aufträge tragen; fehlt er, lehnt der Dienst den Aufruf mit dem Hinweis ab, dass synchrone Aufrufe nicht unterstützt werden. Zurück kommt eine Aufgabenkennung, mit der das Ergebnis abgeholt wird. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Auftrag steht"
+    },
+    {
+      "t": "p",
+      "x": "Der Prompt beschreibt Thema, Stil, Stimmung, Instrumente, Gesangsart, Aufbau und gewünschte Dauer und darf 5.000 Zeichen nicht überschreiten; alles darüber wird abgeschnitten. Liedtexte sind optional, ebenfalls bis 5.000 Zeichen, und werden wörtlich gesungen, wobei Abschnitte über Marken wie Strophe und Refrain gesetzt werden. Ein Titel ist bis 50 Zeichen möglich und wird sonst vom Modell erzeugt. [2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Feld",
+        "Grenze"
+      ],
+      "rows": [
+        [
+          "prompt",
+          "5.000 Zeichen"
+        ],
+        [
+          "lyrics",
+          "5.000 Zeichen"
+        ],
+        [
+          "title",
+          "50 Zeichen"
+        ],
+        [
+          "ref_audios",
+          "1 bis 3 Aufnahmen"
+        ],
+        [
+          "tags je Referenz",
+          "3 Angaben, je 10 Zeichen"
+        ]
+      ],
+      "caption": "Grenzen aus der Schnittstellendokumentation, geprüft am 25. Dezember 2026. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Wasserzeichen"
+    },
+    {
+      "t": "p",
+      "x": "Für den Einbau empfiehlt sich ein zweistufiger Ablauf: erst den Auftrag anlegen, dann die Aufgabenkennung in festen Abständen abfragen, bis ein Ergebnis vorliegt. Ein Wiederholen des Auftrags ist nicht nötig und kostet zusätzlich, weil erzeugte Songs abgerechnet werden. Wie viele Abfragen zulässig sind und wie lange ein Auftrag höchstens läuft, steht in den geprüften Seiten nicht. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Standardmäßig hängt der Dienst am Ende der Ausgabe ein hörbares Wasserzeichen an, das auf die Erzeugung mit künstlicher Intelligenz hinweist. Der Parameter dafür steht auf wahr und lässt sich auf falsch setzen. Wer Musik veröffentlicht, sollte die Entscheidung bewusst treffen: Ein hörbarer Hinweis ist eine Kennzeichnung, die bleibt, auch wenn die Datei weitergegeben wird. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor dem ersten Aufruf nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Der Modelldienst muss freigeschaltet sein, das Konto braucht Guthaben, und der Schlüssel muss aus derselben Region stammen wie der Endpunkt. Ein Schlüssel aus einer anderen Region führt zu einem Authentifizierungsfehler. Diese Bedingungen stehen in der Dokumentation, ein kostenloses Kontingent gibt es nicht. Für den Betrieb heißt das: Der Einbau ist einfach, die Vorbereitung ist der aufwendige Teil. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ob die tatsächliche Länge eines Stücks der Beschreibung entspricht, garantiert der Anbieter nicht. Die Dokumentation weist ausdrücklich darauf hin, dass Länge und Zeitpunkte der Abschnitte abweichen können. Wer Musik für feste Videolängen braucht, muss die Ausgabe also prüfen und gegebenenfalls nachschneiden. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Alibaba Cloud Model Studio: Liste der neu veröffentlichten Modelle (模型上架与更新)",
+      "url": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "publisher": "Alibaba Cloud",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Qianwen AI Platform: HappyShrimp-Aufgabe anlegen (创建 HappyShrimp 任务)",
+      "url": "https://platform.qianwenai.com/docs/api-reference/music-generation/happyshrimp/create-task",
+      "publisher": "Alibaba Cloud, Qianwen AI Platform",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Bailian-Konsole: Modelldetail HappyShrimp-2.0, Preise und kostenloses Kontingent",
+      "url": "https://bailian.console.aliyun.com/cn-beijing/model/market/detail/happyshrimp-2.0",
+      "publisher": "Alibaba Cloud, Bailian",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich das Modell synchron aufrufen?",
+      "a": "Nein. Der Dienst nimmt nur asynchrone Aufträge an und gibt eine Aufgabenkennung zurück, mit der das Ergebnis abgeholt wird. [2]"
+    },
+    {
+      "q": "Lässt sich das Wasserzeichen abschalten?",
+      "a": "Ja, über einen Parameter im Auftrag. Voreingestellt ist ein hörbarer Hinweis auf die Erzeugung mit künstlicher Intelligenz. [2]"
+    },
+    {
+      "q": "Wie lang darf der Prompt sein?",
+      "a": "Bis 5.000 Zeichen. Alles darüber wird abgeschnitten. [2]"
+    }
+  ],
+  "related": [
+    "happyshrimp-2-0-referenzen-und-bearbeitung",
+    "happyshrimp-2-0-musikgenerierung-von-alibaba"
+  ],
+  "meta": "Die Schnittstelle nimmt nur asynchrone Aufträge an und hängt standardmäßig ein hörbares Wasserzeichen an. Beides hat Folgen für den Einbau.",
+  "short_answer": "HappyShrimp 2.0 läuft ausschließlich asynchron: Der Aufruf verlangt einen eigenen Kopf, zurück kommt eine Aufgabenkennung. Prompt und Liedtexte sind auf 5.000 Zeichen begrenzt, der Titel auf 50. Standardmäßig hängt der Dienst ein hörbares Wasserzeichen an, das sich abschalten lässt. [2]",
+  "internal_link_proposals": [
+    "happyshrimp-2-0-referenzen-und-bearbeitung",
+    "happyshrimp-2-0-preis-je-lied",
+    "happyshrimp-2-0-einordnung-gegen-suno-lyria-elevenlabs"
+  ],
+  "backlink_proposals": [
+    "happyshrimp-2-0-musikgenerierung-von-alibaba",
+    "lyria-4-synthid-c2pa-musik-herkunft"
+  ]
+}
