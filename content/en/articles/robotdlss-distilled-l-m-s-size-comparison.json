@@ -1,0 +1,89 @@
+{
+  "slug": "robotdlss-distilled-l-m-s-size-comparison",
+  "lang": "en",
+  "type": "news",
+  "title": "What changes across RobotDLSS Distilled L, M and S",
+  "dek": "Ai2 offers three sizes of RobotDLSS Distilled. Compare file size, visible detail, speed and temporal flicker before picking one for a simulation.",
+  "published": "2026-12-25T17:47:00+01:00",
+  "modified": "2026-12-25T17:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Simulation",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The three variants have 1.15, 0.84 and 0.63 billion parameters. [1]",
+    "Ai2 gives respective file sizes of 2.35, 1.72 and 1.30 GB. [1]",
+    "L is closest to the full model; S can flicker more on some clips. [2][1]"
+  ],
+  "hero": {
+    "alt": "Three lenses of different sizes",
+    "caption": "Three lenses of different sizes.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RobotDLSS Distilled takes the same general approach in three sizes. Ai2 lists 1.15 billion parameters for L, 0.84 billion for M and 0.63 billion for S. The guide gives weight files of 2.35, 1.72 and 1.30 GB. Parameter count and stored byte count are different measures. Neither number on its own tells you how much memory a serving setup needs. [3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "The three sizes process frames differently"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 says L and M operate internally at three quarters of the target size and S at half. A small upsampling network then brings the result to the requested size, using the simulation frame for edge guidance. The variants also use different numbers of layers and process earlier output frames in different ways. The size of the downloaded file is only one of the changes. [1]"
+    },
+    {
+      "t": "p",
+      "x": "L reads the preceding output frame each time. M updates that context every fourth frame. S does not read the immediately preceding output, relying on the anchor and long-term memory instead. Ai2 reports that S can flicker more on some clips. That difference may be more apparent in motion than in a pair of still images. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to look for in a side-by-side test"
+    },
+    {
+      "t": "p",
+      "x": "Anyone testing a scene can compare the faster option with the more detailed one. Keep the camera, output dimensions and reference photos fixed. Check small textures, positions of objects and changes between consecutive frames. A longer test can also include an object that briefly disappears behind something and then returns to view. That helps reveal mistakes in continuity that are hard to spot in individual frames."
+    },
+    {
+      "t": "p",
+      "x": "The project describes L as the closest of the three to the full model. Neither that description nor the speed of S guarantees the right choice for a particular scene. These figures come from Ai2's documentation; we did not load the checkpoints or repeat the quality and speed tests. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "It is worth documenting the scene and looking at more than a few frames. A moving object, a shifting camera and a static background test different things. Better detail around one edge can coexist with worse stability elsewhere in the picture. Depending on the application, that may be more important when choosing between L and M than the difference in download size."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS Distilled technical guide",
+      "url": "https://raw.githubusercontent.com/allenai/RobotDLSS/d0236dcd911db043ea2770373d5398d220abeaff/docs/distilled.md",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS project and benchmark tables",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS model card",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are these just differently quantized copies?",
+      "a": "No. The guide describes differences in layers, internal resolution and temporal context. [1]"
+    },
+    {
+      "q": "Does Distilled need the full model's FLUX.2-klein weights?",
+      "a": "No. Ai2 describes a separate small image encoder and decoder for Distilled. [1]"
+    }
+  ]
+}

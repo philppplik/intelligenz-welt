@@ -1,0 +1,109 @@
+{
+  "slug": "robotdlss-distilled-l-m-s-groessen-vergleich",
+  "lang": "de",
+  "type": "news",
+  "title": "RobotDLSS Distilled: Was L, M und S unterscheidet",
+  "dek": "Ai2 bietet drei Größen von RobotDLSS Distilled an. Wer zwischen ihnen wählt, sollte Dateigröße, Bilddetails, Geschwindigkeit und Flackern getrennt prüfen.",
+  "published": "2026-12-25T17:47:00+01:00",
+  "modified": "2026-12-25T17:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Simulation",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "L, M und S haben 1,15, 0,84 und 0,63 Milliarden Parameter. [1]",
+    "Ai2 nennt Dateigrößen von 2,35, 1,72 und 1,30 GB. [1]",
+    "L ist laut Projekt dem vollen Modell am nächsten; S kann in einzelnen Clips stärker flackern. [2][1]"
+  ],
+  "hero": {
+    "alt": "Drei unterschiedlich große Linsen",
+    "caption": "Drei unterschiedlich große Linsen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RobotDLSS Distilled nutzt dieselbe Grundidee in drei Größen. Ai2 beziffert L auf 1,15 Milliarden Parameter, M auf 0,84 Milliarden und S auf 0,63 Milliarden. Die Dateigrößen im Leitfaden betragen 2,35, 1,72 und 1,30 GB. Diese beiden Arten von Zahlen sollte man nicht verwechseln: Die erste zählt Parameter, die zweite misst die auf Datenträger abgelegten Gewichte. Keine davon ist allein eine Messung des gesamten GPU-Speicherbedarfs. [3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Varianten arbeiten nicht ganz gleich"
+    },
+    {
+      "t": "p",
+      "x": "L und M rendern laut Leitfaden intern mit drei Vierteln der Zielgröße, S mit der Hälfte. Danach bringt ein kleines Netz das Bild auf die gewünschte Ausgabegröße, wobei es Kanten aus dem Simulationsbild als Orientierung nutzt. Die Varianten enthalten unterschiedlich viele Schichten und verarbeiten frühere Ausgaben nicht gleich oft. Eine kleinere Datei ist also nur ein Teil der Änderung zwischen den drei Varianten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei L fließt das vorherige Ausgabebild in jeden nächsten Schritt ein. M aktualisiert diesen Kontext nur alle vier Bilder. S liest das unmittelbar vorhergehende Ausgabebild nicht und verwendet weiter den Startanker und frühere im Langzeitgedächtnis abgelegte Informationen. Laut Ai2 kann S dadurch bei manchen Clips stärker flackern. Diese Einschränkung ist beim Vergleich bewegter Szenen oft wichtiger als die Schärfe eines einzelnen Bildes. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann der Unterschied in der Praxis sichtbar wird"
+    },
+    {
+      "t": "p",
+      "x": "Wer eine Szene zunächst grob ansehen will, kann den schnelleren Pfad mit dem detailreicheren vergleichen. Eine kontrollierte Probe hält Kameraführung, Bildgröße und Referenzen gleich. Prüfpunkte können feine Oberflächen, die Lage kleiner Objekte und der optische Wechsel zwischen benachbarten Frames sein. Zur Beurteilung einer längeren Sequenz eignen sich außerdem Stellen, an denen ein Objekt kurz verdeckt wird und später wieder erscheint."
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt stellt L als näher am vollen Modell dar. Das ist keine Zusicherung, dass L jede Szene korrekt rekonstruiert, und kein Beweis, dass S für schnelle Vorschauen generell ausreicht. Die dokumentierten Werte stammen von Ai2. Die Redaktion hat weder die Gewichte geladen noch eine eigene Messung ausgeführt. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Das Messprotokoll sollte den Aufbau festhalten und pro Szene mehrere Frames betrachten. Bewegte Werkstücke, ein wechselnder Blickwinkel und ein gleichmäßig beleuchteter Hintergrund stellen andere Anforderungen. Eine Verbesserung am Rand eines Gegenstands kann mit schlechterer Stabilität in einem anderen Teil des Bildes einhergehen. Für eine Wahl zwischen L und M kann genau dieser Unterschied wichtiger sein als die Größe der Datei."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS Distilled technical guide",
+      "url": "https://raw.githubusercontent.com/allenai/RobotDLSS/d0236dcd911db043ea2770373d5398d220abeaff/docs/distilled.md",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS project and benchmark tables",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS model card",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die Größen nur unterschiedlich quantisiert?",
+      "a": "Nein. Die Anleitung beschreibt unter anderem Unterschiede bei Schichten, interner Auflösung und Bildkontext. [1]"
+    },
+    {
+      "q": "Brauche ich für Distilled noch die FLUX.2-klein-Gewichte des vollen Modells?",
+      "a": "Nein. Ai2 dokumentiert für Distilled einen eigenen kleineren Bildencoder und Decoder. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ai2 bietet drei Größen von RobotDLSS Distilled an. Wer zwischen ihnen wählt, sollte Dateigröße, Bilddetails, Geschwindigkeit und Flackern getrennt prüfen.",
+  "related": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-referenzbilder-statt-robotersteuerung",
+    "robotdlss-distilled-44-69-131-fps-l40s",
+    "robotdlss-distilled-download-dinov3-lizenz"
+  ],
+  "short_answer": "RobotDLSS Distilled L, M und S haben laut Ai2 1,15, 0,84 und 0,63 Milliarden Parameter. Die Größen ändern neben der Zahl der Schichten auch die Verarbeitung früherer Bilder und die interne Auflösung. L bleibt dem vollen Modell am nächsten; S rendert im Projekttest am schnellsten.",
+  "internal_link_proposals": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-referenzbilder-statt-robotersteuerung",
+    "robotdlss-distilled-44-69-131-fps-l40s",
+    "robotdlss-distilled-download-dinov3-lizenz"
+  ],
+  "backlink_proposals": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-referenzbilder-statt-robotersteuerung"
+  ]
+}

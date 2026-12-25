@@ -1,0 +1,83 @@
+{
+  "slug": "robotdlss-distilled-44-69-131-fps-l40s",
+  "lang": "en",
+  "type": "news",
+  "title": "What RobotDLSS Distilled's 131 fps result measures",
+  "dek": "Ai2 tests RobotDLSS Distilled on an L40S at 512 × 512. Its numbers compare three checkpoints, not the frame rate of a complete robotics simulation loop.",
+  "published": "2026-12-25T17:47:00+01:00",
+  "modified": "2026-12-25T17:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Simulation",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ai2 measured 44, 69 and 131 fps for one camera at 512 × 512 on an L40S. [1][2]",
+    "The test used fast mode with input and output already on the GPU. [2]",
+    "The first frame can take longer because it generates the anchor. [2]"
+  ],
+  "hero": {
+    "alt": "Camera iris",
+    "caption": "Camera iris.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ai2 reports 44 frames per second for RobotDLSS Distilled L, 69 for M and 131 for S. The team measured on an NVIDIA L40S using one camera at 512 × 512 pixels. Each variant rendered frame by frame with long-term memory on. That shared setup makes the three numbers comparable. Other rows and columns in the guide cover different hardware or image dimensions. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the timer includes"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 describes the measurement as the median over a 265-frame clip after warm-up. It used fast mode and kept the input and output on the GPU. The resulting timings do not include copies to or from the host. The first frame can also take longer because it renders the anchor used by later frames. Ai2 says a new picture size needs its own warm-up. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The simulator also has to produce a new state and supply the renderer with data. Depending on the application, the result might then have to be transferred, displayed or processed by separate software. The reported frame rate tells us nothing definitive about the combined time for those steps. If an application needs multiple cameras, it must also account for the distilled system rendering the views in sequence. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why speed alone is not enough"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 publishes separate quality results. The documentation notes softer textures across the distilled models and more flicker for S on some clips. A brief inconsistency may matter differently in an interactive preview than in a dataset. Test scenes should therefore reflect what the renderer will actually be used for before interpreting the frame rate as a recommendation. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A useful local comparison would measure the first frame, warmed rendering and end-to-end time separately. That tells you whether a delay comes from the renderer, data transfer or the rest of the simulation. The numbers in this article are from Ai2's documentation. We did not repeat the test. [2]"
+    },
+    {
+      "t": "p",
+      "x": "A report should also specify the exact output dimensions. A square image and a wide one can contain very different numbers of pixels. Ai2 separates results by GPU, picture size and variant, so the same speed mode and memory setting should also be recorded before comparing a local run to the guide. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS project and benchmark tables",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS Distilled technical guide",
+      "url": "https://raw.githubusercontent.com/allenai/RobotDLSS/d0236dcd911db043ea2770373d5398d220abeaff/docs/distilled.md",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 131 fps verified at any output size?",
+      "a": "No. Ai2 reports that result for S at 512 × 512 on an L40S under its documented conditions. [1][2]"
+    },
+    {
+      "q": "Can that result be used for multiple cameras?",
+      "a": "No. Distilled handles cameras in sequence, and the cited speed is for one camera. [2]"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "slug": "robotdlss-distilled-reference-photos-not-robot-control",
+  "lang": "en",
+  "type": "news",
+  "title": "RobotDLSS Distilled renders images, not actions",
+  "dek": "RobotDLSS Distilled combines simulation data and reference photos. It needs geometry from the simulator and leaves decisions to a separate controller.",
+  "published": "2026-12-25T17:47:00+01:00",
+  "modified": "2026-12-25T17:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Simulation",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ai2 requires depth and camera poses for every frame. [1]",
+    "The renderer accepts one to eight reference photos. [1]",
+    "The distilled variants render multiple cameras one after another. [1]"
+  ],
+  "hero": {
+    "alt": "Camera with a large lens",
+    "caption": "Camera with a large lens.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RobotDLSS Distilled is meant to make simulation images look more like a photographed environment. It does not invent the geometry of a scene from a text prompt or a single photograph. The renderer receives an RGB frame and spatial data from the simulator. Depth and camera poses are required for every frame. Ai2 recommends identifiers for individual object instances but does not require them. [3][2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the reference photos contribute"
+    },
+    {
+      "t": "p",
+      "x": "The models accept one to eight photographs. These guide the colours, materials and surfaces so the output resembles a real scene. The renderer can also draw on its first output frame and use information from earlier frames. Movement in the scene still comes from the simulator. More pictures of a room will not automatically correct the wrong object trajectory or camera pose. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "The distilled models render only one camera at a time. Their interface accepts several cameras, but the views are rendered in sequence without the full model's cross-camera attention. Teams that need two cameras to show the same scene consistently should check the views against each other in their intended setup. The single-camera speed result does not answer that question. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where a controller takes over"
+    },
+    {
+      "t": "p",
+      "x": "Separate software can use the rendered frames as visual input and choose an action. The simulation reacts and produces the next state. The renderer supplies the image in that loop. A more convincing table or more realistic lighting is not evidence that the action will be better, safer or more reliable on a physical robot. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "It helps to keep two evaluation questions separate. Is the object visible where the simulation says it should be? Does the controller behave as expected when it receives those images? A renderer test can examine the first question, but cannot answer the second on its own. Small or flat objects are worth watching. Ai2 documents a case where mats on a table are harder to see in distilled output. We did not run the renderer or test a controller. [1]"
+    },
+    {
+      "t": "p",
+      "x": "An unmodified simulator view is a useful reference during that comparison. If an object is clearly visible there but disappears from the rendered version, that identifies a change in what the camera appears to see. A separate test would be needed to connect that change to a controller failure."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS Distilled technical guide",
+      "url": "https://raw.githubusercontent.com/allenai/RobotDLSS/d0236dcd911db043ea2770373d5398d220abeaff/docs/distilled.md",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS project and benchmark tables",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS model card",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do reference photos replace the simulator?",
+      "a": "No. The simulator provides geometry and photos guide the scene's appearance. [2][1]"
+    },
+    {
+      "q": "Can the renderer independently control a robot?",
+      "a": "No. RobotDLSS produces camera frames, not robot actions or motor commands. [3][2]"
+    }
+  ]
+}

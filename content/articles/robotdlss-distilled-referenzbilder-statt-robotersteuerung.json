@@ -1,0 +1,109 @@
+{
+  "slug": "robotdlss-distilled-referenzbilder-statt-robotersteuerung",
+  "lang": "de",
+  "type": "news",
+  "title": "RobotDLSS Distilled rendert, steuert aber nicht",
+  "dek": "RobotDLSS Distilled verbindet Simulation und Referenzfotos. Die Geometrie kommt vom Simulator; die eigentliche Robotersteuerung bleibt getrennt.",
+  "published": "2026-12-25T17:47:00+01:00",
+  "modified": "2026-12-25T17:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Simulation",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ai2 verlangt Tiefendaten und Kameraposen für jedes Bild. [1]",
+    "Das Modell unterstützt ein bis acht Referenzfotos. [1]",
+    "Die destillierten Varianten rendern mehrere Kameras nacheinander. [1]"
+  ],
+  "hero": {
+    "alt": "Kamera mit großem Objektiv",
+    "caption": "Kamera mit großem Objektiv.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RobotDLSS Distilled soll simulierte Bilder an das Aussehen einer fotografierten Umgebung annähern. Die Szenengeometrie wird nicht aus einem Textprompt oder aus einem einzelnen Foto erfunden. Der Renderer bekommt ein RGB-Bild und räumliche Daten aus der Simulation. Tiefenwerte und Kameraposen sind pro Bild Pflicht. Kennungen für einzelne Objektinstanzen sind laut Ai2 empfohlen, aber optional. [3][2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Fotos beitragen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modelle verwenden ein bis acht Referenzfotos. Sie helfen dabei, Farben, Materialien und Oberflächen an das Aussehen einer realen Szene anzunähern. Das System kann außerdem auf das erste ausgegebene Bild und auf Informationen aus früheren Frames zurückgreifen. Der Simulator bleibt für die Bewegung zuständig. Die Aufteilung erklärt, warum zusätzliche Bilder der Umgebung nicht automatisch eine falsche Objektbahn oder eine unpassende Kamerapose korrigieren. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Die destillierten Modelle rendern immer eine Kamera zur Zeit. Die Schnittstelle kann zwar mehrere Kameras entgegennehmen, verarbeitet sie aber nacheinander ohne die gemeinsame Verarbeitung der Perspektiven des vollen Modells. Wenn zwei Kameras dieselbe Szene zeigen sollen, sollte ihre Übereinstimmung im jeweiligen Ablauf geprüft werden. Die Einzelkameramessung liefert dafür keinen Nachweis. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Steuerung beginnt"
+    },
+    {
+      "t": "p",
+      "x": "Ein separates System kann die gerenderten Frames als visuellen Eingang nutzen und eine Aktion wählen. Daraufhin reagiert die Simulation und erzeugt den nächsten Zustand. Der Renderer trägt in diesem Kreislauf nur das Bild bei. Ein überzeugenderer Tisch oder eine realistischere Beleuchtung bedeutet nicht, dass die gewählte Aktion besser, sicherer oder in der echten Welt zuverlässig wäre. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung ist deshalb die Trennung der Fragen wichtig. Erstens: Ist im Bild zu erkennen, was laut Simulator an dieser Stelle sein sollte? Zweitens: Verhält sich die Steuerung mit den Bildern wie erwartet? Ein Renderertest kann die erste Frage untersuchen, aber nicht allein die zweite beantworten. Gerade feine Objekte verdienen Aufmerksamkeit: Ai2 zeigt ein Beispiel mit flachen Matten, die in den destillierten Ausgaben schlechter sichtbar sind. Die Redaktion hat weder einen Renderer noch eine Steuerung ausprobiert. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine unveränderte Simulatoraufnahme kann hierbei als Vergleich dienen. Ist ein Gegenstand dort klar erkennbar, im gerenderten Clip aber nicht mehr, liegt zumindest ein Unterschied in der Darstellung vor. Ob dieser später zu einem Steuerungsfehler führt, wäre eine eigene Messung. Dasselbe gilt, wenn zwei gerenderte Bilder aus verschiedenen Perspektiven ein Detail unterschiedlich darstellen."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS Distilled technical guide",
+      "url": "https://raw.githubusercontent.com/allenai/RobotDLSS/d0236dcd911db043ea2770373d5398d220abeaff/docs/distilled.md",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS project and benchmark tables",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS model card",
+      "url": "https://huggingface.co/allenai/RobotDLSS",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind Referenzfotos ein Ersatz für die Simulation?",
+      "a": "Nein. Das Modell erhält die Geometrie aus dem Simulator und liest aus den Fotos, wie die Szene aussehen soll. [2][1]"
+    },
+    {
+      "q": "Kann es als eigenständige Robotersteuerung dienen?",
+      "a": "Nein. RobotDLSS gibt gerenderte Kamerabilder aus, keine Aktionen oder Motorbefehle. [3][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "RobotDLSS Distilled verbindet Simulation und Referenzfotos. Die Geometrie kommt vom Simulator; die eigentliche Robotersteuerung bleibt getrennt.",
+  "related": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-l-m-s-groessen-vergleich",
+    "robotdlss-distilled-44-69-131-fps-l40s",
+    "robotdlss-distilled-download-dinov3-lizenz"
+  ],
+  "short_answer": "RobotDLSS Distilled rendert ein Kamerabild aus simulierter Geometrie und Referenzfotos. Kameraposen und Tiefendaten kommen für jedes Bild vom Simulator. Fotos liefern Anhaltspunkte für Farben und Materialien. Die Ausgabe ist ein Bild, das eine separate Steuerung auswerten kann. Das Modell wählt selbst keine Aktion aus.",
+  "internal_link_proposals": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-l-m-s-groessen-vergleich",
+    "robotdlss-distilled-44-69-131-fps-l40s",
+    "robotdlss-distilled-download-dinov3-lizenz"
+  ],
+  "backlink_proposals": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-l-m-s-groessen-vergleich"
+  ]
+}

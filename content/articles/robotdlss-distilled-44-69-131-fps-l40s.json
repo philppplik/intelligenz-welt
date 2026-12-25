@@ -1,0 +1,107 @@
+{
+  "slug": "robotdlss-distilled-44-69-131-fps-l40s",
+  "lang": "de",
+  "type": "news",
+  "title": "RobotDLSS Distilled: Was 131 Bilder pro Sekunde messen",
+  "dek": "Ai2 misst RobotDLSS Distilled bei 512 × 512 Pixeln auf einer L40S. Die Rangfolge ist klar, für eine ganze Simulation gelten die Zahlen aber nicht direkt.",
+  "published": "2026-12-25T17:47:00+01:00",
+  "modified": "2026-12-25T17:47:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ai2",
+    "Simulation",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "44, 69 und 131 fps sind Ai2s Werte auf einer L40S bei einer Kamera und 512 × 512 Pixeln. [1][2]",
+    "Die Messung verwendet den Modus fast und bereits auf der GPU liegende Daten. [2]",
+    "Das erste Bild kann länger dauern, da es den Anker erzeugt. [2]"
+  ],
+  "hero": {
+    "alt": "Blende einer Kamera",
+    "caption": "Blende einer Kamera.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ai2 nennt 44 Bilder pro Sekunde für RobotDLSS Distilled L, 69 für M und 131 für S. Gemessen wurde auf einer NVIDIA L40S, bei 512 × 512 Pixeln und für eine Kamera. In allen drei Fällen arbeitete das Modell Bild für Bild mit eingeschaltetem Langzeitgedächtnis. Diese gemeinsame Basis macht die drei Zahlen vergleichbar. Andere Zeilen derselben Dokumentation betreffen andere GPUs oder Auflösungen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in der Messung steckt"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 nennt den Median eines Clips mit 265 Bildern nach einem Warmlauf. Der Modus fast war aktiv und Ein- sowie Ausgaben befanden sich bereits auf der GPU. Die Messung enthält damit nicht die Übertragung zwischen Host und GPU. Auch das erste Bild kann länger dauern, weil es den visuellen Anker für spätere Frames erzeugt. Bei einer neuen Bildgröße fällt laut Leitfaden erneut Warmlauf an. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Grund, die Zahl nicht mit der Rate einer ganzen Simulation gleichzusetzen: Der Simulator muss erst einen neuen Zustand und die passenden Eingaben liefern. Je nach Anwendung folgen dann Bildübertragung, Anzeige oder die Auswertung durch ein separates Modell. Die veröffentlichte Messung gibt hierfür keine Gesamtlaufzeit. Wer mehrere Kameras braucht, muss außerdem berücksichtigen, dass Distilled Ansichten nacheinander rendert. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die schnellste Variante nicht immer die passende ist"
+    },
+    {
+      "t": "p",
+      "x": "Ai2 vergleicht die Bildqualität separat. Die Anleitung nennt weichere Texturen bei den destillierten Ausgaben und in manchen Clips stärkeres Flackern bei S. Bei einer interaktiven Vorschau können Aussetzer anders ins Gewicht fallen als bei der Ausgabe eines Datensatzes. Deshalb sollten Testdaten mit der geplanten Aufgabe übereinstimmen, bevor man allein nach Bildern pro Sekunde entscheidet. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein aussagekräftiger eigener Vergleich würde den ersten Frame, den laufenden Betrieb und die Ende-zu-Ende-Zeit getrennt ausweisen. Dann ist sichtbar, ob die Wartezeit vom Renderer, vom Transport oder von der restlichen Simulation kommt. Alle Zahlen hier stammen aus Ai2s Dokumentation; Intelligenz Welt hat keine eigene Messung durchgeführt. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Zu einem solchen Protokoll gehört außerdem die genaue Auflösung. Ein Test bei einer quadratischen Ausgabe und ein Test bei einem breiten Bild haben unterschiedlich viele Pixel. Die Anleitung weist nach GPU, Bildgröße und Modell verschiedene Ergebnisse aus. Wer zwei Versuche vergleicht, muss deshalb zuerst prüfen, ob Variante, Bildgröße und Betriebsmodus übereinstimmen. Dasselbe gilt für das Langzeitgedächtnis und die Anzahl der verwendeten Ansichten. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die redaktionelle Einordnung zählt deshalb der dokumentierte Versuchsaufbau zusammen mit der Zahl."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RobotDLSS project and benchmark tables",
+      "url": "https://allenai.github.io/RobotDLSS/",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RobotDLSS Distilled technical guide",
+      "url": "https://raw.githubusercontent.com/allenai/RobotDLSS/d0236dcd911db043ea2770373d5398d220abeaff/docs/distilled.md",
+      "publisher": "Ai2",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 131 fps für jede Ausgabegröße belegt?",
+      "a": "Nein. Das ist der Wert für S bei 512 × 512 Pixeln auf der L40S in Ai2s Messaufbau. [1][2]"
+    },
+    {
+      "q": "Kann man die Zahl als Rate für mehrere Kameras übernehmen?",
+      "a": "Nein. Distilled arbeitet die Kameras nacheinander ab; die Referenzmessung gilt für eine. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ai2 misst RobotDLSS Distilled bei 512 × 512 Pixeln auf einer L40S. Die Rangfolge ist klar, für eine ganze Simulation gelten die Zahlen aber nicht direkt.",
+  "related": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-l-m-s-groessen-vergleich",
+    "robotdlss-distilled-referenzbilder-statt-robotersteuerung",
+    "robotdlss-distilled-download-dinov3-lizenz"
+  ],
+  "short_answer": "Ai2 meldet für RobotDLSS Distilled L, M und S 44, 69 und 131 Bilder pro Sekunde. Jede Zahl gilt für eine Kamera bei 512 × 512 Pixeln auf einer L40S. Der Test lief nach dem Warm-up und zählt weder Übertragung vom Host noch die Dauer einer gesamten Simulation.",
+  "internal_link_proposals": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-l-m-s-groessen-vergleich",
+    "robotdlss-distilled-referenzbilder-statt-robotersteuerung",
+    "robotdlss-distilled-download-dinov3-lizenz"
+  ],
+  "backlink_proposals": [
+    "robotdlss-distilled-l-m-s-offene-gewichte",
+    "robotdlss-distilled-l-m-s-groessen-vergleich"
+  ]
+}
