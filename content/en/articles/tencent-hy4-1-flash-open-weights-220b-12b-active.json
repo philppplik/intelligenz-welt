@@ -1,0 +1,152 @@
+{
+  "slug": "tencent-hy4-1-flash-open-weights-220b-12b-active",
+  "lang": "en",
+  "type": "news",
+  "title": "Tencent Hy4.1 Flash Open Weights: 220B Total, 12B Active",
+  "dek": "Tencent released Hy4.1 flash and an INT4 build as open weights: a 220B multimodal MoE with about 12B active per token, 1M context, and a 63.5B Engram lookup table inside the headline count.",
+  "published": "2026-12-25T13:59:44+01:00",
+  "modified": "2026-12-25T13:59:44+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Hy4.1 flash",
+    "Tencent Hunyuan",
+    "open weights",
+    "mixture of experts",
+    "multimodal AI",
+    "Engram",
+    "AI model"
+  ],
+  "key_takeaways": [
+    "Tencent released Hy4.1 flash and Hy4.1 flash-INT4 as open-weight models on Hugging Face, ModelScope and AtomGit, with the public release dated 24 December 2026. [1][2]",
+    "The headline is 220B total parameters with about 12B active per token: 155.5B backbone, 63.5B Engram, 0.43B vision encoder and a 0.85B DFly2.1 drafter, with 11.3B text plus 0.43B vision active. [1]",
+    "It accepts text and image input, generates text, and supports a context window of 1,048,576 tokens, according to Tencent's model card. [1]",
+    "Tencent reports 74.9 percent on OSWorld 2.1 for computer use in WorkBuddy, up 6.8 points from Hy4 flash; that is a maker-reported result, not an independent test. [1]",
+    "Open does not mean small: the BF16 weights total about 440.5 GB and the INT4 build about 215.4 GB, and both sit under the Tencent Hy License rather than a plain Apache 2.0 grant. [1][3]"
+  ],
+  "hero": {
+    "alt": "Archive hall in blue evening light with tall wooden card-catalogue cabinets, one open drawer of blank cards, a rolling ladder and arched windows",
+    "caption": "A lookup table inside the model: 63.5B of Hy4.1 flash is Engram n-gram memory. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tencent's Hunyuan team has released Hy4.1 flash as open weights, together with an INT4 quantized sibling. Tencent calls it, in its own words, its most cost-effective Hy model to date, with 220B total parameters including about 64B of Engram parameters and just 12B active per token. The weights are posted on Hugging Face, ModelScope and AtomGit, and independent trackers date the public release to 24 December 2026. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That cost-effective label is Tencent's judgement about its own range, so treat it as a maker claim. The numbers underneath it are checkable on the model card, and they explain both why the model is cheap to run per token and why it is still a server-class download."
+    },
+    {
+      "t": "h2",
+      "x": "What the 220B is made of"
+    },
+    {
+      "t": "p",
+      "x": "The specification table splits the headline count into four parts: a 155.5B language backbone, 63.5B of Engram parameters, a 0.43B vision encoder and a built-in 0.85B DFly2.1 speculative-decoding drafter. Active parameters per token are 11.3B for text plus 0.43B for vision, which rounds to the about 12B in the headline. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The backbone has 42 layers, one dense feed-forward layer and 41 mixture-of-experts layers, joined by identity Hyper-Connections. Each token activates 16 of 512 routed experts plus one shared expert, and the routed experts operate in a lower-dimensional latent space, which Tencent calls LatentMoE. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Engram: memory as a lookup table"
+    },
+    {
+      "t": "p",
+      "x": "The unusual part is Engram. Alongside the transformer, the model carries learned representations of bigrams and trigrams, retrieved by multi-head hash lookups at backbone layers 1, 11, 21 and 31. Each n-gram order has 8 hash heads with a hash vocabulary of 10.3 million entries, and the embedding tables total about 63.4B parameters in the detailed table. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "In plain terms, part of what the model knows about common token sequences is stored as a giant lookup table instead of being computed through the network each time. Lookup is cheap in compute but expensive in memory, which is why nearly three parameters in ten are table entries and why the download stays large even though only about 12B parameters are active per token. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Attention, context and inputs"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Hybrid attention interleaves sparse attention, which Tencent calls IndexPool, with sliding-window attention at a 1:3 ratio: 12 sparse layers selecting up to 2,048 positions and 30 sliding-window layers with a 512-token causal window. [1]",
+        "Context length is listed as 1M tokens, exactly 1,048,576, with text and image input and text output. The vision encoder is adapted from SigLIP2-So400m-Patch16-Res512 and connects through an MLP projector. [1]",
+        "Reasoning effort supports a high mode with thinking enabled by default and a no_think mode for direct responses, with recommended sampling of temperature 0.9 and top_p 1.0. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The DFly2.1 drafter is built into the checkpoint rather than shipped separately. Tencent says each of its 5 draft layers reuses the target model's KV cache and the sparse indexer's selection of up to 2,048 positions, so a draft token attends to at most about 2K keys regardless of context length and no separate KV cache is kept for the drafter. Those are design claims from the maker; serving measurements belong to the serving projects. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What Tencent says improved"
+    },
+    {
+      "t": "p",
+      "x": "Compared with Hy4 flash, Tencent says scaled-up post-training brought its WorkBuddy harness into the reinforcement-learning loop, making the model stronger at editing slides, working with documents and handling spreadsheets, and better at turning a single prompt into a working frontend. It also says Hy4.1 flash outperforms the flagship Hy4 on SVGs, 2D animations, Code2Img and visual design. All of that is maker-reported. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For computer use in WorkBuddy, Tencent reports a 74.9 percent task success rate on OSWorld 2.1, up 6.8 points from Hy4 flash, while noting that multi-app coordination and specialized professional workflows remain areas of improvement. The base-model benchmark table on the same card is more mixed: Hy4.1 flash Base trails Hy4 Base on most listed knowledge rows, for example 88.7 against 91.6 on MMLU, and Tencent warns that synthetic instruction data in mid-training can distort few-shot answer formats. Read the gains as post-training gains for work tasks, not as a uniformly stronger base. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Downloads, serving and license"
+    },
+    {
+      "t": "p",
+      "x": "Self-hosting is the hard part. The BF16 repository holds about 440.5 GB of safetensors and the INT4 repository about 215.4 GB, because large components such as the Engram tables do not shrink like the routed experts. Tencent recommends vLLM or SGLang for production serving and publishes prebuilt images for both; the example commands serve the INT4 weights across 8 GPUs with DFly speculative decoding. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The license also needs a read before commercial use. Hy4.1 flash is released under the Tencent Hy License, not a plain Apache 2.0 grant, and trackers describe additional commercial terms for large model-as-a-service businesses. Tencent says Hy4.1 flash is priced the same as Hy4 flash on its API, with Hy4 pricing unchanged, so for most teams the hosted route will be the practical first test and the open weights the option for controlled, server-scale deployment. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When was Tencent Hy4.1 flash released?",
+      "a": "Tencent released Hy4.1 flash and Hy4.1 flash-INT4 as open-weight models on Hugging Face, ModelScope and AtomGit. Independent trackers date the public release to 24 December 2026. [1][2]"
+    },
+    {
+      "q": "How many parameters does Hy4.1 flash have?",
+      "a": "220B total, split into a 155.5B backbone, 63.5B Engram parameters, a 0.43B vision encoder and a 0.85B DFly2.1 drafter. About 12B are active per token: 11.3B text plus 0.43B vision. [1]"
+    },
+    {
+      "q": "What is Engram in Hy4.1 flash?",
+      "a": "A learned n-gram embedding: bigram and trigram representations retrieved by multi-head hash lookups at four backbone layers. The tables total about 63.4B parameters, so part of the model's knowledge is stored as lookup rather than computed. [1][3]"
+    },
+    {
+      "q": "What inputs and context does Hy4.1 flash support?",
+      "a": "Text and image input with text output, and a context window of 1,048,576 tokens, according to Tencent's model card. [1]"
+    },
+    {
+      "q": "How big is the Hy4.1 flash download?",
+      "a": "About 440.5 GB for the BF16 weights and about 215.4 GB for the official INT4 build. Tencent's serving examples run the INT4 weights across 8 GPUs with vLLM or SGLang. [1][2]"
+    },
+    {
+      "q": "Is Hy4.1 flash Apache 2.0 licensed?",
+      "a": "No. It is released under the Tencent Hy License. Trackers describe it as derived from Apache 2.0 with additional commercial terms for large hosted providers, so check the license file before commercial deployment. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "tencent/Hy4.1-flash model card",
+      "publisher": "Tencent Hy on Hugging Face",
+      "url": "https://hf-cdn.sufy.com/tencent/Hy4.1-flash",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Tencent Hy4.1 Flash 2026: 220B MoE open weights",
+      "publisher": "XERJ",
+      "url": "https://www.xerj.org/science/tencent-hy4-1-flash",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Tencent Hy4.1 Flash Open Weights: 220B Model, 12B Active, and a $0.035 API",
+      "publisher": "FreshSynapse",
+      "url": "https://freshsynapse.com/articles/tencent-hy4-1-flash-open-weights-2026-12-25/",
+      "accessed": "2026-12-25"
+    }
+  ]
+}
