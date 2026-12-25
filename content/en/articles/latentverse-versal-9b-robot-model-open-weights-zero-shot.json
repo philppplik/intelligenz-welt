@@ -1,0 +1,145 @@
+{
+  "slug": "latentverse-versal-9b-robot-model-open-weights-zero-shot",
+  "lang": "en",
+  "type": "news",
+  "title": "Versal-9B Robot Model: Open Weights, 52.5% on Unseen Robots",
+  "dek": "LatentVerse released Versal in 4B, 9B and 16B sizes with code and a free API. The 9B flagship scored 52.5 percent zero-shot on two robots it never trained on, but the weights are noncommercial.",
+  "published": "2026-12-25T15:59:46+01:00",
+  "modified": "2026-12-25T15:59:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Versal",
+    "LatentVerse",
+    "robot foundation model",
+    "embodied AI",
+    "open weights",
+    "robotics",
+    "vision language action"
+  ],
+  "key_takeaways": [
+    "LatentVerse released Versal 4B, 9B and 16B checkpoints with code, a technical report and a free API on 24 December 2026. [1][2][3]",
+    "In LatentVerse's own evaluation, one Versal-9B checkpoint reached 92.7 percent success on YAM and a 52.5 percent zero-shot mean on two unseen robots, Tianji at 50.9 percent and LimX at 54.1 percent, across 22 real-world tasks. [1][3]",
+    "Versal was pretrained exclusively on 21,446 hours of demonstrations retained after cleaning public open-source robot datasets, with zero proprietary post-training data, according to the maker. [1]",
+    "The portable interface is language plus geometry: 38-dimensional dual-camera tool-center-point actions, 20 proprioception dimensions and zero robot-specific joint channels. [1][2]",
+    "The catch is the licence: weights and code are CC BY-NC 4.0, so research and noncommercial evaluation only, while the hosted API covers more than 40 embodiments. [1][3]"
+  ],
+  "hero": {
+    "alt": "Robotics workshop in blue evening light with two different articulated robot arms at a workbench, one gripper holding a ceramic cup by its handle, tripod cameras and shelves behind",
+    "caption": "One checkpoint, unfamiliar arms: Versal predicts tool-center-point actions instead of joint angles. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LatentVerse has released Versal, a family of robot manipulation models in 4B, 9B and 16B sizes, with weights on Hugging Face, code on GitHub, a technical report and a hosted API. The pitch is transfer: a single checkpoint that can be dropped onto a robot it has never seen and steered with detailed natural language instead of fresh demonstrations. The release is dated 24 December 2026, with the repository created a day earlier. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That is the maker's framing, and the headline numbers are maker-run evaluations, so read them as such. What makes the release worth attention is that the weights, the benchmark and the licence are all public enough to check the claim instead of taking it on trust."
+    },
+    {
+      "t": "h2",
+      "x": "What was released"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Versal-4B pairs a Qwen3.5-4B backbone with an action expert, lists about 12 GB minimum inference VRAM in BF16 and runs at 58.1 ms per action chunk without classifier-free guidance on an RTX PRO 6000. [2]",
+        "Versal-9B is the flagship: a Qwen3.5-9B multimodal backbone plus a dense flow-matching action expert, about 9.5B parameters, about 20 GB minimum VRAM and 68.9 ms per chunk, or 14.5 Hz, without guidance. [1][2]",
+        "Versal-16B adds a world model: a three-expert mixture of transformers with a FLUX-VAE visual-dynamics expert that generates future subgoal images, at about 40 GB VRAM and 229.6 ms per chunk. [2]",
+        "All three share the same action contract: 50-step chunks of 38 action dimensions with 20 proprioception dimensions, in a dual-camera fixed-frame tool-center-point space. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "The transfer test"
+    },
+    {
+      "t": "p",
+      "x": "Without any post-training, LatentVerse reports 92.7 percent success for Versal-9B on YAM, a platform represented in its pretraining data. On Tianji and LimX robots that were absent from training, the same checkpoint averaged 50.9 and 54.1 percent, a 52.5 percent zero-shot mean across 22 real-world tasks at 10 trials per model, task and robot. Independent coverage puts that 19.1 points above the strongest baseline LatentVerse tested, Poke Aurora at 33.4 percent. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Coin-flip success on unfamiliar hardware is both the achievement and the limit. It is far above baselines in the same test, and it still means roughly half of trials fail. Teams evaluating Versal should budget for that failure rate, for recovery behaviour, and for the safety validation the model card itself demands: check decoded trajectories offline and clamp workspace, velocity and acceleration in the low-level controller before running on physical hardware. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why language, not joint angles"
+    },
+    {
+      "t": "p",
+      "x": "Versal's design bet is that atomic language is the portable interface. The model predicts where the tool center point should go in camera frames, conditioned on explicit camera geometry, with zero robot-specific joint channels. A higher-level agent can therefore decompose a long job into atomic prompts, and recovery can be triggered in words. In steering tests where only the wording changed, such as grasping a cup by the handle rather than the body, Versal averaged 93.3 percent across three tasks against 53.3 percent for Poke Aurora and 46.7 percent for Dream-1, counting a trial only when the requested method was used and the task completed. Those are company-run tests. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The training data claim is equally specific: exclusively 21,446 hours of demonstrations retained after cleaning and filtering public open-source robot datasets, with zero proprietary post-training data, plus hierarchical atomic language annotations. If that holds up, Versal is evidence that public data plus a joint-free interface can carry a policy onto new hardware without a private data moat. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "VersalScope and the harder number"
+    },
+    {
+      "t": "p",
+      "x": "LatentVerse also released VersalScope, an MIT-licensed simulation benchmark with 360 atomic subtasks and 1,800 rollouts that scores instruction following separately from task success. Versal leads instruction following on all three embodiments in its table, including unseen Franka and Tianji robots, and stays robust across six languages. The stricter success figure is much lower: independent coverage notes an 8.2 percent average strict task success across three embodiments for the pretrained checkpoint, even while leading baselines. Both numbers belong in any honest summary. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Licence, API and who should try it"
+    },
+    {
+      "t": "p",
+      "x": "Open weights here does not mean open source for a product team. The checkpoints and code ship under CC BY-NC 4.0: academic research and noncommercial evaluation only, with commercial use by separate licence from LatentVerse. The hosted API, covering more than 40 embodiments in Pro and Flash variants, is free to try and is the obvious on-ramp for a first test on your own robot. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "For robotics teams, the practical order is: try the API or the 4B checkpoint on a bench robot, measure transfer on your own tasks rather than trusting the 52.5 percent, and settle the licence question before designing a product around the weights. The reusable ideas, atomic language steering and a benchmark that separates following instructions from finishing tasks, are available either way."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What did LatentVerse release with Versal?",
+      "a": "Versal 4B, 9B and 16B checkpoints on Hugging Face, code on GitHub, a technical report, the VersalScope benchmark and a free hosted API covering more than 40 robot embodiments, released 24 December 2026. [1][3]"
+    },
+    {
+      "q": "What does the 52.5 percent Versal figure measure?",
+      "a": "Mean zero-shot task success of one Versal-9B checkpoint on two robots absent from its training data, Tianji at 50.9 percent and LimX at 54.1 percent, across 22 real-world tasks at 10 trials each, in LatentVerse's own evaluation. [1][3]"
+    },
+    {
+      "q": "How much GPU memory does Versal-9B need?",
+      "a": "About 20 GB minimum inference VRAM in BF16, according to the model card. Versal-4B lists about 12 GB and Versal-16B about 40 GB. [1][2]"
+    },
+    {
+      "q": "What data was Versal trained on?",
+      "a": "LatentVerse says exclusively 21,446 hours of demonstrations retained after cleaning public open-source robot datasets, with zero proprietary post-training data. [1]"
+    },
+    {
+      "q": "Can a company use the Versal weights commercially?",
+      "a": "No. Weights and code are CC BY-NC 4.0, noncommercial only; commercial use requires a separate licence from LatentVerse. The hosted API is free to try. [1][3]"
+    },
+    {
+      "q": "What is VersalScope?",
+      "a": "An MIT-licensed simulation benchmark from LatentVerse with 360 atomic subtasks and 1,800 rollouts that scores instruction following separately from strict task success. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LatentVerseTech/versal9b model card",
+      "publisher": "LatentVerse on Hugging Face",
+      "url": "https://huggingface.co/LatentVerseTech/versal9b",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Versal-9B: 52.5% zero-shot on unseen robots, ~20 GB",
+      "publisher": "XERJ",
+      "url": "https://www.xerj.org/science/versal-9b-robot-model",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Versal Robot Model Hits 52.5% on Unseen Robots",
+      "publisher": "SUPERCRZY",
+      "url": "https://supercrzy.com/news/versal-ran-two-unseen-robots-at-52-5-weights-are-noncommercial",
+      "accessed": "2026-12-25"
+    }
+  ]
+}
