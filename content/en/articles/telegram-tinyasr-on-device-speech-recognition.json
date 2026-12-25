@@ -1,0 +1,156 @@
+{
+  "slug": "telegram-tinyasr-on-device-speech-recognition",
+  "lang": "en",
+  "type": "news",
+  "section": "news",
+  "title": "TinyASR: On-Device Speech Recognition in Small Language Packs",
+  "dek": "Telegram Messenger lists downloadable speech models for phones, desktops and browsers. Each quantized language pack is about 30 to 38 MiB.",
+  "published": "2026-12-25T04:44:46+01:00",
+  "modified": "2026-12-25T04:44:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Telegram",
+    "TinyASR",
+    "Speech Recognition",
+    "On-Device",
+    "Open Source"
+  ],
+  "key_takeaways": [
+    "Each quantized language pack is 28.7 to 37.9 MiB and needs roughly 40 to 46 MB of memory once loaded. [1][2]",
+    "The release holds 38 quantized packs and 40 float32 checkpoints, plus language identification and paragraph splitting. [1][2]",
+    "Weights are downloadable without access approval under GPL-3.0-or-later. The project does not document a hosted API. [1][5]",
+    "The earliest visible Hugging Face repository activity is dated 17 December. It does not establish when the weights became publicly available. [2][3]"
+  ],
+  "hero": {
+    "alt": "A vintage studio microphone with a glass housing on a deep green ground",
+    "caption": "Recording without a detour through a server.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Telegram Messenger organisation on Hugging Face provides downloadable speech recognition models that run on the device. Each quantized language pack is 28.7 to 37.9 MiB compressed. The first visible repository activity is dated 17 December, which does not establish when the weights became publicly available. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the release contains"
+    },
+    {
+      "t": "p",
+      "x": "The repository carries 38 quantized runtime packs in a format called tzf.gz, plus 40 float32 checkpoints in Safetensors: 30 originally trained ones and 10 rebuilt from the quantized weights. Alongside them sit a language identifier for 78 languages at about 4 MiB, a paragraph model of 700 KB and Silero VAD for voice activity detection. The Telegram Messenger organisation on Hugging Face holds this single model and nothing else. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Pack size: 28.7 to 37.9 MiB, about 60 million parameters. [1][6]",
+        "Language codes in the metadata: 74, spread over 38 packs. [2]",
+        "Float32 checkpoints: 40, of which 10 are dequantized. [1][2]",
+        "Licence: GPL-3.0-or-later, weights ungated. [1][5]",
+        "Hosted API: none offered. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Three traces, no release time"
+    },
+    {
+      "t": "p",
+      "x": "The public repository records provide different dates for the code, the Rust package and the weights. The package registry gives a date in December. Hugging Face gives 17 December as the date the weights repository was created and shows a commit marked as an initial release that day. None of that dates the moment the weights became publicly downloadable. [2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "We found no separately dated announcement for the model release in the reviewed project and Telegram records. [4][7]"
+    },
+    {
+      "t": "h2",
+      "x": "What it does while running"
+    },
+    {
+      "t": "p",
+      "x": "The library transcribes as someone speaks and updates the open sentence in real time. For finished recordings a second pass runs over the whole context with a search over four candidates, holding only about 2 to 3 MiB of audio in memory. Output includes punctuation, capitalisation, word timestamps and paragraphs for longer text. The language identifier only hears the stretches that voice activity detection marks as speech. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The Rust library has a C interface and a WebAssembly build. The team provides a browser demo. The intended design processes audio on the device; we did not measure browser network traffic. [4][8]"
+    },
+    {
+      "t": "h2",
+      "x": "What remains open"
+    },
+    {
+      "t": "p",
+      "x": "The published performance figures come from the TinyASR project; we did not find an independent measurement in the reviewed sources. The model card points to Telegram Android as an integration example. That reference does not establish which app versions or features use the model. [1][9]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "publisher": "Telegram Messenger, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/TelegramMessenger/TinyASR",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Commit-Verlauf des Gewicht-Repositorys",
+      "url": "https://huggingface.co/api/models/TelegramMessenger/TinyASR/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GitHub: dkaraush/tinyasr, README und Quellcode",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "publisher": "GitHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "crates.io: tinyasr 0.1.0",
+      "url": "https://crates.io/crates/tinyasr",
+      "publisher": "crates.io",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: mehrsprachiger ASR-Benchmark",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Telegram: Startseite und Meldungsliste",
+      "url": "https://telegram.org/",
+      "publisher": "Telegram",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Web-Demo im Browser",
+      "url": "https://dkaraush.github.io/tinyasr/web/",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GitHub: TelegramMessenger/Telegram-Android, Repository-Metadaten",
+      "url": "https://github.com/TelegramMessenger/Telegram-Android",
+      "publisher": "Telegram Messenger",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does TinyASR need an internet connection?",
+      "a": "No. The models are files that run on the device, and the browser build keeps audio in the tab. [1][4]"
+    },
+    {
+      "q": "Is this a Telegram model or an outside project?",
+      "a": "The weights sit in the Telegram Messenger organisation on Hugging Face; the source code sits in developer Dmytro Karaush's repository. We found no public announcement from Telegram itself. [1][4][7]"
+    },
+    {
+      "q": "Can it be used in a commercial product?",
+      "a": "The library and models are GPL-3.0-or-later. Redistribution can trigger source obligations; their scope depends on what is shipped and how it is integrated. [1][5]"
+    }
+  ]
+}

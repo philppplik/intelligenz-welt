@@ -1,0 +1,168 @@
+{
+  "slug": "tinyasr-einbau-streaming-und-zweiter-durchlauf",
+  "lang": "de",
+  "type": "explainer",
+  "section": "praxis",
+  "rubric_id": 9,
+  "title": "TinyASR einbauen: Bibliothek, C-Schnittstelle, Browser",
+  "dek": "TinyASR kommt als Rust-Bibliothek mit C-Schnittstelle und WebAssembly-Fassung. Der Weg zur Erkennung ist kurz, die Grenzen liegen im Detail.",
+  "published": "2026-12-25T04:44:46+01:00",
+  "modified": "2026-12-25T04:44:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinyASR",
+    "WebAssembly",
+    "Streaming",
+    "Spracherkennung",
+    "Praxis"
+  ],
+  "key_takeaways": [
+    "Gebaut wird mit cargo build --release --features c-api, das Ergebnis ist eine statische Bibliothek mit zwei Headern. [1]",
+    "Der laufende Betrieb schreibt mit und verbessert den offenen Satz, ein zweiter Durchlauf rechnet die ganze Aufnahme nach. [1]",
+    "Für längeren Text trennt ein eigenes Modell von 700 KB die Absätze, die Sprachaktivitätserkennung steckt bereits im Paket. [1]",
+    "Die Laufzeitangaben unterscheiden sich zwischen Modellkarte und GitHub-README, ein einheitlicher Wert lässt sich nicht ableiten. [2][3]"
+  ],
+  "hero": {
+    "alt": "Ein Feldstecher mit aufgesetztem Mikrofon auf einer Werkbank, vor indigoblauem Grund",
+    "caption": "Kleines Werkzeug, genaue Arbeit. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "TinyASR ist keine Anwendung, sondern eine Bibliothek mit Modellen. Wer sie einsetzen will, baut sie aus dem Quellcode und lädt die Sprachpakete dazu. Der Bau läuft über cargo, das Ergebnis ist eine statische Bibliothek für die C-Schnittstelle. Zwei Header gehören dazu: tinyasr.h für die Erkennung und tinylid.h für die Sprachidentifikation. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Weg zum laufenden Modell"
+    },
+    {
+      "t": "p",
+      "x": "Nach dem Bau liegt die Bibliothek als libtinyasr.a im Zielverzeichnis. Ein einzelnes Sprachpaket lässt sich einzeln herunterladen, ohne das ganze Repository zu klonen, etwa das Paket en-ru-uk. Für das Nachtrainieren liegen die Float32-Checkpoints bereit, dazu Beispielskripte für Datenaufbereitung, Tokenizer, Training, Quantisierung und den Rückexport in das Laufzeitformat. Das Rust-Paket in der Registry trägt die Version 0.1.0 und ist rund 166 KB groß. [1][4]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Baustein",
+        "Was es tut"
+      ],
+      "rows": [
+        [
+          "libtinyasr.a",
+          "Erkennung über die C-Schnittstelle"
+        ],
+        [
+          "tinyasr.h",
+          "Schnittstelle für Erkennung und Streaming"
+        ],
+        [
+          "tinylid.h",
+          "Schnittstelle für die Sprachidentifikation"
+        ],
+        [
+          "tzf.gz",
+          "quantisiertes Laufzeitpaket, 28,7 bis 37,9 MiB"
+        ],
+        [
+          "tinypar",
+          "Absatztrennung ab 300 Zeichen, 700 KB"
+        ],
+        [
+          "silero_vad",
+          "Sprachaktivitätserkennung, im Paket enthalten"
+        ]
+      ],
+      "caption": "Bausteine aus README und Paketliste, geprüft am 25. Dezember 2026. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Durchläufe, ein Ergebnis"
+    },
+    {
+      "t": "p",
+      "x": "Im Betrieb gibt es zwei Wege. Beim Streamen schreibt die Bibliothek mit und aktualisiert den offenen Satz, sobald neue Laute ankommen. Für abgeschlossene Aufnahmen folgt ein zweiter Durchlauf über den ganzen Kontext mit einer Suche über vier Kandidaten, der die Genauigkeit hebt und dabei rund 2 bis 3 MiB Audio im Speicher hält. Beide Wege liefern Satzzeichen, Groß- und Kleinschreibung sowie Zeitstempel je Wort. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für längere Texte springt tinypar ein und setzt Absätze ab 300 Zeichen. Die Sprachaktivitätserkennung arbeitet vor der Erkennung und filtert Musik, Rauschen und Stille heraus; die Sprachidentifikation hört nur die Abschnitte, die sie durchlässt. Damit lässt sich ein Gespräch mit mehreren Sprachen verarbeiten, ohne dass jeder Satz gegen alle Modelle läuft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Browser und Geräte"
+    },
+    {
+      "t": "p",
+      "x": "Für den Browser gibt es eine WebAssembly-Fassung mit SIMD128 und Relaxed SIMD. Die Demonstrationsseite lädt ein Paket und erkennt Sprache im Tab, ohne dass Ton an einen Server geht. Auf Geräten nutzt die Bibliothek Beschleuniger: auf ARM die Erweiterungen i8mm, dotprod und NEON, auf x86 AVX-512 VNNI, AVX-VNNI, AVX2 und AVX. Ohne diese Pfade läuft sie langsamer, aber sie läuft. [1][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was man vorher wissen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Die Laufzeitangaben sind nicht einheitlich. Die Modellkarte nennt rund 39-fach Echtzeit auf einem Galaxy Z Fold7 und 60-fach in Chrome, das GitHub-README 48-fach und 65-fach mit einem Thread, dazu 90-fach und mehr mit vier Threads. Beide Beschreibungen geben eigene Testbedingungen an; ein allgemeiner Wert für alle Geräte lässt sich daraus nicht ableiten. Ein gehosteter Dienst wird nicht angeboten, die Rechenlast bleibt beim Anwender. Im Projekt standen am 25. Dezember elf offene Fehlerberichte, ein Release ist nicht gesetzt. [2][3][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "publisher": "Telegram Messenger, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GitHub: dkaraush/tinyasr, README und Quellcode",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "publisher": "GitHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: mehrsprachiger ASR-Benchmark",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "crates.io: tinyasr 0.1.0",
+      "url": "https://crates.io/crates/tinyasr",
+      "publisher": "crates.io",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Web-Demo im Browser",
+      "url": "https://dkaraush.github.io/tinyasr/web/",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche Sprachen kann ich mit einem Paket abdecken?",
+      "a": "Mehrere. fr-de deckt Französisch und Deutsch ab, nl-sv-no-da-is-af sechs germanische Sprachen. Die Paketliste nennt 38 Pakete. [1]"
+    },
+    {
+      "q": "Läuft TinyASR ohne Grafikkarte?",
+      "a": "Ja. Die Modelle rechnen auf dem Prozessor, im Browser über WebAssembly. Eine Grafikkarte beschleunigt nur die Messungen des Projekts auf einem Server. [1][3]"
+    },
+    {
+      "q": "Gibt es eine fertige Schnittstelle über HTTP?",
+      "a": "Nein. Das Projekt bietet Bibliothek, C-Schnittstelle und eine Browser-Fassung, keinen gehosteten Dienst. Wer eine Schnittstelle braucht, baut sie selbst. [1]"
+    }
+  ],
+  "related": [
+    "telegram-tinyasr-spracherkennung-auf-dem-geraet",
+    "tinyasr-lizenz-gpl-und-was-weitergabe-bedeutet"
+  ],
+  "meta": "TinyASR kommt als Rust-Bibliothek mit C-Schnittstelle und WebAssembly-Fassung. Der Weg zur Erkennung ist kurz, die Grenzen liegen im Detail.",
+  "short_answer": "TinyASR wird aus dem Quellcode gebaut und über eine C-Schnittstelle eingebunden, mit zwei Headern für Erkennung und Sprachidentifikation. Im Betrieb streamt es mit und rechnet abgeschlossene Aufnahmen in einem zweiten Durchlauf nach. Einen gehosteten Dienst gibt es nicht. [1]",
+  "internal_link_proposals": [
+    "telegram-tinyasr-spracherkennung-auf-dem-geraet",
+    "tinyasr-lizenz-gpl-und-was-weitergabe-bedeutet",
+    "tinyasr-sprachpakete-und-die-drei-zahlen"
+  ],
+  "backlink_proposals": [
+    "telegram-tinyasr-spracherkennung-auf-dem-geraet",
+    "chotu-tts-one-megabyte-streaming-text-to-speech-cpu"
+  ]
+}

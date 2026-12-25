@@ -1,0 +1,129 @@
+{
+  "slug": "tinyasr-integrating-streaming-and-second-pass",
+  "lang": "en",
+  "type": "explainer",
+  "section": "praxis",
+  "title": "Wiring TinyASR In: C Library, Streaming, Browser",
+  "dek": "TinyASR arrives as a Rust library with a C interface and a WebAssembly build. Getting it running is quick; the limits sit in the details.",
+  "published": "2026-12-25T04:44:46+01:00",
+  "modified": "2026-12-25T04:44:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinyASR",
+    "WebAssembly",
+    "Streaming",
+    "Speech Recognition",
+    "Practical"
+  ],
+  "key_takeaways": [
+    "Build with cargo build --release --features c-api to get a static library and two headers. [1]",
+    "Streaming updates the open sentence, a second pass recomputes a finished recording over the full context. [1]",
+    "Paragraph splitting uses a 700 KB model, and voice activity detection ships inside the pack. [1]",
+    "Runtime figures differ between the model card and the GitHub README, so no single number applies. [2][3]"
+  ],
+  "hero": {
+    "alt": "Binoculars with a small microphone mounted on top, on a workbench, indigo ground",
+    "caption": "A small tool doing careful work.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "TinyASR is a library with models attached, not an application. Using it means building it from source and fetching the language packs you need. The build runs through cargo and produces a static library for the C interface, with two headers: tinyasr.h for recognition and tinylid.h for language identification. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "From source to a running model"
+    },
+    {
+      "t": "p",
+      "x": "After the build the library sits in the target directory as libtinyasr.a. A single language pack can be downloaded on its own without cloning the whole repository, for instance the en-ru-uk pack. The float32 checkpoints are published for retraining, together with example scripts for data preparation, tokenizers, training, quantization and the export back into the runtime format. The Rust crate in the registry is version 0.1.0 and about 166 KB. [1][4]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "libtinyasr.a: recognition through the C interface. [1]",
+        "tinyasr.h: recognition and streaming calls. [1]",
+        "tinylid.h: language identification calls. [1]",
+        "tzf.gz: quantized runtime pack, 28.7 to 37.9 MiB. [1]",
+        "tinypar: paragraph splitting above 300 characters, 700 KB. [1]",
+        "silero_vad: voice activity detection, bundled. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Two passes, one transcript"
+    },
+    {
+      "t": "p",
+      "x": "There are two operating modes. While streaming, the library writes along and refreshes the open sentence as new audio arrives. For finished recordings a second pass recomputes the whole context with a search over four candidates, which raises accuracy and keeps about 2 to 3 MiB of audio in memory. Both modes return punctuation, capitalisation and a timestamp per word. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For long text, tinypar inserts paragraphs above 300 characters. Voice activity detection runs before recognition and filters out music, noise and silence; language identification hears only the stretches it lets through. That makes it possible to process a conversation in several languages without running every sentence against every model. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Browsers and devices"
+    },
+    {
+      "t": "p",
+      "x": "A WebAssembly build covers the browser with SIMD128 and relaxed SIMD. The project's demo page loads a pack and transcribes inside the tab, with no audio leaving the machine. On hardware the library uses acceleration paths: i8mm, dotprod and NEON on ARM, AVX-512 VNNI, AVX-VNNI, AVX2 and AVX on x86. Without those paths it runs slower, but it runs. [1][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What to know beforehand"
+    },
+    {
+      "t": "p",
+      "x": "The runtime figures are not consistent. The model card quotes about 39 times real time on a Galaxy Z Fold7 and 60 times in Chrome; the GitHub README says 48 times and 65 times single-threaded, and more than 90 times with four threads. Both documents state their own test conditions, so no general figure for all devices follows. There is no hosted service, so the compute stays with the user. The project listed eleven open issues on 25 December and has no release set. [2][3][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "publisher": "Telegram Messenger, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GitHub: dkaraush/tinyasr, README und Quellcode",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "publisher": "GitHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: mehrsprachiger ASR-Benchmark",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "crates.io: tinyasr 0.1.0",
+      "url": "https://crates.io/crates/tinyasr",
+      "publisher": "crates.io",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Web-Demo im Browser",
+      "url": "https://dkaraush.github.io/tinyasr/web/",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many languages does one pack cover?",
+      "a": "Several. fr-de covers French and German, nl-sv-no-da-de-is-af six Germanic languages. The release lists 38 packs. [1]"
+    },
+    {
+      "q": "Does it need a graphics card?",
+      "a": "No. The models run on the processor, in the browser through WebAssembly. A graphics card only appears in the project's server measurements. [1][3]"
+    },
+    {
+      "q": "Is there an HTTP endpoint?",
+      "a": "No. The project offers a library, a C interface and a browser build, but no hosted service. Anyone who needs an endpoint builds it. [1]"
+    }
+  ]
+}

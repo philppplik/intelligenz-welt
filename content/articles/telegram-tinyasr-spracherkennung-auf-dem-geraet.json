@@ -1,0 +1,200 @@
+{
+  "slug": "telegram-tinyasr-spracherkennung-auf-dem-geraet",
+  "lang": "de",
+  "type": "news",
+  "section": "news",
+  "rubric_id": 7,
+  "title": "TinyASR: Lokale Spracherkennung ab rund 30 MiB je Paket",
+  "dek": "Telegram Messenger stellt Spracherkennung für Telefon, Rechner und Browser bereit. Die quantisierten Sprachpakete messen rund 30 bis 38 MiB.",
+  "published": "2026-12-25T04:44:46+01:00",
+  "modified": "2026-12-25T04:44:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Telegram",
+    "TinyASR",
+    "Spracherkennung",
+    "On-Device",
+    "Open Source"
+  ],
+  "key_takeaways": [
+    "Die Modelle sind 28,7 bis 37,9 MiB groß, im Speicher belegen sie rund 40 bis 46 MB. [1][2]",
+    "Das Projekt liefert 38 quantisierte Sprachpakete und 40 Float32-Checkpoints, dazu Sprachidentifikation und Absatztrennung. [1][2]",
+    "Die Gewichte sind unter GPL-3.0-or-later ohne Freigabe abrufbar. Eine gehostete API ist nicht dokumentiert. [1][5]",
+    "Die früheste sichtbare Spur im Hugging-Face-Repository stammt vom 17. Dezember. Wann die Gewichte öffentlich zugänglich wurden, ist nicht belegt. [2][3]"
+  ],
+  "hero": {
+    "alt": "Ein altes Studiomikrofon mit gläsernem Gehäuse vor tiefgrünem Grund",
+    "caption": "Aufnahme ohne Umweg über einen Server. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Hugging-Face-Organisation Telegram Messenger stellt Modelle zur lokalen Spracherkennung bereit. Ein quantisiertes Sprachpaket ist komprimiert 28,7 bis 37,9 MiB groß. Die früheste sichtbare Spur im Anbieter-Repository stammt vom 17. Dezember. Sie belegt nicht, wann die Gewichte öffentlich zugänglich wurden. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in dem Paket steckt"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository enthält 38 quantisierte Laufzeitpakete im Format tzf.gz, dazu 40 Float32-Checkpoints in Safetensors: 30 ursprünglich trainierte und 10 aus den quantisierten Gewichten zurückgerechnete. Dazu kommen eine Sprachidentifikation für 78 Sprachen mit rund 4 MiB, ein Absatzmodell von 700 KB und Silero VAD für die Sprachaktivitätserkennung. Die Organisation Telegram Messenger führt auf Hugging Face genau dieses eine Modell. [1][2]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Kennzahl",
+        "Wert"
+      ],
+      "rows": [
+        [
+          "Größe je Sprachpaket",
+          "28,7 bis 37,9 MiB"
+        ],
+        [
+          "Parameter",
+          "rund 60 Millionen"
+        ],
+        [
+          "Sprachcodes in den Metadaten",
+          "74"
+        ],
+        [
+          "Quantisierte Sprachpakete",
+          "38"
+        ],
+        [
+          "Float32-Checkpoints",
+          "40, davon 10 dequantisiert"
+        ],
+        [
+          "Lizenz",
+          "GPL-3.0-or-later"
+        ],
+        [
+          "Gehosteter Dienst",
+          "keiner genannt"
+        ]
+      ],
+      "caption": "Angaben aus Modellkarte, Dateiliste und Benchmark-Seite, geprüft am 25. Dezember 2026. [1][2][6]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Spuren, kein Freigabetermin"
+    },
+    {
+      "t": "p",
+      "x": "Die Versionshistorie trennt mehrere Ereignisse. Das Rust-Paket ist in seiner Registry auf Dezember datiert. Hugging Face nennt den 17. Dezember als Anlagedatum des Gewichte-Repositorys; die Historie zeigt für denselben Tag einen Commit zum ersten Release. Daraus folgt kein gesicherter Zeitpunkt, zu dem der Download öffentlich zugänglich wurde. [2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Eine separat datierte Meldung zur Modellfreigabe fanden wir in den geprüften Projekt- und Telegram-Quellen nicht. [4][7]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell im Betrieb tut"
+    },
+    {
+      "t": "p",
+      "x": "Die Bibliothek schreibt mit, während gesprochen wird, und verbessert den offenen Satz in Echtzeit. Für abgeschlossene Aufnahmen folgt ein zweiter Durchlauf über den ganzen Kontext, der bei rund 2 bis 3 MiB Audio im Speicher auskommt. Ausgegeben werden Satzzeichen, Groß- und Kleinschreibung, Wortzeitstempel und Absätze für längeren Text. Die Sprachidentifikation hört nur die Abschnitte, die die Aktivitätserkennung als Sprache erkennt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Rust-Bibliothek hat eine C-Schnittstelle und einen WebAssembly-Build. Das Projekt bietet eine Browser-Demo. Der Ansatz verarbeitet Audio vor Ort; den Netzwerkverkehr der Demo haben wir nicht gemessen. [4][8]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Leistungswerte stammen vom TinyASR-Projekt; eine unabhängige Messung fanden wir in den geprüften Quellen nicht. Die Modellkarte verweist auf Telegram Android als Einbaubeispiel. Daraus folgt nicht, in welchen App-Versionen oder Funktionen das Modell eingesetzt wird. [1][9]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "publisher": "Telegram Messenger, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/TelegramMessenger/TinyASR",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Commit-Verlauf des Gewicht-Repositorys",
+      "url": "https://huggingface.co/api/models/TelegramMessenger/TinyASR/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GitHub: dkaraush/tinyasr, README und Quellcode",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "publisher": "GitHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "crates.io: tinyasr 0.1.0",
+      "url": "https://crates.io/crates/tinyasr",
+      "publisher": "crates.io",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: mehrsprachiger ASR-Benchmark",
+      "url": "https://dkaraush.github.io/tinyasr/benchmark.html",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Telegram: Startseite und Meldungsliste",
+      "url": "https://telegram.org/",
+      "publisher": "Telegram",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Web-Demo im Browser",
+      "url": "https://dkaraush.github.io/tinyasr/web/",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GitHub: TelegramMessenger/Telegram-Android, Repository-Metadaten",
+      "url": "https://github.com/TelegramMessenger/Telegram-Android",
+      "publisher": "Telegram Messenger",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Braucht TinyASR eine Internetverbindung?",
+      "a": "Nein. Die Modelle liegen als Dateien vor und rechnen auf dem Gerät. Für den Browser gibt es eine WebAssembly-Fassung, bei der kein Ton an einen Server geht. [1][4]"
+    },
+    {
+      "q": "Ist TinyASR ein Telegram-Modell oder ein Projekt von außen?",
+      "a": "Die Gewichte liegen in der Hugging-Face-Organisation Telegram Messenger, der Quellcode im Projekt des Entwicklers Dmytro Karaush. Eine öffentliche Ankündigung von Telegram selbst haben wir nicht gefunden. [1][4][7]"
+    },
+    {
+      "q": "Kann man TinyASR kommerziell einsetzen?",
+      "a": "Bibliothek und Modelle stehen unter GPL-3.0-or-later. Bei Weitergabe können Quellcodepflichten greifen. Ihr Umfang hängt davon ab, was weitergegeben und wie es eingebunden wird. [1][5]"
+    }
+  ],
+  "related": [
+    "cohere-transcribe-2-offene-spracherkennung-14-sprachen",
+    "elevenlabs-scribe-v3-echtzeit-sprecher"
+  ],
+  "meta": "Telegram veröffentlicht TinyASR: Spracherkennung von 30 bis 38 Megabyte je Sprachpaket, die auf Telefon, Rechner und im Browser läuft.",
+  "short_answer": "TinyASR ist ein Paket aus 38 quantisierten Spracherkennungsmodellen, die auf dem Gerät laufen und je nach Paket 28,7 bis 37,9 MiB groß sind. Die Gewichte stehen unter GPL-3.0-or-later, ein gehosteter Dienst fehlt, und alle Leistungszahlen stammen vom Projekt selbst. [1][2]",
+  "internal_link_proposals": [
+    "cohere-transcribe-2-offene-spracherkennung-14-sprachen",
+    "elevenlabs-scribe-v3-echtzeit-sprecher",
+    "deepgram-kauft-daily-pipecat"
+  ],
+  "backlink_proposals": [
+    "cohere-transcribe-2-offene-spracherkennung-14-sprachen",
+    "edgein-omni-2b-vollduplex"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "tinyasr-gpl-license-and-redistribution",
+  "lang": "en",
+  "type": "explainer",
+  "section": "praxis",
+  "title": "TinyASR Under the GPL: What Shipping It Requires",
+  "dek": "The GPL-3.0-or-later covers the TinyASR library and weights. Source obligations on redistribution depend on what ships and how it is integrated.",
+  "published": "2026-12-25T04:44:46+01:00",
+  "modified": "2026-12-25T04:44:46+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinyASR",
+    "Licensing",
+    "GPL",
+    "Open Source"
+  ],
+  "key_takeaways": [
+    "The library and the models are GPL-3.0-or-later, explicitly including the 38 quantized packs and the 40 float32 checkpoints. [1]",
+    "The or later wording sits in the model card and the registry entry; the licence file holds the GPLv3 text of 29 June 2007. [1][2][3]",
+    "The project asks anyone shipping an app with these models to release that app's source code. [1]",
+    "Training leaned on YODAS v3 under CC BY 3.0, with Silero VAD under MIT for voice activity. [1]"
+  ],
+  "hero": {
+    "alt": "A brass padlock with an open shackle and a hanging key on a petrol blue ground",
+    "caption": "Open means open, including your own app.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "TinyASR did not arrive under a permissive licence. It is published under the GNU General Public License, version 3 or later, and the model card states that this covers the quantized runtime packs and the float32 checkpoints as well as the library code. Anyone who bundles the models into a product takes on obligations with them. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the licence asks for"
+    },
+    {
+      "t": "p",
+      "x": "The GPL is a copyleft licence. Passing on the work, or parts of it, has to happen under the same terms and with the source available. The project says so in its own words: if you distribute an application with this library or these models, for commercial or non-commercial use, contribute to open source and release the source code of your app. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Redistributing GPL-covered components triggers obligations for covered material. Whether the rest of an application is also covered depends on how it is combined and distributed. Running it internally without redistribution is different. The project’s request does not replace legal review of the actual build. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Three places, two wordings"
+    },
+    {
+      "t": "p",
+      "x": "The licence appears in three places and is not phrased identically. The model card says GNU General Public License v3.0 or later. The licence file in the repository holds the GPL text of 29 June 2007 without a version header. The entry in the Rust registry crates.io lists GPL-3.0-or-later. Read strictly, the or later wording lives in the description and the registry metadata, not in the licence file itself. [1][2][3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Model card: GPL v3.0 or later. [1]",
+        "Licence file: GPLv3 text dated 29 June 2007. [2]",
+        "crates.io version 0.1.0: GPL-3.0-or-later. [3]",
+        "Hugging Face metadata: license gpl-3.0. [1]",
+        "Scope: library, language packs, checkpoints. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Where the training data came from"
+    },
+    {
+      "t": "p",
+      "x": "The models were trained mainly on YODAS v3, a corpus of Creative Commons licensed YouTube audio published through ESPnet under CC BY 3.0, according to the model card. Voice activity detection uses Silero VAD under MIT. The Uzbek model was built with kotib.ai, which contributed data collection and benchmarking. These statements come from the model card and were not independently verified. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Comparing TinyASR with other open speech models means reading the licence alongside the numbers. Many models appear under Apache 2.0 or MIT and can be embedded without disclosure. TinyASR is the opposite case: small, fast, and copyleft. For an internal tool that rarely matters. For a shipped app it is almost always a decision. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hugging Face: Modellkarte TelegramMessenger/TinyASR",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "publisher": "Telegram Messenger, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "tinyasr: Lizenzdatei (GPLv3)",
+      "url": "https://raw.githubusercontent.com/dkaraush/tinyasr/main/LICENSE",
+      "publisher": "dkaraush",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "crates.io: tinyasr 0.1.0",
+      "url": "https://crates.io/crates/tinyasr",
+      "publisher": "crates.io",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to open source my app if I bundle TinyASR?",
+      "a": "The project asks distributors to release their app source. The legal scope depends on how the components are combined and distributed. [1][2]"
+    },
+    {
+      "q": "Does the licence cover the model files?",
+      "a": "Yes. The model card names the quantized packs and the float32 checkpoints as part of the licensed work. [1]"
+    },
+    {
+      "q": "Is running it on my own server allowed?",
+      "a": "The GPL attaches to distribution, not to use. Passing nothing on does not trigger the disclosure duty. That is not a substitute for legal review. [2]"
+    }
+  ]
+}
