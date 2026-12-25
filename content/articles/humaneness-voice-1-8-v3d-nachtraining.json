@@ -1,0 +1,105 @@
+{
+  "slug": "humaneness-voice-1-8-v3d-nachtraining",
+  "lang": "de",
+  "type": "news",
+  "title": "Was LAION beim Nachtraining von Humaneness Voice änderte",
+  "dek": "LAION trainiert v3d über mehrere Sprachabschnitte. Ziel ist ein Wechsel im Ausdruck, ohne dass dabei die Texttreue oder die erkennbare Stimme leidet.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LAION",
+    "Text-to-Speech",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Karte ordnet v3d derselben Humaneness-Voice-Reihe wie v2 zu. [1][2]",
+    "Das Playbook nennt v3c als direkten Ausgangspunkt und v2 als Bezug für die Abweichungsstrafe. [3]",
+    "Trainiert wurde laut Modellkarte mit mehrteiligen Ausdruckswechseln in fünf Sprachen. [1][3]"
+  ],
+  "hero": {
+    "alt": "Stimmgabel neben einem Anschlagblock",
+    "caption": "Stimmgabel neben einem Anschlagblock.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LAION beschreibt Humaneness Voice 1.8 GRPO v3d als nächste Stufe eines Experiments, das die Ausdrucksweise in Sprachströmen verändern soll. Das Modell soll in einer Folge nicht an der Stimmung der ersten Wörter hängen bleiben. Die Karte ordnet es in die bestehende v2-Linie ein. Die ausführlichere Trainingsnotiz trennt zwei Rollen: Die letzte Runde beginnt mit v3c-Gewichten und verwendet v2 als Bezug bei der Strafe für zu starke Abweichungen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum einzelne Sätze nicht ausreichen"
+    },
+    {
+      "t": "p",
+      "x": "In einer Folge ist der vorherige Ton Teil der Aufgabe. Eine ruhige Passage und ein plötzlicher erschrockener Ruf sind einzeln leichter zu bewerten als der Wechsel dazwischen. LAION beschreibt Trainingsbeispiele mit 10 bis 12 Abschnitten, in denen der Verlauf der vorherigen Ausgabe erhalten bleibt. So wird unter anderem bewertet, ob sich ein neuer gewünschter Ausdruck tatsächlich vom vorigen unterscheidet. Die Modellkarte nennt Englisch, Deutsch, Französisch, Spanisch und Niederländisch für diese Abfolgen. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Mehr als eine Belohnung"
+    },
+    {
+      "t": "p",
+      "x": "Das Team bewertet Ausgaben entlang mehrerer Kriterien. Ein Kriterium prüft die angekündigte Ausdrucksrichtung. Andere beziehen sich auf die Art eines Lautes, die Ähnlichkeit der Stimme, Wortfehler und die Dauer. Ein Laut an der richtigen Stelle reicht also nicht aus, um automatisch als gute Ausgabe zu gelten. Laut Playbook konnten frühere Experimente starke Geräusche erzeugen, die ein einfacher Anwesenheitswert belohnte, obwohl sie nicht zum gewünschten Laut passten. Deshalb gibt der neuere Aufbau der erkannten Art des Lautes mehr Gewicht. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem einzelnen guten Ergebnis lässt sich nach diesen Änderungen schwer sagen, welches Teilziel ausschlaggebend war. Das Playbook beschreibt mehrere Trainingsstände und Ausgabeeinstellungen, die sich nicht nur in einem Parameter unterscheiden. Deshalb ist der v3d-Wert im veröffentlichten Test kein sauberer Beleg dafür, dass eine einzige Änderung den gesamten Unterschied gegenüber v2 verursacht. Die begleitenden Notizen zu Versuchen geben mehr Einblick in die Entscheidung als der Modellname allein. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Freigabe ist weiterhin experimentell. Ein automatischer Ausdruckswert hängt davon ab, was die Prüfsysteme als passenden Ausdruck erkennen. Für eine Anwendung sollte man zusätzlich prüfen, ob die Wörter verständlich sind, die Übergänge natürlich klingen und ungefragte Laute selten genug sind. Bei Referenzen muss die nötige Erlaubnis vorliegen. Wir haben keinen Trainingslauf nachgestellt und kein Hörmaterial erzeugt. [1][3] Unterschiedliche Prompts und Referenzen können dasselbe Belohnungssignal verschieden beeinflussen. Deshalb bleibt die Auswahl neuer Aufgaben ein wesentlicher Teil der späteren Auswertung. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Humaneness Voice 1.8 GRPO v3d model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GRPO v2 FullFT model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v2-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice streaming GRPO playbook",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT/blob/main/GRPO_RECIPES_AND_BEST_PRACTICES.md",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist v3d eine neue Architektur?",
+      "a": "Die Quellen beschreiben einen nachtrainierten Checkpoint in der vorhandenen Familie, keine neue Grundarchitektur. [1][2][3]"
+    },
+    {
+      "q": "Ist v2 der direkte Ausgangspunkt der letzten Runde?",
+      "a": "Das ausführliche Playbook unterscheidet v3c als Startgewichte und v2 als Bezug für die Abweichungsstrafe. [3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "LAION trainiert v3d über mehrere Sprachabschnitte. Ziel ist ein Wechsel im Ausdruck, ohne dass dabei die Texttreue oder die erkennbare Stimme leidet.",
+  "related": [
+    "humaneness-voice-1-8-grpo-v3d-laion-start",
+    "humaneness-voice-1-8-text-audio-streaming",
+    "humaneness-voice-1-8-v3d-ausdruck-benchmark",
+    "humaneness-voice-1-8-v3d-download-lizenz"
+  ],
+  "short_answer": "Humaneness Voice v3d ist ein Voll-Finetuning und kein neu trainiertes Basismodell. LAION beschreibt mehrteilige Trainingsfolgen, in denen vorherige Abschnitte den weiteren Verlauf prägen. Das Training bewertet unter anderem, ob die Stimme den Ausdruck wechselt, den Text wiedergibt und keine unaufgeforderten Laute erzeugt. Der Vergleich gilt für den beschriebenen Forschungsstand.",
+  "internal_link_proposals": [
+    "humaneness-voice-1-8-grpo-v3d-laion-start",
+    "humaneness-voice-1-8-text-audio-streaming",
+    "humaneness-voice-1-8-v3d-ausdruck-benchmark",
+    "humaneness-voice-1-8-v3d-download-lizenz"
+  ],
+  "backlink_proposals": [
+    "humaneness-voice-1-8-grpo-v3d-laion-start",
+    "humaneness-voice-1-8-text-audio-streaming"
+  ]
+}

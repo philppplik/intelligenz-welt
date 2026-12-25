@@ -1,0 +1,97 @@
+{
+  "slug": "humaneness-voice-1-8-text-in-audio-out",
+  "lang": "en",
+  "type": "news",
+  "title": "Humaneness Voice speaks before the text is done",
+  "dek": "LAION's research model can accept new chunks of text while it generates audio. That changes the pipeline, but a sample rate is not a latency benchmark.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LAION",
+    "Text-to-Speech",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Humaneness Voice can accept more text while generating chunks of speech. [1][2]",
+    "The card lists internal audio frames at 12.5 Hz and an output sample rate of 48 kHz. [1]",
+    "Latency figures from the v2 card are not measurements of v3d. [1][2]"
+  ],
+  "hero": {
+    "alt": "Magnetic tape passing over a roller",
+    "caption": "Magnetic tape passing over a roller.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Not every application has a complete paragraph ready to read aloud. In a live dialogue, the text may arrive a clause at a time, and the first clause should not have to wait until the last one exists. Humaneness Voice 1.8 supports overlapping input and output streams for that case. A text source can supply chunks while the speech model produces audio chunks. The v3d model card describes the research checkpoint rather than a hosted service with a measured production response time. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Two rates tell two different stories"
+    },
+    {
+      "t": "p",
+      "x": "LAION describes a Qwen3 component and a local MOSS-v2 transformer with a twelve-quantizer audio path. Its card gives an internal audio frame rate of 12.5 Hz and a 48 kHz output sample rate. The first is a rate for the model's internal audio representation. The second describes the number of samples in the output signal. Neither one measures time from a text chunk arriving to the first sound being heard. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The whole application can add delay independently of either rate. A text source may wait for a punctuation boundary. Audio bytes may already be available while the playback device is still buffering them. A network call or a slow device can add more time. A test that starts at the user's request and ends at audible speech therefore measures something different from one that times the interval until the first audio data leaves a local model. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Do not carry old timings into the new release"
+    },
+    {
+      "t": "p",
+      "x": "The older v2 model card gives individual first-byte timing figures for particular GPUs. Those are not evidence of the new checkpoint's speed. The v3d documents also describe a minimum audio-frame setting intended to reduce premature endings. Stream chunking, the playback buffer and that output setting can affect what a listener experiences. To know how quickly speech starts in a new setup, a team needs to measure the new checkpoint in the intended pipeline. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "A basic listening test can separately time text arrival, the first audible output, the gap at each chunk boundary and the end of playback. For a dialogue, it also matters whether the audio keeps up when the exchange changes direction or new text arrives early. LAION links a listening demo rather than a verified production endpoint for such a measurement. We did not generate speech or measure an end-to-end response time. [1][3][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Humaneness Voice 1.8 GRPO v3d model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GRPO v2 FullFT model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v2-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GRPO v3 FullFT Hub metadata",
+      "url": "https://huggingface.co/api/models/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice streaming GRPO playbook",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT/blob/main/GRPO_RECIPES_AND_BEST_PRACTICES.md",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice demonstration",
+      "url": "https://huggingface.co/spaces/laion/humaneness-voice-1.8-streaming-demo",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does 48 kHz measure how quickly the model responds?",
+      "a": "No. It is the output sample rate, not the time between sending text and first hearing audio. [1]"
+    },
+    {
+      "q": "Does this checkpoint provide a complete voice assistant?",
+      "a": "No. The checkpoint performs speech synthesis. An application still needs its own conversation and playback logic. [1][3]"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "humaneness-voice-1-8-v3d-expression-benchmark",
+  "lang": "en",
+  "type": "news",
+  "title": "LAION's v3d test reports more hits and false alarms",
+  "dek": "LAION's test reports more requested vocal sounds with v3d, but more unrequested ones too. Ten test sequences offer a starting point, not a broad verdict.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LAION",
+    "Text-to-Speech",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "SWITCH-10 is the publisher's own evaluation of ten sequences and 60 chunks. [1][2]",
+    "The reported requested-sound rates are 22.2 percent for v2 and 95.6 percent for the v3d setup. [1][2]",
+    "The reported unrequested-sound rate goes from zero to 6.7 percent. [1][2]"
+  ],
+  "hero": {
+    "alt": "Theatrical mask in profile",
+    "caption": "Theatrical mask in profile.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A speech model can get the words right and miss how a line was meant to sound. In Humaneness Voice 1.8, LAION looks at changes in delivery within a sequence. Its SWITCH-10 test covers ten held-out sequences and 60 chunks. It includes the older v2 checkpoint and a v3d run with a documented minimum audio-frame setting. The comparison is a record of the tested setups, not a change attributable only to the new weights. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Requested sounds and unwanted sounds"
+    },
+    {
+      "t": "p",
+      "x": "Under the publisher's detection rule, v2 registers a requested-sound rate of 22.2 percent, against 95.6 percent for the v3d setup. For sounds that were not requested, LAION lists zero for v2 and 6.7 percent for v3d. That combination matters: a model can follow an instruction for an expressive sound more often while also producing too many sounds elsewhere. The percentages describe separate groups and are not two sides of a single accuracy score. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Detected requested vocal sounds: 22.2% / 95.6%",
+        "Detected unrequested vocal sounds: 0.0% / 6.7%",
+        "Mean word error rate: 11.72% / 9.31%"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "LAION's SWITCH-10 figures. The v3d run uses the minimum-frame setting described in the playbook. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Words and expression measure different things"
+    },
+    {
+      "t": "p",
+      "x": "The table also reports a mean word error rate of 11.72 percent for v2 and 9.31 percent for v3d. The median is zero in both rows. A zero median can coexist with errors in a smaller number of chunks; it does not mean that every chunk was transcribed correctly. The model card includes an automatic emotion score as another measure. That score is not the percentage of listeners who agreed with a particular reading. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The total number of chunks does not tell us the denominator of each rate. Multiplying 60 by an individual percentage would not yield a reliable count of correctly detected events. The sample is too small to infer the frequency of unwanted sounds across arbitrary text or voices. Differences by language or speaker need a larger evaluation that identifies which chunks count toward each measure. No such independent result is established by the card. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "For a product, the desirable trade-off depends on the use. A voice reading practical instructions may need to avoid surprises more than it needs a stronger emotional shift. An actor's guide track may have different priorities. A realistic check should score word accuracy, desired expression and unwanted noise separately, using material close to the intended result. We did not generate audio or repeat the benchmark. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Humaneness Voice 1.8 GRPO v3d model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice streaming GRPO playbook",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT/blob/main/GRPO_RECIPES_AND_BEST_PRACTICES.md",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 95.6 percent a count across all 60 chunks?",
+      "a": "No. The figure is a rate for detected requested sounds under the test's threshold. The 60 chunks describe the entire evaluation, not the denominator for every row. [1][2]"
+    },
+    {
+      "q": "Does the result establish general speech quality?",
+      "a": "No. It is a small publisher test with selected prompts and documented settings. [1][2]"
+    }
+  ]
+}

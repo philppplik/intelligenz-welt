@@ -1,0 +1,85 @@
+{
+  "slug": "humaneness-voice-1-8-v3d-fine-tuning",
+  "lang": "en",
+  "type": "news",
+  "title": "How LAION fine-tuned Humaneness Voice for changes in tone",
+  "dek": "LAION's v3d fine-tune follows expression across multiple speech chunks. Its playbook separates the immediate starting weights from the older v2 reference.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LAION",
+    "Text-to-Speech",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "v3d belongs to the existing Humaneness Voice line. [1][2]",
+    "The playbook lists v3c as the immediate starting checkpoint and v2 as the reference for a deviation penalty. [3]",
+    "The card describes multi-chunk expression changes across five training languages. [1][3]"
+  ],
+  "hero": {
+    "alt": "Tuning fork beside a striking block",
+    "caption": "Tuning fork beside a striking block.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LAION's v3d release does not start the Humaneness Voice family over. It follows earlier attempts to make a voice change its delivery while audio is still streaming. The new model card traces the line back to v2. The playbook provides a finer distinction: the final round starts from v3c, with v2 serving as the reference for a penalty that discourages the new policy from moving too far away. Those are different uses of an older checkpoint. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why a sequence matters"
+    },
+    {
+      "t": "p",
+      "x": "If the model is only judged one line at a time, it may learn to deliver one style without changing smoothly to another. LAION describes training trajectories with 10 to 12 chunks, carrying earlier output into the later steps. It can then check how the new style differs from the previous one within the same run. The model card lists English, German, French, Spanish and Dutch for this training regime. That list identifies languages used, not matched levels of quality. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What counts as a better output"
+    },
+    {
+      "t": "p",
+      "x": "LAION describes several signals: whether the next change in delivery matches what was requested, whether the sound is of the requested type, whether the speaker remains similar, how many words are wrong and how long the output lasts. Detecting any strong sound is not the same as detecting the intended one. The playbook reports that some earlier variants produced noticeable but inappropriate sounds under a simpler detection signal. The final setup gives more weight to identifying the type of sound. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Several knobs change between the versions. The published comparisons also describe output settings such as a minimum number of audio frames. If a newer row scores higher, that does not isolate how much came from a particular scoring signal, its training sequence or the output conditions. The playbook helps explain why LAION tried a given version. It is not an independent study with every parameter held fixed. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "An application may care about different errors than the training objective does. A spoken alert needs clear words and few surprises; an expressive narration may place more weight on changes in delivery. Both should be checked with suitable, authorized speech material. We did not train, run or listen-test the checkpoint. The training notes and evaluation describe a research release, not an acceptance test for arbitrary uses. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Humaneness Voice 1.8 GRPO v3d model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GRPO v2 FullFT model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v2-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice streaming GRPO playbook",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT/blob/main/GRPO_RECIPES_AND_BEST_PRACTICES.md",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the model architecture new?",
+      "a": "The release is described as a fine-tuned checkpoint in the existing family, not a new architecture. [1][2][3]"
+    },
+    {
+      "q": "Did the final training round initialize from v2?",
+      "a": "The detailed playbook lists v3c as the starting weights and v2 as the reference for the deviation penalty. [3]"
+    }
+  ]
+}

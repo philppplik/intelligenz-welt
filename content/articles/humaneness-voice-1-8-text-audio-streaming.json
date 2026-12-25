@@ -1,0 +1,117 @@
+{
+  "slug": "humaneness-voice-1-8-text-audio-streaming",
+  "lang": "de",
+  "type": "news",
+  "title": "Humaneness Voice: Text rein, Audio schon raus",
+  "dek": "LAIONs Modell soll neue Textabschnitte annehmen, während es schon spricht. Wie sich der Ablauf ändert und was zur tatsächlichen Latenz offenbleibt.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LAION",
+    "Text-to-Speech",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Das Modell kann Text empfangen und Audio ausgeben, ohne auf das Ende des gesamten Textes zu warten. [1][2]",
+    "LAION nennt 12,5 interne Audioframes pro Sekunde und eine Ausgabe mit 48 kHz. [1]",
+    "Konkrete Latenzangaben auf der älteren v2-Karte sind keine v3d-Messwerte. [1][2]"
+  ],
+  "hero": {
+    "alt": "Magnetband läuft über eine Rolle",
+    "caption": "Magnetband läuft über eine Rolle.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Sprachsynthese-Modell kann einen fertigen Text vorlesen. Schwieriger wird es, wenn der Text vom Dialogsystem selbst erst nach und nach entsteht und die Stimme schon vorher einsetzen soll. Humaneness Voice 1.8 beschreibt eigens dafür gleichzeitige Eingabe und Ausgabe. Textabschnitte kommen im Verlauf herein, während der Modellpfad schon Audio erzeugen kann. Die v3d-Karte nennt das als Eigenschaft des Forschungs-Checkpoints, nicht als Leistungszusage eines öffentlichen Dienstes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Taktraten, keine Antwortzeit"
+    },
+    {
+      "t": "p",
+      "x": "LAION beschreibt einen Qwen3-Sprachpfad und einen lokalen MOSS-v2-Transformer mit zwölf Quantisierungsanteilen im Audiopfad. In der Karte stehen 12,5 Hz für die internen Audioframes und 48 kHz für die Audioausgabe. Beide Zahlen zählen andere Dinge. Die Abtastrate zählt die Samples des Tonsignals, die Rate der Audioframes Arbeitsabschnitte der Modellrepräsentation. Keiner der Werte sagt, wie viel Zeit bis zum ersten hörbaren Sample vergeht. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Latenz hängt außerdem nicht am Modell allein. In einer Anwendung kann schon die Textquelle auf einen sinnvollen Abschnitt warten. Die Audioausgabe kann intern ankommen, aber erst hörbar werden, wenn ein Puffer gefüllt oder die Verbindung schnell genug ist. Wer diese Schritte zusammen misst, erhält einen anderen Wert als bei der Messung bis zum ersten generierten Datenblock. Ein Echtzeitvergleich sollte deshalb zuerst sagen, an welchem Punkt die Uhr gestartet und gestoppt wurde. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Angaben zu welchem Checkpoint gehören"
+    },
+    {
+      "t": "p",
+      "x": "Die v2-Karte nennt konkrete Zeiten bis zu den ersten Audio-Daten für bestimmte Grafikkarten. Das ist keine Messreihe des neuen v3d-Checkpoints. In der v3d-Dokumentation beschreibt LAION außerdem einen Ausgabeschutz gegen zu früh endende Abschnitte. Ein solcher Schutz und die tatsächliche Textaufteilung können bei einem Produkttest das Ergebnis ändern. Ohne nachgestellten Lauf kann man die v2-Zeiten nicht übernehmen oder aus der Abtastrate eine Latenz ableiten. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Ein sinnvoller Praxistest würde die Uhr getrennt für Textannahme, erstes hörbares Audio, Unterbrechungen und Ende der Wiedergabe führen. Bei einem laufenden Dialog zählt auch, ob ein Sprecherwechsel oder ein neuer Texteingang die passende Stelle trifft. Die Hördemo ist ein Vergleichsangebot und kein bestätigter Produktionsdienst für solche Messungen. Wir haben weder den Checkpoint geladen noch Ende-zu-Ende-Zeiten gemessen. [1][3][5] Ein einzelner Startwert würde dafür nicht reichen. Bei laufender Wiedergabe zählen auch wechselnde Pausen, die Verständlichkeit am Ende von Abschnitten und ob die Ausgabe über mehrere Textzuflüsse stabil bleibt. Diese Werte sollte ein Test zusätzlich erfassen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Humaneness Voice 1.8 GRPO v3d model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GRPO v2 FullFT model card",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v2-FullFT",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GRPO v3 FullFT Hub metadata",
+      "url": "https://huggingface.co/api/models/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice streaming GRPO playbook",
+      "url": "https://huggingface.co/laion/Humaneness-Voice-1.8-Streaming-GRPO-v3-FullFT/blob/main/GRPO_RECIPES_AND_BEST_PRACTICES.md",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Humaneness Voice demonstration",
+      "url": "https://huggingface.co/spaces/laion/humaneness-voice-1.8-streaming-demo",
+      "publisher": "LAION",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 48 kHz die Geschwindigkeit, mit der das Modell antwortet?",
+      "a": "Nein. Das ist die Audio-Abtastrate, nicht die Wartezeit bis zur ersten hörbaren Ausgabe. [1]"
+    },
+    {
+      "q": "Ist das automatisch ein Sprachassistent?",
+      "a": "Nein. Der Checkpoint ist für Sprachsynthese gedacht. Gesprächssteuerung und weitere Dienste gehören nicht automatisch dazu. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "LAIONs Modell soll neue Textabschnitte annehmen, während es schon spricht. Wie sich der Ablauf ändert und was zur tatsächlichen Latenz offenbleibt.",
+  "related": [
+    "humaneness-voice-1-8-grpo-v3d-laion-start",
+    "humaneness-voice-1-8-v3d-ausdruck-benchmark",
+    "humaneness-voice-1-8-v3d-nachtraining",
+    "humaneness-voice-1-8-v3d-download-lizenz"
+  ],
+  "short_answer": "Humaneness Voice 1.8 verarbeitet Text und synthetische Sprache parallel in Abschnitten. Dadurch kann die Audioausgabe vor Ende einer vollständigen Texteingabe beginnen. Die Modellkarte nennt 48 kHz und eine interne Rate von 12,5 Audioframes pro Sekunde. Diese Werte bezeichnen verschiedene Ebenen und belegen keine Antwortzeit für einen eingesetzten Dienst.",
+  "internal_link_proposals": [
+    "humaneness-voice-1-8-grpo-v3d-laion-start",
+    "humaneness-voice-1-8-v3d-ausdruck-benchmark",
+    "humaneness-voice-1-8-v3d-nachtraining",
+    "humaneness-voice-1-8-v3d-download-lizenz"
+  ],
+  "backlink_proposals": [
+    "humaneness-voice-1-8-grpo-v3d-laion-start",
+    "humaneness-voice-1-8-v3d-ausdruck-benchmark"
+  ]
+}
