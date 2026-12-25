@@ -1,0 +1,89 @@
+{
+  "slug": "rh-h3-infinite-ten-minute-audiovisual-output",
+  "lang": "en",
+  "type": "news",
+  "title": "How RH-H3 Infinite generates video and audio together",
+  "dek": "Two runs produced about ten minutes each of stereo audio and portrait video. The result describes a joint model pipeline, not a guarantee of duration.",
+  "published": "2026-12-25T17:43:51+01:00",
+  "modified": "2026-12-25T17:43:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RunningHub",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Two runs produced about ten minutes of stereo audio and video each. [1]",
+    "The video used 768 × 1,344 pixels at 24 frames per second. [1]",
+    "The authors analyze changes across windows. We did not run a separate viewing or listening test. [1]"
+  ],
+  "hero": {
+    "alt": "Microphone next to a strip of film",
+    "caption": "Microphone next to a strip of film.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RH-H3 Infinite handles audio and video in the same research system. It starts from the joint MiniMax-H3 audiovisual diffusion transformer. The paper describes two runs of 600.167 seconds each, with stereo audio and 768 × 1,344 video at 24 frames per second. Those are the length and format reported for the experiments. They do not establish that the system can produce any duration at the same level of quality. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two kinds of continuity"
+    },
+    {
+      "t": "p",
+      "x": "A long video needs continuity across what the viewer sees. A subject may change appearance at a window boundary or reappear in the wrong place. Audio has its own problems: a voice can change tone between sections, and a plausible sound is not necessarily synchronized with a specific movement. The paper treats continued generation across windows as a challenge separate from the appearance of one frame. [1]"
+    },
+    {
+      "t": "p",
+      "x": "A test can check the beginning, middle and end of a sequence separately. If the action includes a recognizable sound, compare its timing against the motion instead of checking only that both tracks have the same total duration. For speech, listen for changes in a voice before and after a pause. A matching pair of duration figures does not answer those quality questions."
+    },
+    {
+      "t": "h2",
+      "x": "An output file is not a delivery test"
+    },
+    {
+      "t": "p",
+      "x": "The paper's two runs used eight RTX 5090 GPUs. Time was measured from the initial request after warm-up to local publication, without including network delivery or playback. Client-side buffers can change when a viewer sees and hears the first result even if the video file itself plays at the expected frame rate. [1]"
+    },
+    {
+      "t": "p",
+      "x": "When comparing generated videos, record the resolution, duration, repetitions and which transitions were picked for review. The paper contains two long runs, not a survey across all possible inputs. We did not conduct a separate long-generation test or a viewing and listening assessment. The open weights make that kind of work possible in the documented setup, but the sources do not establish a developer-hosted service with a defined video quality. [2][1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Also include a sequence with a clear start and end to an event. Watching a handoff between windows can reveal whether the model continues from the event or accidentally repeats content from a previous section. That problem is different from frame rate or clip length."
+    }
+  ],
+  "sources": [
+    {
+      "title": "RH-H3 Infinite research paper",
+      "url": "https://arxiv.org/html/2612.24571",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite weight card",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite code and requirements",
+      "url": "https://github.com/RH-RunningHub/RH-H3-Infinite",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the audio added as commentary after the video?",
+      "a": "The paper describes a joint model pipeline for generating audio and video. [1]"
+    },
+    {
+      "q": "Does the duration prove perfect synchronization?",
+      "a": "No. Clip duration alone does not establish synchronization for each event or scene. [1]"
+    }
+  ]
+}

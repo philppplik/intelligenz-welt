@@ -1,0 +1,89 @@
+{
+  "slug": "rh-h3-infinite-eight-rtx-5090-realtime-test",
+  "lang": "en",
+  "type": "news",
+  "title": "What RH-H3 Infinite's real-time test measured",
+  "dek": "Two runs finished slightly faster than their output duration on eight RTX 5090s. The paper measured after warm-up and excluded network delivery.",
+  "published": "2026-12-25T17:43:51+01:00",
+  "modified": "2026-12-25T17:43:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RunningHub",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The eight RTX 5090s used two PCIe switches without NVLink. [1]",
+    "The authors report 596.061 and 596.697 seconds of processing for 600.167 seconds of output each. [1]",
+    "The timing excludes cold start, network delivery and playback. [1]"
+  ],
+  "hero": {
+    "alt": "Computer chassis with cooling fins",
+    "caption": "Computer chassis with cooling fins.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The RH-H3 Infinite paper describes two runs that each yielded 600.167 seconds of output. The reported processing times were 596.061 and 596.697 seconds. The system used eight RTX 5090 GPUs across two PCIe switches without NVLink. It generated stereo audio and 768 × 1,344 video at 24 fps. The authors measured a particular local pipeline, with a defined start and end point. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the timing relates to real time"
+    },
+    {
+      "t": "p",
+      "x": "The real-time factors in the paper are 0.9932 and 0.9942. This divides elapsed time by output duration. A result below one means that the timed local operation took less time than the output takes to play. It does not mean that users get an instant response. It also does not tell you that every frame was available exactly when a viewer would have needed it. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The interval began at the first request after warm-up and ended at local publication. The researchers excluded cold start, network delivery and playback. Those exclusions matter when measuring a person's wait rather than the timing of a local renderer. A browser preview with transport and buffering would need a different measurement. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A single card is a different setup"
+    },
+    {
+      "t": "p",
+      "x": "The project describes the eight-GPU path separately from buffered and offline paths on a single GPU. One card being able to load the checkpoint under specified conditions does not give it the speed of the setup with eight. Testing another resolution or decoding route would also need a new comparison. The single-card documentation is not evidence of the ten-minute real-time results on that smaller configuration. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A deployment test can record cold start, time to the first visible result, spacing between updates and time to deliver the completed output. Include the hardware layout, model and video resolution. Those details are part of the result, not qualifications that can be dropped when quoting it. These are measurements by the researchers; we did not repeat them. Even eight different cards would not reproduce the documented experiment without checking the rest of the setup. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The hardware interconnect matters too. PCIe switches and the placement of work are part of the published setup. Systems with the same number of GPUs can still differ in how they move data. For a close comparison, keep that information with the quoted timings. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RH-H3 Infinite research paper",
+      "url": "https://arxiv.org/html/2612.24571",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite code and requirements",
+      "url": "https://github.com/RH-RunningHub/RH-H3-Infinite",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite weight card",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the result establish real time on one card?",
+      "a": "No. Those two timings are for the eight-GPU setup. [1][2]"
+    },
+    {
+      "q": "Does the result show instant startup?",
+      "a": "No. The clock starts on the first request after the system warms up. [1]"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "rh-h3-infinite-acht-rtx-5090-echtzeit",
+  "lang": "de",
+  "type": "news",
+  "title": "RH-H3 Infinite: Was der Echtzeittest wirklich misst",
+  "dek": "Die Autoren messen nach dem Aufwärmen bis zur lokalen Ablage. Zwei Läufe lagen knapp unter Ausgabedauer, auf acht RTX 5090 und ohne Netzübertragung.",
+  "published": "2026-12-25T17:43:51+01:00",
+  "modified": "2026-12-25T17:43:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RunningHub",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die acht RTX 5090 waren über zwei PCIe-Switches angebunden, ohne NVLink. [1]",
+    "Für je 600,167 Sekunden Ausgabe nennt das Paper 596,061 und 596,697 Sekunden Laufzeit. [1]",
+    "Die Messung schließt Kaltstart, Netzwerkzustellung und Wiedergabe aus. [1]"
+  ],
+  "hero": {
+    "alt": "Rechnergehäuse mit Kühlrippen",
+    "caption": "Rechnergehäuse mit Kühlrippen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RH-H3 Infinite erreicht laut Paper in zwei Versuchen eine Ausgabedauer von je 600,167 Sekunden. Gemessen wurden dafür 596,061 beziehungsweise 596,697 Sekunden. Die Autoren verwenden acht RTX 5090, die über zwei PCIe-Switches ohne NVLink verbunden sind. Die Ausgabe besteht aus Stereo-Audio und Video mit 768 × 1.344 Pixeln bei 24 fps. Das sind Messungen des gesamten lokalen Ablaufs unter festgelegten Bedingungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie nah die Zahlen an Echtzeit liegen"
+    },
+    {
+      "t": "p",
+      "x": "Die Publikation gibt Echtzeitfaktoren von 0,9932 und 0,9942 an. Der Faktor setzt gemessene Laufzeit ins Verhältnis zur Ausgabedauer. Unter eins heißt in diesem Vergleich, dass der Ablauf insgesamt weniger Zeit als die fertige Ausgabe benötigt. Das ist etwas anderes als eine garantierte Reaktion ohne Wartezeit. Es zeigt auch nicht, dass wirklich jedes einzelne Bild jederzeit rechtzeitig bereitsteht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Uhr beginnt mit der ersten Anfrage nach dem Aufwärmen und endet bei der lokalen Bereitstellung. Das Paper schließt Kaltstart, Übermittlung über ein Netzwerk und Wiedergabe ausdrücklich aus. Rechnet jemand Benutzerzeit statt lokaler Rechenzeit, können diese fehlenden Teile eine Rolle spielen. Eine Vorschau im Browser wäre deshalb anders zu messen als die veröffentlichte lokale Pipeline. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die einzelne Karte ein anderer Versuch ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektdokumentation trennt den Acht-GPU-Pfad von gepufferten oder nachgelagerten Verfahren auf einer GPU. Eine einzelne Karte kann denselben Checkpoint unter beschriebenen Bedingungen laden, ohne die beobachtete Geschwindigkeit der Acht-GPU-Anordnung zu erreichen. Auch eine geringere Auflösung oder ein anderer Dekodierweg würde einen neuen Vergleich verlangen. Die Angaben für den Ein-Karten-Betrieb sind keine Bestätigung der zehnminütigen Echtzeit-Versuche auf diesem kleineren Aufbau. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer die technische Eignung prüft, kann die Startphase, Zeit bis zum ersten Bild, Takt der Folgeausgabe und spätere Bereitstellung getrennt erfassen. Dazu gehören Hardware, Topologie, Auflösung und gewähltes Modell ins Protokoll. Ohne diese Angaben hilft die Überschrift Echtzeit nur begrenzt. Die vorliegenden Zahlen stammen vom Forschungsteam und wurden hier nicht unabhängig wiederholt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch der Wechsel auf acht andere Karten ist keine Wiederholung des veröffentlichten Experiments. Der dokumentierte Aufbau und die Regeln der Zeitmessung gehören genauso zum Resultat wie die gemessenen Sekunden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den lokalen Aufbau selbst ist außerdem wichtig, wie die Grafikkarten miteinander kommunizieren. PCIe-Switches und die Aufgabenverteilung sind Teil des Papers. Zwei Systeme mit derselben Anzahl an GPUs können bei Datenbewegung und Auslastung deutlich auseinanderliegen. Auch deshalb sollte ein Wert nicht als allgemeine Durchsatzangabe für den Checkpoint weitergegeben werden. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RH-H3 Infinite research paper",
+      "url": "https://arxiv.org/html/2612.24571",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite code and requirements",
+      "url": "https://github.com/RH-RunningHub/RH-H3-Infinite",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite weight card",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist das ein Echtzeitnachweis für eine Karte?",
+      "a": "Nein. Die beiden Messungen stammen aus der Acht-GPU-Anordnung. [1][2]"
+    },
+    {
+      "q": "Belegt der Test sofortigen Start?",
+      "a": "Nein. Die Stoppuhr beginnt erst mit der ersten Anfrage nach dem Aufwärmen. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Die Autoren messen nach dem Aufwärmen bis zur lokalen Ablage. Zwei Läufe lagen knapp unter Ausgabedauer, auf acht RTX 5090 und ohne Netzübertragung.",
+  "related": [
+    "rh-h3-infinite-offene-gewichte",
+    "rh-h3-infinite-vier-schritte-destillation",
+    "rh-h3-infinite-video-audio-zehn-minuten",
+    "rh-h3-infinite-download-lizenz-minimax"
+  ],
+  "short_answer": "RH-H3 Infinite erzeugte im Autorenversuch auf acht RTX 5090 rund zehn Minuten Video und Ton etwas schneller als die Ausgabedauer. Gemessen wurde nach der Aufwärmphase bis zur lokalen Bereitstellung. Kaltstart, Netz und Wiedergabe fehlten. Das Ergebnis ist keine Echtzeitbestätigung für eine einzelne Karte.",
+  "internal_link_proposals": [
+    "rh-h3-infinite-offene-gewichte",
+    "rh-h3-infinite-vier-schritte-destillation",
+    "rh-h3-infinite-video-audio-zehn-minuten",
+    "rh-h3-infinite-download-lizenz-minimax"
+  ],
+  "backlink_proposals": [
+    "rh-h3-infinite-offene-gewichte",
+    "rh-h3-infinite-vier-schritte-destillation"
+  ]
+}

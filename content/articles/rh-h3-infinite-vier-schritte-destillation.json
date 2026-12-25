@@ -1,0 +1,113 @@
+{
+  "slug": "rh-h3-infinite-vier-schritte-destillation",
+  "lang": "de",
+  "type": "news",
+  "title": "RH-H3 Infinite: Vier Schritte sind keine vier Bilder",
+  "dek": "Die Autoren destillieren einen Vier-Schritt-Ablauf aus MiniMax-H3 und speichern die Gewichte als NVFP4. Das sind zwei getrennte Änderungen am Verfahren.",
+  "published": "2026-12-25T17:43:51+01:00",
+  "modified": "2026-12-25T17:43:51+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RunningHub",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Autoren nennen vier Modellauswertungen pro Fenster. [1]",
+    "NVFP4-RHT16 beschreibt unter anderem, wie die Gewichte gespeichert werden. [2][1]",
+    "Das Modell ist ein eigener destillierter Streaming-Checkpoint auf MiniMax-H3. [2][1][3]"
+  ],
+  "hero": {
+    "alt": "Präzisionszahnräder auf einer Achse",
+    "caption": "Präzisionszahnräder auf einer Achse.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RH-H3 Infinite übernimmt den auf Bild und Ton ausgerichteten Diffusionstransformer von MiniMax-H3 als Ausgangspunkt. Um längere Folgen bearbeiten zu können, erzeugt die Methode Abschnitte mit einem begrenzten Fenster. Der Projektname Vier-Schritt-Destillation bezieht sich auf vier Modellauswertungen pro Fenster. Er bedeutet nicht, dass nur vier Bilder ausgegeben werden, und erlaubt auch keine direkte Umrechnung in die Dauer einer Anfrage. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Destillation und Quantisierung lösen verschiedene Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Destillation lernt der angepasste Ablauf, mit weniger Auswertungen auszukommen. Das Paper beschreibt dafür Self-Forcing: Das Modell begegnet auch eigenen Vorhersagen, wie es später bei einer längeren Erzeugung geschieht. Das ist relevant, weil kleine Abweichungen von einem Abschnitt in den nächsten gelangen können. Werden nur kurze Ausschnitte betrachtet, fallen solche Fehler möglicherweise noch nicht auf. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die NVFP4-RHT16-Datei betrifft dagegen die Aufbereitung und Speicherung der Gewichte und ihre Verwendung in den veröffentlichten GPU-Pfaden. Das Projekt beschreibt eine gemeinsame Einzeldatei für definierte RTX-5090-Konfigurationen. Aus der Dateibezeichnung folgt keine allgemeine Zusage für alle Blackwell-Karten oder Laufzeiten. Eine bekannte Softwareumgebung muss den konkreten Aufbau und das Gewichtslayout unterstützen. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was in einem langen Versuch zu beobachten ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Test sollte neben der Rechendauer auch die Übergänge zwischen Fenstern prüfen. Wenn sich das Aussehen einer Person oder die Lautstärke des Tons erst nach mehreren Abschnitten verschiebt, genügt ein kurzer sauberer Ausschnitt nicht als Gegenprobe. Die erste, eine mittlere und die letzte Passage einer längeren Folge erfüllen hier unterschiedliche Aufgaben. Ein regelmäßiger Ausgabetakt kann trotzdem mit sichtbaren oder hörbaren Sprüngen einhergehen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die sinnvollsten Geschwindigkeitsmessungen sind nicht austauschbar. Die Zahl der Modellauswertungen beschreibt einen Teil des Rechenaufwands. Zeit für Dekodierung, GPU-Transfers und das Schreiben der Ausgabe kann hinzukommen. Für die Einordnung sollte man daher getrennt auf die Modellschritte, die eingesetzte Hardware und die tatsächlich gemessenen Endpunkte schauen. Die Paper-Messungen stammen vom Projekt, nicht aus einer unabhängigen Wiederholung. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Der öffentliche Download macht die Variante prüfbar, belegt aber keinen daraus abgeleiteten Dienst. Ein einzelner Datei- oder Schrittwert sollte weder als allgemeine Speicheranforderung noch als feste Bildrate in einer Produktionsplanung landen. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Paper hat der Transformer 50 Schichten; vier Auswertungen ergeben in dieser Zählweise 200 Schichtbesuche pro Fenster. Diese Modellzählung erfasst jedoch weder die Audiodekodierung noch das Schreiben des fertigen Films. Gerade beim Vergleich von Verfahren hilft die Trennung von Kernmodell, Peripherie und Dateiformat. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RH-H3 Infinite research paper",
+      "url": "https://arxiv.org/html/2612.24571",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite weight card",
+      "url": "https://huggingface.co/RunningHub-Official/RH-H3-Infinite-Weights",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "RH-H3 Infinite code and requirements",
+      "url": "https://github.com/RH-RunningHub/RH-H3-Infinite",
+      "publisher": "RunningHub",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist RH-H3 Infinite nur eine Quantisierung?",
+      "a": "Nein. Die Autoren beschreiben auch die Destillation für einen Vier-Schritt-Streaming-Pfad. [1]"
+    },
+    {
+      "q": "Bedeuten vier Schritte vier Ausgabeframes?",
+      "a": "Nein. Es sind geplante Modellauswertungen innerhalb eines Fensters, keine Bildrate. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Die Autoren destillieren einen Vier-Schritt-Ablauf aus MiniMax-H3 und speichern die Gewichte als NVFP4. Das sind zwei getrennte Änderungen am Verfahren.",
+  "related": [
+    "rh-h3-infinite-offene-gewichte",
+    "rh-h3-infinite-video-audio-zehn-minuten",
+    "rh-h3-infinite-acht-rtx-5090-echtzeit",
+    "rh-h3-infinite-download-lizenz-minimax"
+  ],
+  "short_answer": "RH-H3 Infinite kombiniert Vier-Schritt-Destillation mit kompakt abgelegten Gewichten. Vier Schritte meinen Modellauswertungen pro Fenster und keine Bildzahl. Die Destillation ändert den Generierungsablauf, während NVFP4 die Darstellung der Gewichte betrifft. Die GPU-Laufzeit hängt zusätzlich von Decoder, Fensterung und der Verteilung auf die Hardware ab.",
+  "internal_link_proposals": [
+    "rh-h3-infinite-offene-gewichte",
+    "rh-h3-infinite-video-audio-zehn-minuten",
+    "rh-h3-infinite-acht-rtx-5090-echtzeit",
+    "rh-h3-infinite-download-lizenz-minimax"
+  ],
+  "backlink_proposals": [
+    "rh-h3-infinite-offene-gewichte",
+    "rh-h3-infinite-video-audio-zehn-minuten"
+  ]
+}
