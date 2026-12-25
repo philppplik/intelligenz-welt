@@ -1,0 +1,113 @@
+{
+  "slug": "edama-petit-bf16-gguf-gewichte",
+  "lang": "de",
+  "type": "news",
+  "title": "Edama Petit: BF16 und GGUF im Vergleich",
+  "dek": "Third Intelligence listet rund 62 GB für BF16 und 17,8 bis 33,2 GB für seine GGUF-Dateien. Das sind Gewichtsgrößen, keine garantierten Speicherwerte.",
+  "published": "2026-12-26T00:44:11+01:00",
+  "modified": "2026-12-26T00:44:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Reasoning",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "BF16-Gewichte: laut Hersteller rund 62 GB. [1]",
+    "Offizielles GGUF: 17,8 GB für Q4_0 bis 33,2 GB für Q8_0. [2]",
+    "Apache 2.0 gilt laut Karten für beide Veröffentlichungen; Produktionsvalidierung fehlt. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Zwei Metallblöcke mit Kühlrippen",
+    "caption": "Zwei Metallblöcke mit Kühlrippen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dass Edama Petit in mehrere Dateien passt, heißt nicht, dass jede Ausgabe auf demselben Gerät laufen kann. Für die überwiegend in BF16 gespeicherten Gewichte nennt Third Intelligence ungefähr 62 GB. In seiner offiziellen GGUF-Karte nennt der Anbieter fünf Größen zwischen 17,8 und 33,2 GB. Das sind Herstellerwerte für Gewichte und Dateien, keine Ergebnisse eines redaktionellen Tests und keine festen Anforderungen an den Arbeitsspeicher. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Kleine Dateien und unterschiedliche Formate"
+    },
+    {
+      "t": "p",
+      "x": "Q4_0 steht mit 17,8 GB in der Tabelle, NVFP4 mit 19,6 GB, Q4_K_M mit 24,2 GB und Q5_K_M mit 25,7 GB. Q8_0 ist mit 33,2 GB die größte der fünf Dateien. Die Karte empfiehlt Q4_K_M als Ausgangspunkt, wenn die Datei in den verfügbaren Speicher passt. Sie erläutert auch, warum einige K-Presets größer als bei anderen Modellen dieser Klasse ausfallen: Nicht alle Expertendimensionen passen auf die Blockbreite, daher nutzt llama.cpp bei Teilen andere Quantisierungen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Größe man weiterverfolgen sollte"
+    },
+    {
+      "t": "p",
+      "x": "Die BF16-Karte verwendet vLLM als Beispiel und nennt auf einer GPU mit 80 GB nur begrenzten Platz für Aktivierungen und Cache. Für GGUF dokumentiert der Hersteller llama.cpp. Wer auf einem bestimmten Rechner vergleichen will, sollte zuerst die Kompatibilität der Laufzeit und der Datei prüfen und anschließend den Spitzenverbrauch mit der vorgesehenen Eingabelänge messen. Eine kleinere Datei sagt ohne diese Messung wenig über gleichzeitige Anfragen oder Geschwindigkeit aus. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz, veröffentlichte Werte und Verträglichkeit"
+    },
+    {
+      "t": "p",
+      "x": "Beide Karten nennen Apache 2.0. Die Lizenz einer veröffentlichten Datei beantwortet jedoch nicht, ob ein bestimmter Einsatzzweck fachlich vertretbar ist. Der Hersteller bezeichnet das Modell weiterhin als nicht für die Produktion validierte Vorschau. Auch die veröffentlichten BF16-Benchmarks lassen sich nicht ungeprüft auf quantisierte Dateien übertragen; laut GGUF-Karte wurden deren Ergebnisse nicht gemessen. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer Entscheidung zwischen zwei Dateien sollte man daher denselben kleinen japanischen und englischen Aufgabensatz verwenden, jeweils die konkrete Dateiversion notieren und Ausgaben wie Speicherverbrauch getrennt erfassen. Unterschiede in Textnormalisierung oder Laufzeit sollten nicht als Vorteil einer Präzision gewertet werden. Gerade bei japanischem Text weist die GGUF-Karte auf NFC als Voraussetzung für vergleichbare Tokenisierung hin. Ein offizieller gehosteter API-Dienst ist durch diese Downloads nicht belegt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Herkunft zählt: Wer das Herstellerergebnis möglichst genau nachstellen will, beginnt mit dem veröffentlichten BF16-Checkpoint und dessen Testeinstellungen. Wer dagegen auf einen bestimmten Rechner zielt, entscheidet anhand selbst gemessener Qualität und des tatsächlichen Spitzenbedarfs, nicht anhand des ähnlich klingenden Dateinamens. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edama Petit BF16 model card, settings and evaluation",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official GGUF card, filenames and file sizes",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Apache License 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "publisher": "Apache Software Foundation",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der Download so groß wie der erforderliche Arbeitsspeicher?",
+      "a": "Nein. Die gelisteten Dateigrößen sind keine Aussage über den Spitzenbedarf der Laufzeit, insbesondere bei langem Kontext. [1][2]"
+    },
+    {
+      "q": "Gelten die BF16-Benchmarks auch für GGUF?",
+      "a": "Nicht automatisch. Die Modellkarte weist darauf hin, dass für die GGUF-Fassungen keine entsprechenden Benchmarkwerte gemessen wurden. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Third Intelligence listet rund 62 GB für BF16 und 17,8 bis 33,2 GB für seine GGUF-Dateien. Das sind Gewichtsgrößen, keine garantierten Speicherwerte.",
+  "related": [
+    "edama-petit-0-1-forschungs-preview",
+    "edama-petit-was-31b-a3b-bedeutet",
+    "edama-petit-kontext-64k-statt-256k",
+    "edama-petit-japanisch-benchmarks-einordnung"
+  ],
+  "short_answer": "Edama Petit steht mit überwiegend in BF16 gespeicherten Gewichten und als offizielle GGUF-Familie bereit. Der Anbieter nennt rund 62 GB für BF16 und je nach GGUF-Datei 17,8 bis 33,2 GB. Das beschreibt die Gewichte. Cache, Aktivierungen und Laufzeit benötigen zusätzlich Platz auf dem jeweiligen Gerät.",
+  "internal_link_proposals": [
+    "edama-petit-0-1-forschungs-preview",
+    "edama-petit-was-31b-a3b-bedeutet",
+    "edama-petit-kontext-64k-statt-256k",
+    "edama-petit-japanisch-benchmarks-einordnung"
+  ],
+  "backlink_proposals": [
+    "edama-petit-0-1-forschungs-preview",
+    "edama-petit-was-31b-a3b-bedeutet"
+  ]
+}

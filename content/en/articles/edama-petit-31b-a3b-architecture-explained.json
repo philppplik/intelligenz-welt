@@ -1,0 +1,99 @@
+{
+  "slug": "edama-petit-31b-a3b-architecture-explained",
+  "lang": "en",
+  "type": "news",
+  "title": "Edama Petit: What 31B-A3B actually means",
+  "dek": "Edama Petit combines Mamba-2, attention and a mixture of experts. Its 3.2 billion active parameters do not make it a 3B model for memory planning.",
+  "published": "2026-12-26T00:44:11+01:00",
+  "modified": "2026-12-26T00:44:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Reasoning",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The model has 31.2 billion total parameters and about 3.2 billion active per token. [1]",
+    "Its 52 layers include 23 Mamba-2, 23 MoE and six attention layers. [1][2]",
+    "The Nemotron design does not mean Edama starts from NVIDIA weights. [1][3]"
+  ],
+  "hero": {
+    "alt": "Metal flywheel and selector gear",
+    "caption": "Metal flywheel and selector gear.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Edama Petit's 31B-A3B label gives two numbers for two different questions. The full model has 31.2 billion parameters. About 3.2 billion are active for each token, according to the model card. To size a machine, start with the weights it must store and the format it must run. The active count is not the size of a smaller 3B model that lives inside the download. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Mamba, attention and experts do different work"
+    },
+    {
+      "t": "p",
+      "x": "The developer lists 52 layers: 23 Mamba-2, 23 mixture-of-experts layers and six attention layers. Mamba passes information through an evolving state, while attention can access other positions in the context. In an expert layer, a router decides which specialized blocks to use for a token. The card names 128 routed experts and one shared expert; six routed experts are active for a token, in addition to the shared component. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A shared design does not mean shared training weights"
+    },
+    {
+      "t": "p",
+      "x": "Third Intelligence identifies NVIDIA Nemotron 3 Nano as the architecture design. A runtime can therefore recognize Edama as a member of the NemotronH architecture family without implying that someone fine-tuned NVIDIA's weights. The tokenizer is another example. It is based on CyberAgent's CALM3-22B tokenizer, with extra special tokens. Architecture, tokenizer and starting weights are separate kinds of reuse, and they matter for different questions. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The active count is not a speed result"
+    },
+    {
+      "t": "p",
+      "x": "Using only part of the weights for a token can save computation. It does not establish a specific latency or number of tokens per second. Memory bandwidth, expert selection, context length, precision and the serving engine also affect the result. The BF16 card puts the weights at about 62 GB, before cache and activations. A different model with a similar active count is not a substitute for an Edama measurement. [1][4]"
+    },
+    {
+      "t": "p",
+      "x": "Start a comparison by deciding which workload matters. Short answers over a small set of passages, long reasoning traces and several simultaneous requests place different demands on an inference engine. Choose the checkpoint and machine, then measure first-token latency, completion time and failure rate with the same inputs and budgets. The active count helps explain a result after the fact. It cannot replace the measurement. [1][4]"
+    },
+    {
+      "t": "p",
+      "x": "A dense comparison model usually does not have the same distinction between a pool of routed weights and a subset used for a token. That is an architectural difference, not a finding about relative speed or quality. Those still depend on the task and machine. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edama Petit BF16 model card, settings and evaluation",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Edama Petit BF16 configuration",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b/raw/main/config.json",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Technical report and comparisons",
+      "url": "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official GGUF card, filenames and file sizes",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 3.2 billion the number to use for memory planning?",
+      "a": "No. The active number describes work per token. The full weights, runtime and working memory determine the hardware requirements. [1][4]"
+    },
+    {
+      "q": "What did Third Intelligence train itself?",
+      "a": "The developer says it trained the weights from scratch. It reused an architecture design and the basis for its tokenizer. [1][3]"
+    }
+  ]
+}

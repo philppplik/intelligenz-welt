@@ -1,0 +1,113 @@
+{
+  "slug": "edama-petit-kontext-64k-statt-256k",
+  "lang": "de",
+  "type": "news",
+  "title": "Edama Petit: Warum 64K statt 256K zählen",
+  "dek": "Edamas Konfiguration nennt 262.144 Positionen. Third Intelligence hat Qualität und Stabilität aber nur bis rund 64.000 Kontexttokens geprüft.",
+  "published": "2026-12-26T00:44:11+01:00",
+  "modified": "2026-12-26T00:44:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Reasoning",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "262.144 ist ein Wert der Konfiguration, keine geprüfte Kontextlänge. [1]",
+    "Laut Hersteller sind Qualität und Stabilität nur bis etwa 64K überprüft. Längere Kontexte sind für die Preview nicht unterstützt. [2]",
+    "Das offizielle GGUF-Beispiel startet mit 32.768 Kontexttokens. [3]"
+  ],
+  "hero": {
+    "alt": "Gefalteter Papierstreifen in einer Führung",
+    "caption": "Gefalteter Papierstreifen in einer Führung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer Edama Petit nach der Konfiguration auswählt, könnte von 262.144 Positionen auf eine Unterstützung für rund 256K Tokens schließen. Die Modellkarte widerspricht dieser Lesart. Third Intelligence hat Qualität und Stabilität nur bis ungefähr 64K geprüft und bezeichnet längere Kontexte für die Preview ausdrücklich als nicht unterstützt. Die Konfiguration ist ein technischer Ausgangspunkt, keine Zusage, dass Dokumente in dieser Länge zuverlässig verarbeitet werden. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Zahlen, drei Entscheidungen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte empfiehlt ungefähr 64K als Kontext und nennt 32.768 Tokens als eigenes Budget für die Denkphase. Für die Antwort nach erzwungenem Ende dieser Phase nennt sie weitere 4.096 Tokens. Das offizielle GGUF-Beispiel startet den Server seinerseits mit 32.768 Tokens Gesamtkontext. Diese Zahlen beschreiben unterschiedliche Einstellungen. Wer sie vermischt, kann eine lange Eingabe laden und erst bei der Antwort feststellen, dass nicht genug Platz für den vorgesehenen Ablauf übrig ist. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann ein großer Kontext wenig hilft"
+    },
+    {
+      "t": "p",
+      "x": "Ein langes Fenster sagt nichts darüber aus, wie zuverlässig eine Passage am Ende eines Dokuments wiedergefunden oder eine Antwort über mehrere Abschnitte hinweg begründet wird. Bei einer Prüfung sollten bekannte Antworten an verschiedenen Stellen stehen. Das gleiche Dokument sollte in Varianten kurzer und längerer Form vorliegen. Wer nach Herkunft einer Behauptung fragt, kann zusätzlich verlangen, dass das Modell den zugehörigen Abschnitt nennt, und diesen Verweis anschließend mit dem Text abgleichen. So lassen sich Qualität und bloße Annahme langer Eingaben unterscheiden. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Speicher und Stabilität separat ansehen"
+    },
+    {
+      "t": "p",
+      "x": "Die BF16-Gewichte belegen laut Modellkarte rund 62 GB. Cache und Aktivierungen brauchen Platz darüber hinaus; auf einer 80-GB-GPU sei die Reserve dafür begrenzt. Quantisierte Formate können den Platzbedarf der Gewichte verändern, liefern aber keine zusätzliche Zusage für lange Eingaben. Auch eine einzelne erfolgreiche lange Anfrage sollte nicht als Freigabe für viele parallele Anfragen behandelt werden. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Einstieg sind kleinere, nachvollziehbare Dokumente besser als ein Test am oberen Rand. Erfassen sollte man abgeschnittene Eingaben, nicht beendete Denkphasen und Fehler in der Antwort getrennt. Erst wenn der kürzere Ablauf stabil ist, lässt sich die Länge gezielt erhöhen. Das gilt für die Forschungsvorschau unabhängig davon, wie großzügig die voreingestellte Konfiguration aussieht. [2][3][1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Wiederholungen gehört außerdem die Version der Laufzeit ins Protokoll. Wenn zwei Läufe an verschiedenen Stellen abbrechen, kann das an der Behandlung des Prompts oder der Denkphase liegen. Ein einzelner Grenzwert ohne diese Angaben hilft dem nächsten Tester wenig. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edama Petit BF16 configuration",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b/raw/main/config.json",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Edama Petit BF16 model card, settings and evaluation",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official GGUF card, filenames and file sizes",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich ein Dokument mit 64K Tokens eingeben und trotzdem eine lange Antwort bekommen?",
+      "a": "Nicht ohne zusätzliche Planung. Auch der Prompt, die Formatierung und der erzeugte Text zählen zum jeweiligen Kontextbudget. [2][3]"
+    },
+    {
+      "q": "Wann endet die Denkphase?",
+      "a": "Der Hersteller beschreibt ein eigenes Denklimit, weil das Modell auf schwierigen Aufgaben mitunter nicht selbst zum Antwortteil übergeht. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Edamas Konfiguration nennt 262.144 Positionen. Third Intelligence hat Qualität und Stabilität aber nur bis rund 64.000 Kontexttokens geprüft.",
+  "related": [
+    "edama-petit-0-1-forschungs-preview",
+    "edama-petit-was-31b-a3b-bedeutet",
+    "edama-petit-bf16-gguf-gewichte",
+    "edama-petit-japanisch-benchmarks-einordnung"
+  ],
+  "short_answer": "Third Intelligence empfiehlt für Edama Petit rund 64.000 Kontexttokens. Die 262.144 Positionen in der Konfigurationsdatei sind keine Freigabe für 256K. Wer lange Eingaben testet, muss Denkphase, Antwort und Prompt zusammen einplanen und die Grenzen der jeweiligen Laufzeit und des verfügbaren Speichers berücksichtigen.",
+  "internal_link_proposals": [
+    "edama-petit-0-1-forschungs-preview",
+    "edama-petit-was-31b-a3b-bedeutet",
+    "edama-petit-bf16-gguf-gewichte",
+    "edama-petit-japanisch-benchmarks-einordnung"
+  ],
+  "backlink_proposals": [
+    "edama-petit-0-1-forschungs-preview",
+    "edama-petit-was-31b-a3b-bedeutet"
+  ]
+}

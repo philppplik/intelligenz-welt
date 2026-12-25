@@ -1,0 +1,93 @@
+{
+  "slug": "edama-petit-64k-context-not-256k",
+  "lang": "en",
+  "type": "news",
+  "title": "Edama Petit: Why the context limit to use is 64K",
+  "dek": "Edama's configuration lists 262,144 positions, but Third Intelligence checked quality and stability only up to about 64,000 context tokens.",
+  "published": "2026-12-26T00:44:11+01:00",
+  "modified": "2026-12-26T00:44:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Reasoning",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The configuration lists 262,144 positions. It is not a validated context size. [1]",
+    "The developer checked quality and stability to around 64K. Longer contexts are unsupported in this preview. [2]",
+    "The official GGUF example starts with a 32,768-token context. [3]"
+  ],
+  "hero": {
+    "alt": "Accordion-folded paper strip entering a guide",
+    "caption": "Accordion-folded paper strip entering a guide.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Edama Petit configuration lists 262,144 positions, a number that looks like support for a 256K context. The model card says otherwise. Third Intelligence checked quality and stability up to about 64K tokens and explicitly says longer contexts are unsupported in this version. The configuration is a technical setting. It is not evidence that a document of that length will be read reliably. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Three numbers that answer different questions"
+    },
+    {
+      "t": "p",
+      "x": "The BF16 card recommends a context of about 64K. It separately suggests a reasoning budget of 32,768 tokens and up to 4,096 answer tokens if the reasoning phase ends at the cap. The official GGUF example starts the server at a total context of 32,768. These numbers are not interchangeable. Loading a long input without allowing room for the answer can leave a test measuring truncation rather than reasoning or reading accuracy. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Accepting long text is not the same as using it"
+    },
+    {
+      "t": "p",
+      "x": "A server can accept an input without reliably finding or applying details across the whole document. A useful test starts with passages that have known answers, places the relevant facts at different positions, and makes shorter and longer versions of the same case. Asking for supporting passages gives reviewers something to check against the source. Record whether the model omitted the right evidence or accepted conflicting information, rather than scoring a plausible answer on tone alone. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Hardware limits can appear sooner"
+    },
+    {
+      "t": "p",
+      "x": "The developer estimates about 62 GB for BF16 weights alone. Cache and activations take additional memory, and the supplier says there is limited headroom for those on an 80 GB GPU. Smaller quantized weight files may make room for more working memory, but the GGUF card carries forward the same preview limitation. One completed long request is also no assurance that several concurrent ones will work. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Start with short examples, log prompt length and output caps, then increase length while keeping the task fixed. Count truncated inputs, unfinished reasoning and incorrect answers separately. If the tested setting fails repeatedly, a smaller window or a different document workflow may help more than raising the configuration limit. The documented support claim remains the developer's roughly 64K ceiling. [2][3][1]"
+    },
+    {
+      "t": "p",
+      "x": "Record the runtime build and template too. Otherwise two runs with an identical document can start with different hidden formatting overhead, which makes a failure at the boundary harder to diagnose or reproduce. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edama Petit BF16 configuration",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b/raw/main/config.json",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Edama Petit BF16 model card, settings and evaluation",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official GGUF card, filenames and file sizes",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use a 64K document and still get a long answer?",
+      "a": "Not without planning the prompt and output together. Generated reasoning and the answer have to fit the runtime's context budget as well. [2][3]"
+    },
+    {
+      "q": "Why is there a separate reasoning budget?",
+      "a": "The developer says reasoning sometimes fails to end on difficult tasks, so it documents a separate cap. [2]"
+    }
+  ]
+}

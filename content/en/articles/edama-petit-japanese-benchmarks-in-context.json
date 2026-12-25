@@ -1,0 +1,99 @@
+{
+  "slug": "edama-petit-japanese-benchmarks-in-context",
+  "lang": "en",
+  "type": "news",
+  "title": "What Edama Petit's Japanese benchmarks measure",
+  "dek": "Edama Petit scores well on several Japanese tasks in the developer's tests, but the results vary by task, model comparison and scoring method.",
+  "published": "2026-12-26T00:44:11+01:00",
+  "modified": "2026-12-26T00:44:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Reasoning",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The vendor reports 81.5% on JamC-QA v1. [1]",
+    "Edama scores 7.8 out of 10 on Japanese MT-Bench, below several comparison models. [1]",
+    "The official GGUF card says its files were not scored in the BF16 benchmark runs. [2]"
+  ],
+  "hero": {
+    "alt": "Optical comparator with paired eyepieces",
+    "caption": "Optical comparator with paired eyepieces.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Japanese performance is central to the Edama Petit release. The model card lists Japanese and English as the main target languages. The comparisons come from Third Intelligence, which says it ran the other models in its own test environment using their recommended sampling settings. That is more useful for understanding a particular row than lifting scores from unrelated leaderboards, but it is still a developer evaluation rather than independent replication. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Japanese knowledge is only one kind of task"
+    },
+    {
+      "t": "p",
+      "x": "Third Intelligence reports 81.5% for Edama on JamC-QA v1. On Japanese MT-Bench the figure is 7.8 out of 10, while Gemma 4 26B-A4B reaches 8.4. On JA SimpleQA the card gives Edama 28.4% and Muse-Glimmer-30B 29.4%. Those differences can coexist. A model can handle country-specific knowledge well and still lose ground on a different question format, conversation or translation. A score for one of those tasks does not settle the others. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Check who judges the answers"
+    },
+    {
+      "t": "p",
+      "x": "The card names GLM-5.3-Flash as the judge for tasks including MT-Bench and ELYZA-tasks-100. It says Gemma 4 26B-A4B, without thinking, judged JA SimpleQA. Other rows are scored differently. The table also marks the highest score across all models separately from the highest score within its subset of Japan-developed models. Readers should check which group a mark refers to before turning it into a claim about rank. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Decide what the score is supposed to predict"
+    },
+    {
+      "t": "p",
+      "x": "Teams should identify which language, type of document and register matter before deciding that a benchmark is relevant. A small internal evaluation can use non-sensitive documents with known answers, including cases where the source does not contain enough information. Reviewers can then check attribution, omissions and unsupported details alongside answer accuracy. Run conversation and translation as separate tests rather than averaging them into an uncertain single score. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The model card reports BF16 results and the GGUF card says its own files were not evaluated in those benchmarks. Neither source validates the preview for production. The published tables are good starting points for a test plan, but they do not replace comparisons with the runtime, quantization and task a team intends to use. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The template is another variable. Third Intelligence notes that a system message can change both results and reasoning length, so a comparison should record the actual messages and evaluation settings before treating small differences as meaningful. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edama Petit BF16 model card, settings and evaluation",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official GGUF card, filenames and file sizes",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Technical report and comparisons",
+      "url": "https://third-intelligence.com/ja/posts/edama-petit-0-1-31b-a3b-release",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Independent news coverage, December 22",
+      "url": "https://gigazine.net/gsc_news/en/20261222-third-intelligence-edama-petit/",
+      "publisher": "Gigazine",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Edama the best model for Japanese?",
+      "a": "That does not follow. The answer depends on the task, comparison group and method, and the card shows counterexamples. [1][3]"
+    },
+    {
+      "q": "Were the reported results independently reproduced?",
+      "a": "The figures cited here come from Third Intelligence. Separate news coverage of the release is not an independent rerun. [1][3][4]"
+    }
+  ]
+}

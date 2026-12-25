@@ -1,0 +1,89 @@
+{
+  "slug": "edama-petit-bf16-gguf-weight-files",
+  "lang": "en",
+  "type": "news",
+  "title": "Edama Petit: BF16 and GGUF weight files compared",
+  "dek": "Third Intelligence lists about 62 GB for BF16 and 17.8 to 33.2 GB for its GGUF files. Those figures describe weights, not peak runtime memory.",
+  "published": "2026-12-26T00:44:11+01:00",
+  "modified": "2026-12-26T00:44:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Reasoning",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "BF16 weights are about 62 GB, according to Third Intelligence. [1]",
+    "Official GGUF files range from 17.8 GB for Q4_0 to 33.2 GB for Q8_0. [2]",
+    "Both cards name Apache 2.0; the developer has not validated the preview for production. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Two machined metal blocks with cooling fins",
+    "caption": "Two machined metal blocks with cooling fins.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The official Edama Petit downloads cover two different needs: largely BF16 weights for a suitable serving setup, and quantized GGUF files for compatible llama.cpp environments. Third Intelligence reports about 62 GB for BF16 and five GGUF files between 17.8 GB and 33.2 GB. These are figures for weights or files. They are not measurements of total working memory on a particular machine, and we did not run an inference comparison. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What changes between the five files"
+    },
+    {
+      "t": "p",
+      "x": "The supplier lists Q4_0 at 17.8 GB, NVFP4 at 19.6 GB, Q4_K_M at 24.2 GB, Q5_K_M at 25.7 GB and Q8_0 at 33.2 GB. It suggests Q4_K_M as a starting point when the file fits. The documentation also explains why some presets are larger than one might expect for this class: some expert matrix widths are not aligned to the K-quant block size, so llama.cpp represents those parts with other quantization schemes. The extensions and labels matter more than a generic description such as four-bit. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The machine has to hold more than weights"
+    },
+    {
+      "t": "p",
+      "x": "The BF16 model card gives a vLLM example and says an 80 GB GPU leaves limited room for cache and activations. The GGUF documentation demonstrates llama.cpp. Before choosing a variant, check that the chosen runtime supports the model, then measure peak memory at the document length and concurrency you actually need. A smaller file alone does not tell you how many users a machine can serve or how quickly a response will arrive. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A permissive license is not a production guarantee"
+    },
+    {
+      "t": "p",
+      "x": "Both the BF16 and GGUF cards name Apache 2.0. The model remains a research preview and Third Intelligence has not validated it for production. If a team chooses between precisions, it should run the same small Japanese and English task sets on each exact file and record model output, working memory and failures separately. The GGUF card warns that text normalization matters for reproducing the original tokenizer, particularly with decomposed Japanese characters. It also says the BF16 benchmark scores were not measured against its GGUF files. None of these download options establishes an official hosted API. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "For a test aimed at reproducing a published result, start with the BF16 checkpoint and compare the evaluation settings as well as the weight format. For a test aimed at fitting a particular machine, the relevant outcome is the measured trade-off on that machine. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Edama Petit BF16 model card, settings and evaluation",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official GGUF card, filenames and file sizes",
+      "url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b-gguf",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Apache License 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "publisher": "Apache Software Foundation",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the file size also the RAM requirement?",
+      "a": "No. File size does not measure peak working memory, especially when processing a long context. [1][2]"
+    },
+    {
+      "q": "Do the BF16 scores also describe GGUF quality?",
+      "a": "No. The GGUF card says the published benchmark results were measured with BF16 and not with the GGUF files. [2]"
+    }
+  ]
+}
