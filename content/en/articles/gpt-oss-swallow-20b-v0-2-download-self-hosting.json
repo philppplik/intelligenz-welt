@@ -1,0 +1,121 @@
+{
+  "slug": "gpt-oss-swallow-20b-v0-2-download-self-hosting",
+  "lang": "en",
+  "type": "news",
+  "title": "GPT-OSS Swallow 20B: Downloads and self-hosting",
+  "dek": "Each published Swallow checkpoint is about 41.83 GB across nine BF16 weight files. The model cards describe vLLM self-hosting, not a verified hosted API.",
+  "published": "2026-12-25T12:41:00+01:00",
+  "modified": "2026-12-25T12:41:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Swallow",
+    "GPT-OSS",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Each checkpoint has nine BF16 weight files totaling about 41.83 GB on the Hub. [1][2][3]",
+    "The v0.2 collection does not list quantized versions. [4][5]",
+    "The vLLM example describes self-hosting, not a verified provider API. [5][6][7]"
+  ],
+  "hero": {
+    "alt": "Equipment chassis with a ventilation grille",
+    "caption": "Equipment chassis with a ventilation grille.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "All three public GPT-OSS Swallow 20B v0.2 repositories list about 20.91 billion BF16 parameters and nine Safetensors files. The reported file sizes round to about 41.83 GB per checkpoint in decimal units. That is a useful estimate for the transfer and storage of the weight files. It is not a measured requirement for GPU memory once a model is running. All three repositories were public and ungated at the time of review. [4][1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The original GPT-OSS uses different weights"
+    },
+    {
+      "t": "p",
+      "x": "OpenAI describes MXFP4 quantization for the mixture-of-experts weights in its original GPT-OSS releases. The Swallow v0.2 cards say this collection does not include quantized variants, and the Hub counts BF16 in the posted files. A GPU-memory claim for the original model therefore cannot simply be applied to these checkpoints. A real estimate also has to account for the runtime, context, intermediate state and number of requests that need to run at the same time. [4][5][1][2][3][8]"
+    },
+    {
+      "t": "h2",
+      "x": "What self-hosting documentation establishes"
+    },
+    {
+      "t": "p",
+      "x": "The cards show a vLLM server with an OpenAI-compatible interface. That describes the protocol used to connect to a local copy, not who hosts it. The examples distinguish CPT, which does not support tool calling, from SFT and RL, which do. A model that can request a tool still needs an application to control what actually runs and which resources it can see. Giving it a tool interface is not a grant of access to local files or remote accounts. [5][6][7]"
+    },
+    {
+      "t": "p",
+      "x": "The cards recommend the medium reasoning preset because the team did not train the model across variations of that setting. When evaluating another setup, record the exact checkpoint, serving limit and input size along with the result. A long prompt can change the load even when the weight files stay the same. We did not measure memory use or test throughput on a local GPU. [5][6][7]"
+    },
+    {
+      "t": "p",
+      "x": "The Hub entries list Apache 2.0; check the license attached to the artifact if sharing or modifying it. The availability of weights does not imply that a public endpoint exists, and the local examples do not establish prices, access limits or operating guarantees. The authors describe the models as early research and flag limits on practical usability. A small, well-scoped evaluation is a better starting point than assuming the download provides a managed service. [9][4][5][1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RL v0.2 repository metadata",
+      "url": "https://huggingface.co/api/models/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "SFT v0.2.1 repository metadata",
+      "url": "https://huggingface.co/api/models/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "CPT v0.2 repository metadata",
+      "url": "https://huggingface.co/api/models/tokyotech-llm/GPT-OSS-Swallow-20B-CPT-v0.2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow v0.2 collection",
+      "url": "https://huggingface.co/collections/tokyotech-llm/gpt-oss-swallow-v02",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B RL v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B SFT v0.2.1 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B CPT v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-CPT-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "OpenAI gpt-oss-20b model card",
+      "url": "https://huggingface.co/openai/gpt-oss-20b",
+      "publisher": "OpenAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS Swallow project and release history",
+      "url": "https://swallow-llm.github.io/gptoss-swallow.en.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use the original OpenAI model's memory figure for Swallow?",
+      "a": "No. OpenAI describes a different weight precision for its model, whereas the new Swallow files are BF16. [1][2][3][8]"
+    },
+    {
+      "q": "Which license is listed?",
+      "a": "The model cards and Hub entries list Apache 2.0. [5][1][2][3]"
+    }
+  ]
+}

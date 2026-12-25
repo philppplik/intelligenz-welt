@@ -1,0 +1,103 @@
+{
+  "slug": "gpt-oss-swallow-20b-v0-2-128k-context",
+  "lang": "en",
+  "type": "news",
+  "title": "What Swallow 20B v0.2's 128K context number means",
+  "dek": "The update doubles Swallow's documented context from 64K to 128K tokens. That comparison is with Swallow v0.1, not the original GPT-OSS 20B base model.",
+  "published": "2026-12-25T12:41:00+01:00",
+  "modified": "2026-12-25T12:41:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Swallow",
+    "GPT-OSS",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The cards use 128K to mean 131,072 tokens. [1][2][3]",
+    "CPT, SFT and RL share the documented window, even though only SFT and RL support tool calling. [1][2][3]",
+    "The previous Swallow release is the 64K comparison. [4][1]"
+  ],
+  "hero": {
+    "alt": "A roll of blank paper unfolds",
+    "caption": "A roll of blank paper unfolds.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The GPT-OSS Swallow 20B v0.2 model cards put the exact context limit at 131,072 tokens for all three released checkpoints. The project describes the change as a doubling from 64K to 128K. The older figure belongs to Swallow v0.1. The new card says its window now matches that of GPT-OSS, the model Swallow builds on. The headline increase is therefore a comparison across Swallow releases, not an expansion over the original OpenAI model. [4][1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Context extension is separate from tool calling"
+    },
+    {
+      "t": "p",
+      "x": "The cards describe continued pretraining at 32,768 tokens and a context-extension stage at 131,072. The context-extended CPT checkpoint is the starting point for supervised fine-tuning, which explains why the earliest of the three downloadable v0.2 checkpoints already lists the larger window. This does not give CPT the same output capabilities as the later checkpoints. The cards document tool calls for the supervised and reinforcement-learning versions, but not for the CPT one. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A model window is not a budget for just the document"
+    },
+    {
+      "t": "p",
+      "x": "For a long document, the surrounding conversation and the way an application formats the request matter. A system message, earlier turns and tool definitions can add to the prompt. Tool results can take further space before the model has finished answering. An application also has to leave room for the answer. Readers should check how their serving software counts these pieces rather than treating the model limit as a guaranteed amount of raw document text. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The cards show vLLM configured for the model's maximum length. A self-hosted server can use a smaller budget, depending on runtime and available memory. Whether the full window fits with several simultaneous users or produces a timely answer requires a separate measurement. The model card gives setup examples, not a measured result for every GPU. We did not run the model or measure memory for a long session. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "For a useful long-context test, place relevant information at several points in the document. Score whether the model finds it and whether it cites the correct passage. An answer on one long input does not establish equally accurate retrieval across every position. The published gains on selected agent tasks answer different questions and should not be mistaken for validation across the full context window. [4][1][6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPT-OSS-Swallow 20B RL v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B SFT v0.2.1 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B CPT v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-CPT-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS Swallow project and release history",
+      "url": "https://swallow-llm.github.io/gptoss-swallow.en.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "OpenAI gpt-oss-20b model card",
+      "url": "https://huggingface.co/openai/gpt-oss-20b",
+      "publisher": "OpenAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Swallow leaderboard: agent tasks and presets",
+      "url": "https://swallow-llm.github.io/leaderboard/task-agent.ja.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Did the base GPT-OSS 20B model have only 64K?",
+      "a": "No. The new Swallow card says its maximum matches GPT-OSS. The 64K comparison refers to the older Swallow release. [4][1][5]"
+    },
+    {
+      "q": "Can I paste 131,072 tokens of text and still get an answer?",
+      "a": "The maximum is for the model context. The application's instructions, formatting and output budget have to fit into the serving setup as well. [1][2]"
+    }
+  ]
+}

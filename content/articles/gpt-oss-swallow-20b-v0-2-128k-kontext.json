@@ -1,0 +1,123 @@
+{
+  "slug": "gpt-oss-swallow-20b-v0-2-128k-kontext",
+  "lang": "de",
+  "type": "news",
+  "title": "Swallow 20B v0.2: 128K Kontext richtig eingeordnet",
+  "dek": "Swallow v0.2 erweitert sein Fenster von 64K auf 128K Token. Welcher Vergleich damit gemeint ist und warum die Maximalzahl kein Eingabebudget garantiert.",
+  "published": "2026-12-25T12:41:00+01:00",
+  "modified": "2026-12-25T12:41:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Swallow",
+    "GPT-OSS",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "128K bezeichnet hier 131.072 Token, nicht 128.000. [1][2][3]",
+    "Alle drei Checkpoints haben dasselbe dokumentierte Fenster; Werkzeugaufrufe gibt es nur in SFT und RL. [1][2][3]",
+    "Der Sprung von 64K bezieht sich auf die vorige Swallow-Version. [4][1]"
+  ],
+  "hero": {
+    "alt": "Eine Papierrolle entfaltet sich",
+    "caption": "Eine Papierrolle entfaltet sich.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Swallow-Gruppe hebt bei GPT-OSS Swallow 20B v0.2 ein Fenster von 128K hervor. In den Modellkarten steht die genaue Zahl: 131.072 Token für CPT, SFT und RL. Ihr Veröffentlichungsbericht nennt die Verdopplung gegenüber 64K bei Swallow v0.1. OpenAIs GPT-OSS 20B ist dabei nicht die kürzere Vergleichsvariante. Die neue Karte sagt ausdrücklich, dass Swallow nach der Erweiterung auf dasselbe maximale Fenster wie das Ausgangsmodell kommt. [4][1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein längeres Fenster ist ein eigener Trainingsschritt"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt unterscheidet weitergeführtes Vortraining und eine Kontexterweiterung. Die Karte setzt für das erste 32.768 und für die Anpassung 131.072 Token an. Der bereits erweiterte CPT-Stand dient dann als Ausgangspunkt für SFT. So erklärt sich, warum auch die früheste der drei veröffentlichten v0.2-Stufen das neue Fenster dokumentiert. Werkzeugaufrufe bleiben trotzdem eine andere Eigenschaft: Die Karten schreiben sie nur SFT und RL zu. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die eigentliche Eingabe ist kleiner als das Sitzungsbudget"
+    },
+    {
+      "t": "p",
+      "x": "Ein Fenster von 131.072 Token beschreibt eine technische Obergrenze, nicht die Menge an reinem Dokumenttext, die eine konkrete Anwendung einplanen sollte. Systemtext, Chatformat und die bisherige Unterhaltung tragen zum Kontext bei. Bei Werkzeugaufrufen können Beschreibungen und Ergebnisse dazukommen. Auch für die Antwort sollte Platz bleiben. Wer lange Dateien verarbeitet, sollte deshalb in der verwendeten Laufzeit prüfen, wie sie diese Anteile zählt und wie viel Kontext in der Praxis pro Anfrage zur Verfügung steht. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karten zeigen einen eigenen vLLM-Server mit der maximalen Modelllänge als Einstellmöglichkeit. Die passende Einstellung hängt von der Laufzeit und vom verfügbaren Speicher ab. Ein lokaler Server kann die Sitzungsgrenze niedriger setzen, ohne dass das Modell deshalb ein anderes trainiertes Fenster hat. Die Zahl allein ist auch keine Aussage über Komfort, Wartezeit oder die Zahl paralleler Sitzungen auf einem bestimmten Rechner. Die Redaktion hat diesen Betrieb nicht nachgestellt. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Test langer Texte sollte man Informationen an mehreren Stellen platzieren und getrennt prüfen, ob sie gefunden und richtig zitiert werden. Eine einzige Antwort auf einen langen Text belegt nicht dieselbe Qualität für Details am Anfang, in der Mitte oder am Ende. Der Agentenvergleich des Projekts misst andere Aufgaben; die sieben höheren Werte sind kein allgemeiner Langkontext-Test. [4][1][6] Auch die Frage selbst zählt: Eine Aufgabe kann das Zusammenfassen erlauben, eine andere braucht einen genauen Wortlaut mit Beleg. Beides sollte man getrennt prüfen, wenn ein größerer Kontext für die eigene Anwendung wichtig ist. [1][6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPT-OSS-Swallow 20B RL v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B SFT v0.2.1 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B CPT v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-CPT-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS Swallow project and release history",
+      "url": "https://swallow-llm.github.io/gptoss-swallow.en.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "OpenAI gpt-oss-20b model card",
+      "url": "https://huggingface.co/openai/gpt-oss-20b",
+      "publisher": "OpenAI",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Swallow leaderboard: agent tasks and presets",
+      "url": "https://swallow-llm.github.io/leaderboard/task-agent.ja.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist GPT-OSS 20B im Original auf 64K begrenzt?",
+      "a": "Die Swallow-Karte beschreibt ihr neues Fenster als genauso groß wie bei GPT-OSS. Die 64K stammen aus dem Vergleich mit Swallow v0.1. [4][1][5]"
+    },
+    {
+      "q": "Kann ich 131.072 Token reinen Nutztext einfügen?",
+      "a": "Das Modellfenster ist eine Obergrenze für den Kontext. Formatierung, Verlauf und Platz für die Ausgabe gehören zur Planung einer Anfrage dazu. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Swallow v0.2 erweitert sein Fenster von 64K auf 128K Token. Welcher Vergleich damit gemeint ist und warum die Maximalzahl kein Eingabebudget garantiert.",
+  "related": [
+    "gpt-oss-swallow-20b-v0-2-offene-modelle",
+    "gpt-oss-swallow-20b-cpt-sft-rl-trainingsstufen",
+    "gpt-oss-swallow-20b-agenten-benchmarks-eingeordnet",
+    "gpt-oss-swallow-20b-v0-2-download-eigenbetrieb"
+  ],
+  "short_answer": "GPT-OSS Swallow 20B v0.2 unterstützt laut Modellkarten bis zu 131.072 Kontexttoken in allen drei Trainingsständen. Die Verdopplung gilt gegenüber Swallow v0.1, nicht gegenüber dem ursprünglichen GPT-OSS 20B. Das Modellfenster ist eine Obergrenze. Systemtext, bisheriger Verlauf, Werkzeuge und Ausgabe können sich den Platz innerhalb einer konkreten Sitzung teilen.",
+  "internal_link_proposals": [
+    "gpt-oss-swallow-20b-v0-2-offene-modelle",
+    "gpt-oss-swallow-20b-cpt-sft-rl-trainingsstufen",
+    "gpt-oss-swallow-20b-agenten-benchmarks-eingeordnet",
+    "gpt-oss-swallow-20b-v0-2-download-eigenbetrieb"
+  ],
+  "backlink_proposals": [
+    "gpt-oss-swallow-20b-v0-2-offene-modelle",
+    "gpt-oss-swallow-20b-cpt-sft-rl-trainingsstufen"
+  ]
+}

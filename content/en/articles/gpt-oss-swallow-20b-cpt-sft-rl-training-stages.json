@@ -1,0 +1,107 @@
+{
+  "slug": "gpt-oss-swallow-20b-cpt-sft-rl-training-stages",
+  "lang": "en",
+  "type": "news",
+  "title": "What CPT, SFT and RL mean in GPT-OSS Swallow 20B",
+  "dek": "The three Swallow checkpoints expose different stages of training, from context extension through supervised fine-tuning and then reinforcement learning.",
+  "published": "2026-12-25T12:41:00+01:00",
+  "modified": "2026-12-25T12:41:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Swallow",
+    "GPT-OSS",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "CPT includes continued pretraining and context length extension. [1][2]",
+    "SFT starts from the context-extended weights and runs for one epoch, according to the cards. [1][3]",
+    "RL continues from SFT with verifiable rewards for its training tasks. [1]"
+  ],
+  "hero": {
+    "alt": "Interlocking gears",
+    "caption": "Interlocking gears.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The three GPT-OSS Swallow 20B v0.2 repositories are not three different model sizes. They publish weights from successive stages. The Swallow team starts from OpenAI's already released GPT-OSS 20B and puts its own training on top. It then publishes separate artifacts for continued pretraining, supervised fine-tuning and reinforcement learning. A Swallow CPT download therefore is not the original OpenAI checkpoint and is not a model from before any training of any kind. [4][5][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Continued pretraining and context extension"
+    },
+    {
+      "t": "p",
+      "x": "The v0.2 cards describe continued pretraining with a context length of 32,768 and about 335.5 billion input token slots. The separately described extension used a context length of 131,072 and about 16 billion input token slots. Those are the slots reported for the training runs, not a count of unique documents or unique words. The cards cite long-context data and other training material covering dialogue, math, science and code. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Supervised fine-tuning adds examples of tasks"
+    },
+    {
+      "t": "p",
+      "x": "According to the model card, SFT starts from the CPT checkpoint after context extension and runs for one epoch. The data include examples of Japanese dialogue, Japanese and English technical tasks, search and tool use. The exact released ID ends in `SFT-v0.2.1`. It is the first of the three published stages with documented tool calling. Knowing that a checkpoint can request a tool is not the same as knowing whether those requests will be appropriate for an application. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reinforcement learning adds another stage"
+    },
+    {
+      "t": "p",
+      "x": "The RL recipe starts from SFT and focuses on technical reasoning and following instructions, using reinforcement learning with verifiable rewards. The card lists Japanese and English mathematics, science and code, along with English prompts that ask the model to follow constraints. The final model's gains on selected agent tasks do not by themselves establish which training example or scoring signal made the difference. It is the combined recipe evaluated under the published setup. [1][6]"
+    },
+    {
+      "t": "p",
+      "x": "The separate downloads make it easier to test stages with the same prompts and scoring rules. They do not guarantee that the listed training material is complete or that a difference in a benchmark isolates the effect of one choice. Before interpreting a comparison, record the exact checkpoint, context budget, reasoning setting and available tools. We did not repeat the training stages or generate model outputs. [5][1][3][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GPT-OSS-Swallow 20B RL v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-RL-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B CPT v0.2 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-CPT-v0.2",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow 20B SFT v0.2.1 model card",
+      "url": "https://huggingface.co/tokyotech-llm/GPT-OSS-Swallow-20B-SFT-v0.2.1",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS Swallow project and release history",
+      "url": "https://swallow-llm.github.io/gptoss-swallow.en.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GPT-OSS-Swallow v0.2 collection",
+      "url": "https://huggingface.co/collections/tokyotech-llm/gpt-oss-swallow-v02",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Swallow leaderboard: agent tasks and presets",
+      "url": "https://swallow-llm.github.io/leaderboard/task-agent.ja.html",
+      "publisher": "Swallow LLM",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Did the team train the model from scratch?",
+      "a": "No. The first stage starts from the released OpenAI GPT-OSS 20B model. [4][1]"
+    },
+    {
+      "q": "Which checkpoint first supports tool calling?",
+      "a": "SFT is the first published stage in the collection that the model cards list with tool calling. RL also supports it, while CPT does not. [1][3][2]"
+    }
+  ]
+}
