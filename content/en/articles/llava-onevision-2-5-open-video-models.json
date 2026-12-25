@@ -1,0 +1,122 @@
+{
+  "slug": "llava-onevision-2-5-open-video-models",
+  "lang": "en",
+  "type": "news",
+  "title": "LLaVA-OneVision-2.5 handles clips and live video",
+  "dek": "Glint Lab and its partners released two LLaVA-OneVision-2.5 checkpoints that handle images, recorded video and live streams without swapping model weights.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The project lists December 20 as the release date; the arXiv preprint was submitted December 23. [1][2]",
+    "Hugging Face hosts ungated 4B and 9B Instruct checkpoints. [3][4]",
+    "Each model size uses the same weights for recorded and streaming video. [1][2]"
+  ],
+  "hero": {
+    "alt": "Vintage movie camera with a large lens",
+    "caption": "Vintage movie camera with a large lens.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Glint Lab and collaborators have released two sizes of LLaVA-OneVision-2.5, a vision-language model for still images, recorded clips and live streams. The project log dates the release of the report, models and training code to December 20, 2026. The report reached arXiv on December 23. Those are two points in the history of one release; the later paper date does not mark the launch of a new set of weights. [1][2][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Two weights releases, several inputs"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face hosts 4B Instruct and 9B Instruct under `lmms-lab-encoder`. Both are available without an access request, with Apache 2.0 listed in the model metadata. The project's GitHub repository separately lists MIT. Check the license where the artifact actually comes from before redistributing code, reusing weights or assuming that links to datasets share the same terms. Nothing about the downloadable weights establishes the availability of a hosted API or its prices. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "A recorded clip and a live camera feed call for different decisions. A recorded clip lets the processor allocate more visual capacity to sections where the scene changes. A live feed cannot look at frames that have not arrived. The project says both use the same model weights at each size and the same chat template. That still leaves different input preparation and timing. A recorded clip can be replayed and reconsidered; a live feed has to keep up with incoming frames. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the frame rate fits"
+    },
+    {
+      "t": "p",
+      "x": "The report describes an input rate of up to 30 fps in its streaming setup, with a method that lets video perception continue while a separate branch writes an answer. That rate describes the frame stream. It does not imply that the language model receives a full independent representation of each frame or writes an answer within a frame interval. Workload, frame rate and the length of the requested answer all change what a running system has to do. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The project lists encoder weights, datasets and training code alongside the main downloads. The model cards provide examples for images, video and streaming, but they are not evidence of a verified hosted service or of performance on a particular personal device. We did not run the weights. A useful evaluation would include short events, hard scene cuts and questions that must be answered at the right moment, rather than only asking whether a model can summarize a video once it ends. [1][2][6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "Read next"
+    },
+    {
+      "t": "ol",
+      "items": [
+        "[Codec and Adaptive Peak-Canvas](/en/articles/llava-onevision-2-5-codec-peak-canvas/)",
+        "[Fork-and-Commit and frame delay](/en/articles/llava-onevision-2-5-fork-commit-frame-delay/)",
+        "[Weights and licenses](/en/articles/llava-onevision-2-5-4b-9b-weights-and-licenses/)",
+        "[Video benchmarks and their limits](/en/articles/llava-onevision-2-5-video-benchmarks-context/)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "4B Instruct Hub metadata",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "9B Instruct Hub metadata",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Glint Lab research page",
+      "url": "https://www.deepglint.com/glintlab",
+      "publisher": "Glint Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "4B Instruct model card",
+      "url": "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "publisher": "LMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "9B Instruct model card",
+      "url": "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+      "publisher": "LMMs-Lab",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When was the model released?",
+      "a": "The project lists December 20, 2026. The arXiv submission followed on December 23. [1][2]"
+    },
+    {
+      "q": "Does 30 fps mean a response every frame?",
+      "a": "No. It describes the input rate in the documented streaming setup, not how long a response takes. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "llava-onevision-2-5-fork-commit-verzoegerung",
+  "lang": "de",
+  "type": "news",
+  "title": "LLaVA-OneVision-2.5 schaut weiter, während es antwortet",
+  "dek": "Fork-and-Commit lässt Videowahrnehmung und Textantwort parallel laufen. Die Messung auf einer A800 zeigt, wann trotzdem Bilder zu spät verarbeitet werden.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Der Hauptpfad entscheidet je Verarbeitungsschritt, ob das Modell schweigt oder antwortet. [1][2]",
+    "Die Antwortgenerierung startet vom Zustand zum Auslösezeitpunkt. [2]",
+    "Der A800-Test meldet beim 9B-Modell bei 20 fps noch verspätete Bilder. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanische Weiche mit zwei abzweigenden Schienen",
+    "caption": "Mechanische Weiche mit zwei abzweigenden Schienen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Videomodell kann das Bild verpassen, das es für die nächste Antwort gebraucht hätte, wenn es während der aktuellen Antwort keine neuen Frames verarbeitet. Das Streaming-System von LLaVA-OneVision-2.5 versucht, diese Lücke zu schließen. Es trennt das Beobachten vom Schreiben. Der technische Bericht nennt das Verfahren Fork-and-Commit. Es ist eine Änderung am Ablauf der Inferenz und keine zweite unabhängig trainierte Modellvariante für das Sprechen während eines Clips. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Abzweigen heißt nicht neu laden"
+    },
+    {
+      "t": "p",
+      "x": "Der Hauptpfad liest die eintreffenden Bilder und entscheidet in der beschriebenen Routine schrittweise, ob er schweigt oder antwortet. Bei einer Antwort wird ein Decoderzweig vom aktuellen Modellzustand abgezweigt. Anschließend erzeugt dieser Zweig den Text, während der Hauptpfad neue Bilder weiter verarbeitet. Sobald die Antwort fertig ist, wird sie in den laufenden Verlauf übernommen. Die Parameter sind geteilt. Die fertige Antwort muss aber nicht alles enthalten, was nach ihrer Auslösung noch im Stream erschien. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen gehören zum Bildpfad"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht vergleicht die parallele Methode mit einem seriellen Ablauf, der ankommende Frames während des Dekodierens aufstaut. Beide Bedingungen verwenden dieselben Gewichte und dieselbe vLLM-Laufzeit auf einer A800 mit 80 GB. Bei einem Bild pro Sekunde und einer Antwort über 2.048 Token nennt das Team für die 4B-Variante 16,4 Sekunden maximale Frame-Verzögerung im seriellen Ablauf und 119 Millisekunden mit Fork-and-Commit. Für 9B sind es 25,2 Sekunden und 187 Millisekunden. Die veröffentlichten Werte sind Mediane aus drei Läufen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Wechsel der Bildrate mit festen 128 Antworttoken gibt es laut Bericht bis 15 fps in beiden parallelen Varianten keine verspäteten Frames. Bei 20 fps meldet das Team weiterhin null verspätete Frames für 4B, aber 17 für 9B. Ein Frame zählt als verspätet, wenn seine Verzögerung länger als das jeweilige Bildintervall ist. Die Zahl misst nicht, wann Text beim Nutzer ankommt, und ist nicht mit dem separat dokumentierten Eingangsformat bis 30 fps gleichzusetzen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Einsatztest sollte man deshalb zwei Uhren verwenden: eine für eingehende Bilder bis zu ihrer Verarbeitung, eine für die Antwort vom Auslösen bis zur Ausgabe. Bei kurzen Ereignissen lohnt außerdem die Prüfung, ob das System zum richtigen Zeitpunkt auslöst. Die Projektmessung beantwortet diese Fragen nur für den beschriebenen Aufbau. Auf anderer Hardware und mit anderen Auflösungen, Antwortlängen oder parallelen Sitzungen können die Ergebnisse abweichen. Wir haben keine eigenen Laufzeitmessungen vorgenommen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Berücksichtigt eine laufende Antwort jedes neue Bild?",
+      "a": "Nein. Der Antwortzweig startet von einem Schnappschuss seines Zustands. Der Hauptpfad bleibt parallel für weitere Bilder aktiv. [2]"
+    },
+    {
+      "q": "Messen die Zahlen die Reaktionszeit der Antwort?",
+      "a": "Nein. In der betreffenden Messung geht es um die Verzögerung des Videopfads, nicht um den ersten oder letzten ausgegebenen Textbaustein. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Fork-and-Commit lässt Videowahrnehmung und Textantwort parallel laufen. Die Messung auf einer A800 zeigt, wann trotzdem Bilder zu spät verarbeitet werden.",
+  "related": [
+    "llava-onevision-2-5-offene-video-modelle",
+    "llava-onevision-2-5-codec-adaptive-peak-canvas",
+    "llava-onevision-2-5-4b-9b-gewichte-lizenz",
+    "llava-onevision-2-5-video-benchmarks-grenzen"
+  ],
+  "short_answer": "Fork-and-Commit trennt bei LLaVA-OneVision-2.5 laufende Videowahrnehmung und Antwortgenerierung. Das Hauptmodell verarbeitet neue Bilder, während ein abgezweigter Zustand die Antwort erzeugt. So sinkt in der Messung der Projektgruppe die Verzögerung beim Verarbeiten von Bildern. Die Werte stammen von einer bestimmten GPU und sind keine allgemeine Antwortzeitgarantie.",
+  "internal_link_proposals": [
+    "llava-onevision-2-5-offene-video-modelle",
+    "llava-onevision-2-5-codec-adaptive-peak-canvas",
+    "llava-onevision-2-5-4b-9b-gewichte-lizenz",
+    "llava-onevision-2-5-video-benchmarks-grenzen"
+  ],
+  "backlink_proposals": [
+    "llava-onevision-2-5-offene-video-modelle",
+    "llava-onevision-2-5-codec-adaptive-peak-canvas"
+  ]
+}

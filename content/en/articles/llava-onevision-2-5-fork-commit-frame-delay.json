@@ -1,0 +1,79 @@
+{
+  "slug": "llava-onevision-2-5-fork-commit-frame-delay",
+  "lang": "en",
+  "type": "news",
+  "title": "LLaVA-OneVision keeps watching while it answers",
+  "dek": "Fork-and-Commit separates video perception from writing a reply. Measurements on one A800 show when frames still run late, even with parallel processing.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The main path decides whether to remain silent or start a response. [1][2]",
+    "A response branch starts from a snapshot while perception continues on the main path. [2]",
+    "The paper reports late frames for the 9B model at 20 fps in its fixed-length reply test. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanical switch with two branching rails",
+    "caption": "Mechanical switch with two branching rails.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A system that stops looking at video every time it writes a reply can miss what happens next. LLaVA-OneVision-2.5 addresses this by running the video path and answer generation in parallel. The authors call it Fork-and-Commit. It does not require a separately trained set of response weights. Instead, the change is how the same model state is used when starting to generate a reply in the middle of a live feed. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What gets forked"
+    },
+    {
+      "t": "p",
+      "x": "The main path reads the incoming video and decides at each step whether to stay quiet or respond. When it predicts a response, a branch starts the decoder from a snapshot of the current history. The branch generates the answer while the parent keeps taking in frames. The system adds the finished reply back into the parent's history. That design keeps the scene moving in the main path, but a reply that starts from a snapshot is not a report of every frame that arrived while it was being written. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "A separate clock for incoming frames"
+    },
+    {
+      "t": "p",
+      "x": "The researchers compared this approach with a serial path that queues frames during decoding. Both used the same weights and runtime on one A800 with 80 GB. At one frame per second with a 2,048-token reply, the reported peak frame delays for 4B were 16.4 seconds serially and 119 milliseconds in parallel. For 9B, they were 25.2 seconds and 187 milliseconds. The values are medians of three runs. The experiment is about how long frames wait for processing, not how fast a user sees the first word. [2]"
+    },
+    {
+      "t": "p",
+      "x": "A separate test fixed replies at 128 tokens and changed the input rate. The paper reports no late frames through 15 fps for either model with Fork-and-Commit. At 20 fps, it reports zero for 4B but 17 for 9B. A frame counts as late if its delay exceeds one frame interval. This is a different measure from the project's documented input support of up to 30 fps. The latter does not establish that every frame will be on time in every run. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Anyone checking deployment should track both clocks: time between a frame arriving and being processed, and time between a response being triggered and reaching the viewer. It is also worth checking whether a brief event actually causes the trigger. The research setup controls card, runtime, visual budget and answer length. Different hardware, larger inputs and more concurrent streams can change the results. We did not measure either delay ourselves. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a response use all later frames?",
+      "a": "A branch starts from a snapshot at the trigger. The parent keeps processing incoming video, but that does not make every later frame part of the current reply. [2]"
+    },
+    {
+      "q": "Is frame delay the same as answer latency?",
+      "a": "No. The study measures delay in processing incoming images, not when a viewer receives the complete answer. [2]"
+    }
+  ]
+}

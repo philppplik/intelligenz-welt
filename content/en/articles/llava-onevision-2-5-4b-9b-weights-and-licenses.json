@@ -1,0 +1,114 @@
+{
+  "slug": "llava-onevision-2-5-4b-9b-weights-and-licenses",
+  "lang": "en",
+  "type": "news",
+  "title": "LLaVA-OneVision-2.5: What comes with 4B and 9B",
+  "dek": "The downloads are called 4B and 9B. Hugging Face counts the BF16 weights in each, a different figure from the memory needed to run live video inference.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The Hub lists about 10.51 GB of weight files for 4B and 18.76 GB for 9B. [1][2]",
+    "Model pages list Apache 2.0, while the project repository lists MIT for its code. [3][1][2]",
+    "Both model cards document image, video and streaming inputs. A hosted endpoint is not confirmed. [4][5]"
+  ],
+  "hero": {
+    "alt": "Mechanical balance with two weights",
+    "caption": "Mechanical balance with two weights.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Hugging Face model IDs for LLaVA-OneVision-2.5 end in 4B-Instruct and 9B-Instruct. The resource figures associated with the files deserve a separate look. Hugging Face counts approximately 5.25 billion BF16 parameters in the 4B download and 9.38 billion in the 9B download. Those totals are not an instruction to rename the checkpoints. They describe the recorded weight files and are useful when comparing the artifacts that will actually be transferred. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Size on disk is not size in use"
+    },
+    {
+      "t": "p",
+      "x": "The smaller checkpoint uses three Safetensors files and the larger one uses four. In decimal units, the total sizes of those files are about 10.51 GB and 18.76 GB. They are not measured GPU memory requirements. The running system must also hold intermediate states, buffers and video-processing data. Inference may involve additional configuration and dependencies too. The weight totals are a starting point for budgeting a download, not a promise that a live feed will work on a GPU with the same nominal capacity. [6][1][2][4][5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "4B Instruct: about 5.25 billion / about 10.51 GB",
+        "9B Instruct: about 9.38 billion / about 18.76 GB"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Rounded from Hub metadata. File sizes, not measured GPU memory. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "License the artifact you actually use"
+    },
+    {
+      "t": "p",
+      "x": "The Hub metadata and model cards list Apache 2.0. The GitHub repository separately lists MIT. The two refer to different releases rather than a single license choice. Readers redistributing weights or using project code should retain the terms applicable to that particular artifact. Public, ungated downloads do not establish reuse terms for every linked dataset. They also do not provide a managed service, access agreement or hosted rate card. [3][1][2][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Each size supports images, recorded video and live streams with the same weights. That does not make the workloads interchangeable. A live setup repeatedly preprocesses current video while also generating answers. For a given recorded clip, the chosen visual budget affects what the model receives. The documentation provides examples for both situations, but numerical comparisons should hold input dimensions, frame timing and question length fixed if they are intended to inform a hardware decision. [3][6][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "We did not run the models or measure memory on any device. A practical first comparison is to run the same small set of clips and questions at each size using a compatible runtime, then note what the system does when more frames or a longer answer arrive. For an application that depends on live interaction, use that mode in the evaluation. A successful download and the ability to process a short offline clip cannot answer the same question as a sustained stream. [6][1][2][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "4B Instruct Hub metadata",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "9B Instruct Hub metadata",
+      "url": "https://huggingface.co/api/models/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "4B Instruct model card",
+      "url": "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
+      "publisher": "LMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "9B Instruct model card",
+      "url": "https://huggingface.co/lmms-lab-encoder/LLaVA-OneVision-2.5-9B-Instruct",
+      "publisher": "LMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are 4B and 9B exact weight-file parameter counts?",
+      "a": "No. Those names label the checkpoints. Hugging Face counts roughly 5.25 billion and 9.38 billion BF16 parameters across their files. [1][2]"
+    },
+    {
+      "q": "Does a file-size figure tell me the GPU memory I need?",
+      "a": "No. Inference also needs memory for work buffers, model state and video processing. The relevant amount depends on the workload and runtime. [6][1][2]"
+    }
+  ]
+}

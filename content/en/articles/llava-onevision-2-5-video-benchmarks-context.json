@@ -1,0 +1,79 @@
+{
+  "slug": "llava-onevision-2-5-video-benchmarks-context",
+  "lang": "en",
+  "type": "news",
+  "title": "Where LLaVA-OneVision-2.5 leads, and where it does not",
+  "dek": "The paper reports a 9B lead over Qwen3.5-9B on 22 of 23 offline comparisons. Live video tells a less uniform story once timing and task choice matter.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "OneVision 9B leads Qwen3.5-9B on 22 of 23 offline comparisons in the paper. [1]",
+    "Moment-Video is an exception: 25.7 against 26.0. [1]",
+    "The streaming tables report separate scores for different tasks, with different leaders. [1]"
+  ],
+  "hero": {
+    "alt": "Stopwatch with a pale dial",
+    "caption": "Stopwatch with a pale dial.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The LLaVA-OneVision-2.5 paper reports a lead for its 9B model over Qwen3.5-9B on 22 of 23 offline video comparisons. The table spans general video questions, motion at higher frame rates, long clips and finding when events occur. On MVBench, the authors list 77.2 for OneVision and 67.1 for Qwen. On Moment-Video, the table goes the other way, with OneVision at 25.7 and Qwen at 26.0. The count describes that particular table, not every video task. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Same footage, different inputs"
+    },
+    {
+      "t": "p",
+      "x": "OneVision uses composite views assembled with help from the codec. The Qwen baseline uses uniformly sampled frames instead. The shared language backbone makes the comparison informative, but it is not a test where the only change is the model weights. Preparation and training also differ. The authors vary the input pixel and visual budgets, report each model's best tested setting, and run Qwen with thinking disabled for the offline comparison. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The paper's results therefore describe the chosen setup and search, not what either side will score at every smaller budget. It reports a single run per result with greedy decoding. Some free-form answers can be misread by rule-based extraction. In those cases the team also uses a language-model judge and reports the higher of the rule-based and judge-based scores for each model. A deployment team might use a different rule where ambiguous answers carry a real cost. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Live questions have different leaders"
+    },
+    {
+      "t": "p",
+      "x": "On OVO-Bench overall, the paper lists OneVision 9B at 72.0 and MOSS-VL-Realtime-11B at 70.2. MOSS is higher on backward tracing, at 72.6 versus 70.9, and on ProactiveVideoQA, at 47.2 versus 37.2. The live comparison gives OneVision codec input at up to 30 fps; other models sample at 1 to 4 fps. Those conditions matter when judging whether the scores speak to a particular deployment. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "If an application relies on the model calling out an event before a clip ends, proactive timing matters more than a table of offline answers. If it searches a completed recording, locating the event and giving the correct answer can matter more than reacting immediately. The report illustrates differences between these tasks without giving an independent validation for real-world videos. We did not run the benchmarks or compare answers ourselves. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 22 of 23 a general quality ranking?",
+      "a": "No. It is a count within the paper's specific offline video comparisons with Qwen3.5-9B. [1]"
+    },
+    {
+      "q": "Are the streaming and offline results interchangeable?",
+      "a": "No. They answer different questions and use different input protocols. [1]"
+    }
+  ]
+}

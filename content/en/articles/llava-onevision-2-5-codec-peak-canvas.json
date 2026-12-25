@@ -1,0 +1,79 @@
+{
+  "slug": "llava-onevision-2-5-codec-peak-canvas",
+  "lang": "en",
+  "type": "news",
+  "title": "How LLaVA-OneVision-2.5 finds motion in the codec",
+  "dek": "Adaptive Peak-Canvas picks video regions with hints from the codec. Its composite views preserve spatial coverage without feeding every frame to the model.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The method uses motion and residual bit-cost signals from compressed video. [1][2]",
+    "A full P-canvas retains every position in the source grid, with regions selected separately. [2]",
+    "A recording and a live stream use the same visual interface but different time allocation. [1][2]"
+  ],
+  "hero": {
+    "alt": "Metal film strip with one enlarged frame",
+    "caption": "Metal film strip with one enlarged frame.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Take only one frame per second from a video and a quick gesture can slip between the frames. Send every frame independently to a language model and the input can grow expensive. Adaptive Peak-Canvas, or APC, is LLaVA-OneVision-2.5's attempt to spend its visual token budget differently. Instead of choosing only whole frames at regular intervals, it uses hints in compressed video to decide which parts of a short time window to keep. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A clue from video compression"
+    },
+    {
+      "t": "p",
+      "x": "The codec carries motion information and residual bit costs. Those are useful hints about regions that move or are harder to predict from earlier frames. They do not tell the model which parts are meaningful to a person or to a question about the clip. A flicker in the background can also produce a strong signal. What the method gets from the codec is a way to choose candidates, not a description of the event. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "For each position in a spatial grid, the procedure finds a frame with a strong local signal and copies the corresponding RGB block. In the default full-canvas version every grid position is included. The result can show one region as it appeared early in a time window and another as it appeared later. That is the main distinction from a single still: it preserves the layout of the image while drawing evidence from more than one moment. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The live feed cannot look ahead"
+    },
+    {
+      "t": "p",
+      "x": "A completed clip gives the input pipeline room to distribute canvases across the recording under a fixed budget. For a live stream, the paper describes one anchor frame and one additional canvas for each one-second step. Both paths preserve the same visual interface and spatial coordinates. Live input is causal: it only uses frames that have arrived. Training also uses conventional uniformly sampled frames, so the checkpoint is not locked to a single encoding route. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The authors checked 239 short events in QVHighlights where neither of the two compared policies placed an anchor in the annotated event interval. APC improved spatial coverage in 182 cases, with average coverage going from 38.3 to 54.9 percent. That is a result about the image regions kept in that test. It does not show that the model recognizes every brief event, or that another codec, workload or token budget would produce the same gain. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a canvas one real video frame?",
+      "a": "Not necessarily. A P-canvas can combine image regions from several frames in the same time window. [2]"
+    },
+    {
+      "q": "Does this guarantee that the model sees every event?",
+      "a": "No. It changes the input selection. The paper reports results only for its chosen tests and budgets. [2]"
+    }
+  ]
+}

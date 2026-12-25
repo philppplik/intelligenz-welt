@@ -1,0 +1,99 @@
+{
+  "slug": "llava-onevision-2-5-codec-adaptive-peak-canvas",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie LLaVA-OneVision-2.5 Bewegung im Codec findet",
+  "dek": "Adaptive Peak-Canvas nutzt Spuren im Videocodec, um auffällige Bildbereiche zu wählen. Warum aus vielen Videoframes keine lange Kette voller Bilder wird.",
+  "published": "2026-12-25T11:42:00+01:00",
+  "modified": "2026-12-25T11:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Adaptive Peak-Canvas nutzt unter anderem Bewegung und die Bitkosten von Restinformationen. [1][2]",
+    "Die Standardvariante behält alle Positionen des räumlichen Gitters in einem Canvas bei. [2]",
+    "Aufgezeichnete Clips erlauben eine andere Budgetverteilung als ein laufender Stream. [1][2]"
+  ],
+  "hero": {
+    "alt": "Metallstreifen mit einem vergrößerten Filmbild",
+    "caption": "Metallstreifen mit einem vergrößerten Filmbild.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer nur jede Sekunde ein Bild aus einem Video zieht, kann einen kurzen Zeigegestus oder einen schnellen Szenenwechsel verpassen. Wer dagegen jedes Bild vollständig ans Sprachmodell gibt, erhöht das visuelle Tokenbudget. LLaVA-OneVision-2.5 versucht, den Spielraum dazwischen zu nutzen. Das Projekt nennt seine Aufbereitung Adaptive Peak-Canvas, kurz APC. Sie stützt sich auf Signale, die beim Kodieren eines Videos ohnehin eine Rolle spielen, und baut daraus kleinere visuelle Eingaben. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Codec zeigt, wo sich etwas ändert"
+    },
+    {
+      "t": "p",
+      "x": "Die Methode nutzt Bewegungsinformationen und Bitkosten von Restinformationen im Videocodec. Vereinfacht markieren diese Werte, wo eine Vorhersage aus früheren Bildern nicht ausreicht oder wo sich etwas bewegt. Das ist kein inhaltliches Urteil. Ein hoher Aufwand im Codec beweist nicht, dass der Bereich für eine Frage wichtig ist. Die Werte geben dem Modell vielmehr Anhaltspunkte, die es für die Vorauswahl der Eingabe nutzt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Innerhalb eines Zeitfensters wählt APC für jede räumliche Position den Zeitpunkt mit dem stärksten lokalen Signal. Anschließend setzt es die ausgewählten RGB-Ausschnitte an die entsprechenden Stellen in einem Canvas. In der Standardvariante kommt jede Position des Gitters vor. Verschiedene Ausschnitte desselben Canvas können also aus verschiedenen Frames stammen. Die Zusammenstellung wird deshalb anders gelesen als ein gewöhnliches Standbild: Sie hält Positionen fest, ohne zu behaupten, alle Teile seien gleichzeitig aufgenommen worden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Unterschiedliche Organisation für Offline und Live"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem fertigen Video verteilt die Methode die zusammengesetzten Ansichten abhängig vom zeitlichen Verlauf, unter einem vorher festgelegten Budget. Beim Live-Stream beschreiben die Autoren eine Sekunde pro Verarbeitungsschritt mit einem Ankerbild und einem zusätzlichen Canvas. Beide Arten der Eingabe verwenden dieselbe visuelle Schnittstelle. Entscheidend für den Live-Modus bleibt, dass die Verarbeitung keine zukünftigen Abschnitte kennen kann. Das Team trainierte das Modell zudem sowohl mit gleichmäßig ausgewählten Frames als auch mit APC-Eingaben. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht nennt einen Test auf QVHighlights mit 239 kurzen Ereignissen, für die keine der verglichenen Methoden ein Ankerbild im markierten Zeitraum setzte. Bei 182 davon verbesserte APC die räumliche Abdeckung; ihr Mittel stieg in diesem Test von 38,3 auf 54,9 Prozent. Das zeigt, wo die Methode hilfreiche Bildausschnitte bewahrt. Es sagt aber nicht, dass das Modell jedes kurze Ereignis erkennt oder dass ähnliche Gewinne mit anderem Codec, anderem Material oder anderem Budget auftreten. [2] Das Ziel ist eine befristete Auswahl von Bildregionen. Sie ersetzt keine Messung der Erkennung bei einer konkreten Aufgabe. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Project README and release history",
+      "url": "https://github.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5",
+      "publisher": "EvolvingLMMs-Lab",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 technical report",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "publisher": "Research team / arXiv",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Zeigt ein Canvas wirklich ein einzelnes Videobild?",
+      "a": "Nein. Ein P-Canvas kann Bildausschnitte aus mehreren Zeitpunkten an ihren jeweiligen räumlichen Positionen enthalten. [2]"
+    },
+    {
+      "q": "Ist die Methode eine Garantie gegen verpasste Details?",
+      "a": "Nein. Sie ändert, wie Bildausschnitte gewählt werden; die Autoren messen Vorteile nur in ihren jeweiligen Tests. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Adaptive Peak-Canvas nutzt Spuren im Videocodec, um auffällige Bildbereiche zu wählen. Warum aus vielen Videoframes keine lange Kette voller Bilder wird.",
+  "related": [
+    "llava-onevision-2-5-offene-video-modelle",
+    "llava-onevision-2-5-fork-commit-verzoegerung",
+    "llava-onevision-2-5-4b-9b-gewichte-lizenz",
+    "llava-onevision-2-5-video-benchmarks-grenzen"
+  ],
+  "short_answer": "LLaVA-OneVision-2.5 verwendet Adaptive Peak-Canvas, um unter einem begrenzten visuellen Tokenbudget Bewegungen sichtbar zu machen. Das Verfahren nutzt Signale des Codecs und nimmt für jeden Bildbereich einen passenden Ausschnitt aus einem kurzen Zeitfenster. So kann ein zusammengesetztes Bild mehrere Zeitpunkte enthalten, ohne den gesamten Film Frame für Frame ans Sprachmodell zu geben.",
+  "internal_link_proposals": [
+    "llava-onevision-2-5-offene-video-modelle",
+    "llava-onevision-2-5-fork-commit-verzoegerung",
+    "llava-onevision-2-5-4b-9b-gewichte-lizenz",
+    "llava-onevision-2-5-video-benchmarks-grenzen"
+  ],
+  "backlink_proposals": [
+    "llava-onevision-2-5-offene-video-modelle",
+    "llava-onevision-2-5-fork-commit-verzoegerung"
+  ]
+}
