@@ -1,0 +1,83 @@
+{
+  "slug": "pangram-4-2-segments-scores-preprocessing",
+  "lang": "en",
+  "type": "news",
+  "title": "Pangram 4.2: Segment labels and document scores",
+  "dek": "Pangram 4.2 estimates AI involvement by segment and summarizes the output across the text. Its categories do not record what happened during writing.",
+  "published": "2026-12-25T23:57:57+01:00",
+  "modified": "2026-12-25T23:57:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pangram Labs",
+    "KI-Textdetektion",
+    "API"
+  ],
+  "key_takeaways": [
+    "The card defines three labels for non-overlapping text segments. [1]",
+    "The developer's document fractions are weighted by characters. [1]",
+    "The update changes preprocessing without introducing a new architecture. [1]"
+  ],
+  "hero": {
+    "alt": "Caliper and stack of cards",
+    "caption": "Caliper and stack of cards.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Pangram 4.2 divides a document into segments and labels them Human, AI-Assisted or AI-Generated. The model card also describes additional figures derived from those outputs for the full document. That makes it important to distinguish a particular segment, an estimated share of the scanned text and a summary document category. None of those values is an observation of what happened while the text was written. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Turning segments into a document label"
+    },
+    {
+      "t": "p",
+      "x": "The card describes fractions assigned to each category on a character-weighted basis. It lists Human for at least 90% characters it labels human, AI for at least 80% characters it labels AI-generated and Mixed otherwise. These are rules for combining estimates from the model. The numbers do not count words actually produced by a tool during writing. A short passage can also have little weight in the overall label while still being the part a reviewer needs to understand. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the submitted text should be clear"
+    },
+    {
+      "t": "p",
+      "x": "Pangram describes 4.2 as a retrain with an unchanged architecture and notes improvements for unusual Unicode characters and formatting variations. The card warns that PDF extraction can introduce artifacts. It helps to treat the submitted text and the model version as separate pieces of evidence. A reviewer needs to know whether the intended passage was analyzed or whether an importer moved a footnote, line break or other element into a different position. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What a review can record"
+    },
+    {
+      "t": "p",
+      "x": "A later review can record the source file, the exact text that reached the detector and the version reported by the service. Pangram's REST documentation puts the actual version in version rather than in the series name alone. Whether someone followed a rule or wrote a passage unaided is a separate question that needs relevant evidence and fair process. We did not upload material, purchase access or test any individual document. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The card also defines a continuous segment score for estimated AI involvement and a separate confidence value for the displayed label. Neither is interchangeable with a document-level fraction. An interface should show what a number measures rather than present every number as a percentage of words written by AI. A highlighted passage is a view of the model output, not additional evidence about who wrote that passage. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pangram 4.2 model card and evaluation tables",
+      "url": "https://www.pangram.com/research/model-card/pangram-4-2",
+      "publisher": "Pangram Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Models API: selectors, entitlements and version field",
+      "url": "https://docs.pangram.com/api-reference/models",
+      "publisher": "Pangram Labs",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 80% an observed share of machine-written words?",
+      "a": "No. The threshold applies to character-level model assignments, not a record of authorship. [1]"
+    },
+    {
+      "q": "Does extracted PDF text always match plain text?",
+      "a": "No. Pangram warns of possible PDF parsing artifacts. [1]"
+    }
+  ]
+}

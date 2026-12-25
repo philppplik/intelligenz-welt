@@ -1,0 +1,87 @@
+{
+  "slug": "pangram-4-2-false-positive-false-negative-benchmark",
+  "lang": "en",
+  "type": "news",
+  "title": "Pangram 4.2: How to read the reported error rates",
+  "dek": "Pangram counts false positives and false negatives on different sets. Its published rates cannot tell a reviewer how a particular document was written.",
+  "published": "2026-12-25T23:57:57+01:00",
+  "modified": "2026-12-25T23:57:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pangram Labs",
+    "KI-Textdetektion",
+    "API"
+  ],
+  "key_takeaways": [
+    "The 0.0107% figure refers to one million English FineWeb documents. [1]",
+    "The 1.77% figure refers to a separate set of 126,846 synthetic documents. [1]",
+    "The developer defines those errors against fully human and fully generated documents. [1]"
+  ],
+  "hero": {
+    "alt": "Scales above a sheet",
+    "caption": "Scales above a sheet.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Pangram Labs reports a 0.0107% false positive rate for version 4.2 on one million English FineWeb documents. On a separate set of 126,846 synthetic documents, it reports a 1.77% false negative rate. The first test asks how often fully human texts receive an incorrect label. The second asks how often fully generated texts are not classified as fully generated. The rates do not describe the same set of documents. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the developer counts"
+    },
+    {
+      "t": "p",
+      "x": "For its reported evaluation, Pangram counts a completely human-written text classified as anything other than 100% human as a false positive. It counts a completely generated document classified as anything other than 100% AI-generated as a false negative. Those are the developer's rules for these tables. Another study might use a document category or a different threshold, which would make the figures harder to compare directly. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why length and source material matter"
+    },
+    {
+      "t": "p",
+      "x": "The English FineWeb group consists of pre-2022 prose. Pangram reports 0.019% for texts of 50 to 249 words and 0.007% for texts of 500 to 999 words. Those are results for subsets, not promises about documents in a school, company or different language. The separate multilingual evaluation uses FineWeb2. An overall result can hide differences among languages or types of source material. A new project cannot assume the same error rates without checking its own inputs. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A low rate is not evidence of authorship"
+    },
+    {
+      "t": "p",
+      "x": "A false positive rate tells us how often known human-written examples were flagged in that test. It does not tell us what share of all flagged documents in a new setting were actually written one way or another. That would depend in part on the composition and real provenance of the new material. A person's drafts, sources and opportunity to explain are more relevant to an authorship review than the detector's classification alone. We did not independently test any texts with the detector. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The reported rates also use documents as their unit. A reviewer asking how often one sentence gets flagged is asking a different question. Known human texts and fully generated texts do not necessarily describe documents that combine both writing processes. The scoring definition should accompany the headline number. It can change the interpretation even if the detector itself remains the same. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The response schema separately lists document fractions and the model version. Those fields describe the result of an individual task. They are not the benchmark's frequencies across a test set and should not be displayed as though they were. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pangram 4.2 model card and evaluation tables",
+      "url": "https://www.pangram.com/research/model-card/pangram-4-2",
+      "publisher": "Pangram Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Text Detection API: completed response schema",
+      "url": "https://docs.pangram.com/api-reference/ai-detection",
+      "publisher": "Pangram Labs",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does Pangram count as a false positive?",
+      "a": "A fully human test text that the detector calls anything other than 100% human. [1]"
+    },
+    {
+      "q": "Does that give the chance a flagged text is a false alarm?",
+      "a": "No. It gives a rate in the test group, not the probability that any individual flag is wrong. [1]"
+    }
+  ]
+}

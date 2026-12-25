@@ -1,0 +1,103 @@
+{
+  "slug": "pangram-4-2-segmente-score-textvorverarbeitung",
+  "lang": "de",
+  "type": "news",
+  "title": "Pangram 4.2: Was Segmente und Dokumentwerte bedeuten",
+  "dek": "Pangram 4.2 schätzt KI-Beteiligung je Abschnitt und fasst Ergebnisse zusammen. Die Werte beschreiben Modellkategorien, keinen beobachteten Schreibprozess.",
+  "published": "2026-12-25T23:57:57+01:00",
+  "modified": "2026-12-25T23:57:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Pangram Labs",
+    "KI-Textdetektion",
+    "API"
+  ],
+  "key_takeaways": [
+    "Die Karte nennt drei Kategorien für nicht überlappende Textsegmente. [1]",
+    "Dokumentwerte verwenden laut Anbieter zeichenbezogene Anteile. [1]",
+    "Der Anbieter beschreibt Änderungen bei der Vorverarbeitung, nicht bei der Modellarchitektur. [1]"
+  ],
+  "hero": {
+    "alt": "Messschieber und Kartenstapel",
+    "caption": "Messschieber und Kartenstapel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Pangram 4.2 behandelt ein Dokument als Folge von Textabschnitten. Die Modellkarte nennt die Kategorien Human, AI-Assisted und AI-Generated. Auf Dokumentebene verarbeitet das System die Ausgaben nach festgelegten Regeln zu weiteren Angaben. Deshalb ist zu unterscheiden, ob ein Ergebnis ein einzelnes Segment, einen geschätzten Anteil am Dokument oder eine Sammelkategorie für das Dokument meint. Keine dieser Größen enthält eine Beobachtung des tatsächlichen Schreibvorgangs. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie aus Textteilen eine Dokumentkategorie wird"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt die als menschlich, KI-unterstützt oder KI-generiert eingeordneten Anteile auf Zeichenbasis. Für die Sammelkategorie nennt sie Human ab 90 Prozent menschlich eingeschätzten Zeichen, AI ab 80 Prozent KI-generiert eingeschätzten Zeichen und sonst Mixed. Darin steckt eine Regel über Modellzuordnungen. Der Wert misst nicht, wie viele Wörter ein Werkzeug im tatsächlichen Arbeitsverlauf produziert hat. Ein kurzer Abschnitt kann außerdem beim Gesamtlabel wenig Gewicht haben, obwohl er für eine konkrete Frage gerade wichtig ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Eingang sichtbar bleiben sollte"
+    },
+    {
+      "t": "p",
+      "x": "Pangram beschreibt 4.2 als erneutes Training mit unveränderter Architektur und nennt Verbesserungen bei der Verarbeitung seltener Unicode-Zeichen und anderer Formatvarianten. Die Karte warnt vor möglichen Artefakten beim Lesen von PDF-Dateien. Das verdeutlicht, dass Modellstand und Eingabetext getrennt geprüft werden sollten. Ein Leser sollte sehen können, ob tatsächlich der beabsichtigte Abschnitt ausgewertet wurde oder ob ein Umbruch, eine Fußnote oder ein Importprozess Teile des Textes anders angeordnet hat. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Prüfprotokoll festhalten kann"
+    },
+    {
+      "t": "p",
+      "x": "Für die spätere Einordnung sind der Ursprung der Datei, der beim Detektor angekommene Text und der Versionsstand des Dienstes wichtig. In der REST-Dokumentation steht der tatsächliche Stand im Antwortfeld version, nicht allein im Serienselektor. Die eigentliche Frage, ob jemand eine Regel eingehalten oder eine Passage selbst verfasst hat, bleibt davon getrennt. Dafür sind die Regeln des konkreten Vorgangs und nachvollziehbare Belege nötig. Wir haben keine Uploads, Zahlungen oder eigenen Detektortests vorgenommen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte unterscheidet einen kontinuierlichen Wert für geschätzte KI-Beteiligung von der Konfidenz für das angezeigte Segmentlabel. Ein Zahlenwert auf dieser Skala und ein Anteil am Dokument sind nicht austauschbar. Wer eine Oberfläche baut, sollte die Bezugsgröße anzeigen, statt jede Zahl als Prozent angeblich maschinell geschriebener Wörter zu beschriften. Ebenso ist eine farbliche Markierung keine neue Quelle über die Entstehung des Textes. Sie stellt die Modellzuordnung für einen Abschnitt dar und eignet sich nicht als eigenständiger Beleg. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pangram 4.2 model card and evaluation tables",
+      "url": "https://www.pangram.com/research/model-card/pangram-4-2",
+      "publisher": "Pangram Labs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Models API: selectors, entitlements and version field",
+      "url": "https://docs.pangram.com/api-reference/models",
+      "publisher": "Pangram Labs",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 80 Prozent ein gemessener Anteil maschinell geschriebener Wörter?",
+      "a": "Nein. Die Grenzen und Anteile werden aus den Modellzuordnungen und deren Bezugsgrößen berechnet. [1]"
+    },
+    {
+      "q": "Sind Rohtext und aus einem PDF ausgelesener Text dasselbe?",
+      "a": "Nicht zwangsläufig. Pangram weist auf mögliche PDF-Artefakte hin. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Pangram 4.2 schätzt KI-Beteiligung je Abschnitt und fasst Ergebnisse zusammen. Die Werte beschreiben Modellkategorien, keinen beobachteten Schreibprozess.",
+  "related": [
+    "pangram-4-2-textdetektor-neu-trainiert",
+    "pangram-4-2-api-pangram-4-selector-version",
+    "pangram-4-2-falsch-positive-falsch-negative-benchmark",
+    "pangram-4-2-detektorlabel-kein-autorschaftsbeweis"
+  ],
+  "short_answer": "Pangram 4.2 teilt einen Text in Abschnitte und schätzt, ob sie menschlich, KI-unterstützt oder KI-generiert sind. Dokumentwerte fassen diese Einschätzungen nach definierten Regeln zusammen. Sie sind keine gemessenen Anteile tatsächlich maschinell geschriebener Wörter. Textlänge und Vorverarbeitung beeinflussen, was der Detektor überhaupt beurteilt.",
+  "internal_link_proposals": [
+    "pangram-4-2-textdetektor-neu-trainiert",
+    "pangram-4-2-api-pangram-4-selector-version",
+    "pangram-4-2-falsch-positive-falsch-negative-benchmark",
+    "pangram-4-2-detektorlabel-kein-autorschaftsbeweis"
+  ],
+  "backlink_proposals": [
+    "pangram-4-2-textdetektor-neu-trainiert",
+    "pangram-4-2-api-pangram-4-selector-version"
+  ]
+}
