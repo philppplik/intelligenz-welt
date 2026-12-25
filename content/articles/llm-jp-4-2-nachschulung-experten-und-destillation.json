@@ -1,0 +1,151 @@
+{
+  "slug": "llm-jp-4-2-nachschulung-experten-und-destillation",
+  "lang": "de",
+  "type": "explainer",
+  "section": "praxis",
+  "rubric_id": 8,
+  "title": "Drei Experten, ein Modell: wie LLM-jp 4.2 trainiert wurde",
+  "dek": "Feintuning, Präferenzoptimierung, drei spezialisierte Experten, eine Zusammenführung und eine Destillation: die Nachschulung von LLM-jp 4.2 im Detail.",
+  "published": "2026-12-25T05:42:50+01:00",
+  "modified": "2026-12-25T05:42:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Post-Training",
+    "Verstärkungslernen",
+    "Destillation"
+  ],
+  "key_takeaways": [
+    "Das Feintuning nutzt rund 35 Milliarden Token, dreimal so viel wie bei 4.1, über drei Epochen sind es rund 107 Milliarden. [1]",
+    "Die Präferenzoptimierung verwendet 525.761 Paare, etwa 1,7-mal so viele wie beim Vorgänger. [1]",
+    "Drei Experten für Mathematik, Programmieren und Fehlerbehebung werden zusammengeführt und anschließend verdichtet. [1]",
+    "Auf SWE-bench Verified springt die Quote von 20,80 auf 36,60 Prozent, bei Terminal-Bench 2.1 bleibt sie im Rauschen. [1]"
+  ],
+  "hero": {
+    "alt": "Drei Messingzahnräder, die in ein größeres Getriebe greifen, vor moosgrünem Grund",
+    "caption": "Drei Spezialisten, ein Antrieb. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LLM-jp 4.2 ist kein neu vortrainiertes Modell. Das Projekt startet vom selben Basischeckpoint wie 4.1 und baut die Nachschulung in drei Stufen aus: überwachtes Feintuning, Präferenzoptimierung und Verstärkungslernen. Neu ist eine vierte Stufe, in der drei fachspezifische Modelle zu einem zusammengeführt und verdichtet werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Feintuning und Präferenzen"
+    },
+    {
+      "t": "p",
+      "x": "Für das Feintuning nennt der Blogbeitrag rund 35 Milliarden Token, etwa dreimal so viel wie bei 4.1. Gepackt in Sequenzen von 65.536 Token sind das 544.285 Pakete je Epoche, über drei Epochen rund 107 Milliarden Token. Neu sind Daten zu Terminalbedienung und Fehlerbehebung sowie Aufgaben aus Mathematik und Programmierung, die mit einem offenen Modell erzeugt wurden. Die Präferenzoptimierung folgt mit 525.761 Paaren aus 189 Teildatensätzen, rund 1,7-mal so vielen wie beim Vorgänger. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Experten"
+    },
+    {
+      "t": "p",
+      "x": "Aus dem Stand nach der Präferenzoptimierung entstehen drei Modelle durch Verstärkungslernen mit prüfbaren Belohnungen. Der Mathematik-Experte übt an 22.640 Aufgaben und hebt die Trefferquote auf AIME 2024 bis 2026 von 63,09 auf 75,07 Prozent. Der Programmier-Experte übt an 802 Aufgabenstellungen und steigert LiveCodeBench v6 von rund 43 auf rund 54 Prozent. Der Experte für Fehlerbehebung hebt SWE-bench Verified von 17,2 auf 34,4 Prozent. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "AIME 2024 bis 2026",
+        "LiveCodeBench v6",
+        "SWE-bench Verified"
+      ],
+      "rows": [
+        [
+          "nach Präferenzoptimierung",
+          "68,26",
+          "43,03",
+          "20,80"
+        ],
+        [
+          "nach Zusammenführung",
+          "70,21",
+          "56,34",
+          "36,35"
+        ],
+        [
+          "bester Experte je Feld",
+          "74,93",
+          "59,94",
+          "36,35"
+        ],
+        [
+          "nach Destillation",
+          "76,46",
+          "57,49",
+          "36,60"
+        ]
+      ],
+      "caption": "Trefferquoten in Prozent, alle bei hohem Rechenaufwand gemessen. Werte vom Projekt selbst. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zusammenführen und verdichten"
+    },
+    {
+      "t": "p",
+      "x": "Die drei Experten werden über Task Arithmetic zusammengeführt, ein Verfahren, das die Unterschiede zum Ausgangsmodell gewichtet addiert, ohne weiter zu trainieren. Das Ergebnis liegt bei Mathematik und Programmieren unter den besten Experten, bei der Fehlerbehebung darüber. Anschließend verdichtet eine Destillation mit mehreren Lehrern das Wissen der drei Modelle in einen Schüler zurück. Das Endergebnis übertrifft in Mathematik beide Vorstufen und hält bei der Fehlerbehebung das Niveau der Zusammenführung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Rechnung nicht aufging"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detail ist lehrreich: Der Experte für Fehlerbehebung wurde mit mittlerem Rechenaufwand trainiert. Wird bei der Auswertung hoher Aufwand verlangt, fällt seine Quote von 34,00 auf 17,45 Prozent, weil er dann länger schreibt und das Kontextfenster erreicht. Das zusammengeführte Modell verliert diese Schwäche und liegt bei hohem Aufwand bei 36,35 Prozent. Die Destillation überträgt damit auch die Arbeitsweise des Lehrers auf den Schüler. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Terminal-Bench 2.1 brachte die ganze Kette nichts: 12,8 Prozent vor dem Verstärkungslernen, 15,0 Prozent danach, was das Projekt selbst als Rauschen einordnet. Eine dritte Trainingsphase nur mit Terminalaufgaben wurde getestet und nicht übernommen. Ein Zugewinn zeigte sich allein bei der Fehlerbehebung in echten Repositories. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: LLM-jp-4.2 モデルの公開 (Veröffentlichung der LLM-jp-4.2-Modelle)",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellkarte llm-jp/llm-jp-4.2-8b-thinking",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "LLM-jp, über Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist LLM-jp 4.2 neu vortrainiert?",
+      "a": "Nein. 4.1 und 4.2 teilen denselben Basischeckpoint. Der Unterschied entsteht vollständig in der Nachschulung. [1][2]"
+    },
+    {
+      "q": "Was macht die Destillation?",
+      "a": "Sie verdichtet drei fachspezifische Modelle in ein Modell zurück. Mathematik gewinnt dabei, die Fehlerbehebung bleibt auf dem Niveau der Zusammenführung. [1]"
+    },
+    {
+      "q": "Warum bringt das Training bei Terminal-Bench nichts?",
+      "a": "Nach Angaben des Projekts blieb der Wert mit 12,8 auf 15,0 Prozent im Bereich der Schwankung. Eine eigene Trainingsphase dafür wurde verworfen. [1]"
+    }
+  ],
+  "related": [
+    "llm-jp-4-2-8b-thinking-offenes-modell-aus-japan",
+    "llm-jp-4-2-8b-thinking-benchmarks-einordnung"
+  ],
+  "meta": "Feintuning, Präferenzoptimierung, drei spezialisierte Experten, eine Zusammenführung und eine Destillation: die Nachschulung von LLM-jp 4.2 im Detail.",
+  "short_answer": "LLM-jp 4.2 baut auf dem Basischeckpoint von 4.1 auf und erweitert die Nachschulung um drei Experten für Mathematik, Programmieren und Fehlerbehebung, die zusammengeführt und verdichtet werden. Auf SWE-bench Verified steigt die Quote von 20,80 auf 36,60 Prozent, bei Terminal-Bench 2.1 bleibt sie im Rauschen. [1]",
+  "internal_link_proposals": [
+    "llm-jp-4-2-8b-thinking-offenes-modell-aus-japan",
+    "llm-jp-4-2-agentendaten-und-chat-vorlage",
+    "llm-jp-4-2-identitaet-datenhygiene-und-grenzen"
+  ],
+  "backlink_proposals": [
+    "llm-jp-4-2-8b-thinking-benchmarks-einordnung",
+    "llm-jp-4-2-8b-thinking-offenes-modell-aus-japan"
+  ]
+}

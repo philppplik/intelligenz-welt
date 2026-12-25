@@ -1,0 +1,137 @@
+{
+  "slug": "llm-jp-4-2-agentendaten-und-chat-vorlage",
+  "lang": "de",
+  "type": "explainer",
+  "section": "praxis",
+  "rubric_id": 9,
+  "title": "LLM-jp 4.2: wie Agentendaten und Chat-Vorlage wirken",
+  "dek": "Für Agentenaufgaben sammelte LLM-jp fast 48.000 geprüfte Aufgaben und änderte die Chat-Vorlage. Nach dem Training arbeitet das Modell anders.",
+  "published": "2026-12-25T05:42:50+01:00",
+  "modified": "2026-12-25T05:42:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Agenten",
+    "Chat-Vorlage",
+    "Trainingsdaten"
+  ],
+  "key_takeaways": [
+    "Aus 319.945 gesammelten Aufgaben blieben nach Filterung und Prüfung 47.794 übrig. [1]",
+    "Die Chat-Vorlage behält Gedanken zwischen Werkzeugaufrufen innerhalb eines Auftrags, nicht darüber hinaus. [1]",
+    "Nach dem Training reicht das Modell in 82 statt 66 Prozent der Fälle einen Patch ein, die mittlere Patchgröße sinkt von 55 auf 18 Zeilen. [1]",
+    "Das Draft-Modell für schnelleres Dekodieren stammt unverändert aus der 4.1-Reihe. [1]"
+  ],
+  "hero": {
+    "alt": "Eine geöffnete Werkzeugrolle aus Leder mit vielen feinen Instrumenten, vor altrosafarbenem Grund",
+    "caption": "Werkzeug für viele kleine Schritte. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Modell, das Software reparieren soll, braucht eine Umgebung, in der es Befehle ausführen und Ergebnisse sehen kann. LLM-jp hat dafür aus acht Datenquellen Aufgaben zusammengetragen und auf 319.945 Stück beziffert. Nach Auswahl, Entdopplung und Prüfung blieben 47.794 übrig, rund 80 Prozent davon für das Feintuning, der Rest für das Verstärkungslernen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was geprüft wurde"
+    },
+    {
+      "t": "p",
+      "x": "Jede Aufgabe muss zwei Bedingungen erfüllen: im Ausgangszustand durchfallen und mit der Musterlösung bestehen. Wo keine Musterlösung vorlag, genügte der Nachweis, dass die Prüfung im Ausgangszustand scheitert. Für zwei Quellen wurden die Aufgaben mit einem offenen Modell neu erzeugt, unter anderem für jene Sammlung, in der Fehler künstlich in echte Projekte eingebaut werden. Deren Zielmenge wuchs von 133 auf 593 Projekte, beschränkt auf permissive Lizenzen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die geänderte Chat-Vorlage"
+    },
+    {
+      "t": "p",
+      "x": "In der Vorgängerversion verschwanden die Gedanken des Modells aus dem Verlauf, sobald ein Befehl ausgeführt wurde. In der neuen Fassung bleiben sie innerhalb eines Auftrags stehen, sodass das Modell eine Vermutung mit dem Ergebnis abgleichen kann. Sobald der nächste Auftrag beginnt, werden die Gedanken des abgeschlossenen Auftrags entfernt. Diese Einstellung ist jetzt die Voreinstellung. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Fassung",
+        "Umgang mit Gedanken"
+      ],
+      "rows": [
+        [
+          "2.0, LLM-jp 4.1",
+          "alles entfernen"
+        ],
+        [
+          "2.1",
+          "wählbar, Voreinstellung entfernen"
+        ],
+        [
+          "2.1.1, LLM-jp 4.2",
+          "innerhalb eines Auftrags behalten"
+        ]
+      ],
+      "caption": "Fassungen der Chat-Vorlage nach Angaben des Projekts. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung von Terminal- und Repository-Aufgaben läuft ein einheitlicher Ablauf auf einer eigenen Umgebung: Das Modell bekommt eine Aufgabe, führt einen Befehl aus, sieht das Ergebnis und entscheidet den nächsten Schritt, bis die Prüfung besteht oder das Kontextfenster von 65.536 Token erreicht ist. Jede Aufgabe wird mit vier Zufallsstartwerten wiederholt, Fehler zählen als Fehlschlag. Diese Einheitlichkeit macht die Werte untereinander vergleichbar, sie sagt aber nichts über andere Umgebungen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich im Verhalten änderte"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt hat 100 zufällig gewählte Aufgaben aus SWE-bench Verified vor und nach dem Verstärkungslernen verglichen. Nachher reicht das Modell in 82 statt 66 Prozent der Fälle einen Patch ein, der Anteil der Lesebefehle steigt von 46 auf 71 Prozent, und die mittlere Patchgröße sinkt von 55 auf 18 Zeilen. Das Modell liest also mehr und ändert weniger. Belohnt wurde nur das Bestehen der Tests, nicht dieses Verhalten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Draft-Modell"
+    },
+    {
+      "t": "p",
+      "x": "Für schnelleres Dekodieren liegt ein Draft-Modell bereit. Es ist unverändert aus der 4.1-Reihe übernommen, mit denselben Gewichten, weil der Verlust bei der Trefferquote unter zwei Prozent lag. Der gemessene Gewinn liegt bei 1,57- bis 1,87-fach bei einem gleichzeitigen Aufruf, gegenüber 1,66- bis 1,95-fach bei 4.1. Für den Betrieb heißt das: Wer das Draft-Modell schon hat, braucht kein neues. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: LLM-jp-4.2 モデルの公開 (Veröffentlichung der LLM-jp-4.2-Modelle)",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellkarte llm-jp/llm-jp-4.2-8b-thinking",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "LLM-jp, über Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum behält das Modell seine Gedanken?",
+      "a": "Damit es bei mehreren Werkzeugaufrufen eine Vermutung mit dem Ergebnis abgleichen kann. Nach dem Ende eines Auftrags werden sie entfernt. [1]"
+    },
+    {
+      "q": "Wie viele Aufgaben wurden wirklich verwendet?",
+      "a": "47.794 von 319.945 gesammelten. Rund 80 Prozent davon gingen ins Feintuning, der Rest ins Verstärkungslernen. [1]"
+    },
+    {
+      "q": "Braucht man ein neues Draft-Modell?",
+      "a": "Nein. Das Draft-Modell der 4.1-Reihe wird unverändert weiterverwendet, der Verlust liegt unter zwei Prozent. [1]"
+    }
+  ],
+  "related": [
+    "llm-jp-4-2-nachschulung-experten-und-destillation",
+    "llm-jp-4-2-8b-thinking-offenes-modell-aus-japan"
+  ],
+  "meta": "Für Agentenaufgaben sammelte LLM-jp fast 48.000 geprüfte Aufgaben und änderte die Chat-Vorlage. Nach dem Training arbeitet das Modell anders.",
+  "short_answer": "LLM-jp hat für Agentenaufgaben 319.945 Aufgaben gesammelt und 47.794 davon geprüft verwendet. Die Chat-Vorlage behält Gedanken zwischen Werkzeugaufrufen innerhalb eines Auftrags. Nach dem Training reicht das Modell häufiger einen Patch ein und liest mehr Code, bevor es ändert. [1]",
+  "internal_link_proposals": [
+    "llm-jp-4-2-nachschulung-experten-und-destillation",
+    "llm-jp-4-2-identitaet-datenhygiene-und-grenzen",
+    "gvs5h-selbst-orchestrierung-qwen-livecodebench"
+  ],
+  "backlink_proposals": [
+    "llm-jp-4-2-8b-thinking-benchmarks-einordnung",
+    "llm-jp-4-2-nachschulung-experten-und-destillation"
+  ]
+}

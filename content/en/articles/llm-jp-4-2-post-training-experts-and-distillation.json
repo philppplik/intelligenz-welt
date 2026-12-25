@@ -1,0 +1,108 @@
+{
+  "slug": "llm-jp-4-2-post-training-experts-and-distillation",
+  "lang": "en",
+  "type": "explainer",
+  "section": "praxis",
+  "title": "Three Experts, One Model: How LLM-jp 4.2 Was Trained",
+  "dek": "Fine-tuning, preference optimisation, three specialised experts, a merge and a distillation: the post-training recipe behind LLM-jp 4.2.",
+  "published": "2026-12-25T05:42:50+01:00",
+  "modified": "2026-12-25T05:42:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Post-Training",
+    "Reinforcement Learning",
+    "Distillation"
+  ],
+  "key_takeaways": [
+    "Fine-tuning uses about 35 billion tokens, three times the 4.1 volume, or roughly 107 billion over three epochs. [1]",
+    "Preference optimisation draws on 525,761 pairs, about 1.7 times the predecessor. [1]",
+    "Three experts for maths, coding and bug fixing are merged and then distilled back into one model. [1]",
+    "SWE-bench Verified jumps from 20.80 to 36.60 percent, while Terminal-Bench 2.1 stays inside the noise. [1]"
+  ],
+  "hero": {
+    "alt": "Three brass gears meshing into a larger gearbox on a moss green ground",
+    "caption": "Three specialists, one drive.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "LLM-jp 4.2 is not a newly pre-trained model. The project starts from the same base checkpoint as 4.1 and extends post-training in three stages: supervised fine-tuning, preference optimisation and reinforcement learning. A fourth stage is new, merging three domain-specific models into one and distilling the result. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Fine-tuning and preferences"
+    },
+    {
+      "t": "p",
+      "x": "The blog puts fine-tuning at about 35 billion tokens, roughly three times the 4.1 volume. Packed into 65,536-token sequences that is 544,285 packs per epoch, about 107 billion tokens across three epochs. New material covers terminal work and bug fixing, plus maths and programming tasks generated with an open model. Preference optimisation follows with 525,761 pairs from 189 subsets, about 1.7 times the predecessor. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Three experts"
+    },
+    {
+      "t": "p",
+      "x": "From the post-preference model, reinforcement learning with verifiable rewards produces three specialists. The maths expert trains on 22,640 problems and lifts AIME 2024 to 2026 from 63.09 to 75.07 percent. The coding expert trains on 802 problem statements and raises LiveCodeBench v6 from about 43 to about 54 percent. The bug-fixing expert lifts SWE-bench Verified from 17.2 to 34.4 percent. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "After preference optimisation: 68.26 AIME, 43.03 LiveCodeBench, 20.80 SWE-bench. [1]",
+        "After the merge: 70.21, 56.34 and 36.35. [1]",
+        "Best single expert: 74.93, 59.94 and 36.35. [1]",
+        "After distillation: 76.46, 57.49 and 36.60, all at high reasoning effort. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Merging and distilling"
+    },
+    {
+      "t": "p",
+      "x": "Task arithmetic merges the three experts by adding their weighted differences from the starting model, without further training. The merged model lands below the best expert on maths and coding and above it on bug fixing. A multi-teacher distillation then folds the three back into one student, which ends up above both earlier stages on maths and holds the merged level on bug fixing. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the recipe stumbled"
+    },
+    {
+      "t": "p",
+      "x": "One detail is instructive. The bug-fixing expert trained at medium reasoning effort. Evaluated at high effort its score falls from 34.00 to 17.45 percent, because it writes longer and hits the context limit. The merged model loses that weakness and reaches 36.35 percent at high effort. Distillation carries the teacher's working style into the student, not just its scores. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Terminal-Bench 2.1 gained nothing from the whole chain: 12.8 percent before reinforcement learning and 15.0 after, which the project itself calls noise. A third training phase built only on terminal tasks was tested and dropped. The gain showed up in real repository bug fixing alone. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: LLM-jp-4.2 モデルの公開 (Veröffentlichung der LLM-jp-4.2-Modelle)",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellkarte llm-jp/llm-jp-4.2-8b-thinking",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "LLM-jp, über Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was LLM-jp 4.2 pre-trained from scratch?",
+      "a": "No. 4.1 and 4.2 share the same base checkpoint, and the whole difference comes from post-training. [1][2]"
+    },
+    {
+      "q": "What does the distillation add?",
+      "a": "It folds three specialised models back into one. Maths improves, bug fixing holds the merged level. [1]"
+    },
+    {
+      "q": "Why did terminal tasks not improve?",
+      "a": "The project reports 12.8 to 15.0 percent, inside the run-to-run spread, and dropped a dedicated terminal phase. [1]"
+    }
+  ]
+}

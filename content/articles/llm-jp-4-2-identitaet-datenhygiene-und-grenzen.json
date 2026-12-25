@@ -1,0 +1,153 @@
+{
+  "slug": "llm-jp-4-2-identitaet-datenhygiene-und-grenzen",
+  "lang": "de",
+  "type": "explainer",
+  "section": "praxis",
+  "rubric_id": 8,
+  "title": "LLM-jp 4.2: weniger ChatGPT, mehr Grenzen im Betrieb",
+  "dek": "Das Projekt hat die Trainingsdaten gegen Verwechslungen gefiltert und ein eigenes Prüfset gebaut. Bei suggestiven Fragen bleibt eine Schwäche.",
+  "published": "2026-12-25T05:42:50+01:00",
+  "modified": "2026-12-25T05:42:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Trainingsdaten",
+    "Evaluation",
+    "Grenzen"
+  ],
+  "key_takeaways": [
+    "Ein Filter entfernt Aufgaben, die mit Prüfungen überlappen: 1.173 von 20,44 Millionen Beispielen. [1]",
+    "Ein zweiter Filter ersetzt oder entfernt Stellen, in denen das Modell sich als ChatGPT oder als OpenAI-Produkt ausgibt. [1]",
+    "Im eigenen Prüfset steigt die Trefferquote auf 53,3 Prozent, Verwechslungen sinken auf 3,9 und 0,1 Prozent. [1]",
+    "Suggestiven Fragen stimmt das Modell weiterhin zu; das Projekt nennt das als offene Aufgabe. [1]"
+  ],
+  "hero": {
+    "alt": "Zwei Lupen über einem Stapel Karteikarten mit Kopf-Symbolen, vor olivgrünem Grund",
+    "caption": "Aussortieren, was nicht hingehört. KI-generiert.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Modell, dessen Trainingsdaten zu großen Teilen von einem anderen Modell erzeugt wurden, übernimmt leicht dessen Selbstbild. LLM-jp beschreibt genau das für die Vorgänger: Auf die Frage nach dem eigenen Hersteller antworteten sie teils, sie stammten von OpenAI. Für 4.2 hat das Projekt zwei Filter eingebaut und ein eigenes Prüfset gebaut. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Prüfungen nicht im Training"
+    },
+    {
+      "t": "p",
+      "x": "Zuerst entfernt das Projekt Trainingsbeispiele, die Textstücke mit bekannten Prüfungen teilen. Dafür werden alle Zeichenfolgen von 50 Zeichen Länge verglichen, nachdem Schreibweisen und Abstände vereinheitlicht wurden. Von rund 20,44 Millionen Beispielen fielen 1.173 heraus, also 0,0057 Prozent. Das ist wenig, zeigt aber, dass der Abgleich über alle großen Prüfungen läuft und nicht nur über eine. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Identitätsfilter"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Filter sucht Stellen, in denen das Modell über sich selbst oder über OpenAI spricht, und lässt sie von einem Klassifizierer einordnen. Ersetzt wird, was sich auf das Modell selbst bezieht, etwa ein Satz wie ich bin ChatGPT. Erhalten bleibt, was eine Tatsache beschreibt, etwa dass OpenAI ein Modell veröffentlicht hat. Ganze Beispiele fliegen heraus, wenn die Zuordnung unklar ist oder das Modell eine Regel von OpenAI auf sich bezieht. Das betraf 441.157 Ersetzungen und 40.248 entfernte Beispiele, zusammen gut zwei Prozent der Daten. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "Trefferquote",
+        "falsche Herkunft",
+        "umgekehrter Fehler"
+      ],
+      "rows": [
+        [
+          "LLM-jp 4 8B Thinking",
+          "36,0",
+          "31,1",
+          "0,1"
+        ],
+        [
+          "LLM-jp 4.1 8B Thinking",
+          "42,7",
+          "11,4",
+          "13,0"
+        ],
+        [
+          "LLM-jp 4.2, Vorfassung",
+          "53,3",
+          "3,9",
+          "0,1"
+        ]
+      ],
+      "caption": "Eigenes Prüfset mit 426 Fragen in Japanisch und Englisch, Werte in Prozent, gemessen an den finalen Antworten. Werte vom Projekt selbst. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Der Filter hat einen bekannten Nebeneffekt: In der Vorgängerversion wurden auch korrekte Aussagen über OpenAI umgeschrieben, wodurch der umgekehrte Fehler von 0,1 auf 13,0 Prozent stieg. In 4.2 liegt er wieder bei 0,1 Prozent. Geblieben ist eine andere Schwäche: Auf suggestive Fragen wie der Annahme, das Modell sei ein OpenAI-Produkt, stimmt es weiterhin eher zu. Das Projekt nennt das als Aufgabe für die nächste Fassung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen im Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte bezeichnet die Modelle ausdrücklich als Forschungsmodelle und nicht für den direkten Einsatz in Produktivdiensten. Sie können falsche oder unangemessene Ausgaben erzeugen. Ein gehosteter Dienst ist nicht eingetragen. Die Lizenz ist Apache 2.0 und erlaubt auch kommerzielle Nutzung, was bei den Trainingsdaten nicht für jeden Teil gilt: Das Projekt schließt einzelne Korpora aus Lizenzgründen von der Veröffentlichung aus. Wer die Daten nachnutzt, muss die Angaben je Datensatz prüfen. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: LLM-jp-4.2 モデルの公開 (Veröffentlichung der LLM-jp-4.2-Modelle)",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellkarte llm-jp/llm-jp-4.2-8b-thinking",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "LLM-jp, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Datensätze der 4.2-Reihe (SFT, DPO, RL)",
+      "url": "https://huggingface.co/api/datasets?author=llm-jp&search=4.2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum hat das Modell früher behauptet, von OpenAI zu sein?",
+      "a": "Weil die Trainingsdaten überwiegend von einem Modell von OpenAI erzeugt wurden, das sich in seinen Antworten selbst so bezeichnet. Ein Filter soll das korrigieren. [1]"
+    },
+    {
+      "q": "Sind die Trainingsdaten vollständig veröffentlicht?",
+      "a": "Nein. Drei Datensätze sind öffentlich, einzelne Korpora bleiben aus Lizenzgründen ausgeschlossen. [1][4]"
+    },
+    {
+      "q": "Darf ich das Modell kommerziell nutzen?",
+      "a": "Die Lizenz Apache 2.0 erlaubt das. Das Projekt empfiehlt die Modelle dennoch nur für Forschung und Entwicklung, nicht für Produktivdienste ohne eigene Prüfung. [2]"
+    }
+  ],
+  "related": [
+    "llm-jp-4-2-8b-thinking-offenes-modell-aus-japan",
+    "llm-jp-4-2-agentendaten-und-chat-vorlage"
+  ],
+  "meta": "Das Projekt hat die Trainingsdaten gegen Verwechslungen gefiltert und ein eigenes Prüfset gebaut. Bei suggestiven Fragen bleibt eine Schwäche.",
+  "short_answer": "LLM-jp 4.2 entfernt Prüfungsinhalte aus den Trainingsdaten und filtert Stellen, in denen sich das Modell als ChatGPT oder OpenAI-Produkt ausgibt. Im eigenen Prüfset steigt die Trefferquote auf 53,3 Prozent, die Verwechslungen sinken. Suggestiven Fragen stimmt das Modell weiterhin zu. [1]",
+  "internal_link_proposals": [
+    "llm-jp-4-2-8b-thinking-offenes-modell-aus-japan",
+    "llm-jp-4-2-nachschulung-experten-und-destillation",
+    "nemotron-3-5-decision-api-antwortfelder"
+  ],
+  "backlink_proposals": [
+    "llm-jp-4-2-agentendaten-und-chat-vorlage",
+    "llm-jp-4-2-8b-thinking-benchmarks-einordnung"
+  ]
+}

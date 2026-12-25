@@ -1,0 +1,111 @@
+{
+  "slug": "llm-jp-4-2-agent-data-and-chat-template",
+  "lang": "en",
+  "type": "explainer",
+  "section": "praxis",
+  "title": "LLM-jp 4.2: Agent Data and a Changed Chat Template",
+  "dek": "The project gathered nearly 48,000 verified agent tasks and now keeps the model's reasoning between tool calls. The behaviour changed measurably.",
+  "published": "2026-12-25T05:42:50+01:00",
+  "modified": "2026-12-25T05:42:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Agents",
+    "Chat Template",
+    "Training Data"
+  ],
+  "key_takeaways": [
+    "Of 319,945 collected tasks, 47,794 survived filtering and verification. [1]",
+    "The chat template keeps reasoning between tool calls inside one turn, and drops it afterwards. [1]",
+    "After training the model submits a patch in 82 instead of 66 percent of runs, with the median patch falling from 55 to 18 lines. [1]",
+    "The draft model for faster decoding is carried over unchanged from the 4.1 series. [1]"
+  ],
+  "hero": {
+    "alt": "An opened leather tool roll with many fine instruments, on a dusty rose ground",
+    "caption": "Tools for many small steps.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A model that repairs software needs an environment where it can run commands and see what happens. LLM-jp assembled such tasks from eight sources and counts 319,945 of them. After selection, de-duplication and verification, 47,794 remained, about 80 percent for fine-tuning and the rest for reinforcement learning. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What verification means here"
+    },
+    {
+      "t": "p",
+      "x": "Every task has to fail in its initial state and pass once a reference solution is applied. Where no reference solution existed, showing that the test fails initially was enough. Two sources were regenerated with an open model, among them the collection that injects bugs into real repositories. Its target set grew from 133 to 593 projects, limited to permissive licences. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The changed chat template"
+    },
+    {
+      "t": "p",
+      "x": "In the previous version the model's reasoning vanished from the history once a command ran. The new version keeps it inside a single turn, so the model can check a hypothesis against a result. When the next instruction arrives, the finished turn's reasoning is dropped. That setting is now the default. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Version 2.0, LLM-jp 4.1: drop all past reasoning. [1]",
+        "Version 2.1: selectable, with dropping as the default. [1]",
+        "Version 2.1.1, LLM-jp 4.2: keep reasoning within a turn. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "How the evaluation runs"
+    },
+    {
+      "t": "p",
+      "x": "Terminal and repository tasks run through one harness on a fixed environment: the model receives a task, runs a command, reads the result and picks the next step until the test passes or the 65,536-token context runs out. Each task runs four times with different seeds, and errors count as failures. That uniformity makes the numbers comparable to each other and says nothing about other environments. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What changed in behaviour"
+    },
+    {
+      "t": "p",
+      "x": "The project compared 100 randomly chosen SWE-bench Verified tasks before and after reinforcement learning. Afterwards the model submits a patch in 82 instead of 66 percent of runs, the share of read commands rises from 46 to 71 percent, and the median patch shrinks from 55 to 18 lines. The model reads more and changes less. Only passing tests were rewarded, not that behaviour. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The draft model"
+    },
+    {
+      "t": "p",
+      "x": "A draft model is published for faster decoding. It is taken unchanged from the 4.1 series, with identical weights, because the loss in accepted length stayed under two percent. Measured speedup is 1.57 to 1.87 times at concurrency one, against 1.66 to 1.95 times for 4.1. Anyone already running the draft model needs no new one. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: LLM-jp-4.2 モデルの公開 (Veröffentlichung der LLM-jp-4.2-Modelle)",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellkarte llm-jp/llm-jp-4.2-8b-thinking",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "LLM-jp, über Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why keep the model's reasoning at all?",
+      "a": "So it can compare a hypothesis with a tool result across several calls. The reasoning is dropped once the turn ends. [1]"
+    },
+    {
+      "q": "How many tasks were actually used?",
+      "a": "47,794 of 319,945 collected. About 80 percent went into fine-tuning and the rest into reinforcement learning. [1]"
+    },
+    {
+      "q": "Do I need a new draft model?",
+      "a": "No. The 4.1 draft model is reused unchanged, with a loss under two percent. [1]"
+    }
+  ]
+}

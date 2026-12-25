@@ -1,0 +1,115 @@
+{
+  "slug": "llm-jp-4-2-identity-filters-and-limits",
+  "lang": "en",
+  "type": "explainer",
+  "section": "praxis",
+  "title": "LLM-jp 4.2: Fewer ChatGPT Claims, More Limits",
+  "dek": "The project filtered its training data against mistaken identity and built its own test set. Leading questions still get agreement.",
+  "published": "2026-12-25T05:42:50+01:00",
+  "modified": "2026-12-25T05:42:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLM-jp",
+    "Training Data",
+    "Evaluation",
+    "Limits"
+  ],
+  "key_takeaways": [
+    "One filter removes training examples that overlap with benchmarks: 1,173 of 20.44 million. [1]",
+    "A second filter rewrites or drops passages where the model calls itself ChatGPT or an OpenAI product. [1]",
+    "On the project's own test set accuracy reaches 53.3 percent, with wrong-identity answers at 3.9 and 0.1 percent. [1]",
+    "Leading questions still draw agreement, which the project names as open work. [1]"
+  ],
+  "hero": {
+    "alt": "Two magnifying glasses over a stack of index cards with head symbols, on an olive green ground",
+    "caption": "Sorting out what does not belong.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A model whose training data was largely written by another model tends to inherit that model's self-image. LLM-jp describes exactly that for its predecessors: asked who made them, they sometimes answered OpenAI. For 4.2 the project added two filters and built a test set of its own. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks out of the training data"
+    },
+    {
+      "t": "p",
+      "x": "The first filter drops training examples that share text with known benchmarks. It compares every 50-character sequence after normalising case, width and spacing. Of about 20.44 million examples, 1,173 were removed, or 0.0057 percent. That is a small number, but it shows the comparison runs against the major benchmarks rather than one. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The identity filter"
+    },
+    {
+      "t": "p",
+      "x": "The second filter finds passages where the model talks about itself or about OpenAI and has a classifier sort them. References to the model itself are rewritten, such as a sentence saying I am ChatGPT. Statements of fact are kept, such as OpenAI having released a model. Whole examples are dropped when the classification is unclear or when the model ties an OpenAI policy to itself. That covered 441,157 rewrites and 40,248 dropped examples, together just over two percent of the data. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "LLM-jp 4 8B Thinking: 36.0 percent accuracy, 31.1 wrong identity, 0.1 reverse error. [1]",
+        "LLM-jp 4.1 8B Thinking: 42.7, 11.4 and 13.0. [1]",
+        "LLM-jp 4.2 preview: 53.3, 3.9 and 0.1. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What stays open"
+    },
+    {
+      "t": "p",
+      "x": "The filter has a known side effect. In the previous generation it also rewrote correct statements about OpenAI, which pushed the reverse error from 0.1 to 13.0 percent. In 4.2 it sits at 0.1 percent again. Another weakness remains: leading questions, such as the suggestion that the model is an OpenAI product, still draw agreement. The project names that as work for the next version. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Limits in use"
+    },
+    {
+      "t": "p",
+      "x": "The model card calls these research and development models, not intended for direct use in production services, and warns they can produce inaccurate or inappropriate output. No hosted endpoint is listed. The licence is Apache 2.0 and permits commercial use, which does not hold for every part of the training data: the project withholds some corpora for licensing reasons. Anyone reusing the data has to check the terms per dataset. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLM-jp: LLM-jp-4.2 モデルの公開 (Veröffentlichung der LLM-jp-4.2-Modelle)",
+      "url": "https://llmc.nii.ac.jp/llm-jp/blog/llm-jp-4-2-8b/",
+      "publisher": "国立情報学研究所 大規模言語モデル研究開発センター",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellkarte llm-jp/llm-jp-4.2-8b-thinking",
+      "url": "https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "LLM-jp, über Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Datensätze der 4.2-Reihe (SFT, DPO, RL)",
+      "url": "https://huggingface.co/api/datasets?author=llm-jp&search=4.2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Hugging Face: Modellmetadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/llm-jp/llm-jp-4.2-8b-thinking",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why did the model claim to be from OpenAI?",
+      "a": "Because much of its training data came from an OpenAI model that describes itself that way. A filter is meant to correct it. [1]"
+    },
+    {
+      "q": "Is all the training data public?",
+      "a": "No. Three datasets are public, while some corpora stay out for licensing reasons. [1][4]"
+    },
+    {
+      "q": "Can the model be used commercially?",
+      "a": "The Apache 2.0 licence allows it. The project still recommends the models for research and development rather than production without your own testing. [2]"
+    }
+  ]
+}
