@@ -1,0 +1,98 @@
+{
+  "slug": "sage-ncp-preview-9b-instruct-merge-and-benchmarks",
+  "title": "Sage-NCP Instruct merges four training runs",
+  "dek": "InternLM built Sage-NCP Instruct by merging four fine-tuned checkpoints. Its scores with thinking enabled do not describe the default direct-answer mode.",
+  "lang": "en",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Mechanical typebars converge inside a housing",
+    "caption": "Mechanical typebars converge inside a housing.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Sage-NCP-Preview-9B-Instruct is the general-purpose chat checkpoint in the InternLM collection. InternLM put four supervised fine-tunes into one model by merging weights. That differs from deploying four models behind a router: inference uses a single set of merged weights. All four training runs started from Base-Agentic, an intermediate checkpoint that carries over long-context training and further training on data that includes agent trajectories. InternLM lists it separately from the finished chat model. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What was merged"
+    },
+    {
+      "t": "p",
+      "x": "The four runs did not start with four different architectures. Two specialized in math and following instructions, and the other two covered general tasks. InternLM says it applied a weighted merge in FP32, then saved the outcome in BF16. The model card does not disclose the weights used for individual runs. It says the Instruct checkpoint was built without reinforcement learning; that statement applies to this checkpoint, not to other models outside the collection. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks used a different mode from default chat"
+    },
+    {
+      "t": "p",
+      "x": "The template begins in direct-answer mode unless changed. InternLM recommends enabling thinking for tasks such as math, coding and complex reasoning, and kept it on for the published Instruct benchmark results. Those numbers cannot tell a reader how well the default mode performs. The evaluation also gives answers room to run long: the card lists up to 81,920 output tokens for many tasks and 32,768 for code. A shorter serving budget changes the conditions of the test. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "IFEval strict accuracy: 81.15, 91.50.",
+        "IFBench loose accuracy: 65.33, 64.50.",
+        "GSM8K flexible exact match: 95.30, 91.74.",
+        "AIME 2026 avg@32: 76.88, 86.98."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "InternLM's published values. Rows use different metrics or scoring criteria. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The comparison against Qwen3.5-9B shows why that setup matters. Sage leads narrowly on IFBench in the published table but trails on IFEval, where the scoring rule is strict rather than loose. The two are different benchmark suites, not stricter and looser views of the same answers. The ordering switches in math as well: Sage comes out ahead on GSM8K and behind on AIME 2026. The latter is an average over 32 samples per problem for Sage. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The card's summary chart groups twelve benchmarks into three sets of four. Its detailed tables contain 21 benchmarks, with six under mathematics. Taking a mean from the chart and comparing it to a mean from the corresponding table can therefore compare different tasks. The most useful number is the one from a test close to the task and settings you intend to run. We did not repeat the tests or evaluate the default chat mode ourselves. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base-Agentic: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP: official collection",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Instruct merges the weights of four supervised fine-tunes derived from Base-Agentic. [1][2]",
+    "InternLM tested with thinking enabled. The standard chat template starts in direct-answer mode. [1]",
+    "The published ordering changes across instruction-following and math tasks. [1]"
+  ],
+  "faq": [
+    {
+      "q": "How does the merge affect deployment?",
+      "a": "It leaves a single checkpoint for inference. It does not require serving four models in parallel. [1]"
+    },
+    {
+      "q": "Do the published scores describe direct-answer mode?",
+      "a": "No. InternLM tested with thinking enabled, while the template defaults to direct answers. [1]"
+    }
+  ]
+}

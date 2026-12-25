@@ -1,0 +1,143 @@
+{
+  "slug": "sage-ncp-preview-9b-base-trainingsstufen",
+  "title": "Sage-NCP Base: Was die Trainingsstände zeigen",
+  "dek": "InternLM legt frühe Gewichte von Sage-NCP offen. Base, Base-Long und Base-Agentic zeigen, wann das lange Kontextfenster und agentische Daten hinzukamen.",
+  "lang": "de",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Gestapelte Gesteinsproben auf einem Laborständer",
+    "caption": "Gestapelte Gesteinsproben auf einem Laborständer.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Mit Sage-NCP-Preview-9B veröffentlicht InternLM mehr als die fertigen Modelle für Chat und Werkzeuge. Die Sammlung enthält Zwischenstände des Vortrainings und des darauf folgenden Zwischentrainings. So lässt sich nachvollziehen, wann der Wechsel auf lange Eingaben stattfand und wo Daten über mehrstufige Abläufe hinzukamen. Das ist etwas anderes als ein Trainingsdatensatz: Die Sammlung dokumentiert Modellgewichte zu ausgewählten Zeitpunkten. Sie belegt kein vollständiges Abbild der verwendeten Daten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Von Vortraining zu Base"
+    },
+    {
+      "t": "p",
+      "x": "Das Vortraining lief laut Base-Karte über 20 Billionen Token. Genannt werden englische und chinesische Texte, Quellcode, wissenschaftliche Dokumente und Patente. InternLM stellt zehn Vortrainingsstände im Bereich von zwei bis 20 Billionen Token bereit. Für den Einstieg ins Zwischentraining kombinierte das Team vier späte Vortrainingsstände. Im Zwischentraining erhöhte es den Anteil an Code, Mathematik und wissenschaftlichen Frage-Antwort-Daten, ohne die Sequenzlänge von 8.192 Token zu ändern. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das schließlich Base genannte Modell ist kein einfacher Export des letzten Schritts. InternLM mittelte im Zwischentraining die Gewichte der Schritte 68.000, 76.000 und 92.000 in FP32 und speicherte das Ergebnis in BF16. Daneben listet die Sammlung Midtrain, einen eigenen Snapshot aus Schritt 96.000. Wer einen Lauf reproduzieren oder Unterschiede untersuchen möchte, muss deshalb die genaue Variante festhalten. Base und Midtrain sind selbst bei gleichem Fenster nicht derselbe Gewichtsstand. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Erst Base-Long bringt das lange Fenster"
+    },
+    {
+      "t": "p",
+      "x": "Aus Base entstand Base-Long durch 3.000 weitere Trainingsupdates mit langen Kontexten. Die Karte gibt 262.144 Token an. Base-Agentic setzt auf Base-Long auf und fügt 19.000 Updates hinzu, unter anderem mit Daten über Agentenabläufe. Das Fenster ändert sich dabei nicht. Base-Agentic ist ein Vorläufer des Instruct-Modells und wird separat veröffentlicht. Die Karte beschreibt ihn als Modell zur Textfortsetzung und als Basis für weiteres Training, nicht als einen Assistenten mit denselben Voreinstellungen wie Instruct. [2][3][4][5]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Stufe",
+        "Herkunft",
+        "Fenster"
+      ],
+      "rows": [
+        [
+          "Base",
+          "Mittel aus drei Ständen",
+          "8.192"
+        ],
+        [
+          "Base-Long",
+          "3.000 zusätzliche Updates",
+          "262.144"
+        ],
+        [
+          "Base-Agentic",
+          "19.000 weitere Updates",
+          "262.144"
+        ]
+      ],
+      "caption": "Trainierte Fenster laut Modellkarten, keine Messung der Qualität über die volle Länge. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen brauchbaren Vergleich sollte man zuerst den jeweiligen Trainingsstand und dann dieselben Eingaben und Bewertungsregeln festlegen. Ein Beispiel: Wer bei Base-Agentic eine lange Eingabe ausprobiert, sollte das Ergebnis nicht als Aussage über Base oder über die Chatversion verkaufen. Ebenso belegt eine höhere technische Obergrenze nicht, dass das Modell Informationen aus jedem Abschnitt gleich gut nutzt. Unsere Einordnung stützt sich auf die Karten; die Gewichte wurden nicht ausgeführt. [2][3][4][5] Der Unterschied ist praktisch: Instruct formatiert Unterhaltungen, Base-Long und Base-Agentic erwarten in ihren Beispielen stattdessen fortzusetzenden Text. [3][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Offizielle Sage-NCP-Sammlung",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base-Long: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base-Agentic: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Zehn veröffentlichte Vortrainingsstände reichen von zwei bis 20 Billionen Token. [1][2]",
+    "Base stammt aus drei gemittelten Zwischenständen und ist auf 8.192 Token dokumentiert. [2]",
+    "Base-Long und Base-Agentic sind auf 262.144 Token ausgelegt, aber keine fertigen Assistenten. [3][4]"
+  ],
+  "faq": [
+    {
+      "q": "Ist Midtrain dasselbe wie Base?",
+      "a": "Nein. Midtrain ist ein einzelner später Stand; Base ist ein Mittel aus drei früheren Schritten des Zwischentrainings. [2]"
+    },
+    {
+      "q": "Wo beginnt der lange Kontext?",
+      "a": "Base-Long ist in der Entwicklungslinie der erste der drei genannten Base-Stände mit einem trainierten Fenster von 262.144 Token. [2][3][4]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "InternLM legt frühe Gewichte von Sage-NCP offen. Base, Base-Long und Base-Agentic zeigen, wann das lange Kontextfenster und agentische Daten hinzukamen.",
+  "related": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "internlm-sage-ncp-preview-9b-modellfamilie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "short_answer": "InternLM veröffentlicht Zwischenstände aus der Entwicklung von Sage-NCP Preview 9B. Base mittelt drei Gewichtsstände aus dem Zwischentraining und bleibt bei 8.192 Token. Base-Long erweitert das trainierte Fenster auf 262.144 Token. Base-Agentic verwendet danach auch Daten mit Agentenabläufen und bildet die Grundlage für weitere Nachtrainingsläufe. [1][2][3][4][5]",
+  "internal_link_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "internlm-sage-ncp-preview-9b-modellfamilie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "backlink_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-blender-skript-geometrie"
+  ]
+}

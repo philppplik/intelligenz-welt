@@ -1,0 +1,120 @@
+{
+  "slug": "sage-ncp-preview-9b-agent-werkzeuge",
+  "title": "Sage-NCP Agent: Wer führt den Werkzeugaufruf aus?",
+  "dek": "InternLMs Sage-NCP Agent schlägt Werkzeuge für mehrstufige Aufgaben vor. Die Anwendung führt sie aus. Herstellerwerte zeigen Stärken und deutliche Grenzen.",
+  "lang": "de",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Mechanischer Telefonstecker mit gebogenem Kabel",
+    "caption": "Mechanischer Telefonstecker mit gebogenem Kabel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Sage-NCP-Preview-9B-Agent ist InternLMs spezialisierter Checkpoint für Aufgaben mit mehreren Schritten und Werkzeugen. Das Modell geht aus Base-Agentic hervor. Laut Modellkarte wurde es mit überwachten Beispielen für Schlussfolgern und Werkzeugnutzung nachtrainiert, ohne Verstärkungslernen. Im Unterschied zu Instruct aktiviert die Agent-Vorlage den Denkmodus bereits standardmäßig. Der Checkpoint war beim Abruf öffentlich und ohne Zugangssperre; das Hub-Repo ist kein Nachweis für einen gehosteten Anbieter-Endpunkt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Das Modell schlägt vor, der Host entscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Im Beispiel der Modellkarte kündigt ein Werkzeugaufruf an, welche Funktion und welche Argumente das Modell verwenden möchte. Die aufrufende Anwendung muss den Vorschlag auswerten, die zulässigen Parameter prüfen und erst danach das Ergebnis als neue Nachricht zurückgeben. Ein Checkpoint, der eine Funktion benennen kann, hat deshalb nicht automatisch Zugriff auf Dateien, Konten oder externe Dienste. Welche Aktionen erlaubt sind, muss die Anwendung unabhängig von der Modellantwort festlegen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Trennung ist besonders bei mehrstufiger Arbeit wichtig. Nach dem Ergebnis eines Werkzeugs kann das Modell einen weiteren Schritt vorschlagen oder antworten. Ein harmloser erster Aufruf gibt ihm keine Freigabe für den nächsten. Außerdem kann der Host Modellfehler abfangen, etwa falsche Parameter, ein nicht vorgesehenes Werkzeug oder einen Aufruf, den der Auftrag nicht abdeckt. InternLM selbst empfiehlt, Werkzeugaufrufe zu autorisieren und wichtige Antworten zu prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Tests abdecken"
+    },
+    {
+      "t": "p",
+      "x": "InternLM meldet in AutomationBench 15,17 Punkte strenge Erfolgsrate gegenüber 4,67 für Qwen3.5-9B. In Terminal-Bench v2.1 kehrt sich die Reihenfolge um: 16,46 gegenüber 30,38 bei Pass@1. Die Zahlen stammen aus InternLMs Versuchsaufbau und messen verschiedene Aufgaben. Der Terminal-Wert beruht auf 79 von 89 Aufgaben, da das Team Aufgaben mit nicht textbasierten Ein- oder Ausgaben ausließ. Es nutzte je Aufgabe einen Durchlauf und die empfohlenen Einstellungen der jeweiligen Vergleichsmodelle. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Herstellertest",
+        "Sage Agent",
+        "Qwen3.5-9B"
+      ],
+      "rows": [
+        [
+          "AutomationBench, strenge Erfolgsrate",
+          "15,17",
+          "4,67"
+        ],
+        [
+          "Terminal-Bench v2.1, Pass@1",
+          "16,46",
+          "30,38"
+        ]
+      ],
+      "caption": "InternLMs Messwerte. Unterschiedliche Aufgaben, Regeln und Testumfänge. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der lokale LMDeploy-Server startet laut Modellkarte bei 32.768 Token pro Sitzung, nicht beim vollen Modellfenster von 262.144. Gespräch, Werkzeugdefinitionen, Rückgaben, Denktext und Antwort belegen gemeinsam dieses Budget. Bei Aufgaben mit vielen Schritten können daher auch Zwischenergebnisse den Platz für die Antwort verkleinern. InternLM dokumentiert für BF16 eine NVIDIA H200, macht aber keine einheitliche Qualitätsaussage für das gesamte Fenster. Die Redaktion hat weder den Server noch die Werkzeugtests selbst ausgeführt. [1] Ein größerer Kontext erweitert dabei nur den Platz für Eingaben und Ausgaben. Er ersetzt weder eine Freigabeprüfung noch eine klare Begrenzung der Werkzeugrechte. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Agent",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Agent nutzt standardmäßig den Denkmodus und wurde mit Beispielen für mehrstufige Werkzeugnutzung nachtrainiert. [1]",
+    "Das Modell liefert eine Anfrage; das Ausführen und Freigeben bleibt Aufgabe des Hosts. [1]",
+    "Die Herstellerwerte wechseln je nach Test, Bewertungsregeln und Aufgabenmenge. [1]"
+  ],
+  "faq": [
+    {
+      "q": "Führt Sage-NCP Agent Werkzeuge selbst aus?",
+      "a": "Das Modell gibt einen Aufrufwunsch aus. Die Anwendung prüft, ob sie ihn ausführt, und liefert das Ergebnis zurück. [1]"
+    },
+    {
+      "q": "Wie groß ist die Standardsitzung?",
+      "a": "Im gezeigten lokalen LMDeploy-Server zunächst 32.768 Token. Das ist weniger als das dokumentierte Modellfenster. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "InternLMs Sage-NCP Agent schlägt Werkzeuge für mehrstufige Aufgaben vor. Die Anwendung führt sie aus. Herstellerwerte zeigen Stärken und deutliche Grenzen.",
+  "related": [
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "internlm-sage-ncp-preview-9b-modellfamilie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "short_answer": "Sage-NCP-Preview-9B-Agent ist InternLMs Modell für mehrstufige Aufgaben mit Werkzeugen. Der Denkmodus ist standardmäßig an. Ein Werkzeugaufruf ist zunächst ein Vorschlag, den die aufrufende Anwendung prüfen und ausführen muss. Der dokumentierte Server startet bei 32.768 Token je Sitzung, obwohl das Modellfenster bis 262.144 Token reicht. [1]",
+  "internal_link_proposals": [
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "internlm-sage-ncp-preview-9b-modellfamilie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "backlink_proposals": [
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-blender-skript-geometrie"
+  ]
+}

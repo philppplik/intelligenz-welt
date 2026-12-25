@@ -1,0 +1,109 @@
+{
+  "slug": "sage-ncp-preview-9b-base-training-checkpoints",
+  "title": "Sage-NCP Base: What its training snapshots reveal",
+  "dek": "InternLM released Sage-NCP training snapshots alongside its finished models. They show where long-context training and data on agent workflows entered.",
+  "lang": "en",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Rock core samples stacked on a laboratory stand",
+    "caption": "Rock core samples stacked on a laboratory stand.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Sage-NCP-Preview-9B collection includes versions that were never designed to answer in chat. InternLM has put out model weights from selected points in pretraining and mid-training, alongside the finished checkpoints. The sequence makes it possible to see when the model moved from short to long inputs and when examples of agent workflows appeared. The collection gives access to weight snapshots, not a complete copy of the training dataset or the information needed to reproduce the entire run. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Where Base comes from"
+    },
+    {
+      "t": "p",
+      "x": "InternLM says the model saw 20 trillion tokens in pretraining, including English and Chinese text, source code, scientific documents and patents. Its ten published pretraining snapshots span 2 trillion to 20 trillion tokens. To begin mid-training, the team averaged four late pretraining checkpoints. It then increased the share of code, mathematics and scientific question answering while holding the sequence length at 8,192 tokens. Those changes refer to training; they are not a statement that the end model can answer any question in those domains. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Base is not the last stop in mid-training. The team averaged weights from steps 68,000, 76,000 and 92,000 in FP32 and saved the result in BF16. The collection also lists Midtrain, a separate snapshot from step 96,000. The two have the same input-window specification but different weights. Anyone comparing them needs to name the exact checkpoint, since referring to either as the model before fine-tuning leaves an important detail out. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The transition to long inputs"
+    },
+    {
+      "t": "p",
+      "x": "Base-Long starts with Base and adds 3,000 long-context training updates. Its card documents a window of 262,144 tokens. Base-Agentic follows with another 19,000 updates, on data that includes agent trajectories, while keeping that window. Instruct is derived from Base-Agentic, but Base-Agentic's card describes a plain-text model for generating text and for further training. A name that contains Agentic does not make it the Agent checkpoint or give it the same chat defaults. [2][3][4][5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Base: Average of three checkpoints, 8,192 tokens.",
+        "Base-Long: 3,000 more updates, 262,144 tokens.",
+        "Base-Agentic: 19,000 further updates, 262,144 tokens."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "These are trained windows reported in the cards, not measures of accuracy across the full window. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Researchers using the snapshots can ask targeted questions: what changes when the training window increases, or when continuing training adds new kinds of examples? To interpret a result, they still need to choose matching prompts, decoding settings and scores. A result for Base-Agentic on a long passage would not establish that Base can handle the same length or that a chat model would behave similarly. We did not run those comparisons. [2][3][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP: official collection",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base-Long: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Long",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base-Agentic: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Ten pretraining snapshots span 2 trillion to 20 trillion tokens. [1][2]",
+    "Base averages three mid-training checkpoints and keeps the 8,192-token window. [2]",
+    "Base-Long and Base-Agentic support 262,144 tokens but are not chat assistants. [3][4]"
+  ],
+  "faq": [
+    {
+      "q": "Does Base already have the long context window?",
+      "a": "No. Its documented context is 8,192 tokens. Base-Long is the next stage and lists 262,144 tokens. [2][3]"
+    },
+    {
+      "q": "Is Base-Agentic the finished Agent checkpoint?",
+      "a": "No. It is an intermediate plain-text checkpoint for generating text or further training. [4]"
+    }
+  ]
+}

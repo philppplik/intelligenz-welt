@@ -1,0 +1,91 @@
+{
+  "slug": "sage-ncp-preview-9b-blender-scripts-and-geometry",
+  "title": "Sage-NCP Blender writes scripts, not 3D files",
+  "dek": "InternLM's Blender checkpoint writes Python for Blender 5.0. In its 3DCodeBench run, 173 of 212 final scripts ran and 172 produced valid geometry.",
+  "lang": "en",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "A wireframe chair transitions into a solid shape",
+    "caption": "A wireframe chair transitions into a solid shape.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "InternLM keeps a Blender-specific checkpoint next to the chat and agent models in its Sage-NCP collection. Feed it a description of an object and it is tuned to return a standalone Python script for Blender 5.0. The output is code rather than a Blender file, rendering or mesh. InternLM says it fine-tuned the checkpoint on examples that pair natural-language descriptions with scripts, alongside Blender API and add-on code and more general programming examples. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "A syntax check is only the first check"
+    },
+    {
+      "t": "p",
+      "x": "The model card's quick start checks that the response parses as Python and saves it. Passing that check does not prove the script uses the Blender API correctly or that the result looks like the object described. Some scripts may clear the current scene. Test them only after review in a fresh, isolated workspace without access to sensitive files, rather than in a scene that contains active work. We did not run generated scripts. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What 173 out of 212 actually measures"
+    },
+    {
+      "t": "p",
+      "x": "InternLM tested descriptions for 212 tasks in its original 3DCodeBench run on vLLM Ascend. The final script ran in 173 cases, of which 172 produced valid geometry. InternLM reports an execution rate of 81.60 percent. Two tasks first returned scripts with syntax errors; together they needed three retries. The run counts one final result per task. Its execution figure therefore does not describe the share of tasks that worked on the first try. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Tasks: 212.",
+        "Final scripts that ran: 173.",
+        "Valid geometries: 172."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "3DCodeBench on vLLM Ascend with thinking off and an output cap of 32,768 tokens. [1]"
+    },
+    {
+      "t": "p",
+      "x": "An executable script can still create the wrong object. The card therefore reports several other scores, including how much rendered views resemble references and how well images align with text. Sage leads some view and distance metrics, while a Qwen run leads the SigLIP 2 text-to-image similarity measures. The models ran with different settings and some were accessed by API, making the table a record of particular runs rather than a general ranking of 3D modeling quality. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The local serving notes also put the long context claim in perspective. The model card lists a 262,144-token window, but its LMDeploy example for the benchmark allocates 34,048 tokens per session. That leaves 32,768 for output and 1,280 for the system prompt, description and chat template. The card does not establish that longer descriptions give consistently better geometry or that the scores carry over unchanged to the LMDeploy setup. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP-Preview-9B-Blender: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP: official collection",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "The model produces Python for Blender 5.0, not a finished 3D asset. [1]",
+    "InternLM reports 173 executable final scripts and 172 valid geometries across 212 tasks. [1]",
+    "Two tasks required three syntax retries in total. [1]"
+  ],
+  "faq": [
+    {
+      "q": "Does Sage return a mesh?",
+      "a": "No. It returns Python intended for Blender 5.0. A separate execution step generates the scene geometry. [1]"
+    },
+    {
+      "q": "Did Sage generate 173 valid objects?",
+      "a": "The vendor reports 173 scripts that ran, but 172 valid geometries. Matching the requested object is a separate measure. [1]"
+    }
+  ]
+}

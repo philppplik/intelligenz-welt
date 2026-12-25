@@ -1,0 +1,185 @@
+{
+  "slug": "internlm-sage-ncp-preview-9b-modellfamilie",
+  "title": "InternLM öffnet Sage-NCP-Preview-9B: vier Checkpoints",
+  "dek": "InternLM stellt Sage-NCP-Preview-9B für Text, Chat, Agenten und Blender bereit. Die Gewichte sind offen, doch das Kontextfenster hängt vom Checkpoint ab.",
+  "lang": "de",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Vier Objektive an einem mechanischen Revolverkopf",
+    "caption": "Vier Objektive an einem mechanischen Revolverkopf.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "InternLM vom Shanghai AI Laboratory hat auf Hugging Face eine Modellfamilie mit vier Hauptvarianten zugänglich gemacht. Sage-NCP-Preview-9B gibt es als Base, Instruct, Agent und Blender. Die Namen sind keine Größenstufen: Alle vier Karten beschreiben dieselbe dichte Architektur mit 8,9 Milliarden Parametern und BF16-Gewichten. Aus der Bezeichnung allein lässt sich deshalb weder sagen, welches Modell eine Chatvorlage erwartet, noch welches Kontextfenster gilt. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die vier Varianten ausgeben"
+    },
+    {
+      "t": "p",
+      "x": "Base setzt Text fort und dient laut Karte als Ausgangspunkt für weiteres Training. Instruct ist für Anweisungen, Mathe, Code und Werkzeuganfragen gedacht; es antwortet standardmäßig direkt. Agent wurde für mehrstufige Aufgaben mit Werkzeugen nachtrainiert und aktiviert den Denkmodus standardmäßig. Blender ist der Sonderfall: Das Modell erzeugt aus einer Beschreibung ein Python-Skript für Blender 5.0, nicht unmittelbar ein 3D-Objekt. Die Geometrie entsteht erst bei der Ausführung. [2][3][4][5]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Checkpoint",
+        "Kontext",
+        "Voreinstellung"
+      ],
+      "rows": [
+        [
+          "Base",
+          "8.192 Token",
+          "Roher Text"
+        ],
+        [
+          "Instruct",
+          "262.144 Token",
+          "Direkte Antwort"
+        ],
+        [
+          "Agent",
+          "262.144 Token",
+          "Denkmodus aktiv"
+        ],
+        [
+          "Blender",
+          "262.144 Token",
+          "Denkmodus im Beispiel aus"
+        ]
+      ],
+      "caption": "Laut den Modellkarten; lokale Serverlimits können niedriger liegen. [2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Sage ergänzt die Vorhersage des nächsten Tokens um die Vorhersage einer internen Darstellung für den nächsten Viererblock. Der Decoder verwendet diese Darstellung als Signal, erzeugt die vier Token aber weiterhin einzeln. Ein Viererblock muss kein Wort und keine abgeschlossene Idee sein. Die Vorschau zeigt damit einen anderen Aufbau innerhalb des Modells, nicht eine neue Art von Textausgabe und keinen Beleg für eine pauschale Überlegenheit gegenüber herkömmlichen Sprachmodellen. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Zugang und Zeitfolge"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten verzeichnen die Anlage des Base-Repos am 22. Dezember 2026 und die Anlage der drei spezialisierten Repos am 23. Dezember, jeweils in UTC. Das sind Repository-Daten, keine Uhrzeiten der Freischaltung. Beim Abruf waren die Einträge öffentlich und ohne Zugangssperre. Die Modellkarten nennen Apache 2.0 für die Gewichte und den mitgelieferten Code. Das sagt nichts über die Rechte an einzelnen Trainingsdaten aus. [2][3][4][5][6][7][8][9]"
+    },
+    {
+      "t": "p",
+      "x": "Die dokumentierten Beispiele für einen eigenen Server sind nicht mit einem gehosteten Angebot zu verwechseln. Für die drei spezialisierten Varianten zeigen die Karten einen Betrieb mit LMDeploy auf einer NVIDIA H200. Bei Instruct nennt die Karte für den API-Server zunächst 8.192 Token pro Sitzung, obwohl das Modell mehr unterstützt. Wer die Gewichte auswählt, sollte deshalb nicht beim Datenblatt aufhören, sondern auch Speicher, Laufzeit und die gewünschte Aufgabe prüfen. Wir haben die Gewichte nicht ausgeführt. [3][4][5] Die Sammlung führt außerdem Base-Long und Base-Agentic. Diese Trainingsstände sind eigenständige Downloads und nicht mit Instruct oder Agent gleichzusetzen. [1][2][3][4] Die Trennung hilft auch bei der Fehlersuche: Eine Antwort kann von der Chatvorlage und vom Sitzungsbudget ebenso abhängen wie vom Checkpoint. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Die vier Varianten im Detail"
+    },
+    {
+      "t": "ol",
+      "items": [
+        "[Base: Trainingsstufen und Kontext](/artikel/sage-ncp-preview-9b-base-trainingsstufen/)",
+        "[Instruct: Modellmerge und Benchmarks](/artikel/sage-ncp-preview-9b-instruct-merge-und-benchmarks/)",
+        "[Blender: Skripte und Geometrie](/artikel/sage-ncp-preview-9b-blender-skript-geometrie/)",
+        "[Agent: Werkzeuge und Denkmodus](/artikel/sage-ncp-preview-9b-agent-werkzeuge/)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Offizielle Sage-NCP-Sammlung",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Blender: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Base",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Agent",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Blender: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Blender",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Die vier Hauptvarianten teilen 8,9 Milliarden Parameter und BF16-Gewichte. [1][2]",
+    "Base ist mit 8.192 Token dokumentiert; Instruct, Agent und Blender mit je 262.144. [2][3][4][5]",
+    "Die Repos sind ohne Zugangssperre einsehbar; ein verwalteter Endpunkt ist nicht belegt. [6][7][8][9]"
+  ],
+  "faq": [
+    {
+      "q": "Sind das vier verschiedene Modellgrößen?",
+      "a": "Nein. Alle vier Hauptvarianten haben laut InternLM 8,9 Milliarden Parameter. [1][2]"
+    },
+    {
+      "q": "Lässt sich das Modell ohne Zugangsantrag herunterladen?",
+      "a": "Die beim Abruf geprüften Repos sind öffentlich und nicht zugangsbeschränkt. Das ist kein Beleg für einen gehosteten Endpunkt. [6][7][8][9]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "InternLM stellt Sage-NCP-Preview-9B für Text, Chat, Agenten und Blender bereit. Die Gewichte sind offen, doch das Kontextfenster hängt vom Checkpoint ab.",
+  "related": [
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "sage-ncp-preview-9b-agent-werkzeuge"
+  ],
+  "short_answer": "Sage-NCP-Preview-9B ist eine offene Modellfamilie von InternLM. Base dient der Textfortsetzung, Instruct dem Chat, Agent Werkzeugaufgaben und Blender der Erzeugung von Python-Skripten. Die Varianten teilen 8,9 Milliarden Parameter. Base hat 8.192 Token Kontext, die drei spezialisierten Versionen 262.144. Die Gewichte sind ohne Freigabeantrag zugänglich. [1][2][3][4][5][6][7][8][9]",
+  "internal_link_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "backlink_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen"
+  ]
+}

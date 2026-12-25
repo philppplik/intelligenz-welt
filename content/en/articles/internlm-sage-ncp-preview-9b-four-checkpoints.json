@@ -1,0 +1,147 @@
+{
+  "slug": "internlm-sage-ncp-preview-9b-four-checkpoints",
+  "title": "InternLM opens Sage-NCP-Preview-9B in four variants",
+  "dek": "InternLM has posted Sage-NCP-Preview-9B weights for text completion, chat, agents and Blender. The four checkpoints differ in context and what they output.",
+  "lang": "en",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Four lenses on a mechanical turret",
+    "caption": "Four lenses on a mechanical turret.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "InternLM, the model team at Shanghai AI Laboratory, has put four versions of Sage-NCP-Preview-9B on Hugging Face. All share one dense 8.9-billion-parameter architecture and BF16 weights. The overlap ends where a user has to choose a checkpoint: some versions expect chat formatting, one takes plain text, and one is tuned to write code for a particular version of Blender. The collection also contains several training snapshots beyond the four main entries. [1][2][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Which checkpoint does what?"
+    },
+    {
+      "t": "p",
+      "x": "Base is the plain-text model for continuing a prompt or for further training. Instruct follows directions, writes code and can ask for a tool call; its chat template defaults to direct answers. Agent defaults to thinking mode and is tuned for multi-step tool use. Blender takes an object description and writes a script for Blender 5.0. The output is Python; Blender builds geometry only when that script runs. [2][3][4][5]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Base: 8,192 tokens, Plain text.",
+        "Instruct: 262,144 tokens, Direct answers.",
+        "Agent: 262,144 tokens, Thinking on.",
+        "Blender: 262,144 tokens, Example turns thinking off."
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The cards document these model windows. A local server can enforce a smaller session limit. [2][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "The shared design adds a training target to ordinary next-token prediction. An encoder pools hidden states in groups of four tokens. A predictor estimates a representation for the following group, which then guides the decoder as it produces tokens one at a time. The group is a fixed span in the model, not a promise that each span maps to a word or a complete idea. The architecture alone does not establish better answers or faster decoding under arbitrary workloads. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "An open download, not a hosted service"
+    },
+    {
+      "t": "p",
+      "x": "Hub records show that the Base repository was created on December 22, 2026, and that the three specialized repositories were created on December 23, using UTC. Those records date the repositories, not the moment the weights became public. The entries were public and ungated when checked. Each card lists Apache 2.0 for the model weights and bundled code; that statement does not cover the rights in every item of training data. [2][3][4][5][6][7][8][9]"
+    },
+    {
+      "t": "p",
+      "x": "The specialized cards document BF16 inference on an NVIDIA H200 with LMDeploy. Instruct's example API server initially allows only 8,192 tokens per session despite the model's larger window. Conversation history, tool data, reasoning and the answer draw on that same budget. The setup makes clear the difference between a downloadable checkpoint and a service anyone can call. We did not confirm a hosted endpoint or run the weights. [3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Read the series"
+    },
+    {
+      "t": "ol",
+      "items": [
+        "[Base: training checkpoints](/en/articles/sage-ncp-preview-9b-base-training-checkpoints/)",
+        "[Instruct: merge and benchmarks](/en/articles/sage-ncp-preview-9b-instruct-merge-and-benchmarks/)",
+        "[Blender: scripts and geometry](/en/articles/sage-ncp-preview-9b-blender-scripts-and-geometry/)",
+        "[Agent: next-concept prediction](/en/articles/sage-ncp-preview-9b-agent-next-concept-prediction/)"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP: official collection",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Blender: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Base",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Agent: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Agent",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Blender: Repository metadata",
+      "url": "https://huggingface.co/api/models/internlm/Sage-NCP-Preview-9B-Blender",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "The four main checkpoints share an 8.9-billion-parameter design and BF16 weights. [1][2]",
+    "Base is documented at 8,192 tokens; Instruct, Agent and Blender at 262,144 each. [2][3][4][5]",
+    "The four repositories are ungated. Local serving instructions do not establish a hosted endpoint. [6][7][8][9]"
+  ],
+  "faq": [
+    {
+      "q": "Are the four checkpoints different sizes?",
+      "a": "No. The cards list 8.9 billion parameters and BF16 weights across all four main versions. [1][2]"
+    },
+    {
+      "q": "Do the published weights come with a hosted API?",
+      "a": "The cards document self-hosting, not a verified hosted endpoint. The Hub repositories were ungated when checked. [3][6][7][8][9]"
+    }
+  ]
+}

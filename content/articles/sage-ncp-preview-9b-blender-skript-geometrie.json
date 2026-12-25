@@ -1,0 +1,121 @@
+{
+  "slug": "sage-ncp-preview-9b-blender-skript-geometrie",
+  "title": "Sage-NCP Blender schreibt Skripte statt 3D-Dateien",
+  "dek": "InternLMs Blender-Checkpoint erzeugt Python für Blender 5.0. In 3DCodeBench liefen 173 von 212 finalen Skripten. Gültige Geometrie zählt das Team separat.",
+  "lang": "de",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Ein Drahtgitterstuhl geht in eine feste Form über",
+    "caption": "Ein Drahtgitterstuhl geht in eine feste Form über.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Neben Chat- und Agentenmodellen enthält InternLMs Sage-NCP-Sammlung einen Checkpoint für Blender 5.0. Aus einer Beschreibung, etwa für einen Stuhl, soll das Modell ein eigenständiges Python-Skript schreiben. Dieses Skript beschreibt, wie Blender das Objekt aufbaut. Das Modell selbst liefert weder eine fertige Blender-Datei noch ein gerendertes Vorschaubild. InternLM hat es laut Karte mit Paaren aus Textbeschreibungen und Blender-Skripten sowie mit API-Code und allgemeinen Programmierbeispielen nachtrainiert. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Ausgabe tatsächlich macht"
+    },
+    {
+      "t": "p",
+      "x": "Das Schnellstartbeispiel prüft, ob die Antwort gültige Python-Syntax hat, und speichert den Text. Die Prüfung sagt nichts darüber aus, ob Blender die richtigen Funktionen findet oder ob die Geometrie der Beschreibung entspricht. Ein Skript kann die aktuelle Szene verändern oder löschen. Deshalb ist eine leere, isolierte Umgebung ohne sensible Dateien ein besserer Ort zum Prüfen als ein offenes Produktionsprojekt. Die Redaktion hat keine generierten Skripte ausgeführt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei verschiedene Bedeutungen von gelungen"
+    },
+    {
+      "t": "p",
+      "x": "InternLM berichtet über 212 Aufgaben aus 3DCodeBench. In seinem ursprünglichen Durchlauf auf vLLM Ascend liefen 173 finale Sage-Skripte, davon ergaben 172 gültige Geometrie. Die Ausführungsquote beträgt laut Karte 81,60 Prozent. Bei zwei Aufgaben traten zunächst Syntaxfehler auf; zusammen waren drei Wiederholungen nötig. Je Aufgabe zählt ein Endergebnis. Die Quote ist damit kein Maß dafür, wie oft der allererste Versuch direkt funktioniert. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Messpunkt",
+        "Sage im Herstellerdurchlauf"
+      ],
+      "rows": [
+        [
+          "Aufgaben",
+          "212"
+        ],
+        [
+          "Finale Skripte ausführbar",
+          "173"
+        ],
+        [
+          "Gültige Geometrien",
+          "172"
+        ]
+      ],
+      "caption": "3DCodeBench, vLLM Ascend, Denkmodus aus, höchstens 32.768 Ausgabetoken. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ausführbarer Code, gültige Geometrie und ein passendes Objekt sind drei verschiedene Ergebnisse. Die Karte berichtet zusätzlich Ähnlichkeit von Renderansichten und Übereinstimmung mit der Beschreibung. Sage liegt in mehreren Ansichts- und Distanzmaßen vorn; in anderen Maßen wie der von SigLIP 2 gemeldeten Text-Bild-Ähnlichkeit liegt ein Qwen-Lauf höher. Die Modelle liefen mit unterschiedlichen Einstellungen und teilweise über APIs, daher sollte man aus den Werten keine pauschale Aussage über 3D-Qualität ableiten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Auch das lange Kontextfenster ist nicht das Budget, das die Auswertung tatsächlich nutzt. Die Karte beschreibt für das LMDeploy-Beispiel 34.048 Token pro Sitzung, davon bis zu 32.768 für das Skript und 1.280 für Systemprompt, Beschreibung und Chatformat. Das Modell unterstützt laut Karte bis zu 262.144 Token. Das größere Fenster bedeutet weder, dass die ausgewerteten Skripte diese Länge brauchten, noch dass eine längere Beschreibung zuverlässig zu besserer Geometrie führt. [1] Zwei Ausgaben können also beide technisch gültig sein und trotzdem unterschiedlich gut zur Beschreibung passen. Genau deshalb lohnt der Blick auf mehr als die Ausführungsquote. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP-Preview-9B-Blender: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Offizielle Sage-NCP-Sammlung",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "Das Modell gibt Python für Blender 5.0 aus, kein fertiges 3D-Objekt. [1]",
+    "InternLM meldet 173 von 212 ausführbare Skripte und 172 gültige Geometrien. [1]",
+    "Bei zwei Aufgaben waren zusammen drei Syntax-Wiederholungen nötig. [1]"
+  ],
+  "faq": [
+    {
+      "q": "Erzeugt Sage direkt eine Blender-Datei?",
+      "a": "Nein. Es erzeugt Python für Blender 5.0. Geometrie entsteht erst, wenn Blender den Code ausführt. [1]"
+    },
+    {
+      "q": "Bedeutet ein ausführbares Skript auch ein gutes Objekt?",
+      "a": "Nein. Die Karte unterscheidet Ausführung, gültige Geometrie und Vergleichsmaße für Form und Beschreibung. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "InternLMs Blender-Checkpoint erzeugt Python für Blender 5.0. In 3DCodeBench liefen 173 von 212 finalen Skripten. Gültige Geometrie zählt das Team separat.",
+  "related": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "internlm-sage-ncp-preview-9b-modellfamilie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "short_answer": "Sage-NCP-Preview-9B-Blender übersetzt Objektbeschreibungen in Python-Skripte für Blender 5.0. Aus der Textantwort wird erst durch Ausführung Geometrie. In InternLMs 3DCodeBench-Durchlauf liefen 173 von 212 finalen Skripten; 172 Aufgaben ergaben gültige Geometrie. Die Runs nutzten unterschiedliche Einstellungen und erlaubten bei Sage Wiederholungen nach Syntaxfehlern. [1]",
+  "internal_link_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "internlm-sage-ncp-preview-9b-modellfamilie",
+    "sage-ncp-preview-9b-instruct-merge-und-benchmarks"
+  ],
+  "backlink_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen"
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "slug": "sage-ncp-preview-9b-instruct-merge-und-benchmarks",
+  "title": "Sage-NCP Instruct: Vier Trainingsläufe, ein Modell",
+  "dek": "InternLM mischt für Sage-NCP Instruct vier nachtrainierte Modelle. Die Messwerte mit aktivem Denkmodus zeigen, wo der 9B-Checkpoint mithält und wo nicht.",
+  "lang": "de",
+  "type": "news",
+  "published": "2026-12-25T10:44:00+01:00",
+  "modified": "2026-12-25T10:44:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sage-NCP",
+    "InternLM",
+    "Open Weights"
+  ],
+  "hero": {
+    "alt": "Mechanische Typenhebel laufen in einem Gehäuse zusammen",
+    "caption": "Mechanische Typenhebel laufen in einem Gehäuse zusammen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Sage-NCP-Preview-9B-Instruct ist das breit aufgestellte Chatmodell der InternLM-Reihe. Sein Training unterscheidet sich vom späteren Gebrauch: InternLM hat nicht vier Modelle hinter eine gemeinsame Oberfläche gestellt. Stattdessen wurden die Gewichte aus vier überwacht nachtrainierten Checkpoints gemischt. Jeder dieser Läufe ging von Base-Agentic aus, einem bereits für lange Eingaben und Daten mit Agentenabläufen weitertrainierten Zwischenstand. Die Sammlung stellt diesen Zwischenstand neben den fertigen Modellen bereit. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was beim Merge passiert"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Nachtrainingsläufe richteten sich an Mathematik und das Befolgen von Anweisungen. Die anderen zwei deckten allgemeine Aufgaben ab. InternLM mischte die Gewichte mit unterschiedlicher Gewichtung in FP32 und speicherte den vereinten Checkpoint in BF16. Beim Einsatz läuft damit ein einziges Modell, kein System, das pro Anfrage zwischen vier Experten wählt. Laut Karte kam bei diesem Instruct-Training kein Verstärkungslernen zum Einsatz. Die Karte erklärt die Methode, nennt aber keine Mischkoeffizienten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Denkmodus: im Vergleich an, im Chat standardmäßig aus"
+    },
+    {
+      "t": "p",
+      "x": "Im normalen Chat sieht die Vorlage eine direkte Antwort vor. Für Mathematik, Programmierung oder komplexere Schlussfolgerungen empfiehlt InternLM einen optionalen Denkmodus. Den hat das Team bei seiner Instruct-Evaluation aktiviert. Wer den Standardmodus ausprobiert, kann daher nicht davon ausgehen, dass er genau die publizierten Werte erhält. Auch die Länge der Antwort ist ein Teil des Prüfaufbaus: Die Karte nennt für viele Aufgaben bis zu 81.920 Ausgabetoken, für Code bis zu 32.768. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Prüfung",
+        "Sage Instruct",
+        "Qwen3.5-9B"
+      ],
+      "rows": [
+        [
+          "IFEval, streng",
+          "81,15",
+          "91,50"
+        ],
+        [
+          "IFBench, großzügige Wertung",
+          "65,33",
+          "64,50"
+        ],
+        [
+          "GSM8K, flexible exakte Übereinstimmung",
+          "95,30",
+          "91,74"
+        ],
+        [
+          "AIME 2026, Mittel aus 32 Stichproben",
+          "76,88",
+          "86,98"
+        ]
+      ],
+      "caption": "Herstellerwerte für die jeweiligen Prüfungen, keine eigenen Messungen. Die Regeln unterscheiden sich zwischen den Zeilen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei Anweisungen zeigt sich, warum eine einzelne Rangfolge wenig hilft. In InternLMs Tabelle liegt Sage bei IFBench knapp über Qwen3.5-9B und bei IFEval klar darunter. Die Aufgaben und Regeln sind verschieden, daher belegt die Tabelle weder eine Messung desselben Effekts noch einen allgemeinen Sieger. In Mathematik wechselt die Reihenfolge ebenfalls: Bei GSM8K liegt Sage höher, bei AIME 2026 niedriger. Letzteres mittelt für Sage über 32 Stichproben je Aufgabe. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte veröffentlicht 21 Prüfungen. Das Schaubild verdichtet nur zwölf davon zu drei Gruppen mit jeweils vier Aufgaben. Die getrennten Tabellen nutzen andere Gruppierungen, etwa sechs Aufgaben in Mathematik. Wer die Eignung für eine Anwendung beurteilt, sollte deshalb die einzelne Aufgabe, den Bewertungsmaßstab und den eingestellten Denkmodus lesen, nicht zwei verschiedene Kategorienmittel gegeneinander halten. Wir haben weder die Prüfungen nachgestellt noch die Antworten im Standardmodus gemessen. [1] Das ist besonders dann wichtig, wenn eine lokale Anwendung nur kurze Antworten zulässt. Das veröffentlichte Ergebnis gilt für den beschriebenen Versuchsaufbau. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-NCP-Preview-9B-Instruct: Modellkarte",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Sage-NCP-Preview-9B-Base-Agentic: model card",
+      "url": "https://huggingface.co/internlm/Sage-NCP-Preview-9B-Base-Agentic",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Offizielle Sage-NCP-Sammlung",
+      "url": "https://huggingface.co/collections/internlm/sage-ncp-preview-9b",
+      "publisher": "InternLM / Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "key_takeaways": [
+    "InternLM kombiniert vier überwacht nachtrainierte Checkpoints mit unterschiedlichen Schwerpunkten. [1]",
+    "Die Benchmarks nutzen den Denkmodus; im Standard-Chat ist er aus. [1]",
+    "Die Herstellerwerte fallen je nach Aufgabe unterschiedlich aus. [1]"
+  ],
+  "faq": [
+    {
+      "q": "Wurde Instruct mit Verstärkungslernen trainiert?",
+      "a": "Laut Modellkarte nicht. Instruct ist eine gewichtete Mischung aus vier überwacht nachtrainierten Checkpoints. [1]"
+    },
+    {
+      "q": "Entsprechen die Benchmarkwerte dem Standard-Chat?",
+      "a": "Nein. Die veröffentlichte Evaluation nutzte den Denkmodus; die Chatvorlage liefert standardmäßig direkte Antworten. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "InternLM mischt für Sage-NCP Instruct vier nachtrainierte Modelle. Die Messwerte mit aktivem Denkmodus zeigen, wo der 9B-Checkpoint mithält und wo nicht.",
+  "related": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "internlm-sage-ncp-preview-9b-modellfamilie"
+  ],
+  "short_answer": "Sage-NCP Instruct kombiniert vier überwacht nachtrainierte Checkpoints aus derselben Base-Agentic-Linie. Zwei Trainingsläufe zielten auf Mathematik und Anweisungen, zwei auf allgemeine Aufgaben. Der Hersteller misst mit aktivem Denkmodus, obwohl die Chatvorlage standardmäßig direkt antwortet. Je nach Disziplin liegt das Modell vor oder hinter Qwen3.5-9B. [1][2]",
+  "internal_link_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen",
+    "sage-ncp-preview-9b-blender-skript-geometrie",
+    "internlm-sage-ncp-preview-9b-modellfamilie"
+  ],
+  "backlink_proposals": [
+    "sage-ncp-preview-9b-agent-werkzeuge",
+    "sage-ncp-preview-9b-base-trainingsstufen"
+  ]
+}
