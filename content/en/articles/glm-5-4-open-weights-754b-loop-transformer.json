@@ -1,0 +1,142 @@
+{
+  "slug": "glm-5-4-open-weights-754b-loop-transformer",
+  "lang": "en",
+  "type": "news",
+  "title": "GLM-5.4 Open Weights: 754B Loop Transformer to Self-Host",
+  "dek": "Z.ai published the GLM-5.4 weights on Hugging Face: about 754 billion parameters, a 1M-token context and 28 layers run twice. The licence, not the download, is the part hosting teams must read.",
+  "published": "2026-12-25T17:56:21+01:00",
+  "modified": "2026-12-25T17:56:21+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GLM-5.4",
+    "Z.ai",
+    "open weights",
+    "Loop Transformer",
+    "open source AI",
+    "coding model",
+    "self-hosting"
+  ],
+  "key_takeaways": [
+    "Z.ai published the GLM-5.4 weights in the zai-org/GLM-5.4 repository on Hugging Face, with the initial commit timestamped 11:21 UTC on 23 December 2026. [1][3]",
+    "The checkpoint lists 753,985,860,610 parameters, about 754 billion, and the repository files add up to about 780 GB, mostly stored in FP8. [3]",
+    "GLM-5.4 is Z.ai's first flagship Loop Transformer: 28 layers of the GLM-5 base model run for two iterations, which Z.ai says reaches intelligence comparable to 2T to 3T parameter models. That comparison is a maker claim. [1][2]",
+    "The hosted model lists a 1M-token context, 128K maximum output and video, image, text and file input, with thinking mode that only supports enabled. [2]",
+    "The weights ship under the custom GLM-5.4 License: model-as-a-service operators above US$1 billion in 12-month aggregate revenue must pass Z.ai's security review before commercial use. [3]"
+  ],
+  "hero": {
+    "alt": "Spiral staircase in a concrete and glass building at blue evening hour, the same curved flight passing twice through the frame, warm side light and city lights through glass",
+    "caption": "Same steps, twice: GLM-5.4 runs 28 shared layers for two iterations instead of adding parameters. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Z.ai has published the weights for GLM-5.4, the model it calls its first flagship built on a Loop Transformer architecture, on Hugging Face. The initial commit to the zai-org/GLM-5.4 repository is timestamped 11:21 UTC on 23 December 2026. The release follows Z.ai's November blog post, which described the hosted model and said the company planned to open-source the weights after safety hardening. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "This is a frontier-scale download, not a laptop model. The safetensors metadata lists 753,985,860,610 parameters, about 754 billion, of which 751,226,191,872 are stored in FP8, and the repository files add up to about 780 GB. The model card lists local deployment through SGLang, vLLM, TokenSpeed and Transformers. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the loop actually does"
+    },
+    {
+      "t": "p",
+      "x": "In a standard Transformer, each layer runs once per forward pass. In GLM-5.4, a group of weight-shared layers runs for multiple iterations, refining the hidden states from the previous pass. Z.ai loops 28 layers of the GLM-5 base model for two iterations, so the network gets deeper without a larger parameter count. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Z.ai says it adapted an already pre-trained base model through continued training rather than pre-training a looped model from scratch, because looped models trained from scratch still lag unshared models under the same pre-training compute budget. Three changes carry the design at what Z.ai calls the 750B scale: gated progressive updates that control how much each pass writes back, a hybrid KV cache so an extra loop costs one sliding window instead of a full context cache, and sparse attention index reuse so the second loop adds no indexing overhead. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The headline claim, intelligence comparable to 2T to 3T parameter models, is Z.ai's own. In a controlled 30B comparison with identical parameter counts and about 10 percent more training compute, Z.ai reports clear gains for the looped version, largest in maths, scientific reasoning and long-context tasks, with average output length dropping by 10 to 14 percent on most benchmarks such as GPQA-Diamond and MMLU-Pro. Treat those as maker-run results until independent evaluations of the released weights appear. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Context, inputs and the marathon thinking catch"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Context length is 1M tokens, with 128K maximum output tokens, according to Z.ai's developer docs. [2]",
+        "Input modality covers video, image, text and file; output is text. [2]",
+        "Thinking mode only supports enabled, with recommended settings of temperature 1, top_p 0.95 and reasoning_effort max. [2]",
+        "Z.ai flags its own limitation openly: the model tends to get caught in overly long marathon thinking loops, even though it says the extra reflection improves accuracy. [2][3]",
+        "The hosted service reaches up to 200 tokens per second off-peak and 70 to 80 tokens per second at peak load, per Z.ai. Those figures describe Z.ai's service, not a local deployment. [2][3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Z.ai frames the model as the start of Generalized Coding, where code becomes the tool for wider tasks: generating and editing video, building complete games, and handling 3D modelling and mechanical design, including a six-axis robotic arm modelled in FreeCAD. Those demonstrations are Z.ai's own. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The licence changed on release day"
+    },
+    {
+      "t": "p",
+      "x": "The weights are not MIT or Apache. They ship under Z.ai's own GLM-5.4 License, which Hugging Face records as other. It grants broad rights to use, copy, modify, distribute, sell and fine-tune, with one commercial condition: a licensee or its affiliates that operate a model-as-a-service business and exceed a revenue threshold in any consecutive 12 months must pass Z.ai's security review before commercial use. [3]"
+    },
+    {
+      "t": "p",
+      "x": "That threshold moved within hours of the release. The licence in the initial commit set it at US$10 billion; an Update LICENSE commit at 15:32 UTC on 23 December lowered it to US$1 billion, which is the current text. Most teams sit far below that line, but any large hosting provider now has a review gate to clear, and anyone who downloaded the first version should re-read the current licence. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Who should self-host it"
+    },
+    {
+      "t": "p",
+      "x": "For teams with the hardware for about 780 GB of weights, GLM-5.4 is a rare chance to benchmark a looped architecture at frontier scale against single-pass mixture-of-experts models, using SGLang, vLLM, TokenSpeed or Transformers. For everyone else, the API and the GLM Coding Plan remain the practical route, and the marathon thinking warning is worth budgeting for in latency and token costs either way. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When did Z.ai release the GLM-5.4 weights?",
+      "a": "The zai-org/GLM-5.4 repository on Hugging Face records its initial commit at 11:21 UTC on 23 December 2026. [3]"
+    },
+    {
+      "q": "How big is GLM-5.4?",
+      "a": "The safetensors metadata lists 753,985,860,610 parameters, about 754 billion, mostly stored in FP8, and the repository files total about 780 GB. [3]"
+    },
+    {
+      "q": "What is a Loop Transformer in GLM-5.4?",
+      "a": "A group of weight-shared layers runs for multiple iterations instead of once. GLM-5.4 loops 28 layers of the GLM-5 base model for two iterations, giving a deeper network without more parameters. [2][3]"
+    },
+    {
+      "q": "What context and inputs does GLM-5.4 support?",
+      "a": "Z.ai's docs list a 1M-token context, 128K maximum output, and video, image, text and file input with text output. [2]"
+    },
+    {
+      "q": "Under what licence are the GLM-5.4 weights released?",
+      "a": "The custom GLM-5.4 License. Model-as-a-service operators above US$1 billion in 12-month aggregate revenue must pass Z.ai's security review before commercial use; the initial upload set that threshold at US$10 billion. [3]"
+    },
+    {
+      "q": "How can GLM-5.4 be run locally?",
+      "a": "The model card lists SGLang, vLLM, TokenSpeed and Transformers for local deployment. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "zai-org/GLM-5.4 model card",
+      "publisher": "Z.ai on Hugging Face",
+      "url": "https://huggingface.co/zai-org/GLM-5.4",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "GLM-5.4 overview",
+      "publisher": "Z.ai developer docs",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Z.ai releases open weights for 754B GLM-5.4",
+      "publisher": "Spectrum Web Co",
+      "url": "https://www.spectrumweb.co/news/zai-glm-5-4-open-weights-loop-transformer",
+      "accessed": "2026-12-25"
+    }
+  ]
+}
