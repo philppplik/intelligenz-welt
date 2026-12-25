@@ -1,0 +1,89 @@
+{
+  "slug": "seed-asr-2-5-standard-fast-file-transcription",
+  "lang": "en",
+  "type": "news",
+  "title": "Seed ASR 2.5: Standard vs. Fast file transcription",
+  "dek": "Seed ASR 2.5 powers two BytePlus file APIs. Standard processes a job in the background. Fast Mode returns the transcript in the same HTTP response.",
+  "published": "2026-12-25T20:43:23+01:00",
+  "modified": "2026-12-25T20:43:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Speech-to-Text",
+    "API"
+  ],
+  "key_takeaways": [
+    "Standard creates a job and returns the result through a separate request. [1][2]",
+    "Fast Mode returns the transcript in the original HTTP response. [3]",
+    "BytePlus maps both existing resource IDs to Seed ASR 2.5. [1][3][2]"
+  ],
+  "hero": {
+    "alt": "Archive drawer with audio tape",
+    "caption": "Archive drawer with audio tape.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A complete recording can reach Seed ASR 2.5 through two BytePlus file APIs. The shared model name does not make them the same workflow. Standard accepts a job, and the client comes back for the result. Fast Mode returns the transcript in the response to the original HTTP request. These are two different interfaces, not two independently measured tiers of accuracy. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Standard separates submission from delivery"
+    },
+    {
+      "t": "p",
+      "x": "The Standard client stores a unique identifier for each job and uses it again to query the result. The guide distinguishes queued, processing and completed work. A client can ask for the status without resending the audio each time. The guide lists files shorter than five hours and smaller than 512 MB. It says that results are returned within three hours and must be queried within seven days of submission. Those are vendor statements, not turnaround times we measured. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Fast Mode replies to the original request"
+    },
+    {
+      "t": "p",
+      "x": "Fast Mode has a separate API path. The guide describes URL input or Base64-encoded audio. It lists up to two hours and 100 MB for URL input. If one step must finish transcribing before the next starts, Fast Mode removes the separate status request. The client still waits for processing and the network. A single response does not guarantee a fixed time saving for any particular recording. It also does not provide live captions for a conversation that has not finished. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Choose the workflow based on the job: background processing for longer recordings, or a transcript returned within one request. File format, error handling and the rest of the application also matter. A team can compare both modes using a short recording and a longer conversation under the same conditions, without sending actual customer calls. Alongside the response time, it can track queuing and the time a human spends fixing the transcript."
+    },
+    {
+      "t": "p",
+      "x": "We compared the public documentation without submitting audio. The December 25, 2026 update confirms which model the two paths use. It does not establish an accuracy advantage for either one. [1][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "For Standard, distinguish a job still in progress from one that failed. For Fast Mode, decide what the application displays if the original connection drops before a response. Neither question is answered by the model version, but each affects how a person recovers their work."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BytePlus Standard ASR: submit task",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submission and query workflow",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Fast Mode: Flash API",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which mode is documented for longer recordings?",
+      "a": "Standard accepts files under five hours and 512 MB. The Fast Mode guide lists up to two hours and 100 MB for URL input. [3][2]"
+    },
+    {
+      "q": "Does the Fast Mode guide guarantee how quickly it responds?",
+      "a": "The guide describes how it responds, but we did not verify a specific turnaround time. [3]"
+    }
+  ]
+}

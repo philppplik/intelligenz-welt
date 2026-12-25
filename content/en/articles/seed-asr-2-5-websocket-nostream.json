@@ -1,0 +1,95 @@
+{
+  "slug": "seed-asr-2-5-websocket-nostream",
+  "lang": "en",
+  "type": "news",
+  "title": "What Seed ASR 2.5's WebSocket update confirms",
+  "dek": "BytePlus confirms 2.5 for bigmodel_nostream. The API takes incoming audio packets, but that does not mean it supplies live text for live captions.",
+  "published": "2026-12-25T20:43:23+01:00",
+  "modified": "2026-12-25T20:43:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Speech-to-Text",
+    "API"
+  ],
+  "key_takeaways": [
+    "BytePlus confirms Seed ASR 2.5 for bigmodel_nostream with the existing resource ID. [1]",
+    "The same note does not cover bigmodel_async. [1]",
+    "bigmodel_nostream accepts packets without returning a fresh transcript after each packet. [1]"
+  ],
+  "hero": {
+    "alt": "Coiled microphone cable",
+    "caption": "Coiled microphone cable.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Seed ASR 2.5 update makes a distinction between how audio travels and how recognition results come back. BytePlus explicitly maps 2.5 to the bigmodel_nostream WebSocket mode paired with volc.seedasr.sauc.duration. A client can send audio in packets as it arrives. That does not mean BytePlus continuously returns the spoken words as text. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Not every message contains a transcript"
+    },
+    {
+      "t": "p",
+      "x": "BytePlus describes one response per incoming packet. Its overview says recognition results arrive once the input exceeds 15 seconds or the client sends the final packet. An application should distinguish between an active connection, receipt of audio and visible text. Depending on the stage of the exchange, the connection can still work without any text on screen. That matters differently to an application recognizing a short command and to one preparing a transcript after a discussion. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The optimized bidirectional mode, bigmodel_async, has a different response pattern. BytePlus says it can reply when recognition changes and documents an optional second pass. The 2.5 note does not mention this path. Older tables and examples on the same page still label the resource as 2.0. That does not establish a service-wide upgrade or prove which model currently runs behind the bidirectional path. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Measure the delay that actually affects the user"
+    },
+    {
+      "t": "p",
+      "x": "A live-caption tool can measure time to the first visible word and the difference between partial and final text. A tool for reviewing completed conversations can instead measure time until a final transcript and the effort needed to correct it. The tests are not interchangeable just because both applications use a WebSocket. The documentation shows the Singapore host for the international API. It does not establish network latency from Europe or the model used in other regions. [1]"
+    },
+    {
+      "t": "p",
+      "x": "What matters in an application is when a usable result arrives. That depends on the path, not just the model name. We verified the documentation but did not open a paid WebSocket session or attempt a local latency measurement. The change does not justify treating an existing bidirectional integration as an upgrade already verified. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The file APIs are different again. Standard returns a job to query later, while Fast Mode delivers the complete transcript in one HTTP response. Keep these paths separate in timing reports and define the moment at which a useful result first becomes visible to an actual user. [2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "BytePlus WebSocket ASR modes",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrstreaming",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submit task",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Fast Mode: Flash API",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submission and query workflow",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a WebSocket automatically give you live captions?",
+      "a": "No. Sending audio in packets and continuously receiving recognized text are different features. [1]"
+    },
+    {
+      "q": "Why do examples still say 2.0?",
+      "a": "The page retains older model labels. The explicit 2.5 note names only bigmodel_nostream and its resource ID. [1]"
+    }
+  ]
+}

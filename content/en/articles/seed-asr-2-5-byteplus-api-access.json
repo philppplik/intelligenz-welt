@@ -1,0 +1,111 @@
+{
+  "slug": "seed-asr-2-5-byteplus-api-access",
+  "lang": "en",
+  "type": "news",
+  "title": "Seed ASR 2.5 confirmed on three BytePlus API paths",
+  "dek": "BytePlus names Seed ASR 2.5 for Standard and Fast file transcription and one WebSocket mode. Its update does not confirm 2.5 across all streaming modes.",
+  "published": "2026-12-25T20:43:23+01:00",
+  "modified": "2026-12-25T20:43:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Speech-to-Text",
+    "API"
+  ],
+  "key_takeaways": [
+    "Standard file ASR uses 2.5 under volc.seedasr.auc. [1][2]",
+    "Fast Mode uses 2.5 under volc.seedasr.auc_turbo. [3]",
+    "For WebSocket, only bigmodel_nostream with volc.seedasr.sauc.duration is explicitly mapped to 2.5. [4]"
+  ],
+  "hero": {
+    "alt": "Vintage broadcast microphone",
+    "caption": "Vintage broadcast microphone.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "BytePlus now explicitly names Seed ASR 2.5 in three international speech recognition API guides. Standard file processing creates a job. Fast Mode returns a transcript in the HTTP response. A WebSocket mode takes audio in packets, but that does not mean it emits a continuously updated transcript. The change concerns speech recognition, not voice generation. [1][3][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What changes in the documented interface"
+    },
+    {
+      "t": "p",
+      "x": "BytePlus maps volc.seedasr.auc to standard file processing and volc.seedasr.auc_turbo to Fast Mode. For WebSocket, the confirmation is specifically for bigmodel_nostream paired with volc.seedasr.sauc.duration. These are existing resource IDs. A client that already calls one of those paths does not need to send a new model name just to select 2.5. That does not mean it will see the same transcripts or the same types of mistakes as before. [1][3][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "The examples use the international Singapore host. The pages were updated on December 25, 2026. That date tells us when the documentation was updated, not when every account started using the new model. The guides do not confirm availability in other regions or give a precise activation time. We did not make a paid call. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What the WebSocket note leaves open"
+    },
+    {
+      "t": "p",
+      "x": "Older examples and a resource table on the same page still name Seed ASR 2.0. The new note is narrower: it says bigmodel_nostream uses 2.5. It does not say that about bigmodel_async, the separate bidirectional path that can respond when recognition results change. A resource ID alone cannot prove that two paths use the same model. [4]"
+    },
+    {
+      "t": "p",
+      "x": "For a migration test, record the endpoint, resource ID and account or region separately so any change can be traced to a specific setup. Existing listed file rates are $0.12 per audio hour for Standard and $0.36 for Fast Mode, not newly announced 2.5 prices. Artificial Analysis reports 1.59% in its non-streaming word error rate index. It did not establish that rate for live captions. [5][6]"
+    },
+    {
+      "t": "p",
+      "x": "The public sources describe hosted API access, not a public download of the weights. Reading the API guides is also not the same as confirming a successful call from an enabled customer account. [1][3][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "For an existing integration, this is a reason to test a small set of known recordings before the next release. An unchanged path can simplify migration without proving that timestamps or individual words remain unchanged."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BytePlus Standard ASR: submit task",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submission and query workflow",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Fast Mode: Flash API",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus WebSocket ASR modes",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrstreaming",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus ASR pricing",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrbilling",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Artificial Analysis: Seed ASR 2.5 non-streaming benchmark",
+      "url": "https://artificialanalysis.ai/speech-to-text/models/seed-asr",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do users need a new resource ID?",
+      "a": "No. BytePlus lists the existing IDs for the three confirmed paths. [1][3][4]"
+    },
+    {
+      "q": "Is the documentation timestamp the go-live time?",
+      "a": "No. The pages were updated December 25, 2026, but do not establish when the service actually switched. [1][3][4]"
+    }
+  ]
+}

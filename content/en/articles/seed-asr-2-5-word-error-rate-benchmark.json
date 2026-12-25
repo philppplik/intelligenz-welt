@@ -1,0 +1,95 @@
+{
+  "slug": "seed-asr-2-5-word-error-rate-benchmark",
+  "lang": "en",
+  "type": "news",
+  "title": "What Seed ASR 2.5's 1.59% word error rate measures",
+  "dek": "Artificial Analysis reports a 1.59% word error rate for Seed ASR 2.5. The result comes from a non-streaming benchmark and does not cover every use case.",
+  "published": "2026-12-25T20:43:23+01:00",
+  "modified": "2026-12-25T20:43:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Speech-to-Text",
+    "API"
+  ],
+  "key_takeaways": [
+    "Artificial Analysis reports 1.59% for Seed ASR 2.5 in its non-streaming index. [1]",
+    "AA-AgentTalk counts for 50%; VoxPopuli-Cleaned-AA and Earnings22-Cleaned-AA each count for 25%. [1]",
+    "The WebSocket documentation gives no basis for transferring this error rate to live captions. [2][1]"
+  ],
+  "hero": {
+    "alt": "Metal tuning fork",
+    "caption": "Metal tuning fork.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Artificial Analysis reports 1.59% for BytePlus Seed ASR 2.5 in its non-streaming word error rate index. The benchmark compares transcripts with references under its own test conditions. The number does not imply the same proportion of mistakes in every conversation. It can help compare results scored under the same method. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the average depends on the recordings"
+    },
+    {
+      "t": "p",
+      "x": "Artificial Analysis describes about eight hours of material. AA-AgentTalk makes up 50% of the score. VoxPopuli-Cleaned-AA and Earnings22-Cleaned-AA each make up 25%. The result depends on that choice of recordings and weights. Audio from a different workplace can contain other accents, microphones and specialist terms. A single score does not show which conditions cause the most trouble. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The practical impact of an error can vary, too. A wrong filler word may have little effect on the meaning of a conversation, while a wrong price, date or person's name may change what someone does next. An evaluation can report mistakes in those categories separately. That helps distinguish the count of errors from the consequences of any one mistake."
+    },
+    {
+      "t": "h2",
+      "x": "When to design a different test"
+    },
+    {
+      "t": "p",
+      "x": "A team making live captions needs to measure delay, changes to previous words and the text that remains at the end of each segment. The published score comes from a non-streaming comparison. It does not measure how soon words appear after an incoming audio packet. BytePlus also documents different WebSocket modes and names 2.5 only for bigmodel_nostream. This score does not verify quality in an ongoing stream. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "For file workflows, compare transcripts against manually verified references from representative recordings and record the exact endpoint. BytePlus lists two file APIs. The shared model name does not take the place of testing the intended mode. We verified the published index and did not run our own speech recognition evaluation. [3][4][1]"
+    },
+    {
+      "t": "p",
+      "x": "A local evaluation can report short commands, longer conversations and clips with background noise separately. It can record substitutions, deletions and insertions for each group. This exposes differences that a single average hides. Two systems with the same error count can have very different patterns if one repeatedly misses names and the other mostly struggles with filler words. Review the words that have to survive the workflow unchanged."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Artificial Analysis: Seed ASR 2.5 non-streaming benchmark",
+      "url": "https://artificialanalysis.ai/speech-to-text/models/seed-asr",
+      "publisher": "Artificial Analysis",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus WebSocket ASR modes",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrstreaming",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submit task",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Fast Mode: Flash API",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the score establish accuracy on German audio?",
+      "a": "No. It is a weighted index score, not a measurement for every type of German audio or local recording. [1]"
+    },
+    {
+      "q": "Does WER measure how soon text appears?",
+      "a": "No. Word errors and time until text appears are separate measurements. [2][1]"
+    }
+  ]
+}

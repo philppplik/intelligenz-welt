@@ -1,0 +1,109 @@
+{
+  "slug": "seed-asr-2-5-standard-fast-dateien",
+  "lang": "de",
+  "type": "news",
+  "title": "Seed ASR 2.5: Standard und Fast Mode im Vergleich",
+  "dek": "Zwei Datei-APIs nutzen Seed ASR 2.5. Standard verarbeitet einen Auftrag im Hintergrund; Fast Mode liefert die Abschrift direkt in der HTTP-Antwort.",
+  "published": "2026-12-25T20:43:23+01:00",
+  "modified": "2026-12-25T20:43:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Speech-to-Text",
+    "API"
+  ],
+  "key_takeaways": [
+    "Standard erstellt eine Aufgabe und liefert das Ergebnis über einen separaten Abruf. [1][2]",
+    "Fast Mode liefert die Abschrift in einer HTTP-Antwort. [3]",
+    "BytePlus ordnet beide bestehenden Ressourcen-IDs Seed ASR 2.5 zu. [1][3][2]"
+  ],
+  "hero": {
+    "alt": "Archivlade mit Tonband",
+    "caption": "Archivlade mit Tonband.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Eine bereits vorliegende Aufnahme kann bei BytePlus über zwei Datei-APIs an Seed ASR 2.5 gehen. Dieselbe Modellbezeichnung ändert nichts am Unterschied im Ablauf: Der Standarddienst nimmt eine Aufgabe an und der Client holt das Ergebnis später ab. Fast Mode gibt die Abschrift in der Antwort des ursprünglichen HTTP-Aufrufs zurück. Das sind zwei verschiedene Schnittstellen für denselben Modellnamen und keine zwei gemessenen Genauigkeitsstufen. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Standard trennt die Annahme vom Ergebnis"
+    },
+    {
+      "t": "p",
+      "x": "Beim Standardmodus speichert der Client eine eindeutige Kennung für den Auftrag. Ein späterer Abruf verwendet dieselbe Kennung. Die Dokumentation unterscheidet unter anderem wartende, laufende und abgeschlossene Aufgaben. Technisch kann der Client also den Status abfragen, ohne die Datei für jeden Versuch erneut einzureichen. Die Doku nennt als Grenzen weniger als fünf Stunden und weniger als 512 MB. Die Seite sagt, dass Ergebnisse innerhalb von drei Stunden bereitgestellt und innerhalb von sieben Tagen nach dem Einreichen abgefragt werden müssen. Das sind Angaben des Anbieters, keine von uns gemessenen Laufzeiten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Fast Mode hält die Antwort im ursprünglichen Aufruf"
+    },
+    {
+      "t": "p",
+      "x": "Fast Mode nutzt einen eigenen Pfad. Laut Anleitung kann die Audioeingabe als URL oder in Base64-kodierter Form übergeben werden. Für die URL nennt die Doku bis zu zwei Stunden und 100 MB. Wenn die Abschrift gebraucht wird, bevor ein anderer Schritt beginnen kann, entfällt der separate Statusabruf. Der Client muss dennoch auf Verarbeitung und Netz warten. Aus einer einzelnen Antwort folgt kein fester Zeitvorteil für jede Datei, und Fast Mode liefert keine laufenden Untertitel für ein noch nicht abgeschlossenes Gespräch. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Wahl zählt daher das Ziel: lange Aufnahmen mit Hintergrundverarbeitung oder eine fertige Abschrift im selben Aufruf. Dateiformat, Aufbau der Anwendung und Fehlerbehandlung beeinflussen diese Entscheidung. Eine Redaktion könnte das an einer kurzen Sprachdatei und einer langen Gesprächsaufnahme testen, mit beiden Modi unter denselben Bedingungen und ohne reale Kundengespräche in den Versuch zu nehmen. Die reine Abrufzeit sollte sie dabei getrennt von Wartezeit und manueller Korrektur notieren."
+    },
+    {
+      "t": "p",
+      "x": "Intelligenz Welt hat die dokumentierten Wege verglichen und keine Audiodateien an den Dienst übertragen. Die Dokumentationsänderung vom 25. Dezember 2026 bestätigt die Modellzuordnung auf beiden Pfaden, nicht die Überlegenheit eines Modus bei der Erkennungsqualität. [1][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Test sollte außerdem klar sein, wie der Client eine abgebrochene Verbindung oder einen noch laufenden Auftrag anzeigt. Eine zweite Aufnahme sollte nicht bloß deshalb verarbeitet werden, weil das Ergebnis der ersten noch nicht vorliegt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BytePlus Standard ASR: submit task",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submission and query workflow",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Fast Mode: Flash API",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welcher Weg ist für längere Aufnahmen dokumentiert?",
+      "a": "Standard: BytePlus nennt unter fünf Stunden und unter 512 MB. Für Fast Mode nennt die Doku bei URL-Eingabe bis zu zwei Stunden und 100 MB. [3][2]"
+    },
+    {
+      "q": "Gilt für Fast Mode eine garantierte Antwortzeit?",
+      "a": "Die geprüfte Anleitung beschreibt die Antwortform, belegt aber keine von uns verifizierte Antwortzeit. [3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Zwei Datei-APIs nutzen Seed ASR 2.5. Standard verarbeitet einen Auftrag im Hintergrund; Fast Mode liefert die Abschrift direkt in der HTTP-Antwort.",
+  "related": [
+    "seed-asr-2-5-byteplus-api",
+    "seed-asr-2-5-websocket-nostream",
+    "seed-asr-2-5-audiostunden-preise",
+    "seed-asr-2-5-word-error-rate-benchmark"
+  ],
+  "short_answer": "BytePlus nennt Seed ASR 2.5 sowohl für Standard-Datei-ASR als auch für Fast Mode. Standard nutzt einen separaten Abruf für fertige Aufgaben. Fast Mode antwortet auf denselben HTTP-Aufruf. Die beiden Wege unterscheiden sich neben der Antwortform auch bei den dokumentierten Größen- und Zeitgrenzen von Audiodateien.",
+  "internal_link_proposals": [
+    "seed-asr-2-5-byteplus-api",
+    "seed-asr-2-5-websocket-nostream",
+    "seed-asr-2-5-audiostunden-preise",
+    "seed-asr-2-5-word-error-rate-benchmark"
+  ],
+  "backlink_proposals": [
+    "seed-asr-2-5-byteplus-api",
+    "seed-asr-2-5-websocket-nostream"
+  ]
+}

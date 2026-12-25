@@ -1,0 +1,119 @@
+{
+  "slug": "seed-asr-2-5-websocket-nostream",
+  "lang": "de",
+  "type": "news",
+  "title": "Seed ASR 2.5: Was der WebSocket-Modus bestätigt",
+  "dek": "BytePlus bestätigt 2.5 für bigmodel_nostream. Audio kommt in Paketen an, die Erkennung läuft aber nicht als fortlaufende Abschrift für Live-Untertiteln.",
+  "published": "2026-12-25T20:43:23+01:00",
+  "modified": "2026-12-25T20:43:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ByteDance",
+    "Speech-to-Text",
+    "API"
+  ],
+  "key_takeaways": [
+    "BytePlus bestätigt Seed ASR 2.5 für bigmodel_nostream mit bestehender Ressourcen-ID. [1]",
+    "Die Bestätigung gilt nicht automatisch für bigmodel_async. [1]",
+    "bigmodel_nostream nimmt Pakete an, ohne nach jedem Paket eine neue Abschrift zu liefern. [1]"
+  ],
+  "hero": {
+    "alt": "Aufgerolltes Mikrofonkabel",
+    "caption": "Aufgerolltes Mikrofonkabel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Bei Seed ASR 2.5 ist der Unterschied zwischen Übertragung und Erkennung entscheidend. BytePlus bestätigt den Modellstand ausdrücklich für den WebSocket-Modus bigmodel_nostream in Verbindung mit volc.seedasr.sauc.duration. Der Client kann Audio schon während einer Aufnahme in Paketen übertragen. Das bedeutet aber nicht, dass BytePlus den gesprochenen Text gleichzeitig Wort für Wort fortschreibt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Nicht jede Nachricht enthält eine Abschrift"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter beschreibt je eine Antwort auf eingehende Pakete. Laut Übersicht kommen Erkennungsergebnisse erst, wenn das gesendete Audio länger als 15 Sekunden ist oder der Client das letzte Paket markiert. Ein Anwendungsfenster sollte daher zwischen einer bestätigten Verbindung, dem Eingang von Audiodaten und sichtbarem Text unterscheiden. Die Ausgabe kann je nach Protokollphase ausbleiben, obwohl die Verbindung weiter funktioniert. Diese Eigenschaft ist für kurze Sprachbefehle anders zu bewerten als für die Nachbearbeitung eines Gesprächs. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der optimierte bidirektionale Modus bigmodel_async hat eine andere Antwortlogik. BytePlus beschreibt dort Antworten, wenn sich die Erkennung ändert, und dokumentiert einen zusätzlichen Korrekturdurchgang als Option. Die 2.5-Notiz nennt den Pfad nicht. Alte Tabellen und Beispiele auf derselben Seite verwenden für die Ressourcen-ID noch die Version 2.0. Daraus lässt sich weder ein vollständiger Rollout noch sicher der heute intern laufende Stand des bidirektionalen Pfads ableiten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Latenz gehört in den konkreten Testaufbau"
+    },
+    {
+      "t": "p",
+      "x": "Eine Anwendung für Live-Untertitel sollte die Zeit bis zum ersten sichtbaren Wort und die Abweichung zwischen vorläufigem und endgültigem Text messen. Eine Anwendung für die nachträgliche Auswertung kann stattdessen die Zeit bis zur fertigen Abschrift und den Korrekturaufwand erfassen. Die Tests sind nicht austauschbar, auch wenn beide Systeme einen WebSocket öffnen. Die Dokumentation nennt den internationalen Host in Singapur. Daraus folgen keine verbindlichen Werte für Netzwege aus Europa oder ein Modellstand in anderen Regionen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für Nutzer zählt am Ende, wann sie welche Ausgabe sehen und ob sie ihr vertrauen können. Dafür ist der gewählte Pfad mindestens so wichtig wie der Modellname. Intelligenz Welt hat die schriftliche Zuordnung geprüft, keine kostenpflichtige WebSocket-Sitzung geöffnet und keine eigenen Latenzen gemessen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Wartezeit ist nicht mit den beiden Datei-APIs vergleichbar. Bei Standard wird später ein Auftrag abgefragt, Fast Mode gibt die komplette Abschrift mit einer HTTP-Antwort zurück. Ein Test muss daher die jeweilige Stelle benennen, an der für den Nutzer zum ersten Mal Text sichtbar wird. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Gleichzeitig bleibt der Ausgabemodus eine Frage der Bedienung und nicht nur der Schnittstelle."
+    }
+  ],
+  "sources": [
+    {
+      "title": "BytePlus WebSocket ASR modes",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asrstreaming",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submit task",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofilesubmittask",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Fast Mode: Flash API",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile-flash",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "BytePlus Standard ASR: submission and query workflow",
+      "url": "https://docs.byteplus.com/en/docs/byteplusvoice/asraudiofile",
+      "publisher": "BytePlus",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bedeutet ein WebSocket automatisch Live-Untertitel?",
+      "a": "Nein. Transport als Audiopakete und fortlaufende Erkennung sind unterschiedliche Eigenschaften. [1]"
+    },
+    {
+      "q": "Warum steht im Beispiel noch 2.0?",
+      "a": "Die Seite enthält ältere Bezeichnungen. Die ausdrückliche 2.5-Notiz nennt nur bigmodel_nostream und die zugehörige Ressourcen-ID. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "BytePlus bestätigt 2.5 für bigmodel_nostream. Audio kommt in Paketen an, die Erkennung läuft aber nicht als fortlaufende Abschrift für Live-Untertiteln.",
+  "related": [
+    "seed-asr-2-5-byteplus-api",
+    "seed-asr-2-5-standard-fast-dateien",
+    "seed-asr-2-5-audiostunden-preise",
+    "seed-asr-2-5-word-error-rate-benchmark"
+  ],
+  "short_answer": "Seed ASR 2.5 ist laut BytePlus dem WebSocket-Pfad bigmodel_nostream mit volc.seedasr.sauc.duration zugeordnet. Audio wird paketweise gesendet. Erkennungsergebnisse folgen erst, wenn die Eingabe länger als 15 Sekunden ist oder das Ende signalisiert wird. Für den bidirektionalen Modus bigmodel_async dokumentiert dieselbe Seite keine entsprechende Zuordnung zu 2.5.",
+  "internal_link_proposals": [
+    "seed-asr-2-5-byteplus-api",
+    "seed-asr-2-5-standard-fast-dateien",
+    "seed-asr-2-5-audiostunden-preise",
+    "seed-asr-2-5-word-error-rate-benchmark"
+  ],
+  "backlink_proposals": [
+    "seed-asr-2-5-byteplus-api",
+    "seed-asr-2-5-standard-fast-dateien"
+  ]
+}
