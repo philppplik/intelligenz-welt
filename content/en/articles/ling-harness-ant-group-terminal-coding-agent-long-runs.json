@@ -1,0 +1,144 @@
+{
+  "slug": "ling-harness-ant-group-terminal-coding-agent-long-runs",
+  "lang": "en",
+  "type": "news",
+  "title": "Ling-Harness: Ant Group Open-Sources a Coding Agent for Hours-Long Runs",
+  "dek": "Ant Group's inclusionAI published Ling-Harness v1.0.0 on 24 December 2026: an MIT-licensed terminal coding agent built on pi that puts recovery, compaction and verification into code, not prompts.",
+  "published": "2026-12-25T09:58:28+01:00",
+  "modified": "2026-12-25T09:58:28+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Ling-Harness",
+    "inclusionAI",
+    "Ant Group",
+    "coding agent",
+    "agent harness",
+    "lingcode",
+    "open source"
+  ],
+  "key_takeaways": [
+    "Ant Group's inclusionAI published Ling-Harness v1.0.0 on 24 December 2026, one day after creating the repository, under the MIT license as a derivative of Mario Zechner's pi. [1][2]",
+    "The terminal agent, run as lingcode, is built for jobs that run for hours across many files and several context compactions, not for quick interactive chat. [1][3]",
+    "Its guiding principle is that discipline belongs in the harness's deterministic logic, not in prompts that rely on the model to comply: degenerate output is repaired, compaction keeps the task anchored, and tool semantics are fixed. [1][3]",
+    "Release archives cover macOS, Linux and Windows on x64 and arm64, each bundling its own runtime so Node.js is not required, with a SHA256SUMS file and no self-update. [1][2]",
+    "There is no built-in permission system: Ling-Harness runs with the permissions of whoever launched it, so the project itself recommends a container or sandbox for stronger boundaries. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Rigging workshop in evening light with a long blue safety rope running through steel pulleys and carabiners across wooden beams, coiled ropes and harnesses on the wall",
+    "caption": "A harness for the long route: Ling-Harness moves recovery, compaction and verification into deterministic code. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most coding agents are built around a conversation. Ling-Harness is built around a shift. Ant Group's inclusionAI published version 1.0.0 on 24 December 2026, one day after creating the repository, and describes it as a terminal coding agent for long-horizon work: an interactive command line tool that reads, edits, runs commands and manages sessions while a job runs for hours, across many files and several context compactions. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The project is open source under the MIT license and is a derivative work of pi by Mario Zechner, with no affiliation or endorsement from the pi project. It keeps pi's agent loop and adds harness-level mechanisms aimed at long runs, shipped as built-in plugins that are on by default and can be switched off individually. The verification loop is the exception: it is opt-in. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Discipline in code, not in the prompt"
+    },
+    {
+      "t": "p",
+      "x": "The stated principle is the interesting part. Ling-Harness argues that the discipline long runs need belongs in the harness's deterministic logic, not in prompts that rely on the model to comply. That is a direct answer to a familiar failure: over hours, a model forgets instructions, repeats itself, or loses the original task when its context is compacted into a summary. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "So the harness repairs degenerate output instead of accepting it. It sanitises broken or repetitive output, deterministically rebuilds literal tool-call frames before retrying, grades partial recovery, and as a last resort blocks a command whose output keeps repeating identically, or trips a breaker that ends the run. A loop stops being an open session burning tokens and becomes a controlled stop. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Compaction that does not lose the task"
+    },
+    {
+      "t": "p",
+      "x": "Context compaction is where long agent runs quietly go wrong: the summary gets shorter and the task gets vaguer. Ling-Harness calls its approach faithful compaction, with the goal stated as not losing the task rather than merely shortening the context. The task statement stays anchored, summaries keep verbatim sections, tool output keeps both ends, and the compaction threshold is coupled to the output budget. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "A guided workflow applies the same idea to process. Explore, reproduce, fix and verify become context facts and a contract, rather than a prompt the model is asked to remember. Deterministic tool semantics fix the points where long tasks hang, namely command timeout, working-directory persistence and exit codes, plus edit tolerance and miss diagnostics. Chinese developer documentation gives shell commands a default timeout of 600 seconds, according to DiffVibe's reading of the repository. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Sub-agents, verification and four ways to run it"
+    },
+    {
+      "t": "p",
+      "x": "The primary agent can delegate to sub-agents that work in parallel and report back through the session. The optional verification loop runs a review in an independent read-only context whose conclusions are mechanically checkable, which is firmer evidence than another natural-language opinion from the same agent that wrote the code. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Beyond the interactive terminal interface, Ling-Harness runs headless, as an RPC server for process integration, and as an SDK for embedding in other applications. To use a model, you sign in with a subscription or an API-key provider, or export the provider's standard environment variable before starting. There is no hosted service and no telemetry endpoint of its own, and network access comes down to the providers you configure and downloads you trigger. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Install, and the caveat that matters"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Archives cover macOS, Linux and Windows on both x64 and arm64, each bundling its own runtime, so Node.js is not required. There is no npm package, no installer script and no self-update; upgrading means downloading a newer release. [1][2]",
+        "Each release publishes a SHA256SUMS file alongside the archives, so a download can be verified before it runs. [1]",
+        "Building from source requires Node.js 22.19 or newer, and neither the build nor the tests need network access. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The material caveat is permissions. Ling-Harness does not include a built-in permission system for restricting filesystem, process, network or credential access. By default it runs with the permissions of the user and process that launched it, and the project says plainly that anyone who needs stronger boundaries should run it inside a container or sandbox. For an agent designed to work unattended for hours, that boundary is not a footnote, it is the deployment decision. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "It is also brand new. The repository was created on 23 December 2026, version 1.0.0 followed a day later, and early counts reported on 25 December were still in the low double digits for stars, with 17 commits. Treat it as a fresh fork with a clear thesis, not a settled tool. The thesis is testable, though: if harness-level recovery and faithful compaction hold up on real multi-hour jobs, the advantage will show in finished runs, not in a benchmark table, and none has been published yet. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Ling-Harness?",
+      "a": "An MIT-licensed terminal coding agent from Ant Group's inclusionAI, published as v1.0.0 on 24 December 2026 and run as lingcode. It is built for coding jobs that run for hours across many files and several context compactions. [1][2]"
+    },
+    {
+      "q": "How is Ling-Harness different from other coding agents?",
+      "a": "It puts discipline into the harness's deterministic logic instead of prompts: degenerate output is repaired or blocked, compaction keeps the task statement anchored, and command timeout, working directory and exit codes have fixed semantics. [1][3]"
+    },
+    {
+      "q": "Is Ling-Harness open source?",
+      "a": "Yes, under the MIT license. It is a derivative work of pi by Mario Zechner, explicitly not affiliated with or endorsed by the pi project, and contributions are accepted under Ant Group's contributor license agreement. [1]"
+    },
+    {
+      "q": "Which platforms does Ling-Harness support?",
+      "a": "Release archives cover macOS, Linux and Windows on x64 and arm64, each bundling its own runtime so Node.js is not required. There is no npm package and no self-update. [1][2]"
+    },
+    {
+      "q": "Does Ling-Harness restrict what the agent can access?",
+      "a": "No. It has no built-in permission system for filesystem, process, network or credential access and runs with the permissions of whoever launched it. The project recommends a container or sandbox for stronger boundaries. [1]"
+    },
+    {
+      "q": "Which models can Ling-Harness use?",
+      "a": "You sign in with a subscription or an API-key provider, or export the provider's standard environment variable before starting. The harness itself has no hosted service and no telemetry endpoint. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/Ling-Harness repository and README",
+      "publisher": "GitHub",
+      "url": "https://github.com/inclusionAI/Ling-Harness",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ling-Harness: Ant Group's MIT terminal coding agent built on pi",
+      "publisher": "Poixe AI Blog",
+      "url": "https://poixeai.github.io/blog/posts/en/ling-harness-lingcode/",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Ant Group open-sources Ling-Harness for hours-long coding jobs",
+      "publisher": "DiffVibe",
+      "url": "https://diffvibe.com/articles/ant-group-open-sources-ling-harness-for-hours-long-coding-jobs",
+      "accessed": "2026-12-25"
+    }
+  ]
+}
