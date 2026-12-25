@@ -1,0 +1,115 @@
+{
+  "slug": "mobius-1-0-128-4096-fragen-schnittstellen",
+  "lang": "de",
+  "type": "news",
+  "title": "MOBIUS 1.0: Warum 128 und 4.096 beide stimmen",
+  "dek": "Die Modellmethode erlaubt bis zu 128 Fragen, die vLLM-SR-Runtime bis zu 4.096. Beide Zahlen beziehen sich auf Entscheidungen über eine gemeinsame Eingabe.",
+  "published": "2026-12-25T23:54:57+01:00",
+  "modified": "2026-12-25T23:54:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Entscheidungsmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "128 und 4.096 gehören zu verschiedenen Schnittstellen. [1]",
+    "Die Fragen teilen sich in beiden Fällen denselben gelesenen Inhalt. [1]",
+    "Die FP8-Runtime-Messung berichtet 542 ms für 128 und 2,7 s für 1.024 Fragen. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Metallregister mit vielen Schlitzen",
+    "caption": "Metallregister mit vielen Schlitzen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Für MOBIUS-1 listet die Entwicklerkarte zwei Fragegrenzen. Die Modellmethode `model.decide()` nimmt bis zu 128 Fragen in einem Aufruf. Die vLLM-SR-Runtime führt bis zu 4.096 pro Anfrage. Der Bezugspunkt ist in beiden Fällen derselbe einmal gelesene Inhalt. Daraus folgt keine Zahl paralleler Chat-Generierungen, und die größeren Werte der Runtime lassen sich nicht ungeprüft auf einen Aufruf der Modellmethode übertragen. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich der Einleseschritt teilt"
+    },
+    {
+      "t": "p",
+      "x": "Der Kern verarbeitet einen Eingang für mehrere Entscheidungen und liest deren Ergebnisse an eigenen Positionen aus. Wenn ein Team aus einem PDF sowohl eine Dokumentart als auch eine Dringlichkeitsstufe bestimmen möchte, müssen die beiden Fragen nicht bedeuten, dass dieselbe Eingabe als zwei getrennte Gespräche verarbeitet wird. Ein Stapel unterschiedlicher PDFs wäre dagegen ein anderer Arbeitsauftrag. Die Karte führt eine zweite Verarbeitung für die Fragen der Erweiterungen auf. Die Aussage zum gemeinsamen Einlesen bedeutet nicht, dass jeder Fragetyp exakt denselben Rechenaufwand hat. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Anbieter gemessen hat"
+    },
+    {
+      "t": "p",
+      "x": "Für 128 Fragen zu einem Text mit 2.000 Tokens nennt der Hersteller 542 Millisekunden im Median. Für 1.024 Fragen nennt er 2,7 Sekunden. Die Werte gehören zu FP8, zur vLLM-SR-Runtime und zu einer AMD Instinct MI325X. Die maximale Fragezahl ist keine Messung für einen Auftrag mit dieser Zahl. Auch der 542-ms-Wert ist kein Versprechen für Bilder, lange PDFs, andere Geräte oder einen Auftrag mit vielen Erweiterungen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein eigener Vergleich die Zahlen trennt"
+    },
+    {
+      "t": "p",
+      "x": "Eine sinnvolle Messung notiert die Schnittstelle, die Präzision, die Länge der Eingabe, die Zahl der Fragen und welche Typen vorkommen. Ein Durchsatztest mit vielen Dokumenten liefert etwas anderes als die Zeit bis zu allen Fragen über ein einziges Dokument. Auch die Zeit zwischen Anfrage und Antwort aus Nutzersicht kann von einem ausgewählten Median auf einem einzelnen Gerät abweichen. Intelligenz Welt hat die Originaldokumentation geprüft, aber weder einen öffentlichen API-Aufruf noch eine eigene Laufzeitmessung durchgeführt. Damit bleiben die genannten Zeiten Ergebnisse des dort beschriebenen Tests. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Zur Planung gehört auch das Kontextlimit. Die Karte nennt 65.536 Positionen für die Eingabe und die längste Frage sowie getrennte Grenzen für Bilder, Videos und PDF-Seiten. Eine maximal unterstützte Zahl an Fragen ist daher keine Aussage darüber, dass beliebig lange oder beliebig viele Eingabedateien verarbeitet werden. Wer die Ergebnisse für einen Dienst dimensioniert, sollte Mediengrenzen, Fragelimit und beobachtete Antwortzeiten jeweils als eigene Angaben führen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1 model card, formats and question limits",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 evaluation and timing notes",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/EVALUATION.md",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 FP8 card",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-FP8",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Public model files",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/tree/main",
+      "publisher": "Hugging Face / vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 4.096 gleichzeitig laufende Gespräche belegt?",
+      "a": "Nein. Die Grenze betrifft die Zahl strukturierter Fragen zu einer Eingabe pro Runtime-Anfrage. [1]"
+    },
+    {
+      "q": "Ist 542 ms eine garantierte Latenz?",
+      "a": "Nein. Es ist der Median in einem bestimmten Herstelleraufbau. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Die Modellmethode erlaubt bis zu 128 Fragen, die vLLM-SR-Runtime bis zu 4.096. Beide Zahlen beziehen sich auf Entscheidungen über eine gemeinsame Eingabe.",
+  "related": [
+    "mobius-1-0-entscheidungsmodell-128-fragen-eine-eingabe",
+    "mobius-1-0-kernfunktionen-erweiterungen",
+    "mobius-1-0-gewichte-bf16-fp8-int4-api",
+    "mobius-1-0-decision-bench-jev-kalibrierung"
+  ],
+  "short_answer": "Bei MOBIUS-1 nennt das Team bis zu 128 Fragen pro Aufruf der Modellmethode und bis zu 4.096 je Anfrage in der vLLM-SR-Runtime. Beide Limits betreffen Fragen zu einer gemeinsamen Eingabe. Der Hersteller misst 542 Millisekunden für 128 Fragen nur im angegebenen FP8-Runtime-Aufbau.",
+  "internal_link_proposals": [
+    "mobius-1-0-entscheidungsmodell-128-fragen-eine-eingabe",
+    "mobius-1-0-kernfunktionen-erweiterungen",
+    "mobius-1-0-gewichte-bf16-fp8-int4-api",
+    "mobius-1-0-decision-bench-jev-kalibrierung"
+  ],
+  "backlink_proposals": [
+    "mobius-1-0-entscheidungsmodell-128-fragen-eine-eingabe",
+    "mobius-1-0-kernfunktionen-erweiterungen"
+  ]
+}

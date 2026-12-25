@@ -1,0 +1,83 @@
+{
+  "slug": "mobius-1-0-core-decisions-and-extensions",
+  "lang": "en",
+  "type": "news",
+  "title": "What MOBIUS 1.0 returns from each question type",
+  "dek": "MOBIUS separates choice, yes/no and score from six extensions. Text spans, image boxes and video tracks use their own formats and supported media.",
+  "published": "2026-12-25T23:54:57+01:00",
+  "modified": "2026-12-25T23:54:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Entscheidungsmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Choice, Yes/No and Score are the core types. [1]",
+    "Six extensions return different structures for distinct jobs. [1][2]",
+    "Supported input media depend on the question type. [1]"
+  ],
+  "hero": {
+    "alt": "Prism splitting a beam of light",
+    "caption": "Prism splitting a beam of light.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "MOBIUS-1 makes structured decisions. Its core uses Choice, Yes/No and Score. Choice returns an option and probabilities for the available options. Yes/No answers a binary question. Score assigns a level on a described scale and returns a distribution over levels. An output therefore depends on the input, the question and the supplied criteria. It is not an explanation or paragraph composed by a chat model. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Six extensions for different jobs"
+    },
+    {
+      "t": "p",
+      "x": "Extract finds a field value, such as a date, and can return a normalized version. Span finds words or phrases that match specified labels. Verify estimates whether the supplied source supports an answer and can flag unsupported words. Relation assigns a documented relationship to an entity pair. Box locates a described region in an image. Track follows a target at sampled moments in a video. The developer documents different outputs and evaluation results for these types rather than one score for the extensions. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Media support depends on the type"
+    },
+    {
+      "t": "p",
+      "x": "The model lists text or JSON, images, video and PDFs as inputs. A particular extension generally works with fewer input types. Extract, for example, works with text or a PDF's text layer, while Box can look at an image, a PDF page or a moment in a video. Support for PDF as an input does not mean that every question type reads it in the same way or returns the same sort of result. The developer says extension questions are read in a second pass. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What a review process can check"
+    },
+    {
+      "t": "p",
+      "x": "A project can choose the type of result it needs and identify cases where errors would matter. For an extracted amount, the value might matter most. For a region in an image, position is part of correctness. A model's source check does not replace an independent source or an inspection of the underlying record. The model card describes behavior and developer measurements, not a warranty for any specific workflow. We did not send our own documents or use the API to test these outputs. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "An invoice gives a concrete example. A due date extracted from its text, a box around a location in the scan and a category assigned to the document are distinct outputs. A valid date does not prove the box is correct. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1 model card, formats and question limits",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 evaluation and timing notes",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/EVALUATION.md",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Verify perform an independent fact-check?",
+      "a": "No. It estimates support for an answer from the supplied source. [1][2]"
+    },
+    {
+      "q": "Do extensions change the core answers according to the developer?",
+      "a": "No. The card describes extensions as separate additions to the frozen core. [1]"
+    }
+  ]
+}

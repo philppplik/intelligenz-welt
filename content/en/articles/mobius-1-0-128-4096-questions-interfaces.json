@@ -1,0 +1,95 @@
+{
+  "slug": "mobius-1-0-128-4096-questions-interfaces",
+  "lang": "en",
+  "type": "news",
+  "title": "MOBIUS 1.0: Why both 128 and 4,096 can be right",
+  "dek": "The model method takes up to 128 questions, and the vLLM-SR runtime lists up to 4,096. Both count decisions about one shared input, not separate chats.",
+  "published": "2026-12-25T23:54:57+01:00",
+  "modified": "2026-12-25T23:54:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Entscheidungsmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "128 and 4,096 refer to different interfaces. [1]",
+    "Both limits count questions about one input read once. [1]",
+    "The FP8 runtime test reports 542 ms for 128 and 2.7 s for 1,024 questions. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Metal filing comb with many slots",
+    "caption": "Metal filing comb with many slots.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The MOBIUS-1 model card lists two question limits. The model's `model.decide()` method takes up to 128 questions per call. The vLLM-SR runtime lists up to 4,096 per request. Both are counts of questions about the same input read once. Neither supports a claim of simultaneous independent chat generations. The larger runtime number is not the documented limit for a call using the model method. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Which work is shared"
+    },
+    {
+      "t": "p",
+      "x": "The core reads an input for several decisions and reads out the answers at separate positions. A team might ask for both the category and the urgency of the same document without treating those questions as two unrelated conversations. A batch of different documents is a different workload. The developer describes a second pass for questions requiring extensions. Reading a common input does not imply that every question type takes exactly the same amount of computation. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the developer measured"
+    },
+    {
+      "t": "p",
+      "x": "For 128 questions about a 2,000-token text, the team reports a median of 542 milliseconds. For 1,024 questions it reports 2.7 seconds. The test uses FP8, the vLLM-SR runtime and an AMD Instinct MI325X. The maximum request size is not itself a timing result for a request of that size. The median also does not promise the same response time for images, long PDFs, other hardware or a request with many extensions. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Designing a comparison around the actual request"
+    },
+    {
+      "t": "p",
+      "x": "A useful test can record the interface, precision, input length and the number and types of questions. Timing many documents is different from waiting for every decision about one document. Client-observed latency can also differ from a selected median on one accelerator. A speed comparison should state where it begins and ends instead of borrowing the premise from the phrase one read. We checked the public documentation without calling the API or making an independent timing measurement. The published figures remain results for the test that the developer describes. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The question count is also separate from the context window. The card lists 65,536 positions for the input and longest question. It gives other limits for images, video and PDF pages. A permitted question count does not make an oversized input fit. Capacity planning needs to track media limits, input length, question count and measured timing separately. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1 model card, formats and question limits",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 evaluation and timing notes",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/EVALUATION.md",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 FP8 card",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-FP8",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Public model files",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/tree/main",
+      "publisher": "Hugging Face / vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does that measure 4,096 separate chats at once?",
+      "a": "No. The runtime limit counts structured questions about the same input in one request. [1]"
+    },
+    {
+      "q": "Is 542 ms a promised response time?",
+      "a": "No. It is the median in a specified developer test. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "mobius-1-0-decision-bench-jev-calibration",
+  "lang": "en",
+  "type": "news",
+  "title": "MOBIUS 1.0: What the benchmark scores leave open",
+  "dek": "The MOBIUS team reports Decision Bench, Jev and calibration separately. The figures measure different things and do not certify individual decisions.",
+  "published": "2026-12-25T23:54:57+01:00",
+  "modified": "2026-12-25T23:54:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Entscheidungsmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The developer reports 1,019 of 1,071 on Decision Bench v4. [1][2]",
+    "Jev's 74.02 refers to a documented held-back split. [1][2]",
+    "Calibration and correctness are different questions. [1][2]"
+  ],
+  "hero": {
+    "alt": "Dial gauge by a metal plate",
+    "caption": "Dial gauge by a metal plate.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A reader reducing MOBIUS-1 to one number could confuse three different results. The developer reports 95.14%, or 1,019 of 1,071, on Decision Bench v4. Its Jev Decision Index figure is 74.02 on a held-back part of the public suite. It also reports an expected calibration error of 0.03 on the specified split. These numbers have different denominators and meanings. They do not describe a single ranking or provide three interchangeable measures of correctness. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the evaluations differ"
+    },
+    {
+      "t": "p",
+      "x": "The developer says its Decision Bench result used that benchmark's harness through the model team's public API. The card separates this from its own numbers for other test sets and extensions. Jev uses its own edition and subset. Comparing two scores calls for checking whether the task, test set and scoring rules match. Otherwise one number can look lower because it measures something else, not because the underlying decisions are worse. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why calibration is a different question"
+    },
+    {
+      "t": "p",
+      "x": "Accuracy counts decisions against a rule for success. Calibration asks whether predicted probabilities tend to agree with observed outcomes. A good published calibration figure does not make each prediction certain. Difficult cases or an input language not represented in the evaluation may behave differently. In a process where mistakes affect other people, a confidence number is not a replacement for rules about uncertainty, escalation or review. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What a new deployment would need to check"
+    },
+    {
+      "t": "p",
+      "x": "A useful evaluation can start with examples that have known answers and match the planned questions and inputs. Errors for the available output types can be tracked separately. High-confidence mistakes deserve special attention when people act on a decision, as does the way a human reviewer can check evidence. We read the model card and evaluation material. We did not call the API or independently reproduce the benchmarks. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The evaluation also separates results by extension. A normalized field value can be scored for an exact match, while a box is compared with a reference region for overlap. Each measure carries its own definition of correctness. A project that needs both outputs can retain both scores and report the relevant failure modes instead of choosing one number to represent the system. That is useful even when the overall benchmark is strong. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1 model card, formats and question limits",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 evaluation and timing notes",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/EVALUATION.md",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Did Intelligenz Welt reproduce the Decision Bench score?",
+      "a": "No. The team reports running the benchmark harness through its public API. [1][2]"
+    },
+    {
+      "q": "Does a high confidence score make a decision true?",
+      "a": "No. The probability estimate and the actual outcome must be checked separately. [1][2]"
+    }
+  ]
+}

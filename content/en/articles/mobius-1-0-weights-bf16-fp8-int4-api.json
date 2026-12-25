@@ -1,0 +1,107 @@
+{
+  "slug": "mobius-1-0-weights-bf16-fp8-int4-api",
+  "lang": "en",
+  "type": "news",
+  "title": "MOBIUS 1.0 offers three weight formats and an API",
+  "dek": "MOBIUS-1 comes in BF16, FP8 and INT4 under Apache 2.0. The developer documents a hosted API with a key and a demo separately from the weight files.",
+  "published": "2026-12-25T23:54:57+01:00",
+  "modified": "2026-12-25T23:54:57+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS",
+    "Entscheidungsmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "BF16, FP8 and INT4 are formats for MOBIUS-1. [1][2][3][4]",
+    "The 15.7 GB INT4 figure covers language model weights, not the full download. [3]",
+    "The hosted API and demo are separate from the model files. [1][5]"
+  ],
+  "hero": {
+    "alt": "Open drawer and key",
+    "caption": "Open drawer and key.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The first MOBIUS model comes in three weight formats. The developer lists BF16 as the reference, FP8 for suitable hardware and INT4 as a more heavily quantized package. The repository includes an Apache 2.0 license for the model. A file download, a possible local run and access to a hosted service are different paths. The right comparison depends on whether the question is about transfer size, runtime memory or time to an answer. [1][2][5][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Matching each figure to the right format"
+    },
+    {
+      "t": "p",
+      "x": "The main model card lists roughly 64 GB of GPU memory for BF16. For FP8 it describes about 36 GiB on hardware with the appropriate compute units. The INT4 card lists 15.7 GB for language model weights and 19.5 GB for the download including vision modules. It also gives about 21 GiB during inference, rising to about 26 GiB for its longest inputs. These figures refer to distinct things, not one general memory requirement or a measure of answer quality. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A smaller file can come with different timing"
+    },
+    {
+      "t": "p",
+      "x": "For INT4, the card describes unpacking weights during inference and lists a median of about 442 milliseconds for requests sent one at a time on an AMD Instinct MI300X. Comparing that number to a BF16 median on different hardware would not isolate the effect of quantization. A useful comparison would hold the question mix and success criteria steady and report any hardware differences. The most compact file is not necessarily the fastest route on the intended accelerator. [1][6][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "The API and demo are separate access paths"
+    },
+    {
+      "t": "p",
+      "x": "The developer documents a free hosted API with a key and a browser demo that needs no key. That does not independently verify service quotas or availability for a particular account. An Apache license on the weights does not tell a reader how service limits or output timing would differ. We did not create an account, start the demo or send a request to the service. [1][5]"
+    },
+    {
+      "t": "p",
+      "x": "The developer reports that FP8 matches the BF16 answer on 99.3% of questions in its comparison. Agreement is not the same as accuracy. A small set of differences can matter if they occur in the question type a project relies on. An evaluation can record those differences as well as memory use and timing. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1 model card, formats and question limits",
+      "url": "https://huggingface.co/vllm-sr/mobius-1",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Public model files",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/tree/main",
+      "publisher": "Hugging Face / vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 INT4 card",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-INT4",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 FP8 card",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-FP8",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "Apache License 2.0",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/LICENSE",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "MOBIUS-1 evaluation and timing notes",
+      "url": "https://huggingface.co/vllm-sr/mobius-1/blob/main/EVALUATION.md",
+      "publisher": "vLLM Semantic Router",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What memory does the developer list for FP8?",
+      "a": "About 36 GiB on a GPU with the appropriate FP8 support, according to the model card. [1][4]"
+    },
+    {
+      "q": "Does the public API documentation describe anonymous access?",
+      "a": "The developer says using the API requires a key. The separate demo does not. [1]"
+    }
+  ]
+}
