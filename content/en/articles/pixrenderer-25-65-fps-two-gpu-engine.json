@@ -1,0 +1,95 @@
+{
+  "slug": "pixrenderer-25-65-fps-two-gpu-engine",
+  "lang": "en",
+  "type": "news",
+  "title": "PixRenderer's 25.65 fps needs its unreleased engine",
+  "dek": "The paper measured 25.65 fps on two GPUs with an engine not yet released. The 24 fps in the model card describes playback of the generated video.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The paper's 25.65 fps measurement comes from the two-GPU setup. [1]",
+    "The project states that the corresponding 8-bit engine is not yet part of the release. [2]",
+    "The model card lists 1280 × 704 at 24 fps for native video output. [3]"
+  ],
+  "hero": {
+    "alt": "Spoked metal wheel",
+    "caption": "Spoked metal wheel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The PixRenderer materials contain two frame rates that are easy to confuse. The model card lists 1280 × 704 at 24 frames per second for native video output. The paper reports that a two-GPU arrangement produces 25.65 frames per second. One is a property of the video to be played. The other is a compute throughput measurement. It does not give the native file a different playback rate or state the speed of the released single-GPU path. [2][3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "The fastest engine is not part of the public release"
+    },
+    {
+      "t": "p",
+      "x": "The repository explicitly says that the two-GPU engine using 8-bit weights behind that measurement is not in the release yet. The public model download covers streaming and offline weight sets, without that serving engine. A buying or deployment decision should not assume that setting up the public examples will reproduce the paper's headline throughput. [2][3][1][4]"
+    },
+    {
+      "t": "p",
+      "x": "The authors also compare the delay from the last input frame of a block to the last output frame. In their setup, this measure falls from 3.94 seconds with a 3D VAE to 1.71 seconds without it. This does not necessarily match a viewer's wait from initial input to the first visible result. It is an explicitly defined interval within the calculation and is useful when interpreted on those terms. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to time in an actual deployment"
+    },
+    {
+      "t": "p",
+      "x": "In an interactive trial, record startup, the first visible result and the cadence of later frames separately. Some use cases tolerate a slow start as long as the stream then stays steady. Others need a fast response to a newly requested change. One average throughput number cannot settle both decisions."
+    },
+    {
+      "t": "p",
+      "x": "For comparison, keep the native output resolution and leave upscaling off. Record whether the weights were already loaded and whether other requests were competing for the same hardware. Note output quality alongside speed so that a faster run is not mistaken for an equivalent one if it makes different tradeoffs. The numbers cited here are the authors' measurements; we did not run a benchmark or verify a public maker-hosted API. [2][3][1]"
+    },
+    {
+      "t": "p",
+      "x": "A streaming report can also include block size and interruptions. A high average rate can hide irregular delivery or rising queues, both of which are visible to someone waiting for the next image."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer research paper",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "Fang et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer code and release notes",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer model card",
+      "url": "https://huggingface.co/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer Hub metadata",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the public model reach 25.65 fps on one GPU?",
+      "a": "That result is not reported for the public setup. The authors tie it to the two-GPU path. [2][1]"
+    },
+    {
+      "q": "Is response time the same as throughput?",
+      "a": "No. The paper also reports a delay from a block's last input frame to its last output frame. [1]"
+    }
+  ]
+}

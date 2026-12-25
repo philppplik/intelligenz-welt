@@ -1,0 +1,95 @@
+{
+  "slug": "pixrenderer-streaming-vs-offline-pixrenderer-bi",
+  "lang": "en",
+  "type": "news",
+  "title": "PixRenderer streaming and offline weights compared",
+  "dek": "PixRenderer either returns blocks of frames or renders a clip as a whole. Its guide lists 24 GB of VRAM for streaming and 32 GB for offline use.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The model card lists distinct weight groups for streaming and PixRenderer-Bi. [1][2]",
+    "The streaming example requests nine structural frames to start and twelve per subsequent block. [3]",
+    "The reference guide lists 24 GB for streaming and 32 GB for offline. [3][1]"
+  ],
+  "hero": {
+    "alt": "Curving strip of film",
+    "caption": "Curving strip of film.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "PixRenderer has two approaches to the same rendering task. The streaming path can start once part of the structure is ready. It produces finished frames in blocks. PixRenderer-Bi works on a clip jointly and uses bidirectional attention. The two modes use different groups of weights in the same public repository, so switching modes involves more than changing how a completed video is displayed. [3][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What comes back in a block"
+    },
+    {
+      "t": "p",
+      "x": "In the streaming documentation, the regular block size after startup is twelve frames. Its example requests nine structural frames for the first block and then twelve at a time. This is a feature of the documented serving path, not a frame rate. The four steps in the standard method describe generation. Neither count is the speed at which a machine can produce finished frames. [3][1][4]"
+    },
+    {
+      "t": "p",
+      "x": "For a live use case, ask whether the next part of the structural input is available beforehand. Movement chosen interactively is not available to a system that needs the whole clip before it starts. With a scene scripted in advance, that restriction does not apply. It then becomes useful to compare the output for style, geometry and visible discontinuities rather than judging each mode on its label. [3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "How to read the memory figures"
+    },
+    {
+      "t": "p",
+      "x": "The project guide asks for a CUDA GPU with 24 GB of memory for streaming and 32 GB for the offline model. The repository also describes optional upscaling, with its own requirements. Record the chosen mode, output resolution and optional processing when checking memory. A stated GPU memory figure does not say how quickly the machine will finish the work. [3][1]"
+    },
+    {
+      "t": "p",
+      "x": "A first comparison can give both models the same completed structure clip, even if the streaming model receives it in pieces. Then run a second test with a direction change introduced after streaming starts. The first compares output from equivalent inputs; the second measures a different question about response to new information. We did not run the models or verify a public endpoint operated by the developers. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Save the exact checkpoint and mode in the test record. The two weight sets sit in one repository, and a run with the offline weights cannot answer a streaming latency question by itself. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer model card",
+      "url": "https://huggingface.co/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer Hub metadata",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer code and release notes",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer research paper",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "Fang et al.",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do both modes use the same weights?",
+      "a": "No. The repository lists separate offline files for PixRenderer-Bi. [1][2]"
+    },
+    {
+      "q": "Do blocks guarantee an instant result?",
+      "a": "No. They describe the division of input and output, not a latency guarantee. [3][4]"
+    }
+  ]
+}

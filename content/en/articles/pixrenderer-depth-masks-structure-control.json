@@ -1,0 +1,95 @@
+{
+  "slug": "pixrenderer-depth-masks-structure-control",
+  "lang": "en",
+  "type": "news",
+  "title": "How depth maps and masks guide PixRenderer video",
+  "dek": "PixRenderer uses depth maps, semantic masks and other structural input. A prompt or optional reference image can guide the appearance of the result.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The documented input types include depth maps and semantic masks. [1][2]",
+    "A prompt and optional image can guide appearance. [1][2]",
+    "The paper describes adjustable structural adherence and training with color changes. [1][3]"
+  ],
+  "hero": {
+    "alt": "Two overlapping face masks",
+    "caption": "Two overlapping face masks.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "PixRenderer starts with a sequence that supplies structural information about a scene. A depth map describes distances, while a semantic mask labels regions or classes of objects. The documentation also discusses drawings and representations derived from a scene layout. The input can guide where things go and how they move more directly than a written description of the finished clip. It does not have to define the final look. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Mask colors are not a palette"
+    },
+    {
+      "t": "p",
+      "x": "A structure video can use arbitrary colors to mark adjacent regions, even when those colors do not belong in the final footage. The authors train with random changes to the input colors to reduce that kind of leakage into the result. The desired appearance can be set through a prompt and an optional reference image. How well a setup separates visual structure from appearance still depends on the sample and the settings in use. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The paper describes adjustable adherence to the structure. A detailed depth map and a coarse box need not be treated as equally reliable. Following a coarse outline too closely can produce distorted shapes, while ignoring too much guidance can move objects away from the desired layout. The project demonstrates that tradeoff. It does not supply one correct setting for all scenes. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A test that isolates the inputs"
+    },
+    {
+      "t": "p",
+      "x": "One test changes the artificial colors in a mask while keeping the movement and intended look fixed. If the resulting style changes a great deal, the renderer may still be drawing appearance information from the mask. Another keeps the prompt and reference fixed but moves a single region in the structure. That can show whether the guidance changes the location of the corresponding output object."
+    },
+    {
+      "t": "p",
+      "x": "Include detail near boundaries and shots where an object is partly hidden. In those places it is easier to see whether the model follows the reference or invents a plausible continuation. We did not run the model for this report. The project examples establish the team's test cases, not reliable performance on arbitrary inputs. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Another test leaves a small part of the structural input blank or inaccurate. That can show whether the renderer continues to honor the reliable cues elsewhere, rather than treating all parts of the frame as equally certain."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer code and release notes",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer model card",
+      "url": "https://huggingface.co/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer research paper",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "Fang et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer project page",
+      "url": "https://enderfga.cn/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do mask colors become the video's colors?",
+      "a": "They are not intended to. The training method aims to reduce leakage from arbitrary reference colors. [1][3]"
+    },
+    {
+      "q": "Can the setup take arbitrary formats?",
+      "a": "The research describes structure videos. Exact handling depends on the input pipeline in use. [1][2]"
+    }
+  ]
+}

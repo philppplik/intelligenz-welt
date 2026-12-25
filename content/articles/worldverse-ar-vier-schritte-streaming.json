@@ -1,0 +1,121 @@
+{
+  "slug": "worldverse-ar-vier-schritte-streaming",
+  "lang": "de",
+  "type": "news",
+  "title": "WorldVerse-AR: Vier Schritte für laufende Ansichten",
+  "dek": "WorldVerse-AR erzeugt neue Ansichten im Streaming-Pfad. Vier Schritte beschreiben den Modellablauf, nicht die Bildrate oder Reaktion auf Nutzerbefehle.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldVerse",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "WorldVerse-AR ist der separat veröffentlichte Streaming-Checkpoint. [1][2]",
+    "Das Paper nennt vier Generierungsschritte für die autoregressive Variante. [3]",
+    "Der veröffentlichte Ansatz belegt keine pauschale Echtzeit- oder API-Zusage. [4][3][1]"
+  ],
+  "hero": {
+    "alt": "Bildfolge einer Treppe",
+    "caption": "Bildfolge einer Treppe.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "WorldVerse-AR soll fortlaufende Fahrten durch eine teilweise bekannte Szene erzeugen. Im Unterschied zum bidirektionalen WorldVerse behandelt die AR-Variante die Ausgabe als Folge. Das Projekt beschreibt vier Generierungsschritte für diesen Aufbau. Die Zahl bezeichnet Rechenschritte im Modell. Sie verrät nicht, wie viele Frames eine konkrete Maschine in einer Sekunde produziert oder wie schnell eine geänderte Kamerapose sichtbar wird. [4][3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Streaming-Modell anders geprüft werden muss"
+    },
+    {
+      "t": "p",
+      "x": "Wenn Bilder fortlaufend entstehen, ist die Reihenfolge der Ausgabe wichtig. Für eine interaktive Nutzung zählt, wann das erste brauchbare Bild erscheint und wann die folgenden Bilder eintreffen. Eine gleichmäßige Ausgabe ist etwas anderes als ein kurzer Spitzenwert. Ebenso kann ein Modell eine regelmäßige Rate halten, aber auf einen Richtungswechsel verzögert reagieren. Die Veröffentlichungen liefern keinen universellen Zielwert für diese Unterschiede. [4][3]"
+    },
+    {
+      "t": "p",
+      "x": "Als Vergleich eignet sich ein Pfad mit einer geraden Strecke, einer deutlichen Richtungsänderung und einer Rückkehr zur Ausgangsposition. So lassen sich drei Arten von Fehlern beobachten: unruhige Übergänge, missachtete Kamerabewegung und eine Szene, die bei der Rückkehr anders aussieht. Diese Probleme sollten getrennt gezählt werden. Ein einzelner zusammengefasster Qualitätseindruck lässt sonst offen, welche Eigenschaft bei einem späteren Aufbau verbessert werden müsste."
+    },
+    {
+      "t": "h2",
+      "x": "Welche Gewichte zum Streaming gehören"
+    },
+    {
+      "t": "p",
+      "x": "Der Hub führt WorldVerse-AR getrennt vom bidirektionalen Modell. Beide Downloadseiten verweisen auf dasselbe Projekt; für die Ausführung sind es aber unterschiedliche Checkpoints. Der AR-Eintrag trägt Apache 2.0 und ist nicht zugangsbeschränkt. Die Safetensors-Metadaten nennen rund 69,1 GB in FP32. Dieser Wert bezeichnet Dateien, nicht die erforderliche GPU-Ausstattung oder die Zeit, bis das erste Bild bereitsteht. [5][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Probe sollte nach Möglichkeit zwischen Start mit bereits geladenen Gewichten und Start eines frischen Prozesses unterscheiden. Der zweite Fall enthält Wartezeiten, die nicht zur Bilderzeugung gehören. Bei langen Pfaden lohnt es sich außerdem, die Auswertung über Anfang, Mitte und Ende zu verteilen, statt nur ein gutes Demo-Segment auszuwählen. Eigene Inferenz wurde hier nicht durchgeführt. Ein öffentlicher Endpunkt der Entwickler ist nicht bestätigt. [4][1]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Protokoll gehört auch, wann die Kameravorgaben eintreffen. Werden alle Posen vor Beginn geliefert, misst der Versuch etwas anderes als eine Folge erst später gewählter Bewegungen. Beide Fälle können nützlich sein, aber nur der zweite zeigt, wie ein Bedienablauf auf neue Eingaben reagiert. Ein nachträglich zusammengesetztes Video kann diese Unterschiede nicht zeigen, weil es die tatsächlichen Pausen zwischen den Ergebnissen nicht abbildet."
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldVerse-AR model card",
+      "url": "https://huggingface.co/Yuppie1204/WorldVerse-AR",
+      "publisher": "WorldVerse team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "WorldVerse-AR Hub metadata",
+      "url": "https://huggingface.co/api/models/Yuppie1204/WorldVerse-AR",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "WorldVerse research paper",
+      "url": "https://arxiv.org/abs/2612.39578",
+      "publisher": "Yang et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "WorldVerse project page",
+      "url": "https://world-verse.github.io",
+      "publisher": "WorldVerse team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "WorldVerse model card",
+      "url": "https://huggingface.co/Yuppie1204/WorldVerse",
+      "publisher": "WorldVerse team",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind vier Schritte vier Videobilder?",
+      "a": "Nein. Das ist eine Angabe zum Generierungsablauf, keine Zahl ausgegebener Bilder pro Sekunde. [3]"
+    },
+    {
+      "q": "Braucht der Streaming-Pfad ein anderes Modell?",
+      "a": "Ja. Das Projekt verlinkt einen eigenen WorldVerse-AR-Checkpoint. [5][1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "WorldVerse-AR erzeugt neue Ansichten im Streaming-Pfad. Vier Schritte beschreiben den Modellablauf, nicht die Bildrate oder Reaktion auf Nutzerbefehle.",
+  "related": [
+    "worldverse-worldverse-ar-offene-gewichte",
+    "worldverse-kameraposen-rankrope-szenen",
+    "worldverse-bidirektional-ansichten-gemeinsam",
+    "worldverse-download-apache-2-fp32"
+  ],
+  "short_answer": "WorldVerse-AR ist die autoregressive Variante der WorldVerse-Familie. Das Paper beschreibt vier Generierungsschritte für fortlaufende Ansichten. Daraus folgt keine garantierte Bildrate. Wer einen Kamerapfad einsetzen will, sollte Zeit bis zur ersten Ansicht, weitere Wartezeiten und Wiedererkennung nach einem Rundweg getrennt prüfen.",
+  "internal_link_proposals": [
+    "worldverse-worldverse-ar-offene-gewichte",
+    "worldverse-kameraposen-rankrope-szenen",
+    "worldverse-bidirektional-ansichten-gemeinsam",
+    "worldverse-download-apache-2-fp32"
+  ],
+  "backlink_proposals": [
+    "worldverse-worldverse-ar-offene-gewichte",
+    "worldverse-kameraposen-rankrope-szenen"
+  ]
+}

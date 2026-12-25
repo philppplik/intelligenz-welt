@@ -1,0 +1,119 @@
+{
+  "slug": "pixrenderer-25-65-fps-paper-zwei-gpus",
+  "lang": "de",
+  "type": "news",
+  "title": "PixRenderer: 25,65 fps gehören zur Zwei-GPU-Messung",
+  "dek": "Das Paper misst 25,65 fps mit einer Zwei-GPU-Engine. Diese ist nicht freigegeben. Die 24 fps der Modellkarte bezeichnen dagegen das fertige Videoformat.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "25,65 fps ist der Durchsatz des Zwei-GPU-Setups im Paper. [1]",
+    "Das Repository sagt ausdrücklich, dass dessen 8-Bit-Engine noch nicht enthalten ist. [2]",
+    "1280 × 704 und 24 fps sind Angaben zum nativen Ausgabefilm. [3]"
+  ],
+  "hero": {
+    "alt": "Metallrad mit Speichen",
+    "caption": "Metallrad mit Speichen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer die Publikation zu PixRenderer auf Geschwindigkeit liest, findet zwei leicht verwechselbare Bildraten. In der Modellkarte stehen 1280 × 704 Pixel bei 24 Bildern pro Sekunde. Sie bezeichnen den nativen Ausgabefilm. Im Paper stehen 25,65 Bilder pro Sekunde, die ein Aufbau mit zwei GPUs berechnet. Der zweite Wert misst die Rechengeschwindigkeit. Er bedeutet weder, dass der fertige Film auf 25,65 fps eingestellt ist, noch dass die veröffentlichte Ein-GPU-Anleitung diesen Durchsatz erreicht. [2][3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die schnellste Engine fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Der Code-Bericht erklärt, dass die Zwei-GPU-Engine mit 8-Bit-Gewichten hinter dem Paper-Wert noch nicht Teil der Veröffentlichung ist. Die vorhandenen Modell-Repositories dokumentieren Streaming- und Offline-Gewichte, aber nicht diese Ausführungsengine. Ein Hardwarevergleich auf Basis der 25,65 fps sollte deshalb nicht unterstellen, dass Leser mit den jeweils verfügbaren Dateien denselben Messaufbau wiederholen können. [2][3][1][4]"
+    },
+    {
+      "t": "p",
+      "x": "Neben der Bildrate misst das Paper in einem Vergleich die Zeit zwischen dem letzten Strukturframe eines Blocks und seinem letzten fertigen Ausgabebild. Für diesen Aufbau nennt es 3,94 Sekunden mit 3D-VAE und 1,71 Sekunden ohne. Das ist nicht notwendigerweise dieselbe Wartezeit, die ein Mensch vom ersten Eingabesignal bis zum ersten sichtbaren Bild wahrnimmt. Es ist eine bewusst definierte Messstrecke innerhalb der Bilderzeugung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Zahlen für den eigenen Betrieb zählen"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Prüfung einer interaktiven Anwendung sollten Startzeit, Zeit bis zum ersten sichtbaren Resultat und Ausgabefluss getrennt gemessen werden. Manche Anwendungen kommen mit einer verzögerten ersten Ansicht zurecht, solange der Strom danach gleichmäßig ist. Für andere ist gerade eine schnelle Reaktion nach einer geänderten Eingabe wichtig. Ein einzelner Durchsatzwert beantwortet diese Entscheidungen nicht."
+    },
+    {
+      "t": "p",
+      "x": "Für Vergleichbarkeit lohnt sich ein Test ohne Hochskalierung, mit derselben Zielauflösung, und mit Angabe, ob die Gewichte beim Start schon geladen waren. Wer gleichzeitig Hardwareverbrauch und Qualität erfasst, kann getrennt beurteilen, was eine schnellere Ausgabe kostet. Die veröffentlichten Werte sind die der Autoren; ein eigener Laufzeittest fand nicht statt. Die Quellen belegen keine öffentliche Anbieter-API, bei der eine bestimmte Geschwindigkeit zugesichert wäre. [2][3][1]"
+    },
+    {
+      "t": "p",
+      "x": "In einem Streaming-Protokoll gehört außerdem die Größe des getesteten Blocks zu den Messdaten. Ein einzelner verspäteter Block kann sich als sichtbares Stocken in der Bedienoberfläche bemerkbar machen. Sinnvoll sind deshalb auch Beobachtungen über unregelmäßige Pausen oder anwachsende Warteschlangen neben dem Mittelwert der insgesamt ausgegebenen Bilder."
+    },
+    {
+      "t": "p",
+      "x": "Die Veröffentlichung nennt dafür keine universellen Werte."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer research paper",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "Fang et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer code and release notes",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer model card",
+      "url": "https://huggingface.co/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer Hub metadata",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Erreicht die öffentliche Fassung auf einer GPU 25,65 fps?",
+      "a": "Der Wert wurde nicht für diese Fassung genannt. Das Paper verbindet ihn mit dem Zwei-GPU-Pfad. [2][1]"
+    },
+    {
+      "q": "Ist die Reaktionszeit dasselbe wie der Durchsatz?",
+      "a": "Nein. Die Autoren messen zusätzlich die Zeit vom letzten Eingabeframe bis zum letzten fertigen Bild eines Blocks. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Das Paper misst 25,65 fps mit einer Zwei-GPU-Engine. Diese ist nicht freigegeben. Die 24 fps der Modellkarte bezeichnen dagegen das fertige Videoformat.",
+  "related": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-tiefenbilder-masken-steuerung",
+    "pixrenderer-ohne-vae-inferenz",
+    "pixrenderer-streaming-offline-pixrenderer-bi"
+  ],
+  "short_answer": "PixRenderer erreicht im Paper 25,65 berechnete Bilder pro Sekunde mit einem Zwei-GPU-Aufbau. Die dazugehörige 8-Bit-Engine fehlt im offenen Release. Die 24 fps des Ausgabefilms bezeichnen seine Wiedergaberate. Für den veröffentlichten Aufbau lässt sich daraus keine garantierte Bildrate beim Rendern ableiten.",
+  "internal_link_proposals": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-tiefenbilder-masken-steuerung",
+    "pixrenderer-ohne-vae-inferenz",
+    "pixrenderer-streaming-offline-pixrenderer-bi"
+  ],
+  "backlink_proposals": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-tiefenbilder-masken-steuerung"
+  ]
+}

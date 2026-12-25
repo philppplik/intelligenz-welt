@@ -1,0 +1,115 @@
+{
+  "slug": "pixrenderer-tiefenbilder-masken-steuerung",
+  "lang": "de",
+  "type": "news",
+  "title": "PixRenderer: Wie Masken und Tiefe das Video führen",
+  "dek": "PixRenderer verwendet Tiefenbilder, Masken und weitere Strukturdaten. Den gewünschten Look geben ein zusätzlicher Text oder ein Referenzbild vor.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Eingaben können unter anderem Tiefenbilder und semantische Masken sein. [1][2]",
+    "Prompt und optionales Bild beeinflussen die Darstellung. [1][2]",
+    "Das Paper beschreibt eine einstellbare Strukturtreue und Training mit Farbvariation. [1][3]"
+  ],
+  "hero": {
+    "alt": "Zwei übereinanderliegende Gesichtsmasken",
+    "caption": "Zwei übereinanderliegende Gesichtsmasken.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "PixRenderer beginnt mit einer Bildfolge, die etwas über die Struktur der gewünschten Szene verrät. Ein Tiefenbild stellt Abstände dar. Eine semantische Maske trennt Flächen oder Objektklassen. Die Dokumentation nennt auch gezeichnete oder aus einem Szenenaufbau abgeleitete Vorgaben. Die Eingabe liefert somit mehr Führung für Form und Bewegung als allein eine Beschreibung des fertigen Films. Sie ist aber nicht selbst der gewünschte Videolook. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Maske ist keine Farbpalette"
+    },
+    {
+      "t": "p",
+      "x": "In einem Strukturvideo können zwei benachbarte Flächen durch willkürlich ausgewählte Farben getrennt werden. Diese Farben sollen als Kennzeichen dienen und nicht zwangsläufig im resultierenden Film erscheinen. Die Autoren beschreiben Training mit zufälligen Farbänderungen, um die Übernahme solcher Farben zu verringern. Für die eigentliche Gestaltung können ein Prompt und optional ein Referenzbild hinzukommen. Ob Form und Gestaltung wie beabsichtigt getrennt bleiben, hängt von der konkreten Eingabe ab. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit beschreibt eine regulierbare Bindung an die Struktur. Eine detaillierte Tiefenvorgabe und eine grobe Box sollten nicht unbedingt gleich behandelt werden. Wenn sich die Ausgabe zu streng an einer groben Form orientiert, kann sie sichtbare Verzerrungen erhalten. Wenn sie sich zu stark davon löst, kann Bewegung oder Lage der Objekte von der Vorlage abweichen. Die Entwickler zeigen dieses Spannungsfeld in eigenen Beispielen, nicht als garantierte Einstellung für jede Szene. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie ein sinnvoller Test aussieht"
+    },
+    {
+      "t": "p",
+      "x": "Für eine erste Probe lässt sich der Bewegungsablauf beibehalten, während die willkürlichen Farben einer Maske ausgetauscht werden. Ändert sich dann vor allem der Look im Zielvideo, ist die Trennung von Eingabestruktur und Erscheinungsbild in diesem Beispiel nicht vollständig gelungen. Ein anderer Vergleich hält Prompt und Referenzbild fest, verändert aber die Position einer einzelnen Strukturfläche. So lässt sich beurteilen, ob die räumliche Vorgabe tatsächlich auf die Ausgabe durchschlägt."
+    },
+    {
+      "t": "p",
+      "x": "Bei der Beurteilung sollten Details nahe einer Grenze und Bilder mit teilweiser Verdeckung auftauchen. Dort ist besonders sichtbar, ob der Renderer an der vorhandenen Struktur bleibt oder plausibel weiterzeichnet. In diesem Bericht wurde das Modell nicht ausgeführt. Die dokumentierten Beispiele und die eigenen Messungen der Autoren sind Hinweise auf den Forschungsstand, keine Prüfung aller möglichen Eingaben. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Sinnvoll ist auch ein Vergleich mit verdeckter oder absichtlich ungenauer Struktur in einem kleinen Bildausschnitt. So lässt sich erkennen, ob Bewegungen im übrigen Bild erhalten bleiben, obwohl an einer Stelle Material fehlt oder falsch gezeichnet ist."
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer code and release notes",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer model card",
+      "url": "https://huggingface.co/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer research paper",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "Fang et al.",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer project page",
+      "url": "https://enderfga.cn/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wird die Farbe einer Maske zur Farbe im Film?",
+      "a": "Nicht absichtlich. Die Entwickler trainieren den Pfad ausdrücklich darauf, beliebige Referenzfarben weniger stark zu übernehmen. [1][3]"
+    },
+    {
+      "q": "Kann ich beliebige Formate einspeisen?",
+      "a": "Die beschriebenen Aufgaben verwenden Strukturvideos. Welche Dateiformate und Auflösungen funktionieren, hängt vom verwendeten Eingabepfad ab. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "PixRenderer verwendet Tiefenbilder, Masken und weitere Strukturdaten. Den gewünschten Look geben ein zusätzlicher Text oder ein Referenzbild vor.",
+  "related": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-ohne-vae-inferenz",
+    "pixrenderer-streaming-offline-pixrenderer-bi",
+    "pixrenderer-25-65-fps-paper-zwei-gpus"
+  ],
+  "short_answer": "PixRenderer trennt die räumliche Vorgabe eines Videos von seinem gewünschten Aussehen. Tiefenbilder oder Masken beschreiben Form und Aufbau; ein Prompt oder ein optionales Referenzbild kann den Look beeinflussen. Die Ausgabe entsteht passend zur Struktur, ohne dass beliebige Farben der Vorlage übernommen werden sollen.",
+  "internal_link_proposals": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-ohne-vae-inferenz",
+    "pixrenderer-streaming-offline-pixrenderer-bi",
+    "pixrenderer-25-65-fps-paper-zwei-gpus"
+  ],
+  "backlink_proposals": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-ohne-vae-inferenz"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "pixrenderer-streaming-offline-pixrenderer-bi",
+  "lang": "de",
+  "type": "news",
+  "title": "PixRenderer: Was Streaming und Offline unterscheidet",
+  "dek": "PixRenderer liefert Blöcke oder rendert den Clip gemeinsam. Die Anleitung nennt 24 GB Grafikspeicher für Streaming und 32 GB für den Offline-Pfad.",
+  "published": "2026-12-25T13:48:00+01:00",
+  "modified": "2026-12-25T13:48:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "PixRenderer",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Modellkarte führt unterschiedliche Dateien für Streaming und PixRenderer-Bi. [1][2]",
+    "Das Streaming-Beispiel verarbeitet anfangs neun Strukturframes und danach Blöcke von zwölf. [3]",
+    "Die Anleitung nennt 24 GB für Streaming und 32 GB für Offline. [3][1]"
+  ],
+  "hero": {
+    "alt": "Geschwungener Filmstreifen",
+    "caption": "Geschwungener Filmstreifen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "PixRenderer stellt zwei Wege für dasselbe Anwendungsgebiet bereit. Der Streaming-Pfad beginnt, sobald ein Teil der Struktur vorliegt, und gibt fertige Bilder blockweise aus. PixRenderer-Bi berechnet einen vorliegenden Clip gemeinsam und nutzt bidirektionale Aufmerksamkeit. Die zwei Wege kommen als getrennte Gewichtsgruppen im selben öffentlichen Repository. Ein Wechsel betrifft damit mehr als einen Schalter in der Oberfläche. [3][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was als Block ausgegeben wird"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation arbeitet im Standard-Streaming mit Blöcken von zwölf Frames nach dem Start. Das gezeigte Beispiel fordert für den ersten Block neun Strukturframes und danach zwölf auf einmal an. Das ist ein Detail des dokumentierten Pfads, keine Bildrate. Vier Schritte bezeichnen wiederum den vorgestellten Generierungsablauf pro regulärem Streaming-Block. Repository und Paper trennen diese Größen von Messungen darüber, wie schnell Bilder tatsächlich berechnet werden. [3][1][4]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Live-Anwendung ist relevant, ob der nächste Teil der Struktur schon feststeht. Wenn etwa eine Kamerabewegung erst in der Bedienung entsteht, kann ein gemeinsam rechnender Offline-Pfad nicht im Voraus den ganzen Clip erhalten. Für einen vorab festgelegten Clip entfällt diese Einschränkung. Dann kann es sich lohnen zu prüfen, wie sich die übergreifende Verarbeitung auf Motivtreue und sichtbare Übergänge auswirkt. [3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man den Speicherhinweis liest"
+    },
+    {
+      "t": "p",
+      "x": "Die Entwickler nennen in der Anleitung eine CUDA-GPU mit 24 GB für Streaming und 32 GB für das Offline-Modell. Die Modellkarte verzeichnet außerdem eine optionale Hochskalierung. Diese Funktionen und ihre Speicherangaben sollten nicht ungeprüft miteinander verrechnet werden. Videoauflösung, Laufzeitpfad und die Frage, ob zusätzliche Schritte aktiv sind, gehören in jedes Protokoll. Ein als passend beschriebenes GPU-Volumen allein sagt noch nichts zur Geschwindigkeit. [3][1]"
+    },
+    {
+      "t": "p",
+      "x": "Bei einem Vergleich der beiden Gewichtsgruppen ist es sinnvoll, denselben fertigen Strukturclip zu verwenden, auch wenn Streaming ihn nur abschnittsweise erhält. So lassen sich Bildunterschiede mit kontrolliertem Eingang beobachten. Für den zweiten Vergleich kann man eine späte Änderung der Kameraführung einbauen und beobachten, wie lange diese in der Ausgabe braucht. Die Redaktion hat keine Variante selbst ausgeführt. Ein öffentlicher Anbieterdienst wurde nicht verifiziert. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Versuch im Eigenbetrieb sollten die Arbeitsdateien der Varianten getrennt dokumentiert bleiben. Die Modellkarte weist andere Gewichtsordner aus; ein versehentlich geladenes Offline-Modell beantwortet keine Streaming-Frage. Auch der optionale Refiner sollte in einem ersten Grundvergleich ausgeschaltet bleiben, wenn die Messung die beiden nativen Ausgabewege und nicht deren nachgelagerte Verarbeitung untersuchen soll. [3][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PixRenderer model card",
+      "url": "https://huggingface.co/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer Hub metadata",
+      "url": "https://huggingface.co/api/models/Enderfga/PixRenderer",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer code and release notes",
+      "url": "https://github.com/Enderfga/PixRenderer",
+      "publisher": "PixRenderer team",
+      "accessed": "2026-12-25"
+    },
+    {
+      "title": "PixRenderer research paper",
+      "url": "https://arxiv.org/abs/2612.41443",
+      "publisher": "Fang et al.",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss ich für Offline dieselben Gewichte laden?",
+      "a": "Nein, die Dateiübersicht listet hierfür den Checkpoint PixRenderer-Bi unter einem eigenen Pfad. [1][2]"
+    },
+    {
+      "q": "Bedeuten Streaming-Blöcke sofortige Ausgabe?",
+      "a": "Nein. Sie beschreiben, wie Eingabe und Ausgabe aufgeteilt sind, nicht eine garantierte Wartezeit. [3][4]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "PixRenderer liefert Blöcke oder rendert den Clip gemeinsam. Die Anleitung nennt 24 GB Grafikspeicher für Streaming und 32 GB für den Offline-Pfad.",
+  "related": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-tiefenbilder-masken-steuerung",
+    "pixrenderer-ohne-vae-inferenz",
+    "pixrenderer-25-65-fps-paper-zwei-gpus"
+  ],
+  "short_answer": "PixRenderer hat getrennte Streaming- und Offline-Gewichte. Streaming verarbeitet Strukturvideo fortlaufend, PixRenderer-Bi bezieht beim Rendern den ganzen Clip ein. Die Entwickler nennen 24 GB Grafikspeicher für ihren Streaming-Aufbau und 32 GB für Offline. Das sind Referenzangaben ohne unabhängige Prüfung durch die Redaktion.",
+  "internal_link_proposals": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-tiefenbilder-masken-steuerung",
+    "pixrenderer-ohne-vae-inferenz",
+    "pixrenderer-25-65-fps-paper-zwei-gpus"
+  ],
+  "backlink_proposals": [
+    "pixrenderer-offene-gewichte-video-rendering",
+    "pixrenderer-tiefenbilder-masken-steuerung"
+  ]
+}
