@@ -1,0 +1,137 @@
+{
+  "slug": "braintoken-baai-brain-signals-tokens-open-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "BrainToken Turns Brain Signals Into Tokens, Open Weights",
+  "dek": "BAAI released BrainToken on 25 December 2026: four Apache 2.0 models that turn eight kinds of neural and behaviour recordings from humans, monkeys and mice into discrete tokens for a future brain foundation model.",
+  "published": "2026-12-26T13:59:06+01:00",
+  "modified": "2026-12-26T13:59:06+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "BrainToken",
+    "BAAI",
+    "brain foundation model",
+    "BrainMU",
+    "neuroscience AI",
+    "EEG",
+    "open weights",
+    "tokenizer",
+    "brain-computer interface",
+    "multimodal AI"
+  ],
+  "key_takeaways": [
+    "The Beijing Academy of Artificial Intelligence (BAAI) released and open-sourced BrainToken on 25 December 2026, with code and weights under Apache 2.0 on GitHub and Hugging Face. [1][2][3]",
+    "BrainToken is a tokenizer, not the foundation model itself: it converts neural and behavioural recordings into discrete tokens for BrainMU 1.0, which is still being trained. [1][2]",
+    "Four checkpoints of 650M to 785M total parameters cover human, monkey and mouse recordings plus behaviour across all three species, spanning eight modalities from single-neuron spikes to whole-brain fMRI. [1][3]",
+    "One observed patch becomes one token made of eight indices, each chosen from its own codebook of 4,096 entries, after a 24-layer Transformer encoder places the patch in spatial and temporal context. [1][3]",
+    "BAAI's announcement figures, about 1,000 datasets, 86,000 subjects and 899,000 hours of recordings, plus roughly 115 to 1 compression and leading on 42 of 60 benchmarks, are maker-reported and preliminary. [2][3]",
+    "The repository is explicit that systematic evaluation is underway and full results will accompany the BrainMU 1.0 technical report, so no published benchmark table exists yet to check against rival encoders. [1][2]"
+  ],
+  "hero": {
+    "alt": "Unmarked EEG sensor cap with many round electrodes and coiled blue cables on a stand in a neuroscience laboratory, glass cabinets with plain equipment cases behind, pale blue evening light",
+    "caption": "Many electrodes, one vocabulary: BrainToken turns very different brain recordings into the same kind of discrete tokens. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Language models learn from tokens, the discrete units a tokenizer cuts text into. Brain recordings have no equivalent shared unit: an EEG trace, an fMRI volume and a stream of single-neuron spikes arrive in incompatible formats, from different rigs and different species. BrainToken, released and open-sourced by the Beijing Academy of Artificial Intelligence (BAAI) on 25 December 2026, is an attempt to build that missing layer. Code and weights carry the Apache 2.0 licence on GitHub and Hugging Face. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A tokenizer for BrainMU, not the foundation model"
+    },
+    {
+      "t": "p",
+      "x": "BAAI describes BrainToken as a building block for BrainMU 1.0, its brain foundation model, which is still being trained. What shipped is the input layer plus the tools to run it: models that convert recordings into discrete tokens and can reconstruct signals from those tokens. The repository states plainly that systematic evaluation is underway and that full results will accompany the BrainMU 1.0 technical report, with updates promised until the BrainMU 1.0 Preview. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eight modalities, three species, four checkpoints"
+    },
+    {
+      "t": "p",
+      "x": "A single architecture spans eight modalities across humans, monkeys and mice, from single-neuron spikes to whole-brain fMRI. The release is four checkpoints rather than one model: a human model (785M total parameters) for EEG, intracranial EEG, MEG, fNIRS and fMRI; a monkey model (783M) adding spikes and calcium events; a mouse model (717M) for EEG, spikes and calcium imaging; and a behaviour model (650M) for behaviour and physiology across all three species. Each of the four contributes its own eight codebooks, so a human EEG token and a mouse spike token are not directly comparable tokens; the shared vocabulary is shared within a model, not across species. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One patch becomes one token of eight codes"
+    },
+    {
+      "t": "p",
+      "x": "The design borrows from multimodal language models. Each modality is cut into patches of its own shape: in human EEG a patch spans eight electrodes and eight time samples, while in fMRI it can cover an 8 by 8 by 8 block of voxels across two frames. Modality-specific convolutions embed each patch, a 24-layer Transformer with width 1,024 and 16 heads uses spatial and temporal coordinates to place it in context, and the encoder output is projected into eight groups. Each group selects the nearest vector from its own codebook of 4,096 entries, and the eight indices together form one token. A second 24-layer Transformer then decodes tokens back at their original positions, with a separate output head per modality. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What you can run today"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "The included example runs on CPU or CUDA with Python 3.10+ and PyTorch 2.4+, downloads the human model on first use and encodes a 64-channel EEG trial into 1,328 tokens before reconstructing the waveform. [1]",
+        "Notebooks cover human EEG, macaque motor cortex, mouse calcium imaging, behaviour, human fMRI and MEG with fNIRS, plus training a classification head on frozen BrainToken features. [1]",
+        "Alongside the encoder, BAAI released BrainRosetta, a data platform indexing 253 standardised datasets, and an MCP server that exposes BrainToken to coding agents such as Claude Code and Codex. [2][3]",
+        "Example recordings in the repository carry separate licences and attribution requirements, even though code and weights are Apache 2.0. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Big training claims, evaluation still pending"
+    },
+    {
+      "t": "p",
+      "x": "BAAI says the models were trained on roughly 1,000 datasets covering about 86,000 subjects, 6.3 million neurons and 899,000 hours of recordings. Its announcement also quotes roughly 115 to 1 compression, a Pearson correlation of 0.9968 for human scalp EEG reconstruction, and leading on 42 of 60 benchmarks across three species against 16 specialist reference models. All of these are BAAI's own preliminary figures, not independently reproduced results, and the repository's narrower check is that a classification head trained on frozen BrainToken features was competitive with reference models on most tasks it tried. There is no technical report and no published benchmark table yet. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That release order is the real story. By shipping weights, code and data infrastructure before the evaluation, BAAI has made its central claim testable by any lab with a dataset: that eight recording types across three species fit one discrete vocabulary well enough to train a foundation model on. Faithful reconstruction alone does not prove the tokens preserve what a clinician or a brain-computer interface needs to decode. The BrainMU 1.0 technical report, and independent labs trying the tokenizer on their own recordings, will decide whether BrainToken becomes shared plumbing for neuroscience AI or a well-packaged preview. [2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is BrainToken?",
+      "a": "An open tokenizer from BAAI, released on 25 December 2026, that converts neural and behavioural recordings from humans, monkeys and mice into discrete tokens for the future BrainMU 1.0 foundation model. [1][2]"
+    },
+    {
+      "q": "Is BrainToken a brain foundation model?",
+      "a": "No. It is the tokenizer layer for BrainMU 1.0, which is still being trained. BrainToken encodes recordings into tokens and can reconstruct signals from them. [1][2]"
+    },
+    {
+      "q": "How many BrainToken models are there?",
+      "a": "Four checkpoints of 650M to 785M total parameters: human, monkey and mouse models for neural recordings, plus a behaviour model covering all three species. [1][3]"
+    },
+    {
+      "q": "How does one BrainToken token work?",
+      "a": "One observed patch becomes one token made of eight indices, each selected from its own codebook of 4,096 entries, after a 24-layer Transformer encoder places the patch in spatial and temporal context. [1][3]"
+    },
+    {
+      "q": "Under what licence is BrainToken released?",
+      "a": "Code and model weights use Apache 2.0. Example recordings in the repository have separate licences and attribution requirements. [1]"
+    },
+    {
+      "q": "How strong is the evidence for BrainToken?",
+      "a": "Still preliminary. BAAI quotes about 115 to 1 compression and leading on 42 of 60 benchmarks in its own evaluation, while the repository says systematic evaluation is underway and full results will come with the BrainMU 1.0 technical report. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "BrainToken repository and README",
+      "publisher": "BAAI Brain-Inspired Group on GitHub",
+      "url": "https://raw.githubusercontent.com/BAAI-Brain-Inspired-Group/braintoken/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "BrainToken: BAAI Open-Sources Brain Signal Tokenizer",
+      "publisher": "SUPERCRZY",
+      "url": "https://supercrzy.com/news/braintoken-turns-brain-signals-into-tokens-proof-is-pending",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "BAAI open-sourced BrainToken: 8 brain-signal modalities in one vocabulary",
+      "publisher": "Poixe AI Blog",
+      "url": "https://poixeai.github.io/blog/posts/en/braintoken-baai-brain-tokenizer/",
+      "accessed": "2026-12-26"
+    }
+  ]
+}
