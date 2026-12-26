@@ -1,0 +1,107 @@
+{
+  "slug": "tazo-decision-v1-entscheidungstoken",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie Tazo Decision v1 Audio-Antworten bewertet",
+  "dek": "Tazo Decision v1 bewertet spezielle Tokens für vorgegebene Antworten in einem Durchlauf. Die ausgegebenen Werte sind laut Modellkarte nicht kalibriert.",
+  "published": "2026-12-26T13:49:34+01:00",
+  "modified": "2026-12-26T13:49:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tazo Labs",
+    "Audio",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Optionen erhalten eigene Entscheidungstokens. [1][2]",
+    "Ein Forward-Pass bewertet die Wahlmöglichkeiten. [1]",
+    "Die Modellkarte bezeichnet die Wahrscheinlichkeiten als nicht kalibriert. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanik mit mehreren Wahlhebeln",
+    "caption": "Mechanik mit mehreren Wahlhebeln.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tazo Decision v1 behandelt die Wahl einer Antwort anders als ein Chatmodell. Im Prompt stehen Audio, Frage und Antwortoptionen. Jede Option ist mit einem eigenen Token markiert. Anstatt mehrere Wörter hintereinander zu erzeugen, bewertet das Modell die Entscheidungstokens in einem Vorwärtsdurchlauf. Die Werte werden über die angebotenen Optionen normalisiert. Die Anwendung bekommt damit eine feste Auswahlstruktur zurück, keine frei formulierte Erklärung. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein korrektes Format ist noch keine richtige Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Wenn alle vorgegebenen Antworten am Ziel vorbeigehen, kann das Modell nicht von sich aus eine bessere anbieten. Es kann auch keine Unsicherheit in einem zusätzlichen Satz erklären. Wer einen solchen Fall abdecken will, kann eine Option für unklare Fälle vorsehen und deren Verhalten prüfen. Für eine einzelne Option ist eine normalisierte Verteilung wenig aussagekräftig: Der Wert kann den Alternativenvergleich nicht ersetzen, weil gar keine Alternative angeboten wurde. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahl bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt auf EARS-bench einen erwarteten Kalibrierungsfehler von 0,157. Tazo empfiehlt, die Werte als Rangfolge und nicht als exakte Trefferwahrscheinlichkeiten zu lesen. Ein Wert von 0,9 heißt für eine eigene Anwendung deshalb nicht automatisch, dass neun von zehn gleich bewerteten Entscheidungen richtig sind. Eine Schwelle für eine Aktion braucht Beispiele, an denen sowohl verpasste Entscheidungen als auch falsche Auslösungen sichtbar werden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Kontext hilft nicht immer"
+    },
+    {
+      "t": "p",
+      "x": "Die Schnittstelle nimmt optional Textkontext an, etwa den bisherigen Gesprächsverlauf. Die Modellkarte warnt zugleich vor schlechteren Resultaten bei sehr langem Kontext und nennt entsprechende Teilaufgaben als Beispiele. Die Reihenfolge der Optionen sollte bei direkten Vergleichen gleich bleiben. Tazo hat mit gemischter Reihenfolge trainiert, empfiehlt für stabile Vergleiche aber gewöhnlich dieselbe Anordnung. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer den Effekt einer Frage prüfen will, kann denselben Clip mit gezielt veränderten Optionen wiederholen und die Rangfolge vergleichen. Ein zweiter Test sollte Beispiele außerhalb des idealen Ablaufs enthalten: undeutliche Sprache, zwei plausible Kategorien und passende oder unpassende Zusatzinformationen. Dadurch lässt sich besser unterscheiden, wann das Format zuverlässig bleibt und wann die inhaltliche Entscheidung kippt. Aus einem einzelnen guten Beispiel lässt sich beides nicht ableiten. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für eine Fehlersuche lohnt es sich, Optionen und Reihenfolge mit dem Ergebnis zu speichern. Andernfalls lässt sich bei zwei unterschiedlichen Punktwerten schwer erkennen, ob sich die Tonaufnahme oder schon die Frage verändert hat. Das ist besonders wichtig, wenn dieselbe Kategorie in mehreren Formulierungen vorkommt. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tazo Labs release announcement",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 model card and evaluation",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 90 Prozent eine sichere Trefferwahrscheinlichkeit?",
+      "a": "Nein. Laut Modellkarte eignen sich die Werte vor allem zur Rangfolge der Optionen. [2]"
+    },
+    {
+      "q": "Was passiert, wenn keine Optionen mitgeschickt werden?",
+      "a": "Die dokumentierte Schnittstelle verwendet dann Ja und Nein als Standard. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Tazo Decision v1 bewertet spezielle Tokens für vorgegebene Antworten in einem Durchlauf. Die ausgegebenen Werte sind laut Modellkarte nicht kalibriert.",
+  "related": [
+    "tazo-decision-v1-audio-auswahlmodell",
+    "tazo-decision-v1-adapter-qwen-gewichte",
+    "tazo-decision-v1-ears-bench-ergebnisse",
+    "tazo-decision-v1-streaming-benchmark"
+  ],
+  "short_answer": "Tazo Decision v1 verknüpft jede mitgelieferte Antwort mit einem Entscheidungstoken. In einem Durchlauf bewertet das Modell die Tokens und verteilt die Werte auf die Antwortoptionen. Damit bleibt die Ausgabe im vorgegebenen Format. Das Verfahren garantiert weder die richtige Antwort noch eine verlässliche Trefferwahrscheinlichkeit für jeden Score.",
+  "internal_link_proposals": [
+    "tazo-decision-v1-audio-auswahlmodell",
+    "tazo-decision-v1-adapter-qwen-gewichte",
+    "tazo-decision-v1-ears-bench-ergebnisse",
+    "tazo-decision-v1-streaming-benchmark"
+  ],
+  "backlink_proposals": [
+    "tazo-decision-v1-audio-auswahlmodell",
+    "tazo-decision-v1-adapter-qwen-gewichte"
+  ]
+}

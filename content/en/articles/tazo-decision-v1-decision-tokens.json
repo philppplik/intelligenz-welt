@@ -1,0 +1,87 @@
+{
+  "slug": "tazo-decision-v1-decision-tokens",
+  "lang": "en",
+  "type": "news",
+  "title": "How Tazo Decision v1 scores audio answers",
+  "dek": "Tazo Decision v1 scores separate tokens for the supplied options in one pass. The model card says the resulting probabilities are not calibrated.",
+  "published": "2026-12-26T13:49:34+01:00",
+  "modified": "2026-12-26T13:49:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tazo Labs",
+    "Audio",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Each option gets a dedicated decision token. [1][2]",
+    "A forward pass scores the supplied choices. [1]",
+    "The model card says the probabilities are uncalibrated. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanical assembly with multiple selector levers",
+    "caption": "Mechanical assembly with multiple selector levers.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tazo Decision v1 treats answer selection differently from a chatbot. The prompt contains audio, a question and answer options, each marked with a dedicated decision token. A single forward pass scores the choice tokens instead of generating an answer a word at a time. The scores are normalized over the set of supplied options. The application gets a defined output structure without a generated explanation. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A valid format can still contain a wrong choice"
+    },
+    {
+      "t": "p",
+      "x": "If none of the supplied answers fits the recording, the model cannot add a better one. It cannot insert a sentence to explain that the examples are unclear. An application can include an uncertainty option and test whether the model uses it effectively. It can also decline to act when the difference between its best choices is small. A distribution over just one option offers no evidence about how that choice would fare against an alternative. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the probabilities can tell you"
+    },
+    {
+      "t": "p",
+      "x": "The card gives an expected calibration error of 0.157 on EARS-bench. It recommends using the scores for ranking, not treating them as exact likelihoods. A score of 0.9 does not show that the model would get nine out of ten similarly scored decisions right in a different application. A threshold should be tested on examples that reveal both kinds of mistakes: decisions the system misses and actions it takes when it should wait. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Extra context has a cost"
+    },
+    {
+      "t": "p",
+      "x": "The interface accepts optional text context such as the conversation so far. The model card cautions that very long context can lower accuracy and points to several affected subsets. It also recommends keeping option order fixed across comparisons. The model was trained with shuffled options, but stable order removes one avoidable source of variation when comparing calls. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "One useful check is to ask the same question with carefully chosen alternatives and see whether the ranking survives. Then try recordings where two labels are plausible and where extra context may help or distract. Those are different tests from verifying that the output is valid. They show where the application's interpretation of the scores breaks down even when the model follows the required format. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "For a comparison across model versions, save the full option list with each result. A change to an option's wording changes what the model was asked to score, even if the surrounding audio has not changed. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tazo Labs release announcement",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 model card and evaluation",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a score of 90 percent mean it will be right 90 percent of the time?",
+      "a": "No. The model card recommends using the scores to rank options, not as exact likelihoods. [2]"
+    },
+    {
+      "q": "What if the application supplies no options?",
+      "a": "The documented interface defaults to yes and no. [2]"
+    }
+  ]
+}

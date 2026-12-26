@@ -1,0 +1,113 @@
+{
+  "slug": "tazo-decision-v1-adapter-qwen-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "Inside Tazo Decision v1's 311 MB adapter",
+  "dek": "The 311 MB Tazo Decision v1 download contains trained additions rather than a complete model. Running it still requires the separate Qwen2.5-Omni-7B base.",
+  "published": "2026-12-26T13:49:34+01:00",
+  "modified": "2026-12-26T13:49:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tazo Labs",
+    "Audio",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The adapter file is about 311 MB. [1][2]",
+    "The adapter uses the audio-and-text Thinker from Qwen2.5-Omni-7B. [1][3]",
+    "Tazo describes two training stages with frozen base weights. [4][1]"
+  ],
+  "hero": {
+    "alt": "Small circuit board on a mounting plate",
+    "caption": "Small circuit board on a mounting plate.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Tazo Decision v1 manifest lists a roughly 311 MB download. The model card describes it as a file of trained weights, accompanied by configuration and inference code. It needs a separate copy of Qwen2.5-Omni-7B. The documented setup uses the Thinker for audio and text, not the vision tower. The adapter's download size therefore says little by itself about the size of a complete installation or the memory needed to score a clip. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the two stages trained"
+    },
+    {
+      "t": "p",
+      "x": "Tazo applied LoRA to the top eight audio encoder blocks in the first stage and trained the decision token embeddings. The aim was to make information such as pauses and intonation more useful for the choice task. In the second stage, it added low-rank experts to the language model's feed-forward blocks. The announcement describes four routed experts, of which two are picked for each token, and one shared expert. The original base weights stayed frozen. [4][1]"
+    },
+    {
+      "t": "p",
+      "x": "The card lists about 76 million trained parameters for the adapter configuration it describes. The announcement puts the second stage at about 76 million and the total at about 78 million. These are nearby estimates with different scopes. The file size does not settle the exact parameter count or determine how many expert parameters are active for any individual input token. [4][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Budget for the base and the audio"
+    },
+    {
+      "t": "p",
+      "x": "The model card cites about 18 GB of GPU memory in bf16 for short clips and says Tazo tested on a 40 GB NVIDIA A100. It expects larger batches and longer clips to need more. That describes Tazo's setup, not a minimum certified across devices and workloads. An integration test should measure audio loading and preprocessing, model loading, and choice scoring separately rather than rolling them all into a single estimate. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Tazo says its trained parameters and repository code are under Apache 2.0. The base has a separate LICENSE file containing the Apache License 2.0 text, even though the hub card uses the generic `other` category. Inspect the separate notices before redistributing a combined package. Those files do not describe the terms for a hosted product or establish rights over audio supplied to the model. [1][3][6][5][7]"
+    },
+    {
+      "t": "p",
+      "x": "Record the adapter revision and the base revision separately when comparing deployments. A fixed adapter file alone does not establish that preprocessing and base weights stayed the same. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "tazo-decision-v1 model card and evaluation",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 file manifest",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen2.5-Omni-7B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+      "publisher": "Qwen Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Tazo Labs release announcement",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen2.5-Omni-7B LICENSE",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B/raw/main/LICENSE",
+      "publisher": "Qwen Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Tazo Labs product site",
+      "url": "https://tazolabs.com",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen2.5-Omni-7B Hub metadata",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen2.5-Omni-7B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 311 MB the GPU memory requirement?",
+      "a": "No. The card cites about 18 GB in bf16 for short clips, with more needed for longer clips and bigger batches. [1]"
+    },
+    {
+      "q": "Does the adapter license cover the entire setup?",
+      "a": "No. Tazo identifies Apache 2.0 for its trained parameters and repository code; Qwen has a separate LICENSE file. [1][5]"
+    }
+  ]
+}

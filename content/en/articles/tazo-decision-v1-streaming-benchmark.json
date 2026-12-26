@@ -1,0 +1,113 @@
+{
+  "slug": "tazo-decision-v1-streaming-benchmark",
+  "lang": "en",
+  "type": "news",
+  "title": "Tazo's streaming score does not measure latency",
+  "dek": "Tazo reports 56.09 percent on 911 time-sensitive EARS-bench questions. The test checks which answer fits near a change, not how quickly an API responds.",
+  "published": "2026-12-26T13:49:34+01:00",
+  "modified": "2026-12-26T13:49:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tazo Labs",
+    "Audio",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Tazo cites 56.09 percent versus 46.65 percent for the Qwen base. [1][2][3]",
+    "The benchmark checks 911 items near changes in the correct answer. [2][3]",
+    "The demo Space has its own Hub history. [4][5][6]"
+  ],
+  "hero": {
+    "alt": "Tape reel and mechanical wheel",
+    "caption": "Tape reel and mechanical wheel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tazo says Decision v1 reached 56.09 percent accuracy on the streaming subset of EARS-bench. Its announcement cites 46.65 percent for Qwen2.5-Omni-7B from the benchmark authors' leaderboard. The model card lists 911 questions for the subset. Those published figures are 9.44 percentage points apart by our calculation. The difference is about selecting the correct option, not shaving time off a response. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Close to the moment the answer changes"
+    },
+    {
+      "t": "p",
+      "x": "The benchmark selects items where audio ends within 0.32 seconds of a change in the correct answer. Before a person finishes speaking, the correct choice might be to wait; just after, it might be to respond. Tazo reports 33.3 percent on the examples just before the change and 63.2 percent just after. The card says the model tends to anticipate the change in the earlier cases. These figures describe test items, not the expected result on live calls. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One pass is not a time measurement"
+    },
+    {
+      "t": "p",
+      "x": "The documentation describes a single forward pass for scoring the options. An actual application must also collect and cut the audio, do any preprocessing, wait for compute, run the model and decide what to do with the result. When timing is the goal, track both when a decision should happen within the recording and how long the application takes to act. A correct choice on an already prepared clip cannot answer the second question. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A demo and a hosted product are separate checks"
+    },
+    {
+      "t": "p",
+      "x": "The Hub records commits for a demo Space on December 19. Tazo Labs also describes an API on its own site. The presence of those two surfaces does not establish that the hosted product runs the same checkpoint or has the same evaluation results. Start by measuring the deployment you intend to use, with clips from the actual tasks you want to handle. Then try longer pauses, overlapping voices and different processing loads. Keeping those results separate from EARS-bench accuracy makes it easier to tell whether a poor interaction came from the choice or from the wait. [2][5][7][6]"
+    },
+    {
+      "t": "p",
+      "x": "Keep early and late actions separate in the report. A fast model can still interrupt because it picked the action too early. A slow system can choose correctly and still leave an awkward pause. Combining those cases into one accuracy figure hides a difference listeners can hear. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tazo Labs release announcement",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 model card and evaluation",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Official EARS-bench results",
+      "url": "https://github.com/PolyAI-LDN/EARS-bench/blob/main/RESULTS.md",
+      "publisher": "PolyAI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 Hub metadata",
+      "url": "https://huggingface.co/api/models/tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Tazo demo Space commit history",
+      "url": "https://huggingface.co/spaces/tazolabs/tazo-decision-v1/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Tazo demo Space metadata",
+      "url": "https://huggingface.co/api/spaces/tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Tazo Labs product site",
+      "url": "https://tazolabs.com",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does streaming accuracy measure response latency?",
+      "a": "No. It measures how often the model selects the correct answer near a change in the recording. [2][3]"
+    },
+    {
+      "q": "Does the demo prove production API performance?",
+      "a": "No. It documents a demo Space, not production response time, feature parity or capacity. [5][7][6]"
+    }
+  ]
+}
