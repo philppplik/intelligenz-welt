@@ -1,0 +1,99 @@
+{
+  "slug": "openhumaniom-base-fine-tuning-foundation",
+  "lang": "en",
+  "type": "news",
+  "title": "OpenHumaniom-base is not a finished robot controller",
+  "dek": "Base combines language, images and robot state. The public checkpoint does not include a target robot, calibrated outputs or a standalone control score.",
+  "published": "2026-12-26T20:56:08+01:00",
+  "modified": "2026-12-26T20:56:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenHumaniom",
+    "Robotik",
+    "HUMANO"
+  ],
+  "key_takeaways": [
+    "The Base card describes Qwen3.5 and an LTX generator. [1]",
+    "The shared Base action representation has 289 channels. [1]",
+    "A downstream setup defines the target robot, normalization and output layout. [1][2]"
+  ],
+  "hero": {
+    "alt": "Pale humanoid robot with a dark joint",
+    "caption": "Pale humanoid robot with a dark joint.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenHumaniom-base gives robotics researchers a starting point for fine-tuning. Its public package includes pretrained weights, a processor and model code. It is designed to link a language instruction and observations to predicted video and actions. The authors warn against sending Base outputs to a robot, since the checkpoint does not contain the target identity and calibrations needed to turn its shared representation into a specific policy. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The parts that are intended to be shared"
+    },
+    {
+      "t": "p",
+      "x": "The card describes a Qwen3.5 vision-language encoder and an LTX transformer for joint video and action generation. Two parallel action experts cover manipulation and motion. The 289 channels per step are split into 218 manipulation channels and 71 motion channels. There are 358 channels in the state input. Neither number is a count of motors or an instruction for a robot: these are dimensions of a shared training representation. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What a target setup still has to specify"
+    },
+    {
+      "t": "p",
+      "x": "A later fine-tuning recipe defines the robot identity and the mapping for cameras and state observations. It also determines how actions are represented and normalized. The Base card says its output projections start at zero. It therefore supplies common weights, not a complete set of outputs for a target body. The HUMANO-Joint card provides a useful contrast: that package keeps a particular projection, robot embedding and normalization settings for its simulation setup. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Loading checks are not control evaluations"
+    },
+    {
+      "t": "p",
+      "x": "The Base instructions demonstrate loading the model and processing a text input. That establishes a different kind of functionality from completing a task in a simulator or moving a physical robot successfully. The card gives no standalone control score for the pretrained checkpoint. It also excludes the pretraining data, robot embeddings and optimizer state, so it is not a complete archive of the original training process. Those absences matter when choosing between adaptation, reproduction and deployment. [1][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "The package is therefore most relevant to teams planning an adaptation of their own. A shared family name does not make the Joint policy's success rates into Base measurements. And the permission attached to the Base weights does not automatically carry over to the unrelated data a researcher may use for later fine-tuning. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The Hub lists a single Base Safetensors file of about 11.16 GB. Its size describes storage, not the downstream cost, amount of training data required, or success of any adapted policy. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenHumaniom-base model card",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-base",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom-HUMANO-Joint model card",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-HUMANO-Joint",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Base Hub metadata and file list",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-base",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HUMANO benchmark paper",
+      "url": "https://arxiv.org/abs/2611.41337",
+      "publisher": "Symbiosis Robotics / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is there no Base success rate for HUMANO?",
+      "a": "The Base card lists no standalone control benchmark. Joint is an adapted policy with separate results. [1][2]"
+    },
+    {
+      "q": "Are pretraining data included?",
+      "a": "No. The Base card explicitly excludes the pretraining data and several training artifacts. [1]"
+    }
+  ]
+}

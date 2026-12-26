@@ -1,0 +1,93 @@
+{
+  "slug": "openhumaniom-humano-id-ood-success-rates",
+  "lang": "en",
+  "type": "news",
+  "title": "What OpenHumaniom's 49.36% and 37.34% mean",
+  "dek": "The Joint card reports two HUMANO simulation success rates. They come from the original policy evaluation, not Base, a full rerun or a test on hardware.",
+  "published": "2026-12-26T20:56:08+01:00",
+  "modified": "2026-12-26T20:56:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenHumaniom",
+    "Robotik",
+    "HUMANO"
+  ],
+  "key_takeaways": [
+    "Standard HUMANO: 1,234 successes in 2,500 episodes. [1]",
+    "HUMANO-Plus: 6,535 successes in 17,500 episodes. [1]",
+    "Camera and sensor changes were the weakest conditions. [1]"
+  ],
+  "hero": {
+    "alt": "Person holding a balance scale with dark weights",
+    "caption": "Person holding a balance scale with dark weights.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The two principal figures on the Joint model card are simulation measurements. Logos Intelligence Team reports 1,234 successes in 2,500 episodes under standard conditions, or 49.36%. It reports 6,535 successes in 17,500 HUMANO-Plus episodes with changed conditions, or 37.34% rounded. Both figures belong to the original Joint policy evaluation. Neither is a score for the pretrained Base package. [2][1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Tasks and suites produce different averages"
+    },
+    {
+      "t": "p",
+      "x": "The standard headline number gives the same weight to each of 100 tasks. The card also reports a 51.80% mean that gives each of eight suites the same weight. Two suites have twenty tasks and the other six have ten apiece, so the suites contribute differently under the two calculations. Keeping the labels Task and Suite visible is important when comparing scores, even within one benchmark. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Not all changed conditions have the same effect"
+    },
+    {
+      "t": "p",
+      "x": "HUMANO-Plus tests changes in distractors, lighting, background, camera, language, sensor noise and the robot's starting state. The team reports the weakest numbers for camera and sensor changes: five and two successes respectively in 2,500 episodes each. The aggregate also includes conditions where the policy succeeded more often. It would be misleading to read 37.34% as the expected rate for every shift individually. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Repeated records and different rendering modes"
+    },
+    {
+      "t": "p",
+      "x": "The card describes duplicate records from retries under standard conditions. It says the first record was used per suite, task and episode. For the changed-condition set, 489 episodes used regular rendering and 17,011 used fast rendering. The team says equivalence between the modes was not established. The card describes the figures as its own local results and does not assign them an official leaderboard rank. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The checkpoint now on the Hub did not go through a second complete closed-loop evaluation. The authors show a match against the original policy on one input, which answers a narrower question about packaging. Nor does a simulated success rate establish how the same system would behave on real hardware. This is an evaluation of an adapted policy in a named environment, not a general rating for OpenHumaniom. [2][1][3]"
+    },
+    {
+      "t": "p",
+      "x": "There is a denominator check behind the comparison. The model card reports 25 resets for each of the 100 tasks per condition. That yields 2,500 attempts in the standard condition and seven times that many across the seven shifts. Each individual shift can therefore be much weaker than the combined score. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenHumaniom-HUMANO-Joint model card",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-HUMANO-Joint",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom-base model card",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-base",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HUMANO benchmark paper",
+      "url": "https://arxiv.org/abs/2611.41337",
+      "publisher": "Symbiosis Robotics / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Were all benchmarks rerun on the public package?",
+      "a": "No. The model card attributes the full results to the original Joint evaluation. [1]"
+    },
+    {
+      "q": "Is 51.80% the task-weighted standard score?",
+      "a": "No. It gives equal weight to each of eight suites, rather than to each task. [1]"
+    }
+  ]
+}

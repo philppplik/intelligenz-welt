@@ -1,0 +1,119 @@
+{
+  "slug": "openhumaniom-base-finetuning-grundlage",
+  "lang": "de",
+  "type": "news",
+  "title": "OpenHumaniom-base: Vortraining ohne fertige Steuerung",
+  "dek": "Base verbindet Sprache, Bilder und Roboterzustand. Zielroboter, kalibrierte Ausgaben und ein eigener Steuerungstest fehlen dem öffentlichen Stand.",
+  "published": "2026-12-26T20:56:08+01:00",
+  "modified": "2026-12-26T20:56:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenHumaniom",
+    "Robotik",
+    "HUMANO"
+  ],
+  "key_takeaways": [
+    "Die Base-Karte nennt Qwen3.5 und einen LTX-Generator. [1]",
+    "Die Basisrepräsentation für Aktionen hat 289 Kanäle. [1]",
+    "Zielroboter, Normierung und Ausgaben müssen an die Aufgabe angepasst werden. [1][2]"
+  ],
+  "hero": {
+    "alt": "Heller humanoider Roboter mit dunklem Gelenk",
+    "caption": "Heller humanoider Roboter mit dunklem Gelenk.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenHumaniom-base ist als Ausgangspunkt für Nachtraining gedacht. Der öffentliche Stand umfasst vortrainierte Gewichte, Prozessor und Modellcode. Das Ziel der Architektur ist es, Sprache und Beobachtungen zusammenzuführen und künftige Bilder sowie Aktionen vorherzusagen. Die Modellkarte warnt jedoch ausdrücklich davor, Base-Ausgaben an einen Roboter zu schicken. Diese Warnung gehört zur Beschreibung des Gewichtsstands, weil dessen Ausgabe nicht auf eine konkrete Maschine kalibriert ist. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich mehrere Aufgaben teilen"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte nennt einen Qwen3.5-basierten Zweig für Bild und Sprache sowie einen LTX-Generator für Video und Aktionen. Zwei parallele Aktionszweige unterscheiden Bewegung und Manipulation. Die Basisrepräsentation umfasst 289 Aktionskanäle, davon 218 für Manipulation und 71 für Bewegung. Hinzu kommen 358 Kanäle für den Zustand. Das sind laut Modellkarte Maße einer gemeinsamen Trainingsrepräsentation, keine Liste von Motoren oder Gelenken, die der veröffentlichte Stand direkt ansteuert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Zielsystem braucht eigene Einstellungen"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt mehrere Dinge, die beim Nachtraining erst festgelegt werden: die Identität des Roboters, die Zuordnung der Kameras, die Ein- und Ausgaben für Zustand und Bewegung sowie deren Normierung. Die Base-Ausgabeprojektionen starten bei null. Der gemeinsame Kern ist damit ein Ausgangspunkt, der den Zielaufbau nicht ersetzt. Die Joint-Karte bietet ein Gegenbeispiel: Dort bleibt eine feste Projektion mit zugehöriger Einbettung und Normierung für den vorgesehenen Simulationsaufbau erhalten. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was offen bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Base enthält laut Karte keine Vortrainingsdaten und keinen Optimierungszustand zum Fortsetzen des ursprünglichen Laufs. Die Modellkarte beschreibt einen Test zum Laden und zur Verarbeitung einer Textanweisung. Sie nennt keinen eigenen Erfolgstest für die Steuerung eines Roboters. Das ist ein anderer Nachweis als ein Vergleich in einem Simulator oder auf einem Gerät. Umgekehrt sind die Erfolgsquoten aus Joint kein nachträglicher Nachweis für Base. Die Werte gehören an die Stelle, an der die geprüfte Policy beschrieben wird. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Das Angebot des Base-Repositories ist daher vor allem für Teams relevant, die eine eigene Anpassung untersuchen. Sein Umfang ist aus Dateibaum und Karte ersichtlich, die Leistung einer erst zu trainierenden Ziel-Policy ist es nicht. Auch die ausdrückliche Apache-Angabe für Base ersetzt keine Lizenzprüfung von zusätzlichen Daten. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine weitere Grenze liegt zwischen der Größe und der Fähigkeit des Checkpoints. Der Hub führt rund 11,16 GB für die Base-Gewichtsdatei. Daraus lässt sich die Menge der für das Nachtraining benötigten Daten, der Aufwand oder die erreichbare Leistung einer Ziel-Policy nicht ablesen. Die Karte unterscheidet diese Punkte und zeigt, welche Dateien im Paket tatsächlich liegen. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenHumaniom-base: Modellkarte",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-base",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom-HUMANO-Joint: Modellkarte",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-HUMANO-Joint",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Base: Hub-Metadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-base",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HUMANO: Technischer Bericht zum Benchmark",
+      "url": "https://arxiv.org/abs/2611.41337",
+      "publisher": "Symbiosis Robotics / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum hat Base keine eigenständige Erfolgsquote?",
+      "a": "Die Karte weist keine geprüfte Steuerung für den Base-Stand aus. Joint ist eine separate Anpassung. [1][2]"
+    },
+    {
+      "q": "Kommt Base mit den Daten fürs Vortraining?",
+      "a": "Nein. Die Karte schließt die Vortrainingsdaten und mehrere trainingsspezifische Dateien ausdrücklich aus. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Base verbindet Sprache, Bilder und Roboterzustand. Zielroboter, kalibrierte Ausgaben und ein eigener Steuerungstest fehlen dem öffentlichen Stand.",
+  "related": [
+    "openhumaniom-base-joint-gewichte",
+    "openhumaniom-joint-simulation-checkpoint",
+    "openhumaniom-humano-id-ood-ergebnisse",
+    "openhumaniom-apache-base-joint-lizenz"
+  ],
+  "short_answer": "OpenHumaniom-base ist ein vortrainiertes Gerüst für angepasste Roboter-Policies. Es verbindet Sprache, Bilder und Zustandsdaten, ist aber nicht für einen bestimmten Roboter kalibriert. Die Base-Karte nennt nullinitialisierte Ausgabeprojektionen und keinen eigenen Steuerungsbenchmark. Eine Gewichtsdatei und Bibliotheksintegration sind daher noch keine einsetzbare Steuerung.",
+  "internal_link_proposals": [
+    "openhumaniom-base-joint-gewichte",
+    "openhumaniom-joint-simulation-checkpoint",
+    "openhumaniom-humano-id-ood-ergebnisse",
+    "openhumaniom-apache-base-joint-lizenz"
+  ],
+  "backlink_proposals": [
+    "openhumaniom-base-joint-gewichte",
+    "openhumaniom-joint-simulation-checkpoint"
+  ]
+}

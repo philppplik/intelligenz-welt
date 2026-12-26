@@ -1,0 +1,105 @@
+{
+  "slug": "openhumaniom-joint-simulation-inference-checkpoint",
+  "lang": "en",
+  "type": "news",
+  "title": "What is in the HUMANO-Joint simulation package?",
+  "dek": "HUMANO-Joint includes a simulation policy, its processor and normalization data. The card says inference does not need a separate Base download.",
+  "published": "2026-12-26T20:56:08+01:00",
+  "modified": "2026-12-26T20:56:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenHumaniom",
+    "Robotik",
+    "HUMANO"
+  ],
+  "key_takeaways": [
+    "The authors describe a single policy for 100 tasks. [1]",
+    "The public package retains the simulator-specific projection and settings. [1][2]",
+    "The package was compared with the source policy on one observation. [1]"
+  ],
+  "hero": {
+    "alt": "Metal gripper above a piece of fruit on a table",
+    "caption": "Metal gripper above a piece of fruit on a table.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenHumaniom-HUMANO-Joint is a bundle of inference artifacts for the HUMANO simulation benchmark. The authors describe one checkpoint for 100 tasks after 150,000 training steps. In this context, a policy reads an observation and predicts an action. The published checkpoint is tied to a particular benchmark setup. The Base checkpoint has a different role: it is intended as a starting point for adaptation. [4][1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The checkpoint is more than a weights file"
+    },
+    {
+      "t": "p",
+      "x": "The package includes model code, processing files, camera geometry and normalization values along with the weights. It retains a fixed projection for the intended benchmark and a learned embedding for the named robot identity. Those settings are part of what makes the policy specific. Two files can share the model family's name and still expect different observations or produce actions in different layouts. The card says inference requires no separate Base checkpoint. The simulation software is not part of that claim. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One observation compared with the source policy"
+    },
+    {
+      "t": "p",
+      "x": "The original Joint policy was prepared as a package for inference rather than as a complete training archive. The model card says the optimizer state and unrelated parameters were left out. For a first observation from a pick task, the authors compared the packaged and original outputs and report matching action arrays. That is a check on the repackaging for a particular input. It is not the same as completing all tasks again. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "An input-to-output comparison holds the observation fixed. A closed-loop episode is different: each action can change the state the policy sees next. A one-observation check therefore cannot establish the entire benchmark result for the repackaged checkpoint. The authors explicitly attribute the published success rates to the original evaluation. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Simulated actions remain simulated evidence"
+    },
+    {
+      "t": "p",
+      "x": "A robot identifier inside a package does not mean a corresponding physical robot was tested. The figures in the card come from HUMANO and HUMANO-Plus in simulation. No separate hardware result or hosted endpoint for this checkpoint was established in the reviewed sources. The release provides a particular version of an inference package, not documented general control for unrelated setups. [1][5][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The release history also shows edits after the first inference-package commit. Those commits tell readers which revision they are looking at, not that the team repeated the evaluation each time the text or related software changed. Model revision, simulator configuration and the original evaluation remain separate details. [1][5][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenHumaniom-HUMANO-Joint model card",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-HUMANO-Joint",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Joint Hub metadata and file list",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-HUMANO-Joint",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HUMANO benchmark paper",
+      "url": "https://arxiv.org/abs/2611.41337",
+      "publisher": "Symbiosis Robotics / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenHumaniom-base model card",
+      "url": "https://huggingface.co/jasonzhango/OpenHumaniom-base",
+      "publisher": "Logos Intelligence Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Joint Hub commit history in UTC",
+      "url": "https://huggingface.co/api/models/jasonzhango/OpenHumaniom-HUMANO-Joint/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Joint need the separate Base weights?",
+      "a": "The Joint card says no for inference. The HUMANO simulator is separate software. [1][3]"
+    },
+    {
+      "q": "Does it contain the full training state?",
+      "a": "No. The card says optimizer state and unrelated parameters were left out. [1]"
+    }
+  ]
+}
