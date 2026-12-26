@@ -1,0 +1,101 @@
+{
+  "slug": "haas-ja-v1-5-open-japanese-speech-recognition",
+  "lang": "en",
+  "type": "news",
+  "title": "Haas-ja-v1.5 opens a Japanese speech model",
+  "dek": "Third Intelligence releases Apache 2.0 weights for Japanese speech recognition, with streaming, a speaker focus mode and a separate ONNX export for CPUs.",
+  "published": "2026-12-26T09:47:16+01:00",
+  "modified": "2026-12-26T09:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Japanisch",
+    "Spracherkennung"
+  ],
+  "key_takeaways": [
+    "Third Intelligence announced Haas-ja-v1.5 on December 18. [1]",
+    "Offline and streaming recognition are available in the same model generation. [1][2]",
+    "ONNX is a separate export; the main weights carry Apache 2.0. [2][3][4]"
+  ],
+  "hero": {
+    "alt": "Vintage dictation microphone",
+    "caption": "Vintage dictation microphone.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Third Intelligence announced Haas-ja-v1.5 on December 18, 2026, as an update to its Japanese speech recognition model. The card lists 629 million parameters. The model can transcribe a recording offline or recognize speech as audio arrives. It can also switch between a verbatim style, which keeps fillers and false starts, and an intended style, which removes them. These modes produce transcripts rather than open-ended answers. The developer documents the main weights and a separate ONNX package on Hugging Face. [1][2][3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What the error figure covers"
+    },
+    {
+      "t": "p",
+      "x": "Third Intelligence reports a weighted strict character error rate of 5.11% on the offline asr-ja-bench v2.0 evaluation. Its comparison on that setup puts v1.0 at 6.00%. These values describe a Japanese benchmark and its scoring rules. They say little about the expected error rate on an arbitrary phone call with different speakers, recording conditions and transcript conventions. The developer reports separate results for the streaming path, where the amount of audio available to the model at each step depends on the chosen setting. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Following one voice in a mixture"
+    },
+    {
+      "t": "p",
+      "x": "Focus mode takes a short reference recording of the intended speaker and uses it to condition transcription. If another voice overlaps, the model is intended to follow the selected voice. Without the reference it runs unconditioned. That is not a roster of speakers, a name lookup or a reliable proof of identity. Someone preparing a transcript should check uncertain words and speaker changes against the source audio. The weight release also does not grant permission to use someone else's voice recording. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which package to use for local tests"
+    },
+    {
+      "t": "p",
+      "x": "The main weights are available under Apache 2.0. For device use, Third Intelligence provides a separate ONNX export and describes CPU operation. That is a deployment choice for v1.5, not a separate model release. The weight format, operating system and runtime are worth recording so that a test on one device is not mistaken for a server result. The published demo should likewise not be confused with a production API commitment. We did not run the model or upload a spoken sample for this article. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "A useful local test can compare the output styles on the same authorized Japanese sample while leaving the recording and scoring rules fixed. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Third Intelligence: Haas-ja-v1.5 release and evaluation",
+      "url": "https://third-intelligence.com/en/posts/haas-ja-v1-5-release",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Haas-ja-v1.5 model card",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Haas-ja-v1.5 ONNX package",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5-ONNX",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face repository metadata: Apache 2.0 for Haas-ja-v1.5",
+      "url": "https://huggingface.co/api/models/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Main checkpoint file manifest",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Has Haas been tested for general multilingual transcription?",
+      "a": "The release evaluates Japanese speech recognition. Its benchmark does not establish general multilingual performance. [1][2]"
+    },
+    {
+      "q": "Does focus mode identify a speaker by name?",
+      "a": "No. It follows a selected voice using a reference recording. [1][2]"
+    }
+  ]
+}
