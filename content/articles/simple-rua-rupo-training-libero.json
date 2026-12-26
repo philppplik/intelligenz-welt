@@ -1,0 +1,121 @@
+{
+  "slug": "simple-rua-rupo-training-libero",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie Simple-RUA auf LIBERO nachtrainiert wurde",
+  "dek": "Simple-RUA wurde laut Projekt nach Qwen4 nur mit Verstärkungslernen nachtrainiert. RUPO gewichtet ganze Versuche, einzelne Züge und Aufruftoken.",
+  "published": "2026-12-27T00:01:40+01:00",
+  "modified": "2026-12-27T00:01:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Simple-RUA",
+    "Robotik",
+    "Reinforcement Learning"
+  ],
+  "key_takeaways": [
+    "40 simulierte LIBERO-Aufgaben bildeten laut Modellkarte die Trainingssuite. [1]",
+    "Das Team rechnet 32 H20-GPUs über 17,2 Stunden in 82 H100-Äquivalentstunden um. [2][1]",
+    "Keine Demonstrationen im Nachtraining bedeutet nicht, dass das Basismodell untrainiert war. [1][3][4]"
+  ],
+  "hero": {
+    "alt": "Mechanischer Greifer neben einem Gelenk",
+    "caption": "Mechanischer Greifer neben einem Gelenk.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Simple-RUA beginnt nicht mit einem leeren Netz. Das Projekt setzt auf das bereits trainierte Bild-Sprach-Modell Qwen4-35B-A3B und ergänzt nach eigener Darstellung ausschließlich ein Robotik-Nachtraining per Verstärkungslernen. In dieser Phase lief das Modell durch 40 simulierte Aufgaben aus LIBERO. Die Modellkarte nennt 120 Optimierungsschritte in drei Etappen. Sie nennt für diese Phase keine Vorführungen oder zusätzliches überwachtes Feintuning. Die Aussage lässt sich nicht auf die gesamte vorherige Trainingsgeschichte von Qwen übertragen. [2][1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum ein Endergebnis nicht jeder Handlung den gleichen Wert gibt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Robotikaufgabe hat mehrere Züge, aber am Ende steht hier ein einziges Erfolgssignal. Ein verfehlter Griff und eine gelungene Korrektur können im selben Versuch vorkommen. RUPO, kurz für Robot-Use Policy Optimization, soll den Anteil der einzelnen Entscheidungen besser trennen. Die Methode ordnet mehr Trainingsversuche den seltener gelösten Aufgaben zu. Bei den Zügen berücksichtigt sie den beobachteten Fortschritt. In der letzten Etappe wird ein Abrutschen auch früheren Griff- und Bewegungsentscheidungen zugerechnet. Auf Tokenebene erhalten Werkzeugaufrufe mehr Gewicht als die internen Begründungen. [2][5][1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Werkzeuge liefern Bilder, Messwerte und Rückmeldungen zu Bewegungen. Die nächste Entscheidung trifft das Modell. Die Prüfung des Ziels läuft im Simulator nach Ende des Versuchs und erscheint dem Modell nicht als fertige Antwort im Dialog. So kann das Training ein Erfolgssignal nutzen, ohne dem Modell während der Aufgabe einen verborgenen Simulatorzustand als Hinweis zu geben. Das ist eine Aussage über den veröffentlichten Versuchsaufbau, nicht darüber, wie jedes andere Robotiksystem arbeitet. [2][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Rechenzahl bezeichnet einen bestimmten Lauf"
+    },
+    {
+      "t": "p",
+      "x": "Das Team nennt 32 H20-GPUs für 17,2 Stunden. Multipliziert entspricht das rund 550 H20-GPU-Stunden. Auf Basis des Verhältnisses der theoretischen BF16-Spitzenleistung rechnet die Projektseite dies in ungefähr 82 H100-Äquivalentstunden um. Das ist weder ein tatsächlich auf H100 gemessener Lauf noch eine Angabe zum Vortraining. Auch der Vergleich mit einem anderen Projekt ist nur sinnvoll, wenn Aufwand für Datenerzeugung, Trainingsphasen und Hardware ähnlich definiert ist. Die Angabe liefert einen Maßstab für diesen beschriebenen Lauf, aber keinen Gesamtpreis der Modellentwicklung. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Für die veröffentlichte LIBERO-Auswertung meldet das Team pro Episode 23.100 Token für Simple-RUA statt 46.600 für die Basis. Diese Gegenüberstellung ist getrennt von der Umrechnung der Trainingszeit. Sie misst die ausgegebenen Token in dieser Auswertung einschließlich der Überlegungen des Modells, nicht die Reaktionszeit einer Robotiksteuerung oder deren Stromverbrauch. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte weist die Trainingsaufgaben und den Testaufbau getrennt aus. Dadurch lässt sich das Ergebnis gegen die gewählte Methode lesen, ohne Erfolgsmessung und Lernsignal gleichzusetzen. [2][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OneTN/Simple-RUA: Modellkarte und Ergebnistabelle",
+      "url": "https://huggingface.co/OneTN/Simple-RUA",
+      "publisher": "OneTN / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: Projektseite und Versuchsaufbau",
+      "url": "https://lin-future.github.io/simple-rua/",
+      "publisher": "Simple-RUA research team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hub: Modellmetadaten und Ausgangsmodell",
+      "url": "https://huggingface.co/api/models/OneTN/Simple-RUA",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen4-35B-A3B: Metadaten des Basismodells",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "publisher": "Qwen / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA: GitHub-Projekt und Freigabechronik",
+      "url": "https://github.com/Lin-future/simple-rua",
+      "publisher": "Simple-RUA research team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was lernt das Modell mit RUPO?",
+      "a": "Die Methode soll unterscheiden, welche Versuche und Entscheidungen in einem mehrstufigen Robotikablauf zur Lösung beitragen. [2][5]"
+    },
+    {
+      "q": "Sind es 82 reale H100-Stunden?",
+      "a": "Nein. Das ist eine Umrechnung des Teams auf Basis theoretischer BF16-Rechenleistung; eingesetzt wurden H20-GPUs. [2][1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Simple-RUA wurde laut Projekt nach Qwen4 nur mit Verstärkungslernen nachtrainiert. RUPO gewichtet ganze Versuche, einzelne Züge und Aufruftoken.",
+  "related": [
+    "simple-rua-gewichte-forschung",
+    "simple-rua-libero-settled-schrittlimit",
+    "simple-rua-robolab-digitaler-zwilling",
+    "simple-rua-g1-d-hardware-versuche"
+  ],
+  "short_answer": "Simple-RUA übernimmt Qwen4-35B-A3B als Ausgangsmodell. Das Robotik-Nachtraining lief laut Team über 120 Schritte auf 40 simulierten LIBERO-Aufgaben, ohne Demonstrationen oder zusätzliches überwachtes Feintuning. Die Methode RUPO verteilt das Rückmeldesignal unterschiedlich auf ganze Versuche, einzelne Züge und die Token eines Werkzeugaufrufs.",
+  "internal_link_proposals": [
+    "simple-rua-gewichte-forschung",
+    "simple-rua-libero-settled-schrittlimit",
+    "simple-rua-robolab-digitaler-zwilling",
+    "simple-rua-g1-d-hardware-versuche"
+  ],
+  "backlink_proposals": [
+    "simple-rua-gewichte-forschung",
+    "simple-rua-libero-settled-schrittlimit"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "slug": "simple-rua-rupo-training-on-libero",
+  "lang": "en",
+  "type": "news",
+  "title": "How Simple-RUA was post-trained on LIBERO",
+  "dek": "Simple-RUA starts from Qwen4 and uses reinforcement learning for robotics. Its RUPO method assigns credit at the attempt, turn and token levels.",
+  "published": "2026-12-27T00:01:40+01:00",
+  "modified": "2026-12-27T00:01:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Simple-RUA",
+    "Robotik",
+    "Reinforcement Learning"
+  ],
+  "key_takeaways": [
+    "The post-training tasks came from a single suite, LIBERO. [1]",
+    "The team converts 32 H20 GPUs running for 17.2 hours to roughly 82 H100-equivalent hours. [2][1]",
+    "No demonstrations in this stage does not mean the base model started untrained. [1][3][4]"
+  ],
+  "hero": {
+    "alt": "Mechanical gripper beside a joint",
+    "caption": "Mechanical gripper beside a joint.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Simple-RUA did not start with an untrained network. It starts with the pretrained Qwen4-35B-A3B vision-language model and adds what the authors describe as reinforcement learning for robotics. The released recipe covers 40 simulated LIBERO tasks and 120 optimization steps in three stages. The project says there were no demonstrations or additional supervised fine-tuning in that phase. This does not describe the training history of the base model. [2][1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "One final outcome, many earlier decisions"
+    },
+    {
+      "t": "p",
+      "x": "A robotics episode contains several decisions, but the overall success signal arrives at the end. One attempt can include both a failed grasp and a successful correction. Robot-Use Policy Optimization, or RUPO, is meant to assign different training credit to the decisions that produced the result. It gives more rollouts to tasks the model rarely solves. At the turn level the method considers progress, and in the final training stage it also assigns credit back to moves or grasps responsible for a slip. Tool-call tokens get more weight than reasoning tokens. [2][5][1]"
+    },
+    {
+      "t": "p",
+      "x": "The tools supply observations and report what happened after movement. The model decides its next action from that feedback. In simulation, goal checking runs at the end of the episode. The answer from the goal check does not appear as a shortcut in the model's dialogue. The training can therefore use a simulator outcome without giving the agent the simulator's hidden goal predicate as feedback while it is acting. That claim is specific to the setup described by the team. [2][5]"
+    },
+    {
+      "t": "h2",
+      "x": "The compute figure covers this one run"
+    },
+    {
+      "t": "p",
+      "x": "The team reports 32 H20 GPUs for 17.2 hours, or roughly 550 H20 GPU-hours by multiplication. It converts that to approximately 82 H100-equivalent hours using theoretical peak BF16 throughput. This is neither a measurement from a run on H100s nor a count of the original Qwen training. Comparisons with other projects need to account for how each one counts data generation, training phases and hardware. The number describes one reported run, not the overall cost of developing or using the model. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "In the published LIBERO evaluation the team reports 23,100 tokens per episode for Simple-RUA, compared with 46,600 for the base. That comparison is separate from the training-compute conversion. The token count includes reasoning in the evaluation and does not measure controller response time, power consumption or cost. [2][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OneTN/Simple-RUA model card and results",
+      "url": "https://huggingface.co/OneTN/Simple-RUA",
+      "publisher": "OneTN / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA project page and evaluation setup",
+      "url": "https://lin-future.github.io/simple-rua/",
+      "publisher": "Simple-RUA research team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hub model and base model metadata",
+      "url": "https://huggingface.co/api/models/OneTN/Simple-RUA",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen4-35B-A3B base model metadata",
+      "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B",
+      "publisher": "Qwen / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA GitHub project and release notes",
+      "url": "https://github.com/Lin-future/simple-rua",
+      "publisher": "Simple-RUA research team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is RUPO meant to do?",
+      "a": "It helps distinguish which attempts and decisions contribute to finishing a multi-step robotics task. [2][5]"
+    },
+    {
+      "q": "Did the project use 82 actual H100 hours?",
+      "a": "No. It ran on H20 GPUs and converted using the ratio of theoretical BF16 throughput. [2][1]"
+    }
+  ]
+}

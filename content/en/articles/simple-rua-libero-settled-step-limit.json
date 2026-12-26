@@ -1,0 +1,89 @@
+{
+  "slug": "simple-rua-libero-settled-step-limit",
+  "lang": "en",
+  "type": "news",
+  "title": "Why Simple-RUA's 68.1 percent needs context",
+  "dek": "Simple-RUA reports 68.1 percent at ten times the official LIBERO step limit and 37.6 percent at the official limit. The success rule also matters.",
+  "published": "2026-12-27T00:01:40+01:00",
+  "modified": "2026-12-27T00:01:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Simple-RUA",
+    "Robotik",
+    "Reinforcement Learning"
+  ],
+  "key_takeaways": [
+    "At ten times the official limit, LIBERO shows 70.4 percent Flag and 68.1 percent Settled. [1][2]",
+    "At the official limit, the card reports 37.6 percent Settled. [2]",
+    "Settled checks the outcome after ten additional steps. [3][2]"
+  ],
+  "hero": {
+    "alt": "Metal cube on a scale",
+    "caption": "Metal cube on a scale.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Simple-RUA project publishes two ways of counting success on LIBERO. A simulator can raise a flag while an object is still moving or held by a gripper. The researchers' stricter check, called Settled, waits until the end of the episode and runs ten more steps. The goal must still hold and the objects must be at rest. This changes the result even when the model, the task and the run itself have not changed. [3][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The same model at different step limits"
+    },
+    {
+      "t": "p",
+      "x": "Across 2,000 LIBERO episodes at ten times the official step limit, the table lists 70.4 percent Flag success and 68.1 percent Settled for Simple-RUA. The base model records 47.5 and 45.6 percent on the same two measures. The card also reports an evaluation at the official limit: 37.6 percent Settled for Simple-RUA, against 25.6 percent for its base. The difference between 68.1 and 37.6 is not a contradiction. Both use the Settled rule, but the available steps differ. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The authors say that one tool call can span several simulator control steps, their reason for testing with a larger allowance. They also pause the simulator while the model reasons. The number of steps is therefore not a stopwatch measurement. The count of tokens an agent outputs is not one either. Neither number alone tells a reader how long an operation would take on a physical robot. [3][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What makes a fair comparison"
+    },
+    {
+      "t": "p",
+      "x": "LIBERO supplies the training tasks for Simple-RUA. In a separate set with held-out start states, the model card reports 68.3 percent Settled across 240 episodes. Those episodes still use LIBERO tasks. The slice tests new start states within that suite, not how the model responds to another simulator. The results for LIBERO-PRO, LIBERO-Plus and RoboLab answer separate questions and should be kept separate. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A useful comparison should specify the tasks, the number and selection of episodes, the step allowance and the rule for success. Different interfaces for the compared agents may still matter. An evaluation that ends the first time a flag appears asks a different question from one that waits to confirm the task remains complete after the episode. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The gap between the two columns tells readers how much the outcome can depend on the rule used to count it. It cannot be used to reconstruct the separate result at the official step limit. [3][1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Simple-RUA GitHub project and release notes",
+      "url": "https://github.com/Lin-future/simple-rua",
+      "publisher": "Simple-RUA research team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OneTN/Simple-RUA model card and results",
+      "url": "https://huggingface.co/OneTN/Simple-RUA",
+      "publisher": "OneTN / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Simple-RUA project page and evaluation setup",
+      "url": "https://lin-future.github.io/simple-rua/",
+      "publisher": "Simple-RUA research team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why do Flag and Settled differ?",
+      "a": "Flag counts a simulator success signal during the episode. Settled checks that the goal still holds and the objects are at rest after the episode. [3][2]"
+    },
+    {
+      "q": "Are the numbers comparable to every LIBERO score?",
+      "a": "Not directly. The tasks, step budget and success rule need to match. [3][1][2]"
+    }
+  ]
+}
