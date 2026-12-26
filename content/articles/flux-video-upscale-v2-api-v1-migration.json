@@ -1,0 +1,115 @@
+{
+  "slug": "flux-video-upscale-v2-api-v1-migration",
+  "lang": "de",
+  "type": "news",
+  "title": "FLUX Video Upscale V2: Was mit der v1-API passiert",
+  "dek": "Black Forest Labs verwendet V2-Modelle auch für den bisherigen v1-Pfad. Was gleich bleibt und warum vorhandene Integrationen die Ausgabe prüfen sollten.",
+  "published": "2026-12-26T10:52:14+01:00",
+  "modified": "2026-12-26T10:52:14+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Black Forest Labs",
+    "FLUX",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "Der neue Selektor endet auf video-upscale-v2. [1][2][3]",
+    "Der v1-Pfad nutzt laut BFL dieselben V2-Modelle. [1][2]",
+    "Gleiches Schema ist kein Nachweis pixelgleicher Ausgabe. [1][2]"
+  ],
+  "hero": {
+    "alt": "Zwei über ein Kabel verbundene Stecker",
+    "caption": "Zwei über ein Kabel verbundene Stecker.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Black Forest Labs hat mit FLUX Video Upscale V2 einen neuen API-Pfad dokumentiert: POST /v1/flux-tools/video-upscale-v2. Zugleich führt der ältere Pfad mit dem Suffix video-upscale-v1 laut Anbieter jetzt auf dieselben V2-Modelle. Die Versionsangabe im Pfad gibt daher nicht zuverlässig an, welches Modell rechnet. Bestehende Integrationen sollen weiter Anfragen im gleichen Format stellen können. Für neue Integrationen empfiehlt BFL den V2-Pfad. Daraus folgt keine Zusage, dass der ältere Pfad für einen bestimmten Zeitraum unterstützt bleibt. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Anfragevertrag und Bildausgabe unterscheiden"
+    },
+    {
+      "t": "p",
+      "x": "BFL nennt gleiche Anfragestruktur, Webhooks und Preise für beide Pfade. Ein Schnittstellenvertrag beschreibt Parameter und Auftragsabläufe. Er sagt nicht, dass dieselbe Vorlage mit einem neuen Modell exakt dieselben Pixel ergibt. Black Forest Labs nennt unter anderem veränderte Detailwiedergabe und höhere Quelltreue als Ziele. Wer ein bestehendes Endergebnis als Referenz braucht, sollte deshalb dokumentieren, mit welchem Modellstand es erstellt wurde. Die Route allein ist dafür seit der Umstellung keine eindeutige Information mehr. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Auftragsdauer mitdenken"
+    },
+    {
+      "t": "p",
+      "x": "Der dokumentierte Ablauf gibt zunächst eine Abrufadresse für das Ergebnis zurück. Die Integration kann den Status darüber abfragen oder auch die dokumentierte Benachrichtigungsmöglichkeit berücksichtigen. Längere Clips können andere Zeitfenster für den Abruf sinnvoll machen. Die Angabe, dass V2 einen größeren Eingabebereich unterstützt, ist keine Zusage zu Jobzeiten. BFL nennt bis zu doppelte Geschwindigkeit für Precise bei 20-Sekunden-4K-Ausgaben. Daraus folgt keine allgemeine Beschleunigung für Creative oder alle Eingabegrößen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Tests von der Preisfrage trennen"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Modellumstellung praktisch prüft, kann zunächst die geplanten Parameter prüfen und einen rechtmäßig verwendbaren Ausschnitt für einen späteren Vergleich festlegen. Die Ausgabe wäre dann nach Bildinhalt, Dauer und Ton zu kontrollieren. Der Preis bleibt laut Anbieter pro gelieferter Megapixel-Sekunde gleich; ein längerer oder größerer Export kann trotzdem mehr kosten. Wir haben die Kompatibilitätsbeschreibung geprüft und keine Anfrage an einen abrechnenden Endpunkt gesendet. Ein öffentlicher Download der Gewichte ist in den geprüften Unterlagen nicht ausgewiesen. [1][2][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "Veröffentlichungsdatum und Dauer der Umstellung sind ebenfalls getrennt. Die Release-Notiz ist auf den 22. Dezember datiert. Sie belegt den dokumentierten Zustand, enthält aber kein minutengenaues Protokoll, wann alle Bestandsprojekte umgestellt wurden. Für ein älteres Referenzvideo ist deshalb eine separat festgehaltene Entstehungshistorie hilfreicher als ein Rückschluss aus dem Pfadnamen. [1][2] Nach dem Wechsel kann ein dokumentiertes Referenzbild helfen, visuelle Änderungen einzuordnen. Den Wechsel selbst bestätigt die Release-Notiz, nicht der Vergleich eines einzelnen Bilds. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Black Forest Labs December 22 release notes",
+      "url": "https://docs.bfl.ml/release-notes",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 product and API guide",
+      "url": "https://docs.bfl.ml/flux_tools/flux_video_upscale",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 endpoint reference",
+      "url": "https://docs.bfl.ml/api-reference/models/upscale-a-video-with-flux-3",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Black Forest Labs price list",
+      "url": "https://docs.bfl.ml/quick_start/pricing",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Müssen bestehende Projekte den Pfad sofort ändern?",
+      "a": "Laut BFL werden bestehende Aufrufe automatisch mit V2 bearbeitet. [1][2]"
+    },
+    {
+      "q": "Kann ich über v1 zur Modellversion V1 zurück?",
+      "a": "Das ist nicht dokumentiert. Der Anbieter beschreibt v1 als Pfad, der V2 nutzt. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Black Forest Labs verwendet V2-Modelle auch für den bisherigen v1-Pfad. Was gleich bleibt und warum vorhandene Integrationen die Ausgabe prüfen sollten.",
+  "related": [
+    "flux-video-upscale-v2-black-forest-labs-start",
+    "flux-video-upscale-v2-creative-precise-faktor",
+    "flux-video-upscale-v2-bildrate-ton-clips",
+    "flux-video-upscale-v2-preis-megapixel-sekunde"
+  ],
+  "short_answer": "Der API-Selektor für FLUX Video Upscale V2 ist neu. Bestehende v1-Anfragen nutzen laut Black Forest Labs automatisch dasselbe Modell, mit unverändertem Schema, Webhooks und Preis. Das lässt die Schnittstelle kompatibel, garantiert aber keine identische Bildausgabe für alte Anfragen. Der Anbieter empfiehlt den V2-Pfad für neue Integrationen.",
+  "internal_link_proposals": [
+    "flux-video-upscale-v2-black-forest-labs-start",
+    "flux-video-upscale-v2-creative-precise-faktor",
+    "flux-video-upscale-v2-bildrate-ton-clips",
+    "flux-video-upscale-v2-preis-megapixel-sekunde"
+  ],
+  "backlink_proposals": [
+    "flux-video-upscale-v2-black-forest-labs-start",
+    "flux-video-upscale-v2-creative-precise-faktor"
+  ]
+}

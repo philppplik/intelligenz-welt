@@ -1,0 +1,95 @@
+{
+  "slug": "flux-video-upscale-v2-api-v1-migration-guide",
+  "lang": "en",
+  "type": "news",
+  "title": "What FLUX Video Upscale V2 changes for v1 users",
+  "dek": "Black Forest Labs uses the V2 models on the previous v1 route as well. The request format is unchanged, but the output should not be assumed identical.",
+  "published": "2026-12-26T10:52:14+01:00",
+  "modified": "2026-12-26T10:52:14+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Black Forest Labs",
+    "FLUX",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "The new API selector ends in video-upscale-v2. [1][2][3]",
+    "The old v1 route now uses the same V2 models. [1][2]",
+    "An unchanged request format does not establish identical output. [1][2]"
+  ],
+  "hero": {
+    "alt": "Two connectors joined by a cable",
+    "caption": "Two connectors joined by a cable.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Black Forest Labs has documented a new selector, POST /v1/flux-tools/video-upscale-v2. Its previous video-upscale-v1 route now also runs the V2 models, according to the release notes. The version in the older path therefore no longer identifies the underlying model. Existing callers are meant to keep using the same request format without switching immediately. Black Forest Labs recommends the V2 route for new integrations. The note does not commit to an exact period for which the old route will remain available. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What compatibility means here"
+    },
+    {
+      "t": "p",
+      "x": "The provider lists unchanged request structure, webhooks and pricing. These properties concern the contract between a caller and the service. They do not establish that a request produces the same pixels as it did before the migration. BFL describes changes to detail rendering and source fidelity among the aims of the release. If old outputs are used as a reference, keep their date and model context where available rather than infer the old model from the route name alone. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Job timing still needs its own check"
+    },
+    {
+      "t": "p",
+      "x": "The documented workflow returns a location where a caller can check the job status. It also describes a webhook option. Longer accepted inputs can affect the time an integration needs to allow for processing. Black Forest Labs gives a claim of up to twice the speed for a Precise 20-second 4K output. That is a scoped claim, not a general speed promise for Creative, every size or every clip. The longer input limit is not an assurance of completion within an existing timeout. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Treat the output as a separate test"
+    },
+    {
+      "t": "p",
+      "x": "A practical check can use a short, authorized clip with a known ending and a few details to compare. Inspect output length, visual changes and audio independently of whether the request succeeded. The rate per output unit is unchanged, but a longer or larger result can cost more. We verified the migration documentation without submitting a billable clip. The checked sources document a hosted service, not access to weights for running the models independently. [1][2][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "The December 22 release note documents the new state, not the minute when every request moved to it. Retain the creation date and available model information when comparing old results with new ones. A path ending in v1 cannot establish which model rendered an archived clip. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Black Forest Labs December 22 release notes",
+      "url": "https://docs.bfl.ml/release-notes",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 product and API guide",
+      "url": "https://docs.bfl.ml/flux_tools/flux_video_upscale",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 endpoint reference",
+      "url": "https://docs.bfl.ml/api-reference/models/upscale-a-video-with-flux-3",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Black Forest Labs price list",
+      "url": "https://docs.bfl.ml/quick_start/pricing",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do existing integrations have to change the route now?",
+      "a": "Black Forest Labs says existing callers get the V2 models automatically. [1][2]"
+    },
+    {
+      "q": "Does the old route still select the V1 model?",
+      "a": "The documentation describes it as a route to V2, not a V1 model selector. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "flux-video-upscale-v2-creative-precise-scaling",
+  "lang": "en",
+  "type": "news",
+  "title": "FLUX Video Upscale V2: Creative or Precise?",
+  "dek": "Creative scales up to 5× and Precise up to 3×. A per-frame pixel cap can reduce the delivered size below what the requested scale factor suggests.",
+  "published": "2026-12-26T10:52:14+01:00",
+  "modified": "2026-12-26T10:52:14+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Black Forest Labs",
+    "FLUX",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "Creative supports up to 5× and Precise supports up to 3×. [1][2]",
+    "Both are capped at 13.75 binary megapixels per output frame. [1][2]",
+    "A factor of 1 can refine a clip at its original size. [2]"
+  ],
+  "hero": {
+    "alt": "Film strip with a landscape and a portrait",
+    "caption": "Film strip with a landscape and a portrait.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "FLUX Video Upscale V2 has two operating modes. Black Forest Labs describes Precise as the more source-faithful option, with factors from 1 to 3. Creative can add more detail and supports factors from 1 to 5. A factor applies to image dimensions rather than directly multiplying the number of pixels. A factor of 1 can refine the image without changing its dimensions. The API guide describes Creative as the default unless the request explicitly selects another mode. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A cap shared by both modes"
+    },
+    {
+      "t": "p",
+      "x": "The maximum output size is 13.75 binary megapixels per frame. One binary megapixel is 1,048,576 pixels. For larger sources, the service can reach that ceiling at a lower factor than the one requested. The guide gives a 720p source as an example, with a ceiling around 3.9×. That ceiling does not override the 3× mode limit for Precise. It is useful to distinguish the allowed value in a request from the dimensions of a delivered result. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Fidelity is a separate decision"
+    },
+    {
+      "t": "p",
+      "x": "Creative can produce plausible fine texture that is not present in the source. That may be acceptable for an illustration, but less useful where a product marking, face or piece of text has to remain faithful. BFL positions Precise for the latter cases. It is still not a documented guarantee that every detail survives unchanged. Compare the same moments against the input and distinguish greater sharpness from actual recovery of recorded information. An apparently cleaner frame can introduce changes that are easier to notice in motion. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What a comparison should control"
+    },
+    {
+      "t": "p",
+      "x": "Start with the same authorized source, a short passage with movement and the same attainable output size. Look separately at fine texture, silhouettes, lettering and movement over time. If one version is larger, some of the perceived difference may reflect size rather than the model mode. We checked the API descriptions and did not submit a paid job. The published capabilities describe available settings, not a measured outcome on an arbitrary clip. The intended use and tolerance for changes should determine how much creative enhancement is acceptable. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The guide also describes optional text about the visual scene for Creative. This should not be read as a way to edit the sound. If testing modes, track any text setting as well as the source and output size. [2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Black Forest Labs December 22 release notes",
+      "url": "https://docs.bfl.ml/release-notes",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 product and API guide",
+      "url": "https://docs.bfl.ml/flux_tools/flux_video_upscale",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 listing",
+      "url": "https://replicate.com/black-forest-labs/flux-video-upscale-v2",
+      "publisher": "Replicate",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FLUX Video Upscale V2 endpoint reference",
+      "url": "https://docs.bfl.ml/api-reference/models/upscale-a-video-with-flux-3",
+      "publisher": "Black Forest Labs",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Creative reveal real details absent from the original?",
+      "a": "No. It can add plausible detail that the original did not resolve. [2][3]"
+    },
+    {
+      "q": "Can every supported input be scaled by 5×?",
+      "a": "No. The output pixel cap limits the factor for larger inputs. [2][3]"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "neutts-mini-1-streaming-word-timings",
+  "lang": "en",
+  "type": "news",
+  "title": "How NeuTTS Mini 1 streams audio and times words",
+  "dek": "NeuTTS Mini 1 can return speech in chunks and give timings for spoken words. They measure different aspects of playback and should be checked separately.",
+  "published": "2026-12-26T10:54:50+01:00",
+  "modified": "2026-12-26T10:54:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neuphonic",
+    "Sprachsynthese",
+    "On-Device-KI"
+  ],
+  "key_takeaways": [
+    "Streaming returns parts of the audio before synthesis is finished. [1][2]",
+    "The demo describes timings for words as spoken. [2][3]",
+    "The model card lists mono audio at 24 kHz. [2]"
+  ],
+  "hero": {
+    "alt": "Magnetic tape and mechanical wheel",
+    "caption": "Magnetic tape and mechanical wheel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "NeuTTS Mini 1 can return audio while the rest of a sentence is still being generated. That is what the developer means by streaming in this release. An application still needs to play the audio, and buffering may separate the time at which a block becomes available from the moment a listener hears it. The model card lists mono audio at 24 kHz. That describes the output signal, rather than a promise about start time on every supported runtime or device. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Timings describe the spoken form"
+    },
+    {
+      "t": "p",
+      "x": "The public demo shows how word timing information can relate to playback. Its interface describes a start and end time for each spoken word. The text as pronounced can differ from the original string. A date, number or price may become several spoken words that do not map one-to-one to visible characters. A read-along tool needs to decide whether it highlights the typed text or a normalized form that resembles what a listener will actually hear. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Speed and alignment should not be merged"
+    },
+    {
+      "t": "p",
+      "x": "Time to the first audible speech measures when playback starts. The real-time factor compares generation time with audio duration. Alignment asks how well the timings match the speech itself. A system can perform well on the first two metrics and still have errors in individual word boundaries. A correctly timed word may also be pronounced poorly. Neuphonic reports a phone speed test, but we did not find an accuracy guarantee for word boundaries across all nine supported languages in the checked material. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Testing the intended reading experience"
+    },
+    {
+      "t": "p",
+      "x": "A practical comparison can use both ordinary sentences and normalized expressions such as dates or abbreviations. Keep the voice, language and device stable when testing one part of the pipeline. Check audible pauses as well as word boundaries if the interface is meant to highlight text while playing it. We verified that the developer documents both audio streaming and word timings. We did not synthesize audio or measure latency and alignment. The published feature list establishes their availability, not how a particular reading app will behave. [1][2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "If an application reads several sentences consecutively, listen for gaps after the first audible chunk as well. Fast startup cannot tell a listener whether the remaining speech arrives smoothly. Word timings do not answer that buffering question either. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NeuTTS 2.0.0 release: NeuTTS Mini 1",
+      "url": "https://github.com/neuphonic/neutts/releases/tag/v2.0.0",
+      "publisher": "Neuphonic",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "NeuTTS Mini 1 model card and component table",
+      "url": "https://huggingface.co/neuphonic/neutts-mini-1",
+      "publisher": "Neuphonic",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "NeuTTS Mini 1 public web demo",
+      "url": "https://neuphonic-neutts-mini-1.hf.space",
+      "publisher": "Neuphonic",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "NeuTTS project and runtime documentation",
+      "url": "https://github.com/neuphonic/neutts",
+      "publisher": "Neuphonic",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do timings point straight at original text characters?",
+      "a": "Not necessarily. Numbers and symbols can be expanded into spoken words. [1][2][3]"
+    },
+    {
+      "q": "Does streaming guarantee a specific delay?",
+      "a": "No. Neuphonic's timing benchmark describes a particular Android setup. [1][2]"
+    }
+  ]
+}
