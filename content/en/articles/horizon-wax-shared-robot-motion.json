@@ -1,0 +1,104 @@
+{
+  "slug": "horizon-wax-shared-robot-motion",
+  "lang": "en",
+  "type": "news",
+  "title": "How WAX shares motion across different robots",
+  "dek": "WAX learns a common description of motion before adapting to individual joint controls. It also uses a sequence of camera views to inform its actions.",
+  "published": "2026-12-26T17:53:56+01:00",
+  "modified": "2026-12-26T17:53:56+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Horizon Robotics",
+    "WAX",
+    "Robotik",
+    "Welt-Aktionsmodell"
+  ],
+  "key_takeaways": [
+    "Task-space movement is distinct from a joint command. [1][2]",
+    "Target adaptation adds controls specific to a robot's design. [2]",
+    "The two released checkpoints document specific simulation environments. [3][4]"
+  ],
+  "hero": {
+    "alt": "Mechanical drawing arm with visible joints",
+    "caption": "Mechanical drawing arm with visible joints.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Different arms can move a gripper through the same path using different joint angles. Their arm lengths, reachable positions and axes may not match. A shared geometric description of motion at the end of each arm can still capture what the motions have in common. WAX starts from that distinction between an intended movement and the controls that make it happen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "From shared motion to specific controls"
+    },
+    {
+      "t": "p",
+      "x": "The first training stage uses manipulation video for prediction of future observations. In a later joint stage, the video and action branches learn from human and robot data, with action supervision based on motion at the end of the arm. The paper reports about 10,000 hours of human data and 250 hours of robot data. That is a training inventory, not a count of public download files. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Adaptation retains shared motion training and adds controls for the target design. Those controls can include arm joints, gripper opening or individual finger joints. A common movement description does not replace those details. Each checkpoint therefore comes with documentation about the robot or robot configurations the benchmark evaluates and the control signals it uses. [3][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Motion is easier to see across frames"
+    },
+    {
+      "t": "p",
+      "x": "A single view can show where a hand is without establishing which way it is moving. WAX's video branch uses compressed camera history when it predicts future visual features. The action branch can use those predictions. They remain model outputs and should not be confused with sensor readings of an event that has already happened. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A shared representation and a working checkpoint answer different questions. The simulator decides which camera feeds, state values, normalizations and joint targets its controller expects. A result in that environment tells readers how one adaptation performed. It does not show that the same file identifies or controls a new robot without another adaptation step. [3][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What an evaluation can isolate"
+    },
+    {
+      "t": "p",
+      "x": "The paper examines the effect of visual context and shared task-space motion separately. That helps connect changes in performance to choices in the design. The comparisons still depend on their test tasks and scoring rules. The two checkpoint releases are concrete examples of how the approach supports different sets of control inputs and outputs. [3][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "The key distinction is between describing motion in a shared space and asking an individual machine to execute a command. WAX connects the two rather than treating them as identical during training. A test on another robot would need to document its adaptation, observations and evaluation protocol before it could show equivalent behavior. [1][3][4][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WAX model card for both checkpoints",
+      "url": "https://huggingface.co/HorizonRobotics/WAX",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WAX paper: shared motion representation",
+      "url": "https://arxiv.org/html/2612.06185",
+      "publisher": "WAX-Forschungsteam / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboDojo settings and local evaluation",
+      "url": "https://huggingface.co/HorizonRobotics/WAX/blob/main/RoboDojo/README.md",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Bench2Dex settings and local evaluation",
+      "url": "https://huggingface.co/HorizonRobotics/WAX/blob/main/Bench2Dex/README.md",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Would different arms use the same joint targets?",
+      "a": "Not necessarily. The intended motion can be similar while joint angles and gripper commands differ. [2]"
+    },
+    {
+      "q": "What is the video branch for?",
+      "a": "The action branch can use predicted visual features to help account for how the scene might evolve. [1][2]"
+    }
+  ]
+}
