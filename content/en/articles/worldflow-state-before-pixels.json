@@ -1,0 +1,89 @@
+{
+  "slug": "worldflow-state-before-pixels",
+  "lang": "en",
+  "type": "news",
+  "title": "WorldFlow predicts a state before drawing pixels",
+  "dek": "WorldFlow separates scene structure and motion from visible frames. Its two stages produce a saved scene state as well as a video from one caption.",
+  "published": "2026-12-26T14:49:43+01:00",
+  "modified": "2026-12-26T14:49:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldFlow",
+    "Video-KI",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "The first stage predicts features in V-JEPA 2.1 space. [1][2]",
+    "The second stage uses both the caption and the features to render frames. [1][3]",
+    "The documented path saves a video and an intermediate state. [1][2]"
+  ],
+  "hero": {
+    "alt": "Two stages of an optical bench",
+    "caption": "Two stages of an optical bench.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "In WorldFlow, the visible image comes last. The first model takes an English description and predicts features for motion and scene structure. The authors use the native representation space of V-JEPA 2.1 for those features. The renderer receives both the state and the original caption. It creates image latents that a decoder converts into RGB frames. The intermediate state can be saved before any additional rendering, which lets a team return to the same generated scene rather than asking a text prompt to recreate it. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the split makes possible"
+    },
+    {
+      "t": "p",
+      "x": "With a caption alone, every new output has to infer what will happen in the picture. WorldFlow uses the stored state as a shared reference for different views. The documented pipeline can render a depth or motion view after the first RGB clip. That common starting point makes the views easier to compare. It does not establish that an optional renderer will find an exact object boundary or produce a measurement suitable for a separate application. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The stages do different jobs"
+    },
+    {
+      "t": "p",
+      "x": "The authors describe both stages as diffusion transformers trained with a flow-matching objective. The first predicts a representation rather than a sequence of visible images. The next takes the representation as an additional condition and supplies visual details. That makes it possible to examine scene structure and rendering separately. The architecture alone does not predict what will happen with collisions, occlusion or several people moving at once. An evaluation would need examples designed to isolate each of those cases. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A direct way to compare the outputs"
+    },
+    {
+      "t": "p",
+      "x": "Hold the saved state fixed and compare the derived views frame by frame. A change in image style is not necessarily a change in movement. Likewise, a generated depth view is not a measurement of the distance to a real object. Define what should match across views before making the comparison, such as the start of a turn or the moment an object disappears behind another one. The project gives researchers a way to generate these artifacts. It does not establish that the implied scene obeys physical rules in every case. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The project also shows examples of changing the appearance at the rendering stage. They illustrate why the state and caption remain separate inputs. They do not establish that exact framing or all background details will stay fixed. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldFlow code and research documentation",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "publisher": "KlingAI Research / NTU / HKU",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow weight card",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow project site",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the saved state already a video?",
+      "a": "No. A renderer turns those learned features into a visible output. [1][2]"
+    },
+    {
+      "q": "Does the state guarantee physically correct motion?",
+      "a": "No. The sources document learned features and generated examples, not physical correctness for arbitrary scenes. [1][3]"
+    }
+  ]
+}

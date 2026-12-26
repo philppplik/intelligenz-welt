@@ -1,0 +1,101 @@
+{
+  "slug": "worldflow-depth-flow-pose-renderers",
+  "lang": "en",
+  "type": "news",
+  "title": "WorldFlow renders five extra views from one state",
+  "dek": "WorldFlow can render a saved state as depth, segmentation, optical flow, DensePose or human skeletons. The five checkpoint downloads are optional.",
+  "published": "2026-12-26T14:49:43+01:00",
+  "modified": "2026-12-26T14:49:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldFlow",
+    "Video-KI",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "WorldFlow can reuse a saved state. [1][2]",
+    "Five optional checkpoints specify different views. [1][2][3]",
+    "The project site shows examples generated from shared states. [4]"
+  ],
+  "hero": {
+    "alt": "Camera with several apertures",
+    "caption": "Camera with several apertures.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "WorldFlow's standard path saves a scene state alongside the ordinary RGB video. The project can reuse that state for additional views. The card lists five optional weight files: depth, segmentation, optical flow, DensePose and human pose. The stated size is 6.47 GB each. These additional views belong to the same package of weights dated December 21. They are not independent products and are not needed to produce the first standard RGB example. [1][2][5][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What each view helps you see"
+    },
+    {
+      "t": "p",
+      "x": "Optical flow depicts motion between frames. Segmentation distinguishes elements of the image. A depth view shows how objects are arranged at different distances. Human pose and DensePose represent people in the image, with a skeleton in one output and a denser representation in the other. Each is a different interpretation of the same generated state. They serve different questions, and an error that is clear in one may not be apparent in another. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Agreement between generated views is not measurement accuracy"
+    },
+    {
+      "t": "p",
+      "x": "The project page shows several representations of one motion. It is possible to ask whether someone raises a hand in the RGB video at the same point the corresponding joint moves in the pose view. That tests whether the outputs agree. It does not show that depth values are accurate in meters or that a segmentation boundary matches an independently labeled reference. To test those claims, collect a reference and compare the generated outputs with it. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Begin with the view your experiment needs"
+    },
+    {
+      "t": "p",
+      "x": "Choose the extra view that answers one concrete question. Optical flow may be useful for motion. Segmentation or pose may be better for a question about an occluded figure. Preserve the original caption, weight versions and state while inspecting different outputs. If the state changes between runs, it is harder to tell whether a difference came from the renderer. Record the specific frame positions where the views disagree so that those moments can be found at any playback speed. The research examples are a starting point for such a check, not a promise that every view will match on arbitrary material. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "The number of available checkpoints matters for planning. A test concerned only with optical flow does not need to fetch the pose renderer. Label generated files by view so an encoded visualization does not get confused with the standard RGB video. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldFlow code and research documentation",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "publisher": "KlingAI Research / NTU / HKU",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow weight card",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow file manifest",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow project site",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow checkpoint history",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does every view require a new state?",
+      "a": "No. The documentation shows additional renderers taking a saved state as input. [1][2]"
+    },
+    {
+      "q": "Are depth views equivalent to measured camera data?",
+      "a": "No. The views are generated from the learned state, not recorded from a real scene. [1][2][4]"
+    }
+  ]
+}

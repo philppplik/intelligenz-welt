@@ -1,0 +1,89 @@
+{
+  "slug": "worldflow-five-second-video-format",
+  "lang": "en",
+  "type": "news",
+  "title": "WorldFlow's standard clip lasts five seconds",
+  "dek": "The documented WorldFlow path produces five seconds of RGB video at 768 by 448 pixels and 24 fps. That output format does not measure generation speed.",
+  "published": "2026-12-26T14:49:43+01:00",
+  "modified": "2026-12-26T14:49:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldFlow",
+    "Video-KI",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "The documented format is 768 by 448 pixels at 24 fps. [1][2][3]",
+    "The model card starts with a detailed English description. [2]",
+    "The reference path saves a movie and a separate state file. [1][2]"
+  ],
+  "hero": {
+    "alt": "Film strip at a film gate",
+    "caption": "Film strip at a film gate.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "WorldFlow's documented starting point has a fixed video format: five seconds, 768 by 448 pixels and 24 frames per second. The number 24 says how the saved clip plays back. It does not describe how quickly the model produces frames. The examples on the project site let readers inspect the length and image composition, but they do not establish how long an experiment will take on different hardware or what resources a deployment will need. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Start with one visible action"
+    },
+    {
+      "t": "p",
+      "x": "The model card recommends detailed English captions. The first stage uses the description to predict the state; the second reuses it to render the appearance. For a short clip, a useful first experiment is to describe one action that can be seen and checked rather than ask for a long sequence of events. You can then compare the order of visible motions against the caption. That is a test design, not a measured limit on prompt length or complexity. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Two outputs that serve different purposes"
+    },
+    {
+      "t": "p",
+      "x": "The documented pipeline saves an ordinary RGB video and a separate state file. The RGB clip is the part you can watch and compare with other media. The state file is useful for a new rendering of the same scene; keep it with the original caption and checkpoint version if you plan to revisit the result. The project also supports processing a batch of examples. Several prompts processed in one batch are not a single longer continuous clip. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What belongs in a format comparison"
+    },
+    {
+      "t": "p",
+      "x": "A test can keep generation settings fixed and record what happens when the caption places an action early or late in the clip. For example, check whether an object comes into view when expected or whether a brief movement finishes before the clip ends. Measure compute time separately, from input to the saved output. Otherwise a smoothly playing clip can be mistaken for one that was quick to generate. The published size and frame rate help define a common input to further evaluation, not a service performance claim. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Keep the original file when comparing results to clips compressed for a browser. Compression can remove visual details even if the generated frames were identical. Comparing at the same display size also makes visual differences easier to judge. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldFlow code and research documentation",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "publisher": "KlingAI Research / NTU / HKU",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow weight card",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow project site",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 24 fps the model's generation speed?",
+      "a": "No. It is the playback frame rate, not a measurement of how long the model takes to finish. [1][2]"
+    },
+    {
+      "q": "Does the reference document a longer standard clip?",
+      "a": "The checked sources document the five-second path described here. [1][2][3]"
+    }
+  ]
+}

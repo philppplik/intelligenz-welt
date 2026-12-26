@@ -1,0 +1,125 @@
+{
+  "slug": "worldflow-tiefe-optischer-fluss-pose",
+  "lang": "de",
+  "type": "news",
+  "title": "WorldFlow rendert fünf Zusatzansichten",
+  "dek": "WorldFlow kann einen gespeicherten Zustand als Tiefe, Segmentierung, optischen Fluss, DensePose oder Skelett rendern. Die fünf Renderer sind optional.",
+  "published": "2026-12-26T14:49:43+01:00",
+  "modified": "2026-12-26T14:49:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldFlow",
+    "Video-KI",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Der gespeicherte Zustand kann erneut verarbeitet werden. [1][2]",
+    "Fünf optionale Dateien decken unterschiedliche Ansichten ab. [1][2][3]",
+    "Die Projektseite zeigt gemeinsam erzeugte Ansichten als Beispiele. [4]"
+  ],
+  "hero": {
+    "alt": "Kamera mit mehreren Öffnungen",
+    "caption": "Kamera mit mehreren Öffnungen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Der Standardpfad von WorldFlow speichert neben dem normalen RGB-Video den dazugehörigen Szenenzustand. Für spätere Ansichten verwendet das Projekt diesen Zustand erneut. Die Modellkarte führt fünf optionale Gewichtsdateien auf: Tiefe, Segmentierung, optischer Fluss, DensePose und menschliche Pose als Skelett. Sie nennt 6,47 GB pro Zusatzdatei. Die zusätzlichen Ansichten stammen aus demselben Projekt und gehören zur Veröffentlichung vom 21. Dezember. Sie sind keine neuen unabhängigen Produkte und für das erste RGB-Video nicht nötig. [1][2][5][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Ansicht welche Frage beantwortet"
+    },
+    {
+      "t": "p",
+      "x": "Optischer Fluss stellt Bewegung zwischen Bildern dar. Eine Segmentierung grenzt Bildelemente voneinander ab. Eine Tiefenansicht stellt räumliche Staffelung dar. Pose und DensePose beziehen sich auf die Darstellung von Menschen im Bild, einmal als Skelett und einmal dichter über den Körper. Das sind verschiedene Arten, einen generierten Zustand zu betrachten. Sie beantworten nicht dieselbe Frage, und ein Fehler in einer Ansicht schlägt sich nicht automatisch auf die gleiche Weise in einer anderen nieder. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Übereinstimmung statt Messgenauigkeit"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite zeigt mehrere Darstellungen derselben Bewegung. Dadurch lässt sich etwa vergleichen, ob die Figur im RGB-Video ihre Hand hebt, während in der Posenansicht das passende Gelenk sichtbar mitgeht. Ein solcher Vergleich prüft die Übereinstimmung der Darstellungen. Er zeigt nicht, dass Tiefenwerte in Metern stimmen oder ein Segmentierungsrand mit einem unabhängigen Messverfahren identisch wäre. Dafür müsste man eine eigene Referenz erheben und die Fehler gegen sie auswerten. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Mit einer Zusatzansicht anfangen"
+    },
+    {
+      "t": "p",
+      "x": "Für die erste Untersuchung sollte nur die Ansicht gewählt werden, die eine konkrete Frage beantwortet. Bei einer Bewegung könnte das optischer Fluss sein, bei verdeckten Figuren eher Segmentierung oder Pose. Bei den Vergleichen sollten Prompt, genutzte Gewichte und Zustand identisch bleiben. Wenn dagegen der Zustand zwischen den Läufen wechselt, lässt sich eine Abweichung schwer dem Renderer zuordnen. Eine Tabelle mit klar benannten Bildzeitpunkten kann helfen, die auffälligen Stellen unabhängig von der Wiedergabegeschwindigkeit wiederzufinden. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Die in der Forschungsdokumentation gezeigten Kombinationen sind Beispiele, keine Zusicherung für beliebige Motive. Besonders wenn sich Gegenstände überschneiden oder Menschen einander verdecken, ist eine getrennte Kontrolle der gewählten Ansicht sinnvoll. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Zahl der Dateien hilft bei der Planung: Wer alle Darstellungen vergleichen will, braucht die jeweiligen Zusatzgewichte. Ein Test nur mit optischem Fluss muss dagegen nicht den Skelett-Renderer laden. Die Ausgaben sollten mit der genauen Bezeichnung des Renderers abgelegt werden, damit eine farbige Darstellung nicht mit dem RGB-Video verwechselt wird. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldFlow code and research documentation",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "publisher": "KlingAI Research / NTU / HKU",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow weight card",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow file manifest",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow project site",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow checkpoint history",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss der Zustand für jede Ansicht neu generiert werden?",
+      "a": "Nein. Die Dokumentation zeigt, wie zusätzliche Renderer einen gespeicherten Zustand verwenden. [1][2]"
+    },
+    {
+      "q": "Sind Tiefenwerte gleichbedeutend mit Messwerten aus einer Kamera?",
+      "a": "Nein. WorldFlow erzeugt Ansichten aus einem gelernten Zustand, nicht aus einer Messung der realen Szene. [1][2][4]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "WorldFlow kann einen gespeicherten Zustand als Tiefe, Segmentierung, optischen Fluss, DensePose oder Skelett rendern. Die fünf Renderer sind optional.",
+  "related": [
+    "worldflow-forschungsgewichte-text-zu-video",
+    "worldflow-zustand-vor-pixeln",
+    "worldflow-videoformat-fuenf-sekunden",
+    "worldflow-checkpoints-lizenz-gemma"
+  ],
+  "short_answer": "WorldFlow speichert den Szenenzustand neben dem RGB-Video. Fünf optionale Checkpoints können daraus weitere Ansichten rendern, darunter Tiefe, optischen Fluss und menschliche Pose. Die Ansichten haben eine gemeinsame Grundlage, gelten aber nicht als gemessene Daten. Die Renderer gehören zum selben Gewichtsrelease und wurden nicht als fünf eigene Modelle gestartet.",
+  "internal_link_proposals": [
+    "worldflow-forschungsgewichte-text-zu-video",
+    "worldflow-zustand-vor-pixeln",
+    "worldflow-videoformat-fuenf-sekunden",
+    "worldflow-checkpoints-lizenz-gemma"
+  ],
+  "backlink_proposals": [
+    "worldflow-forschungsgewichte-text-zu-video",
+    "worldflow-zustand-vor-pixeln"
+  ]
+}

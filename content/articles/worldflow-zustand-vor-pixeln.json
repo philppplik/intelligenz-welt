@@ -1,0 +1,109 @@
+{
+  "slug": "worldflow-zustand-vor-pixeln",
+  "lang": "de",
+  "type": "news",
+  "title": "WorldFlow berechnet den Zustand vor den Pixeln",
+  "dek": "WorldFlow trennt Szenenstruktur und Bewegung vom sichtbaren Bild. Zwei Modellstufen teilen sich die Aufgabe und liefern neben dem Video einen Zustand.",
+  "published": "2026-12-26T14:49:43+01:00",
+  "modified": "2026-12-26T14:49:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldFlow",
+    "Video-KI",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Stufe eins sagt Merkmale im Raum von V-JEPA 2.1 vorher. [1][2]",
+    "Stufe zwei erzeugt aus Text und Zustand sichtbare Frames. [1][3]",
+    "Der dokumentierte Ablauf speichert Video und Zwischenzustand. [1][2]"
+  ],
+  "hero": {
+    "alt": "Zwei Stufen einer optischen Bank",
+    "caption": "Zwei Stufen einer optischen Bank.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "In WorldFlow kommt das sichtbare Bild am Ende. Die erste Stufe verarbeitet eine englische Beschreibung und sagt Merkmale zu Struktur und Bewegung vorher. Die Autoren verwenden dafür den nativen Repräsentationsraum von V-JEPA 2.1. In der zweiten Stufe erhält der Renderer sowohl diese Merkmale als auch die ursprüngliche Beschreibung. Er erzeugt Bildlatentwerte, aus denen ein Decoder die RGB-Frames macht. So lässt sich ein erzeugter Zustand speichern, bevor eine zweite Darstellung von derselben Szene berechnet wird. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Trennung praktisch bringt"
+    },
+    {
+      "t": "p",
+      "x": "Mit Text allein muss eine Anwendung bei jeder neuen Ausgabe erneut beschreiben, was im Bild passieren soll. Der gespeicherte Zustand gibt WorldFlow dagegen eine gemeinsame Vorlage für verschiedene Ansichten. Die dokumentierte Pipeline kann auf diese Weise nach einem normalen Video eine optionale Tiefen- oder Bewegungsansicht rendern. Die gleiche Vorlage ist ein nachvollziehbarer Ausgangspunkt für einen Vergleich, garantiert aber nicht, dass jede abgeleitete Ansicht ein Objekt exakt abgrenzt oder vermisst. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Stufen, unterschiedliche Aufgaben"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren beschreiben beide Stufen als Diffusion Transformer mit einem Flow-Matching-Ziel. Die erste Stufe ist darauf ausgerichtet, Repräsentationen statt fertiger Bildpunkte vorherzusagen. Die zweite verwendet die Zustandsmerkmale als zusätzliche Bedingung und erzeugt die sichtbaren Bilddetails. So können Struktur und Rendering getrennt untersucht werden. Aus der Architektur allein lässt sich nicht ableiten, wie das Modell komplexe Kollisionen, verdeckte Objekte oder mehrere gleichzeitig handelnde Personen behandelt. Solche Fälle müssten mit eigenen Beispielen getestet werden. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Woran sich der Unterschied prüfen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Ein sinnvoller Versuch hält den Zustand fest und vergleicht die späteren Ansichten darin Bild für Bild. Ein wechselnder Bildstil ist nicht dasselbe wie eine wechselnde Bewegung. Umgekehrt hilft es, einen generierten Tiefenverlauf nicht mit einem gemessenen Abstand zu verwechseln. Für die Bewertung sollte deshalb vorab feststehen, welche sichtbaren Ereignisse in den Ausgaben übereinstimmen sollen, etwa der Beginn einer Drehung oder die Verdeckung eines Gegenstands. Die Projektdokumentation liefert die technischen Ausgaben dafür, aber keinen Nachweis, dass die resultierende Szene physikalische Regeln in jeder Situation einhält. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite zeigt als weiteren Versuch Änderungen am Aussehen einer Szene. Solche Beispiele helfen zu verstehen, warum der Zustand und die Beschreibung getrennte Eingaben bleiben. Man kann den Zustand behalten und die Rolle des Textes im Rendering untersuchen. Das ist nicht mit einer vorgeschriebenen Kamerafahrt oder einem garantiert unveränderten Bildhintergrund gleichzusetzen. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldFlow code and research documentation",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "publisher": "KlingAI Research / NTU / HKU",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow weight card",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "WorldFlow project site",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "publisher": "WorldFlow team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der Zwischenzustand bereits ein Video?",
+      "a": "Nein. Der Renderer übersetzt gelernte Merkmale erst in eine sichtbare Ausgabe. [1][2]"
+    },
+    {
+      "q": "Garantiert der Zustand physikalisch korrekte Resultate?",
+      "a": "Nein. Dokumentiert sind gelernte Merkmale und gerenderte Beispiele, kein Nachweis für beliebige Szenen. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "WorldFlow trennt Szenenstruktur und Bewegung vom sichtbaren Bild. Zwei Modellstufen teilen sich die Aufgabe und liefern neben dem Video einen Zustand.",
+  "related": [
+    "worldflow-forschungsgewichte-text-zu-video",
+    "worldflow-videoformat-fuenf-sekunden",
+    "worldflow-checkpoints-lizenz-gemma",
+    "worldflow-tiefe-optischer-fluss-pose"
+  ],
+  "short_answer": "WorldFlow verarbeitet eine Textbeschreibung in zwei Stufen. Erst sagt ein Modell Merkmale der Szene im Repräsentationsraum von V-JEPA 2.1 vorher. Dann berechnet ein Renderer daraus mit derselben Beschreibung das Bild. Der gespeicherte Zwischenzustand lässt sich für weitere Ansichten verwenden, ist aber kein Beleg für eine vollständige physikalische Simulation.",
+  "internal_link_proposals": [
+    "worldflow-forschungsgewichte-text-zu-video",
+    "worldflow-videoformat-fuenf-sekunden",
+    "worldflow-checkpoints-lizenz-gemma",
+    "worldflow-tiefe-optischer-fluss-pose"
+  ],
+  "backlink_proposals": [
+    "worldflow-forschungsgewichte-text-zu-video",
+    "worldflow-videoformat-fuenf-sekunden"
+  ]
+}
