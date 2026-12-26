@@ -1,0 +1,83 @@
+{
+  "slug": "jiwawa-1-2-3b-text-only-no-vision",
+  "lang": "en",
+  "type": "news",
+  "title": "Why Jiwawa1.2-3B is a text-only model",
+  "dek": "Jiwawa keeps the Qwen3.5-4B text backbone, without vision components. Its math results are evidence about text prompts, not reading diagrams or scans.",
+  "published": "2026-12-26T05:53:11+01:00",
+  "modified": "2026-12-26T05:53:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Jiwawa",
+    "Modellkompression",
+    "Mathematik"
+  ],
+  "key_takeaways": [
+    "The card lists 3.01 billion text-only parameters for Jiwawa. [1]",
+    "Qwen's 4.21 billion text parameters and 4.66 billion total parameters are different denominators. [1]",
+    "The Python-enabled math test does not establish vision support. [1]"
+  ],
+  "hero": {
+    "alt": "Blank paper in a bookbinding frame",
+    "caption": "Blank paper in a bookbinding frame.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Jiwawa1.2-3B starts from the text backbone of a model with components beyond text. The released Jiwawa checkpoint is text-only. That distinction can get lost when a model is described as solving mathematical problems. Problems may appear alongside a diagram or a scan, but a result on a written prompt does not show that the model reads either one. The developers document text reasoning runs and a separate condition that permits Python execution. Neither requires Jiwawa to accept a visual input. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two ways to count the source model"
+    },
+    {
+      "t": "p",
+      "x": "The model card reports 4.21 billion parameters for the original text backbone and 3.01 billion for the new text model. The same card also lists 4.66 billion parameters for the full Qwen3.5-4B entry in its benchmark table. The numbers describe different things, not conflicting measurements of Jiwawa. The within-text comparison is the one that shows the scale of the architectural change to the backbone. A count of the full original checkpoint can matter for other comparisons, but is not the denominator the authors use to describe text compression. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "When a diagram becomes a text prompt"
+    },
+    {
+      "t": "p",
+      "x": "A written geometry exercise can name points and specify lengths or relationships. An outside program could extract that information and write a prompt, but this would be a separate component of the system. A missed right angle or mislabeled point could change the problem before the model tries to solve it. A useful evaluation should therefore save exactly what text reached the model and record what was expected from any preprocessing. The Jiwawa release does not by itself validate such a workflow. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Python is another distinction"
+    },
+    {
+      "t": "p",
+      "x": "The project's tests with and without a Python tool are about the conditions under which a model constructs an answer. They are not evidence about what it can see. Someone trying the checkpoint can keep the written input fixed while comparing both modes, with tool access recorded alongside the results. This helps separate errors in the prompt, model reasoning and execution. It also gives other readers a clear way to understand why the setup differs from a pure text test. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "The release is best understood on those stated terms. Assess a separate image-to-answer system on its own evidence. We did not run either mode for this article. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jiwawa1.2-3B model card and release recipe",
+      "url": "https://huggingface.co/Jiwawa/Jiwawa1.2-3B",
+      "publisher": "Jiwawa project",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "CAS Institute of Theoretical Physics: release announcement",
+      "url": "https://itp.cas.cn/xw/ttxw/202612/t20261214_8325110.html",
+      "publisher": "CAS Institute of Theoretical Physics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the release support a photograph of a problem?",
+      "a": "The card documents text input and does not claim direct image input. [1]"
+    },
+    {
+      "q": "Why are there two totals for the Qwen base?",
+      "a": "One refers to the text backbone; the other covers the full model. [1]"
+    }
+  ]
+}
