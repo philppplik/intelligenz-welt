@@ -1,0 +1,92 @@
+{
+  "slug": "rehearse-4b-2000-libero-episodes",
+  "lang": "en",
+  "type": "news",
+  "title": "What 2,000 LIBERO episodes show about Rehearse-4B",
+  "dek": "Rehearse-4B succeeded in 1,743 of 2,000 episodes. LIBERO results include failures and show where a matched control performed differently across tasks.",
+  "published": "2026-12-26T15:49:47+01:00",
+  "modified": "2026-12-26T15:49:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Rehearse-4B",
+    "Robotik",
+    "LIBERO",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The four benchmark suites each contribute 500 episodes. [1]",
+    "Rehearse-4B recorded 371 Long successes, up from 349 for the control. [2][1]",
+    "The evaluation includes 255 step-limit failures and two parsing failures. [1]"
+  ],
+  "hero": {
+    "alt": "Mechanical tally counter with its display obscured",
+    "caption": "Mechanical tally counter with its display obscured.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The published LIBERO score of 87.15 percent pools four suites. The dataset reports 444 successes in Spatial, 494 in Object, 434 in Goal and 371 in Long, each out of 500 attempts. These are measurements under a named benchmark protocol. The order of their success rates does not establish a universal ranking of how hard real manipulation tasks are. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the control controls for"
+    },
+    {
+      "t": "p",
+      "x": "Both policies ran on the same 40 tasks and 50 start states per task, according to the model card. The control moved from language mid-training directly to supervised robot fine-tuning. Rehearse-4B received 64 additional visual updates before the same fine-tuning batches and learning-rate schedule. The experiment compares variants within one project rather than systems scored under different rules. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "The control completed 1,708 episodes; Rehearse-4B completed 1,743. Long accounted for 22 of the 35 additional completions, going from 69.8 to 74.2 percent. These are net counts. They do not say that every individual outcome improved, or that the same group would gain that much under a changed simulator protocol. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Failures are part of the denominator"
+    },
+    {
+      "t": "p",
+      "x": "The benchmark specifies a step cap for each suite. Of 257 failed episodes, 255 reached the relevant cap and two stopped because a command could not be parsed. Those categories show how the run ended. They do not diagnose why each task missed its goal, and a valid response format is not a successful task on its own. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The project provides a trace and simulator state history for every episode. The authors say replaying the logged actions reproduced all 2,000 outcomes. That checks the recorded sequences under their replay setup. It is not the same as rerunning the model with freshly sampled starts or checking whether it generates the same decisions from independently captured frames. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where comparison stops"
+    },
+    {
+      "t": "p",
+      "x": "Neither policy was evaluated on physical robots in this release. The results compare two training routes with a shared simulator and matched starting conditions. Looking at individual suites alongside the aggregate score helps show which parts of the benchmark drove the difference. It does not establish reliability in a workshop, on different camera inputs or around people. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "The evaluation card also separates the original benchmark run from later replay. When comparing the release with another study, check its start states and stop rules as well as the success definition and runtime boundaries. The 2,000 figure describes attempts, not 2,000 independently designed tasks, and a speed statistic is not another success score. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LIBERO: published results and evaluation protocol",
+      "url": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Rehearse-4B model card: results and post-training",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How far ahead of the control was Rehearse-4B?",
+      "a": "The authors report 1,743 versus 1,708 successes, a difference of 1.75 percentage points. [2][1]"
+    },
+    {
+      "q": "Are the original camera frames available in the episode archive?",
+      "a": "No. The project provides traces and simulator state histories, and says the original frames were not archived. [1]"
+    }
+  ]
+}

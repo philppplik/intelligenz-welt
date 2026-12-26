@@ -1,0 +1,104 @@
+{
+  "slug": "rehearse-4b-a100-post-training-hours",
+  "lang": "en",
+  "type": "news",
+  "title": "What Rehearse-4B's 10.69 A100 GPU-hours cover",
+  "dek": "Rehearse-4B reports compute for three supervised training stages. Base pretraining, data preparation and several other project costs are excluded.",
+  "published": "2026-12-26T15:49:47+01:00",
+  "modified": "2026-12-26T15:49:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Rehearse-4B",
+    "Robotik",
+    "LIBERO",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The project records 2,656 updates across three supervised stages. [1][2]",
+    "Multi-turn fine-tuning accounts for 9.663 A100 GPU-hours, the largest share. [1]",
+    "The benchmark run has its own timing and does not belong to that training figure. [1][3]"
+  ],
+  "hero": {
+    "alt": "Analog stopwatch with a pale dial",
+    "caption": "Analog stopwatch with a pale dial.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The headline training time for Rehearse-4B measures the recorded updates, not the time from project start to a finished policy. The model card gives one hour, 20 minutes and 12 seconds on eight A100 GPUs, each with 80 GB of memory. The same run accounts for 10.694 A100 GPU-hours. Elapsed time and total device time are different measures. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The three supervised stages"
+    },
+    {
+      "t": "p",
+      "x": "Language mid-training accounts for 32 updates. The Rehearse-4B run then adds 64 visual updates before the final 2,560 supervised fine-tuning updates. The training dataset card describes what went into the stages, including images, dialogues, targets and batch order. The final stage covers multiple turns of a task rather than treating the task as one decision. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The model card lists 0.545 A100 GPU-hours for the language stage, 0.486 for the visual stage and 9.663 for final fine-tuning. This breakdown describes work done after the starting model was already available. It does not show that the base model or an equivalent from-scratch system can be trained within the same compute budget. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Expenses outside the line"
+    },
+    {
+      "t": "p",
+      "x": "The authors exclude base pretraining, preparation of the data, teacher-model inference, feature extraction and development runs. These steps can matter to the effort of reproducing the project even if they sit outside the published number. The training archive offers documentation of parts of the curriculum. It is not a bill for the project. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The table does not give elapsed time on a single GPU or a different accelerator. A change in hardware can change both the memory constraints and the runtime of the workload. The number is best read as the reported device time for one recorded setup rather than a promise about what another setup will require. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Evaluation is another workload"
+    },
+    {
+      "t": "p",
+      "x": "The authors give the 2,000-episode evaluation a separate runtime on eight A100s. The evaluation card says that run includes loading and warm-up, and that replay was timed separately. None of these figures should be substituted for the latency of one decision. Timing a training run, timing a benchmark and timing an interactive command answer distinct questions. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "A price would require a rate for the hardware and accounting for the work that the authors explicitly excluded. The release instead answers the narrower question of how much A100 compute the measured post-training updates used. Readers planning replication should keep those accounting limits attached to the number and budget separately for unmeasured parts of the process. [1][3][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rehearse-4B model card: results and post-training",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Published training dataset and curriculum",
+      "url": "https://huggingface.co/datasets/zcheng256/Rehearse-4B-Data",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LIBERO: published results and evaluation protocol",
+      "url": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen3.5-4B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "publisher": "Qwen / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the 80-minute figure apply to a single GPU?",
+      "a": "No. The stated run used eight A100 GPUs with 80 GB of memory each. [1]"
+    },
+    {
+      "q": "Does the number include training the base model?",
+      "a": "No. The authors start from Qwen3.5-4B and exclude its pretraining. [1][4]"
+    }
+  ]
+}

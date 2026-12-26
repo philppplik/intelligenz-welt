@@ -1,0 +1,116 @@
+{
+  "slug": "rehearse-4b-zwei-kameras-aktionsbefehl",
+  "lang": "de",
+  "type": "news",
+  "title": "Rehearse-4B: Zwei Kameras für einen Aktionsbefehl",
+  "dek": "Aus Raumkamera, Handgelenkkamera und Verlauf wählt Rehearse-4B die nächste Aktion. Wie sich der Regelkreis im Simulator zusammensetzt.",
+  "published": "2026-12-26T15:49:47+01:00",
+  "modified": "2026-12-26T15:49:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Rehearse-4B",
+    "Robotik",
+    "LIBERO",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die beiden Bilder haben im dokumentierten Format je 512 mal 512 Pixel. [1]",
+    "Der Aktionsbefehl enthält Bewegungsänderungen für Arm und Greifer. [1]",
+    "Die veröffentlichten Spuren enthalten keine ursprünglich aufgezeichneten Kamerabilder. [2]"
+  ],
+  "hero": {
+    "alt": "Zwei Kameraobjektive mit unterschiedlicher Ausrichtung",
+    "caption": "Zwei Kameraobjektive mit unterschiedlicher Ausrichtung.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Eine fest installierte Kamera zeigt die Szene aus derselben Position, während die Kamera am Handgelenk der Bewegung des Arms folgt. Rehearse-4B erhält beide Ansichten pro Entscheidung. Die Modellkarte nennt daneben den Roboterzustand und den Interaktionsverlauf. Ein einzelner Screenshot ist deshalb keine vollständige Beschreibung dessen, was dem Modell bei einer Entscheidung vorlag. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Entscheidung statt Ablaufplan"
+    },
+    {
+      "t": "p",
+      "x": "Die Policy gibt laut Modellkarte eine strukturierte Anweisung für den nächsten Schritt aus. Die dokumentierte Ausgabe enthält sieben Änderungen für Armbewegung, Rotation und Greiferöffnung. Damit ist keine Liste aller Bewegungen bis zum Ende einer Aufgabe gemeint. Der nächste Zustand hängt davon ab, was nach Ausführung der aktuellen Anweisung passiert. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist der Unterschied zwischen einem einmal vorhergesagten Bewegungsablauf und einem Regelkreis. Ein übergeordneter Auftrag bleibt über mehrere Entscheidungen bestehen, während die Bilder und Zustandsdaten wechseln. Das Protokoll behält den Dialogverlauf. Daraus lässt sich nicht ableiten, dass jeder frühere Eintrag bei der nächsten Entscheidung die gleiche Rolle spielt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Spur enthält"
+    },
+    {
+      "t": "p",
+      "x": "Im Evaluationsdatensatz stehen eine Spur und ein Verlauf des Simulatorzustands pro Episode. Die Spuren identifizieren die beiden Kameraeingaben, archivieren laut Projekt aber nicht die ursprünglichen Einzelbilder. Eine Wiedergabe des Zustandsverlaufs kann zeigen, welche Aktionen protokolliert wurden. Sie ist kein Archiv aller ursprünglichen Bilddateien des Modellaufrufs. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation trennt Modellbefehl und Bewegung auch zeitlich. Bei der Schubladendemo führt sie gemessene Entscheidungszeit und Bewegungszeit getrennt auf und nimmt Simulation und Rendering von dieser Rechnung aus. Daraus folgt kein allgemeiner Takt für das Gesamtsystem. Andere Messungen der Modellantwort im Testlauf schließen andere Teile der Verarbeitung ein. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Format und Einsatzgebiet"
+    },
+    {
+      "t": "p",
+      "x": "Im Benchmark werden Antworten automatisiert gelesen, bevor sie als Aktion in die Simulation gehen. Zwei der 257 erfolglosen Episoden endeten mit einem Fehler beim Lesen einer Antwort. Ohne gültigen Befehl kann der vorgesehene nächste Schritt nicht stattfinden. Das ist eine eigene Fehlerklasse neben Episoden, die zu viele Schritte brauchen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Veröffentlichung zeigt damit, wie die Eingaben und Ausgaben in einem konkreten Simulationsversuch zusammenpassen. Sie misst keine Betriebsfestigkeit an einer Maschine außerhalb des Simulators. Wer die Demonstration ansieht, sollte die Position der Kameras, die Rolle des Zustandsverlaufs und die Ausführung der nächsten Bewegung als separate Teile des Versuchs lesen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die festen Startbedingungen sind Teil dieses Versuchs. Die Veröffentlichung enthält keinen Vergleich, der allein eine der beiden Kameraansichten entfernt und ihre Wirkung isoliert. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rehearse-4B: Modellkarte mit Ergebnissen und Nachtraining",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LIBERO: veröffentlichte Ergebnisse und Evaluationsprotokoll",
+      "url": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum gibt es zwei Ansichten?",
+      "a": "Die Modellkarte unterscheidet eine feste Kamera von einer Kamera am Handgelenk. Die beiden Bilder geben unterschiedliche Sicht auf denselben Schritt. [1]"
+    },
+    {
+      "q": "Enthält ein Modellaufruf den ganzen Ablauf?",
+      "a": "Nein. Das Projekt dokumentiert einen Befehl pro Entscheidung und eine neue Beobachtung nach der Ausführung. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Aus Raumkamera, Handgelenkkamera und Verlauf wählt Rehearse-4B die nächste Aktion. Wie sich der Regelkreis im Simulator zusammensetzt.",
+  "related": [
+    "rehearse-4b-robotik-gewichte",
+    "rehearse-4b-libero-2000-episoden",
+    "rehearse-4b-nachtraining-a100-stunden",
+    "rehearse-4b-bf16-checkpoint-download"
+  ],
+  "short_answer": "Rehearse-4B verarbeitet eine feste Kamera, eine Kamera am Handgelenk, den Roboterzustand und den bisherigen Austausch. Aus diesen Eingaben erzeugt die Policy einen Aktionsbefehl, keinen ganzen Ablaufplan. Die nächste Beobachtung kommt nach der simulierten Bewegung. Das Verfahren wurde hier nur in LIBERO untersucht.",
+  "internal_link_proposals": [
+    "rehearse-4b-robotik-gewichte",
+    "rehearse-4b-libero-2000-episoden",
+    "rehearse-4b-nachtraining-a100-stunden",
+    "rehearse-4b-bf16-checkpoint-download"
+  ],
+  "backlink_proposals": [
+    "rehearse-4b-robotik-gewichte",
+    "rehearse-4b-libero-2000-episoden"
+  ]
+}

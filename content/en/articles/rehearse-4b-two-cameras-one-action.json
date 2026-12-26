@@ -1,0 +1,92 @@
+{
+  "slug": "rehearse-4b-two-cameras-one-action",
+  "lang": "en",
+  "type": "news",
+  "title": "How Rehearse-4B uses two cameras for one action",
+  "dek": "A fixed view, a wrist view and interaction history inform each Rehearse-4B decision. The release documents how that loop works in simulation.",
+  "published": "2026-12-26T15:49:47+01:00",
+  "modified": "2026-12-26T15:49:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Rehearse-4B",
+    "Robotik",
+    "LIBERO",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The documented format uses two 512 by 512 RGB images per observation. [1]",
+    "One response specifies changes for the arm and gripper. [1]",
+    "The evaluation archive does not contain the original camera frames. [2]"
+  ],
+  "hero": {
+    "alt": "Two camera lenses facing different directions",
+    "caption": "Two camera lenses facing different directions.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A fixed camera and a wrist camera see the same task from different positions. In the published Rehearse-4B setup, the model sees both at each decision. It receives state information and the history of the interaction too. That context is one reason a still from the demo cannot describe the full input the policy had at a given moment. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "One instruction at a time"
+    },
+    {
+      "t": "p",
+      "x": "The project's format calls for one structured command. Its components describe changes in arm translation, rotation and gripper opening. The response does not specify all the movements that would finish the job. A command is carried out in simulation, and the effect of that command enters the state that the model receives on the next turn. [1]"
+    },
+    {
+      "t": "p",
+      "x": "This makes the policy a component of a closed loop. The task instruction can remain the same while observations change with each action. The recorded benchmark used the full conversation history. That choice documents how the benchmark was run. It does not tell us how much any one earlier message mattered to a particular command. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the released traces capture"
+    },
+    {
+      "t": "p",
+      "x": "The evaluation archive pairs each episode with a trace and a simulator state history. The traces identify both camera inputs, but the project says the original camera frames were not archived. A record of state changes can help readers follow the actions taken without being a complete collection of the images originally presented to the model. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The drawer demo also separates time spent making decisions from time spent moving. Its reported sequence leaves simulation and rendering time out. That is a description of the replay and the chosen timing boundary, not a service latency guarantee or an estimate of the whole loop on different hardware. The larger evaluation uses a different timing scope. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "When a command cannot be read"
+    },
+    {
+      "t": "p",
+      "x": "The benchmark does not count text generation on its own as successful action. The response has to be parsed before it can be executed. Two of the 257 unsuccessful episodes ended with a parsing failure. The much larger group stopped at a step limit. Those outcomes show why command format and task completion are different things to measure. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The published inputs and traces give readers a concrete account of the experiment, from observations to the command to the simulator's response. The documentation reports no physical robot trial. A change in camera setup or hardware would be a different test from the one described here, even if it involved the same task instruction. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Rehearse-4B model card: results and post-training",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LIBERO: published results and evaluation protocol",
+      "url": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the policy generate a complete trajectory at once?",
+      "a": "No. It emits one command at a time and gets new observations as the simulation proceeds. [1][2]"
+    },
+    {
+      "q": "Does replay restore the original image inputs?",
+      "a": "The evaluation card says that the camera inputs are identified but the original frames were not archived. [2]"
+    }
+  ]
+}
