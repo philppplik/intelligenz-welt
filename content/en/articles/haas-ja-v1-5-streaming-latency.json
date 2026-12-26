@@ -1,0 +1,89 @@
+{
+  "slug": "haas-ja-v1-5-streaming-latency",
+  "lang": "en",
+  "type": "news",
+  "title": "What Haas measures as streaming delay",
+  "dek": "Haas-ja-v1.5 reports an algorithmic streaming delay from 0.56 to 1.12 seconds. The figure is not a measurement of what a user sees in an application.",
+  "published": "2026-12-26T09:47:16+01:00",
+  "modified": "2026-12-26T09:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Japanisch",
+    "Spracherkennung"
+  ],
+  "key_takeaways": [
+    "The algorithmic streaming delay can be configured. [1][2]",
+    "The developer reports 5.55% strict CER at the 0.8-second setting. [1]",
+    "Offline accuracy and streaming accuracy are separate measurements. [1][2]"
+  ],
+  "hero": {
+    "alt": "Tape on a reel",
+    "caption": "Tape on a reel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Haas-ja-v1.5 can process complete recordings or receive audio in pieces as it arrives. In the latter mode it may start returning text before it has the later part of a sentence. Third Intelligence documents an algorithmic delay from 0.56 to 1.12 seconds. The figure concerns the way the model gets future audio and processes chunks, not the elapsed time between speaking and reading the words on a screen. Capture, transfer, execution, queueing and display can all add time. Two applications built around the same model can therefore feel different in use. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which accuracy belongs to the default"
+    },
+    {
+      "t": "p",
+      "x": "For the default 0.8-second configuration, the developer reports 5.55% strict character error on its Japanese benchmark. Haas-ja-v1.5 scored 5.11% offline on the separate offline evaluation, and v1.0 scored 6.00% offline in the developer's comparison. Each number belongs with the model version and mode. The older offline result can be a useful reference for errors, but is not evidence about how long a v1.0 deployment took to display text. We did not independently measure any of these settings. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "An application chooses when to show text"
+    },
+    {
+      "t": "p",
+      "x": "A caption tool might show each provisional fragment, update it later or wait for a more stable line. Those presentation choices can change the user's experience without changing the model. A test can record time to first visible text and time to a usable final transcript independently. It can also note how often text changes while the person continues speaking. If the device captures audio and runs the model at the same time, sustained use may matter more than one short test. The card does not establish how any particular app handles those decisions. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Throughput asks another question"
+    },
+    {
+      "t": "p",
+      "x": "The release also reports processing speed on an H200 under batched load. Such a result describes how much audio a specific run processed, not when an individual user receives their first stable line. Record hardware, batch size, audio length and mode before comparing results. A fast batch result and low delay for one speaker are different goals, so the one relevant to a deployment depends on what its users need. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A practical test should keep the recording constant and note both character errors and delay rather than reducing the outcome to one speed figure. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Third Intelligence: Haas-ja-v1.5 release and evaluation",
+      "url": "https://third-intelligence.com/en/posts/haas-ja-v1-5-release",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Haas-ja-v1.5 model card",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Haas-ja-v1.5 ONNX package",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5-ONNX",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does 0.8 seconds measure a user's wait?",
+      "a": "No. Audio capture, compute, buffering and display are separate parts of a real deployment. [1][2]"
+    },
+    {
+      "q": "Does this require a different main model?",
+      "a": "No. The release supports both streaming and offline operation. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "haas-ja-v1-5-onnx-cpu-devices",
+  "lang": "en",
+  "type": "news",
+  "title": "What Haas-ja-v1.5 ships for CPU inference",
+  "dek": "Third Intelligence provides two Apache 2.0 ONNX exports of Haas-ja-v1.5 for local devices. Both document offline recognition, streaming and speaker focus.",
+  "published": "2026-12-26T09:47:16+01:00",
+  "modified": "2026-12-26T09:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Japanisch",
+    "Spracherkennung"
+  ],
+  "key_takeaways": [
+    "The ONNX card lists 733 MB for INT8 and 1.29 GB for FP16. [1]",
+    "ONNX Runtime is documented on desktop operating systems and Android. [2][1]",
+    "Both folders include offline and streaming encoder graphs. [1]"
+  ],
+  "hero": {
+    "alt": "Compact cassette recorder",
+    "caption": "Compact cassette recorder.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Third Intelligence publishes Haas-ja-v1.5 for local devices in a separate ONNX repository. The documented runtime runs on Windows, Linux, macOS and Android without requiring PyTorch or NeMo. There are INT8 and FP16 folders for the same model generation. The developer recommends the INT8 build for CPU use. It is an export, not a newly trained model or a promise that an app on any of those operating systems already includes it. A reader choosing between the versions should first identify the actual runtime and device they will use. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the folders provide"
+    },
+    {
+      "t": "p",
+      "x": "The card gives sizes of 733 MB for INT8 and 1.29 GB for FP16. It describes separate offline and streaming encoder graphs sharing the same encoder weights. A folder also contains the decoder, a speaker network for reference enrollment and the tokenizer. Copying an encoder file alone should not be assumed to provide all the assets required for the documented runner. The listed package sizes represent storage. They do not include the active working memory of the application or account for what a particular runtime keeps in memory while processing a recording. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The reported CPU measurements have a boundary"
+    },
+    {
+      "t": "p",
+      "x": "On an Apple M5 Max CPU with one utterance at a time, Third Intelligence reports a processing factor of 76 for INT8 and 59 for FP16. The respective strict character error rates are 5.13% and 5.12% on the specified Japanese benchmark. Those measurements do not establish how every other CPU will perform or how quickly a live display will update. They also should not be compared directly with a much larger batch on a GPU. Each set of figures belongs with its operating conditions. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Check the runtime on the intended device"
+    },
+    {
+      "t": "p",
+      "x": "A device test can hold the recordings and transcript conventions constant, then measure text accuracy, working memory and delay separately. If speaker focus is needed, test the reference workflow and how the app handles the recording. The format alone does not establish any of those outcomes. The developer lists Apache 2.0 for the main and ONNX weights. We did not install the runner, upload audio or benchmark a device. [2][3][1][4]"
+    },
+    {
+      "t": "p",
+      "x": "For streaming, the time to show usable text is a separate measure from how long the model takes to process a file. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Haas-ja-v1.5 ONNX package",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5-ONNX",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Third Intelligence: Haas-ja-v1.5 release and evaluation",
+      "url": "https://third-intelligence.com/en/posts/haas-ja-v1-5-release",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Haas-ja-v1.5 model card",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face repository metadata: Apache 2.0 for Haas-ja-v1.5",
+      "url": "https://huggingface.co/api/models/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is ONNX a new Haas generation?",
+      "a": "No. The folders are exports of Haas-ja-v1.5. [1]"
+    },
+    {
+      "q": "Does 733 MB describe memory in use?",
+      "a": "No. It is the listed size of the INT8 package. [1]"
+    }
+  ]
+}

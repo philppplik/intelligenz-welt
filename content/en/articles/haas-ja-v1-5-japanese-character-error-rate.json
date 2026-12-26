@@ -1,0 +1,87 @@
+{
+  "slug": "haas-ja-v1-5-japanese-character-error-rate",
+  "lang": "en",
+  "type": "news",
+  "title": "What the 5.11% error rate means for Haas",
+  "dek": "Third Intelligence reports a lower strict character error rate on a Japanese set. Audio, transcript style and scoring rules are part of the result.",
+  "published": "2026-12-26T09:47:16+01:00",
+  "modified": "2026-12-26T09:47:16+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Third Intelligence",
+    "Japanisch",
+    "Spracherkennung"
+  ],
+  "key_takeaways": [
+    "The 5.11% and 6.00% results come from the offline asr-ja-bench v2.0 comparison. [1][2]",
+    "Third Intelligence normalizes with jacer and weights subsets by audio duration. [1]",
+    "Streaming and noisy speech appear in separate evaluations. [1][2]"
+  ],
+  "hero": {
+    "alt": "Mechanical counters",
+    "caption": "Mechanical counters.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The published Haas-ja-v1.5 comparison quotes 5.11% weighted strict character error on the offline asr-ja-bench v2.0 evaluation. Third Intelligence puts v1.0 at 6.00% under the described comparison. These are character-level results, not a count of entirely misunderstood requests. Differences in writing or whether a transcript includes false starts can change the score even when a person can understand what was said. The reference transcripts and scoring choices therefore belong with the reported figure. The results describe the materials examined, not every setting where someone may speak Japanese. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Weighting changes what the headline averages"
+    },
+    {
+      "t": "p",
+      "x": "Third Intelligence normalizes writing variants using jacer and then weights subset error rates by audio duration. That is not a poll in which every recording or test subset receives equal weight. The developer also describes more flexible and reading-based variants of character error. Comparing one figure without naming the scoring variant can make different measurements look interchangeable. A change in how the reference is written can affect the strict measure even when an answer contains the expected pronunciation. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Output style is part of the evaluation"
+    },
+    {
+      "t": "p",
+      "x": "The model can preserve fillers and false starts in verbatim mode or omit them in intended mode. Cleaner prose is not necessarily closer to a literal reference. For example, subtitles and a verbatim record of an interview may require different conventions even for the same audio. Anyone testing the model should decide what the expected transcript retains before scoring it. Saving both the chosen mode and the reference text helps separate a missed sound from an intentional omission in the cleaner style. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Separate the other conditions"
+    },
+    {
+      "t": "p",
+      "x": "Third Intelligence evaluates streaming and noisy speech separately. The offline result should not be presented as a guarantee under those conditions. An application owner can compare authorized clips representing its microphones, speakers and typical background sounds. Recording the types of misses matters when a single name or number would be more consequential than a filler. This article reviews the published scoring setup; it does not report independently measured accuracy. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "For comparisons over time, keep the scoring rules and sample selection visible so a reporting change is not confused with a model improvement. [1]"
+    },
+    {
+      "t": "p",
+      "x": "A weighted average can hide a small subset with persistent errors. That subset may matter more than the aggregate when it resembles the intended use. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Third Intelligence: Haas-ja-v1.5 release and evaluation",
+      "url": "https://third-intelligence.com/en/posts/haas-ja-v1-5-release",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Haas-ja-v1.5 model card",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is character error the percentage of sentences that are wrong?",
+      "a": "No. It compares characters with prepared reference transcripts. [1]"
+    },
+    {
+      "q": "Is 5.11% also the default streaming result?",
+      "a": "No. The model card reports 5.55% separately for the 0.8-second setting. [1][2]"
+    }
+  ]
+}

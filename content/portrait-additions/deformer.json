@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "deformer-1": {
+      "title": "Meta DeFormer model card and benchmark tables",
+      "url": "https://huggingface.co/facebook/DeFormer",
+      "accessed": "2026-12-26"
+    },
+    "deformer-2": {
+      "title": "DeFormer checkpoint file manifest",
+      "url": "https://huggingface.co/facebook/DeFormer/tree/main",
+      "accessed": "2026-12-26"
+    },
+    "deformer-3": {
+      "title": "DeFormer repository commit history",
+      "url": "https://huggingface.co/facebook/DeFormer/commits/main",
+      "accessed": "2026-12-26"
+    },
+    "deformer-4": {
+      "title": "DeFormer Hub metadata and license",
+      "url": "https://huggingface.co/api/models/facebook/DeFormer",
+      "accessed": "2026-12-26"
+    },
+    "deformer-5": {
+      "title": "DeFormer research paper",
+      "url": "https://arxiv.org/abs/2612.27220",
+      "accessed": "2026-12-26"
+    },
+    "deformer-6": {
+      "title": "Creative Commons BY-NC 4.0 terms",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "accessed": "2026-12-26"
+    }
+  },
+  "companies": [],
+  "models": [
+    {
+      "slug": "deformer",
+      "name": "DeFormer",
+      "initials": "DF",
+      "summary": "Metas Modellfamilie für die Trennung von Stereo-Musik in zwölf feste Spurkategorien. Die S- und M-Gewichte tragen CC BY-NC 4.0.",
+      "detail": "DeFormer schätzt aus einem Stereo-Musikmix zwölf feste Spurkategorien. Meta stellt die Varianten S und M bereit. Die sichtbare Dateihistorie zeigt einen Commit vom 18. Dezember 2026; der genaue Zeitpunkt der öffentlichen Umschaltung ist nicht belegt.",
+      "access": "Das Hub-Repository wird als öffentlich und ohne Zugriffsschranke ausgewiesen. S und M antworteten beim anonymen Datei-HEAD nach Weiterleitung mit HTTP 200.",
+      "license": "Gewichte unter CC BY-NC 4.0 laut Modellkarte. Rechte an Ausgangsaufnahmen sind davon getrennt.",
+      "limits": "Keine Garantie für zwölf isolierte Instrumente, für eine bestimmte Trennqualität oder für Echtzeit. Dokumentierte Werte sind Hersteller-Benchmarks.",
+      "facts": [
+        {
+          "label": "Sichtbarer Gewichtscommit",
+          "value": "18. Dezember 2026",
+          "source": "deformer-3"
+        },
+        {
+          "label": "Zugriff",
+          "value": "Öffentliches Hub-Repository ohne Zugriffsschranke laut Metadaten",
+          "source": "deformer-4"
+        },
+        {
+          "label": "Parameter",
+          "value": "46,0 Millionen für S, 152,5 Millionen für M",
+          "source": "deformer-1"
+        },
+        {
+          "label": "Lizenz der Gewichte",
+          "value": "CC BY-NC 4.0",
+          "source": "deformer-1"
+        },
+        {
+          "label": "Eingabe",
+          "value": "44,1-kHz-Stereo; Modellfenster von vier Sekunden",
+          "source": "deformer-1"
+        },
+        {
+          "label": "Ausgabe",
+          "value": "12 feste Spurkategorien",
+          "source": "deformer-1"
+        }
+      ],
+      "company": "meta",
+      "checked": "2026-12-26",
+      "seo_title": "DeFormer im Porträt",
+      "sources": [
+        "deformer-1",
+        "deformer-2",
+        "deformer-3",
+        "deformer-4",
+        "deformer-5",
+        "deformer-6"
+      ],
+      "rich_model": {
+        "name": "DeFormer",
+        "headline": "DeFormer im Porträt",
+        "answer": "DeFormer schätzt aus einem Stereo-Musikmix zwölf feste Spurkategorien. Meta stellt die Varianten S und M bereit. Die sichtbare Dateihistorie zeigt einen Commit vom 18. Dezember 2026; der genaue Zeitpunkt der öffentlichen Umschaltung ist nicht belegt.",
+        "sections": [
+          [
+            "Was DeFormer trennt",
+            "DeFormer ist eine Modellfamilie von Meta für Musikquellentrennung. Das Modell nimmt einen Stereo-Musikmix und liefert Schätzungen für zwölf feste Spurkategorien in einem Durchlauf. In der Karte stehen Schlagzeug, Bass, Gesang, Klavier, akustische Gitarre, elektrische Gitarre, Bläser, gestimmtes Schlagwerk, Tasteninstrumente, Sitar, Soundeffekte und Streicher. Die Liste beschreibt mögliche Ausgaben, keine Analyse, welche Musiker oder Instrumente im Stück tatsächlich zu hören sind. In einer Aufnahme können mehrere Instrumente einer Familie vorkommen oder ganze Kategorien fehlen. Die Ausgaben sind rekonstruierte Audiosignale aus einem fertigen Mix, nicht die ursprünglich gespeicherten Einzelspuren einer Produktion."
+          ],
+          [
+            "S, M und die Forschungscheckpoints",
+            "Die Modellkarte unterscheidet vier Dateien. DeFormer-S hat 46,0 Millionen Parameter und DeFormer-M 152,5 Millionen. Die zwei separat benannten Checkpoints aus dem Forschungsbericht haben jeweils 155,8 Millionen. S und M nutzen laut Karte leicht abgewandelte Konfigurationen des Forschungsmodells. Bei beiden folgt auf überwachtes Vortraining eine adversariale Feinabstimmung. Die kleineren und größeren Varianten sind damit nicht nur verschiedene Verpackungen derselben Gewichte. Ein Anwender benötigt für einen Lauf den jeweils ausgewählten Checkpoint statt beide zusammen. Wer Werte aus dem Forschungsbericht übernimmt, sollte im Namen der Datei prüfen, ob es sich tatsächlich um S oder M handelt."
+          ],
+          [
+            "Audiodarstellung und Decoder",
+            "Die Autoren beschreiben eine Verarbeitung in einem gemeinsamen latenten Raum. Das ist eine komprimierte Zwischenrepräsentation des Audios. Innerhalb dieser Darstellung berücksichtigen die Quellströme mit Aufmerksamkeit über Zeit und Frequenz auch Zusammenhänge untereinander. Ein geteilter Decoder erzeugt die hörbaren Signalabschätzungen aus diesen Zwischenberechnungen. So können mehrere Kategorien aus demselben Mix geschätzt werden. Die Architektur garantiert aber nicht, dass ähnliche Klänge immer eindeutig getrennt werden. Ein mehrfach geschichteter Gitarrensound, gemeinsame Raumeffekte oder gleichzeitig einsetzende Instrumente können sich im Mix überschneiden. Ob die Ausgabe eine gewünschte Passage ausreichend isoliert, entscheidet der Vergleich mit dem Original und gegebenenfalls mit verfügbaren Referenzspuren."
+          ],
+          [
+            "Fenster und lange Aufnahmen",
+            "Das Modell arbeitet laut Karte mit 44,1-kHz-Stereo-Audio und vier Sekunden langen Fenstern. Der Separator rechnet andere Abtastraten um und nutzt Overlap-add, um überlappende Fensterausgaben für längere Aufnahmen zusammenzusetzen. Vier Sekunden beschreiben die Länge des Eingabeausschnitts. Daraus lässt sich weder die Zeit bis zu einer fertigen Ausgabe noch eine Mindest- oder Höchstgeschwindigkeit auf bestimmter Hardware berechnen. Die Beschreibung belegt auch keinen Livebetrieb. Wer die Eignung einer eigenen Verarbeitung prüfen will, sollte die Ladezeit von der Verarbeitung eines Songs trennen und neben einer gut isolierten Passage auch die Übergänge sowie Anfang und Ende des resultierenden Stems prüfen."
+          ],
+          [
+            "Wie der Zugriff belegt ist",
+            "Der öffentlich sichtbare Commit mit den S- und M-Dateien ist auf den 18. Dezember 2026 datiert. Laut Hub-Metadaten wurde das Repository früher erstellt. Das Erstellungsdatum und das Datum der Dateiänderung sagen nicht, wann der öffentliche Zugriff technisch aktiviert wurde. Am 26. Dezember führte die Hub-Schnittstelle das Repository als öffentlich und ohne Zugriffsschranke. Die beiden Dateiadressen lieferten beim anonymen HEAD-Test nach Weiterleitung HTTP 200. Die Anleitung auf der Modellkarte erwähnt noch Formular und Anmeldung, beides war für diese Abfrage nicht nötig. Wir haben dabei weder die vollständigen Gewichte heruntergeladen noch das Modell ausgeführt. Der Test belegt den beobachteten Zugangszustand, nicht dessen Dauer oder den exakten Umschaltzeitpunkt."
+          ],
+          [
+            "Was die Lizenz erlaubt und was davon getrennt bleibt",
+            "Meta nennt für die Gewichte CC BY-NC 4.0. Die Bedingungen erlauben unter anderem Teilen und Bearbeiten unter den Lizenzbedingungen, beschränken die Nutzung aber auf nichtkommerzielle Zwecke. Eine Downloadmöglichkeit hebt diese Beschränkung nicht auf. Die Lizenz der Gewichte beantwortet auch nicht, welche Aufnahmen verarbeitet oder welche resultierenden Spuren geteilt werden dürfen. Eine Aufnahme, ihre Darbietung und die musikalische Komposition können eigene Rechte berühren. Für eine geplante Auswertung ist frei verwendbares oder ausdrücklich freigegebenes Testmaterial der bessere Ausgangspunkt. Wer die Gewichte für einen kommerziellen Zweck einsetzen möchte, sollte nicht aus der Zugänglichkeit auf eine Erlaubnis schließen."
+          ],
+          [
+            "Wie die Anbieterzahlen zu lesen sind",
+            "Die Karte weist die Testergebnisse als cSDR in Dezibel aus. Ihre Definition nennt den Median über die Testfenster von Chunk-Level-SDR mit BSSEval v4 und Ein-Sekunden-Frames. Die Zeile All ist der Mittelwert über Spurkategorien. Für S und M nennt Meta intern 7,36 und 7,88 dB, auf MoisesDB 4,93 und 5,29 dB. MoisesDB hat keine Sitar und sein Gesamtwert basiert daher auf elf statt zwölf Kategorien. No-VDB ist ein anderer Durchschnitt ohne Gesang, Bass und Schlagzeug. Die Reihe ändert die Auswertung und ist kein Schalter für einen anders arbeitenden Checkpoint. Die Kennzahl SI-SDR, die die Karte im Zusammenhang mit der Trainingsvalidierung nennt, ist nicht der Name dieser veröffentlichten Vergleichstabelle."
+          ],
+          [
+            "Den eigenen Anwendungsfall prüfen",
+            "Der höhere Mittelwert für M ist kein Beleg dafür, dass jeder einzelne Stem auf jeder Aufnahme besser ausfällt. In der MoisesDB-Zeile für gestimmtes Schlagwerk steht S mit 0,52 dB vor M mit 0,33 dB. Das ist ein Ergebnis dieser Auswertung und kein allgemeines Urteil über Schlagwerk. Für eine praktische Auswahl sollte man denselben rechtmäßig nutzbaren Mix und dieselben Hörpassagen wählen, auf den Verlust von Zieldetails und auf hörbare Reste anderer Quellen achten sowie Übergänge prüfen. Die Dateiliste mit rund 184 MB für S und 610 MB für M hilft beim Planen des Downloadspeichers, ersetzt aber keine Messung von Arbeitsspeicher, Durchsatz oder Verarbeitungskosten."
+          ],
+          [
+            "Für wen sich ein Blick lohnt",
+            "Die Kategorien gehen über die verbreitete Grobaufteilung in Gesang, Bass, Schlagzeug und Rest hinaus. Das ist für Forschung zur Musiktrennung und für nichtkommerzielle Experimente interessant, wenn etwa Klavier und Gitarren separat betrachtet werden sollen. Es ist kein Ersatz für die Originalspuren einer Produktion. Ein Rekonstruktionsversuch kann für eine Höranalyse gut genug und für eine erneute Mischung zugleich zu ungenau sein. Der Prüfmaßstab sollte deshalb vor dem ersten Vergleich festgelegt werden, etwa Verständlichkeit einer Gesangslinie, brauchbare Transienten im gestimmten Schlagwerk oder wenige hörbare Reste für eine bestimmte Stelle. Eine Lizenzprüfung und ein eigener Hörtest bleiben verschiedene Schritte. Ein nachvollziehbares Testprotokoll nennt die beiden Checkpoints, die ausgewählten Passagen und den genauen Zweck der Prüfung. So können andere nachvollziehen, ob das Urteil eine einzelne Spur oder den Gesamteindruck des Songs betrifft."
+          ]
+        ],
+        "faq": [
+          [
+            "Sind zwölf Instrumente je Song garantiert?",
+            "Nein. Zwölf Kategorien sind definiert; Quellen können fehlen, sich eine Kategorie teilen oder in mehreren Ausgaben hörbar bleiben."
+          ],
+          [
+            "Sind die zwei Forschungscheckpoints mit S und M identisch?",
+            "Nein. Die Karte führt sie getrennt mit je 155,8 Millionen Parametern."
+          ],
+          [
+            "Braucht man das Formular?",
+            "Die Anleitung erwähnt es. Bei der Prüfung am 26. Dezember war es für die anonymen HTTP-HEAD-Antworten der S- und M-Dateien nicht erforderlich."
+          ],
+          [
+            "Belegen vier Sekunden eine Live-Latenz?",
+            "Nein. Das ist die Dauer der eingehenden Audiofenster, keine Zeitmessung."
+          ],
+          [
+            "Sind die Gewichte kommerziell frei?",
+            "Nein. CC BY-NC 4.0 ist keine kommerzielle Freigabe; Rechte an Aufnahmen sind separat zu beurteilen."
+          ]
+        ],
+        "checked": "2026-12-26",
+        "technical": "S: 46,0 Millionen Parameter. M: 152,5 Millionen. Intern 44,1-kHz-Stereo in vier Sekunden langen Fenstern, danach Zusammenfügen per Overlap-add.",
+        "practical": "Einen Checkpoint auswählen und mit demselben rechtmäßig nutzbaren Mix auf Reste anderer Quellen, verlorene Details und Übergänge prüfen.",
+        "url": "https://huggingface.co/facebook/DeFormer"
+      }
+    }
+  ]
+}
