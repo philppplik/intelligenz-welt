@@ -15,7 +15,7 @@ CSS = ('<style id="iw-nav-css">.menu{gap:24px}.menu .dd{position:relative}.menu 
 PORTRAITS = [('/artikel/ki-personen-alle-portraets/', 'Experten und Kreatoren', 'Alle Personen-Porträts'), ('/unternehmen/', 'Unternehmen', 'Anbieter im Profil'), ('/ki-modelle/', 'KI-Modelle', 'Steckbriefe und Portraits'),
              ('/ki-plattformen/', 'KI-Plattformen', 'Dienste im Porträt'), ('/ki-benchmarks/', 'KI-Analysen & Benchmarks', 'Messwerte einordnen')]
 MEHR = [('/wissen/', 'Wissen', 'Grundlagen erklaert'), ('/berichte/', 'Tagesausgabe (PDF)', 'Kostenlos, jeden Tag'), ('/rubriken/', 'Rubriken', 'Alle Themen'),
-        ('/ueber-uns/', 'Über uns', 'Wer macht das hier'), ('/redaktion/', 'Redaktion', 'Grundsaetze und KI-Einsatz')]
+        ('/ueber-uns/', 'Über uns', 'Wer macht das hier'), ('/redaktion/', 'Redaktion', 'Grundsätze und KI-Einsatz')]
 
 def build(path, has_tools, existing):
     def act(h): return path == h or (h != '/' and path.startswith(h))
