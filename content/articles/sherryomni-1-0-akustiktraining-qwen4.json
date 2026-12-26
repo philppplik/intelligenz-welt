@@ -1,0 +1,113 @@
+{
+  "slug": "sherryomni-1-0-akustiktraining-qwen4",
+  "lang": "de",
+  "type": "news",
+  "title": "Was Valendra für SherryOmni an Qwen4 anpasst",
+  "dek": "Valendra lässt Qwen4 beim Dialogtraining eingefroren und trainiert knapp 15 Millionen akustische Parameter. Der BF16-Export enthält den ganzen Checkpoint.",
+  "published": "2026-12-26T06:46:43+01:00",
+  "modified": "2026-12-26T06:46:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Valendra Tech",
+    "Sprachmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Qwen4 bleibt in der beschriebenen akustischen Dialoganpassung eingefroren. [1][2]",
+    "Das Team nennt 14.948.352 trainierte akustische Parameter für diese Phase. [1][2]",
+    "Der veröffentlichte BF16-Stand enthält bereits zusammengeführte akustische Updates. [1][3]"
+  ],
+  "hero": {
+    "alt": "Zahnrad und flache Metallplatten",
+    "caption": "Zahnrad und flache Metallplatten.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Bei SherryOmni 1.0 beschränkt Valendra einen Teil des Trainings auf relativ wenige Parameter. Laut Modellkarte hielt das Team den Sprachmodellkern Qwen4 eingefroren. Während der Dialoganpassung trainierte es 14.948.352 akustische Parameter, darunter Anpassungen an Attention-Projektionen mit Rang acht. Diese Zahl misst, was sich in der beschriebenen Trainingsphase ändern durfte. Sie ist weder die Größe des Sprachmodellkerns noch die Gesamtgröße des veröffentlichten Modells. Auch verrät sie nicht direkt, wie viel Speicher eine spätere Inferenz braucht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Aus einem Sprachsignal wird eine passende Eingabe"
+    },
+    {
+      "t": "p",
+      "x": "Die Anpassung zielt darauf, akustische Merkmale so zu übergeben, dass der vorhandene Sprachmodellkern sie für eine Antwort nutzen kann. Die Karte unterscheidet erste Abgleichversuche mit Sprachmaterial und Destillation des Projektors von späterer Anpassung an Dialoge. Für Letztere kombinierte das Team laut Karte menschliche Sprachausschnitte zum erneuten Einspielen mit synthetischen und kontextbezogenen Dialogbeispielen. Das ist ein anderer Vorgang als eine nachträgliche Umwandlung der Gewichte in ein kleineres Zahlenformat. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Adapter-Training ist nicht der gesamte Download"
+    },
+    {
+      "t": "p",
+      "x": "Im BF16-Abbild sind die akustischen Änderungen laut Entwickler bereits zusammengeführt. Die öffentliche Dateiübersicht enthält 33 Hauptshards sowie weitere Komponenten. Ein Nutzer sollte deshalb die kleine Trainingszahl nicht als Hinweis auf ein winziges Downloadpaket verstehen. Sie beantwortet die Frage, wie viel das Team in einer Phase trainierte. Der Dateibaum beantwortet eine andere Frage, nämlich was für den dokumentierten vollständigen Gewichtssatz bereitsteht. Für den Betrieb sind neben den Dateien auch Laufzeit und Hardware relevant. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Schlüsse zu weit gehen"
+    },
+    {
+      "t": "p",
+      "x": "Der Forschungsbericht behandelt einen Versuch mit gezielter Anpassung, keinen Beleg dafür, dass beliebige Anwendungen auf kleiner Hardware laufen. Die Karte beschreibt ein konkretes Serverprofil mit 96 GB GPU-Speicher und zusätzlichem Host-Speicher. Diese Einrichtung ist kein garantierter Mindestbedarf für jeden anderen Aufbau. Ebenso lässt ein Vergleich früher und später Checkpoints nicht allein erkennen, welcher Trainingsteil eine beobachtete Änderung verursacht hat. Dafür müssten Modellstand, Beispiele und Abläufe kontrolliert variiert werden. Wir haben kein eigenes Training und keine Inferenz ausgeführt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die belastbare Aussage ist enger: Der Entwickler dokumentiert, welche akustischen Anpassungen für diese Phase trainiert und bereits in den veröffentlichten Stand eingearbeitet wurden. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Begriff eingefroren bezieht sich auf den internen Trainingsablauf, nicht auf sämtliche Dateien im Download. Die veröffentlichte Karte führt auch eine angepasste Konfiguration und Gesprächsvorlage auf. Wer Laufzeiten und Modellstände vergleicht, sollte deshalb neben den Gewichtsdateien die dazugehörigen Eingabeformate und die tatsächlich verwendete Vorlage festhalten. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0 model card",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni research preprint",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "publisher": "Valendra Tech / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni 1.0 file manifest",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Hat das fertige Modell nur 15 Millionen Parameter?",
+      "a": "Nein. Die Zahl zählt die trainierten akustischen Parameter einer Phase, nicht den gesamten Checkpoint. [1][2]"
+    },
+    {
+      "q": "Belegen kleine Trainingsupdates geringe Anforderungen an die Inferenz?",
+      "a": "Nein. Beim Betrieb werden der Sprachmodellkern und weitere Komponenten benötigt. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Valendra lässt Qwen4 beim Dialogtraining eingefroren und trainiert knapp 15 Millionen akustische Parameter. Der BF16-Export enthält den ganzen Checkpoint.",
+  "related": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-audio-ohne-transkript",
+    "sherryomni-1-0-bf16-lokal-transformers",
+    "sherryomni-1-0-sprachen-hoertest-latenz"
+  ],
+  "short_answer": "Beim gesprochenen Dialogtraining hielt Valendra Qwen4 laut Bericht eingefroren. Trainiert wurden knapp 15 Millionen akustische Parameter, darunter Aufmerksamkeitsanpassungen mit Rang acht. Die Zahl beschreibt einen Teil des Trainings und weder die Größe des Qwen4-Sprachmodells noch den Speicherbedarf des BF16-Releases mit allen Komponenten.",
+  "internal_link_proposals": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-audio-ohne-transkript",
+    "sherryomni-1-0-bf16-lokal-transformers",
+    "sherryomni-1-0-sprachen-hoertest-latenz"
+  ],
+  "backlink_proposals": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-audio-ohne-transkript"
+  ]
+}

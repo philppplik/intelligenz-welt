@@ -1,0 +1,89 @@
+{
+  "slug": "sherryomni-1-0-audio-without-transcript",
+  "lang": "en",
+  "type": "news",
+  "title": "How SherryOmni takes speech without a transcript",
+  "dek": "SherryOmni feeds acoustic features into Qwen4. A separate speech path reads committed answer text, rather than voicing reasoning or tool calls to the user.",
+  "published": "2026-12-26T06:46:43+01:00",
+  "modified": "2026-12-26T06:46:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Valendra Tech",
+    "Sprachmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The acoustic encoder comes from Cohere Transcribe 2.0. [1][2]",
+    "The card describes 6.25 audio embeddings per second after the projector pairs adjacent frames. [1]",
+    "SherryTalker and Code2Wav use Qwen3-Omni speech components. [1][2]"
+  ],
+  "hero": {
+    "alt": "Phonograph horn and diaphragm",
+    "caption": "Phonograph horn and diaphragm.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "SherryOmni 1.0 does not send audio through a separate transcription step before handing a question to Qwen4. Its acoustic encoder produces features and a projector adapts them for the language model. The developer says the projector joins adjacent frames and emits 6.25 audio embeddings a second. That describes the representation within the model. It is not the sampling rate of the recording or the rate at which the listener receives speech. The language model can also use text and conversation history as inputs. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Answer text takes a different route"
+    },
+    {
+      "t": "p",
+      "x": "The output stage uses SherryTalker and Code2Wav, both drawing on Qwen3-Omni speech components. According to the card, it sends only committed answer text to speech generation. Internal reasoning and tool calls remain silent. Direct audio is therefore a description of the input path, not evidence that the model never represents the answer as text. Nor does it mean that the released system can or should imitate a voice supplied in the recording. The card separates the available technical paths from its consent and responsible use limits. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A function request still needs an application"
+    },
+    {
+      "t": "p",
+      "x": "The model can request a structured function call from a text or speech prompt. The application must run the function and return its result. The examples do not establish that every schema, required argument or parallel call will work as expected. Separating speech from tool traffic helps avoid reading the request aloud, but says little about the correctness of the call itself. A test should evaluate whether the model picked the intended function and supplied valid arguments independently of how the final answer sounds. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to listen for in a test"
+    },
+    {
+      "t": "p",
+      "x": "Removing an explicit transcript does not eliminate errors with names, noisy recordings or changing languages. Comparing a recording with the same request in text can help isolate the input side of the system. If the test includes synthesized speech, record that as a separate output condition and judge intelligibility apart from factual accuracy. Finally, interruptions require capture, playback and state management at the application level. This article describes the documented architecture; it does not report an independent speech test. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A voice demo cannot substitute for checking each of those pieces. A clean spoken reply can still reflect a misunderstood question. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0 model card",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni research preprint",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "publisher": "Valendra Tech / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "MIT grant for Valendra contributions",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/blob/main/LICENSE",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does transcript-free mean there is no text at all?",
+      "a": "No. The model still produces answer text, which can be rendered as speech. [1][2]"
+    },
+    {
+      "q": "Does a tool call run on its own?",
+      "a": "No. The model requests a call, and the application executes it and returns the result. [1]"
+    }
+  ]
+}

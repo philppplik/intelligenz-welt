@@ -1,0 +1,125 @@
+{
+  "slug": "sherryomni-1-0-bf16-lokal-transformers",
+  "lang": "de",
+  "type": "news",
+  "title": "SherryOmni lokal: BF16 und offene Integrationen",
+  "dek": "Das BF16-Repository umfasst rund 123 GB. Valendra dokumentiert lokale Quellcode-Builds, während der offizielle Transformers-PR noch nicht übernommen ist.",
+  "published": "2026-12-26T06:46:43+01:00",
+  "modified": "2026-12-26T06:46:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Valendra Tech",
+    "Sprachmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Das Hub-Repository zeigt 33 Hauptshards und zusätzliche Komponenten. [1][2]",
+    "Der Transformers-PR #52381 ist ein offener Integrationsvorschlag. [3]",
+    "Die Karte dokumentiert getrennte lokale Builds für Transformers, SGLang-Omni und vLLM-Omni. [1]"
+  ],
+  "hero": {
+    "alt": "Patchfeld mit einem losen Stecker",
+    "caption": "Patchfeld mit einem losen Stecker.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die SherryOmni-Modellkarte nennt drei Entwicklungswege für die BF16-Fassung: Inferenz über Transformers, einen rundenbasierten Speech-Server über SGLang-Omni und einen Pfad zur gestaffelten Streaming-Ausgabe über vLLM-Omni. Das sind getrennte Laufzeiten mit eigenen Softwareständen. Für Transformers verweist die Karte auf einen festgelegten Quellstand. Der offizielle Pull Request #52381 ist weiterhin offen. Das ist ein Vorschlag zur Aufnahme in das Projekt, keine Bestätigung dafür, dass eine bereits veröffentlichte Upstream-Version SherryOmni ohne Vorbereitung lädt. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Speicherplatz und Betriebsspeicher getrennt prüfen"
+    },
+    {
+      "t": "p",
+      "x": "Der Hub zeigt für das BF16-Repository rund 123 GB an. Die Liste umfasst 33 Hauptshards und weitere Dateien, darunter einen Sprach-Tokenizer. Diese Zahl ist kein Grafikspeicherwert. Für den beschriebenen nativen vLLM-Omni-Pfad nennt Valendra eine RTX PRO 6000 Blackwell mit 96 GB und rund 38,2 GiB Host-Speicher allein für eine n-Gramm-Tabelle. Dazu kommt laut Karte weiterer Laufzeitbedarf. Das ist eine dokumentierte Konfiguration, keine zugesicherte Untergrenze und kein Beleg für die Eignung anderer Geräte. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Chat-API kann auf dem eigenen Rechner laufen"
+    },
+    {
+      "t": "p",
+      "x": "Das Beispiel in der Karte benutzt eine OpenAI-kompatible Schnittstelle und eine lokale Adresse. Kompatibilität beschreibt hier das Format, das eine Anwendung an einen selbst gestarteten Server schickt. Es ist kein Nachweis, dass OpenAI, Valendra oder ein anderer Betreiber das Modell über eine verwaltete API anbietet. Auch gesicherte Zugangsbedingungen, Preise oder gewerbliche Verfügbarkeit lassen sich daraus nicht ableiten. Die Quellen belegen das öffentliche Repository und einen veröffentlichten Eigenbetriebspfad. Einen gehosteten Anbieter-Endpunkt konnten wir daraus nicht bestätigen. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Streaming ist nicht automatisch Duplex"
+    },
+    {
+      "t": "p",
+      "x": "Für die Audiowiedergabe in Stücken muss ein Client mit Paketierung und Pufferung umgehen können. Wenn Anwender das Modell beim Sprechen unterbrechen sollen, kommen unter anderem Endeerkennung und Abbruch der alten Wiedergabe hinzu. Die Karte zählt diese Aufgaben zur Anwendung und unterscheidet sie von der rundenbasierten Realtime-Schnittstelle. Vor einem Einsatz sollte man Modellstand, Laufzeit, Eingabegeräte und Wiedergabeweg getrennt notieren. Getestet wurde für diesen Artikel keine Installation. [1][5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Quellen beantworten damit, welche Entwicklungsstände sich als Ausgangspunkt eignen. Sie liefern keinen Beleg dafür, dass eine bereits vorhandene Anwendung nur ihren Modellnamen austauschen muss. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Reproduktionsversuch lohnt sich außerdem ein Blick auf die konkret verlinkten Quellstände. Eine Laufzeit kann nach einem Update andere Abhängigkeiten oder Standardwerte haben. Ein Beobachtungsprotokoll sollte daher nicht nur den Namen des Servers, sondern auch seine Version, den geladenen Snapshot und die Einstellungen für Text- und Audioausgabe nennen. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0 model card",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni 1.0 file manifest",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Transformers integration proposal #52381",
+      "url": "https://github.com/huggingface/transformers/pull/52381",
+      "publisher": "Hugging Face Transformers",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni 1.0 Hub metadata",
+      "url": "https://huggingface.co/api/models/valendra/sherryomni-1.0",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni research preprint",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "publisher": "Valendra Tech / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Läuft es mit jeder regulären Transformers-Installation?",
+      "a": "Das ist nicht belegt. Die Karte nennt bis zur Übernahme einen Entwicklungsstand. [1][3]"
+    },
+    {
+      "q": "Ist 123 GB die benötigte VRAM-Menge?",
+      "a": "Nein. Die Zahl stammt aus der Repository-Ansicht und misst Dateigröße, nicht Grafikspeicher im Betrieb. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Das BF16-Repository umfasst rund 123 GB. Valendra dokumentiert lokale Quellcode-Builds, während der offizielle Transformers-PR noch nicht übernommen ist.",
+  "related": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-audio-ohne-transkript",
+    "sherryomni-1-0-akustiktraining-qwen4",
+    "sherryomni-1-0-sprachen-hoertest-latenz"
+  ],
+  "short_answer": "Valendra Tech liefert eine Anleitung für lokale BF16-Inferenz und selbst betriebene Speech-Server. Der offizielle Transformers-PR ist offen. Die Beispieladressen zeigen auf den eigenen Rechner und belegen keinen gehosteten Dienst. Der Platz für die Gewichte ist von GPU- und Host-Speicher im Betrieb zu unterscheiden.",
+  "internal_link_proposals": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-audio-ohne-transkript",
+    "sherryomni-1-0-akustiktraining-qwen4",
+    "sherryomni-1-0-sprachen-hoertest-latenz"
+  ],
+  "backlink_proposals": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-audio-ohne-transkript"
+  ]
+}

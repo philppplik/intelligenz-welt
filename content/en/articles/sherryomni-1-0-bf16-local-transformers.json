@@ -1,0 +1,101 @@
+{
+  "slug": "sherryomni-1-0-bf16-local-transformers",
+  "lang": "en",
+  "type": "news",
+  "title": "Running SherryOmni BF16: what is ready locally",
+  "dek": "The model repository is about 123 GB. Valendra documents source builds for local use, while the official Transformers integration proposal remains open.",
+  "published": "2026-12-26T06:46:43+01:00",
+  "modified": "2026-12-26T06:46:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Valendra Tech",
+    "Sprachmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The repository lists 33 main shards and additional assets. [1][2]",
+    "Transformers pull request #52381 remains open. [3]",
+    "The model card shows separate development paths for Transformers, SGLang-Omni and vLLM-Omni. [1]"
+  ],
+  "hero": {
+    "alt": "Patch panel and a loose plug",
+    "caption": "Patch panel and a loose plug.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Valendra documents three BF16 development paths for SherryOmni 1.0. There is local inference with Transformers, turn-based speech serving with SGLang-Omni, and a staged streaming path with vLLM-Omni. These are distinct runtimes with separate requirements. For Transformers the card points to a specific source revision, while the official Transformers pull request #52381 remains open. A pull request can show work toward support without proving it is available in a published upstream release. That is an important distinction when deciding whether an existing installation will load the model. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Download size is not memory while serving"
+    },
+    {
+      "t": "p",
+      "x": "The Hub displays about 123 GB for the BF16 repository and lists 33 main shards plus additional files, including a speech tokenizer. The figure describes storage, not the memory required to run a particular request. For the native vLLM-Omni profile, the model card names a 96 GB RTX PRO 6000 Blackwell GPU. It separately budgets about 38.2 GiB of host memory for an n-gram table alone, plus runtime overhead. That is one documented configuration, not a guaranteed requirement or an estimate for every other runtime. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "An API example need not be a service"
+    },
+    {
+      "t": "p",
+      "x": "The developer's example uses an OpenAI-compatible interface on a local address. The compatibility is about the shape of requests and responses, not proof that OpenAI or Valendra runs a managed endpoint for the model. The documented paths give a user a starting point for setting up their own server. They do not establish provider availability, pricing, account requirements or production support. We did not verify a hosted provider API or start the local server for this article. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Streaming and duplex are separate"
+    },
+    {
+      "t": "p",
+      "x": "A client receiving pieces of speech still has to buffer and play them. Letting a user interrupt and continue a conversation also requires turn detection, cancellation and discarding stale audio. The card distinguishes this client behavior from the turn-based Realtime API. An evaluation should name the runtime and record what the client did. Otherwise a change in buffering or microphone capture may be mistaken for a change in the model. The published examples are a useful description of the division of work rather than a guarantee of how an existing application behaves. [1][5]"
+    },
+    {
+      "t": "p",
+      "x": "A reproduction record should name the server revision and the exact model snapshot, rather than assuming two installs use the same defaults. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0 model card",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni 1.0 file manifest",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Transformers integration proposal #52381",
+      "url": "https://github.com/huggingface/transformers/pull/52381",
+      "publisher": "Hugging Face Transformers",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni 1.0 Hub metadata",
+      "url": "https://huggingface.co/api/models/valendra/sherryomni-1.0",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni research preprint",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "publisher": "Valendra Tech / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can any released Transformers version load it directly?",
+      "a": "That is not established. The card points to a development build while integration is under review. [1][3]"
+    },
+    {
+      "q": "Is 123 GB the GPU memory requirement?",
+      "a": "No. That is a repository size, not a measurement of GPU memory. [1][2]"
+    }
+  ]
+}

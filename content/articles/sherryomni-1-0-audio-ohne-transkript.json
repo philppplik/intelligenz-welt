@@ -1,0 +1,113 @@
+{
+  "slug": "sherryomni-1-0-audio-ohne-transkript",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie SherryOmni Audio ohne Transkript versteht",
+  "dek": "SherryOmni reicht Audio-Merkmale an Qwen4 weiter. Nur bestätigter Antworttext geht in die Synthese; Denktext und Tool-Aufrufe bleiben vom Audio getrennt.",
+  "published": "2026-12-26T06:46:43+01:00",
+  "modified": "2026-12-26T06:46:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Valendra Tech",
+    "Sprachmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Der Encoder stammt aus Cohere Transcribe 2.0. [1][2]",
+    "Der Projektor erzeugt laut Modellkarte 6,25 Audio-Einbettungen pro Sekunde. [1]",
+    "SherryTalker und Code2Wav verwenden Komponenten aus Qwen3-Omni. [1][2]"
+  ],
+  "hero": {
+    "alt": "Grammofontrichter mit Membran",
+    "caption": "Grammofontrichter mit Membran.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "SherryOmni 1.0 verarbeitet eine Sprachaufnahme anders als ein System, das erst ein separates Transkript erstellt und es dann einem Textmodell schickt. Der akustische Encoder verarbeitet das Signal. Ein Projektor passt die Darstellung für Qwen4 an. Die Modellkarte nennt 6,25 Audio-Einbettungen pro Sekunde, nachdem der Projektor benachbarte Frames zusammenführt. Die Zahl beschreibt die interne Darstellung und nicht die Abtastrate einer WAV-Datei oder die Taktung der hörbaren Antwort. Auch Texteingaben und vorangegangene Gesprächsbeiträge können laut Karte in den Kontext eingehen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein anderer Pfad für die Antwort"
+    },
+    {
+      "t": "p",
+      "x": "Aus dem Modellkern kommt Antworttext. SherryTalker und Code2Wav erzeugen daraus bei Bedarf Audio. Beide verwenden Teile aus Qwen3-Omni. Nach der Modellkarte erhält die Synthese nur Text, den das Modell für seine Antwort festgelegt hat. Denktext und Werkzeugaufrufe werden nicht vertont. Der Ausdruck direktes Audio bezieht sich insofern auf die Eingabe. Er bedeutet nicht, dass die Antwort ohne jede Textdarstellung aufgebaut wird oder das Modell eine beliebige Stimme aus der Aufnahme übernimmt. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Werkzeugaufruf ist erst eine Anfrage"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt strukturierte Werkzeugaufrufe aus gesprochenen oder geschriebenen Anfragen. Dabei kann das Modell eine Funktion und Argumente ausgeben. Die Anwendung entscheidet, was sie damit macht, führt einen zulässigen Aufruf aus und gibt das Resultat zurück. Dass kein Tool-Aufruf gesprochen wird, sagt nichts darüber aus, ob er richtig erkannt wurde oder ob die Argumente stimmen. Valendra dokumentiert Einschränkungen bei der Prüfung von Argumenten und beim Aufruf mehrerer Funktionen. Das ist getrennt von der Verständlichkeit der erzeugten Stimme zu prüfen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Folgerungen für einen Hörtest"
+    },
+    {
+      "t": "p",
+      "x": "Weniger Zwischenschritte machen eine Aufnahme nicht automatisch verständlich. Stimmen, kurze Namen, wechselnde Sprachen und Hintergrundgeräusche können den Eingabepfad weiterhin belasten. Ein sinnvoller Test kann dieselbe Anfrage einmal als Aufnahme und einmal als Text schicken. Antworten sollten für die eigentliche Absicht, korrekte Einzelheiten und gesondert für den Klang beurteilt werden. Wenn die Anwendung zusätzlich unterbrechbar sein soll, muss sie laufende Ausgaben und die nächste Eingabe kontrolliert verbinden. Der veröffentlichte Aufbau beschreibt diese Zuständigkeiten, nicht die gemessene Leistung einer beliebigen Anwendung. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer den Ablauf vergleicht, sollte außerdem festhalten, ob bei einem Test nur Antworttext oder auch gesprochener Ton angefordert wurde. Andernfalls können Wartezeit und Qualität am jeweils falschen Teil des Systems hängen. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte warnt ausdrücklich vor Fehlern bei kurzen Äußerungen und mehrdeutigen Anfragen. Das bleibt bei einem Direktpfad relevant. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0 model card",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni research preprint",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "publisher": "Valendra Tech / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "MIT grant for Valendra contributions",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/blob/main/LICENSE",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bedeutet ohne Transkript auch ohne Text?",
+      "a": "Nein. Qwen4 gibt Antworttext aus, den das Modell bei Bedarf in Sprache umsetzt. [1][2]"
+    },
+    {
+      "q": "Führt das Modell eine gewünschte Funktion selbst aus?",
+      "a": "Es kann einen Aufruf anfordern; die Anwendung führt ihn aus und gibt das Ergebnis zurück. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "SherryOmni reicht Audio-Merkmale an Qwen4 weiter. Nur bestätigter Antworttext geht in die Synthese; Denktext und Tool-Aufrufe bleiben vom Audio getrennt.",
+  "related": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-akustiktraining-qwen4",
+    "sherryomni-1-0-bf16-lokal-transformers",
+    "sherryomni-1-0-sprachen-hoertest-latenz"
+  ],
+  "short_answer": "SherryOmni 1.0 wandelt Sprache in akustische Merkmale um und reicht sie über einen Projektor an Qwen4 weiter. Es erstellt dafür kein separates Transkript. Für die Antwort nutzt es einen eigenen Audiopfad aus Qwen3-Omni-Komponenten. An die Synthese geht bestätigter Antworttext, nicht der interne Denktext oder ein Werkzeugaufruf.",
+  "internal_link_proposals": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-akustiktraining-qwen4",
+    "sherryomni-1-0-bf16-lokal-transformers",
+    "sherryomni-1-0-sprachen-hoertest-latenz"
+  ],
+  "backlink_proposals": [
+    "sherryomni-1-0-offenes-sprachmodell",
+    "sherryomni-1-0-akustiktraining-qwen4"
+  ]
+}

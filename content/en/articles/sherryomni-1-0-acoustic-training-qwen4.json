@@ -1,0 +1,89 @@
+{
+  "slug": "sherryomni-1-0-acoustic-training-qwen4",
+  "lang": "en",
+  "type": "news",
+  "title": "What Valendra trains to give Qwen4 a voice",
+  "dek": "Valendra keeps Qwen4 frozen during spoken dialogue adaptation and trains about 15 million acoustic parameters. The final BF16 package contains much more.",
+  "published": "2026-12-26T06:46:43+01:00",
+  "modified": "2026-12-26T06:46:43+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Valendra Tech",
+    "Sprachmodelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The documented acoustic adaptation stage keeps Qwen4 frozen. [1][2]",
+    "Valendra reports 14,948,352 trainable acoustic parameters for that stage. [1][2]",
+    "The public BF16 snapshot already incorporates the acoustic updates. [1][3]"
+  ],
+  "hero": {
+    "alt": "Gearwheel and flat metal plates",
+    "caption": "Gearwheel and flat metal plates.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Valendra reports that it restricted a stage of training for SherryOmni 1.0 to a relatively small set of parameters. The team kept the Qwen4 language model frozen during speech dialogue adaptation. It trained 14,948,352 acoustic parameters, including rank-eight attention updates. That is a count of what the team trained during the specified stage. It is not the total size of the Qwen4 backbone, the total parameter count of the public checkpoint or a measure of how much memory it takes to generate an answer. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The job of the acoustic adaptation"
+    },
+    {
+      "t": "p",
+      "x": "The adaptation prepares information from an audio signal for a language model that would otherwise take its normal token inputs. The documentation distinguishes alignment work and projector distillation from the later dialogue adaptation. It describes the latter as mixing replay of human speech with synthetic speech and examples with dialogue context. Those stages involve changing trained weights. They are not equivalent to taking a completed checkpoint and storing its existing numbers at a different precision. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The fused snapshot is more than an adapter"
+    },
+    {
+      "t": "p",
+      "x": "Valendra says that the public BF16 snapshot already incorporates the acoustic updates. The file tree lists 33 main shards and additional acoustic and speech components. The small adaptation count should not be read as the size of the downloadable package. Likewise, knowing the download size does not tell a user how much GPU memory every runtime will need. A serving system can place some assets on the host and keep other assets on the GPU. The model card documents one configuration rather than exhaustively benchmarking possible placements. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What an experiment can establish"
+    },
+    {
+      "t": "p",
+      "x": "The preprint describes the authors' experiment in parameter-efficient adaptation. It does not establish that the complete BF16 model will run on any device with one GPU. The native server example names a particular 96 GB GPU and separate host memory for a table. A comparison between two checkpoints would still need to keep prompts and evaluation settings fixed before judging which difference affects the answer. The source material is useful as a record of the method, not a replacement for testing new workloads. We did not run training or inference. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A useful summary therefore names the frozen backbone, the acoustic adaptation stage and the full weight release separately. [1][3][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SherryOmni 1.0 model card",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0",
+      "publisher": "Valendra Tech",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni research preprint",
+      "url": "https://arxiv.org/abs/2612.40932",
+      "publisher": "Valendra Tech / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SherryOmni 1.0 file manifest",
+      "url": "https://huggingface.co/valendra/sherryomni-1.0/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the finished model have only 15 million parameters?",
+      "a": "No. That describes trainable acoustic parameters in one stage, not the entire checkpoint. [1][2]"
+    },
+    {
+      "q": "Does the small training update prove low serving requirements?",
+      "a": "No. Inference still uses the backbone and the other components. [1][3]"
+    }
+  ]
+}
