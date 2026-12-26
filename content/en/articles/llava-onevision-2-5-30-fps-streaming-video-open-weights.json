@@ -1,0 +1,141 @@
+{
+  "slug": "llava-onevision-2-5-30-fps-streaming-video-open-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "LLaVA-OneVision-2.5 Streams Video at 30 fps With Codec Tokens",
+  "dek": "LLaVA-OneVision-2.5 is an open 4B and 9B vision model family that reads the compressed video bitstream instead of sampled frames, so one set of weights handles images, offline video and live streaming at up to 30 fps.",
+  "published": "2026-12-26T12:01:27+01:00",
+  "modified": "2026-12-26T12:01:27+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaVA-OneVision-2.5",
+    "vision language model",
+    "streaming video",
+    "open weights",
+    "video understanding",
+    "codec tokenization",
+    "Glint Lab",
+    "MVP Lab",
+    "multimodal AI",
+    "real-time AI"
+  ],
+  "key_takeaways": [
+    "Glint Lab and MVP Lab released LLaVA-OneVision-2.5 (OV2.5) on 20 December 2026 with the technical report, models and training code; the report itself is dated 24 December 2026. [1][2]",
+    "The 4B and 9B models use one set of weights and one chat template for single images, offline video and live streaming video at up to 30 fps, deciding at each step whether to stay silent or speak. [1][2]",
+    "Instead of sampling frames evenly, Adaptive Peak-Canvas reads motion and residual bit costs from the codec bitstream and picks the most active block at each spatial location within a fixed visual token budget. [1][2]",
+    "In the authors' own evaluations, OV2.5-9B beat Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks and scored 72.0 overall on OVO-Bench against 70.2 for MOSS-VL-11B. These are maker-reported figures. [1]",
+    "Fork-and-commit inference keeps the parent stream watching while a forked decoder writes the answer; at 1 fps input it cut peak frame delay during 2,048-token responses from 25.2 seconds to 187 ms in the authors' test. [1]",
+    "The 4B and 9B weights are published under Apache 2.0 and the code repository under the MIT licence, with a new streaming dataset of 391.5K question-answer pairs across 95K videos. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Unmarked film projector with two metal reels and a curling strip of blank film in an old cinema projection booth, film cans and brick wall behind, pale blue evening light",
+    "caption": "A projector that never stops watching the strip: LLaVA-OneVision-2.5 reads the compressed video stream itself and keeps perceiving while it answers. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most open vision-language models still turn video into tokens by sampling frames at a fixed rate. Sample faster and the token count grows with the frame rate; sample slowly and fast motion falls between frames, which is why streaming assistants often run at 1 to 4 fps. LLaVA-OneVision-2.5 (OV2.5), released by Glint Lab and MVP Lab on 20 December 2026 with its technical report, models and training code, takes the other route: it reads the compressed video bitstream directly and supports full-frame-rate streaming at up to 30 fps. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One model for images, offline video and live streams"
+    },
+    {
+      "t": "p",
+      "x": "OV2.5 comes in 4B and 9B sizes, built on the OneVision-Encoder vision transformer and Qwen3.5. The same weights and the same chat template serve single-image, multi-image, offline video and streaming input, with no task-specific adapters. In live mode frames arrive one at a time in one-second steps, and at every step the model predicts silence or respond, so deciding when to speak is part of the model rather than a separate trigger module. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Adaptive Peak-Canvas: spend tokens where the codec already spent bits"
+    },
+    {
+      "t": "p",
+      "x": "The core idea is that a video codec has already worked out where the action is. Adaptive Peak-Canvas (APC) extracts motion-vector and residual bit costs from the decoder bitstream, allocates more temporal windows to high-activity segments, and for each spatial location keeps the single frame where that location is most active. Full RGB anchor frames (I-canvases) sit alongside packed motion-selected blocks (P-canvases), so the token budget stays exact and every part of the picture is covered, without the duplicated hotspots and spatial blind spots of picking the busiest blocks overall. Offline, APC allocates adaptively; online, it runs causally once per second at up to 30 fps with a fixed number of visual tokens per second and no lookahead at future frames. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Fork-and-commit: keep watching while answering"
+    },
+    {
+      "t": "p",
+      "x": "A streaming model that stops perceiving while it writes a long answer goes blind exactly when it is being useful. OV2.5 splits the job: a persistent parent stream keeps processing incoming frames and decides when to respond, then forks a child decoder from a snapshot of its cache to generate the complete answer while the parent keeps watching. The finished answer is committed back into the parent stream as memory. In the authors' latency test on a single A800-80GB GPU, at 1 fps input and a 2,048-token response, peak frame delay fell from 25.2 seconds with serial execution to 187 ms for the 9B model, with less than 3 percent decoding overhead. Neither size missed a frame deadline at up to 15 fps with 128-token replies; at 20 fps the 9B model still had 17 late frames per reply, so full frame rate is a tokenization claim, not a guarantee on every GPU. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks: strong, maker-reported, with the losses printed"
+    },
+    {
+      "t": "p",
+      "x": "All headline numbers come from the authors' own evaluations and should be read as maker-reported until independent runs reproduce them. With codec tokenization, OV2.5-9B outperformed Qwen3.5-9B with uniform frame sampling on 22 of 23 offline video benchmarks, and on 10 benchmarks it matched or beat that model's best score while using 2.3 to 24.1 times fewer visual tokens. On streaming, OV2.5-9B scored 72.0 overall on OVO-Bench against 70.2 for MOSS-VL-11B, and the smaller 4B model matched that rival at 70.2. On the RefSpatial-Bench spatial referring test for robotics, the 9B model scored 61.4 against 40.0 for Qwen3.5-9B. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The report also prints where OV2.5 loses. MOSS-VL-11B leads on backward tracing (72.6 vs 70.9) and clearly on ProactiveVideoQA (47.2 vs 37.2), so deciding unprompted when to speak is still the weak spot. Text-heavy image tasks suffer too: OV2.5-9B trails Qwen3.5-9B on OCRBench (83.1 vs 88.3) and DocVQA (93.9 vs 95.9), which the authors link to merging nine visual patches into one token, a saving for video that blurs fine print. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Open weights, open data, and what you need to run it"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "LLaVA-OneVision-2.5-4B-Instruct and LLaVA-OneVision-2.5-9B-Instruct are published on Hugging Face under Apache 2.0; the code repository is MIT licensed. [2][3]",
+        "Encoder weights, training code, configs and datasets ship together, including the new LLaVA-OneVision-2.5-Streaming-Data with 391.5K timestamped streaming question-answer pairs across 95K full-length videos totalling 12.6K hours. [1][2]",
+        "The model cards show loading with Transformers or vLLM; codec mode needs the codec-video-prep package, and the processor can fall back to plain frame sampling. [3]",
+        "Training scripts in the repository are single-node demos, with multi-node training supported through environment variables. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The practical point is the combination, not any single score. One open checkpoint that watches a live stream at full frame rate, stays silent until something matters, and does not stop watching while it answers is exactly the perception layer computer-use agents and embodied AI have been missing. Whether the benchmark lead survives independent evaluation, and whether proactive timing catches up, are the two things to watch next. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is LLaVA-OneVision-2.5?",
+      "a": "An open family of 4B and 9B multimodal models from Glint Lab and MVP Lab for images, offline video and live streaming video at up to 30 fps, released with report, models and training code on 20 December 2026. [1][2]"
+    },
+    {
+      "q": "How does OV2.5 read video differently?",
+      "a": "Adaptive Peak-Canvas uses motion and residual bit costs from the codec bitstream to pick the most active block at each spatial location within a fixed visual token budget, instead of sampling frames evenly. [1][2]"
+    },
+    {
+      "q": "What is fork-and-commit inference?",
+      "a": "The parent stream keeps perceiving incoming frames while a forked child decoder writes the full answer, which is then committed back as memory. At 1 fps it cut peak frame delay for 2,048-token answers from 25.2 seconds to 187 ms in the authors' test. [1]"
+    },
+    {
+      "q": "How does OV2.5 score on benchmarks?",
+      "a": "In the authors' own evaluations, OV2.5-9B beat Qwen3.5-9B on 22 of 23 offline video benchmarks and scored 72.0 on OVO-Bench against 70.2 for MOSS-VL-11B, while trailing on ProactiveVideoQA, OCRBench and DocVQA. [1]"
+    },
+    {
+      "q": "Under what licence is LLaVA-OneVision-2.5 released?",
+      "a": "The 4B and 9B weights on Hugging Face are under Apache 2.0 and the code repository is MIT licensed. [2][3]"
+    },
+    {
+      "q": "What data was released with it?",
+      "a": "Among other sets, LLaVA-OneVision-2.5-Streaming-Data with 391.5K timestamped streaming question-answer pairs across 95K full-length videos totalling 12.6K hours. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "publisher": "Glint Lab and MVP Lab on arXiv",
+      "url": "https://arxiv.org/html/2612.38897",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5 repository and README",
+      "publisher": "EvolvingLMMs-Lab on GitHub",
+      "url": "https://raw.githubusercontent.com/EvolvingLMMs-Lab/LLaVA-OneVision-2.5/main/README.md",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LLaVA-OneVision-2.5: 30 fps streaming video, 4B and 9B",
+      "publisher": "XERJ",
+      "url": "https://www.xerj.org/science/llava-onevision-2-5-30fps-video",
+      "accessed": "2026-12-26"
+    }
+  ]
+}
