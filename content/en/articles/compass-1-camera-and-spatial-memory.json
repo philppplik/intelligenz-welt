@@ -1,0 +1,99 @@
+{
+  "slug": "compass-1-camera-and-spatial-memory",
+  "lang": "en",
+  "type": "news",
+  "title": "How Compass 1 builds a memory from one camera",
+  "dek": "Compass 1 links selected camera frames to a map of earlier viewpoints, helping its navigation model reason about places that are no longer in sight.",
+  "published": "2026-12-26T20:52:50+01:00",
+  "modified": "2026-12-26T20:52:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Compass 1",
+    "Robotik",
+    "Navigation"
+  ],
+  "key_takeaways": [
+    "Images and the map store different information. [1][2]",
+    "Past views have positions, headings and identifiers. [1]",
+    "The main physical test used odometry for control. [2]"
+  ],
+  "hero": {
+    "alt": "Brass camera lens with concentric rings",
+    "caption": "Brass camera lens with concentric rings.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A single camera sees only what is in front of it at a given moment. When a robot turns a corner, a landmark can disappear even if it is only a few metres away. Compass 1 keeps selected earlier images and connects them to a map. The authors call it a History Representation Map. It is intended to make past views useful when an instruction calls for a return to a previously visited place. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A map and a photo answer different questions"
+    },
+    {
+      "t": "p",
+      "x": "The map gives earlier viewpoints identifiers and records their positions and headings. Those identifiers link to a selection of stored pictures. The map helps locate where a picture was taken; the picture helps identify what was visible there. The model can use both in relation to the current view and the remaining instruction. This is different from a navigation system that only sees the current frame and a few recent images. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The project describes nearly two minutes of visual history in its approach. That is not a guarantee that every run saves a continuous two-minute recording. The code documentation describes up to 63 past keyframes in a training window. How much time a set of frames covers depends on how they are selected. The number of frames and the elapsed time should be treated separately. [3][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Language reasoning and movement predictions"
+    },
+    {
+      "t": "p",
+      "x": "The language branch answers structured questions about the current objective and the stage of the task. Its questions include whether to stop, which way to go and whether an earlier view contained a target. The other branch predicts future frames and short sequences of movements together. The project says the controller can start a movement while the language branch works on the next high-level intention or a stop decision. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A camera is not the entire control system"
+    },
+    {
+      "t": "p",
+      "x": "The single-camera claim refers to visual observations. The main physical evaluation also used odometry for closed-loop control. In other words, measurements of the robot's movement mattered alongside what its camera could see. A single camera does not imply that navigation needs no other information or that any camera angle or platform will work. The model card identifies the inference package; the paper sets out what was measured on the physical setup. [4][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "Which images are selected matters as much as how many the model keeps. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Compass 1 project and physical evaluations",
+      "url": "https://www.archon.tech/research/compass1",
+      "publisher": "Archon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Preprint and submission date",
+      "url": "https://arxiv.org/abs/2611.12087",
+      "publisher": "Forschungsteam / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Release timeline and software",
+      "url": "https://github.com/OpenDriveLab/Compass/",
+      "publisher": "OpenDriveLab",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1 model card",
+      "url": "https://huggingface.co/OpenDriveLab/Compass-1",
+      "publisher": "OpenDriveLab",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Compass 1 independent of position estimates?",
+      "a": "No. The report describes physical control using odometry. [2]"
+    },
+    {
+      "q": "Does it store all footage?",
+      "a": "The project describes selected keyframes, not a complete video archive. [3][1]"
+    }
+  ]
+}

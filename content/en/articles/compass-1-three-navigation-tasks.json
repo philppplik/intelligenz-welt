@@ -1,0 +1,99 @@
+{
+  "slug": "compass-1-three-navigation-tasks",
+  "lang": "en",
+  "type": "news",
+  "title": "Compass 1: Following, searching and finding the way back",
+  "dek": "Compass 1 tests three navigation skills: following a route instruction, finding a target outside the current view and returning to a previously seen place.",
+  "published": "2026-12-26T20:52:50+01:00",
+  "modified": "2026-12-26T20:52:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Compass 1",
+    "Robotik",
+    "Navigation"
+  ],
+  "key_takeaways": [
+    "The report groups tasks into three navigation categories. [1]",
+    "Previous images can help when a return target is now hidden. [2][1]",
+    "The release documents navigation, not object manipulation. [3][4][1]"
+  ],
+  "hero": {
+    "alt": "Pale maze with a dark route marker",
+    "caption": "Pale maze with a dark route marker.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A language instruction can be clear without the camera showing enough to act on it. The Compass 1 report tests route following, searching beyond the camera's current view and returning to a place the robot saw before. These distinctions matter because the same overall success rate can hide very different performance across the tasks. The public checkpoint belongs to this navigation project, not to a general manipulation system. [3][4][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Following a route in stages"
+    },
+    {
+      "t": "p",
+      "x": "In the first category the robot follows instructions that may have one or several stages. It might go to a visible target first, then continue to a second point. The model has to judge where it is in the instruction and when it should stop. Seeing a familiar object again is not enough if that object belongs to a stage the robot has already finished. The report includes both simple visible targets and multi-stage instructions. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Looking for a new viewpoint"
+    },
+    {
+      "t": "p",
+      "x": "When a target is outside the current view, several headings might make sense. A robot that does not keep track of what it has already inspected can oscillate between two directions. Compass 1 is trained on structured questions about directions it has explored and uses the previous movement intention as context for the next decision. Its aim is to make consecutive choices more consistent rather than judge every frame as an isolated route problem. [4][2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Returning to somewhere already seen"
+    },
+    {
+      "t": "p",
+      "x": "A return trip starts with prior evidence. In the easier version a previous target is close to the preceding destination and may reappear after a turn. In the harder version it is occluded from that position. Compass 1 can refer to an earlier image and its relative location instead of relying on a recent frame alone. The project calls the hard version persistent history backtracking. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the split matters"
+    },
+    {
+      "t": "p",
+      "x": "Results on visible targets say little about recovery when a goal vanishes from sight. A good result on return trips, in turn, does not say whether a robot can grasp an object, assemble a component or handle other kinds of work. The categories help interpret the evidence at the right level: performance on named navigation tasks in the reported settings, with the platform and control system used in those tests. [3][4][2][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Preprint and submission date",
+      "url": "https://arxiv.org/abs/2611.12087",
+      "publisher": "Forschungsteam / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1 project and physical evaluations",
+      "url": "https://www.archon.tech/research/compass1",
+      "publisher": "Archon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1 model card",
+      "url": "https://huggingface.co/OpenDriveLab/Compass-1",
+      "publisher": "OpenDriveLab",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Release timeline and software",
+      "url": "https://github.com/OpenDriveLab/Compass/",
+      "publisher": "OpenDriveLab",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does beyond-the-view navigation mean?",
+      "a": "The target is not visible yet, so the robot has to look for it. [1]"
+    },
+    {
+      "q": "Why separate searching from backtracking?",
+      "a": "On a return trip the robot has evidence from an earlier view. In a search it may have no prior view of the target. [2][1]"
+    }
+  ]
+}

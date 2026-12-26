@@ -1,0 +1,123 @@
+{
+  "slug": "compass-1-kamera-gedaechtnis-navigation",
+  "lang": "de",
+  "type": "news",
+  "title": "Compass 1: Wie eine Kamera ein Weggedächtnis speist",
+  "dek": "Compass 1 verbindet einzelne Kamerabilder mit einer Karte früherer Blickpunkte. So soll der Roboter zu Orten zurückfinden, die nicht mehr sichtbar sind.",
+  "published": "2026-12-26T20:52:50+01:00",
+  "modified": "2026-12-26T20:52:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Compass 1",
+    "Robotik",
+    "Navigation"
+  ],
+  "key_takeaways": [
+    "Kamerabilder und Karte kodieren unterschiedliche Informationen. [1][2]",
+    "Die Karte enthält Positionen, Blickrichtungen und Kennungen früherer Bilder. [1]",
+    "Im Haupttest nutzte der Roboter Odometrie zur Ausführung. [2]"
+  ],
+  "hero": {
+    "alt": "Messingfarbenes Kameraobjektiv mit konzentrischen Ringen",
+    "caption": "Messingfarbenes Kameraobjektiv mit konzentrischen Ringen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Beim Navigieren sieht eine einzelne Kamera nur einen Ausschnitt. Sobald sich der Roboter umdreht, kann ein zuvor sichtbares Ziel aus dem Bild verschwinden. Compass 1 kombiniert deshalb die aktuelle Ansicht mit ausgewählten früheren Bildern. Das Forschungsteam nennt seine Anordnung History Representation Map. Der Ansatz richtet sich etwa an Aufträge, die einen späteren Rückweg zu einem schon besuchten Ort verlangen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Karte zeigt"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte gibt früheren Kamerastandpunkten Kennungen und verzeichnet unter anderem deren Lage und Ausrichtung. Dieselben Kennungen können auf die passenden gespeicherten Bilder verweisen. Die Position auf einer Karte und ein sichtbares Objekt im Foto beantworten unterschiedliche Fragen: Wo war der Roboter, und was konnte er dort sehen? Das Modell kann diese Informationen auf die aktuelle Ansicht und die laufende Anweisung beziehen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Forschungsteam beschreibt eine visuelle Vorgeschichte von annähernd zwei Minuten. Die Aussage betrifft den dokumentierten Ansatz mit ausgewählten Bildern und keine lückenlose Aufzeichnung, die für jeden Auftrag genau diese Zeit garantiert. Die Codebeschreibung begrenzt im Training die Zahl der früheren Schlüsselbilder pro Fenster auf höchstens 63. Diese Zahl beschreibt Bildauswahl, nicht eine feste Zeitdauer. [3][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Aufgaben für das Modell"
+    },
+    {
+      "t": "p",
+      "x": "Der Sprachzweig beantwortet Fragen zur Aufgabe: Welche Etappe läuft, in welche grobe Richtung geht es, und soll der Roboter stoppen? Weitere Fragen beziehen sich auf frühere Ansichten und auf schon betrachtete Richtungen. Der zweite Zweig sagt gemeinsam künftige Bilder und Bewegungsabschnitte voraus. Er muss laut Projekt nicht auf alle Ausgaben des Sprachzweigs warten. So kann die Steuerung eine Bewegung beginnen, während das Modell die Absicht für den nächsten Schritt oder ein Stoppsignal bestimmt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Kamera ist nicht gleich komplettes Robotersystem"
+    },
+    {
+      "t": "p",
+      "x": "Die Aussage zur Einzelkamera beschreibt die visuellen Beobachtungen. Das Papier berichtet für die physische Steuerung im Hauptversuch auch Odometrie, also die Schätzung der Bewegung anhand von Messungen am Roboter. Der Navigationsansatz steht damit nicht gleichbedeutend für eine vollständig sensorlose Positionsbestimmung. Und er ist kein Nachweis, dass sich beliebige Kamerawinkel, Roboter oder Räume ohne Anpassung verwenden lassen. Die Modellkarte und das Repo beschreiben Inferenzpaket und Client, die konkreten Versuchsbedingungen stehen im Forschungsbericht. [4][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Auswahl der Bilder ist Teil der Methode. Eine Szene häufiger aufzunehmen, ersetzt kein System, das die relevanten Aufnahmen später der richtigen Etappe zuordnet. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Mehr gespeicherte Aufnahmen bedeuten daher nicht automatisch ein besseres Weggedächtnis. Die Zuordnung ist der entscheidende Unterschied. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Compass 1: Projektseite und physischer Test",
+      "url": "https://www.archon.tech/research/compass1",
+      "publisher": "Archon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Vorabdruck und Einreichungsdatum",
+      "url": "https://arxiv.org/abs/2611.12087",
+      "publisher": "Forschungsteam / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Projektchronik und Software",
+      "url": "https://github.com/OpenDriveLab/Compass/",
+      "publisher": "OpenDriveLab",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Compass 1: Modellkarte",
+      "url": "https://huggingface.co/OpenDriveLab/Compass-1",
+      "publisher": "OpenDriveLab",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist Compass 1 unabhängig von der Positionsschätzung?",
+      "a": "Nein. Das Papier beschreibt für den physischen Test eine Steuerung mit Odometrie. [2]"
+    },
+    {
+      "q": "Ist die Erinnerung ein vollständiges Videoarchiv?",
+      "a": "Nein. Das Modell nutzt ausgewählte Schlüsselbilder. [3][1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Compass 1 verbindet einzelne Kamerabilder mit einer Karte früherer Blickpunkte. So soll der Roboter zu Orten zurückfinden, die nicht mehr sichtbar sind.",
+  "related": [
+    "compass-1-erste-oeffentliche-gewichte",
+    "compass-1-navigation-drei-aufgaben",
+    "compass-1-unitree-go2-erfolgsquote",
+    "compass-1-lizenz-cc-openmdw"
+  ],
+  "short_answer": "Compass 1 speichert ausgewählte Ansichten einer einzelnen RGB-Kamera und verknüpft sie mit einer Karte früherer Positionen und Blickrichtungen. Damit kann das Modell laut Projekt zurückliegende Orientierungspunkte heranziehen. Die Karte ersetzt weder die Positionsschätzung des Roboters noch einen Nachweis, dass die Navigation in jeder Umgebung funktioniert.",
+  "internal_link_proposals": [
+    "compass-1-erste-oeffentliche-gewichte",
+    "compass-1-navigation-drei-aufgaben",
+    "compass-1-unitree-go2-erfolgsquote",
+    "compass-1-lizenz-cc-openmdw"
+  ],
+  "backlink_proposals": [
+    "compass-1-erste-oeffentliche-gewichte",
+    "compass-1-navigation-drei-aufgaben"
+  ]
+}
