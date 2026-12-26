@@ -1,0 +1,125 @@
+{
+  "slug": "hwm-0-weltmodell-vorhersage-aktionen",
+  "lang": "de",
+  "type": "news",
+  "title": "HWM-0 koppelt Bildvorhersage und Roboteraktionen",
+  "dek": "HWM-0 verbindet Sprachverständnis, erwartete Bildfolgen und Bewegungen. Der Aktionszweig nutzt dabei Zwischenmerkmale aus der Bildvorhersage.",
+  "published": "2026-12-26T19:51:42+01:00",
+  "modified": "2026-12-26T19:51:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "HWM-0",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Der Sprach-Bild-Zweig verknüpft Anweisungen mit der beobachteten Szene. [1][2][3]",
+    "Der Aktionszweig liest Merkmale aus der Bildvorhersage, ohne auf fertige Bilder warten zu müssen. [1][3]",
+    "Die Studie nennt rund 108.200 Stunden an Interaktionsdaten, nicht dieselbe Zahl an Roboterstunden. [3]"
+  ],
+  "hero": {
+    "alt": "Stereokamera mit zwei großen Objektiven",
+    "caption": "Stereokamera mit zwei großen Objektiven.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "HWM-0 soll aus der beobachteten Szene und der Aufgabenbeschreibung ableiten, was sich als Nächstes ändern könnte und welche Bewegung dazu passt. Horizon Robotics koppelt dafür einen Zweig für visuelles und sprachliches Verständnis mit getrennten Zweigen für Bild- und Aktionsvorhersage. Das Projekt beschreibt diese Aufteilung sowohl auf seiner Website als auch im technischen Bericht und im öffentlichen GitHub-Repository. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die erwartete Szene hilft bei der Bewegung"
+    },
+    {
+      "t": "p",
+      "x": "Der Sprach-Bild-Zweig liefert Informationen darüber, wie die Anweisung zur sichtbaren Szene passt. Der Videozweig schätzt eine spätere Beobachtung in einer kompakten internen Darstellung. Der Aktionszweig liest Merkmale aus diesem Zwischenstand, ohne dass erst ein fertiges Farbbild ausgegeben werden muss. Umgekehrt liest der Videozweig laut Architekturbeschreibung keine Aktionstoken. Die Abhängigkeit zwischen den beiden Zweigen geht also nicht in beide Richtungen. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Anschaulich wird das bei der Frage, welcher Gegenstand in einer Szene bewegt werden soll. Eine Anweisung, die auf eine bestimmte Schale zeigt, kann eine andere Vorhersage auslösen als eine Anweisung für die Nachbarschale. Die Projektseite zeigt solche Fälle als Beispiele. Eine vorhergesagte Bildfolge bleibt aber eine Modellschätzung, kein Beleg dafür, dass ein wirklicher Roboter den Griff sicher ausführen kann. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Vom menschlichen Video zur Roboterbewegung"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht beziffert den gesamten Korpus auf rund 108.200 Stunden. Er umfasst Videos aus menschlicher Sicht, reale Roboteraufnahmen und Simulation. Nicht jede Aufnahme liefert dieselbe Art von Trainingssignal: Manche zeigen nur Bildänderungen, andere enthalten geschätzte menschliche Bewegung, und Roboterdaten können zusätzlich Steuergrößen enthalten. Deshalb sind die Gesamtstunden nicht als vollständige Sammlung gemessener Roboteraktionen zu lesen. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "HWM-0 verwendet eine gemeinsame Darstellung für bestimmte Bewegungen im Aufgabenraum. Daneben berücksichtigt der Bericht Ausgaben, die zur jeweiligen Bauform gehören, etwa Gelenkziele. So können unterschiedliche Beispiele zur gemeinsamen Vorhersage beitragen, ohne dass sich die Gelenksteuerung eines Arms direkt auf einen anderen übertragen lässt. Welche Ausgaben ein Prüfstand nutzt, hängt vom beschriebenen Modellstand und der Anbindung ab. [1][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur erklärt, warum eine bessere Bildvorhersage für den Aktionszweig nützlich sein kann. Ob sie tatsächlich bessere Ausführungen ermöglicht, entscheidet sich in einem vergleichbaren Test mit dokumentiertem Checkpoint. Die Beispiele und Messungen in den Projektquellen stammen vom Entwickler; sie sind kein eigener Praxistest dieser Redaktion. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Test kann außerdem zwischen einer stimmigen Vorhersage und einem erfolgreich abgeschlossenen Arbeitsschritt unterscheiden. Dazu muss feststehen, welche Beobachtungen das Modell erhielt und an welcher Stelle die tatsächliche Ausführung gewertet wurde. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Offizielle HWM-Projektseite",
+      "url": "https://horizonrobotics.github.io/HWM/",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Öffentliches HWM-Repository",
+      "url": "https://github.com/HorizonRobotics/HWM",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0: Technischer Bericht",
+      "url": "https://arxiv.org/html/2612.24933",
+      "publisher": "Horizon Robotics World Model Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0: RoboDojo-Modellkarte",
+      "url": "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0: RoboTwin-Modellkarte",
+      "url": "https://huggingface.co/HorizonRobotics/HWM-0-RoboTwin",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Schaut HWM-0 nur Videos an?",
+      "a": "Nein. Laut Bericht verbindet das Training menschliche Videos mit Roboteraufnahmen und simulierten Interaktionen. [1][3]"
+    },
+    {
+      "q": "Sind alle Ausgaben gleich für verschiedene Roboter?",
+      "a": "Nein. Das Modell nutzt sowohl gemeinsame Bewegungsdarstellungen als auch Ausgaben, die zu bestimmten Bauformen passen. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "HWM-0 verbindet Sprachverständnis, erwartete Bildfolgen und Bewegungen. Der Aktionszweig nutzt dabei Zwischenmerkmale aus der Bildvorhersage.",
+  "related": [
+    "horizon-robotics-hwm-0-mid-training-gewichte",
+    "hwm-0-mid-training-spezial-checkpoints",
+    "hwm-0-benchmarks-erfolgsquote-einordnung",
+    "hwm-0-lizenz-gewichte-benchmark-assets"
+  ],
+  "short_answer": "HWM-0 besteht aus Zweigen für Sprach-Bild-Verständnis, Bildvorhersage und Roboteraktionen. Die Aktion wird aus der Aufgabe und aus Merkmalen erwarteter Bildfolgen abgeleitet. Nach Angaben von Horizon Robotics nutzt das Modell Daten von Menschen, realen Robotern und Simulationen. Eine beobachtete menschliche Bewegung ist dabei kein direkter Motorbefehl für einen Roboter.",
+  "internal_link_proposals": [
+    "horizon-robotics-hwm-0-mid-training-gewichte",
+    "hwm-0-mid-training-spezial-checkpoints",
+    "hwm-0-benchmarks-erfolgsquote-einordnung",
+    "hwm-0-lizenz-gewichte-benchmark-assets"
+  ],
+  "backlink_proposals": [
+    "horizon-robotics-hwm-0-mid-training-gewichte",
+    "hwm-0-mid-training-spezial-checkpoints"
+  ]
+}

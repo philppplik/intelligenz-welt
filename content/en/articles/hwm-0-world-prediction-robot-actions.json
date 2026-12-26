@@ -1,0 +1,101 @@
+{
+  "slug": "hwm-0-world-prediction-robot-actions",
+  "lang": "en",
+  "type": "news",
+  "title": "How HWM-0 links world prediction to robot actions",
+  "dek": "HWM-0 combines vision-language understanding with predictions of future frames and robot motion. The action branch reads features from the video branch.",
+  "published": "2026-12-26T19:51:42+01:00",
+  "modified": "2026-12-26T19:51:42+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "HWM-0",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The vision-language branch connects the instruction to the observed scene. [1][2][3]",
+    "The action branch uses video features without waiting for finished images. [1][3]",
+    "The paper counts about 108,200 hours of interaction data, not the same number of robot hours. [3]"
+  ],
+  "hero": {
+    "alt": "Stereoscopic camera with two large lenses",
+    "caption": "Stereoscopic camera with two large lenses.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "HWM-0 is designed to infer how a scene might change and what motion fits the instruction. Horizon Robotics combines a vision-language branch with separate branches for predicting observations and actions. The split is described on its project site, in the GitHub repository and in the technical report. Each branch contributes different information to the prediction. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Predictive features inform motion"
+    },
+    {
+      "t": "p",
+      "x": "The vision-language branch grounds the instruction in what the robot observes. The video branch predicts future observations in a compact internal representation. The action branch reads features from that intermediate representation without waiting for a finished color image. The video branch does not read action tokens in return. The connection between the branches therefore works in one direction rather than both. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Consider a scene with two bowls. An instruction about one bowl can change the predicted interaction even though the camera view remains the same. The project page illustrates that relationship with examples of predictions conditioned on different instructions. A forecast is still a model output rather than evidence that a physical robot can perform the predicted motion safely. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "From human recordings to robot actions"
+    },
+    {
+      "t": "p",
+      "x": "The report counts about 108,200 hours in the interaction corpus. It includes egocentric human video, physical robot demonstrations and simulated interactions. The recordings do not all provide the same supervision. Some provide image changes, some have estimated human motion, and robot recordings can also contain measured control information. The overall number of hours is not a count of recorded robot control commands. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "HWM-0 uses a shared representation for certain types of motion in task space. The report also describes outputs suited to a specific robot body, such as joint targets. That lets the training combine examples that have something in common without assuming one robot's motor or joint commands will transfer directly to another. The output used for an evaluation depends on the checkpoint and its integration. [1][3][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "This architecture explains how information about future observations can inform an action. It does not establish the rate at which those actions succeed. That question takes a controlled comparison with a documented checkpoint, clear evaluation conditions and matching metrics. The project examples and measurements are from Horizon Robotics, not an independent test by this publication. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Official HWM project page",
+      "url": "https://horizonrobotics.github.io/HWM/",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Public HWM repository",
+      "url": "https://github.com/HorizonRobotics/HWM",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0 technical report",
+      "url": "https://arxiv.org/html/2612.24933",
+      "publisher": "Horizon Robotics World Model Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0 RoboDojo model card",
+      "url": "https://huggingface.co/HorizonRobotics/HWM-0-RoboDojo",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "HWM-0 RoboTwin model card",
+      "url": "https://huggingface.co/HorizonRobotics/HWM-0-RoboTwin",
+      "publisher": "Horizon Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was HWM-0 trained only on videos?",
+      "a": "No. The report describes human videos alongside measured robot demonstrations and simulated interactions. [1][3]"
+    },
+    {
+      "q": "Does every robot use the same outputs?",
+      "a": "No. HWM-0 distinguishes shared task-space motion from outputs for specific robot bodies. [1][3]"
+    }
+  ]
+}
