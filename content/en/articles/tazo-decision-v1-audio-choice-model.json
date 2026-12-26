@@ -1,0 +1,113 @@
+{
+  "slug": "tazo-decision-v1-audio-choice-model",
+  "lang": "en",
+  "type": "news",
+  "title": "Tazo Decision v1 picks answers from audio",
+  "dek": "Tazo Labs introduced an open audio adapter on December 18. It scores the answers supplied with a question rather than generating a reply from scratch.",
+  "published": "2026-12-26T13:49:34+01:00",
+  "modified": "2026-12-26T13:49:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Tazo Labs",
+    "Audio",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Tazo Labs announced the release on December 18. [1]",
+    "The adapter scores up to 32 supplied options. [2]",
+    "The demo has a separate commit history dated December 19. [3]"
+  ],
+  "hero": {
+    "alt": "Microphone and selector switch",
+    "caption": "Microphone and selector switch.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tazo Labs announced Tazo Decision v1 on December 18, 2026, as an open audio decision model. The checkpoint repository records a December 12 upload, but the commit history does not establish exactly when those files first became public. The separate demo has a December 19 commit history. The model repository was public and ungated when checked on December 26. The check establishes access on that date, not a new release. [1][4][5][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A decision, not a conversation"
+    },
+    {
+      "t": "p",
+      "x": "Tazo is designed for questions such as whether someone on a call has finished speaking, paused for breath or started talking to someone else. The application supplies a clip, a question and the answers it wants to distinguish. The model scores that list. Its documented output contains the selected answer, its index and scores for the options. When the result contains answer text, those words came from the request. The model does not compose the next thing to say. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "That division matters in a voice assistant. An application can map a choice to waiting or preparing the next response. It can also listen longer when two alternatives are close, rather than interrupting the speaker. That is one way to use the interface. It is not a result Tazo measured in a live call deployment, and the choice model does not run the rest of the conversation. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the download includes"
+    },
+    {
+      "t": "p",
+      "x": "The roughly 311 MB Safetensors file contains trained additions, according to the model card. The documented loader also requires Qwen2.5-Omni-7B, specifically its audio-and-text Thinker. The download is therefore not a stand-alone 311 MB model. The manifest and model card establish what is shipped as an adapter and what must be loaded separately. Neither establishes an application's operating costs or response time. [2][6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "What to test before using it"
+    },
+    {
+      "t": "p",
+      "x": "Tazo says the adapter's probabilities are uncalibrated. It also says evaluation has used English questions and answer options only. An initial check can use representative recordings and choices that mean different things to the application. Before using the model for call timing, measure early and late interventions separately and include examples where none of the available options is a good fit. A high score on an option is not a substitute for these checks. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tazo Labs release announcement",
+      "url": "https://huggingface.co/blog/tazolabs/introducing-tazo-decision-v1-an-open-audio-decisio",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 model card and evaluation",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1",
+      "publisher": "Tazo Labs",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Tazo demo Space commit history",
+      "url": "https://huggingface.co/spaces/tazolabs/tazo-decision-v1/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 Hub metadata",
+      "url": "https://huggingface.co/api/models/tazolabs/tazo-decision-v1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 checkpoint commit history",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "tazo-decision-v1 file manifest",
+      "url": "https://huggingface.co/tazolabs/tazo-decision-v1/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen2.5-Omni-7B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Omni-7B",
+      "publisher": "Qwen Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the model return?",
+      "a": "It returns the selected option, its index and scores for the supplied options, without generating extra text. [2]"
+    },
+    {
+      "q": "Did it launch on December 26?",
+      "a": "No. The announcement was on December 18. December 26 is when we verified ungated access to the files. [1][4][5]"
+    }
+  ]
+}
