@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "worldflow-1": {
+      "title": "WorldFlow code and research documentation",
+      "url": "https://github.com/KlingAIResearch/WorldFlow",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-2": {
+      "title": "WorldFlow weight card",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-3": {
+      "title": "WorldFlow checkpoint history",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/commits/main",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-4": {
+      "title": "WorldFlow public access",
+      "url": "https://huggingface.co/api/models/TianxingWu/WorldFlow",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-5": {
+      "title": "WorldFlow file manifest",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/tree/main",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-6": {
+      "title": "WorldFlow project site",
+      "url": "https://tianxingwu.github.io/pages/WorldFlow/",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-7": {
+      "title": "WorldFlow weight license",
+      "url": "https://huggingface.co/TianxingWu/WorldFlow/raw/main/LICENSE",
+      "accessed": "2026-12-26"
+    },
+    "worldflow-8": {
+      "title": "Gemma dependency access",
+      "url": "https://huggingface.co/api/models/google/gemma-3-12b-it-qat-q4_0-unquantized",
+      "accessed": "2026-12-26"
+    }
+  },
+  "companies": [],
+  "models": [
+    {
+      "slug": "worldflow",
+      "name": "WorldFlow",
+      "initials": "WF",
+      "published": "2026-12-21",
+      "summary": "Zweistufiges Text-zu-Video-Forschungsmodell von KlingAI Research, NTU und HKU mit gespeichertem Szenenzustand und optionalen Renderern.",
+      "detail": "WorldFlow sagt aus Text einen Szenenzustand im Merkmalsraum von V-JEPA 2.1 vorher und rendert daraus RGB-Video. Der Gewichtscommit vom 21. Dezember 2026 umfasst sieben Checkpoints.",
+      "access": "Öffentliche WorldFlow-Gewichte ohne Hub-Gate; separater Zugang zur vorgesehenen Gemma-Variante nötig. Keine gehostete API belegt.",
+      "license": "LTX-2 Community License für die Gewichte. Apache 2.0 für den eigenen WorldFlow-Code, separate Bedingungen für Abhängigkeiten.",
+      "limits": "Dokumentiert sind fünf Sekunden bei 768 mal 448 Pixeln und 24 fps. Bildrate ist kein Leistungswert der Berechnung.",
+      "facts": [
+        {
+          "label": "Release-Commit",
+          "value": "21. Dezember 2026",
+          "source": "worldflow-3"
+        },
+        {
+          "label": "Mitwirkende Einrichtungen",
+          "value": "KlingAI Research, NTU und HKU",
+          "source": "worldflow-1"
+        },
+        {
+          "label": "Dateien",
+          "value": "Sieben Forschungs-Checkpoints",
+          "source": "worldflow-5"
+        },
+        {
+          "label": "Standardformat",
+          "value": "5 Sekunden, 768 mal 448 Pixel, 24 fps",
+          "source": "worldflow-2"
+        },
+        {
+          "label": "Standardgewichte",
+          "value": "32,75 GB ohne vortrainierte Abhängigkeiten",
+          "source": "worldflow-2"
+        },
+        {
+          "label": "Gemma",
+          "value": "Separates Modell mit Hub-Freigabe",
+          "source": "worldflow-8"
+        }
+      ],
+      "company": "kling-ai",
+      "checked": "2026-12-26",
+      "seo_title": "WorldFlow im Porträt",
+      "sources": [
+        "worldflow-1",
+        "worldflow-2",
+        "worldflow-3",
+        "worldflow-4",
+        "worldflow-5",
+        "worldflow-6",
+        "worldflow-7",
+        "worldflow-8"
+      ],
+      "rich_model": {
+        "name": "WorldFlow",
+        "headline": "WorldFlow im Porträt",
+        "answer": "WorldFlow sagt aus Text einen Szenenzustand im Merkmalsraum von V-JEPA 2.1 vorher und rendert daraus RGB-Video. Der Gewichtscommit vom 21. Dezember 2026 umfasst sieben Checkpoints.",
+        "sections": [
+          [
+            "Was WorldFlow veröffentlicht hat",
+            "WorldFlow ist ein Forschungsprojekt zur Videogenerierung von Forschenden mit Zugehörigkeiten zu KlingAI Research, Nanyang Technological University und University of Hong Kong. Die Gewichte wurden mit einem eigenen Release-Commit vom 21. Dezember 2026 in das öffentliche Hugging-Face-Repository aufgenommen. Spätere Änderungen der Beschreibung sind keine neuen Gewichtsveröffentlichungen. Das Projekt ist von Kling 4.5 und Tencent WorldVerse zu unterscheiden. Sein Name steht hier für ein zweistufiges Verfahren mit einer eigenen Modellablage und lokalem Referenzcode, nicht für einen Endpunkt in einem Videodienst. Die geprüften Quellen dokumentieren keine von den Autoren betriebene API für diese Gewichte."
+          ],
+          [
+            "Der Weg von Text zu Zustand und Bild",
+            "Im Referenzaufbau beginnt die Erzeugung mit einer ausführlichen englischen Beschreibung. Auf dieser Grundlage erzeugt das erste Modell einen Zustand im nativen Repräsentationsraum von V-JEPA 2.1. Der Zustand soll Informationen zu Struktur und Bewegung enthalten. Er ist eine Folge gelernter Merkmale, keine bereits fertige Bildsequenz. Die zweite Stufe erhält sowohl den Zustand als auch die Beschreibung. Sie erzeugt Bildlatents, die ein Decoder in sichtbare RGB-Frames umwandelt. Dadurch lässt sich das Zwischenergebnis speichern, ohne es mit der konkreten Beleuchtung oder Farbgebung aus einer einzelnen Darstellung gleichzusetzen. Das Verfahren garantiert dabei keine physikalisch exakte Welt."
+          ],
+          [
+            "Wie die beiden Stufen trainiert werden",
+            "Die Projektdokumentation beschreibt beide Stufen als Diffusion Transformer mit einem Flow-Matching-Ziel. Für die Zustandsstufe untersuchen die Autoren den Einfluss des Repräsentationsraums und der Art des vorhergesagten Signals. Der veröffentlichte Aufbau arbeitet mit den nativen Repräsentationen des Video-Encoders. Für die zweite Stufe wird der Zustand als zusätzliche Bedingung verwendet. Laut Modellkarte sind beide Stufen aus dem vortrainierten Videotransformer von LTX-2.3 dev abgeleitet. Beim ersten Modell wurden unter anderem Ein- und Ausgabeprojektionen ersetzt, während die veröffentlichten Renderer-Dateien nur die gelernten Teile enthalten. Der dafür vorgesehene übrige Aufbau kommt aus den separaten Basisdateien."
+          ],
+          [
+            "Was das Videoformat belegt",
+            "Der dokumentierte Text-zu-Video-Standardpfad ergibt fünf Sekunden bei 768 mal 448 Pixeln und 24 Bildern pro Sekunde. Im Ausgabeordner liegen ein Video und die zugehörigen Zustandsdaten getrennt. Damit können etwa mehrere Darstellungen einer kurzen Aktion untersucht werden, ohne zuerst eine neue Szene erzeugen zu müssen. Die Auflösung und Bildrate beziehen sich auf die Datei. Sie sind keine Angaben darüber, wie viele Frames der Rechner pro Sekunde erzeugt oder wie lange jemand auf die Ausgabe wartet. Kleine Unterschiede im Verhalten lassen sich eher nachvollziehen, wenn Prompt, Format, verwendete Modellrevisionen und Zustand im Testprotokoll festgehalten sind."
+          ],
+          [
+            "Wozu die fünf Zusatzrenderer dienen",
+            "Neben den zwei Gewichten für den Standardpfad gibt es fünf optionale Renderer. Sie machen Tiefe, Segmentierung, optischen Fluss, DensePose oder ein menschliches Skelett aus dem gespeicherten Zustand sichtbar. Laut Modellkarte beansprucht jede dieser Dateien 6,47 GB. Ein normaler RGB-Lauf benötigt sie nicht. Sie sind zusammen veröffentlichte Erweiterungen, keine unabhängigen Launches. Die Projektbeispiele zeigen, wie mehrere Ansichten dieselbe erzeugte Bewegung darstellen. Ob eine Ansicht eine reale Entfernung, eine genaue Objektgrenze oder eine verlässliche Gelenkposition wiedergibt, ist eine eigene Frage. Die Gleichzeitigkeit der Darstellung ersetzt keine Prüfung gegen unabhängige Referenzdaten."
+          ],
+          [
+            "Welche Dateien zusätzlich benötigt werden",
+            "Der Zustandsgenerator und der RGB-Renderer umfassen zusammen rund 32,75 GB. Die Modellkarte nennt diese Summe ausdrücklich ohne die vortrainierten Abhängigkeiten. LTX-2.3 liefert unter anderem eingefrorene Renderer-Schichten, den Video-Autoencoder und die Textanbindung. Die genannte Variante von Gemma 3 12B verarbeitet die Beschreibung und ist bei Hugging Face separat zugangsbeschränkt. Das WorldFlow-Repository selbst war beim Check öffentlich und ohne Gate. Wer die Größen für einen Rechner plant, muss die separat geladenen Dateien und alle temporären Ausgaben berücksichtigen. Speicherplatz für Dateien und der Bedarf während des Modelllaufs sind verschiedene Größen."
+          ],
+          [
+            "Was die Lizenzangaben abdecken",
+            "Die Autoren stellen den eigenen Projektcode laut Dokumentation unter Apache 2.0 bereit. Diese Angabe deckt nicht die gesamte Pipeline ab. Die sieben WorldFlow-Checkpoints und aus LTX-2 übernommene Bestandteile fallen laut Modellkarte unter die LTX-2 Community License. Die Ablage enthält dazu eine Lizenzdatei und eine gesonderte Nutzungsrichtlinie. Gemma und V-JEPA haben ihre eigenen Bedingungen. Eine öffentliche Downloadseite ist deshalb weder eine pauschale Freigabe zur Weitergabe noch ein Nachweis über Rechte an sämtlichen Ausgaben. Für eine geplante Nutzung oder Weiterverteilung sollten die tatsächlich benötigten Komponenten und die zugehörigen Hinweise jeweils separat geprüft werden."
+          ],
+          [
+            "Was für einen Trainingsversuch hinzukommt",
+            "Der Code unterscheidet die Ausführung des Standardpfads von der Vorbereitung eigener Trainingsdaten und dem weiteren Training. Für die Vorbereitung nennt das Projekt den V-JEPA-Encoder, um Repräsentationen aus Videos zu erzeugen. Das ist nicht dieselbe Aufgabe wie das Rendering einer bereits vorhergesagten Szene. Die Projektseite zeigt auch Beispiele für Änderungen des Aussehens, bei denen der Zustand als gemeinsame Grundlage dient. Solche Beispiele zeigen einen möglichen Untersuchungsweg. Sie belegen nicht, dass jede Form, Kameraperspektive oder Hintergrundstruktur gleich bleibt, wenn die Beschreibung gewechselt wird."
+          ],
+          [
+            "Wie ein erster Vergleich aussehen kann",
+            "Für einen reproduzierbaren Test kann man sich zunächst auf einen kurzen Vorgang beschränken, der im RGB-Video erkennbar sein soll. Eine dazu passende Zusatzansicht kann dann denselben Moment sichtbar machen, etwa den Beginn einer Bewegung oder das Verschwinden eines Gegenstands hinter einem anderen. Der Zustand bleibt in beiden Läufen erhalten. Wer einen Fehler findet, sollte Beschreibung, Zustand und Ansicht voneinander trennen. Sonst bleibt unklar, ob bereits die erzeugte Bewegungsfolge nicht passt oder erst die Darstellung bei einer einzelnen Ansicht abweicht. Bei der Leistungsbewertung sind Bildqualität, Übereinstimmung der Ansichten und Zeit bis zur fertigen Datei getrennte Kriterien."
+          ],
+          [
+            "Welche Fragen offen bleiben",
+            "Die offizielle Ablage, Modellkarte und Projektseite machen nachvollziehbar, was tatsächlich veröffentlicht wurde. Sie reichen nicht aus, um Hardwareanforderungen für jeden Rechner, Produktionsverfügbarkeit oder zuverlässige Semantik für alle gewünschten Szenen zu belegen. Der Standardpfad ist auch kein Nachweis für frei wählbare Auflösungen oder beliebig lange Videos. Die sinnvolle Ausgangsfrage lautet daher nicht, ob das System eine ganze Welt simuliert, sondern ob Zustand und Darstellung für die konkrete Forschung denselben beobachtbaren Vorgang brauchbar beschreiben. Je genauer diese Anforderung vor Beginn feststeht, desto einfacher lassen sich vorgeführte Beispiele und eigene Ergebnisse einordnen. Dazu gehört auch, misslungene Ausgaben beizubehalten, damit nicht allein die besten Beispiele den Vergleich bestimmen."
+          ]
+        ],
+        "faq": [
+          [
+            "Ist WorldFlow eine Variante von Kling 4.5?",
+            "Nein. Die geprüften Quellen behandeln WorldFlow als eigenes Forschungsprojekt."
+          ],
+          [
+            "Sind die Zusatzrenderer für das erste Video nötig?",
+            "Nein. Der dokumentierte Standardpfad verwendet Zustandsgenerator und RGB-Renderer sowie separate Basisdateien."
+          ],
+          [
+            "Bedeutet die Bildrate eine Echtzeit-Berechnung?",
+            "Nein. Sie beschreibt den gespeicherten Clip."
+          ],
+          [
+            "Gelten die Apache-2.0-Bedingungen für die Gewichte?",
+            "Nein. Die Modellkarte führt die Gewichte unter der LTX-2 Community License."
+          ]
+        ],
+        "checked": "2026-12-26",
+        "technical": "Zustandsgenerator in V-JEPA-2.1-Repräsentationen, visueller Renderer in Video-Latents. Standardgewichte zusammen rund 32,75 GB ohne die Basisdateien.",
+        "practical": "Mit dem Standardclip beginnen, Szenenzustand und Versionen notieren und zuerst genau eine Zusatzansicht gegen das RGB-Video vergleichen.",
+        "url": "https://huggingface.co/TianxingWu/WorldFlow"
+      }
+    }
+  ]
+}
