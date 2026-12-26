@@ -1,0 +1,93 @@
+{
+  "slug": "sage-a1-5-27b-native-and-extended-context",
+  "lang": "en",
+  "type": "news",
+  "title": "Sage-A1.5-27B: Native 256K and extended 512K",
+  "dek": "The model card lists a 262,144-token native window. A separate SGLang example uses YaRN to extend it, without establishing answer quality at 512K.",
+  "published": "2026-12-26T05:46:34+01:00",
+  "modified": "2026-12-26T05:46:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Shanghai AI Laboratory",
+    "Forschungsagenten",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The documented native window is 262,144 tokens. [1]",
+    "The SGLang example uses YaRN to reach a configured 524,288. [1]",
+    "Repository size does not measure working memory for a long context. [1][2]"
+  ],
+  "hero": {
+    "alt": "Camera viewfinder beside a slide frame",
+    "caption": "Camera viewfinder beside a slide frame.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Sage-A1.5-27B model card names 262,144 tokens as the native context. Its SGLang section separately describes a YaRN configuration targeting 524,288 tokens. Treating the two figures as the same model specification drops an important condition. The larger number belongs to that extension. It does not demonstrate what a different runtime will accept or what quality to expect on a particular document at the higher length. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the deployment examples establish"
+    },
+    {
+      "t": "p",
+      "x": "The card shows self-hosting with SGLang and vLLM. Both examples use a local OpenAI-compatible endpoint, which is not a hosted service from the developer. To reproduce a test, note the engine, checkpoint revision and context settings that are actually used. Running the same prompt through a different template or deployment option can change the test even when the model name in a client request stays the same. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Measure answer quality separately from input acceptance"
+    },
+    {
+      "t": "p",
+      "x": "A server can accept a long request but miss an important detail. A good test places a known answer in a passage and varies its position, so a reviewer can check whether the correct passage supports the answer. Cases with several similar facts help catch wrong retrieval. Those results belong apart from technical failures such as truncated inputs, requests rejected for their size or incomplete outputs when the remaining budget runs out. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Compare the two settings on the same material first"
+    },
+    {
+      "t": "p",
+      "x": "A fair first comparison uses a length supported by both settings and puts the same documents in each. Then add longer cases. That gives the reviewer a baseline before changing both the input length and configuration. Keep first-token latency, working memory, answer accuracy and incomplete requests as separate observations. The main question is not whether a service reports a bigger maximum, but whether it can handle the intended workload and still find the evidence that matters. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "We checked the published configurations and file listing, not a live 512K inference run. The native window and the extension are therefore reported separately. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Multi-token prediction is another configuration choice. The manifest lists a separate MTP file and the card gives serving examples. Treat changes to output generation separately from changes to the context window. Otherwise a single comparison cannot tell whether speed changed because of the input length or the generation setup. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-A1.5-27B model card",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B",
+      "publisher": "Shanghai AI Laboratory",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Sage-A1.5-27B file manifest",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Public Hub metadata and license",
+      "url": "https://huggingface.co/api/models/InternScience/Sage-A1.5-27B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 512K the default context?",
+      "a": "No. The card describes it separately as an example using a context extension. [1]"
+    },
+    {
+      "q": "Does a long prompt affect only input processing?",
+      "a": "No. Check working memory and first-token time as well as space for the generated answer. [1][2]"
+    }
+  ]
+}

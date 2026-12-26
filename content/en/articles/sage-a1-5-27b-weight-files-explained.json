@@ -1,0 +1,93 @@
+{
+  "slug": "sage-a1-5-27b-weight-files-explained",
+  "lang": "en",
+  "type": "news",
+  "title": "Sage-A1.5-27B: What is in the 55.6 GB repository",
+  "dek": "Eleven main shards plus visual and MTP files make up the research checkpoint. The listed repository size is not a measurement of runtime memory.",
+  "published": "2026-12-26T05:46:34+01:00",
+  "modified": "2026-12-26T05:46:34+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Shanghai AI Laboratory",
+    "Forschungsagenten",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The file manifest lists eleven numbered main shards. [1]",
+    "Visual and MTP weights are named separately. [1]",
+    "Hub metadata lists Apache 2.0 and no access gate. [2]"
+  ],
+  "hero": {
+    "alt": "Stacked glass plates",
+    "caption": "Stacked glass plates.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Sage-A1.5-27B file manifest shows eleven numbered main Safetensors files. It also lists model-visual.safetensors, model-mtp.safetensors and an index for the main weights. Hugging Face shows roughly 55.6 GB for the repository. That is not the memory consumption of a running request. The Hub API marks the repository public and ungated and lists Apache 2.0. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Understand the manifest before using a file"
+    },
+    {
+      "t": "p",
+      "x": "A number in a shard name distinguishes one part of the primary weights from another. The index helps an engine find the relevant tensors. The separate visual and multi-token prediction files do not establish that two independently trained research systems were released alongside the main checkpoint. The model card presents one distribution. Someone reproducing a result should record the full identifier and repository revision, so the next checkpoint download does not silently change the test. [3][2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Disk space and working memory answer different questions"
+    },
+    {
+      "t": "p",
+      "x": "A running service has to hold more than the on-disk weights. Longer requests can increase cache requirements, and concurrent requests can change memory use again. A visual prompt can put different demands on the engine than a short text prompt. The download figure is useful when planning disk and transfer capacity. It is not a promise that a GPU with a similar number printed on its spec sheet can support an intended workload. The self-hosting examples describe SGLang and vLLM, not a hardware guarantee. [3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to check before choosing a machine"
+    },
+    {
+      "t": "p",
+      "x": "Start with the required context for the actual work. Identify which files the chosen engine loads in that configuration and check whether any image input path is compatible. Then record peak memory and first-token time with an input that resembles the eventual task. If several people will use the model, add concurrency to the comparison. A short successful startup test does not show what happens to a long request under load. These checks separate the repository facts from the performance a buyer or operator has to establish locally. [3][1]"
+    },
+    {
+      "t": "p",
+      "x": "We inspected the Hub metadata and manifest, not a downloaded runtime. No throughput or hardware estimate in this article comes from our own model run. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Store the manifest with the selected revision if the files go into a shared cache. A complete transfer tells you the files arrived. It does not test the inputs your application uses or the answers it produces. [3][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sage-A1.5-27B file manifest",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Public Hub metadata and license",
+      "url": "https://huggingface.co/api/models/InternScience/Sage-A1.5-27B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Sage-A1.5-27B model card",
+      "url": "https://huggingface.co/InternScience/Sage-A1.5-27B",
+      "publisher": "Shanghai AI Laboratory",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does 55.6 GB tell me how much GPU memory to buy?",
+      "a": "No. It is the repository size, not a measurement of operating memory. [3][1]"
+    },
+    {
+      "q": "Is each file a different model release?",
+      "a": "No. The file names describe components in one distribution. [3][1]"
+    }
+  ]
+}
