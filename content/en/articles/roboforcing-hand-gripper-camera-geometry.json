@@ -1,0 +1,89 @@
+{
+  "slug": "roboforcing-hand-gripper-camera-geometry",
+  "lang": "en",
+  "type": "news",
+  "title": "RoboForcing maps hands and grippers to image points",
+  "dek": "RoboForcing uses a shared format with 42 slots for image points on hands and grippers. Per-view camera geometry helps the model handle several views.",
+  "published": "2026-12-26T14:56:52+01:00",
+  "modified": "2026-12-26T14:56:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Robotik",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "RoboForcing uses a shared format with 42 slots for image points. [1][2][3]",
+    "The model accounts for the camera geometry of each view. [1][3]",
+    "The provided motion conditions the generated video. [1][2]"
+  ],
+  "hero": {
+    "alt": "Joint linkage beside film frames",
+    "caption": "Joint linkage beside film frames.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A human finger and a mechanical gripper are not described by the same joint values. RoboForcing instead represents motion in a shared format with 42 slots for two-dimensional image points. These points correspond to features on a hand or a robot gripper, depending on the input. The project turns them into heatmaps used by the video transformer during generation. A common representation makes inputs easier to compare, without making the mechanisms or their functions equivalent. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the camera matters"
+    },
+    {
+      "t": "p",
+      "x": "A head camera and a wrist camera can show the same motion in very different ways. The project describes separate per-view geometry encoding using PRoPE. This lets the model account for several perspectives on the supplied action. The shared inputs provide a way to test whether the outputs depict the same movement. They do not calibrate an unfamiliar camera automatically or prove that an occluded object will be represented consistently from every angle. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A motion condition is not a decision"
+    },
+    {
+      "t": "p",
+      "x": "The video generation task starts with motion already specified. The model's output is a sequence of frames that should be compatible with it. A robot controller would solve a different problem: it would decide what physical action to take based on a goal and observations. RoboForcing releases weights and code for the former. A plausible video does not show that a physical arm can reach the same position or that objects would respond as shown in another setup. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One way to evaluate the fit"
+    },
+    {
+      "t": "p",
+      "x": "First check if the movement in each video follows the supplied points. Then ask separately whether the same phase of the motion can be found in different views. A gripper may disappear at a point of occlusion even if the action remains understandable from another angle. Include those cases instead of judging only the smoothest clips. They are more useful for testing whether the motion guidance and image geometry fit the intended task. Any quantitative conclusion still depends on the recordings, conditions and metrics used for the comparison. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Also keep the camera view separate from how points were labeled. Moving a camera can change where a point appears without changing the physical action. Documenting both helps distinguish changes to the inputs from differences in the generated motion. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing code and evaluation",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing model card",
+      "url": "https://huggingface.co/rickchains/RoboForcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research project page",
+      "url": "https://unia0735.github.io/roboforcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do different grippers need identical joints?",
+      "a": "No. The project maps hand and gripper points to a common image format. [1][2][3]"
+    },
+    {
+      "q": "Does the model issue new joint commands?",
+      "a": "No. It produces a sequence of frames conditioned on the supplied motion. [1][2][3]"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "roboforcing-haende-greifer-kamerageometrie",
+  "lang": "de",
+  "type": "news",
+  "title": "RoboForcing übersetzt Hände und Greifer in Bildpunkte",
+  "dek": "RoboForcing nutzt ein gemeinsames Format aus 42 Bildpunktplätzen für Hände und Greifer. Kameradaten helfen dabei, mehrere Ansichten zu berücksichtigen.",
+  "published": "2026-12-26T14:56:52+01:00",
+  "modified": "2026-12-26T14:56:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Robotik",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "RoboForcing verwendet ein gemeinsames Format mit 42 Bildpunktplätzen. [1][2][3]",
+    "Die Kamerageometrie wird je Ansicht berücksichtigt. [1][3]",
+    "Die Bewegung ist eine Vorgabe für die Videogenerierung. [1][2]"
+  ],
+  "hero": {
+    "alt": "Gelenkmechanik neben Filmkadern",
+    "caption": "Gelenkmechanik neben Filmkadern.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein menschlicher Finger und ein mechanischer Greifer sind nicht mit denselben Gelenkwerten beschrieben. RoboForcing verarbeitet Bewegungsangaben deshalb in einem gemeinsamen Format aus 42 Plätzen für zweidimensionale Bildpunkte. Je nach Eingabe repräsentieren sie Merkmale einer menschlichen Hand oder Punkte eines Greifers. Das Projekt baut daraus Wärmekarten, mit denen der Videotransformer während der Erzeugung arbeitet. Ein gemeinsames Format macht die Eingaben vergleichbarer. Es macht die Hände und Greifer aber weder mechanisch noch funktional gleich. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum mehrere Kameras wichtig sind"
+    },
+    {
+      "t": "p",
+      "x": "Zeigen Kopf- und Handgelenkkamera denselben Vorgang, kann eine Bewegung in den Bildern sehr unterschiedlich aussehen. Die Dokumentation beschreibt eine getrennte Kodierung der Geometrie je Ansicht mit PRoPE. Damit kann das Modell mehr als eine Perspektive auf die Aktion einbeziehen. Die gemeinsamen Eingaben schaffen eine Grundlage für zusammenpassende Ausgaben. Das ist keine Vermessung einer fremden Kamera und garantiert nicht, dass ein verdeckter Gegenstand aus jeder Perspektive konsistent erscheint. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Bilder die Bewegung verwenden"
+    },
+    {
+      "t": "p",
+      "x": "Bei der Aufgabe des Modells sind die Bewegungsangaben bereits gegeben. Gesucht ist eine Bildfolge, die zu ihnen passt. Ein Steuerungsmodell hätte eine andere Aufgabe: Es müsste aus Wahrnehmung und Ziel bestimmen, welche Bewegung ausgeführt wird. RoboForcing veröffentlicht Gewichte und Code für die erste Aufgabe. Auch ein plausibles Video sagt deswegen nicht, dass die vorgegebene Bahn in einem bestimmten Aufbau erreichbar ist oder dass Gegenstände tatsächlich so reagieren würden wie in den erzeugten Bildern. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was sich sinnvoll vergleichen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Auswertung sollte zunächst prüfen, ob eine Bewegung im gerenderten Clip zu den vorgegebenen Bildpunkten passt. Danach kann sie getrennt bewerten, ob dieselbe Phase in mehreren Ansichten erkennbar ist. Ein sichtbarer Greifer kann bei einer Verdeckung im nächsten Bild verschwinden, auch wenn seine Bewegung insgesamt verständlich bleibt. Solche Fälle gehören in die Auswahl der Testbeispiele. Sie zeigen besser als ein besonders glatter Clip, ob Bewegungsführung und Bildgeometrie für die geplante Auswertung brauchbar sind. Wie genau der Referenztest diese Eigenschaften bewertet, bleibt an den verwendeten Datensatz und die dokumentierte Metrik gebunden. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen Versuch mit verschiedenen Greifern lohnt es sich zudem, Kennzeichnung und Perspektive der Eingaben getrennt zu betrachten. Derselbe Bildpunkt kann sich bei einem Kamerawinkel verschieben, ohne dass sich das reale Ziel geändert hat. Eine protokollierte Kameraansicht und eine eindeutige Zuordnung der Punkte machen sichtbar, ob eine Abweichung mit dem Eingabeformat oder der erzeugten Bewegung zusammenhängt. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing code and evaluation",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing model card",
+      "url": "https://huggingface.co/rickchains/RoboForcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research project page",
+      "url": "https://unia0735.github.io/roboforcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Brauchen unterschiedliche Greifer identische Gelenke?",
+      "a": "Nein. Das Projekt bildet hand- und greiferspezifische Punkte in ein gemeinsames Bildformat ab. [1][2][3]"
+    },
+    {
+      "q": "Bestimmt das Modell daraus neue Gelenkbefehle?",
+      "a": "Nein. Es erzeugt zur vorgegebenen Bewegung eine Videofolge. [1][2][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "RoboForcing nutzt ein gemeinsames Format aus 42 Bildpunktplätzen für Hände und Greifer. Kameradaten helfen dabei, mehrere Ansichten zu berücksichtigen.",
+  "related": [
+    "roboforcing-forschungsgewichte-video",
+    "roboforcing-vier-schritte-kausales-video",
+    "roboforcing-bf16-checkpoint-basisdateien",
+    "roboforcing-benchmark-99-videofaelle"
+  ],
+  "short_answer": "Eine menschliche Hand und ein Robotergreifer haben unterschiedliche Gelenke. RoboForcing bildet ihre Bewegungen in einem gemeinsamen Format aus 42 Plätzen für Bildpunkte ab und berücksichtigt die Kamerageometrie. So kann das Videomodell mit Angaben aus verschiedenen Aufbauten arbeiten. Das Format ersetzt weder die Kalibrierung noch eine Steuerung des tatsächlichen Roboters.",
+  "internal_link_proposals": [
+    "roboforcing-forschungsgewichte-video",
+    "roboforcing-vier-schritte-kausales-video",
+    "roboforcing-bf16-checkpoint-basisdateien",
+    "roboforcing-benchmark-99-videofaelle"
+  ],
+  "backlink_proposals": [
+    "roboforcing-forschungsgewichte-video",
+    "roboforcing-vier-schritte-kausales-video"
+  ]
+}

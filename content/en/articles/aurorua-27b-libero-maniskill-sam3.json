@@ -1,0 +1,107 @@
+{
+  "slug": "aurorua-27b-libero-maniskill-sam3",
+  "lang": "en",
+  "type": "news",
+  "title": "What AuroRUA-27B's evaluation requires",
+  "dek": "The AuroRUA checkpoint is ungated. Reproducing the full evaluation requires a harness, simulator and extra models, including the separately gated SAM 3.",
+  "published": "2026-12-26T14:53:02+01:00",
+  "modified": "2026-12-26T14:53:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA",
+    "Robotik",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "The documented backbone is Qwen3.8-27B. [1][2]",
+    "The evaluation uses a separately gated SAM 3 download. [1][3]",
+    "The two simulation paths do not use identical tools. [1][4]"
+  ],
+  "hero": {
+    "alt": "Connected mechanical stations",
+    "caption": "Connected mechanical stations.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "AuroRUA-27B is available as two Safetensors weight files and an index. The full evaluation consists of more components than those downloads. The project documents separate processes for the model, the agent loop, the simulator and tool services. In its multi-GPU reference setup, one card runs the tools and renders the simulator, while other cards serve model replicas. That describes the reference evaluation layout. It is not automatically a minimum requirement for sending a single request to the model. [1][5][6]"
+    },
+    {
+      "t": "h2",
+      "x": "The models behind the tools"
+    },
+    {
+      "t": "p",
+      "x": "The harness uses SAM 3 for a perception tool and Contact-GraspNet for grasp generation. The SAM 3 repository on the hub has a separate gate. The instructions also list a π 0.5 vision-language-action component for LIBERO. The ManiSkill3 path omits that VLA component, not necessarily the rest of the tool setup. Ungated access to AuroRUA is therefore different from access to every dependency. The components also have their own terms. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the reported number measures"
+    },
+    {
+      "t": "p",
+      "x": "The authors report 80.9 percent success across the four LIBERO-PRO suites. The paper describes Position and Task settings, with changes in object positions or the task itself. The aggregate belongs to that evaluation. It is not a success rate for a physical arm and it is not a result we reproduced. A replication should preserve the individual task groups, since gains or failures on a particular group can disappear in an overall average. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What to record before running it"
+    },
+    {
+      "t": "p",
+      "x": "A comparable run needs the model revisions, the exact task groups, the tool inventory and the condition that counts as success. A request to a stand-alone model server can check message formatting but cannot establish the success rate in the simulator. If a tool is replaced or the protocol changes, identify that as a separate setup. In particular, a change to perception or action execution can alter outcomes without a change in the ability of the main model. [1][2][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "The model directory also contains configuration, tokenizer files and a chat template. It does not contain the checkpoints used by the external tools. Check each dependency's identity and access before a long comparison run. A file having the expected name does not establish that it is the same revision the paper used. [1][5][6][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA release and evaluation harness",
+      "url": "https://github.com/ruili3/auro-rua",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA model card",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SAM 3 Hub metadata",
+      "url": "https://huggingface.co/api/models/facebook/sam3",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA research paper",
+      "url": "https://arxiv.org/abs/2612.31345",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA Hub metadata",
+      "url": "https://huggingface.co/api/models/ruili3/AuroRUA-27B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA release files",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the Apache 2.0 badge cover all dependencies?",
+      "a": "No. The released checkpoint and the external components have separate terms. [1][5][3]"
+    },
+    {
+      "q": "Can a local model-server call reproduce the evaluation?",
+      "a": "No. The simulator, tool services and exact task set are also part of the evaluation. [1][4]"
+    }
+  ]
+}

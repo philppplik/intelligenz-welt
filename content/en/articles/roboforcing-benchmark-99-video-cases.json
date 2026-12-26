@@ -1,0 +1,89 @@
+{
+  "slug": "roboforcing-benchmark-99-video-cases",
+  "lang": "en",
+  "type": "news",
+  "title": "What RoboForcing's 99-case video test measures",
+  "dek": "RoboForcing reports 20.01 dB full-frame PSNR over 99 cases. That differs from the hand keypoint error and does not measure a physical robot's success.",
+  "published": "2026-12-26T14:56:52+01:00",
+  "modified": "2026-12-26T14:56:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Robotik",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "The full-frame PSNR column covers 99 cases. [1][2]",
+    "Hand keypoint error uses a 30-case subset. [1][3]",
+    "Counting fewer model forwards does not measure elapsed time. [1][3]"
+  ],
+  "hero": {
+    "alt": "Analog stopwatch with a split treatment",
+    "caption": "Analog stopwatch with a split treatment.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The authors compare RoboForcing with other video model variants on held-out cases. Their table shows 20.01 dB full-frame PSNR for the released four-step DMD version across 99 cases. The causal 40-step teacher scores 19.56 dB. The bidirectional comparison scores higher at 20.89 dB. The answer to which model did better therefore depends on the comparison and the metric. These are results published by the research team, not measurements we reproduced. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Different columns use different groups of clips"
+    },
+    {
+      "t": "p",
+      "x": "The full-frame score covers 99 cases. The table uses 69 for dynamic-region PSNR and 30 each for hand PSNR and hand keypoint error. The latter is 0.075 for RoboForcing and 0.086 for its causal teacher. Lower is better for the error measure; higher is better for PSNR. These scores describe separate properties of the videos. Better keypoint tracking does not by itself establish better full-frame quality or better results on every clip. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What a video comparison cannot tell you"
+    },
+    {
+      "t": "p",
+      "x": "Full-frame PSNR compares generated images with reference images. Hand keypoint error looks more narrowly at motion in the view. Neither measures whether a gripper would complete a physical task, how much force it would need or whether the setup is safe. Likewise, the project's count of block forwards is not a timing measurement. The project page shows several multi-view examples, but their playback rate is not a general guarantee of real-time service. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A separate question needs its own test"
+    },
+    {
+      "t": "p",
+      "x": "Decide first whether the experiment concerns image fidelity, following the supplied motion or compute time. If all three matter, report them separately with the exact test clips, views and conditions. Keep the sizes of the subsets visible. A system can have lower error on hand points but worse whole-image similarity, without its results contradicting each other. A different test would be needed to relate these differences to an actual physical task or to performance on a particular live deployment. [1][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "The four-step consistency baseline in the same table supplies another useful comparison. It has better full-frame PSNR than the released DMD version but a higher hand keypoint error. Both list 101 block forwards per clip. Results can therefore differ even when the counted model work is the same. A single ranking would hide the tradeoff between those measurements. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing code and evaluation",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research paper",
+      "url": "https://arxiv.org/html/2612.28590",
+      "publisher": "Qian et al.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research project page",
+      "url": "https://unia0735.github.io/roboforcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does RoboForcing lead every baseline on full-frame PSNR?",
+      "a": "No. The bidirectional baseline is higher at 20.89 dB in the project table. [1]"
+    },
+    {
+      "q": "Do these scores test physical manipulation success?",
+      "a": "No. They evaluate video frames or image points in a specified comparison. [1][3][2]"
+    }
+  ]
+}

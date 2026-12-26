@@ -1,0 +1,95 @@
+{
+  "slug": "roboforcing-four-step-causal-video",
+  "lang": "en",
+  "type": "news",
+  "title": "What four steps mean in RoboForcing",
+  "dek": "RoboForcing denoises each video chunk in four steps. Its comparison counts model work for a reference clip, not the full response time of an application.",
+  "published": "2026-12-26T14:56:52+01:00",
+  "modified": "2026-12-26T14:56:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Robotik",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "Four steps refers to denoising each chunk. [1][2][3]",
+    "The project counts 101 versus 1,621 block forwards for one test clip. [1][3]",
+    "The count is not an end-to-end latency result. [1][3]"
+  ],
+  "hero": {
+    "alt": "Advance cogs on a workbench",
+    "caption": "Advance cogs on a workbench.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "In RoboForcing, four refers to how often the released variant denoises a video chunk. It is not the number of output frames. The project processes chunks in order, using information from previous chunks. This is what the authors mean by a causal layout. Previously processed states are cached so that later chunks can be computed with context from the earlier sequence. That is different from treating the clip as one object and jointly processing every frame at once. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the block count comes from"
+    },
+    {
+      "t": "p",
+      "x": "The repository uses an 81-frame clip in its worked comparison. It counts an initial pass and 20 chunks, each with four denoising steps and a cache write. This yields 101 block forwards. The corresponding table gives 1,621 for the 40-step teacher. That compares model work between the two published configurations. It does not tell you how long a different machine will take or how much time is needed to prepare the required inputs and decode the result. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Training on the outputs it will see"
+    },
+    {
+      "t": "p",
+      "x": "The authors describe a distillation procedure that trains the reduced-step system on sequences it generates itself. A teacher signal is used to bring the resulting distribution closer to a reference. The purpose is to reduce errors that can build up as the model generates more chunks. It does not show that those errors disappear in every clip. For a separate test, consider whether a movement stays coherent over time or changes unexpectedly when an object passes out of view. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What to time in a real experiment"
+    },
+    {
+      "t": "p",
+      "x": "Record input preparation, model execution and decoding separately. Also count transfer time if the video moves between processes or machines. A prepared test clip may involve less overhead than an application with live inputs. Different hardware can change the relationship between block counts and real elapsed time. Record clip dimensions, the number of views and device information so another test can compare like with like. The step count is a useful starting point for understanding model work, but it cannot replace a clock. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The cache write is one reason not to compare four and forty as if they were the total calls for a full movie. The initial pass, number of chunks and configuration of the teacher all matter. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing code and evaluation",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing model card",
+      "url": "https://huggingface.co/rickchains/RoboForcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research project page",
+      "url": "https://unia0735.github.io/roboforcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research paper",
+      "url": "https://arxiv.org/html/2612.28590",
+      "publisher": "Qian et al.",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does four steps mean four frames?",
+      "a": "No. The project distinguishes denoising steps per chunk from the number of output frames. [1][3]"
+    },
+    {
+      "q": "Does the step reduction make every computer that much faster?",
+      "a": "No. The project compares counted block forwards, not wall-clock time for a different setup. [1][3]"
+    }
+  ]
+}

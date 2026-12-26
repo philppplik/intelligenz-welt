@@ -1,0 +1,95 @@
+{
+  "slug": "aurorua-27b-robotics-tool-harness",
+  "lang": "en",
+  "type": "news",
+  "title": "How AuroRUA-27B chooses its robotics tools",
+  "dek": "AuroRUA-27B proposes calls for perception and execution. A separate harness runs the selected tools and sends text or images back to the model in the loop.",
+  "published": "2026-12-26T14:53:02+01:00",
+  "modified": "2026-12-26T14:53:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA",
+    "Robotik",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "The model proposes a tool call and provides a short rationale. [1][2]",
+    "The harness can return text and images to the model. [1][3]",
+    "The demos distinguish proposed actions from what happens in the environment. [1][3]"
+  ],
+  "hero": {
+    "alt": "Optical scanner and wooden objects",
+    "caption": "Optical scanner and wooden objects.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "AuroRUA-27B chooses which tool to call next. It receives the task and descriptions of the tools available in its environment. The documented response includes a short rationale and a tool call. The harness runs the call and can return the result as text or images. The model can use that information in its next turn. The model output is a proposal in the protocol. The result of carrying out that proposal is a separate observation, which may report a successful action or what went wrong. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Tools have different effects"
+    },
+    {
+      "t": "p",
+      "x": "The project groups tools for perception, execution and auxiliary tasks. A perception tool may provide more information about a scene without changing it. An execution tool may ask the system to make a movement. Those are different outcomes. An evaluation should not assign every failure to the model. It might have picked an inappropriate tool, or a well-chosen call might still fail because the object was not visible to a perception service. Those cases suggest different fixes and should not be counted as the same error. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Feedback is part of the task"
+    },
+    {
+      "t": "p",
+      "x": "The system is designed to respond to observations instead of printing a long sequence of commands up front. The project site shows cases where detection or execution does not work as expected and the agent tries another route. Such demos make the loop easier to understand. They do not tell you how often retries succeed across the full task set or whether the model would do as well without the same tools. Measure the calls, tool results and final state separately to tell those questions apart. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "An interface is not a hosted product"
+    },
+    {
+      "t": "p",
+      "x": "The instructions run the model behind vLLM on a local address and use an OpenAI-compatible interface. That describes the format for messages, not a service operated by the research team. A first check can record whether the output follows the supplied schema, whether the harness can run it and what feedback reaches the next model turn. Inspecting those steps separately makes it possible to distinguish a formatting error from a tool failure or a mistake in interpreting the result. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Record the tool responses in the order the model actually saw them. A late observation cannot explain an earlier choice. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA release and evaluation harness",
+      "url": "https://github.com/ruili3/auro-rua",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA model card",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA project page",
+      "url": "https://auro-rua.github.io/",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA research paper",
+      "url": "https://arxiv.org/abs/2612.31345",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the documented interface a hosted service?",
+      "a": "No. The reference setup runs vLLM locally. [1]"
+    },
+    {
+      "q": "Do the agent weights replace the perception tools?",
+      "a": "No. The harness relies on separate models for some tasks. [1][3]"
+    }
+  ]
+}

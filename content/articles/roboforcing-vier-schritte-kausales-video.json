@@ -1,0 +1,115 @@
+{
+  "slug": "roboforcing-vier-schritte-kausales-video",
+  "lang": "de",
+  "type": "news",
+  "title": "Was vier Schritte bei RoboForcing bedeuten",
+  "dek": "RoboForcing entrauscht jeden Videoblock in vier Schritten. Die Zahl der Modellaufrufe im Projektvergleich ist keine Messung der gesamten Rechenzeit.",
+  "published": "2026-12-26T14:56:52+01:00",
+  "modified": "2026-12-26T14:56:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Robotik",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "Vier Schritte beziehen sich auf die Entrauschung eines Blocks. [1][2][3]",
+    "Das Projekt zählt 101 gegenüber 1.621 Blockdurchläufen pro Testclip. [1][3]",
+    "Die Zählung ist keine Messung der Ende-zu-Ende-Latenz. [1][3]"
+  ],
+  "hero": {
+    "alt": "Transportzahnräder auf einer Werkbank",
+    "caption": "Transportzahnräder auf einer Werkbank.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "In RoboForcing beschreibt die Zahl vier, wie oft ein Videoblock in der freigegebenen Variante entrauscht wird. Sie ist keine Vorgabe für die Zahl der ausgegebenen Bilder. Das Projekt verarbeitet Blöcke nacheinander und nutzt Informationen aus vorhergehenden Blöcken. In der Projektbeschreibung ist das ein kausaler Ablauf. Die vorhergehenden Zustände werden gespeichert, damit die spätere Berechnung auf die bereits verarbeitete Folge zurückgreifen kann. Das unterscheidet sich von einem Modell, das alle Bilder des Clips zusammen betrachtet. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Woher die Zählung kommt"
+    },
+    {
+      "t": "p",
+      "x": "Für den ausgewiesenen Vergleich nennt das Repository einen Clip mit 81 Frames. Es zählt einen Startdurchlauf sowie 20 Blöcke mit je vier Entrauschungsschritten und einem Schreibschritt für den Zwischenspeicher. Die Summe sind 101 Blockdurchläufe. Für den dort ausgewiesenen 40-Schritte-Lehrer zählt die Tabelle 1.621. Das ist ein konkreter Arbeitsvergleich zwischen Konfigurationen. Er sagt nichts darüber aus, wie viele Sekunden ein beliebiges System bis zur Ausgabe braucht, und nicht, wie viel Zeit das Bereitstellen der Eingaben kostet. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Autoren mit erzeugten Folgen trainieren"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektdokumentation beschreibt eine Destillation: Das kleinere Schrittschema wird auf Folgen trainiert, die es selbst erzeugt. Ein Lehrersignal soll helfen, die Verteilung dieser Folgen an die Referenz anzunähern. Das zielt auf Fehler, die sich beim schrittweisen Erzeugen über mehrere Blöcke ansammeln können. Es ist keine Garantie, dass solche Abweichungen ausbleiben. Für einen neuen Test sind vor allem Stellen interessant, an denen eine Bewegung länger verfolgt wird oder ein Greifer hinter einem Objekt verschwindet. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zu einer Laufzeitmessung gehört"
+    },
+    {
+      "t": "p",
+      "x": "In einer eigenen Zeitmessung gehören Datenaufbereitung, Modelllauf, Videodekodierung und gegebenenfalls Übertragung getrennt ins Protokoll. Ein aufbereiteter Testclip kann weniger Arbeit vor und nach dem Transformer verlangen als eine laufende Anwendung. Umgekehrt kann ein System viele Blockschritte zählen und dennoch mit einer anderen Hardwarekonfiguration schneller ans Ziel kommen. Deshalb sind bei einem Vergleich die genaue Clipgröße, die Zahl der Ansichten und die genutzte Hardware nützlicher als eine unkommentierte Realtime-Angabe. Die veröffentlichte Schrittzahl ist ein Ausgangspunkt für diese Prüfung. Sie ersetzt sie nicht. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Gerade der zusätzliche Schreibschritt zeigt, warum vier Entrauschungsschritte nicht vier Durchläufe für den gesamten Film bedeuten. Das Speichern eines fertigen Blocks für die folgenden Blöcke gehört zum dokumentierten Ablauf. Wer nur die Zahl vier und die Zahl vierzig nebeneinanderstellt, übersieht die Blockzahl, den Startdurchlauf und die Unterschiede bei der Einrichtung des Lehrer-Vergleichs. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing code and evaluation",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing model card",
+      "url": "https://huggingface.co/rickchains/RoboForcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research project page",
+      "url": "https://unia0735.github.io/roboforcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing research paper",
+      "url": "https://arxiv.org/html/2612.28590",
+      "publisher": "Qian et al.",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind vier Schritte vier Bilder?",
+      "a": "Nein. Das Projekt zählt die Entrauschungsschritte pro Block getrennt von der Zahl der Videoframes. [1][3]"
+    },
+    {
+      "q": "Bedeutet die genannte Reduktion eine entsprechende Beschleunigung auf jedem Rechner?",
+      "a": "Nein. Sie bezieht sich auf gezählte Modellschritte im Vergleich, nicht auf gemessene Zeiten im eigenen Aufbau. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "RoboForcing entrauscht jeden Videoblock in vier Schritten. Die Zahl der Modellaufrufe im Projektvergleich ist keine Messung der gesamten Rechenzeit.",
+  "related": [
+    "roboforcing-forschungsgewichte-video",
+    "roboforcing-haende-greifer-kamerageometrie",
+    "roboforcing-bf16-checkpoint-basisdateien",
+    "roboforcing-benchmark-99-videofaelle"
+  ],
+  "short_answer": "RoboForcing beschreibt einen kausalen Videogenerator, der Blöcke nacheinander berechnet. Die veröffentlichte Variante nutzt vier Entrauschungsschritte pro Block. Der Projektvergleich nennt für einen 81-Frame-Clip 101 Blockdurchläufe statt 1.621 beim 40-Schritte-Lehrer. Das ist ein Vergleich von Modellarbeit, keine Aussage über die tatsächliche Dauer einer laufenden Anwendung.",
+  "internal_link_proposals": [
+    "roboforcing-forschungsgewichte-video",
+    "roboforcing-haende-greifer-kamerageometrie",
+    "roboforcing-bf16-checkpoint-basisdateien",
+    "roboforcing-benchmark-99-videofaelle"
+  ],
+  "backlink_proposals": [
+    "roboforcing-forschungsgewichte-video",
+    "roboforcing-haende-greifer-kamerageometrie"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slug": "aurorua-27b-werkzeugrahmen-agent",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie AuroRUA-27B seine Robotik-Werkzeuge auswählt",
+  "dek": "AuroRUA-27B schlägt Aufrufe für Wahrnehmung und Ausführung vor. Der separate Werkzeugrahmen führt sie aus und meldet Text oder Bilder an das Modell zurück.",
+  "published": "2026-12-26T14:53:02+01:00",
+  "modified": "2026-12-26T14:53:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA",
+    "Robotik",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Das Modell erzeugt einen Werkzeugvorschlag und eine kurze Begründung. [1][2]",
+    "Der Rahmen gibt Text und Bilder aus der Umgebung zurück. [1][3]",
+    "Die Beispiele trennen Modellantwort und Wirksamkeit der Bewegung. [1][3]"
+  ],
+  "hero": {
+    "alt": "Optischer Scanner und Holzobjekte",
+    "caption": "Optischer Scanner und Holzobjekte.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "In AuroRUA-27B entscheidet das Modell, welches Werkzeug als Nächstes aufgerufen werden soll. Es bekommt Beschreibungen der Aufgabe und der Schnittstellen. Die Antwort enthält im Referenzbeispiel eine kurze Begründung und einen Aufruf. Erst der Werkzeugrahmen führt diesen in seiner Umgebung aus. Das Ergebnis kann als Text oder als Bild an das Modell zurückgehen. Auf diese Weise kann ein visueller Befund die nächste Wahl beeinflussen. Die Modellantwort ist ein Vorschlag im Protokoll. Ob die Ausführung erfolgreich war, zeigt sich erst an der Rückmeldung. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Werkzeuge voneinander unterscheidet"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite gruppiert Funktionen für Wahrnehmung, Ausführung und Hilfsaufgaben. Ein Wahrnehmungswerkzeug kann Informationen zur Szene erfassen, ohne den Zustand der Aufgabe zu verändern. Ein Ausführungswerkzeug kann dagegen eine Bewegung anstoßen. Das sind verschiedene Folgen. Für eine Auswertung sollte ein fehlgeschlagener Werkzeugaufruf nicht ohne Weiteres dem Sprachmodell zugerechnet werden. Vielleicht war der Aufruf falsch. Vielleicht war die vorgeschlagene Handlung passend, aber die Szene für den Wahrnehmungsdienst nicht hinreichend sichtbar. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Rückmeldungen als Teil der Aufgabe"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell soll auf Beobachtungen reagieren, statt lediglich eine lange Abfolge von Befehlen auszugeben. Die Projektseite zeigt Fälle, in denen die Erkennung oder Ausführung nicht wie erwartet funktioniert und der Agent später einen anderen Weg versucht. Solche Beispiele sind als Ablauf interessant. Sie verraten aber nicht allein, wie oft ein erneuter Versuch insgesamt funktioniert oder ob das Verfahren ohne dieselben Werkzeuge ebenso gut abschneidet. Eine aussagekräftige Messung muss Aufrufe, Rückmeldungen und Endzustand auseinanderhalten. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Schnittstelle und Dienst nicht verwechseln"
+    },
+    {
+      "t": "p",
+      "x": "Die Anleitung betreibt das Modell lokal hinter vLLM und nutzt dafür eine OpenAI-kompatible Schnittstelle. Das beschreibt das Nachrichtenformat, keinen von den Autoren gehosteten Zugang. Ein sinnvoller erster Test kann beobachten, ob die ausgegebenen Aufrufe zum vorgegebenen Schema passen, ob der Rahmen sie ausführt und welche Informationen zur nächsten Modellantwort zurückkommen. Sind diese Schritte separat sichtbar, lässt sich bei einem Fehlschlag zwischen Ausgabeformat, Werkzeug und Interpretation unterscheiden. Das ist nützlicher als die Frage, ob ein einzelnes Video eine Aufgabe fehlerfrei zeigt. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für Fehlerberichte ist auch die Reihenfolge der Aufrufe wichtig. Wenn ein Rahmen eine Beobachtung erst an den zweiten Aufruf anhängt, kann man vom ersten Aufruf keine Reaktion auf diese Information erwarten. Ein Protokoll mit Zeitfolge zeigt, auf welchen Stand der Umgebung die Auswahl tatsächlich Bezug nahm. Dadurch lässt sich ein verspätetes Sensorsignal von einem Fehler beim Lesen einer rechtzeitig gelieferten Beobachtung unterscheiden. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA release and evaluation harness",
+      "url": "https://github.com/ruili3/auro-rua",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA model card",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA project page",
+      "url": "https://auro-rua.github.io/",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA research paper",
+      "url": "https://arxiv.org/abs/2612.31345",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist die lokale Schnittstelle ein Online-Dienst der Autoren?",
+      "a": "Nein. Dokumentiert ist ein selbst eingerichteter vLLM-Dienst unter einer lokalen Adresse. [1]"
+    },
+    {
+      "q": "Ersetzt der Agent die Wahrnehmungsmodelle?",
+      "a": "Nein. Der Werkzeugrahmen greift für einzelne Aufgaben auf weitere Komponenten zurück. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "AuroRUA-27B schlägt Aufrufe für Wahrnehmung und Ausführung vor. Der separate Werkzeugrahmen führt sie aus und meldet Text oder Bilder an das Modell zurück.",
+  "related": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-reflektierendes-nachtraining",
+    "aurorua-27b-libero-maniskill-sam3",
+    "aurorua-27b-roboter-demo-agilex-piper"
+  ],
+  "short_answer": "AuroRUA-27B unterscheidet zwischen der Wahl eines Werkzeugs und dessen Ausführung. Das Modell sieht Aufgabentext und Werkzeugbeschreibungen, schlägt einen Aufruf vor und kann anschließend auf Rückmeldungen reagieren. Im veröffentlichten Aufbau führt ein separater Werkzeugrahmen die Aufrufe aus. Das macht den Agenten nicht zu einem eigenständigen Motorregler.",
+  "internal_link_proposals": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-reflektierendes-nachtraining",
+    "aurorua-27b-libero-maniskill-sam3",
+    "aurorua-27b-roboter-demo-agilex-piper"
+  ],
+  "backlink_proposals": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-reflektierendes-nachtraining"
+  ]
+}

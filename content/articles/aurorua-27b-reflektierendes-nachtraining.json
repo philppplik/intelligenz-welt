@@ -1,0 +1,115 @@
+{
+  "slug": "aurorua-27b-reflektierendes-nachtraining",
+  "lang": "de",
+  "type": "news",
+  "title": "AuroRUA lernt aus gezielt wiederholten Fehlern",
+  "dek": "AuroRUA wiederholt gescheiterte Abläufe ab einer vermuteten Fehlerstelle. Ein Prüfagent schlägt Alternativen vor; erfolgreiche Versuche liefern Daten.",
+  "published": "2026-12-26T14:53:02+01:00",
+  "modified": "2026-12-26T14:53:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA",
+    "Robotik",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Auf Lehrerdemonstrationen folgt ein Trainingsschritt mit Wiederholungen. [1][2]",
+    "Ein Prüfagent hilft, die Stelle und eine Alternative zu finden. [1][2]",
+    "Die Gewichtsfreigabe enthält laut Projekt noch nicht die Trainingsdaten. [3]"
+  ],
+  "hero": {
+    "alt": "Zwei Metallkassetten",
+    "caption": "Zwei Metallkassetten.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Autoren von AuroRUA beginnen laut Forschungsbericht mit Werkzeugabläufen, die als Lehrerdemonstrationen dienen. Darauf folgt ein Nachtraining mit eigenen Versuchen des Agenten. Scheitert ein Ablauf, wird er nicht grundsätzlich vom Anfang an wiederholt. Ein Prüfagent untersucht die bisherige Folge von Aufrufen und Rückmeldungen und schlägt vor, an welcher Stelle der Fehler entstand und welche Alternative einen erneuten Versuch wert ist. Gelingt die Wiederholung, kann sie als neues Trainingsbeispiel eingesetzt werden. Die Autoren nennen das ReF²T, kurz für Reflective Fine-Tuning. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Ausgangspunkt wichtig ist"
+    },
+    {
+      "t": "p",
+      "x": "Scheitert zum Beispiel die Auswahl eines Wahrnehmungswerkzeugs, können nachfolgende Schritte auf einem falschen Bild der Szene beruhen. Wer erst am Ende des Ablaufs eine andere Aktion versucht, testet möglicherweise nicht die Ursache. Ein früherer Wiedereinstieg kann helfen, unterschiedliche Entscheidungen an der fraglichen Stelle zu vergleichen. Doch auch der Prüfagent kann die Ursache falsch zuordnen. Das Verfahren ist ein Ansatz für die Datenerzeugung, keine Garantie, dass jede vermutete Ursache richtig erkannt wird. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Training und Ausführung getrennt lesen"
+    },
+    {
+      "t": "p",
+      "x": "Der veröffentlichte Checkpoint ruft im Referenzaufbau Werkzeuge über einen Rahmen auf und kann seine weitere Planung nach einer Rückmeldung ändern. Das ist eine Änderung des nächsten Schritts, nicht automatisch eine Änderung der Modellgewichte. Die bei ReF²T neu gesammelten Beispiele kommen dagegen in einen zusätzlichen Trainingslauf. Wer die fertigen Modellgewichte verwendet, erhält nicht schon deshalb die gesamte Trainingskette oder eine laufende Anpassung an neue Aufgaben. Die Projektliste führt die Trainingsdaten noch als ausstehend. [3][4][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Woran sich ein Nutzen erkennen lässt"
+    },
+    {
+      "t": "p",
+      "x": "Für die Bewertung braucht es Aufgaben, an denen sich zeigen lässt, ob das Modell mit einem neuen Problem fertig wird und nicht nur eine bekannte Fehlerfolge wiederholt. Dazu sollten Funktionsaufrufe und Rückmeldungen gemeinsam protokolliert werden. Ein erfolgreicher zweiter Versuch gibt einen Hinweis, aber erst ein kontrollierter Vergleich zeigt, ob der Wiedereinstieg und die Hinweise des Prüfers gegenüber anderen Trainingswegen tatsächlich helfen. Das Paper berichtet dafür eigene Varianten. Ihre Aussage bleibt an den Code, die Daten und den dort geprüften Aufbau gebunden. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Versuche im Paper vergleichen mehrere Zusammensetzungen dieser Trainingsschritte. Man sollte deshalb nicht aus einem einzelnen sichtbaren Beispiel ableiten, welcher Beitrag am wichtigsten ist. Eine Aufteilung nach Fehlerarten wäre für eine spätere Reproduktion aussagekräftiger: Ein falsch ausgelegter Auftrag verlangt andere Daten als eine korrekt verstandene Aufgabe, bei der ein Werkzeugaufruf scheitert. Das Training soll aus beiden Fällen lernen können. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA project page",
+      "url": "https://auro-rua.github.io/",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA research paper",
+      "url": "https://arxiv.org/abs/2612.31345",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA release and evaluation harness",
+      "url": "https://github.com/ruili3/auro-rua",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA model card",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Lernt der veröffentlichte Checkpoint automatisch weiter?",
+      "a": "Nein. ReF²T wird als Verfahren zur Erzeugung weiterer Trainingsbeispiele beschrieben. [1][2]"
+    },
+    {
+      "q": "Sind Trainingsdaten und Modell dasselbe Release?",
+      "a": "Nein. Die Daten stehen nach dem öffentlichen Releaseplan noch aus. [3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "AuroRUA wiederholt gescheiterte Abläufe ab einer vermuteten Fehlerstelle. Ein Prüfagent schlägt Alternativen vor; erfolgreiche Versuche liefern Daten.",
+  "related": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-werkzeugrahmen-agent",
+    "aurorua-27b-libero-maniskill-sam3",
+    "aurorua-27b-roboter-demo-agilex-piper"
+  ],
+  "short_answer": "Das Forschungsteam hinter AuroRUA bezeichnet sein Nachtraining als ReF²T. Statt einen gescheiterten Ablauf immer von vorn zu beginnen, setzt ein neuer Trainingsversuch an der vermuteten Fehlerstelle an. Ein Prüfagent schlägt einen anderen Weg vor. Erfolgreiche Wiederholungen werden zu Trainingsbeispielen. Das beschreibt Training, kein automatisches Weiterlernen beim Einsatz der veröffentlichten Gewichte.",
+  "internal_link_proposals": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-werkzeugrahmen-agent",
+    "aurorua-27b-libero-maniskill-sam3",
+    "aurorua-27b-roboter-demo-agilex-piper"
+  ],
+  "backlink_proposals": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-werkzeugrahmen-agent"
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "slug": "roboforcing-bf16-checkpoint-base-files",
+  "lang": "en",
+  "type": "news",
+  "title": "What RoboForcing's six BF16 files contain",
+  "dek": "RoboForcing's six BF16 shards total about 56.23 GB for the video transformer. The text encoder and video autoencoder are separate base-model downloads.",
+  "published": "2026-12-26T14:56:52+01:00",
+  "modified": "2026-12-26T14:56:52+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RoboForcing",
+    "Robotik",
+    "Video-KI"
+  ],
+  "key_takeaways": [
+    "The model directory contains six BF16 shards and an index. [1][2]",
+    "The card lists about 56.23 GB for the transformer weights. [1]",
+    "The text encoder and video autoencoder are separate dependencies. [3][1]"
+  ],
+  "hero": {
+    "alt": "Rack of metal cartridges",
+    "caption": "Rack of metal cartridges.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The RoboForcing model card describes six shards for the released four-step transformer. It lists about 56.23 GB across those BF16 files. The manifest includes an index, configuration and checksums. The files are listed in a public, ungated hub repository. The total applies to the transformer weights. It does not mean all runtime components, temporary data or memory needed by the process fit into that space. [3][1][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What comes from the base model"
+    },
+    {
+      "t": "p",
+      "x": "The authors identify the text encoder and video autoencoder from Robbyant's LingBot-Video-MoE-30B-A3B as separate dependencies. The code also points to several other standard configuration files. Text is processed by the text encoder; the video autoencoder is required for decoding. This is why the released transformer archive is not a complete inference stack. To make a comparison repeatable, record the transformer revision separately from the base components that were actually loaded. [3][1]"
+    },
+    {
+      "t": "h2",
+      "x": "File size and memory measure different things"
+    },
+    {
+      "t": "p",
+      "x": "For its BF16 setup, the model card names an 80 GB GPU and a peak of 62 to 64 GiB of device memory. That describes the authors' setup. It does not guarantee the same result on other devices, with more camera views or in different software. The gigabytes of files and gibibytes of reported peak memory measure different parts of a run. Keep the unit and the exact workload with each figure when comparing environments. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The license badge has a scope"
+    },
+    {
+      "t": "p",
+      "x": "The hub lists Apache 2.0 for the RoboForcing checkpoint, and the code repository identifies its own code as Apache 2.0. Base downloads are separate artifacts. The checkpoint's license badge does not establish terms for every text encoder, autoencoder or example clip. Check the separate notices for the versions the setup actually uses before redistributing a bundle. For the download itself, the file list and checksums are more useful than guessing which components are present from the weight total. [3][1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "A repeatable installation also needs the metadata that matches weights to components. Two folders can contain the same transformer shards yet load different base configurations. Keep the index and configuration revisions with the record of the weights. If the base changes, note that before comparing how much memory is used or whether the same input now produces a different video. [3][1][2][5]"
+    },
+    {
+      "t": "p",
+      "x": "Include both base and transformer revisions in any setup report. [3][1][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RoboForcing model card",
+      "url": "https://huggingface.co/rickchains/RoboForcing",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing file manifest",
+      "url": "https://huggingface.co/rickchains/RoboForcing/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing code and evaluation",
+      "url": "https://github.com/unia0735/roboforcing-code",
+      "publisher": "RoboForcing team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RoboForcing Hub metadata",
+      "url": "https://huggingface.co/api/models/rickchains/RoboForcing",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LingBot-Video base-model card",
+      "url": "https://huggingface.co/Robbyant/lingbot-video-moe-30b-a3b",
+      "publisher": "Robbyant",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do the six shards include the whole runnable setup?",
+      "a": "No. The reference also expects components from the base model. [3][1]"
+    },
+    {
+      "q": "Does 56.23 GB give the memory requirement?",
+      "a": "No. That is the size of the weight files. The model card gives a separate figure for its BF16 setup. [1]"
+    }
+  ]
+}

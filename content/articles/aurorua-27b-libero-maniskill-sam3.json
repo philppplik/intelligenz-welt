@@ -1,0 +1,127 @@
+{
+  "slug": "aurorua-27b-libero-maniskill-sam3",
+  "lang": "de",
+  "type": "news",
+  "title": "AuroRUA-27B: Was der Referenztest voraussetzt",
+  "dek": "Der AuroRUA-Checkpoint ist ohne Zugangssperre verfügbar. Für die gesamte Auswertung braucht der Werkzeugrahmen weitere Modelle, darunter gegatetes SAM 3.",
+  "published": "2026-12-26T14:53:02+01:00",
+  "modified": "2026-12-26T14:53:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA",
+    "Robotik",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Qwen3.8-27B ist die dokumentierte Modellbasis. [1][2]",
+    "Der Testaufbau verwendet separat gegatetes SAM 3. [1][3]",
+    "Die beiden Simulatoren haben nicht dieselbe Werkzeugliste. [1][4]"
+  ],
+  "hero": {
+    "alt": "Verbundene mechanische Stationen",
+    "caption": "Verbundene mechanische Stationen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Gewichte von AuroRUA-27B stehen in zwei Safetensors-Dateien bereit, dazu kommt ein Index. Der vollständige Versuchsaufbau hat mehr Bestandteile. Das Projekt beschreibt getrennte Prozesse für das Modell, den Agentenablauf, die Simulation und Werkzeuge. In der Mehr-GPU-Referenz teilt sich der Werkzeugdienst eine Karte mit dem Simulator, während weitere Karten Modellreplikate bedienen. Das ist die dokumentierte Anordnung für die Auswertung, nicht automatisch eine Mindestanforderung für das Laden eines einzelnen Modellaufrufs. [1][5][6]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Modelle hinzukommen"
+    },
+    {
+      "t": "p",
+      "x": "Der Rahmen verwendet SAM 3 für eine Wahrnehmungsfunktion und Contact-GraspNet für die Grifferzeugung. Das SAM-3-Repository ist bei Hugging Face separat zugangsbeschränkt. Weiter nennt die Anleitung eine π-0.5-VLA-Komponente für LIBERO. Für ManiSkill3 dokumentiert sie einen Pfad ohne diese VLA-Komponente, aber nicht einen Test ohne Werkzeuge. Aus dem offenen Zugriff auf AuroRUA lässt sich deshalb nicht schließen, dass dieselben Zugangsmöglichkeiten und Lizenzbedingungen für den ganzen Aufbau gelten. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Zahl im Paper steht"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren berichten 80,9 Prozent Erfolg über die vier LIBERO-PRO-Suiten. Das Paper legt für LIBERO-PRO unter anderem Position- und Task-Einstellungen fest, in denen Positionen beziehungsweise Aufgaben variiert werden. Der zusammengefasste Wert gehört zu dieser Auswertung. Er ist keine Trefferquote für einen Arm an einer realen Werkbank und nicht unser eigener Test. Bei einer Reproduktion sollten die Untergruppen getrennt erfasst werden, damit Unterschiede nicht im Gesamtwert verschwinden. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Vor dem Lauf die Bestandteile notieren"
+    },
+    {
+      "t": "p",
+      "x": "Zu einem vergleichbaren Protokoll gehören die Modellrevisionen, die genaue Aufgabengruppe, das Werkzeuginventar und der Endzustand, der als Erfolg zählt. Wer nur den Modellserver aufruft, kann das Nachrichtenformat überprüfen. Daraus lässt sich aber keine Erfolgsquote für die Umgebung ableiten. Wer Werkzeuge ersetzt oder das Protokoll ändert, sollte das als eigene Variante ausweisen und nicht stillschweigend mit der veröffentlichten Konfiguration gleichsetzen. Gerade Unterschiede in Wahrnehmung und Ausführung können sonst fälschlich als Qualität des Sprachmodells gelesen werden. [1][2][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die verfügbaren Dateien lassen sich vor einem mehrstündigen Versuch getrennt prüfen. Das Modellverzeichnis enthält neben Gewichten auch Konfiguration, Tokenizer und eine Vorlage für den Dialog. Es enthält nicht die separat benötigten Checkpoints der Werkzeuge. Beim Vergleich zweier Versuche sollte deshalb klar sein, welche Dateien im Modellverzeichnis gleich geblieben sind und welche extern geladen wurden. Eine Datei mit passendem Namen ist noch kein Nachweis für dieselbe Revision. Solche Unterschiede lassen sich leichter vor dem ersten Lauf beheben als nach einer nicht vergleichbaren Auswertung. [1][5][6][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA release and evaluation harness",
+      "url": "https://github.com/ruili3/auro-rua",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA model card",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "SAM 3 Hub metadata",
+      "url": "https://huggingface.co/api/models/facebook/sam3",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA research paper",
+      "url": "https://arxiv.org/abs/2612.31345",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA Hub metadata",
+      "url": "https://huggingface.co/api/models/ruili3/AuroRUA-27B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA release files",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gilt Apache 2.0 für alle benötigten Komponenten?",
+      "a": "Nein. Die Freigabe betrifft den veröffentlichten Checkpoint; Abhängigkeiten haben eigene Bedingungen. [1][5][3]"
+    },
+    {
+      "q": "Reicht ein Start des lokalen Modellservers für die Reproduktion?",
+      "a": "Nein. Dazu gehören der passende Simulator, Werkzeugdienste und die festgelegte Aufgabengruppe. [1][4]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Der AuroRUA-Checkpoint ist ohne Zugangssperre verfügbar. Für die gesamte Auswertung braucht der Werkzeugrahmen weitere Modelle, darunter gegatetes SAM 3.",
+  "related": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-werkzeugrahmen-agent",
+    "aurorua-27b-reflektierendes-nachtraining",
+    "aurorua-27b-roboter-demo-agilex-piper"
+  ],
+  "short_answer": "AuroRUA-27B wird mit zwei Safetensors-Dateien ausgeliefert. Die Referenzauswertung ist ein größeres System: Mehrere Prozesse koppeln Modell, Simulator und Werkzeuge. SAM 3 braucht getrennte Freigabe. LIBERO-PRO nutzt außerdem eine π-0.5-Komponente, die der dokumentierte ManiSkill3-Aufbau nicht verwendet. Die veröffentlichten Erfolgswerte betreffen deshalb jeweils den angegebenen Versuchsaufbau.",
+  "internal_link_proposals": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-werkzeugrahmen-agent",
+    "aurorua-27b-reflektierendes-nachtraining",
+    "aurorua-27b-roboter-demo-agilex-piper"
+  ],
+  "backlink_proposals": [
+    "aurorua-27b-robotik-gewichte-release",
+    "aurorua-27b-werkzeugrahmen-agent"
+  ]
+}

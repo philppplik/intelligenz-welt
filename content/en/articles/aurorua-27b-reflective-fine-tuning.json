@@ -1,0 +1,95 @@
+{
+  "slug": "aurorua-27b-reflective-fine-tuning",
+  "lang": "en",
+  "type": "news",
+  "title": "AuroRUA trains on carefully retried failures",
+  "dek": "AuroRUA revisits failed training episodes at a suspected error. An audit agent suggests an alternative, and successful retries become training examples.",
+  "published": "2026-12-26T14:53:02+01:00",
+  "modified": "2026-12-26T14:53:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AuroRUA",
+    "Robotik",
+    "Forschung"
+  ],
+  "key_takeaways": [
+    "Teacher demonstrations precede the recovery training. [1][2]",
+    "An audit agent identifies a possible mistake and suggests an alternative. [1][2]",
+    "The project still lists the training data as pending. [3]"
+  ],
+  "hero": {
+    "alt": "Two metal cartridges",
+    "caption": "Two metal cartridges.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The AuroRUA team begins with teacher demonstrations that show how to use the available tools. The agent then attempts tasks itself. When it fails, the system does not always reset the task to the beginning. An audit agent reviews the calls and responses, proposes a point where the mistake may have occurred and suggests an alternative to try from there. Successful retries can become new training examples. The authors call this method Reflective Fine-Tuning, or ReF²T. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the point of failure matters"
+    },
+    {
+      "t": "p",
+      "x": "If the agent selected an unsuitable perception tool, later steps can be based on an incomplete description of the scene. Changing only the last action may do little to fix that earlier error. Restarting at a suspected mistake allows the training process to compare different choices at that point. The auditor can still identify the wrong cause. The method is a way to collect training data, not a proof that every proposed explanation identifies the source of a failure. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A different next step is not a new checkpoint"
+    },
+    {
+      "t": "p",
+      "x": "In the reference setup, the released model calls tools through a harness and may pick a better action after an observation. That changes its next response. It does not automatically change its model weights. ReF²T uses collected recovery examples in a further training run. Using the released weights does not provide the full training setup or cause the model to adapt its weights to a new environment during a task. The project still lists the training data as pending. [3][4][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What would show the method helps"
+    },
+    {
+      "t": "p",
+      "x": "A useful test needs cases that distinguish recovery on new problems from repeating a familiar sequence. Log the tool calls and responses together, including times when the suggested retry also fails. A successful retry illustrates the idea, but a controlled comparison is needed to show whether the selected restart point and its audit feedback help compared with other training approaches. The paper reports its own variants. Conclusions from those comparisons remain tied to the particular training data, tools and evaluation settings the authors used. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The paper compares variants of the recovery procedure. A reproduction can make that comparison more useful by grouping failures by type, since a misread task and a tool that fails after a suitable call require different examples. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AuroRUA project page",
+      "url": "https://auro-rua.github.io/",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA research paper",
+      "url": "https://arxiv.org/abs/2612.31345",
+      "publisher": "Li et al.",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA release and evaluation harness",
+      "url": "https://github.com/ruili3/auro-rua",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AuroRUA model card",
+      "url": "https://huggingface.co/ruili3/AuroRUA-27B",
+      "publisher": "AuroRUA team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do the published weights keep learning automatically?",
+      "a": "No. The sources describe ReF²T as a way to create additional training examples. [1][2]"
+    },
+    {
+      "q": "Were the training data released with the checkpoint?",
+      "a": "No. The public release checklist still lists the data as pending. [3]"
+    }
+  ]
+}
