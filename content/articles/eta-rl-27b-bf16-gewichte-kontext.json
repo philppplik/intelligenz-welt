@@ -1,0 +1,119 @@
+{
+  "slug": "eta-rl-27b-bf16-gewichte-kontext",
+  "lang": "de",
+  "type": "news",
+  "title": "ETA-RL-27B: Acht Dateiteile, kein Speichermaß",
+  "dek": "Der Hub zeigt acht BF16-Dateien und eine maximale Kontextlänge von 262.144 Tokens. Weder Downloadgröße noch Kontextgrenze sind eine Zusage für ein Gerät.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "Der Hauptcheckpoint ist unquantisiertes BF16 mit acht Dateien. [1][2]",
+    "Die tatsächliche Speicherausstattung folgt nicht aus der Downloadgröße. [1][2][3]",
+    "262.144 Tokens stehen als maximale Positionen in der Konfiguration. [3]"
+  ],
+  "hero": {
+    "alt": "Gestapelte Metallfächer",
+    "caption": "Gestapelte Metallfächer.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenMOSS listet ETA-RL-27B als vollständigen unquantisierten BF16-Checkpoint. Im Hub sind die acht Safetensors-Dateien fortlaufend nummeriert. Die Repository-Übersicht zeigt rund 54,7 GB. Der Index ordnet die einzelnen Gewichte ihren Dateien zu. Die Aufteilung macht aus dem Modell weder acht einzeln nutzbare Varianten noch acht separat zu vergleichende Qualitätsstufen. Eine vollständige Modellversion braucht die zueinander passenden Dateien. Zur Veröffentlichung gehören außerdem Angaben zum Modell, die Vorlage für Eingaben und die Daten für Tokenizer und Vorverarbeitung. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Downloadgröße und Speicherbedarf sind verschiedene Angaben"
+    },
+    {
+      "t": "p",
+      "x": "Die Größe im Dateihub ist beim Planen des Downloads nützlich. Sie beschreibt aber nicht den Spitzenbedarf einer Verarbeitung. Neben den Gewichten können beispielsweise Bilddaten, Zustandsdaten, Arbeitsbereiche der Laufzeit und ein Zwischenspeicher für Kontext eine Rolle spielen. Ein System kann manche Teile unterschiedlich verteilen. Ob eine konkrete Konfiguration auf einem Gerät passt, hängt dann von mehreren Faktoren ab. Die Dokumentation weist weder aus der Dateigröße einen garantierten Mindestwert für eine bestimmte GPU noch einen gemessenen Durchsatz aus. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Kontextgrenze ist eine Modellangabe"
+    },
+    {
+      "t": "p",
+      "x": "Die Konfiguration nennt 262.144 maximale Positionen, 64 Textschichten und eine Mischung aus linearer und vollständiger Aufmerksamkeit. Eine große konfigurierte Obergrenze ist keine Empfehlung, bei einem Versuch den gesamten Kontext zu füllen. Modellunterstützung, Ressourcen und der Anteil von Bildern oder wiederholten Beobachtungen können die praktisch nutzbare Eingabe begrenzen. Ebenso gibt die Zahl keine Auskunft darüber, ob sehr alte Details in einer langen Aufgabenfolge zuverlässig berücksichtigt werden. Das wäre eine eigene Auswertung. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Alternative Verpackung bedeutet andere Testbedingungen"
+    },
+    {
+      "t": "p",
+      "x": "Die Anbieterwerte in der Modellkarte stammen laut OpenMOSS von der unquantisierten BF16-Auslieferung. Wenn jemand später eine platzsparendere Variante verwendet, ist sie ein anderer technischer Prüfzustand. Ihre Qualität oder Speicherauslastung ist aus der veröffentlichten BF16-Tabelle nicht abzulesen. Auch das getrennte Entwurfsmodell DSpine ist keine komprimierte Ersatzdatei für die acht Hauptdateien. Es ergänzt den Hauptcheckpoint für eine spezielle Decoding-Variante. Wir haben den öffentlichen Dateibaum und die Konfiguration geprüft, aber die Gewichte nicht heruntergeladen oder geladen und keinen Hardwarewert gemessen. [1][2][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine belastbare Ressourcenplanung trennt damit den Platz für die Dateien, das Laden der Gewichte und die tatsächliche Nutzung mit einem konkreten Eingabeprofil. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen späteren Vergleich wäre außerdem anzugeben, ob Bilder und lange Verläufe gemeinsam in die Messung eingehen. Kurze reine Textanfragen würden andere Speicheranteile auslösen und blieben damit nur ein Teil der Fragestellung. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B file manifest",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B configuration",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B/resolve/main/config.json",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DSpine companion model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss man eines von acht Modellen auswählen?",
+      "a": "Nein. Die acht Dateien sind zusammengehörige Teile desselben Checkpoints. [1][2]"
+    },
+    {
+      "q": "Garantiert das Kontextlimit diese Länge für jede Installation?",
+      "a": "Nein. Die praktisch verfügbare Länge hängt von Laufzeit, Eingaben und Ressourcen ab. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Der Hub zeigt acht BF16-Dateien und eine maximale Kontextlänge von 262.144 Tokens. Weder Downloadgröße noch Kontextgrenze sind eine Zusage für ein Gerät.",
+  "related": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote",
+    "eta-rl-27b-dspine-entwurfsmodell",
+    "eta-rl-27b-beobachtung-simulation-grenzen"
+  ],
+  "short_answer": "ETA-RL-27B liegt als acht zusammengehörige BF16-Safetensors vor. Der Hub zeigt rund 54,7 GB für das Repository, die Konfiguration 262.144 Tokens als Kontextgrenze. Das sind Angaben zu Paket und Modell. Der Bedarf für Gewichte, Cache, Bilder und Verarbeitung hängt von der konkreten Laufzeit ab.",
+  "internal_link_proposals": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote",
+    "eta-rl-27b-dspine-entwurfsmodell",
+    "eta-rl-27b-beobachtung-simulation-grenzen"
+  ],
+  "backlink_proposals": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote"
+  ]
+}

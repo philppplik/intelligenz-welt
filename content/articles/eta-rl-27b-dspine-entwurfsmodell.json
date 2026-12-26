@@ -1,0 +1,115 @@
+{
+  "slug": "eta-rl-27b-dspine-entwurfsmodell",
+  "lang": "de",
+  "type": "news",
+  "title": "Warum DSpine kein zweiter ETA-RL-Agent ist",
+  "dek": "DSpine ist auf ETA-RL-27B Step 436 abgestimmt. Der kleinere Checkpoint schlägt Tokens vor; das Hauptmodell bleibt beim spekulativen Decoding nötig.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "DSpine ist auf RL Step 436 ausgerichtet. [1][2]",
+    "Der Begleiter enthält laut Modellkarte eine BF16-Datei von rund 3,8 GiB. [2]",
+    "Die simulierten Robotikwerte beziehen sich auf das Zielmodell im Prüfsetup der Hauptkarte. [1][2]"
+  ],
+  "hero": {
+    "alt": "Zwei unterschiedlich große Räder auf einer Achse",
+    "caption": "Zwei unterschiedlich große Räder auf einer Achse.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenMOSS führt ETA-RL-27B-DSpine als Begleiter für spekulatives Decoding. Der Name verweist auf das Modell, zu dem er passt. Die Karte beschreibt die Ausrichtung auf RL Step 436 des Hauptmodells. Aus dem getrennten Repository folgt kein zweiter autonomer Robotikagent. Ziel und Entwurfsmodell haben verschiedene Aufgaben innerhalb eines gemeinsamen Ausgabeverfahrens. Das Zielmodell bleibt für die Prüfung der vorläufigen Tokens nötig. Die BF16-Datei des Begleiters fasst laut Karte etwa 3,8 GiB und kommt zum Hauptcheckpoint hinzu, wenn man diese Betriebsart wählt. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Vorschlag und Prüfung"
+    },
+    {
+      "t": "p",
+      "x": "Bei spekulativem Decoding versucht ein Entwurfsmodell, mögliche nächste Teile der Ausgabe vorab zu liefern. Ein kompatibler Prüfschritt stellt fest, wie viele davon das Hauptmodell akzeptiert. Der Nutzen hängt von den tatsächlich brauchbaren Vorschlägen ab. Eine Blockgröße von 16 beschreibt den für diesen Checkpoint vorgesehenen Vorschlagsblock. Sie ist weder ein garantierter Annahmewert noch ein Faktor, um den sich die gesamte Anfrage beschleunigt. In der Praxis zählen auch Bilder, der Eingabekontext und die Software, die beide Modelle bedient. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wofür die Ausrichtung wichtig ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte weist auf die Abstimmung auf Step 436 hin. Bei einem fremden Modell oder einer anderen Version kann sich die Annahmerate verschlechtern. Auch das ältere ETA0-27B wird durch den ähnlichen Namen nicht automatisch zum vorgesehenen Ziel. Wer eine Leistungszahl aus der Hauptkarte liest, sollte sie nicht DSpine allein zuschreiben. Die ausgewiesenen VLABench- und weiteren Simulationsergebnisse gehören zum Prüfsetup für den Hauptcheckpoint, nicht zu einem belegten Standalone-Test dieses Begleiters. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Laufzeit ist eine eigene Messung"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter beschreibt die spekulative Verifikation als verlustfrei hinsichtlich der Zielmodellverteilung. Das bedeutet kein Versprechen, dass zwei unabhängig ausgeführte Anfragen stets dieselbe Zeichenfolge erzeugen, und keine Messung der Verzögerung eines gesamten Robotikablaufs. Eine Aussage zum praktischen Tempo braucht dieselbe Hardware, vergleichbare Eingaben sowie dieselbe Laufzeitsoftware mit und ohne Entwurfsmodell. Speicherbedarf und Zeit bis zur Ausgabegröße zählen ebenso wie der Tokendurchsatz. Wir haben die beschriebene Paarung geprüft, aber weder DSpine noch das Hauptmodell ausgeführt. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Hauptcheckpoint ist auch ohne diese besondere Paarung die eigentliche Veröffentlichung. DSpine ist eine optionale Betriebsentscheidung für ein kompatibles System. [1][2] Bei einer Messung sollten auch die Eingabedaten und die Ausgabekriterien gleich bleiben. Nur so lässt sich unterscheiden, ob ein Vorteil aus der Paarung stammt oder aus einer veränderten Anfrage und anderen Betriebsbedingungen beim Vergleich. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DSpine companion model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B configuration",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B/resolve/main/config.json",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Earlier ETA0-27B model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA0-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich statt des Hauptmodells nur DSpine laden?",
+      "a": "Nicht für die beschriebene spekulative Nutzung. Dabei ist das Hauptmodell zur Prüfung weiterhin nötig. [2]"
+    },
+    {
+      "q": "Wie viele Tokens schlägt der Begleiter vor?",
+      "a": "Seine Konfiguration nutzt eine Blockgröße von 16. Das garantiert keine Annahme von 16 Tokens je Schritt. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "DSpine ist auf ETA-RL-27B Step 436 abgestimmt. Der kleinere Checkpoint schlägt Tokens vor; das Hauptmodell bleibt beim spekulativen Decoding nötig.",
+  "related": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote",
+    "eta-rl-27b-bf16-gewichte-kontext",
+    "eta-rl-27b-beobachtung-simulation-grenzen"
+  ],
+  "short_answer": "Beim spekulativen Decoding kann DSpine mehrere mögliche nächste Tokens vorschlagen. ETA-RL-27B prüft die Vorschläge weiterhin als Zielmodell. Der BF16-Begleiter ist auf Step 436 abgestimmt. Seine Veröffentlichung liefert keine zweite Robotik-Erfolgsquote, und die Dokumentation ersetzt keine Laufzeitmessung auf der eigenen Hardware.",
+  "internal_link_proposals": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote",
+    "eta-rl-27b-bf16-gewichte-kontext",
+    "eta-rl-27b-beobachtung-simulation-grenzen"
+  ],
+  "backlink_proposals": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote"
+  ]
+}

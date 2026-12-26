@@ -1,0 +1,83 @@
+{
+  "slug": "eta-rl-27b-vlabench-episodes-explained",
+  "lang": "en",
+  "type": "news",
+  "title": "What ETA-RL-27B's 190 out of 250 means",
+  "dek": "OpenMOSS reports 190 successful VLABench episodes for ETA-RL-27B. The denominators, BF16 setup and separate full suite matter when reading the score.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "VLABench lists 190 successful episodes out of 250 for RL Step 436. [1]",
+    "Step 0 has 59 successful episodes out of 247 in the same table. [1]",
+    "The main suite counts 438 tasks and 2,190 episodes. [1]"
+  ],
+  "hero": {
+    "alt": "Mechanical counter",
+    "caption": "Mechanical counter.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The VLABench Official 5-Track table for ETA-RL-27B lists 190 successes from 250 valid episodes, or 76.00 percent, for RL Step 436. OpenMOSS lists its Step 0 reference at 59 successes from 247, or 23.89 percent. The totals differ, so the table does not establish that all 250 episodes were paired in a like-for-like comparison. The card describes the test as entirely outside the training domain. It is the developer's measured result under the listed setup, rather than a direct comparison with every other robotics model. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The 438-task suite is separate"
+    },
+    {
+      "t": "p",
+      "x": "OpenMOSS reports another set of figures under Full-Bench 438t. It spans 2,190 valid episodes from six benchmarks, with 1,736 successes overall and a stated success rate of 79.27 percent. The denominator is episodes rather than the number of tasks. A task can appear in more than one episode. That table also includes multiple regimes, from in-domain tasks to reported variations and unseen cases. The combined value is not a result for any single subset, and it should not be substituted for the VLABench score. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Prompts and scoring are part of the setup"
+    },
+    {
+      "t": "p",
+      "x": "The card describes BF16 evaluation with deterministic offline verification and five coding harnesses. In an ablation using upstream prompts without the extra criteria, the developer reports 68.24 percent for the full suite. The change is not a rerun of the separate VLABench comparison. It helps show why a benchmark citation should retain the prompt regime, model version, success definition and test set. A different run of the same checkpoint with a different prompt or different stopping rules is not automatically measuring exactly the same capability. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What a result cannot establish"
+    },
+    {
+      "t": "p",
+      "x": "The evaluation does not determine success on a physical robot, with different sensors or with a quantized export. To compare models, keep the split, input setup and success criteria explicit. For a physical system, independent safety measures and human oversight remain separate requirements. We checked the card and did not run these benchmarks. The published numbers are useful when read alongside the exact test design and clearly attributed to OpenMOSS. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A reader can compare the two published VLABench ratios while keeping their sample totals visible. Neither ratio supplies the breakdown of how a particular task or difficulty changed between checkpoints. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenETA project and release history",
+      "url": "https://github.com/OpenMOSS/OpenETA",
+      "publisher": "OpenMOSS",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which checkpoint was evaluated?",
+      "a": "The model card identifies the unquantized BF16 checkpoint at RL Step 436. [1]"
+    },
+    {
+      "q": "Is 76 percent a hardware success rate?",
+      "a": "No. It describes the developer's VLABench simulation evaluation. [1]"
+    }
+  ]
+}

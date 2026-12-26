@@ -1,0 +1,89 @@
+{
+  "slug": "eta-rl-27b-observations-simulation-limits",
+  "lang": "en",
+  "type": "news",
+  "title": "ETA-RL-27B: Seeing does not make an action safe",
+  "dek": "ETA-RL-27B combines camera views and robot state data. Success in its reported simulation tests does not establish reliable operation on physical hardware.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "Documented inputs include multi-view RGB or RGB-D and robot state. [1]",
+    "OpenETA-RL and the checkpoint are separate components. [1][2]",
+    "Contact-rich tasks and tight tolerances remain limits in the card. [1]"
+  ],
+  "hero": {
+    "alt": "Camera with two lenses",
+    "caption": "Camera with two lenses.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenMOSS describes ETA-RL-27B as a multimodal agent for manipulation tasks. Its card lists several camera views, depth data and proprioception, which here means readings about the robot's own state. Those observations give the model a representation of a scene. They are not the scene itself. Camera placement, occlusion and missing sensor information can change what the model receives. Several views can help represent an object, but the input specification does not establish that the agent always understands the object's position or the consequences of acting on it. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Model output is not physical execution"
+    },
+    {
+      "t": "p",
+      "x": "The documentation describes an interface between the model's outputs and a separate external environment. That matters when interpreting the release. A checkpoint is an artifact for a software system, not a complete robot or a certification of the installation around it. The OpenETA-RL framework described by the developers includes training and evaluation components. Those are separate from a particular controller, set of sensors or physical operating conditions. A weight release and a framework announcement therefore answer different questions. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A simulation checks its own criteria"
+    },
+    {
+      "t": "p",
+      "x": "The card describes an evaluation using deterministic offline verifiers. Each verifier checks specified criteria within the corresponding test conditions. A real room or different device can contain conditions outside that test. OpenMOSS lists long task sequences, contact-rich manipulation and tight tolerances as continuing challenges. These are reasons to keep the score attached to the scenario in which it was measured. Even a result on an unseen simulation benchmark does not document equivalent success in arbitrary physical situations. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Safety requires its own evidence"
+    },
+    {
+      "t": "p",
+      "x": "The provider explicitly separates validation in simulation from independent safety limits and human supervision in a physical setting. A simulation score measures a defined outcome; it is not evidence that the system can take action without risk around people or equipment. We did not run the displayed tests or control hardware. A comparison that matters to an operator should identify the sensor setup, environment and success criteria separately rather than assume a single percentage predicts all three. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The distinction also matters for the older ETA0-27B. Two models described by the same project need not share a test suite, checkpoint, or control setup. Match the result to the actual model before drawing a comparison. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenETA project and release history",
+      "url": "https://github.com/OpenMOSS/OpenETA",
+      "publisher": "OpenMOSS",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Earlier ETA0-27B model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA0-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the checkpoint include a complete robot controller?",
+      "a": "No. The model, control interface, environment and physical hardware are different parts of the setup. [1][2]"
+    },
+    {
+      "q": "Does the simulation prove readiness for use on a robot?",
+      "a": "No. OpenMOSS calls for separate safety limits and human oversight on real systems. [1]"
+    }
+  ]
+}

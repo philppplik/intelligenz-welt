@@ -1,0 +1,95 @@
+{
+  "slug": "eta-rl-27b-bf16-shards-context",
+  "lang": "en",
+  "type": "news",
+  "title": "ETA-RL-27B: Eight shards and a context limit",
+  "dek": "The hub lists eight BF16 weight files and a 262,144-token configuration limit. Neither number establishes working memory, speed or support on a device.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "The full checkpoint contains eight unquantized BF16 shards. [1][2]",
+    "Download size does not establish required working memory. [1][2][3]",
+    "The configuration lists 262,144 maximum position embeddings. [3]"
+  ],
+  "hero": {
+    "alt": "Stacked metal trays",
+    "caption": "Stacked metal trays.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The ETA-RL-27B repository lists a full unquantized BF16 model. Its Safetensors weight files are numbered from one to eight, with an index to identify where components are stored. The hub displays a repository size of about 54.7 GB. That is a helpful number for transfer and storage planning. It does not turn the shards into independent checkpoints or make any one file a smaller version of the agent. The release also includes settings, tokenizer files and a template for constructing inputs. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Transfer size is not runtime memory"
+    },
+    {
+      "t": "p",
+      "x": "A deployment uses memory for more than the files it starts with. A runtime may need resources to represent images, cache context and carry out intermediate calculations. Exact requirements vary with software, available devices and the way the workload is shared. A large displayed package does not identify the particular device on which it can run, and the file manifest is not a benchmark of peak working memory. No performance result for your machine follows from the size alone. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The context figure describes the model configuration"
+    },
+    {
+      "t": "p",
+      "x": "The configuration specifies 262,144 maximum positions and 64 text layers, with both linear and full attention. A configured token limit does not say how long a chosen runtime can operate with the available resources. The practical question also depends on the composition of the input, including images and repeated observations. A long available context is not proof that the model always uses early details correctly during a long task. That would require another type of evaluation. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Keeping the checkpoint in view"
+    },
+    {
+      "t": "p",
+      "x": "The developer's simulation tables refer to the BF16 checkpoint. A quantized export would use a different representation and would need its own evaluation before claiming equivalent quality. The optional DSpine draft checkpoint adds a separate file for speculative decoding; it is not a way to reconstruct the main model from a smaller download. We inspected the file list and configuration without downloading or running the weights. For a real resource comparison, keep transfer size, memory at load and memory under a representative input as separate measurements. [1][2][4][3]"
+    },
+    {
+      "t": "p",
+      "x": "A first check of storage space answers whether the files fit on disk. It leaves open whether a particular execution setup can hold the activated weights and handle a full multimodal input at once. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B file manifest",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ETA-RL-27B configuration",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B/resolve/main/config.json",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DSpine companion model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are there eight models to choose from?",
+      "a": "No. They are numbered parts of the same checkpoint. [1][2]"
+    },
+    {
+      "q": "Does every installation support the full context?",
+      "a": "The configuration sets an upper bound. Practical limits depend on runtime, input and resources. [1][3]"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "eta-rl-27b-beobachtung-simulation-grenzen",
+  "lang": "de",
+  "type": "news",
+  "title": "ETA-RL-27B: Sehen ist keine sichere Aktion",
+  "dek": "ETA-RL-27B verbindet mehrere Kamerabilder mit Zustandsdaten. Die Simulationserfolge belegen keine zuverlässige Ausführung mit einem physischen Roboter.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "Die Karte nennt RGB oder RGB-D aus mehreren Ansichten sowie Roboterzustandsdaten. [1]",
+    "OpenETA-RL und der Modellcheckpoint sind verschiedene Bestandteile. [1][2]",
+    "Kontaktreiche Aufgaben und enge Toleranzen sind dokumentierte Grenzen. [1]"
+  ],
+  "hero": {
+    "alt": "Kamera mit zwei Objektiven",
+    "caption": "Kamera mit zwei Objektiven.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenMOSS beschreibt ETA-RL-27B als multimodalen Agenten für mehrstufige Roboteraufgaben. Zu den möglichen Beobachtungen gehören Bilder aus mehreren Blickwinkeln, Tiefendaten und Sensorwerte über den eigenen Zustand des Roboters. Der Agent verarbeitet eine Darstellung der Szene, aber sein Modellzustand ist nicht mit dem realen Raum gleichzusetzen. Blickwinkel, Hindernisse und die Zuverlässigkeit der Sensorik beeinflussen, was als Eingabe vorliegt. Zusätzliche Bilder können Informationen liefern, doch ihre bloße Zahl garantiert kein verlässliches Verständnis jeder Situation. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Modell und Ausführung sind getrennt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte beschreibt eine Schnittstelle zwischen den verarbeiteten Beobachtungen und einer externen Steuerumgebung. Das ist ein Unterschied zu einem Modell, dessen Leistung sich nur in geschriebenen Antworten zeigt. Für die Beurteilung eines physischen Systems kommt es trotzdem auch auf die Geräte, die externe Steuerung und die Anforderungen der Umgebung an. Ein veröffentlichter Checkpoint bildet nicht alle diese Komponenten ab. Das separat veröffentlichte OpenETA-RL beschreibt Software für Training und Auswertung und ist kein Gütesiegel für eine konkrete Anlage. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Verifizierer sieht die definierte Testwelt"
+    },
+    {
+      "t": "p",
+      "x": "In den beschriebenen Tests prüfen Offline-Verifizierer, ob ausgewählte Erfolgskriterien für eine Episode in Simulation erfüllt sind. Die Anbieterwerte beziehen sich auf die festgelegte Aufgabe und die dort verwendeten Eingaben. Ein anderer Raum oder ein anderes Gerät kann Bedingungen enthalten, die im Test nicht vorkamen. Die Karte nennt lange Aufgabenfolgen, Aufgaben mit viel physischem Kontakt und enge Toleranzen als weiter schwierig. Damit sind mehrere der Situationen gerade nicht als allgemein gelöst dokumentiert, die bei Arbeiten mit echten Objekten entscheidend sein können. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Physische Sicherheit ist kein Modellscore"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell kann im beschriebenen Test eine Episode bestehen, ohne dass dies Sicherheit auf echter Hardware belegt. Die Karte verlangt getrennte Sicherheitsgrenzen und menschliche Aufsicht für physische Systeme. Sie stellt die Simulation als Prüfung vor einem realen Einsatz dar, nicht als Freigabe. Wir haben weder einen Roboter gesteuert noch einen eigenen Simulationslauf durchgeführt. Relevant ist hier, welche Beobachtungen und Messverfahren der Anbieter dokumentiert und wo der Nachweis ausdrücklich endet. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Deshalb lohnt es sich, in jedem Vergleich separat nach Sensoren, Ausführungsumgebung und Testkriterien zu fragen, statt von einem Gesamtscore auf alle drei zu schließen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der Unterschied ist auch für Vergleiche mit ETA0-27B wichtig. Die ähnliche Bezeichnung sagt nichts darüber aus, ob beide mit derselben Testserie, derselben Eingabeaufbereitung oder denselben Bewertungsregeln untersucht worden sind. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "OpenETA project and release history",
+      "url": "https://github.com/OpenMOSS/OpenETA",
+      "publisher": "OpenMOSS",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Earlier ETA0-27B model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA0-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Beinhaltet der Checkpoint einen vollständigen physischen Roboter?",
+      "a": "Nein. Modell, Schnittstelle, Testumgebung und Hardware sind verschiedene Komponenten. [1][2]"
+    },
+    {
+      "q": "Liefern die Benchmarks eine Freigabe für reale Abläufe?",
+      "a": "Nein. Die Modellkarte weist auf separate Sicherheitsmaßnahmen und Aufsicht hin. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "ETA-RL-27B verbindet mehrere Kamerabilder mit Zustandsdaten. Die Simulationserfolge belegen keine zuverlässige Ausführung mit einem physischen Roboter.",
+  "related": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote",
+    "eta-rl-27b-dspine-entwurfsmodell",
+    "eta-rl-27b-bf16-gewichte-kontext"
+  ],
+  "short_answer": "Die Modellkarte beschreibt mehrere Kameraansichten, optionale Tiefe und Zustandsdaten des Roboters. Der Agent leitet Vorschläge für eine externe Steuerumgebung ab. Ein erfolgreich bewertetes Simulationsergebnis prüft diese Umgebung und ihre Kriterien. Es belegt weder sichere Ausführung im Raum noch vergleichbare Leistung auf einem anderen Robotersystem.",
+  "internal_link_proposals": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote",
+    "eta-rl-27b-dspine-entwurfsmodell",
+    "eta-rl-27b-bf16-gewichte-kontext"
+  ],
+  "backlink_proposals": [
+    "eta-rl-27b-openmoss-roboter-agent",
+    "eta-rl-27b-vlabench-erfolgsquote"
+  ]
+}

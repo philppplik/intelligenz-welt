@@ -1,0 +1,89 @@
+{
+  "slug": "eta-rl-27b-dspine-draft-model",
+  "lang": "en",
+  "type": "news",
+  "title": "Why DSpine is not a second ETA-RL agent",
+  "dek": "DSpine is aligned to ETA-RL-27B Step 436. It proposes tokens for speculative decoding while the target checkpoint remains necessary for verification.",
+  "published": "2026-12-26T10:48:24+01:00",
+  "modified": "2026-12-26T10:48:24+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "Robotik",
+    "Multimodal"
+  ],
+  "key_takeaways": [
+    "The draft model is aligned to ETA-RL-27B Step 436. [1][2]",
+    "The draft is listed as one BF16 shard of about 3.8 GiB. [2]",
+    "The robotics simulation scores refer to the main model's documented evaluation. [1][2]"
+  ],
+  "hero": {
+    "alt": "Two different-sized wheels on one axle",
+    "caption": "Two different-sized wheels on one axle.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenMOSS lists ETA-RL-27B-DSpine as an optional companion for ETA-RL-27B. The draft checkpoint is aligned to RL Step 436 rather than independently released as a robotics agent. Its card lists a single BF16 weight file of around 3.8 GiB. The larger checkpoint is still needed when running the documented speculative mode, so the draft's size should not be read as the memory requirement for replacing the full model. Both models have a distinct role in the generation pipeline. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How draft and verification differ"
+    },
+    {
+      "t": "p",
+      "x": "In speculative decoding, the draft proposes parts of a possible continuation before the target model has produced each token in the usual sequence. The target checks the proposals in a compatible runtime. The draft uses a block size of 16. That is not a guarantee that the whole block will be accepted, or a claim that an entire request will become 16 times faster. Actual acceptance depends on the interaction between the models and their inputs. Performance also depends on the rest of the runtime. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The checkpoint pairing matters"
+    },
+    {
+      "t": "p",
+      "x": "The provider says matching DSpine to the proper target improves the usefulness of the draft. Pairing it with another fine-tune or the base model can reduce how much of the proposed continuation is accepted. The earlier ETA0-27B is a separate checkpoint, not an alternative name for Step 436. The 190 successes reported on VLABench are from the main checkpoint's evaluation. The DSpine card does not report an independent robotics run that obtained that score. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What needs measuring before deployment"
+    },
+    {
+      "t": "p",
+      "x": "OpenMOSS describes speculative verification as lossless with respect to the target distribution. That does not establish a fixed speedup, exact matching strings for independently sampled runs or faster end-to-end tool responses. A useful timing comparison would keep hardware, runtime and input conditions stable and test the checkpoint with and without the draft model. It should measure additional memory and distinguish decoding from time spent reading images or waiting on tools. We checked the documented pairing and did not time or run either model. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A useful report would also distinguish time to the first visible result from the rate at which later tokens arrive. Neither measurement can be inferred from the number of speculative slots alone. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ETA-RL-27B checkpoint and provider evaluations",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DSpine companion model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B-DSpine",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Earlier ETA0-27B model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA0-27B",
+      "publisher": "OpenMOSS Team",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can DSpine replace the main checkpoint?",
+      "a": "Not for the documented speculative mode, where the main checkpoint verifies proposals. [2]"
+    },
+    {
+      "q": "Does block size 16 mean 16 accepted tokens each time?",
+      "a": "No. It defines the draft block, not how many tokens the target will accept. [2]"
+    }
+  ]
+}
