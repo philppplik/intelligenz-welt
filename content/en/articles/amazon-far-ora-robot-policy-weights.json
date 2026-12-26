@@ -1,0 +1,128 @@
+{
+  "slug": "amazon-far-ora-robot-policy-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "Amazon FAR Ora releases weights for two-arm control",
+  "dek": "Amazon FAR has published Ora's BF16 checkpoint. It combines language and bimanual control, with 30 Hz motion targets in the documented setup only.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The BF16 weight commit is dated December 15. [1][2]",
+    "Ora puts language reasoning and actions for two arms in one token stream. [3][4][5]",
+    "The 30 Hz claim describes motion targets in the reference setup. [3][5]"
+  ],
+  "hero": {
+    "alt": "Two robot grippers and a small wooden cube",
+    "caption": "Two robot grippers and a small wooden cube.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Amazon Frontier AI & Robotics has made Ora available as a public research checkpoint. The documented BF16 weight commit is dated December 15, 2026. Neither that commit nor the creation timestamp establishes the exact time public access began. The current Hub listing identifies the weights as public and ungated; the chronology is separate from that access check. [4][1][2][7]"
+    },
+    {
+      "t": "h2",
+      "x": "How language becomes part of control"
+    },
+    {
+      "t": "p",
+      "x": "Ora starts from Qwen3.5-9B and adapts it to work with two robot arms. The project describes one token stream for text and discrete action codes. Depending on the moment, a model turn produces a short piece of language reasoning or a group of action tokens. A decoder then maps action tokens into targets for both arms. [3][5][8]"
+    },
+    {
+      "t": "p",
+      "x": "A sentence about a scene is not itself a motion command. A valid motion command is not proof that the task succeeded either. The reference system includes cameras, state measurements and a controller that actually executes the motion. The public checkpoint makes the policy available; it does not package every physical part of the experiment. [3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What 30 Hz measures"
+    },
+    {
+      "t": "p",
+      "x": "In the project setup, motion targets run at 30 Hz while new observation and model steps happen at roughly 6 Hz. One action turn covers five motion steps, so these figures count different events. The team reports timings for named software and precision settings. It does not promise the same end-to-end performance on unrelated accelerators or camera systems. [3][5]"
+    },
+    {
+      "t": "p",
+      "x": "The team shows both simulation and demonstrations on a physical bimanual YAM setup. Some demos involve familiar objects or tasks and others are marked as new combinations. The examples help readers see the system at work, but they are not a substitute for the benchmark protocol or a measurement of safety in a different environment. [3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Files are not a hosted service"
+    },
+    {
+      "t": "p",
+      "x": "The Hub lists Safetensors weights and an Apache 2.0 license for BF16. The project repository also documents FP8 and NVFP4 policy variants and a DFlash2 drafter in matching formats. This is one model family plus supporting checkpoints, not several different model launches. A hosted simulation demo is not evidence of a generally available hosted API for the model. [4][1][5][6]"
+    },
+    {
+      "t": "p",
+      "x": "The strongest reading of the release is as a research package: it shows how language and action can share a model and how the authors measured that design on a reference stack. Running a different robot or relying on the system in ongoing operations would require evidence beyond the weights and examples in this release. [3][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Public Ora-BF16 metadata",
+      "url": "https://huggingface.co/api/models/Amazon-FAR/Ora-BF16",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-BF16 commit history",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-BF16/commits/main",
+      "publisher": "Amazon FAR / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora project documentation and evaluation",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-BF16 model card",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora repository: weights and reference setup",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-FP8 model card",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-FP8",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Amazon Frontier AI & Robotics group profile",
+      "url": "https://huggingface.co/Amazon-FAR",
+      "publisher": "Amazon FAR / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen3.5-9B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "publisher": "Qwen",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the weights available without an access request?",
+      "a": "Yes. Hub metadata lists Ora-BF16 as public and ungated, with Apache 2.0 for the weights. [4][1][5]"
+    },
+    {
+      "q": "Are FP8 and NVFP4 separate launches?",
+      "a": "No. The project lists those as formats for the same Ora family, alongside separate DFlash2 drafters. [5][6]"
+    }
+  ]
+}
