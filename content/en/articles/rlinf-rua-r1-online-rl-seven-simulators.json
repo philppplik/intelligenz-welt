@@ -1,0 +1,111 @@
+{
+  "slug": "rlinf-rua-r1-online-rl-seven-simulators",
+  "lang": "en",
+  "type": "news",
+  "title": "RUA-R1: Learning across seven simulators",
+  "dek": "RLinf describes online reinforcement learning across seven simulators. The team says post-training used no robot demonstrations or supervised fine-tuning.",
+  "published": "2026-12-26T21:53:08+01:00",
+  "modified": "2026-12-26T21:53:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RUA-R1",
+    "Robotik",
+    "Reinforcement Learning"
+  ],
+  "key_takeaways": [
+    "The starting point is a pretrained Qwen3.8-27B. [1][2][3]",
+    "The team reports seven simulators and ten robot embodiments for training. [1][4]",
+    "A shared interface connects observations to actions. [1][4][5]"
+  ],
+  "hero": {
+    "alt": "Glass dome on a mechanical base",
+    "caption": "Glass dome on a mechanical base.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "RLinf developed RUA-R1 by post-training a language-and-vision model in several simulation environments. During online reinforcement learning, the agent makes a choice, observes what happens in the environment and receives feedback. The authors say this phase did not use robot demonstrations or supervised fine-tuning. They do not claim the Qwen model they started from was trained without data or supervision of any kind. That earlier model is a prerequisite, not the result of the simulator run. [1][4][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Simulator breadth is a training property"
+    },
+    {
+      "t": "p",
+      "x": "The model card lists 13,890 interactive scenarios across seven simulators, five physics and rendering engines, and ten robot embodiments. Those figures describe the authors' training setup. They are not counts of real robots or evidence that the same agent performs equally well in each environment. The project asks whether variation in simulated appearances, dynamics and robot bodies helps a policy transfer beyond any one simulator's familiar patterns. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A common interface across different environments"
+    },
+    {
+      "t": "p",
+      "x": "The technical report describes a shared interface for observations and actions. The agent can use colour and depth images to reason about 3D position and can propose short sequences of movements. The environment's execution component interprets those actions. Keeping that interface separate from the simulator lets the team compare different virtual tasks without claiming that all the robots or sensors are interchangeable. The project also documents a separate training infrastructure and scheduling strategy. [1][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Look at the controlled comparison before drawing a conclusion"
+    },
+    {
+      "t": "p",
+      "x": "The report compares training setups using different mixes of simulators. Some compare the same number of training steps; other rows differ in budget or curriculum. The specific effect of adding simulation environments is therefore best discussed using the relevant controlled comparison, not every difference between Stage1 and the final model. The public checkpoint captures the end of the full programme, which includes additional tasks and longer action sequences. [1][4][6]"
+    },
+    {
+      "t": "p",
+      "x": "This approach is about collecting useful experience under different conditions. A reader trying to assess hardware applicability still needs the separate physical trials, including their tasks and robot platform. No count of training scenarios can substitute for those conditions. [1][4]"
+    },
+    {
+      "t": "p",
+      "x": "Changing a condition in a familiar simulator is also different from trying a simulator the model did not encounter during training. The study discusses both cases. A result should identify which kind of change was tested. That is a narrower claim than transfer to any simulator or physical robot. [1][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RUA-R1 model card and evaluation tables",
+      "url": "https://huggingface.co/RLinf/RUA-R1",
+      "publisher": "RLinf",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hub file list, base model and license",
+      "url": "https://huggingface.co/api/models/RLinf/RUA-R1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen3.8-27B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "publisher": "Qwen",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RUA-R1 methods and experiments",
+      "url": "https://arxiv.org/html/2612.41437",
+      "publisher": "RUA-R1-Team / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "RLinf reproduction branch for RUA-R1",
+      "url": "https://github.com/RLinf/RLinf/tree/reproduce/rua-r1",
+      "publisher": "RLinf",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Stage1 interim checkpoint card",
+      "url": "https://huggingface.co/RLinf/RUA-R1-Stage1",
+      "publisher": "RLinf",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does learning without demonstrations mean the model used no training data?",
+      "a": "No. Post-training starts from a pretrained model and gathers interaction data in simulation. [1][4][3]"
+    },
+    {
+      "q": "Does the training show the model can immediately control any robot?",
+      "a": "No. A physical trial requires an appropriate robot and interface. [1][4]"
+    }
+  ]
+}
