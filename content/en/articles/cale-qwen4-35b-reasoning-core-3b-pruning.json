@@ -1,0 +1,137 @@
+{
+  "slug": "cale-qwen4-35b-reasoning-core-3b-pruning",
+  "lang": "en",
+  "type": "news",
+  "title": "Cale Cuts Qwen4-35B to a 3B Reasoning Core, No Retraining",
+  "dek": "Project Cale carved Alibaba's 35B Qwen4-35B-A3B down to a 2.96B reasoning core by deleting about 97 percent of its expert neurons with zero gradient training. The trivia is gone, some logic stays, and both open prototypes are early and buggy.",
+  "published": "2026-12-26T17:58:47+01:00",
+  "modified": "2026-12-26T17:58:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Project Cale",
+    "Qwen4-35B-A3B",
+    "reasoning core",
+    "model pruning",
+    "open weights",
+    "local AI",
+    "mixture of experts",
+    "MLX"
+  ],
+  "key_takeaways": [
+    "Project Cale, an open-source research effort, carved a roughly 3B reasoning core out of Alibaba's 35B Qwen4-35B-A3B without retraining or fine-tuning it. [1][3][4]",
+    "The team scored the routed mixture-of-experts neurons, deleted about 97 percent of them and refit the surviving weights mathematically, a method the project calls zero-SGD geometric pruning. [1][2][4]",
+    "Two prototypes are downloadable from Hugging Face: a 2.96B pure BF16 core in a 5.65 GB file and a newer 5.9B MLX core that fits on 16 GB Apple Silicon Macs. [1][2][3]",
+    "In the project's own checks the small core leaked none of 13 memorised trivia answers, while the 5.9B version solved 8 to 9 of 12 multi-turn coding and tool tasks against 11 of 12 for the full model. [1][2][3]",
+    "The limits are blunt: the 2.96B version scored 0 of 69 on the project's strict coding and logic battery, and the 5.9B version loops fairly often and rambles on trivia. [2][3]",
+    "Weights carry the Apache 2.0 licence and the research code is MIT, but both checkpoints are labelled early research prototypes, not production models. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Stone sculptor workshop in pale blue evening window light with a large rough stone block on a workbench, a small polished blue stone core beside it, chisels, mallets and stone dust",
+    "caption": "A small core carved from a much larger block: Cale prunes Qwen4-35B-A3B down to about 3B parameters without retraining. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "What if a large AI model is mostly a memorised encyclopedia wrapped around a much smaller part that actually thinks? That is the question Project Cale set out to test, and its answer is now downloadable. The open-source team carved a reasoning core of about 3 billion parameters out of Alibaba's 35B Qwen4-35B-A3B, with no retraining and no fine-tuning, and published two prototypes on Hugging Face. Reporting on the experiment spread on 26 December 2026, after a developer described the work on X on 21 December. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Deleting 97 percent of the experts"
+    },
+    {
+      "t": "p",
+      "x": "Qwen4-35B-A3B is a mixture-of-experts model, so much of its bulk sits in specialised expert neurons that a router activates per input. Cale scored those routed neurons, deleted about 97 percent of them and adjusted the surviving weights mathematically, using least-squares refitting after the cut. The project calls this zero gradient training, or zero SGD: the model was trimmed rather than taught anything new. The same repository also describes specialist cartridges that delete 87.5 percent of routed neurons and small classifiers that delete 99.5 to 99.9 percent. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Two prototypes, two trade-offs"
+    },
+    {
+      "t": "p",
+      "x": "The smaller checkpoint is a 2.961B pure BF16 core with 36 layers in a single 5.65 GB file, with the parent model's 20.5B n-gram table removed entirely. The project reports 26.2 tokens per second on an Apple M5 using 6.04 GB of memory. The newer 5.9B MLX version downloads at about 22.7 GB because it keeps a 12.8 GB table memory-mapped on the SSD, while resident RAM stays near 9.9 GB, so it fits on 16 GB Apple Silicon Macs. Neither needs the 35B parent at inference time, and the weights carry the Apache 2.0 licence while the research code is MIT. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Trivia gone, some logic left"
+    },
+    {
+      "t": "p",
+      "x": "The striking result is what disappeared. In the project's own check the small core leaked none of 13 memorised trivia answers, and reporting describes it forgetting facts such as capital cities while still solving logic puzzles, joining tables and using a calculator. The 5.9B version solved 8 to 9 of 12 multi-turn coding and tool tasks in the project's tests, against 11 of 12 for the full model, and 3 of 6 unseen tasks against 6 of 6. These are the project's own small test sets, not independent benchmarks, so they show a direction rather than a proven capability level. [1][2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Read the warning labels first"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Strict test failure: the 2.96B version scored 0 of 69 on the project's strict coding and logic battery and is kept online mainly for reproducibility. [2][3]",
+        "Looping: the 5.9B version still loops fairly often on unfamiliar prompts and long thinking chains, and rambles on trivia instead of cleanly saying it does not know. [3]",
+        "Custom format: standard MLX loaders do not understand the pruned sparse layout, so the included runner is required. [3]",
+        "Evidence: all scores come from the project's own pipeline, with no broad independent evaluation against the full 35B model reported yet. [4]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Why a forgetful core could matter"
+    },
+    {
+      "t": "p",
+      "x": "A model that reasons a little but knows almost nothing sounds like a defect, yet it points at a useful split. If problem solving and stored facts can be partly separated, a small local core could work from documents you supply instead of from memorised trivia, running on a laptop rather than a server. That is the goal the developers state: capable models on laptops and phones, answering on the device. Cale is far from that today, with buggy prototypes and self-reported tests, but the reproduction scripts are public, so the claim that a 35B model hides a 3B reasoning core can now be checked by anyone. [1][4]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Project Cale's reasoning core?",
+      "a": "A cut-down version of Alibaba's Qwen4-35B-A3B made by deleting about 97 percent of its mixture-of-experts neurons without retraining, leaving a core of about 3B parameters. Two prototypes are downloadable from Hugging Face. [1][3][4]"
+    },
+    {
+      "q": "How was Qwen4-35B-A3B shrunk without training?",
+      "a": "The team scored the routed expert neurons, pruned most of them and refit the surviving weights mathematically. The project calls this zero-SGD geometric pruning, meaning no gradient training was involved. [1][2][4]"
+    },
+    {
+      "q": "What sizes can you download?",
+      "a": "A 2.96B pure BF16 core in a 5.65 GB file and a 5.9B MLX core with a download of about 22.7 GB that uses about 9.9 GB of RAM and fits on 16 GB Apple Silicon Macs. [1][2][3]"
+    },
+    {
+      "q": "Does the small core still answer factual questions?",
+      "a": "Largely no. In the project's own check it leaked none of 13 memorised trivia answers, and reporting describes it forgetting facts such as capital cities while keeping some logic and tool use. [1][2][4]"
+    },
+    {
+      "q": "How well does it perform?",
+      "a": "In the project's own tests the 5.9B version solved 8 to 9 of 12 multi-turn coding and tool tasks against 11 of 12 for the full model, while the 2.96B version scored 0 of 69 on a strict coding and logic battery. No independent benchmark is reported yet. [1][2][3]"
+    },
+    {
+      "q": "Is the Cale core ready for production use?",
+      "a": "No. Both checkpoints are labelled early research prototypes, the 5.9B version is described as certainly still buggy and prone to loops, and all results so far are self-reported. [2][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cale Experimentation: reasoning core carved from Qwen4-35B-A3B",
+      "publisher": "ParkingSoman on GitHub",
+      "url": "https://github.com/ParkingSoman/Cale_Experimentation",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen4-35B-A3B 2.96B Reasoning Core Prototype (Pure BF16, Zero PLE)",
+      "publisher": "parkingsoman on Hugging Face",
+      "url": "https://huggingface.co/parkingsoman/Qwen4-35B-A3B-3B-Reasoning-Core-BF16",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen4-35B-A3B 5.9B Reasoning Core (Early Prototype, MLX)",
+      "publisher": "parkingsoman on Hugging Face",
+      "url": "https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Project Cale strips 97% of MoE neurons from Alibaba's Qwen model, says reasoning survives",
+      "publisher": "Crypto Briefing",
+      "url": "https://cryptobriefing.com/project-cale-qwen-reasoning-core-pruning/",
+      "accessed": "2026-12-26"
+    }
+  ]
+}
