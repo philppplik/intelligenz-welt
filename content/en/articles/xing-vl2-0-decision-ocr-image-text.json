@@ -1,0 +1,89 @@
+{
+  "slug": "xing-vl2-0-decision-ocr-image-text",
+  "lang": "en",
+  "type": "news",
+  "title": "How Xing-VL2.0 Decision uses text in images",
+  "dek": "Xing-VL2.0 Decision ships an OCR component to read text during classification. That can inform a choice without guaranteeing a correct reading.",
+  "published": "2026-12-26T12:55:59+01:00",
+  "modified": "2026-12-26T12:55:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XingChen-AGI",
+    "Multimodale KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The file list separates OCR detection and recognition models. [1][2][3]",
+    "The reference pipeline does not use OCR on every path. [1]",
+    "The card warns about missed words and background text. [1]"
+  ],
+  "hero": {
+    "alt": "Optical scanner with a film strip",
+    "caption": "Optical scanner with a film strip.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Xing-VL2.0 Decision release includes OCR alongside the main checkpoint. OCR is optical character recognition. The model card identifies a small PP-OCRv6 configuration, and the file list separates detection and recognition assets. Reading visible text can help the pipeline score options on a question about a label. It does not change what the model returns. The documented result still selects from supplied answers, rather than returning a transcript or marking the location of every recognized word in the image. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Settings are not guarantees of accuracy"
+    },
+    {
+      "t": "p",
+      "x": "The reference configuration lists a 960-pixel side limit, a minimum confidence setting of 0.30 and up to 1,024 OCR tokens. These numbers describe the processing configuration. They do not show how accurately a particular sign or small label is read. The developer says OCR can miss words or pick up background text. Test images with relevant and irrelevant writing separately if the task depends on reading. A failed selection could reflect the wording of the question, the choices or what the image processing identified. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Different inputs can take different paths"
+    },
+    {
+      "t": "p",
+      "x": "The card describes conditional review and scoring steps rather than identical processing for every request. Its camera-motion pair path skips OCR. A workflow should not assume the same text extraction for every type of image or the same number of scoring passes. The reference settings are relevant when comparing errors, because otherwise a difference might be attributed to the weights when the processing path or the inputs also changed. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A practical check still needs images"
+    },
+    {
+      "t": "p",
+      "x": "A useful comparison could include authorized images with a clear label, distracting background writing and poor visibility. Check whether the selection answers the intended question rather than merely following whatever text was easiest to recognize. We inspected the file list and documentation without processing images. The files establish that the pipeline can use OCR; they do not establish an independent accuracy result for reading text in a particular application. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Reading obvious text and linking a label to the correct object are separate tasks. A small evaluation can distinguish them by using the same kinds of labels with different placements and background clutter. The result remains a choice, so it does not reveal which characters the recognizer read correctly or where a failure arose. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing-VL2.0 Decision model card",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision Hub metadata",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision file list",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it output a free-form transcript?",
+      "a": "No. The documented prediction remains a selection from the supplied options. [1]"
+    },
+    {
+      "q": "Does the OCR threshold guarantee correct characters?",
+      "a": "No. It is a setting of the reference pipeline rather than an accuracy promise. [1]"
+    }
+  ]
+}

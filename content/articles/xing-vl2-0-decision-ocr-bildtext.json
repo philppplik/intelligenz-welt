@@ -1,0 +1,113 @@
+{
+  "slug": "xing-vl2-0-decision-ocr-bildtext",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie Xing-VL2.0 Decision Text im Bild nutzt",
+  "dek": "Die Pipeline von Xing-VL2.0 Decision kann Schrift im Bild per OCR erfassen. Das ergänzt die Bildanalyse, garantiert aber keine richtige Lesart.",
+  "published": "2026-12-26T12:55:59+01:00",
+  "modified": "2026-12-26T12:55:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XingChen-AGI",
+    "Multimodale KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Dateiliste führt getrennte OCR-Modelle für Erkennung und Lesung. [1][2][3]",
+    "Der Modellweg nutzt OCR nicht für alle Arten von Bildern. [1]",
+    "Hintergrundtext und übersehene Schrift sind dokumentierte Grenzen. [1]"
+  ],
+  "hero": {
+    "alt": "Optischer Scanner mit einem Filmstreifen",
+    "caption": "Optischer Scanner mit einem Filmstreifen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Xing-VL2.0-Decision-20261215 enthält neben dem Hauptcheckpoint OCR-Komponenten. Das Kürzel steht für optische Zeichenerkennung. Laut Modellkarte nutzt die Pipeline eine kleine PP-OCRv6-Ausführung. Die Dateiliste weist getrennte Modelle für das Auffinden und Lesen von Schrift aus. Der erkannte Bildtext kann bei einer Frage helfen, deren Antwort etwa auf einer Beschriftung beruht. Er ändert aber nicht die Form des Ergebnisses. Der Checkpoint bleibt ein Modell, das eine Auswahl aus vorgegebenen Antworten liefert. Er ist keine Schnittstelle für frei formulierte Transkriptionen oder Rahmen um gefundene Wörter. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Grenzen die Karte nennt"
+    },
+    {
+      "t": "p",
+      "x": "Die Referenzkonfiguration nennt für OCR 960 Pixel Seitenlimit, eine Mindestschwelle von 0,30 und bis zu 1.024 OCR-Tokens. Diese Zahlen beschreiben Parameter der Verarbeitung. Sie geben nicht an, wie zuverlässig ein kleines Schild oder ein schlecht beleuchteter Schriftzug erkannt wird. Die Karte warnt ausdrücklich davor, dass Text fehlen oder unbeabsichtigt Text aus dem Hintergrund berücksichtigt werden kann. Für einen Vergleich sind Bilder mit und ohne lesbare Schrift sinnvoll, damit eine Verschiebung der Auswahl nicht vorschnell einer einzelnen Komponente zugeschrieben wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Nicht jede Anfrage läuft gleich ab"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt bedingte Schritte für Bildprüfung und zusätzliche Bewertung. Bei Paaren für Kamerabewegung gibt es laut Beschreibung einen getrennten Pfad ohne OCR. Man sollte daher nicht voraussetzen, dass alle Bilder denselben Weg nehmen oder dass die Pipeline immer dieselbe Zahl von Bewertungen ausführt. Der Modellname allein sagt nicht, welcher Pfad für die konkrete Anfrage gewählt wurde. Beim Interpretieren eines gescheiterten Beispiels zählen Bild, Optionsformulierung und verwendete Referenzpipeline gemeinsam. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie OCR-Fehler sichtbar werden können"
+    },
+    {
+      "t": "p",
+      "x": "Ein kleiner Versuch mit passenden, rechtmäßig nutzbaren Bildern könnte eine richtige Beschriftung, ablenkende Hintergrundschrift und schlecht lesbare Varianten getrennt betrachten. Ziel wäre nicht nur eine hohe Zahl für die gewählte Antwort, sondern ein nachvollziehbarer Bezug zur eigentlichen Frage. Wir haben die Komponenten und ihre dokumentierten Grenzen geprüft, aber kein Bild verarbeitet. Die Existenz eines OCR-Moduls belegt damit die Möglichkeit zusätzlicher Bildtextverarbeitung und keine gemessene Lesegenauigkeit. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Antwort kann durch den Text im Bild plausibler werden, ohne dass sich aus dem Ergebnis ablesen lässt, ob alle sichtbaren Zeichen richtig erkannt wurden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein weiterer Unterschied ist, ob die Antwort eine abgelesene Zeichenfolge oder einen Bezug zwischen Schrift und Objekt erfordert. Ein Vorversuch sollte solche Fälle getrennt markieren. Die Pipeline kann das Ergebnis beeinflussen, ohne diese Zwischenschritte als eigenen Text zurückzugeben. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing-VL2.0 Decision model card",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision Hub metadata",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision file list",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Gibt Xing-VL2.0 Decision eine frei erzeugte Transkription zurück?",
+      "a": "Nein. Der veröffentlichte Ausgang ist weiterhin die Wahl aus vorgegebenen Antworten. [1]"
+    },
+    {
+      "q": "Ist die OCR-Schwelle eine Garantie für korrekte Zeichen?",
+      "a": "Nein. Sie gehört zur veröffentlichten Referenzkonfiguration, nicht zu einer Qualitätszusage. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Die Pipeline von Xing-VL2.0 Decision kann Schrift im Bild per OCR erfassen. Das ergänzt die Bildanalyse, garantiert aber keine richtige Lesart.",
+  "related": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-antwortoptionen-scores",
+    "xing-vl2-0-decision-bf16-readout-paket",
+    "xing-vl2-0-decision-index-0-3-benchmark"
+  ],
+  "short_answer": "Die veröffentlichte Pipeline umfasst PP-OCRv6 für Texterkennung. Der erkannte Text kann die Auswahl zu einer Bildfrage ergänzen. Die Karte nennt Grenzen für Bildgröße, OCR-Text und Erkennungsschwelle. Fehlerhafte Zeichen, Hintergrundtext und Aufgaben ohne OCR bleiben mögliche Unterschiede in der Auswertung, die eine einzelne Antwort nicht erklärt.",
+  "internal_link_proposals": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-antwortoptionen-scores",
+    "xing-vl2-0-decision-bf16-readout-paket",
+    "xing-vl2-0-decision-index-0-3-benchmark"
+  ],
+  "backlink_proposals": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-antwortoptionen-scores"
+  ]
+}

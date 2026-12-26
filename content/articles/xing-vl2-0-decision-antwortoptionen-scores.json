@@ -1,0 +1,103 @@
+{
+  "slug": "xing-vl2-0-decision-antwortoptionen-scores",
+  "lang": "de",
+  "type": "news",
+  "title": "Xing-VL2.0 Decision: Warum die Optionen zählen",
+  "dek": "Xing-VL2.0 Decision bewertet übergebene Antworten. Wie relative Scores, Antwortcodes und der Sonderfall mit einer einzelnen Option einzuordnen sind.",
+  "published": "2026-12-26T12:55:59+01:00",
+  "modified": "2026-12-26T12:55:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XingChen-AGI",
+    "Multimodale KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Der Antworttext stammt aus der übergebenen Liste. [1]",
+    "Die dokumentierten Schnittstellen lassen bis zu 255 Optionen innerhalb des Kontextlimits zu. [1][2]",
+    "Eine einzige Option erhält immer Wahrscheinlichkeit eins. [1]"
+  ],
+  "hero": {
+    "alt": "Messingschalter und Metallplatten",
+    "caption": "Messingschalter und Metallplatten.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Xing-VL2.0 Decision ist als Auswahlmodell ausgelegt. Eine Anfrage übergibt Bilder, eine Frage und einen Satz möglicher Antworten. Die Auswertung liefert einen Code, den Text der ausgewählten Antwort und einen Score für jede mitgegebene Möglichkeit. Der Antworttext ist somit nicht frei erzeugt. Das begrenzt die Form der Ausgabe und erleichtert die Zuordnung zu einer Liste. Es verhindert aber nicht, dass die Liste die richtige Antwort auslässt. Wenn alle Kandidaten schlecht passen, sollte eine Anwendung den ausgewählten Kandidaten nicht als ungeprüfte Wahrheit weiterreichen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei einer einzigen Option passiert"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt für die Python- und JSONL-Schnittstellen ein bis 255 Optionen im Rahmen des Kontextlimits. Die Codes beginnen mit A bis Z und setzen sich danach mit zweibuchstabigen Codes fort. Die Karte nennt ausdrücklich den Sonderfall einer einzelnen Option: Die Wahrscheinlichkeit ist dann immer eins. In diesem Fall bedeutet der Wert nicht, dass das Modell das Bild eindeutig erkannt hat. Es gibt schlicht keine andere angebotene Auswahl. Dieser Fall macht sichtbar, warum sich relative Werte nicht ohne Prüfung als Entscheidungssicherheit deuten lassen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Formulierung dazugehört"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt Wortlaut und Reihenfolge als mögliche Einflüsse. Ob ähnliche Antworten verwechselt werden oder ein engerer Optionssatz robuster ist, muss für die tatsächliche Aufgabe geprüft werden. Ein Vergleich wäre sinnvoll, wenn die gleichen Bilder mit unterschiedlich geordneten, aber ansonsten gleichen Kandidaten untersucht werden. Dabei sollte man Auswahl und relative Werte getrennt aufzeichnen. Eine Änderung bedeutet nicht automatisch, dass sich im Bild etwas geändert hat. Sie kann auch mit der Fragestellung zusammenhängen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Kein Ersatz für andere Ausgabeformen"
+    },
+    {
+      "t": "p",
+      "x": "Das Modell liefert keine Koordinaten, Boxen und keine Beschreibung außerhalb der Kandidaten. Wenn eine Aufgabe eine Begründung oder eine Position braucht, reicht die veröffentlichte Auswahl nicht aus. Bei folgenreichen Entscheidungen empfiehlt die Karte menschliche Prüfung. Wir haben die Schnittstellenspezifikation geprüft und keine eigenen Vorhersagen erzeugt. Wer einen Schwellenwert erwägt, sollte ihn daher nicht aus einem Beispielwert oder aus der festen Eins bei einer einzelnen Option ableiten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Anwendung kann beispielsweise eine passend definierte Unbekannt-Option vorsehen, wenn nicht jedes Bild in eine vorhandene Klasse gehört. Diese Entscheidung muss sie selbst treffen. Der Checkpoint erfindet keine weitere Kategorie. Ob eine solche Option hilft, hängt wiederum von ihrer Formulierung und von den Bildern ab. Ein hoher Score für eine vorhandene Option beantwortet die Abdeckungsfrage nicht. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing-VL2.0 Decision model card",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision classifier configuration",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/resolve/main/decision_config.json",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die Scores eine kalibrierte Trefferwahrscheinlichkeit?",
+      "a": "Die Karte beschreibt relative Werte für die mitgegebenen Optionen und rät zur Prüfung auf eigenen Daten. [1]"
+    },
+    {
+      "q": "Gibt das Modell einen Rahmen um das gewählte Objekt aus?",
+      "a": "Nein. Die Ausgabe ist eine Antwortauswahl, keine Lokalisierung. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Xing-VL2.0 Decision bewertet übergebene Antworten. Wie relative Scores, Antwortcodes und der Sonderfall mit einer einzelnen Option einzuordnen sind.",
+  "related": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-ocr-bildtext",
+    "xing-vl2-0-decision-bf16-readout-paket",
+    "xing-vl2-0-decision-index-0-3-benchmark"
+  ],
+  "short_answer": "Der Checkpoint liefert den Code und Text der gewählten Option sowie relative Scores. Laut Karte sind in Python und JSONL ein bis 255 Optionen innerhalb des Kontextlimits möglich. Eine einzelne Option erhält immer den Wert eins. Das zeigt, warum hohe Werte nicht automatisch bedeuten, dass die Antwort sachlich stimmt.",
+  "internal_link_proposals": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-ocr-bildtext",
+    "xing-vl2-0-decision-bf16-readout-paket",
+    "xing-vl2-0-decision-index-0-3-benchmark"
+  ],
+  "backlink_proposals": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-ocr-bildtext"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "flexvlm-9b-flexbench-steer-egoblind-results",
+  "lang": "en",
+  "type": "news",
+  "title": "FlexVLM-9B: Why Main and EgoBlind differ",
+  "dek": "XPeng reports 75.35 percent Steer on FlexBench-Main and 21.56 percent on EgoBlind. Continue describes a different set of cases in the same benchmark.",
+  "published": "2026-12-26T12:52:29+01:00",
+  "modified": "2026-12-26T12:52:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XPeng Robotics",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Steer is 75.35 percent on Main and 21.56 percent on EgoBlind. [1]",
+    "Continue is 93.43 percent on Main and 99.54 percent on EgoBlind. [1]",
+    "The developer identifies EgoBlind as held out and out of domain. [1][2]"
+  ],
+  "hero": {
+    "alt": "Two stopwatches",
+    "caption": "Two stopwatches.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The FlexVLM-9B model card provides results on FlexBench at 16 tokens per tick. It lists Steer at 75.35 percent and Continue at 93.43 percent on Main. On EgoBlind, the reported figures are 21.56 and 99.54 percent. The action categories are not a single measure of overall accuracy. The splits also contain different conditions rather than repeats of one test. XPeng describes EgoBlind as out of domain and strictly held out from training. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The highest number is not always the one to cite"
+    },
+    {
+      "t": "p",
+      "x": "Steer is much lower on EgoBlind than on Main. This describes the published table without establishing which difference between the splits caused the drop. A high Continue score does not show that the system successfully identifies newly relevant events in that split. A reader interested in the latter should keep the Steer figure and the named split together. An aggregate statement could hide precisely the difference the benchmark was built to study. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "First mention is expressed as a token position"
+    },
+    {
+      "t": "p",
+      "x": "The card also reports mean first-mention start token positions of 15.8 on Main and 42.8 on EgoBlind. These are positions in text, not milliseconds, video frame rates or measured warning times. A separate timing study would need the specific video capture, runtime and output setup. Those measurements matter if the claim concerns real-time playback or a person's response to an update. They do not appear simply because a benchmark records when the text first mentions something. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Check the source material before comparing"
+    },
+    {
+      "t": "p",
+      "x": "The project documents training overlap with PaSBench-Video. The FlexBench-Main results should not be treated as independently measured results on the original PaSBench-Video benchmark. XPeng also says the EgoBlind evaluation does not establish suitability for direct navigation. We reviewed the provider's tables without running the checkpoint. Keep the named score, split and setting together, especially where the difference between continuing an existing description and reporting a new event is relevant. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A useful benchmark comparison also needs to retain the task definition. In FlexBench, the target can change when the incoming window reaches the annotated event. That makes the score dependent on the annotation and the chosen representation of time. A score for changing the text at the right moment should not be reported as if it measured whether every sentence describes every frame correctly. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FlexVLM-9B model card and FlexBench results",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs research repository and task definitions",
+      "url": "https://github.com/xpeng-robotics/FlexVLMs",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 99.54 percent an overall field success rate?",
+      "a": "No. It is the reported Continue result on the EgoBlind split. [1]"
+    },
+    {
+      "q": "Is the first-mention number a time in milliseconds?",
+      "a": "No. The column gives the token position of the first mention. [1]"
+    }
+  ]
+}

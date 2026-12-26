@@ -1,0 +1,83 @@
+{
+  "slug": "flexvlm-9b-reorient-continue-new-video-frames",
+  "lang": "en",
+  "type": "news",
+  "title": "When new frames redirect FlexVLM-9B's text",
+  "dek": "FlexVLM-9B chooses whether to redirect or continue an unfinished description. The action describes its text, not a command to move a device or vehicle.",
+  "published": "2026-12-26T12:52:29+01:00",
+  "modified": "2026-12-26T12:52:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XPeng Robotics",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The decision uses incoming frames and an unfinished description. [1][2]",
+    "The output includes a learned action token and more text. [1]",
+    "Redirecting a description is not controlling a device. [1][2]"
+  ],
+  "hero": {
+    "alt": "Switch on two branching rails",
+    "caption": "Switch on two branching rails.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "FlexVLM-9B addresses a video description that is already underway. Its documentation describes a prompt with initial video frames, an unfinished response and a window of newer frames. The checkpoint produces a learned REORIENT or CONTINUE action token, then continues in text. The action says how the description should change, rather than commanding a physical device to move. A decision about a text continuation and a decision about physical safety are not interchangeable, even if both rely on frames from a camera. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Keep going unless the change matters"
+    },
+    {
+      "t": "p",
+      "x": "The evaluation assigns the reorientation target when the new window reaches a marked event tick and the continuation target before it. That lets it distinguish missing a relevant new event from interrupting a description unnecessarily. If the model always changed the topic, it would not show that it can keep relevant text going. If it always continued, it would not show that it can report a new event appropriately. When comparing approaches, include both cases and specify what the expected response is. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Benchmark ticks are not camera latency"
+    },
+    {
+      "t": "p",
+      "x": "The project uses multiple token-per-tick settings; the model card shows results at 16. These settings help define the evaluation. They do not establish how long a live camera pipeline or app takes to display a redirected description. A timing claim would have to specify frame capture, delivery, the model and the moment when a reader sees or hears the change. More incoming frames can change what is known without establishing that the model reacts within a predictable number of milliseconds. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Keep the claim at the model's level"
+    },
+    {
+      "t": "p",
+      "x": "The published release is about identifying the next kind of text action in a task defined by the project. It does not establish capability for navigation, safe driving or emergencies. Those uses are explicitly excluded by the card. We read the model and benchmark documentation without testing a clip. Actual accuracy and time to an updated description are different quantities, even when both are relevant to a video interface. No separate measurement is inferred here. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A useful review would keep the original partial sentence with the new frames and the expected trigger. That makes it possible to judge what actually changed in the continuation rather than giving credit for any change of wording. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FlexVLM-9B model card and FlexBench results",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs research repository and task definitions",
+      "url": "https://github.com/xpeng-robotics/FlexVLMs",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does each incoming frame require a new topic?",
+      "a": "No. The evaluation includes cases in which the ongoing description should continue. [2]"
+    },
+    {
+      "q": "Does 16 tokens per tick measure latency?",
+      "a": "No. It describes a benchmark setting, not the measured time between the camera and output. [1][2]"
+    }
+  ]
+}

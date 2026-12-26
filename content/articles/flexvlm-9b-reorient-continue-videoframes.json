@@ -1,0 +1,107 @@
+{
+  "slug": "flexvlm-9b-reorient-continue-videoframes",
+  "lang": "de",
+  "type": "news",
+  "title": "FlexVLM-9B: Wann ein neuer Frame den Text umlenkt",
+  "dek": "FlexVLM-9B unterscheidet Fortsetzen von Umlenken, wenn neue Videoframes eintreffen. Die Aktion beschreibt den Text und keine Entscheidung über ein Gerät.",
+  "published": "2026-12-26T12:52:29+01:00",
+  "modified": "2026-12-26T12:52:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XPeng Robotics",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Neue Frames und ein offener Textanfang bilden den Entscheidungskontext. [1][2]",
+    "Das Modell gibt ein gelerntes Aktionstoken und eine Textfortsetzung aus. [1]",
+    "Umlenken ist eine Änderung der Beschreibung, keine Aktion an einem Gerät. [1][2]"
+  ],
+  "hero": {
+    "alt": "Weiche mit zwei Schienenpfaden",
+    "caption": "Weiche mit zwei Schienenpfaden.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "FlexVLM-9B bearbeitet eine Situation, in der zu einer bereits begonnenen Videobeschreibung weitere Bilder hinzukommen. Laut Modellkarte erhält der Checkpoint ursprüngliche Frames, einen unvollständigen Text und die neuen Frames. Nach ihrem Eintreffen wählt er ein gelerntes Aktionstoken: REORIENT oder CONTINUE. Darauf folgt die Fortsetzung als Text. Die Ausgabe legt fest, worauf sich die Beschreibung jetzt bezieht. Sie stellt keine Anweisung dar, einen Gegenstand oder ein Fahrzeug zu bewegen. Die Fähigkeit, einen Satz bei neuen Informationen umzulenken, ist deshalb getrennt von der Ausführung einer Handlung zu beurteilen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein neuer Frame ist kein automatisches Signal"
+    },
+    {
+      "t": "p",
+      "x": "Im Prüfaufbau ist die passende Aktion davon abhängig, ob das neue Bildfenster den markierten Zeitpunkt eines relevanten Ereignisses erreicht. Andere Fenster sollen die ursprüngliche Beschreibung nicht überflüssig machen. Dieses Design bewertet zwei Fehlerarten: Ein System kann bei einem wichtigen Ereignis zu lange weiterreden oder die Beschreibung unnötig bei jeder Änderung unterbrechen. Eine fortgesetzte Antwort ist nicht immer falsch, und ein Themenwechsel ist nicht immer richtig. Beide Fälle gehören deshalb in die Beispielauswahl für einen Vergleich. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zeiteinheit ist Teil des Versuchs"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt beschreibt Varianten mit 8, 16 oder 32 Tokens pro Tick. Die Modellkarte veröffentlicht ihre Ergebnistabelle für 16. Ein Tick des Versuchs ist kein unabhängig gemessener Zeitwert für eine Kamera oder einen Player. Für Ende-zu-Ende-Zeiten müsste man die Aufnahme, die Übertragung der Bilder und den Beginn des neuen Textes in derselben Anwendung messen. Auch die Frage, wann ein Ereignis sichtbar wird, hängt davon ab, welche Fenster tatsächlich an das Modell übergeben werden. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Worauf sich die Klassifikation beschränkt"
+    },
+    {
+      "t": "p",
+      "x": "Die Aktionstokens zeigen die dokumentierten Antwortkategorien auf. Sie prüfen nicht, welche autonome Handlung in einem realen Raum sinnvoll wäre. Die Modellkarte schließt direkte Nutzung für Navigation, Fahren und Notfälle ausdrücklich aus. Wir haben den Ablauf der Auswertung gelesen, aber keine Videos hochgeladen, keine Ausgaben erzeugt und keine Zeitmessung vorgenommen. Wer den Checkpoint beschreibt, sollte daher die Textentscheidung benennen und ihr keine eigene Sicherheitsfunktion zuschreiben. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Eine schnelle Ausgabe wäre ebenso wenig ein Beleg für eine richtige Entscheidung wie eine richtige Ausgabe für geringe Verzögerung. Beides ist getrennt zu messen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Schon in einem Forschungstest lohnt es sich, den alten Satz und das neue Bildfenster nebeneinander zu betrachten. Dann lässt sich prüfen, ob die Änderung zum relevanten Ereignis passt, anstatt bloß eine andere Formulierung als Erfolg zu zählen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FlexVLM-9B model card and FlexBench results",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs research repository and task definitions",
+      "url": "https://github.com/xpeng-robotics/FlexVLMs",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Muss ein neuer Frame immer eine andere Antwort auslösen?",
+      "a": "Nein. Der Prüfaufbau enthält Fälle, in denen die Beschreibung beim bisherigen Verlauf bleiben soll. [2]"
+    },
+    {
+      "q": "Sind 16 Tokens pro Tick eine Latenzangabe?",
+      "a": "Nein. Das ist eine Einstellung des veröffentlichten Prüfaufbaus, keine gemessene Zeit vom Bild bis zur Antwort. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "FlexVLM-9B unterscheidet Fortsetzen von Umlenken, wenn neue Videoframes eintreffen. Die Aktion beschreibt den Text und keine Entscheidung über ein Gerät.",
+  "related": [
+    "flexvlm-9b-xpeng-video-beschreibung-start",
+    "flexvlm-9b-flexbench-steer-egoblind",
+    "flexvlm-9b-sft-opd-forward-kl-stufen",
+    "flexvlm-9b-offen-lizenz-forschung-sicherheit"
+  ],
+  "short_answer": "Wenn neue Videoframes eintreffen, berücksichtigt FlexVLM-9B die begonnene Beschreibung. Es gibt laut Modellkarte ein gelerntes Token für Umlenken oder Fortsetzen aus und schreibt danach weiter. Damit behandelt es eine zeitliche Entscheidung im Text. Die Dokumentation verspricht keine gemessene Reaktion innerhalb fester Millisekunden.",
+  "internal_link_proposals": [
+    "flexvlm-9b-xpeng-video-beschreibung-start",
+    "flexvlm-9b-flexbench-steer-egoblind",
+    "flexvlm-9b-sft-opd-forward-kl-stufen",
+    "flexvlm-9b-offen-lizenz-forschung-sicherheit"
+  ],
+  "backlink_proposals": [
+    "flexvlm-9b-xpeng-video-beschreibung-start",
+    "flexvlm-9b-flexbench-steer-egoblind"
+  ]
+}

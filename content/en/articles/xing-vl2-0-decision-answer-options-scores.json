@@ -1,0 +1,83 @@
+{
+  "slug": "xing-vl2-0-decision-answer-options-scores",
+  "lang": "en",
+  "type": "news",
+  "title": "Why the options matter in Xing-VL2.0 Decision",
+  "dek": "Xing-VL2.0 Decision scores answers supplied in the request. Its relative scores and the single-choice case show why a high value is not always confidence.",
+  "published": "2026-12-26T12:55:59+01:00",
+  "modified": "2026-12-26T12:55:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XingChen-AGI",
+    "Multimodale KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The answer text comes from the provided list. [1]",
+    "The Python and JSONL interfaces accept up to 255 choices within the context limit. [1][2]",
+    "A single supplied choice always receives probability one. [1]"
+  ],
+  "hero": {
+    "alt": "Brass toggle and metal plates",
+    "caption": "Brass toggle and metal plates.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Xing-VL2.0 Decision is a choice classifier. The request supplies one or more images, a question and possible answers. The result includes a selection code, the text of the chosen item and scores for each supplied choice. The text was present in the request rather than independently written by the model. That makes the result easier to map to a predefined set of labels. It does not ensure that the correct answer is present, or establish the quality of the choices when none fits the image. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The single-choice case makes the limit clear"
+    },
+    {
+      "t": "p",
+      "x": "The model card says the Python and JSONL interfaces accept one to 255 choices within the context limit. Codes begin with A through Z and continue with two-letter codes. The card explicitly says that with one choice its probability is always one. That value does not demonstrate whether the image actually supports the statement, because the request supplies no alternative. Relative scores should not be interpreted as a guarantee independent of the supplied set. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wording and order can affect the result"
+    },
+    {
+      "t": "p",
+      "x": "The documentation notes that question wording and choice order can change the response. A practical evaluation could use the same authorized images, keep the content of the options constant and change only their order. Record the selection separately from the score distribution. A different result does not necessarily mean an image changed; the options and the form of the prompt are part of the input. Avoid setting a decision threshold from one demonstration. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Match the request to the possible output"
+    },
+    {
+      "t": "p",
+      "x": "The model does not draw boxes, return coordinates or compose a new explanation. If a task needs any of those things, the released interface is not enough. The model card also recommends human review for consequential moderation. We checked the interface description without running predictions or estimating score calibration. In a real evaluation, make sure the intended choices cover the relevant situations and check what happens when none is a good match. [1]"
+    },
+    {
+      "t": "p",
+      "x": "If a project needs a way to handle uncertainty or images outside its labels, that behavior has to be represented or handled by the application. The checkpoint does not create a new answer choice by itself. Adding an explicit fallback option changes the set that the model evaluates, so it deserves testing rather than an automatic assumption of safety. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing-VL2.0 Decision model card",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision classifier configuration",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/resolve/main/decision_config.json",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do scores give calibrated confidence?",
+      "a": "The card describes relative values and calls for validation on the intended data before setting thresholds. [1]"
+    },
+    {
+      "q": "Can the model point to the chosen object?",
+      "a": "No. It returns a choice, not coordinates or a box. [1]"
+    }
+  ]
+}

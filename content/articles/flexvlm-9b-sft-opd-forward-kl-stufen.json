@@ -1,0 +1,119 @@
+{
+  "slug": "flexvlm-9b-sft-opd-forward-kl-stufen",
+  "lang": "de",
+  "type": "news",
+  "title": "FlexVLM-9B: SFT, Destillation und Forward-KL",
+  "dek": "FlexVLM-9B ist der Destillationscheckpoint. SFT und Forward-KL gehören zur selben Forschungsreihe und sind separat gelistete Vergleichsstände.",
+  "published": "2026-12-26T12:52:29+01:00",
+  "modified": "2026-12-26T12:52:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XPeng Robotics",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Der Hauptcheckpoint ist das Endergebnis der zweiten Trainingsstufe. [1][2]",
+    "FlexVLM-9B-SFT ist der Stand nach überwachter Stufe eins. [1][2]",
+    "Forward-KL ist als Vergleich innerhalb der FlexVLMs-Familie gelistet. [2][3]"
+  ],
+  "hero": {
+    "alt": "Ineinandergreifende Zahnräder",
+    "caption": "Ineinandergreifende Zahnräder.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "FlexVLM-9B ist laut Modellkarte der 9B-Checkpoint aus der zweiten Stufe der FlexVLMs-Familie. XPeng beginnt mit Qwen3.5-9B und verwendet zunächst ein überwachtes Training mit FlexBench-Main. Die Sammlung stellt diesen Zwischenstand separat als SFT bereit. Das Hauptmodell entsteht danach durch Destillation mit einem eingefrorenen Lehrer. In der Modellkarte wird dieser Ablauf On-Policy-Destillation genannt. Das Verfahren soll den Schüler darin trainieren, aus neuen Bildern und einer begonnenen Antwort zwischen Umlenken und Fortsetzen zu wählen. Die Varianten stehen damit in einem dokumentierten Trainingsverhältnis. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Lehrer und Schüler sehen nicht dasselbe"
+    },
+    {
+      "t": "p",
+      "x": "Der Lehrer erhält beim Training Hinweise zur Zielaktion und zu dem Ereignis. Der Schüler bekommt dagegen die Videoframes und das unvollständige Textpräfix. Die zusätzlichen Informationen des Lehrers sind damit Teil der Lernmethode. Sie sind kein Beleg, dass das veröffentlichte Modell beim Ausführen Hinweise über bereits bekannte Zielhandlungen als Eingabe benötigt. Entscheidend ist, welche Informationen jede Rolle im dokumentierten Versuch hat. Das Modell allein kennt nicht die Ereignisreferenz, die für die spätere Bewertung als Maßstab dient. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Ablagen auseinanderzuhalten sind"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter listet den Hauptcheckpoint, den SFT-Zwischenstand und eine Forward-KL-Variante. Die Karte nennt für die Hauptstufe Jensen-Shannon-Divergenz als Lernziel der Destillation. Forward-KL ist ein getrennt ausgewiesener Vergleich, nicht der Name des Lernziels in der Hauptkarte. Ebenso ist der überwachte Zwischenstand nicht identisch mit dem finalen Modell. Eine publizierte Zahl sollte deshalb den genauen Ablagenamen nennen. Es wäre irreführend, eine Ergebniszeile für FlexVLM-9B ohne weitere Belege jedem Begleitcheckpoint zuzuschreiben. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Daten und Benchmark bleiben Teil der Aussage"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt 3.465 Trainingsinstanzen aus 435 Videos bei 16 Tokens pro Tick. FlexBench-EgoBlind war laut Karte vollständig zurückgehalten. Diese Angaben unterscheiden Trainingsdaten und Auswertung, erlauben aber keinen Schluss auf jede reale Aufgabe. Wir haben die öffentlichen Dokumente geprüft und die Destillation weder trainiert noch nachgestellt. Wer die Familie vergleicht, sollte Varianten und Train-versus-Test-Split getrennt notieren, statt aus dem gemeinsamen Modellnamen gleiche Leistung abzuleiten. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Eine Ablation hilft, Unterschiede im gewählten Trainingsaufbau zu untersuchen. Sie ist kein eigener Produktstart und kein Ersatz für eine Vergleichsmessung unter denselben Bedingungen. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Die Forward-KL-Karte benennt die andere Zielfunktion ausdrücklich. Darum ist es sinnvoll, bei einem Vergleich den genauen Trainingsstand neben die Aufgaben zu schreiben. Ein Wechsel der Zielfunktion und ein Wechsel zwischen Trainingsstufen sind verschiedene Änderungen. Für keine davon liefert die gemeinsame Modellgröße allein einen Effekt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FlexVLM-9B model card and FlexBench results",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs model family",
+      "url": "https://huggingface.co/collections/xpeng-robotics/flexvlms",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLM-9B-Forward-KL ablation card",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B-Forward-KL",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs research repository and task definitions",
+      "url": "https://github.com/xpeng-robotics/FlexVLMs",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Braucht der veröffentlichte Schüler zur Nutzung die zusätzlichen Lehrerhinweise?",
+      "a": "Die Karte beschreibt sie für den Lehrer beim Training. Für die ausgewiesene Inferenz nutzt der Schüler Bilddaten und Textpräfix. [1]"
+    },
+    {
+      "q": "Sind die Benchmarkwerte auf jedes Familienmitglied übertragbar?",
+      "a": "Nein. Die Tabelle auf der Hauptkarte gehört zum dort beschriebenen Checkpoint und Setup. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "FlexVLM-9B ist der Destillationscheckpoint. SFT und Forward-KL gehören zur selben Forschungsreihe und sind separat gelistete Vergleichsstände.",
+  "related": [
+    "flexvlm-9b-xpeng-video-beschreibung-start",
+    "flexvlm-9b-reorient-continue-videoframes",
+    "flexvlm-9b-flexbench-steer-egoblind",
+    "flexvlm-9b-offen-lizenz-forschung-sicherheit"
+  ],
+  "short_answer": "XPeng Robotics beschreibt FlexVLM-9B als Checkpoint nach überwachtem Vortraining und On-Policy-Destillation. Beim Training bekam der Lehrer zusätzliche Ereignishinweise, der Schüler sah neue Bilder und den offenen Text. Die Sammlung trennt den Hauptcheckpoint, SFT und Forward-KL. Sie stehen für Forschungsstände, nicht für drei eigenständige Produktstarts.",
+  "internal_link_proposals": [
+    "flexvlm-9b-xpeng-video-beschreibung-start",
+    "flexvlm-9b-reorient-continue-videoframes",
+    "flexvlm-9b-flexbench-steer-egoblind",
+    "flexvlm-9b-offen-lizenz-forschung-sicherheit"
+  ],
+  "backlink_proposals": [
+    "flexvlm-9b-xpeng-video-beschreibung-start",
+    "flexvlm-9b-reorient-continue-videoframes"
+  ]
+}

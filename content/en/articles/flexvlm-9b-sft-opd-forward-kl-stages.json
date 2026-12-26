@@ -1,0 +1,95 @@
+{
+  "slug": "flexvlm-9b-sft-opd-forward-kl-stages",
+  "lang": "en",
+  "type": "news",
+  "title": "FlexVLM-9B: SFT, distillation and Forward-KL",
+  "dek": "FlexVLM-9B is the main distillation checkpoint. SFT and Forward-KL are separate research checkpoints in the family, not independent product launches.",
+  "published": "2026-12-26T12:52:29+01:00",
+  "modified": "2026-12-26T12:52:29+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XPeng Robotics",
+    "Video-KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The main checkpoint is from the second training stage. [1][2]",
+    "FlexVLM-9B-SFT is the supervised warm-up checkpoint. [1][2]",
+    "Forward-KL is a separate comparison within the family. [2][3]"
+  ],
+  "hero": {
+    "alt": "Interlocking gears",
+    "caption": "Interlocking gears.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "XPeng Robotics describes FlexVLM-9B as the 9B Stage 2 checkpoint of the FlexVLMs family. The project starts from Qwen3.5-9B. It first runs a supervised warm-up on FlexBench-Main, resulting in a separately listed SFT checkpoint. The main checkpoint then learns through on-policy distillation from a frozen teacher. These are distinct steps in a research release, not multiple new products. The end goal is to improve the student's choices between redirecting and continuing a description after it has seen incoming frames. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Training access is asymmetric"
+    },
+    {
+      "t": "p",
+      "x": "During distillation the teacher sees reference hints about the action and event. The student sees frames and the unfinished response prefix. The extra reference information belongs to the training setup. The model card's inference description does not require the same answers to be present in an ordinary input. A reader should distinguish what the teacher sees, what the student receives and what a later comparison uses to evaluate the result. Those are different roles in the method. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Keep the file name with the result"
+    },
+    {
+      "t": "p",
+      "x": "The developer lists both SFT and a Forward-KL comparison. The main checkpoint card reports Jensen-Shannon divergence for its distillation objective. Forward-KL is not another name for that main objective. The supervised checkpoint also represents a different stage. A score in the final checkpoint's card should not be used as a score for a companion file unless an evaluation explicitly identifies that file. The common family name does not give the variants identical results. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Dataset and model version both matter"
+    },
+    {
+      "t": "p",
+      "x": "XPeng lists 3,465 training instances from 435 videos for the primary 16-tokens-per-tick training setup. The EgoBlind split is held out, according to the model card. Those details help put the method and results in context but do not establish performance under other conditions. We reviewed the model family and documentation without running or reproducing training. Compare model versions using the same defined task and separate them from the split used to assess each result. [1][2][4]"
+    },
+    {
+      "t": "p",
+      "x": "The Forward-KL card explicitly identifies its different objective. That makes it possible to say what the ablation changes without inferring that every other part of a deployment is comparable. An evaluation still needs the same benchmark split and scoring rules to isolate the reported difference. Cite the exact checkpoint as well as the training stage. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FlexVLM-9B model card and FlexBench results",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs model family",
+      "url": "https://huggingface.co/collections/xpeng-robotics/flexvlms",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLM-9B-Forward-KL ablation card",
+      "url": "https://huggingface.co/xpeng-robotics/FlexVLM-9B-Forward-KL",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "FlexVLMs research repository and task definitions",
+      "url": "https://github.com/xpeng-robotics/FlexVLMs",
+      "publisher": "XPeng Robotics",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the privileged hints required to use the checkpoint?",
+      "a": "The hints go to the teacher during training. The documented student uses frames and the unfinished text. [1]"
+    },
+    {
+      "q": "Do the benchmark results apply to both companion checkpoints?",
+      "a": "The table in the main card describes that checkpoint and its stated setup. [1][2]"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "slug": "xing-vl2-0-decision-bf16-readout-paket",
+  "lang": "de",
+  "type": "news",
+  "title": "Xing-VL2.0 Decision: Was im BF16-Paket steckt",
+  "dek": "Das öffentliche Xing-VL2.0-Decision-Paket enthält elf BF16-Gewichtsteile, einen Readout und OCR-Komponenten. Das bestimmt die Form der verfügbaren Ausgabe.",
+  "published": "2026-12-26T12:55:59+01:00",
+  "modified": "2026-12-26T12:55:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XingChen-AGI",
+    "Multimodale KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Elf nummerierte Dateien gehören zum Hauptcheckpoint. [1][2][3]",
+    "Der Readout unterstützt die Auswahl statt freier Textgenerierung. [1][3]",
+    "Dateiliste und getestete Hardware beantworten verschiedene Fragen. [1][3]"
+  ],
+  "hero": {
+    "alt": "Gestapelte Metallplatten",
+    "caption": "Gestapelte Metallplatten.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Das Repository von Xing-VL2.0-Decision-20261215 enthält elf nummerierte Safetensors-Teile für den Hauptcheckpoint. Daneben liegen ein Readout, Konfigurationsdateien, ein Checkpoint-Index und OCR-Bestandteile. Die Modellkarte nennt Qwen3.8-27B als Backbone und gibt BF16 für die Gewichte an. Eine einzelne nummerierte Datei steht nicht für ein abgespecktes Modell. Die Auslieferung ist als Paket mit mehreren Komponenten zu lesen. Die Dateiliste dokumentiert, welche Bausteine vorliegen. Sie sagt nicht allein, welchen Speicher eine laufende Anwendung für dieselben Bilder und dieselbe Zahl von Optionen braucht. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Readout wichtig ist"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte beschreibt eine Auswahlbewertung mit linearem Readout. Das Verfahren liest eine interne Darstellung aus und bildet Scores für vorgegebene Kategorien. Es erzeugt nicht einen Satz und vergleicht dessen Wörter nachträglich mit der Liste. Die Dokumentation weist darauf hin, dass eine gewöhnliche kausale Generationsschleife diesen Klassifikationsweg nicht wiedergibt. Der veröffentlichte Referenzweg spezifiziert damit mehr als eine Gruppe von Gewichtedateien. Für Vergleiche ist festzuhalten, ob die eigentliche Auswahlpipeline oder ein anderes Verfahren mit dem Backbone verwendet wurde. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Hardwareangaben zeigen"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt eine NVIDIA A800 mit 80 GB je Prozess als Teil seiner Referenzumgebung. Daraus folgt kein Nachweis, dass jede Ausführung genau so viel Speicher benötigt oder dass der Checkpoint auf einem anderen Gerät gleich schnell arbeitet. Auch für einen Rechner mit genügend Platz auf Datenträgern bleiben separate Fragen nach Speicher bei der Ausführung und nach verfügbaren Softwarekomponenten offen. Bildgrößen, Zahl der Anfragen und bedingte Zusatzprüfungen gehören zur tatsächlichen Arbeitslast. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was mit dem Paket nicht versprochen wird"
+    },
+    {
+      "t": "p",
+      "x": "Die Hub-Metadaten zeigen einen öffentlichen, nicht gegateten Download und Apache 2.0. Das belegt keine gehostete Schnittstelle. Ein Dateitest ist außerdem keine Aussage dazu, ob die resultierende Klassifikation für einen bestimmten Einsatz hinreichend genau ist. Wir haben die Liste und die technische Beschreibung geprüft, ohne Gewichtedateien zu laden. Eine Ressourcenplanung und ein Anwendungstest sind daher getrennte Schritte, auch wenn sie beide von demselben Paket ausgehen. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Dateiumfang hilft auch beim Abgleich einer Messung. Ein Lauf, der die OCR-Assets auslässt oder andere Vorverarbeitung nutzt, ist nicht ohne Prüfung mit der Herstellerzahl für das gesamte Paket vergleichbar. Die veröffentlichten Testwerte des Anbieters gelten für die gesamte mitgelieferte Pipeline. Für einen Vergleich sollte man deshalb die Komponenten, die Eingaben und das Auswertungsverfahren gemeinsam nennen, statt nur die Version des Backbones aufzuschreiben. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing-VL2.0 Decision model card",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision Hub metadata",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision file list",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind es elf eigenständige Modelle?",
+      "a": "Nein. Die Dateien sind Teile derselben Gewichtsauslieferung. [2][3]"
+    },
+    {
+      "q": "Ist die genannte A800-Konfiguration ein garantierter Mindestwert?",
+      "a": "Nein. Die Karte nennt sie als Anbieter-Testumgebung, nicht als Nachweis für alle anderen Geräte. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Das öffentliche Xing-VL2.0-Decision-Paket enthält elf BF16-Gewichtsteile, einen Readout und OCR-Komponenten. Das bestimmt die Form der verfügbaren Ausgabe.",
+  "related": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-antwortoptionen-scores",
+    "xing-vl2-0-decision-ocr-bildtext",
+    "xing-vl2-0-decision-index-0-3-benchmark"
+  ],
+  "short_answer": "Die Veröffentlichung besteht aus elf BF16-Safetensors-Dateien für den Backbone, einem separaten Readout und OCR-Bestandteilen. Der Klassifikator bewertet vorliegende Optionen. Eine gewöhnliche generative Laufzeit bildet laut Karte dieses Ergebnis nicht einfach nach. Dateigröße und Beispielhardware sind keine Zusage, wie viel Speicher ein anderer Aufbau benötigt.",
+  "internal_link_proposals": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-antwortoptionen-scores",
+    "xing-vl2-0-decision-ocr-bildtext",
+    "xing-vl2-0-decision-index-0-3-benchmark"
+  ],
+  "backlink_proposals": [
+    "xing-vl2-0-decision-bildauswahl-release",
+    "xing-vl2-0-decision-antwortoptionen-scores"
+  ]
+}

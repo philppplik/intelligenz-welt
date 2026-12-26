@@ -1,0 +1,89 @@
+{
+  "slug": "xing-vl2-0-decision-bf16-readout-package",
+  "lang": "en",
+  "type": "news",
+  "title": "What Xing-VL2.0 Decision's BF16 package contains",
+  "dek": "The public Xing-VL2.0 Decision repository lists eleven BF16 shards, a separate readout and OCR components. The reference pipeline ranks supplied answers.",
+  "published": "2026-12-26T12:55:59+01:00",
+  "modified": "2026-12-26T12:55:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "XingChen-AGI",
+    "Multimodale KI",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The eleven numbered files belong to the main checkpoint. [1][2][3]",
+    "The readout scores options rather than generating a new answer. [1][3]",
+    "The file manifest is not a measurement of working memory. [1][3]"
+  ],
+  "hero": {
+    "alt": "Stack of separate metal plates",
+    "caption": "Stack of separate metal plates.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Xing-VL2.0 Decision repository lists eleven numbered Safetensors files. It also contains a separate readout, model settings, an index and OCR assets. The model card gives Qwen3.8-27B as its backbone and identifies the weights as BF16. The numbered shards are not independent models. They organize the files of one checkpoint. This is useful when identifying the release and planning storage, but does not establish how much working memory an app will need with particular inputs. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why a separate readout matters"
+    },
+    {
+      "t": "p",
+      "x": "The card describes a linear readout that produces scores from an internal representation. The selection is not made by generating a sentence and then matching its words against the answer list. The developer says a conventional causal generation loop does not reproduce the classifier. This is why the inference method matters as well as the weight files. A comparison needs to record whether it ran the published choice pipeline or instead used the underlying model in some other way. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The reference hardware is not a universal requirement"
+    },
+    {
+      "t": "p",
+      "x": "The developer lists an NVIDIA A800 with 80 GB per process in its reference environment. That documents the setup for its work. It neither establishes a minimum memory value for all configurations nor guarantees speed on a different device. Available space for the weight files and memory during execution answer different questions. Actual work may also include reading images, recognizing text and making additional scoring passes. Those costs cannot be inferred from the number of shards. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Public files are not a service claim"
+    },
+    {
+      "t": "p",
+      "x": "The repository is public and ungated, and the card lists Apache 2.0. The checked material does not establish hosted access for this checkpoint. We verified the listing and technical description without downloading or loading the weights. Planning an installation, measuring its memory and checking its accuracy are different tasks. The release provides the files and a documented pipeline, not the results of those tasks in your environment. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The distinction also matters when comparing two evaluations. A run that omits OCR or changes image processing may be measuring a different pipeline. Keep the model revision, component set, questions and evaluation conditions together. Naming only the underlying backbone does not identify whether the released classifier and its associated processing were actually used. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xing-VL2.0 Decision model card",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "XingChen-AGI",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision Hub metadata",
+      "url": "https://huggingface.co/api/models/XingChen-AGI/Xing-VL2.0-Decision-20261215",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Xing-VL2.0 Decision file list",
+      "url": "https://huggingface.co/XingChen-AGI/Xing-VL2.0-Decision-20261215/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can one of the eleven shards work as a smaller model?",
+      "a": "No. The files are parts of the same checkpoint. [2][3]"
+    },
+    {
+      "q": "Is the A800 setup a guaranteed minimum?",
+      "a": "The card identifies it as the developer's test setup, not a measured limit for other devices. [1]"
+    }
+  ]
+}
