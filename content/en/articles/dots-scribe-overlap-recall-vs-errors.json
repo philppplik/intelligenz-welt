@@ -1,0 +1,99 @@
+{
+  "slug": "dots-scribe-overlap-recall-vs-errors",
+  "lang": "en",
+  "type": "news",
+  "title": "dots.scribe: Overlap recall is not transcript accuracy",
+  "dek": "On NOTSOFAR-1, Mini recalls more sustained overlap than 30B in Dots Studio's table. The larger model has lower transcription and diarization errors.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "Mini has 93.02% sustained overlap recall on NOTSOFAR-1, versus 91.90% for 30B. [1][2]",
+    "30B has lower diarization error in the same table. [1]",
+    "Overlap recall, transcription error and diarization error are separate targets. [1][3]"
+  ],
+  "hero": {
+    "alt": "Two bent wire traces",
+    "caption": "Two bent wire traces.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dots Studio's unified comparison lists three measures side by side. On NOTSOFAR-1, its table gives Mini 93.02% for sustained overlap recall and 30B 91.90%. The same table gives Mini a 6.26% diarization error rate and 30B 5.43%. Mini also has the higher time-constrained transcription error, tcp@5s, on this test. Those percentages describe different outcomes and should not be reported as interchangeable measures of transcription accuracy. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What counts as recovered overlap"
+    },
+    {
+      "t": "p",
+      "x": "The documentation defines SOR@0.6s for overlap lasting at least 600 milliseconds, with at least half the event covered in the prediction. The blind single-channel NOTSOFAR-1 set has 160 sessions. The reported recall does not say how many words were correct in those portions. It also does not score brief interruptions below the duration threshold in the same way. Keep the event definition with the result when comparing it to another evaluation. [1][4][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Read the table heading before quoting a number"
+    },
+    {
+      "t": "p",
+      "x": "The developer's notes distinguish tcp@5s from cpWER and cpCER. In these evaluations English is scored by word and Mandarin by character. Results using different text alignment conditions should not be blended. The unified table also lists six bilingual meeting splits, a separate set from the 160 NOTSOFAR-1 sessions. Which measure and sample you pick can change the ranking. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Pick measures that match the use"
+    },
+    {
+      "t": "p",
+      "x": "With a recording you have permission to use, check whether interrupted speech appears and whether it needs cleanup. Subtitle editors may care more about time boundaries. Someone preparing searchable notes may care more about the wording of names or specialist terms. Measuring these separately supports a decision better than choosing the highest percentage in a table. We checked the developer's reports, not an independent run. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Precision and runtime are part of the test settings too. A locally converted checkpoint should not be assumed to reproduce the same performance. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "The unified table describes a BF16 Mini setup using vLLM, XGrammar and AntiRep. For diarization, the notes specify a 250-millisecond tolerance around reference boundaries and use the unmodified NOTSOFAR-1 reference. The six bilingual splits use a different convention for pauses. Report that setup with the figure rather than assuming the same error rates will hold on a newly assembled set of recordings. The figures remain the developer’s own. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe Technical Report",
+      "url": "https://arxiv.org/abs/2612.37240",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does 93.02% mean transcript accuracy?",
+      "a": "No. It is the share of sustained overlap events recalled under the developer's definition. [1][2]"
+    },
+    {
+      "q": "Does Mini therefore win overall?",
+      "a": "No. The same test shows a different answer for text and speaker errors. [1][2]"
+    }
+  ]
+}

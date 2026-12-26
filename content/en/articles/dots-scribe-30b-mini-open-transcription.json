@@ -1,0 +1,123 @@
+{
+  "slug": "dots-scribe-30b-mini-open-transcription",
+  "lang": "en",
+  "type": "news",
+  "title": "dots.scribe opens 30B and Mini transcription weights",
+  "dek": "Dots Studio publishes Apache 2.0 weights for dots.scribe 30B and Mini. Both mark separate turns in a recording rather than identifying people.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "The two checkpoints come from Dots Studio, not ElevenLabs Scribe. [1][2][3]",
+    "The technical report is dated December 22; Mini BF16 is listed on December 23. [1][4][5]",
+    "Both weight repositories provide an Apache 2.0 license. [6][7]"
+  ],
+  "hero": {
+    "alt": "Two vintage microphones",
+    "caption": "Two vintage microphones.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dots Studio has published two related transcription models, dots.scribe 30B and dots.scribe-mini. They are designed to return conversation turns with speaker labels, start and end times, and transcribed text. A response can represent two overlapping turns separately rather than forcing all speech into one uninterrupted line. Diarization is the grouping task, not identity recognition: it does not establish who a person is or whether a label denotes the same person in another file. This family is also separate from the similarly named ElevenLabs Scribe service. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Four dates, four different records"
+    },
+    {
+      "t": "p",
+      "x": "The 30B Hub history shows entries under December 17. The technical report was submitted on December 22. The developer's changelog lists Mini BF16 availability on December 23 and a local speech.cpp route for Metal and CPU on December 24. The history does not give a verified instant when someone outside the project first downloaded the 30B files. Our December 26 check is the point of verification, not a new launch date for the weights or runtime. [1][3][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "What is actually smaller about Mini"
+    },
+    {
+      "t": "p",
+      "x": "The Mini checkpoint starts with Qwen3-ASR-1.7B. Dots Studio describes distillation from its 30B sibling and further training. Mini's own card lists approximately 2.35 billion parameters including the audio encoder and 4.70 GB of BF16 weights. The number in the base model name is not the shipped checkpoint's total. Both weight repositories carry Apache 2.0 license files. The license does not decide whether someone is allowed to record or distribute a particular conversation. [1][3][8][6][7]"
+    },
+    {
+      "t": "h2",
+      "x": "What to inspect in a first transcript"
+    },
+    {
+      "t": "p",
+      "x": "Listen to a part where two people talk at once and check both the text and the time ranges. A readable transcript can still miss a quieter speaker or attach a sentence to the wrong turn. Dots Studio documents self-hosted paths and a public demo; neither establishes a regular production inference endpoint. We did not upload recordings, run a model or measure its speed. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The developer reports word or character errors, timing-related speaker errors and overlap recall separately. A stronger result on one measure does not show that a different recording will produce a better transcript on all three. [1][5]"
+    },
+    {
+      "t": "p",
+      "x": "The 30B card identifies Qwen3-Omni-30B-A3B-Instruct as its base and describes audio input with text output. Retained vision encoder weights are not a new product claim for image processing or speech synthesis. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "30B repository history",
+      "url": "https://huggingface.co/dots-studio/dots.scribe/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe Technical Report",
+      "url": "https://arxiv.org/abs/2612.37240",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Apache 2.0 license for 30B",
+      "url": "https://huggingface.co/dots-studio/dots.scribe/blob/main/LICENSE",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Apache 2.0 license for Mini",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini/blob/main/LICENSE",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Mini public files",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it recognize people's names from their voices?",
+      "a": "No. It groups turns within a recording. Labels do not identify real people. [2][3]"
+    },
+    {
+      "q": "Is Mini a lower-precision copy of 30B?",
+      "a": "No. It starts from Qwen3-ASR-1.7B and is distilled from the larger sibling. [1][3]"
+    }
+  ]
+}

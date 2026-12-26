@@ -1,0 +1,119 @@
+{
+  "slug": "dots-scribe-mini-qwen-distillation",
+  "lang": "de",
+  "type": "news",
+  "title": "dots.scribe-mini: Was das kleine Modell übernimmt",
+  "dek": "Qwen3-ASR-1.7B ist die Basis, Wissen aus 30B kommt über Distillation hinzu. Die Mini-Karte nennt 2,35 Milliarden Parameter einschließlich Audioencoder.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "Mini basiert auf Qwen3-ASR-1.7B, nicht auf einer reinen Quantisierung von 30B. [1][2]",
+    "Der vollständige Mini-Checkpoint hat laut Entwickler etwa 2,35 Mrd. Parameter. [2]",
+    "4,70 GB beschreibt die BF16-Gewichte. [2][3]"
+  ],
+  "hero": {
+    "alt": "Großes Mikrofon mit mehreren kleinen Mikrofonen",
+    "caption": "Großes Mikrofon mit mehreren kleinen Mikrofonen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dots Studio bezeichnet Qwen3-ASR-1.7B als Basis von dots.scribe-mini. Für das fertige Modell berichtet die Karte rund 2,35 Milliarden Parameter einschließlich Audioencoder. Die beiden Zahlen bezeichnen also unterschiedliche Dinge. Die Mini-Veröffentlichung ist keine kleinere Datei mit exakt denselben 30B-Gewichten. Laut Entwickler floss Wissen aus dem größeren dots.scribe in das Training ein, gefolgt von einer Trainingsphase mit demselben Ansatz wie beim 30B-Modell. Das Ergebnis steht als eigener Checkpoint zur Verfügung. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Distillation hier bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Der Entwickler beschreibt eine Übertragung von Verhalten aus einem größeren Modell auf ein kleineres. Die Gewichte bleiben nicht identisch und Mini führt auch nicht bei jeder Anfrage den Lehrer aus. Das ist für die Einsatzplanung wichtig: Wer Mini prüfen will, braucht nicht allein wegen des Trainingsverhältnisses das 30B-Paket mitzuladen. Umgekehrt folgt aus der Trainingsbeziehung nicht, dass beide dieselben Zeitsegmente, dieselbe Sprecherzahl oder denselben Text ausgeben. [1][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "BF16 ist die Form der veröffentlichten Dateien"
+    },
+    {
+      "t": "p",
+      "x": "Die Mini-Karte nennt 4,70 GB für die BF16-Gewichte. Die lokale Dokumentation zeigt auch eine Umwandlung zu GGUF für speech.cpp. Das Konvertieren für eine Laufzeit ist eine andere Entscheidung als die Distillation beim Training. Ein Anwender sollte sowohl den ursprünglichen Checkpoint als auch das Ausgabeformat der Konvertierung aufschreiben. Werden beide Varianten getestet, muss die verwendete Laufzeit ebenfalls ins Protokoll, weil sie den Vergleich beeinflussen kann. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann ein kleineres Modell praktisch besser passt"
+    },
+    {
+      "t": "p",
+      "x": "Wer wenige genehmigte Minuten lokal bearbeiten will, kann zuerst prüfen, ob Installation, Wartezeit und Ausgabeformat passen. Das gilt unabhängig davon, wie ein großer Meetingsatz im Entwicklerbenchmark abschneidet. Längere oder dichte Gespräche können zu anderen Fehlern führen. Ein fairer Vergleich verwendet daher dasselbe Audiomaterial, notiert die festgelegte Maximaldauer und lässt unterschiedliche Fehler in Text und Zuordnung nicht in einer Vergleichszahl verschwinden. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wir haben die Veröffentlichung und Dateien geprüft, aber weder Mini noch 30B lokal ausgeführt. Die Gewichtsgröße und die Herkunft der Modelle bleiben Herstellerangaben. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte der großen Version beschreibt Qwen3-Omni-30B-A3B-Instruct als Grundlage. Die gemeinsame Familie hat also unterschiedliche Ausgangsmodelle, auch wenn die Ausgaben ähnlich aussehen. Wer Parameter, Audioformat und Sprachabdeckung vergleichen will, sollte jeweils die passende Karte konsultieren. Ein Demo-Ergebnis der großen Variante oder ein Wert aus einem anderen Dateiformat beantwortet nicht, wie Mini in BF16 oder nach einer lokalen Konvertierung arbeitet. Zusätzlich gehören Audioencoder und Puffer zu einer Speicherplanung, die nur vom Dateinamen nicht erfasst werden. [1][4][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Mini public files",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann Mini ohne das 30B-Modell laufen?",
+      "a": "Ja. Die Karte stellt Mini als eigenen Inferenzcheckpoint und die Distillation als Trainingsschritt dar. [2][3]"
+    },
+    {
+      "q": "Ist das Mini-Repository bereits ein GGUF-Download?",
+      "a": "Die Karte beschreibt es als BF16-Repository und dokumentiert eine separate Konvertierung. [1][2][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Qwen3-ASR-1.7B ist die Basis, Wissen aus 30B kommt über Distillation hinzu. Die Mini-Karte nennt 2,35 Milliarden Parameter einschließlich Audioencoder.",
+  "related": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet",
+    "dots-scribe-mini-speech-cpp-lokal",
+    "dots-scribe-benchmarks-ueberlappung-fehler"
+  ],
+  "short_answer": "dots.scribe-mini startet laut Entwickler bei Qwen3-ASR-1.7B und wird mit Wissen aus dots.scribe 30B weitertrainiert. Die fertige Mini-Version umfasst etwa 2,35 Milliarden Parameter inklusive Audioencoder. 4,70 GB sind die gelisteten BF16-Gewichte und nicht der gemessene Speicherbedarf der lokalen Transkription eines langen Gesprächs.",
+  "internal_link_proposals": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet",
+    "dots-scribe-mini-speech-cpp-lokal",
+    "dots-scribe-benchmarks-ueberlappung-fehler"
+  ],
+  "backlink_proposals": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet"
+  ]
+}

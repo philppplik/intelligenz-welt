@@ -1,0 +1,99 @@
+{
+  "slug": "dots-scribe-mini-local-speech-cpp",
+  "lang": "en",
+  "type": "news",
+  "title": "dots.scribe-mini gets a local speech.cpp path",
+  "dek": "Dots Studio documents a speech.cpp route for Mini on Metal or CPU. Its 20-minute limit applies to that path, not to every documented runtime option.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "The changelog lists Mini BF16 on December 23. [1][2]",
+    "The local speech.cpp path is dated December 24. [1][2]",
+    "Dots Studio lists up to 20 minutes per speech.cpp call. [1][2]"
+  ],
+  "hero": {
+    "alt": "Portable cassette recorder",
+    "caption": "Portable cassette recorder.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dots Studio's December 24 changelog documents local inference with speech.cpp for dots.scribe-mini. The integration branch is described for Metal or CPU. That is separate from the earlier Mini BF16 checkpoint, dated December 23 in the changelog. The developer shows a conversion to GGUF before using speech.cpp. An extra runtime path is not a second base model or a new hosted inference service. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The runtime matters when quoting limits"
+    },
+    {
+      "t": "p",
+      "x": "The guide lists up to 20 minutes per speech.cpp call. Its offline vLLM notes describe up to 40 minutes, but still recommend 20-minute segments and say evaluation at the longer duration is incomplete. The vLLM figure does not carry over to speech.cpp. Even a path with a higher stated limit may fail to transcribe every turn if the audio is unusually dense or the output is truncated. Distinguish the accepted duration from a recorded success rate. [1][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the local route does and does not establish"
+    },
+    {
+      "t": "p",
+      "x": "Dots Studio says audio stays on the machine in its local examples. That does not establish the data path of every demo or any service run by someone else. A local evaluation still requires suitable hardware and the right to process the recording. Confirm which software and input path a test uses rather than inferring how a clip is handled from the model name. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Split recordings introduce another job"
+    },
+    {
+      "t": "p",
+      "x": "The speech.cpp guide says each call starts a new timeline and a new set of speaker labels. Combining calls means handling time offsets and checking voices across the split. Identical labels on two parts are not proof of the same person or even the same grouping. A small overlap can help a reviewer compare both sides, but does not replace listening to what happened around the join. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Start with a known short excerpt before expanding duration. Check whether the last turns are present, whether there are unexplained jumps in timestamps and whether speaker labels drift. We did not execute a local or hosted run. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Keep the original segment data if a later step creates subtitles. If an overlap disappears in an exported file, the original can show whether it was missing in transcription or lost in formatting. The guide documents a workflow, not the speed or resource use on a particular machine. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Mini public files",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is 20 minutes a limit across all runtimes?",
+      "a": "No. It describes speech.cpp; other documented paths differ. [1][2]"
+    },
+    {
+      "q": "Does the local tool automatically link speakers across calls?",
+      "a": "The guide says each call starts a new timeline and speaker labels. [1]"
+    }
+  ]
+}

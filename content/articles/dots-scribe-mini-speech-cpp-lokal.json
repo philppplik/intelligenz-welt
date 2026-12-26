@@ -1,0 +1,119 @@
+{
+  "slug": "dots-scribe-mini-speech-cpp-lokal",
+  "lang": "de",
+  "type": "news",
+  "title": "dots.scribe-mini: Lokal mit speech.cpp",
+  "dek": "Dots Studio dokumentiert für Mini einen lokalen speech.cpp-Weg auf Metal oder CPU. Die 20-Minuten-Angabe gilt für diesen Pfad, nicht für alle Laufzeiten.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "Mini-BF16 ist im Changelog für 23. Dezember aufgeführt. [1][2]",
+    "Der lokale speech.cpp-Weg kam laut Changelog am 24. Dezember hinzu. [1][2]",
+    "Dots Studio nennt für diese Integration 20 Minuten je Aufruf. [1][2]"
+  ],
+  "hero": {
+    "alt": "Tragbarer Kassettenrekorder",
+    "caption": "Tragbarer Kassettenrekorder.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Am 24. Dezember dokumentierte Dots Studio einen lokalen speech.cpp-Zugang für dots.scribe-mini. Der Weg verwendet einen Integrationszweig für Metal oder CPU. Die veröffentlichte Mini-BF16-Fassung ist davon zu unterscheiden: Im Entwickler-Changelog steht sie am 23. Dezember, und für speech.cpp beschreibt die Anleitung die Konvertierung zu GGUF. Die zusätzliche Laufzeit ist somit keine zweite Veröffentlichung eines neuen Modells und keine Ankündigung eines gehosteten Endpunkts. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Dauer an der Laufzeit hängt"
+    },
+    {
+      "t": "p",
+      "x": "Für speech.cpp nennt die Anleitung bis zu 20 Minuten pro Aufruf. Beim Offline-vLLM-Weg dokumentiert der Anbieter einen Bereich bis 40 Minuten, empfiehlt aber weiterhin 20-Minuten-Segmente und bezeichnet die Prüfung längerer Aufnahmen als unvollständig. Die Aussage über vLLM darf daher nicht auf speech.cpp übertragen werden. Ebenso ist eine erreichbare Dauer keine Garantie, dass dichtes Gespräch vollständig transkribiert wird. [1][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was lokale Verarbeitung leistet und was nicht"
+    },
+    {
+      "t": "p",
+      "x": "Bei der beschriebenen lokalen Nutzung bleibt das Audio nach Angaben von Dots Studio auf dem Rechner. Das ist nicht dasselbe wie eine Aussage über jede Demo oder jedes Angebot eines Dritten. Open-Weight-Nutzung erfordert außerdem verfügbare Dateien, eine passende Umgebung und die nötigen Rechte an der Aufnahme. Eine Redaktion sollte vor einem Versuch prüfen, welche Software tatsächlich angesprochen wird und ob Eingaben außerhalb des eigenen Rechners landen. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wenn ein Gespräch in Teilen verarbeitet wird"
+    },
+    {
+      "t": "p",
+      "x": "Bei speech.cpp beginnt laut Anleitung jeder Aufruf eine neue Zeitachse und eine neue Reihe von Labels. Wer zwei Abschnitte zusammenlegt, muss die Zeitmarken verschieben und darf identische Labels nicht automatisch als dieselbe Person behandeln. Eine kurze Überschneidung kann beim manuellen Abgleich nützlich sein. Sie ersetzt aber nicht die Prüfung am Originalton, etwa wenn am Schnitt eine Stimme nur leise zu hören ist. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für einen ersten eigenen Versuch lohnt ein kurzer Ausschnitt mit bekanntem Text. Danach kann der Betreiber schrittweise verlängern und dokumentieren, ob Segmente am Ende fehlen, Zeitmarken springen oder Labels wechseln. In dieser Einordnung wurde kein Lauf gestartet. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Zur Planung gehört auch das Ausgabeformat. Zeitmarken in einem JSON-Objekt sind leichter erneut auszuwerten als eine reine Textliste. Wenn die lokale Anwendung Untertitel erzeugt, sollten die ursprünglichen Segmentdaten bei einer Qualitätsprüfung erhalten bleiben. Sonst ist schwer zu unterscheiden, ob eine fehlende Überlappung schon in der Modellausgabe fehlt oder erst beim Export nicht sichtbar wurde. Die öffentliche Anleitung belegt den Arbeitsweg; sie ersetzt keine Messung des Laufzeitbedarfs auf dem vorgesehenen Rechner. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Mini public files",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 20 Minuten die Grenze jeder Mini-Konfiguration?",
+      "a": "Nein. Die Angabe gilt für speech.cpp; andere dokumentierte Pfade unterscheiden sich. [1][2]"
+    },
+    {
+      "q": "Werden lokale Aufrufe automatisch miteinander verbunden?",
+      "a": "Nein. Laut Dokumentation beginnen Zeitachse und Sprecherlabels pro Aufruf neu. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Dots Studio dokumentiert für Mini einen lokalen speech.cpp-Weg auf Metal oder CPU. Die 20-Minuten-Angabe gilt für diesen Pfad, nicht für alle Laufzeiten.",
+  "related": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet",
+    "dots-scribe-mini-qwen-distillation",
+    "dots-scribe-benchmarks-ueberlappung-fehler"
+  ],
+  "short_answer": "Dots Studio ergänzte am 24. Dezember einen lokalen Weg für dots.scribe-mini mit speech.cpp, Metal oder CPU. Die Integration ist als eigener Zweig dokumentiert und akzeptiert laut Anleitung bis zu 20 Minuten je Aufruf. Andere Mini-Laufzeiten haben andere Grenzen; der dokumentierte Weg ist kein gehosteter API-Launch.",
+  "internal_link_proposals": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet",
+    "dots-scribe-mini-qwen-distillation",
+    "dots-scribe-benchmarks-ueberlappung-fehler"
+  ],
+  "backlink_proposals": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet"
+  ]
+}

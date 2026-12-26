@@ -1,0 +1,119 @@
+{
+  "slug": "dots-scribe-benchmarks-ueberlappung-fehler",
+  "lang": "de",
+  "type": "news",
+  "title": "dots.scribe: Überlappung ist eine eigene Kennzahl",
+  "dek": "Bei NOTSOFAR-1 erkennt Mini mehr anhaltende Überlappungen als 30B. Die Tabelle des Entwicklers zeigt zugleich höhere Fehler bei Text und Diarisierung.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "Mini: 93,02 Prozent SOR auf NOTSOFAR-1 gegenüber 91,90 für 30B. [1][2]",
+    "In derselben Tabelle hat 30B dort die niedrigere Diarisierungsfehlerrate. [1]",
+    "Textfehler, Diarisierungsfehler und erkannte Überlappung sind getrennte Ziele. [1][3]"
+  ],
+  "hero": {
+    "alt": "Zwei gebogene Drahtlinien",
+    "caption": "Zwei gebogene Drahtlinien.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dots Studio stellt in einer gemeinsamen Vergleichstabelle drei Messgrößen nebeneinander. Auf NOTSOFAR-1 erreicht Mini laut Tabelle 93,02 Prozent bei der Erkennung anhaltender Überlappung; 30B erreicht 91,90 Prozent. In derselben Tabelle meldet der Anbieter eine Diarisierungsfehlerrate von 6,26 Prozent für Mini und 5,43 Prozent für 30B. Auch beim zeitlich begrenzten Transkriptionsfehler tcp@5s fällt Mini dort hinter 30B zurück. Die Prozentwerte beantworten nicht dieselbe Frage. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was als erkannte Überlappung zählt"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation definiert SOR@0.6s so, dass eine Überlappung mindestens 600 Millisekunden andauern und in der Erkennung mindestens zur Hälfte abgedeckt sein muss. Der Bericht bezieht sich auf den blinden Einkanaltest mit 160 Sitzungen. Ein hoher Anteil erkannter Ereignisse sagt nichts darüber aus, wie viele Wörter in diesen Passagen richtig geschrieben wurden. Er sagt auch nicht, dass jede Überschneidung, die kürzer als die definierte Schwelle ist, gleichermaßen bewertet wurde. [1][4][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Verschiedene Spalten brauchen verschiedene Namen"
+    },
+    {
+      "t": "p",
+      "x": "Dots Studio unterscheidet die zeitbeschränkte tcp-Messung von cpWER oder cpCER. Bei englischen und mandarinsprachigen Beispielen können die Zähleinheiten Wort und Zeichen unterschiedlich sein. Ein Bericht sollte deshalb die Methode neben die Zahl setzen und Werte aus verschiedenen Tabellen nicht vermischen. Die gemeinsame Tabelle nennt auch eine Auswertung von sechs bilingualen Meeting-Splits, die nicht mit den 160 NOTSOFAR-Sitzungen gleichzusetzen ist. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie sich die Kennzahlen im Alltag ergänzen"
+    },
+    {
+      "t": "p",
+      "x": "Eine Redaktion kann an einem erlaubten Beispiel prüfen, ob alle überlappenden Beiträge auftauchen und wie viel Korrektur deren Text benötigt. Für Untertitel kann die Zeitgrenze wichtig sein; für eine Mitschrift kann ein richtiges Fachwort stärker zählen. Werden solche Ziele getrennt erfasst, ist die Wahl einer Variante nachvollziehbarer als mit einer einzelnen Prozentzahl. Die Entwicklerwerte sind keine unabhängige Messung unserer Redaktion. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Auch Checkpointpräzision und Laufzeit gehören zur Messung. Ein lokal konvertiertes Modell kann nicht allein anhand dieser Tabelle auf dieselben Ergebnisse festgelegt werden. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren geben für Mini in der gemeinsamen Tabelle eine BF16-Konfiguration mit vLLM, XGrammar und AntiRep an. Für die Diarisierung nennen sie eine Toleranz von 250 Millisekunden an Segmentgrenzen und verwenden im NOTSOFAR-Test die unveränderte offizielle Referenz. Bei den sechs anderen Splits wird der Umgang mit Pausen anders festgelegt. Die Methode gehört deshalb zur veröffentlichten Kennzahl. Für ein neu zusammengesetztes Testset lässt sich nicht unterstellen, dass dieselben Fehlerraten gelten. Die Rückfrage nach dem genauen Protokoll ist sinnvoller als eine pauschale Hochrechnung. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe Technical Report",
+      "url": "https://arxiv.org/abs/2612.37240",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 93,02 Prozent die Genauigkeit der Transkription?",
+      "a": "Nein. Die Zahl betrifft den Anteil erkannter anhaltender Überlappungen nach dem definierten Prüfmaß. [1][2]"
+    },
+    {
+      "q": "Ist Mini deshalb insgesamt besser?",
+      "a": "Das folgt nicht. Text- und Zuordnungsfehler ergeben auf derselben Stichprobe ein anderes Bild. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Bei NOTSOFAR-1 erkennt Mini mehr anhaltende Überlappungen als 30B. Die Tabelle des Entwicklers zeigt zugleich höhere Fehler bei Text und Diarisierung.",
+  "related": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet",
+    "dots-scribe-mini-qwen-distillation",
+    "dots-scribe-mini-speech-cpp-lokal"
+  ],
+  "short_answer": "Dots Studio meldet für Mini auf NOTSOFAR-1 eine Überlappungserkennung von 93,02 Prozent, gegenüber 91,90 Prozent für 30B. In derselben Vergleichstabelle fällt Mini bei Transkriptionsfehlern und Diarisierung hinter 30B zurück. Der Vergleich beschreibt eine Herstellerprüfung und keine allgemeine Rangfolge für andere Sprachen, Aufnahmen oder Einstellungen.",
+  "internal_link_proposals": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet",
+    "dots-scribe-mini-qwen-distillation",
+    "dots-scribe-mini-speech-cpp-lokal"
+  ],
+  "backlink_proposals": [
+    "dots-scribe-30b-mini-offene-transkription",
+    "dots-scribe-sprecherlabels-keine-identitaet"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "dots-scribe-speaker-labels-not-identities",
+  "lang": "en",
+  "type": "news",
+  "title": "dots.scribe speaker labels are not identities",
+  "dek": "Dots Studio outputs time ranges and text for separate speakers. Those segments can overlap, but they do not prove the identity of a person in the audio.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "A segment carries a speaker label, start time, end time and text. [1][2]",
+    "The model can output overlapping time ranges for concurrent turns. [1][3]",
+    "Mini's speaker labels are local to the recording. [1][2]"
+  ],
+  "hero": {
+    "alt": "Two overlapping tape reels",
+    "caption": "Two overlapping tape reels.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Conversation is not always neatly alternating. Dots Studio designed dots.scribe to represent concurrent speech as separate turns with overlapping timestamps. Its documented segment structure includes a label, a start and end time, and text. That makes a result easier to locate in the audio. It does not verify that a sentence was correctly transcribed or attached to the right speaker. Both still need to be checked against the recording. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A speaker label goes less far than a name"
+    },
+    {
+      "t": "p",
+      "x": "The Mini card explicitly says labels are local to a recording. Something labeled speaker one is a group of turns, not a verified real person. Another call can assign the same label to a different voice. Matching labels to a staff schedule, a participant list or anyone's name without separate evidence would go beyond what the output establishes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Check timing, text and grouping separately"
+    },
+    {
+      "t": "p",
+      "x": "Start with a short, authorized sample containing a clear interruption. Mark where the voices overlap before testing. Then check whether both lines appear, whether their boundaries match the recording and whether turns from one voice stay grouped before and after the interruption. A model can transcribe the right words and assign them to the wrong speaker. It can also identify the right time range while getting words wrong. [1][2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A new file can start a new timeline"
+    },
+    {
+      "t": "p",
+      "x": "The documentation warns that labels may drift in long meetings and that certain local calls start a new timeline and new labels. If a recording is split, stitching the results means handling both the time offset and the assignment of speakers. Matching identical integers across files would not be evidence of matching voices. A subtitle export can be convenient to use, but it does not add certainty to any assignment. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Dots Studio lists SRT, VTT and RTTM exporters. A reviewer should keep the original segment data alongside an export, since different formats can display different information. This makes it easier to tell whether an ambiguous passage came from transcription or was introduced during rendering. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Have two reviewers independently mark a difficult passage before scoring a model output. If the start or end is not clear even on listening, keep that uncertainty in the reference rather than pretending the transcript has one indisputable boundary. The output still helps locate the passage. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe Technical Report",
+      "url": "https://arxiv.org/abs/2612.37240",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I infer a person's name from the label?",
+      "a": "Not from the model output alone. The label groups turns rather than establishing identity. [2]"
+    },
+    {
+      "q": "Can two labels cover the same time range?",
+      "a": "Yes. The developer documents separate overlapping turns. [1][3]"
+    }
+  ]
+}

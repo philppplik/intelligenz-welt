@@ -1,0 +1,99 @@
+{
+  "slug": "dots-scribe-mini-base-and-distillation",
+  "lang": "en",
+  "type": "news",
+  "title": "dots.scribe-mini: What the smaller checkpoint inherits",
+  "dek": "Qwen3-ASR-1.7B is the starting point, and the 30B sibling supplies training signals. Mini's card lists 2.35 billion parameters with the audio encoder.",
+  "published": "2026-12-26T05:50:03+01:00",
+  "modified": "2026-12-26T05:50:03+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dots Studio",
+    "Spracherkennung",
+    "Diarisierung"
+  ],
+  "key_takeaways": [
+    "Mini is based on Qwen3-ASR-1.7B, not a quantized copy of 30B. [1][2]",
+    "The full Mini has about 2.35 billion parameters according to its card. [2]",
+    "Its BF16 weights occupy about 4.70 GB. [2][3]"
+  ],
+  "hero": {
+    "alt": "Large microphone surrounded by smaller microphones",
+    "caption": "Large microphone surrounded by smaller microphones.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dots Studio names Qwen3-ASR-1.7B as the starting point for dots.scribe-mini. Its card counts about 2.35 billion parameters including the audio encoder in the completed model. Those figures describe different things. Mini is not simply the same 30B weights represented more compactly. The developer describes distillation from the larger dots.scribe and a later training phase using the same approach as the 30B model. The smaller result is distributed as its own checkpoint. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the training relationship establishes"
+    },
+    {
+      "t": "p",
+      "x": "The developer describes transferring behavior from a larger model to a smaller model. That is not a requirement to load the larger model when answering every new request. The weights are not identical, and the release does not establish that both models will return identical timing, speaker counts or text. A practical comparison should therefore evaluate each model for the intended task rather than treating the teacher's results as measurements of Mini. [1][4][2]"
+    },
+    {
+      "t": "h2",
+      "x": "BF16 describes the published files"
+    },
+    {
+      "t": "p",
+      "x": "The Mini card puts the BF16 weights at about 4.70 GB. The local documentation also shows a conversion to GGUF for speech.cpp. Converting a checkpoint for a runtime is a separate decision from distilling it during training. Record the original checkpoint and the format that actually runs. If you compare two versions, record the engine too, since a change in the engine can affect what appears in the final transcript. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Choose the smaller version for a reason you can test"
+    },
+    {
+      "t": "p",
+      "x": "For a few minutes of authorized audio, first assess whether local installation, waiting time and output format fit your work. Long or crowded recordings may fail differently. Use the same examples when comparing versions, note any clip or output caps, and distinguish errors in the text from errors in the speaker assignment. The deciding metric may be how much manual correction a transcript takes, rather than an aggregate benchmark for a different meeting set. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "We checked the documentation and repository without running either model. The file sizes and training relationship are developer statements. [2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The larger card names Qwen3-Omni-30B-A3B-Instruct as its base. The family therefore has two different starting models even if its outputs look similar. Use the appropriate card for audio format, claimed language coverage and memory needs; a result from the larger variant is not an evaluation of Mini in BF16 or after local conversion. [1][4][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dots Studio repository and dated changelog",
+      "url": "https://github.com/studio-dots-ai/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe-mini BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Mini public files",
+      "url": "https://huggingface.co/dots-studio/dots.scribe-mini/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "dots.scribe 30B BF16 model card",
+      "url": "https://huggingface.co/dots-studio/dots.scribe",
+      "publisher": "Dots Studio",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to load 30B to run Mini?",
+      "a": "No. The card describes Mini as its own checkpoint and distillation as a training step. [2][3]"
+    },
+    {
+      "q": "Does the Mini repository supply GGUF directly?",
+      "a": "The card describes a BF16 repository and a separate conversion path. [1][2][3]"
+    }
+  ]
+}
