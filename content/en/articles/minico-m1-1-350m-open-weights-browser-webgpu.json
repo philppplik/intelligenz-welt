@@ -1,0 +1,148 @@
+{
+  "slug": "minico-m1-1-350m-open-weights-browser-webgpu",
+  "lang": "en",
+  "type": "news",
+  "title": "Minico M1.1: 350M Open-Weights Model Runs in the Browser",
+  "dek": "Minico M1.1 is a 350M open-weights model based on LiquidAI LFM2.5-350M. It swaps five thinking effort levels for one on/off switch, adds tool calling and runs locally in the browser via WebGPU.",
+  "published": "2026-12-26T10:04:37+01:00",
+  "modified": "2026-12-26T10:04:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Minico M1.1",
+    "small language model",
+    "open weights",
+    "WebGPU",
+    "on-device AI",
+    "tool calling",
+    "LiquidAI",
+    "LFM2.5",
+    "GGUF",
+    "local AI"
+  ],
+  "key_takeaways": [
+    "Minico M1.1 was released as open weights on 25 December 2026. It is a 350M-parameter update of Minico M1 1105, built on LiquidAI's LFM2.5-350M. [1][2]",
+    "The five thinking effort levels of the earlier M1 are gone. One enable_thinking switch turns reasoning on or off; off answers right away, and the card recommends off for quick answers and tool calls. [1][3]",
+    "GGUF, MLX and ONNX builds sit alongside the main weights, and a WebGPU demo runs the model on the user's own GPU in the browser, with chats staying in the browser. [1][2]",
+    "In the author's own harness, thinking off scored higher than thinking on on GSM8K (45.0 vs 42.0) and IFEval (73.6 vs 72.8). Those are maker-reported figures, not independent results. [1]",
+    "The weights use the LFM Open License v1.0, which allows commercial use only below a revenue threshold set in the licence. The card does not state the amount, so read the licence before commercial use. [1][2]"
+  ],
+  "hero": {
+    "alt": "Small deep-blue circuit board with a tiny unmarked chip and a brass toggle switch on a worn wooden electronics workbench, tools and component drawers behind, evening window light",
+    "caption": "One small chip, one switch: Minico M1.1 is a 350M model with a single thinking on/off switch that runs in the browser. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Minico M1.1 was released as open weights on 25 December 2026. The model card describes it as an update of Minico M1 1105, built on LiquidAI's LFM2.5-350M, with 350M parameters in BF16. At that size the point is placement, not knowledge: a model that runs in the browser or on the device, with no server, can take small checkable jobs such as turning a request into a function call or classifying text inside an offline extension. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "One thinking switch instead of five effort levels"
+    },
+    {
+      "t": "p",
+      "x": "The earlier M1 offered five reasoning effort levels. M1.1 simplifies that to a single enable_thinking switch in the chat template. Thinking is on by default: the model reasons inside a think block, then answers. With the switch off, an empty think block is filled in and the model answers right away. The card recommends the off setting for quick answers and tool calls, and advises picking one setting per conversation. Recommended sampling is temperature 0.1 to 0.3, top_k 50 and repetition penalty 1.05. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "That simplification is honest about what the switch does. The card states plainly that thinking on does not make M1.1 more accurate than answering directly, and that thinking does not raise math accuracy. The documented controls describe how prompts are formatted; they do not by themselves prove how well either mode performs. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Tool calling, with a format to match"
+    },
+    {
+      "t": "p",
+      "x": "M1.1 supports tool calling. Tools are passed through the chat template, calls come back in an LFM-style tagged format, and results return with the tool role. One coverage note adds that the template expects tool arguments as mappings and rejects JSON-encoded strings, so callers have to match that convention. The card also warns that with tools available the model can call one when it should just answer, or answer when it should call. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Runs in the browser, and almost everywhere else"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "A WebGPU demo runs the model on the user's own GPU in the browser; the card says chats stay in the browser, and the demo starts with thinking off. [1][2]",
+        "Separate GGUF, MLX and ONNX builds cover llama.cpp, Apple silicon and ONNX Runtime alongside the main weights. [1][2]",
+        "Transformers and vLLM examples are documented, but Hugging Face lists no inference provider serving the model, so self-hosting is the default. [1][2][3]",
+        "The repository is public and ungated. [2][3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Benchmarks: maker-reported, with the caveats printed"
+    },
+    {
+      "t": "p",
+      "x": "All scores come from the author's own harness, with the same questions and sampling for every model compared. With thinking off, M1.1 scored 45.0 on GSM8K, 24.5 on MATH-500, 73.6 on IFEval and 20.4 on MMLU-Pro. With thinking on, GSM8K fell to 42.0 and IFEval to 72.8, while MATH-500 rose slightly to 25.0; no thinking-on MMLU-Pro number is shown. In small tool checks, calls were fully right in 31 of 31 cases with thinking off and 28 of 31 with thinking on. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The card prints its own caveats, which is to its credit. The tool and identity sets are small (39 tool cases, 24 identity questions) and were also used during development. The M1.1 version was chosen with help from IFEval with no separate development set, training data includes generated IFEval-style examples, and the test ran once on the final weights. A text-overlap check flagged 29 of 1,960 checked test items, which the author says did not change the conclusions. Treat every number here as maker-reported until independent evaluations reproduce it. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits are the familiar small-model ones, stated plainly"
+    },
+    {
+      "t": "p",
+      "x": "It is a 350M model: the card says it gets facts wrong, often confidently, and should not be used for medical, legal or financial advice. Only English was tested. With thinking on, a reply can end inside its thought with no answer, most commonly on bare sums: 38 of 60 replies never finished on six order-of-operations questions, against none with thinking off. The same stall appeared in 13 of 400 word problems and 8 of 541 instruction prompts. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Licensing needs a check before product use. The weights are released under the LFM Open License v1.0, which allows commercial use for organisations under a revenue threshold set in the licence; the model card does not state the amount. That makes M1.1 open for personal projects and small products, but not a drop-in for every company. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Read as a small reasoning model, M1.1 oversells itself, and its own card says so. Read as a well-behaved command parser that runs privately in a browser tab, with a switch to skip the thinking entirely, 350M parameters are the feature. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When was Minico M1.1 released?",
+      "a": "It was released as open weights on 25 December 2026, as an update of Minico M1 1105 built on LiquidAI's LFM2.5-350M. [1][2]"
+    },
+    {
+      "q": "How big is Minico M1.1?",
+      "a": "350M parameters, in BF16 in the main repository, with separate GGUF, MLX and ONNX builds. [1][2]"
+    },
+    {
+      "q": "What does the thinking switch do?",
+      "a": "The enable_thinking switch turns reasoning on or off, replacing the five effort levels of the earlier M1. Off answers right away and is recommended for quick answers and tool calls. [1][3]"
+    },
+    {
+      "q": "Does thinking make Minico M1.1 more accurate?",
+      "a": "No, by the author's own numbers: thinking off scored 45.0 on GSM8K against 42.0 with thinking on, and the card says thinking does not raise math accuracy. [1]"
+    },
+    {
+      "q": "Can Minico M1.1 run in the browser?",
+      "a": "Yes. A WebGPU demo runs it on the user's own GPU in the browser, and the card says chats stay in the browser. No hosted inference provider is listed. [1][2]"
+    },
+    {
+      "q": "Under what licence is Minico M1.1 released?",
+      "a": "The LFM Open License v1.0. Commercial use is allowed below a revenue threshold set in the licence; the card does not state the amount, so read the licence first. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mincofficial/Minico-M1.1 model card",
+      "publisher": "Mincofficial on Hugging Face",
+      "url": "https://huggingface.co/Mincofficial/Minico-M1.1",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Minico M1.1: a 350M model that runs in the browser, with a thinking switch and tool calling",
+      "publisher": "TAU-HOME",
+      "url": "https://tau-home.com/en/post/minico-m1-1-350m-thinking-switch-webgpu/",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Mincofficial releases Minico M1.1, a 350M open-weight model with thinking on or off",
+      "publisher": "New Runtime",
+      "url": "https://newruntime.com/posts/mincofficial-releases-minico-m1-1-a-350m-open-980a3c/",
+      "accessed": "2026-12-26"
+    }
+  ]
+}
