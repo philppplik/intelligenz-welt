@@ -1,0 +1,107 @@
+{
+  "slug": "phai-e1-local-robot-planning-motus",
+  "lang": "en",
+  "type": "news",
+  "title": "Phai-E1 in Motus: What runs on the robot",
+  "dek": "PhanthyMotus offers Phai-E1 as an on-device planner. A robot arm demo shows one task, without establishing a success rate for day-to-day use.",
+  "published": "2026-12-26T18:50:37+01:00",
+  "modified": "2026-12-26T18:50:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Phai-E1",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Motus describes a way to run the planner on the robot. [1]",
+    "The Phai family page shows a Franka arm arranging letter blocks. [2]",
+    "The reviewed sources do not confirm a standalone hosted endpoint for E1. [1][2]"
+  ],
+  "hero": {
+    "alt": "Heat sink with a ribbed metal enclosure",
+    "caption": "Heat sink with a ribbed metal enclosure.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Phancy describes Phai-E1 as a planner that can run on the robot rather than in the cloud in its intended setup. Users can choose it as the planning component in PhanthyMotus, according to the release announcement. That gives users a documented way to try the model. It does not make the downloaded checkpoint a complete controller for any robot they happen to own. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What happens on the device"
+    },
+    {
+      "t": "p",
+      "x": "The model decides what action should come next at the task level. Other components collect observations, perform movements and report their status. Running the planner locally describes where that planning decision happens. Whether a whole installation works offline also depends on its other parts and their connections, rather than on the location of this model alone. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "The model card puts Phai-E1 in the 4B class. The Hugging Face file list puts the two BF16 weight files at about 9.08 GB combined. That is file size, not a measured memory requirement for a particular robot. Runtime overhead and other processes matter too, as do the latency requirements of the task. The download listing does not supply a universal hardware minimum. [3][5][6]"
+    },
+    {
+      "t": "h2",
+      "x": "What a single demonstration establishes"
+    },
+    {
+      "t": "p",
+      "x": "The Phai family page shows a Franka arm arranging five letter blocks into the word MOTUS. It gives a concrete example of the intended planning problem: individual physical steps have to occur in the right order to achieve the goal. It is a developer demonstration, not a reported repetition rate or a test of how long the robot can run without supervision. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The model card warns that plans and tool calls can be incorrect or unsafe. On-device execution does not correct a bad planning decision. Comparing a local configuration with a cloud setup would require more than timing a model response. Useful measurements would include time to finish the physical step and what happens when feedback is missing. [3][4]"
+    },
+    {
+      "t": "p",
+      "x": "The Phai family page names other models for hosted API access. For E1, the reviewed sources document downloadable weights and a way to select it in Motus, without confirming a dedicated hosted endpoint. Evaluating the local route therefore means specifying the exact device and the other components, not treating the term on-device as a promise of general compatibility or reliability. [1][5][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Motus release announcement",
+      "url": "https://motus.phanthy.com/en/updates",
+      "publisher": "PhanthyMotus",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Phai model family and access options",
+      "url": "https://phai.phanthy.com",
+      "publisher": "Phancy",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Phai-E1 model card and benchmark charts",
+      "url": "https://huggingface.co/PhaiModelLab/Phai-E1",
+      "publisher": "PhaiModelLab",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "PhanthyMotus project repository",
+      "url": "https://github.com/4paradigm/phanthymotus",
+      "publisher": "Phancy",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face model metadata and weights",
+      "url": "https://huggingface.co/api/models/PhaiModelLab/Phai-E1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Hugging Face: Checkpoint file listing",
+      "url": "https://huggingface.co/api/models/PhaiModelLab/Phai-E1/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Phai-E1 run on any robot?",
+      "a": "The sources describe the Motus integration but do not give a general hardware compatibility guarantee. [1][3]"
+    },
+    {
+      "q": "Does the demo measure a success rate?",
+      "a": "No. It shows an example from the developer, not a series of trials with a reported success rate. [2]"
+    }
+  ]
+}

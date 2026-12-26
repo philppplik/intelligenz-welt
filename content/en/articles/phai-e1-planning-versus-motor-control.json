@@ -1,0 +1,83 @@
+{
+  "slug": "phai-e1-planning-versus-motor-control",
+  "lang": "en",
+  "type": "news",
+  "title": "Phai-E1 plans robot tasks without driving the motors",
+  "dek": "Phai-E1 breaks tasks into steps and can change course after failure. Separate components determine how the robot performs the requested actions.",
+  "published": "2026-12-26T18:50:37+01:00",
+  "modified": "2026-12-26T18:50:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Phai-E1",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The model card explicitly separates planning from direct motor control. [1]",
+    "PhanthyMotus links the planner to tools, execution and feedback. [1][2]",
+    "A revised plan does not show that the failure can be fixed. [1]"
+  ],
+  "hero": {
+    "alt": "Metal railway switch with a branching track",
+    "caption": "Metal railway switch with a branching track.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "When a robot fails to pick something up, Phai-E1 can choose a different next step. It does not carry out the original grasp or the revised action itself. Those jobs sit with other components. The model card draws a clear line between high-level planning and the low-level processes that directly control the robot's motors. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Choosing the steps is one layer"
+    },
+    {
+      "t": "p",
+      "x": "Consider an illustrative task in which a robot must identify an object and put it somewhere else. A planner can divide that request into identifying, picking up and placing an object. Dividing the work does not determine the exact motions of the arm, or even which actions that robot can perform. Phancy describes tool calls handed to components such as a motion planner or a skill library. The example explains the boundary; it is not a test of the released weights. [1]"
+    },
+    {
+      "t": "p",
+      "x": "In PhanthyMotus, the model is connected to a loop that links perception, reasoning and execution. The public project documentation also describes a tool bus and separate device drivers. That gives the planner and executor different responsibilities and different ways to fail. A reasonable decision can still request a skill that the particular installation does not provide. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Revising a plan is not the same as recovering"
+    },
+    {
+      "t": "p",
+      "x": "The model can change its next request if the executor flags a failure or an unexpected state. That does not establish that it will interpret the feedback correctly. Feedback can be incomplete, and the replacement action can be ineffective or impossible. The model card documents the ability to revise a plan, but it does not provide a standalone recovery rate for the planner. [1]"
+    },
+    {
+      "t": "p",
+      "x": "This matters when comparing what different robotics models actually deliver. Here, a planning decision can be inspected as a tool request. The actual motion is the job of the execution layer. A useful evaluation would distinguish a poor request from a valid request that the robot failed to perform, and record what feedback led the planner to try again. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The developer warns that generated plans and calls can be wrong or unsafe. Human review and safeguards remain necessary before use on physical robots. Issuing a new request after a failure is a model capability; carrying it out safely and achieving the task goal are requirements for the whole system. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phai-E1 model card and benchmark charts",
+      "url": "https://huggingface.co/PhaiModelLab/Phai-E1",
+      "publisher": "PhaiModelLab",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "PhanthyMotus project repository",
+      "url": "https://github.com/4paradigm/phanthymotus",
+      "publisher": "Phancy",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the planner actually produce?",
+      "a": "According to the model card, it produces structured tool calls for downstream executors. [1]"
+    },
+    {
+      "q": "Does replanning make the robot safe?",
+      "a": "No. The card says calls can be wrong or unsafe and recommends human review and safeguards before physical deployment. [1]"
+    }
+  ]
+}

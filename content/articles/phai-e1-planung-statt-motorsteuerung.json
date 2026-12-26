@@ -1,0 +1,107 @@
+{
+  "slug": "phai-e1-planung-statt-motorsteuerung",
+  "lang": "de",
+  "type": "news",
+  "title": "Phai-E1 plant Arbeitsschritte statt Motorbewegungen",
+  "dek": "Phai-E1 zerlegt Roboteraufgaben und ändert den Plan bei Fehlern. Ein nachgelagertes System entscheidet, wie sich eine Bewegung ausführen lässt.",
+  "published": "2026-12-26T18:50:37+01:00",
+  "modified": "2026-12-26T18:50:37+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Phai-E1",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Modellkarte trennt Planung und direkte Steuerung ausdrücklich. [1]",
+    "Die Motus-Einbindung verbindet den Planer mit Werkzeugen und Rückmeldungen. [1][2]",
+    "Ein geänderter Plan beweist nicht, dass sich der Fehler beheben lässt. [1]"
+  ],
+  "hero": {
+    "alt": "Metallweiche mit verzweigter Schiene",
+    "caption": "Metallweiche mit verzweigter Schiene.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Was nach einem fehlgeschlagenen Griff passiert, ist bei Phai-E1 eine Frage der Planung. Der Planer kann nach einer Fehlermeldung einen anderen Schritt vorschlagen. Der ursprüngliche Griff und die neue Aktion müssen jedoch von einem nachgelagerten System ausgeführt werden. Die Modellkarte zieht diese Grenze ausdrücklich: Phai-E1 ist kein Controller für die unmittelbare Ansteuerung der Motoren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Aufgaben zerlegen, Ausführung übergeben"
+    },
+    {
+      "t": "p",
+      "x": "Ein abstraktes Beispiel ist ein Gegenstand, der erst erkannt und dann an einen anderen Ort gelegt werden soll. Der Planer kann dazu Teilaufgaben unterscheiden, etwa Erkennen, Greifen und Ablegen. Welche Bewegungen ein Arm dafür ausführt und welche Fähigkeiten überhaupt zur Verfügung stehen, entscheidet nicht die abstrakte Zerlegung allein. Phancy beschreibt strukturierte Aufrufe an externe Komponenten wie Bewegungsplaner oder Fähigkeitsbibliotheken. Das Beispiel erklärt die Rollen und ist kein eigener Versuch mit dem Modell. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im PhanthyMotus-Aufbau bindet Phancy das Modell an eine Schleife für Wahrnehmung, Planung und Ausführung an. Die Projektbeschreibung führt außerdem den Werkzeugbus und die Rolle der Treiber an. Dadurch haben Planungsmodell und Ausführung unterschiedliche Aufgaben und können auch auf unterschiedlichen Ebenen scheitern. Eine inhaltlich passende Entscheidung hilft wenig, wenn die angefragte Fähigkeit im konkreten System nicht verfügbar ist. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was erneute Planung bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Eine Fehlermeldung erlaubt dem Modell, die nächste Entscheidung zu revidieren. Sie ist aber kein Beleg dafür, dass der Planer jeden Zustand richtig deutet. Ist die Meldung ungenau, ist auch die Diagnose unsicher. Ein neuer Werkzeugaufruf kann einen Fehler beheben, denselben Fehler erneut auslösen oder sich als nicht ausführbar erweisen. Wie häufig welche Folge eintritt, beziffert die Modellkarte nicht. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Gerade deshalb ist die Trennung wichtig, wenn mehrere Systeme als Roboter-KI vorgestellt werden. Bei Phai-E1 lässt sich die Ausgabe des Planers als Aufruf untersuchen. Die tatsächliche Bewegung gehört zur Ausführungsebene. Eine brauchbare Auswertung müsste beide Ebenen auseinanderhalten und beschreiben, welche Rückmeldung eine neue Entscheidung ausgelöst hat. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Phancy warnt selbst vor fehlerhaften oder unsicheren Aufrufen und empfiehlt Prüfungen vor dem Einsatz an realer Hardware. Das ist keine Nebensache: Mehr Schritte zu planen oder nach einem Fehler erneut anzusetzen ist eine Funktion des Modells. Eine sichere und erfolgreiche physische Ausführung ist dagegen eine Anforderung an das Gesamtsystem. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein geeigneter Vergleich würde daher getrennt festhalten, ob der Plan verständlich war, die gewählte Fähigkeit verfügbar war und die Ausführung das Aufgabenziel erreichte. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phai-E1: Modellkarte und Prüfwerte",
+      "url": "https://huggingface.co/PhaiModelLab/Phai-E1",
+      "publisher": "PhaiModelLab",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "PhanthyMotus: öffentliches Projekt",
+      "url": "https://github.com/4paradigm/phanthymotus",
+      "publisher": "Phancy",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was gibt der Planer aus?",
+      "a": "Laut Modellkarte gibt er strukturierte Werkzeugaufrufe für nachgelagerte Ausführungsbausteine aus. [1]"
+    },
+    {
+      "q": "Wer überwacht die Ausführung?",
+      "a": "Die Modellkarte warnt vor fehlerhaften Aufrufen und empfiehlt menschliche Prüfung und Sicherheitsvorkehrungen vor dem Einsatz an realen Robotern. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Phai-E1 zerlegt Roboteraufgaben und ändert den Plan bei Fehlern. Ein nachgelagertes System entscheidet, wie sich eine Bewegung ausführen lässt.",
+  "related": [
+    "phai-e1-roboterplaner-gewichte",
+    "phai-e1-libero-pro-pi05",
+    "phai-e1-lokaler-roboterplaner-motus",
+    "phai-e1-download-safetensors-lizenz"
+  ],
+  "short_answer": "Phai-E1 legt fest, welche Fähigkeit ein Roboter als Nächstes aufrufen soll. Das Modell nimmt mehrere Eingabearten entgegen und gibt strukturierte Werkzeugaufrufe aus. Die Ausführung bleibt bei anderen Komponenten. Meldet die Ausführung einen Fehler, kann der Planer einen neuen Schritt vorschlagen statt den bisherigen Ablauf unverändert fortzusetzen.",
+  "internal_link_proposals": [
+    "phai-e1-roboterplaner-gewichte",
+    "phai-e1-libero-pro-pi05",
+    "phai-e1-lokaler-roboterplaner-motus",
+    "phai-e1-download-safetensors-lizenz"
+  ],
+  "backlink_proposals": [
+    "phai-e1-roboterplaner-gewichte",
+    "phai-e1-libero-pro-pi05"
+  ]
+}
