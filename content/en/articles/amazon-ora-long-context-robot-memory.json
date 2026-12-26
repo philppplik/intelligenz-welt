@@ -1,0 +1,98 @@
+{
+  "slug": "amazon-ora-long-context-robot-memory",
+  "lang": "en",
+  "type": "news",
+  "title": "How Amazon Ora handles a long robot task",
+  "dek": "Ora keeps instructions and reasoning available across steps. Routine camera observations leave one part of memory without erasing the entire history.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ora represents each episode as a sequence of observations and responses. [1][2]",
+    "Instructions, interventions and reasoning turns stay in full-attention memory. [1]",
+    "The stated five to ten minutes depends on camera resolution. [1][2]"
+  ],
+  "hero": {
+    "alt": "A curled strip of photographic film",
+    "caption": "A curled strip of photographic film.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ora treats an episode as a continuing exchange. The robot supplies camera observations and state, a task instruction gives it an objective, and the model adds actions or brief reasoning. A message from an earlier part of the task can still matter after several movements. The project describes this as a stream of up to a million tokens. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The past is not stored in just one place"
+    },
+    {
+      "t": "p",
+      "x": "The authors distinguish two ways of carrying information forward. User instructions, interventions and reasoning turns with their triggering observations are kept in the full-attention cache. Later parts of the task can access those selected turns directly. This is different from keeping an unchanged, directly accessible archive of every frame captured during the session. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Routine observations and their action tokens leave the full-attention cache once the next step arrives. They still pass through a recurrent state in the other layers. Removing a turn from one part of memory does not erase every effect it had. Nor does the compact recurrent state imply that the model can call up any old video frame unchanged. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A million tokens is not a fixed duration"
+    },
+    {
+      "t": "p",
+      "x": "The project puts the documented context at around five to ten minutes of interaction, depending on the camera resolution. Comparing that figure with a text-only assistant requires accounting for images, robot state and action tokens as well as the words. Their representation in the stream is not the same as their continued residence in the full-attention cache. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The project traces how the arrangement works during an episode. A changed objective or a failed grasp can trigger a reasoning turn, while routine movement remains temporally organized in the interaction. A successful correction shows an example of the procedure. It does not measure the probability that a correction will succeed for every task or starting scene. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What to look for in an evaluation"
+    },
+    {
+      "t": "p",
+      "x": "Long-context performance can mean retaining an object location, following an early instruction later in the task or responding to a change several steps after starting. These are separate outcomes. The project supplies examples and traces, but an advertised context length does not directly measure whether the model can do any one of them consistently. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The design therefore supports a focused conclusion: Ora is built to use the history of a single episode, and it treats routine inputs differently from instructions. This makes it possible to document multi-step behavior in the reference setup. It does not demonstrate persistent memory across sessions or reliable recall on other robot platforms. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora project documentation and evaluation",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora repository: weights and reference setup",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen3.5-9B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "publisher": "Qwen",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are all million tokens kept in the same cache?",
+      "a": "No. The project separates the full-attention cache from the recurrent state. [1]"
+    },
+    {
+      "q": "Can a person change the goal during an episode?",
+      "a": "The project shows language interventions during execution; the examples do not guarantee that every correction will work. [1][2]"
+    }
+  ]
+}

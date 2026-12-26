@@ -1,0 +1,118 @@
+{
+  "slug": "amazon-ora-langkontext-roboter",
+  "lang": "de",
+  "type": "news",
+  "title": "Amazon Ora: Wie das Modell lange Aufgaben verfolgt",
+  "dek": "Ora hält Anweisungen und Überlegungen über mehrere Schritte fest. Routinebilder verlassen einen Teil des Speichers, ohne den ganzen Verlauf zu löschen.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ora verarbeitet die Episode als Folge von Beobachtungen und Modellantworten. [1][2]",
+    "Anweisungen, Eingriffe und sprachliche Überlegungen verbleiben im direkten Aufmerksamkeitsspeicher. [1]",
+    "Das Team nennt je nach Bildauflösung fünf bis zehn Minuten für den beschriebenen Kontext. [1][2]"
+  ],
+  "hero": {
+    "alt": "Aufgerollter Streifen aus Fotofilm",
+    "caption": "Aufgerollter Streifen aus Fotofilm.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ora behandelt jede Episode als einen laufenden Austausch. Der Roboter liefert Bilder und Zustandsdaten, eine Anweisung beschreibt das Ziel, und das Modell ergänzt Aktionen oder kurze Überlegungen. Anders als bei einem unabhängigen Modellaufruf pro Bild kann eine frühere Anweisung im späteren Ablauf noch berücksichtigt werden. Das Projekt beschreibt dafür einen Kontext von bis zu einer Million Tokens. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Nicht alles bleibt auf dieselbe Weise verfügbar"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren unterscheiden zwei Arten, mit der Vergangenheit umzugehen. Benutzereingaben, Unterbrechungen und sprachliche Überlegungen mit ihren auslösenden Beobachtungen bleiben im Speicher der Schichten mit voller Aufmerksamkeit. Auf solche Einträge kann das Modell im späteren Verlauf unmittelbar zurückgreifen. Das ist etwas anderes als ein lückenloses Bildarchiv aller vergangenen Momente. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Routinebeobachtungen und dazugehörige Aktionstokens verlassen diesen direkten Speicher nach dem nächsten Schritt. Sie fließen dennoch in den fortlaufenden Zustand eines anderen Schichtentyps ein. Die Unterscheidung ist wichtig: Entfernen aus einem Speicher bedeutet hier nicht, dass alle Spuren einer Beobachtung verschwinden. Umgekehrt kann ein kompakter Zustand nicht mit einem unveränderten Zugriff auf jedes Bild gleichgesetzt werden. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Million Tokens sind keine feste Uhrzeit"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite ordnet den beschriebenen Kontext einer ungefähr fünf- bis zehnminütigen Interaktion zu und macht die Dauer von der Kameraauflösung abhängig. Wer den Wert mit dem Kontextfenster eines Chatmodells vergleicht, sollte die Bildbeobachtungen und Zustandswerte mitzählen. Der Strom enthält unterschiedliche Inhalte. Nicht alle tragen denselben Umfang zum Speicher der Schichten mit voller Aufmerksamkeit bei. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die veröffentlichten Beispiele zeigen, wie diese Struktur im Verlauf einer Aufgabe sichtbar wird. Ein geändertes Ziel oder ein beobachteter Fehler kann zu einer neuen sprachlichen Überlegung führen, während Routinebewegungen im Hintergrund weiter protokolliert werden. Ein Beispiel für eine erfolgreiche Korrektur zeigt einen möglichen Verlauf. Es misst nicht, wie häufig ein neues Ziel unter allen Startbedingungen umgesetzt wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was ein Vergleich prüfen müsste"
+    },
+    {
+      "t": "p",
+      "x": "Um Langkontextleistung zu messen, wäre zu unterscheiden, ob ein Objekt früher erkannt, eine Anweisung später noch befolgt oder ein Fehler nach mehreren Bewegungen korrigiert wurde. Die Projektseite illustriert solche Unterschiede anhand eigener Versuche und Spuren. Eine Zahl zur Länge des Kontextes beantwortet diese Fragen für sich genommen nicht. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Einordnung von Ora lässt sich daraus ein enger Schluss ziehen: Das Modell ist für den Verlauf einer ganzen Episode ausgelegt und verwaltet Routineinformationen anders als Anweisungen. Das unterstützt Aufgaben mit mehreren Schritten im beschriebenen Aufbau. Es belegt weder dauerhaftes Gedächtnis außerhalb einer Episode noch eine verlässliche Übertragung auf andere Roboter. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora: Technische Projektseite und Auswertung",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-Repository: Gewichte und Referenzumgebung",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen3.5-9B: Modellkarte der Ausgangsbasis",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-9B",
+      "publisher": "Qwen",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Liegen eine Million Tokens jederzeit im selben Speicher?",
+      "a": "Nein. Die Projektbeschreibung unterscheidet den direkten Aufmerksamkeitsspeicher von einem laufend aktualisierten rekurrenten Zustand. [1]"
+    },
+    {
+      "q": "Kann eine Person das Ziel während einer Aufgabe ändern?",
+      "a": "Das Projekt zeigt Beispiele mit sprachlichen Eingriffen während der Ausführung. Das ist keine Garantie, dass jede Korrektur gelingt. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ora hält Anweisungen und Überlegungen über mehrere Schritte fest. Routinebilder verlassen einen Teil des Speichers, ohne den ganzen Verlauf zu löschen.",
+  "related": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-30-hz-bewegungsziele",
+    "amazon-ora-bf16-fp8-nvfp4-drafter",
+    "amazon-ora-abc-benchmark-bf16-fp8"
+  ],
+  "short_answer": "Ora behandelt eine Aufgabe als fortlaufenden Dialog aus Bildern, Zustandsdaten, Sprache und Aktionen. Anweisungen und ausgewählte Beobachtungen bleiben im direkten Aufmerksamkeitsspeicher. Routinebilder werden dort entfernt, wirken aber auf den rekurrenten Zustand. Die genannte Million Tokens ist eine Angabe zum beschriebenen Aufbau, keine Zusage für fehlerfreies Erinnern.",
+  "internal_link_proposals": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-30-hz-bewegungsziele",
+    "amazon-ora-bf16-fp8-nvfp4-drafter",
+    "amazon-ora-abc-benchmark-bf16-fp8"
+  ],
+  "backlink_proposals": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-30-hz-bewegungsziele"
+  ]
+}

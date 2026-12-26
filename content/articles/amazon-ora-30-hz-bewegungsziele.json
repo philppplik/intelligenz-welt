@@ -1,0 +1,112 @@
+{
+  "slug": "amazon-ora-30-hz-bewegungsziele",
+  "lang": "de",
+  "type": "news",
+  "title": "Amazon Ora: Was die 30 Hz tatsächlich messen",
+  "dek": "Ora gibt im Referenzaufbau 30 Bewegungsziele pro Sekunde aus. Die Modellschritte laufen langsamer, weil ein Aktionsabschnitt mehrere Ziele bündelt.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ein Aktionsabschnitt deckt fünf Zielschritte für beide Arme ab. [1]",
+    "Etwa 167 Millisekunden liegen zwischen den Modellschritten der Referenzumgebung. [1][2]",
+    "Die Autoren messen 58,6 Millisekunden Median für einen BF16-Aktionsabschnitt im angegebenen Aufbau. [1]"
+  ],
+  "hero": {
+    "alt": "Mechanisches Metronom mit hellem Pendel",
+    "caption": "Mechanisches Metronom mit hellem Pendel.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer die Ora-Projektseite liest, findet zwei Takte. Etwa sechsmal pro Sekunde nimmt das Modell im Referenzaufbau neue Beobachtungen entgegen. Zugleich laufen die Zielwerte für beide Arme mit 30 Hz. Der Unterschied entsteht, weil für einen Aktionsabschnitt fünf Bewegungsziele pro Arm aus einem Modellschritt hervorgehen. Die höhere Zahl zählt daher nicht getrennte Modellaufrufe. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Beobachtung und Bewegung überlappen"
+    },
+    {
+      "t": "p",
+      "x": "Der Abschnitt ist auf den Ausführungsablauf abgestimmt. Während der vorige Bewegungsabschnitt läuft, berechnet das System aus einer neueren Beobachtung den nächsten. Die Projektseite beschreibt hierfür ein Zeitbudget von rund 167 Millisekunden. So können Abschnitte aneinander anknüpfen, wenn die Berechnung rechtzeitig fertig wird. Ein verpasster Termin wäre dagegen eine Eigenschaft der konkreten Laufzeit und des Aufbaus. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Modellschritt unterscheidet Ora Aktionscodes von kurzen sprachlichen Überlegungen. Eine längere Eröffnungsplanung ist nicht gleichzusetzen mit den kürzeren Überlegungen mitten in einer Aufgabe. Die Autorengruppe weist selbst darauf hin, dass längere Anfangspläne in einzelnen Beispielen zu Pausen führen können. Es wäre daher falsch, flüssige Bewegung als Zusage für jede einzelne Phase zu lesen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Latenzen gemessen wurden"
+    },
+    {
+      "t": "p",
+      "x": "Die Projektseite nennt 58,6 Millisekunden Median für die gemessene Gesamtdauer eines fünf Token langen Aktionsabschnitts. Für sprachliche Überlegungen mitten in der Aufgabe nennt sie 78,8 Millisekunden Median für das Dekodieren nach der Eingabeverarbeitung. Gemessen wurde auf einer NVIDIA B200 mit TensorRT, BF16 und spekulativem Dekodieren über einen DFlash2-Drafter. Die beiden Zahlen haben unterschiedliche Messgrenzen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Repository unterscheidet zusätzlich Einsatzweisen seiner Laufzeitumgebungen. Für SGLang beschreibt es die parallele Verarbeitung mehrerer Stationen; TensorRT-LLM dient im Projekt einem anderen Ziel, niedriger Latenz für eine wartende Station. Durchsatz bei parallelen Versuchen und Antwortzeit im einzelnen Regelkreis sind keine austauschbaren Kennzahlen, selbst wenn dieselbe Policy geladen ist. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was bei anderen Aufbauten offen ist"
+    },
+    {
+      "t": "p",
+      "x": "Kameras, Auflösung, Datenübertragung, Berechnung und der physische Controller können die Gesamtdauer beeinflussen. Die dokumentierten Werte sagen nicht, wie schnell dieselbe Bewegung an einer fremden Station abläuft. Bildet eine Simulation Zeit anders ab oder pausiert sie während eines Modellaufrufs, ist ihre Laufzeit ebenfalls nicht direkt mit einer ununterbrochenen Ausführung vergleichbar. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der praktikable Vergleich beginnt deshalb mit der Frage, welche Ereignisse der Zeitmesser überhaupt umfasst. Bei Ora sind Frequenz der Bewegungsziele, Beobachtungstakt, Dekodierzeit und Dauer einer ganzen Aufgabe verschiedene Größen. Die Primärquelle veröffentlicht für mehrere dieser Größen getrennte Werte. Diese Trennung ist aussagekräftiger als ein einzelnes Etikett wie Echtzeit. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora: Technische Projektseite und Auswertung",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-Repository: Gewichte und Referenzumgebung",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Rechnet Ora dreißig Sprachantworten pro Sekunde?",
+      "a": "Nein. 30 Hz zählen Bewegungsziele; sprachliche Modellentscheidungen sind eine andere Größe. [1]"
+    },
+    {
+      "q": "Ist das Ergebnis auf jeder GPU erreichbar?",
+      "a": "Die Messung gilt für den dokumentierten Aufbau und ist keine Zusicherung für andere Geräte. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ora gibt im Referenzaufbau 30 Bewegungsziele pro Sekunde aus. Die Modellschritte laufen langsamer, weil ein Aktionsabschnitt mehrere Ziele bündelt.",
+  "related": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-langkontext-roboter",
+    "amazon-ora-bf16-fp8-nvfp4-drafter",
+    "amazon-ora-abc-benchmark-bf16-fp8"
+  ],
+  "short_answer": "Die Projektseite nennt für Ora 30 Hz bei den Bewegungszielen und ungefähr 6 Hz für neue Beobachtungs- und Modellschritte. Ein Aktionsabschnitt umfasst fünf Bewegungsschritte. Die gemessenen Latenzen gelten für die geprüfte Laufzeitumgebung mit BF16 und DFlash2, nicht für beliebige Geräte.",
+  "internal_link_proposals": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-langkontext-roboter",
+    "amazon-ora-bf16-fp8-nvfp4-drafter",
+    "amazon-ora-abc-benchmark-bf16-fp8"
+  ],
+  "backlink_proposals": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-langkontext-roboter"
+  ]
+}

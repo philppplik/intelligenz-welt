@@ -1,0 +1,92 @@
+{
+  "slug": "amazon-ora-30-hz-motion-targets",
+  "lang": "en",
+  "type": "news",
+  "title": "What Amazon Ora's 30 Hz actually measures",
+  "dek": "Ora sends 30 motion targets per second in its reference setup. The model steps run at a lower rate because one action chunk covers multiple targets.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "One action chunk covers five motion steps for the two arms. [1]",
+    "The model step budget in the reference setup is about 167 milliseconds. [1][2]",
+    "The authors report a 58.6 millisecond median for a BF16 action chunk in their timing setup. [1]"
+  ],
+  "hero": {
+    "alt": "Mechanical metronome with a light pendulum",
+    "caption": "Mechanical metronome with a light pendulum.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ora's project documentation describes two clocks. The model receives new observations at roughly six steps per second in the reference setup. The robot receives a stream of targets for both arms at 30 Hz. An action chunk covers five target steps, which explains why the rates differ. The higher rate does not count distinct model calls or complete language responses. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Moving while the next chunk is prepared"
+    },
+    {
+      "t": "p",
+      "x": "The project computes a new chunk while the previous chunk is being executed. It uses a fresh observation to generate the targets for the following segment. The authors describe a budget of about 167 milliseconds for that handoff. Continuous execution depends on the next chunk arriving on time. A missed deadline would therefore depend on the runtime and equipment used. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The model can generate a short reasoning turn instead of immediately emitting action codes. The timing of a mid-task turn differs from the time needed for a longer opening plan. The authors note rare pauses for longer initial plans in examples. Fluid motion in a demo is not a promise that the system will never pause to plan. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two latency figures, two boundaries"
+    },
+    {
+      "t": "p",
+      "x": "The project reports a 58.6 millisecond median end to end for a five-token action chunk in the BF16 timing benchmark. It lists a 78.8 millisecond median for reasoning turns during an episode, measured for decoding after prefill. The benchmark ran on an NVIDIA B200 with TensorRT and DFlash2 speculative decoding. Those numbers refer to different scopes and should not be read as interchangeable. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The project also distinguishes backend roles. Its documentation describes SGLang for throughput when stations share a GPU and TensorRT-LLM for a robot waiting for the next chunk. Concurrent benchmark throughput and the response time of one interactive station answer different engineering questions, even when the system is using the same model weights. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What changes outside the reference setup"
+    },
+    {
+      "t": "p",
+      "x": "Camera resolution, transfers, model execution and the arm controller can affect end-to-end timing. The project measurements do not give a reliable completion time on another robot. A simulator that pauses its physics for an inference call also has a clock that cannot be compared directly with a reference station running continuously. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The useful comparison starts by defining the measured event. Motion-target frequency, input cadence, decoder latency and whole-task duration are separate values here. Ora's project describes several of them individually, which gives readers more to work with than a broad claim of real-time performance. The definitions have to travel with the numbers. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora project documentation and evaluation",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora repository: weights and reference setup",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Ora make 30 separate language decisions each second?",
+      "a": "No. The 30 Hz figure counts motion targets, not complete model responses. [1]"
+    },
+    {
+      "q": "Is this a universal hardware requirement or promise?",
+      "a": "No. The published timing depends on the stated reference configuration. [1][2]"
+    }
+  ]
+}

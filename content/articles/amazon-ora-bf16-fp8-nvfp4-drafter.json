@@ -1,0 +1,130 @@
+{
+  "slug": "amazon-ora-bf16-fp8-nvfp4-drafter",
+  "lang": "de",
+  "type": "news",
+  "title": "Ora: BF16, FP8, NVFP4 und die separaten Drafter",
+  "dek": "Amazon FAR listet drei Formate für die Ora-Policy und drei für den DFlash2-Drafter. Welche Rolle beide haben und wo die Hardware ins Spiel kommt.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Die Referenz-Policy liegt in BF16 vor, zusätzlich gibt es FP8 und NVFP4. [1][2][3]",
+    "Für spekulatives Dekodieren gibt es getrennte DFlash2-Checkpoints. [2]",
+    "Das Repository nennt Apache 2.0 für alle sechs Projektcheckpoints. [4][2]"
+  ],
+  "hero": {
+    "alt": "Drei gestaffelte Kühlkörper",
+    "caption": "Drei gestaffelte Kühlkörper.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Ora-Familie wird in mehreren Dateien angeboten. Das Referenzgewichtspaket speichert die Policy in BF16 ohne Quantisierung, wie die Modellkarte erklärt. Die Dokumentation listet außerdem FP8 und NVFP4. Diese Formate beschreiben die Speicherung der Gewichte. Daraus werden weder drei verschiedene Forschungsmodelle noch drei getrennte Veröffentlichungsereignisse. [1][4][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Policy ausgibt"
+    },
+    {
+      "t": "p",
+      "x": "Die Policy bewertet visuelle und sprachliche Eingaben und erzeugt Text oder Aktionscodes. Ein eigener Aktionsdecoder erzeugt aus den Codes die Bewegungsziele. Die Dateien für die Policy enthalten laut Repository auch den Kameraprozessor sowie Tokenizer für Text und Aktionen. Das Modell braucht für eine tatsächliche Ausführung weiterhin eine Umgebung, die Beobachtungen liefert und die Zielwerte verarbeitet. [5][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Der DFlash2-Drafter gehört zu einer anderen Stufe. Er schlägt Blöcke von Tokens vor, die das Hauptmodell überprüft, um das Dekodieren zu beschleunigen. Er übernimmt weder die Rolle der Ora-Policy noch die mechanische Ausführung. Das Repository sieht auch den Betrieb der Policy ohne Drafter vor. Die Messergebnisse mit Drafter gelten deshalb nicht automatisch für jeden Betrieb ohne ihn. [5][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Präzision hängt von der Laufzeit ab"
+    },
+    {
+      "t": "p",
+      "x": "Die FP8-Dokumentation beschreibt quantisierte Teile der Policy. NVFP4 legt laut Projekt die Gewichte bestimmter Schichten in vier Bit ab und nutzt für andere ausgewählte Projektionen FP8. Die Bezeichnung eines Formats bedeutet daher nicht, dass alle Gewichte in exakt derselben Präzision gespeichert sind. Ob die Variante nützt, hängt auch davon ab, ob die verwendete Hardware und Laufzeit sie beschleunigen. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Das erklärt, warum ein kleineres Format keine pauschale Zeitgarantie liefert. Ein Benchmark kann unterschiedliche Stapelgrößen, Eingaben und Beschleuniger nutzen. Auch gespeicherte Dateigröße und bei der Inferenz belegter Arbeitsspeicher sind nicht dasselbe. Für einen Vergleich sollte neben dem Checkpoint die Laufzeitumgebung stehen, während das Referenzformat eine eigene Ausgangsbasis bleibt. [5][1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Lizenz und Zugriff"
+    },
+    {
+      "t": "p",
+      "x": "Amazon FAR nennt Apache 2.0 für die sechs Checkpoints, also jeweils drei für Policy und Drafter. Der BF16-Hub-Eintrag ist öffentlich und ohne Zugangsantrag verzeichnet. Die Dokumentation für einen lokalen Server, ein Demo oder eine Simulationsumgebung belegt aber keinen öffentlichen gehosteten Modellendpunkt. Zugriff auf Dateien und Zugriff auf einen betriebenen Dienst bleiben getrennt. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer Ora einordnen möchte, sollte deshalb zuerst fragen, ob eine Zahl zur Policy, zum Drafter oder zu beiden gemeinsam gehört. Anschließend folgen Präzision, Hardware und Protokoll. Diese Angaben sind aussagekräftiger als die bloße Anzahl der veröffentlichten Gewichtsdateien. [5][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora-BF16: Modellkarte",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-Repository: Gewichte und Referenzumgebung",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-FP8: Modellkarte",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-FP8",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Öffentliche Metadaten zu Ora-BF16",
+      "url": "https://huggingface.co/api/models/Amazon-FAR/Ora-BF16",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora: Technische Projektseite und Auswertung",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist der Drafter eine zweite Roboter-Policy?",
+      "a": "Nein. Der Drafter schlägt Tokens vor, die Ora überprüft. Er ist nicht der Aktionsdecoder. [5][2]"
+    },
+    {
+      "q": "Ist NVFP4 auf jeder GPU schneller?",
+      "a": "Die Dokumentation knüpft den Vorteil kleinerer Formate an passende Hardware und Laufzeit. [1][2][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Amazon FAR listet drei Formate für die Ora-Policy und drei für den DFlash2-Drafter. Welche Rolle beide haben und wo die Hardware ins Spiel kommt.",
+  "related": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-30-hz-bewegungsziele",
+    "amazon-ora-langkontext-roboter",
+    "amazon-ora-abc-benchmark-bf16-fp8"
+  ],
+  "short_answer": "BF16 enthält bei Ora die unquantisierten Referenzgewichte. FP8 und NVFP4 sind Varianten derselben Policy mit anders gespeicherten Gewichten. DFlash2 ist ein separat veröffentlichter Drafter, der Tokenvorschläge liefert und nicht die Policy ersetzt. Der Nutzen hängt von Hardware und Laufzeit ab. Die Dateien sind kein gehosteter Modellzugang.",
+  "internal_link_proposals": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-30-hz-bewegungsziele",
+    "amazon-ora-langkontext-roboter",
+    "amazon-ora-abc-benchmark-bf16-fp8"
+  ],
+  "backlink_proposals": [
+    "amazon-far-ora-robotik-gewichte",
+    "amazon-ora-30-hz-bewegungsziele"
+  ]
+}

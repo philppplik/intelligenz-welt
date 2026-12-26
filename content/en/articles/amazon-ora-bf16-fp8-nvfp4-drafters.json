@@ -1,0 +1,110 @@
+{
+  "slug": "amazon-ora-bf16-fp8-nvfp4-drafters",
+  "lang": "en",
+  "type": "news",
+  "title": "Ora's BF16, FP8 and NVFP4 weights and drafters",
+  "dek": "Amazon FAR lists three formats for the Ora policy and three for the DFlash2 drafter. Their roles differ, as do the runtime and hardware requirements.",
+  "published": "2026-12-26T17:50:05+01:00",
+  "modified": "2026-12-26T17:50:05+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Amazon FAR",
+    "Ora",
+    "Robotik",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The project lists BF16, FP8 and NVFP4 versions of the policy. [1][2][3]",
+    "Separate DFlash2 checkpoints support speculative decoding. [2]",
+    "Amazon FAR lists Apache 2.0 for all six project checkpoints. [4][2]"
+  ],
+  "hero": {
+    "alt": "Three staggered heat sinks",
+    "caption": "Three staggered heat sinks.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The Ora release has multiple checkpoints. BF16 is the policy's unquantized reference export. The project also publishes FP8 and NVFP4 versions. The terms describe how weights are represented. They do not turn Ora into three model families or mean that every change to a file is a separate research release. [1][4][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The policy makes the decision"
+    },
+    {
+      "t": "p",
+      "x": "Ora's policy evaluates the input and produces language or discrete action codes. An action decoder maps the codes to motion targets. The policy repositories also contain the camera processor and the text and action tokenizers. A separate execution environment still has to provide observations and direct the target commands to the simulator or hardware. [5][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "DFlash2 serves another role. It proposes blocks of tokens which the main model verifies, aiming to speed up generation. It is neither the policy nor the motion decoder. The project documents running the policy on its own too. Timing results from a configuration with DFlash2 should not automatically be applied to a setup without it. [5][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Precision is a runtime choice"
+    },
+    {
+      "t": "p",
+      "x": "The FP8 model card describes which parts of the policy are quantized. The repository says the NVFP4 export packs some weights into four bits and uses FP8 for selected other projections. A format label is not a statement that every stored parameter has the same precision. Whether the runtime can accelerate a particular representation depends on the platform. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Stored bytes are also not the same measure as memory in use. An inference configuration may hold cameras, state and conversation history in memory, while timings can change with batch size and input dimensions. A useful comparison needs the checkpoint format and the speed and memory measurements from a named runtime, rather than a conclusion drawn from a smaller file alone. [5][1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Access does not mean a hosted endpoint"
+    },
+    {
+      "t": "p",
+      "x": "Amazon FAR lists Apache 2.0 for all three policy checkpoints and all three drafters. The BF16 metadata lists public, ungated access. The project describes running servers and demos, but it does not establish a hosted model API for general use. An accessible file, a runnable demo and a service endpoint are different things. [1][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "Start a comparison by checking whether a metric is about the policy, the drafter or the combination. Then check precision, hardware and protocol. These details carry more information about the release than the number of published files, and they help keep performance claims tied to the setup that produced them. [5][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ora-BF16 model card",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-BF16",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora repository: weights and reference setup",
+      "url": "https://github.com/amazon-far/Ora",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora-FP8 model card",
+      "url": "https://huggingface.co/Amazon-FAR/Ora-FP8",
+      "publisher": "Amazon FAR",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Public Ora-BF16 metadata",
+      "url": "https://huggingface.co/api/models/Amazon-FAR/Ora-BF16",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Ora project documentation and evaluation",
+      "url": "https://ora-omni.github.io/",
+      "publisher": "Ora-Forschungsteam",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the drafter a second robot policy?",
+      "a": "No. It proposes tokens that Ora verifies, and is separate from the action decoder. [5][2]"
+    },
+    {
+      "q": "Will the smaller format always run faster?",
+      "a": "No. The project says the choice depends on hardware and runtime support. [1][2][3]"
+    }
+  ]
+}
