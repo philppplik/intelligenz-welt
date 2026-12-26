@@ -1,0 +1,95 @@
+{
+  "slug": "seedyai-vac-four-english-voices",
+  "lang": "en",
+  "type": "news",
+  "title": "How VAC fits four English voices into one model",
+  "dek": "Four fixed English voice profiles share one VAC network. The model card describes three US voices and one British voice, with no voice cloning.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "Voice IDs 0 through 3 are fixed in the configuration. [1]",
+    "The model produces mono output at 24 kHz. [2][1]",
+    "The included voice samples do not amount to independent testing. [2]"
+  ],
+  "hero": {
+    "alt": "Four round loudspeakers",
+    "caption": "Four round loudspeakers.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Seedyai does not ship VAC as four separate speech models. Its published files contain one network with four preset voice profiles, selected through a numeric input called `voice_id`. An application can change profiles without switching model files. The card labels `af_heart`, `af_bella` and `am_echo` as American English, and `bm_george` as British English. The machine-readable configuration fixes the same order. [2][1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the voice selector changes"
+    },
+    {
+      "t": "p",
+      "x": "An ID from zero through three chooses the corresponding row in a voice style table. The model takes a separate input for the speaking speed. Picking a different ID changes the chosen style profile, while the speed input adjusts the pace. In either case the model produces one audio channel at 24 kHz. Neither input chooses a different model revision or adds another language. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "That separation matters for software with a speech menu. A reading app can present the bundled voices without needing four downloads, but it should not imply the menu covers any speaker or accent a user requests. One British English label does not stand for all British accents, and multiple English variants are not a substitute for support for another language. The model card's plans for future voices and languages do not describe features in the current files. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the public samples can show"
+    },
+    {
+      "t": "p",
+      "x": "The model card describes one fixed audio sample per voice. Each voice reads a different sentence, so the four clips do not form a controlled comparison across voices on the same text. The file list also includes Kokoro-82M reference samples for the four profiles. The examples and their descriptions come from the people who published the model. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "The documented measurements should be read alongside their test setup. Seedyai's full PyTorch pipeline evaluation used 100 held-out sentences per voice. Its separate ONNX Runtime table used 50 per voice and a different runtime. Those are two experiments, not a single rating that applies unchanged to every deployment. Anyone choosing a voice for narration or accessibility would still need to check sentences that match the intended material. Proper names, numbers and editorial abbreviations are difficult to judge from four fixed clips alone. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Both ONNX files use the same ordering. An app that switches exports can retain the same voice menu and IDs. [2][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC configuration and sizes in bytes",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC model card and evaluation setup",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC current revision file tree",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC public access and model metadata",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What varieties of English are included?",
+      "a": "The model card describes three American English profiles and one British English profile. [2]"
+    },
+    {
+      "q": "Can VAC create a new voice from a recording?",
+      "a": "The current release lists four fixed profiles and does not support zero-shot voice cloning. [2][1]"
+    }
+  ]
+}

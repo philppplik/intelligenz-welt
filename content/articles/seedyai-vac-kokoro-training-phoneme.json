@@ -1,0 +1,121 @@
+{
+  "slug": "seedyai-vac-kokoro-training-phoneme",
+  "lang": "de",
+  "type": "news",
+  "title": "Welche Rolle Kokoro bei VAC spielt",
+  "dek": "VAC nutzt laut Seedyai keine Kokoro-82M-Gewichte für die Inferenz. Das Projekt übernimmt aber Vorverarbeitung, Bauteile und synthetische Trainingsdaten.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "Der ONNX-Graph beginnt mit Laut-IDs statt unaufbereitetem Text. [1][2]",
+    "Kokoro-82M diente laut Dritthinweis zur Erzeugung synthetischer Trainingsdaten. [1][3]",
+    "Das öffentliche Inferenzpaket enthält keine Kokoro-82M-Modellgewichte. [4][3]"
+  ],
+  "hero": {
+    "alt": "Sprechtrichter und gelochtes Papier",
+    "caption": "Sprechtrichter und gelochtes Papier.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "In den Unterlagen zu VAC taucht Kokoro-82M in mehreren Rollen auf. Dabei sind die Herkunft der Trainingsdaten, die Herkunft von Softwarebestandteilen und die zur Laufzeit geladenen Gewichte auseinanderzuhalten. Seedyai beschreibt VAC als eigenes Netz, dessen Training mit zufällig initialisierten Parametern begann. Im Dritthinweis nennt das Projekt dennoch synthetische Sprachdaten aus Kokoro-82M sowie Bauteile und Textwerkzeuge aus dessen Umfeld. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor der Audioberechnung passiert"
+    },
+    {
+      "t": "p",
+      "x": "Ein geschriebenes englisches Wort wird für die Verarbeitung zunächst in Lautsymbole übersetzt. Diese werden danach über ein festes Vokabular nummeriert. Die ONNX-Datei von VAC setzt an diesem Punkt ein: Sie nimmt die vorbereiteten IDs, eine Stimmkennung und einen Tempowert entgegen. Die numerische Lautfolge ersetzt damit nicht die vorgelagerte Entscheidung darüber, wie etwa eine Abkürzung oder ein Name ausgesprochen werden soll. Die Textaufbereitung bleibt außerhalb des Graphen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt verwendet dafür das Kokoro-Lautvokabular und in der lokalen Demo den englischen Kokoro- und misaki-Stack. Laut Dokumentation wird dafür kein Kokoro-82M-Modell geladen. Ein eigener Konfigurationsabruf für das Vokabular oder andere Ressourcen der Textaufbereitung ist eine andere Art von Abhängigkeit als der Download von Modellgewichten. Der Dritthinweis führt außerdem Module auf, die auf Software aus dem Kokoro-Umfeld aufbauen. Die mitgelieferte Konfiguration dokumentiert daneben die Laut-IDs als ganzzahlige Eingabe. Wer nur die ONNX-Datei betrachtet, sieht also nicht die vollständige Verarbeitungskette. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Training von Kokoro kam"
+    },
+    {
+      "t": "p",
+      "x": "Die Dritthinweise nennen Kokoro-82M als Quelle synthetischer Sprachbeispiele. Aus WikiText-103 entnommene Sätze dienten laut Projekt als Texteingaben für deren Erzeugung. Paradee nennt Seedyai als Referenz für Architektur und Trainingsrezept. Das ist mit einer zufälligen Initialisierung des VAC-Netzes vereinbar: Eine solche Initialisierung beschreibt, mit welchen Zahlen das Netz startet, nicht, woher seine Trainingsbeispiele oder seine Entwurfsideen stammen. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die Unterscheidung ist für die Einordnung des Projekts wichtiger als eine pauschale Aussage, VAC sei ohne Kokoro entstanden. Die Inferenzdateien beinhalten laut Veröffentlichung keine Kokoro-Gewichte. Gleichzeitig gibt es klar benannte Beiträge aus den Bereichen Vorverarbeitung, Software und Trainingsdaten. Das Inferenzpaket trägt Apache 2.0 und listet die Dritthinweise separat. Eine Aussage darüber, wie sich synthetisches Trainingsmaterial auf bestimmte Wörter, Dialekte oder ungewöhnliche Textsorten auswirkt, lässt sich daraus nicht sicher ableiten. Dafür wären passende Vergleichsdaten und getrennte Tests nötig. [1][4][5][3]"
+    },
+    {
+      "t": "p",
+      "x": "Das veröffentlichte Paket ist auf die Inferenz ausgerichtet. Die Herkunftshinweise dokumentieren Beiträge zum Training, sind aber kein vollständiger Datensatz für ein erneutes Training. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC: Modellkarte und Messprotokoll",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Konfiguration und Byte-Größen",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Dritthinweise und Trainingsquellen",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/NOTICE",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Dateibaum der aktuellen Revision",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Apache-Lizenz 2.0",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/LICENSE",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist VAC ein unveränderter Kokoro-Export?",
+      "a": "Nein. Seedyai beschreibt ein eigenes Modell mit zufälliger Initialisierung, das Kokoro-Ressourcen für Training und Textaufbereitung nutzt. [1][3]"
+    },
+    {
+      "q": "Macht VAC aus Klartext direkt Audio?",
+      "a": "Die Demo kann Klartext entgegennehmen, aber der ONNX-Graph selbst erwartet zuvor erzeugte und codierte Laut-IDs. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "VAC nutzt laut Seedyai keine Kokoro-82M-Gewichte für die Inferenz. Das Projekt übernimmt aber Vorverarbeitung, Bauteile und synthetische Trainingsdaten.",
+  "related": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-vier-englische-stimmen",
+    "seedyai-vac-onnx-fp32-int8",
+    "seedyai-vac-browser-demo-lokal"
+  ],
+  "short_answer": "Die VAC-Modellkarte nennt Training aus zufälliger Initialisierung und keine Kokoro-82M-Gewichte für den Betrieb. Kokoro bleibt trotzdem Teil der Herkunft: Das Projekt nutzt dessen Lautvokabular und Vorverarbeitung, baut auf Komponenten auf und nennt von Kokoro erzeugte Sprachaufnahmen als Teil der Grundlage für das eigene Training.",
+  "internal_link_proposals": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-vier-englische-stimmen",
+    "seedyai-vac-onnx-fp32-int8",
+    "seedyai-vac-browser-demo-lokal"
+  ],
+  "backlink_proposals": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-vier-englische-stimmen"
+  ]
+}

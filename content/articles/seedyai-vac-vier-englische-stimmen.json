@@ -1,0 +1,115 @@
+{
+  "slug": "seedyai-vac-vier-englische-stimmen",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie VAC vier englische Stimmen in einem Modell hält",
+  "dek": "Vier feste Sprecherprofile teilen sich bei VAC dasselbe Netz. Die Modellkarte nennt US- und britische Varianten, aber keinen freien Stimmenwechsel.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "Die Stimmkennungen 0 bis 3 sind fest in der Konfiguration hinterlegt. [1]",
+    "Die Ausgabe ist mono mit einer Abtastrate von 24 Kilohertz. [2][1]",
+    "Die Hörbeispiele sind keine unabhängige Qualitätsprüfung. [2]"
+  ],
+  "hero": {
+    "alt": "Vier runde Lautsprecher",
+    "caption": "Vier runde Lautsprecher.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Seedyai liefert VAC nicht als vier getrennte Sprachmodelle aus. Die Modelldateien enthalten ein Netz mit vier Sprachprofilen, zwischen denen die Anwendung über die Kennung `voice_id` umschaltet. Die Dateien müssen dafür nicht ausgetauscht werden. Die Modellkarte ordnet `af_heart`, `af_bella` und `am_echo` dem US-Englischen zu, `bm_george` dem britischen Englisch. Die maschinenlesbare Konfiguration fixiert dieselbe Reihenfolge. [2][1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Stimmkennung ändert"
+    },
+    {
+      "t": "p",
+      "x": "Die Kennung von null bis drei verweist auf eine hinterlegte Zeile für das jeweilige Sprecherprofil. Dazu gibt es einen separaten Eingabewert für das Tempo. Die Zahl für die Stimme wechselt also das hinterlegte Profil, während der Tempowert die Sprechgeschwindigkeit verändert. Auf der Ausgabeseite liefert das Netz in beiden Fällen eine einzelne Audiospur mit einer Abtastrate von 24 Kilohertz. Die Kennungen sind keine Namen verschiedener Modellrevisionen und auch keine Schalter für neue Sprachen. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Aufteilung macht für Anwendungen einen Unterschied. Ein Vorleseprogramm kann die verfügbaren Stimmen als Auswahl anzeigen und braucht für einen Wechsel kein weiteres Modellpaket. Es sollte die Liste aber nicht als freies Stimmenmenü mit beliebigen Akzenten beschreiben. Sprachvarianten innerhalb des Englischen sind etwas anderes als Deutsch oder weitere Sprachen, und ein dokumentiertes britisches Profil steht nicht für alle britischen Akzente. Die weiteren Sprachen in der Modellkarte sind angekündigte Vorhaben, keine mitgelieferten Funktionen. [2][1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie die Stimmen dokumentiert sind"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte führt je Stimme ein festes Hörbeispiel auf. Die vier Beispiele lesen unterschiedliche Texte. Damit zeigen sie, welche Sprecherprofile der Anbieter mitliefert, ohne bereits eine kontrollierte Gegenüberstellung aller Stimmen am gleichen Satz zu sein. Zusätzlich liegen den Dateilisten zufolge je Profil Referenzaufnahmen aus Kokoro-82M bei. Die Beschreibungen und die gespeicherten Vorschauen stammen aus demselben Projekt wie das Modell. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "Auch die Messungen der Modellkarte sollte man von einer eigenen Hörprobe trennen. Die dort genannte Auswertung der PyTorch-Pipeline umfasst laut Anbieter 100 zurückgehaltene Sätze pro Stimme. Die ONNX-Tabelle beschreibt dagegen 50 pro Stimme unter einem anderen Laufzeitaufbau. Wer eine Stimme für Lernmaterial, eine Lesefunktion oder eine andere fest umrissene Anwendung auswählt, braucht deshalb eigene repräsentative Sätze. Insbesondere Eigennamen und ungewohnte Zahlenformate lassen sich aus einer kleinen Sammlung fester Hörbeispiele nicht verlässlich beurteilen. Das gilt ebenso für gleich geschriebene Wörter mit unterschiedlicher Aussprache. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation zeigt außerdem eine feste Zuordnung über beide ONNX-Exporte hinweg. Eine Anwendung muss ihre Stimmwahl beim Wechsel der Dateivariante deshalb nicht neu abbilden. [2][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC: Konfiguration und Byte-Größen",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Modellkarte und Messprotokoll",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Dateibaum der aktuellen Revision",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: öffentlicher Zugang und Modellmetadaten",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche englischen Varianten sind enthalten?",
+      "a": "Die Modellkarte nennt drei US-englische Profile und ein britisch-englisches Profil. [2]"
+    },
+    {
+      "q": "Kann VAC eine neue Stimme aus einer Aufnahme erzeugen?",
+      "a": "Für diese Veröffentlichung nennt die Modellkarte nur vier feste Profile und schließt freie Stimmnachbildung aus. [2][1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Vier feste Sprecherprofile teilen sich bei VAC dasselbe Netz. Die Modellkarte nennt US- und britische Varianten, aber keinen freien Stimmenwechsel.",
+  "related": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-onnx-fp32-int8",
+    "seedyai-vac-browser-demo-lokal",
+    "seedyai-vac-kokoro-training-phoneme"
+  ],
+  "short_answer": "Die vier englischen Stimmen von VAC stecken in einem gemeinsamen Netz mit 9,91 Millionen Parametern. Eine feste numerische Kennung bestimmt das Sprecherprofil. Drei Profile sind als US-englisch dokumentiert, eines als britisch. Die veröffentlichten Dateien bieten weder eine freie Stimmnachbildung noch weitere Sprachen.",
+  "internal_link_proposals": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-onnx-fp32-int8",
+    "seedyai-vac-browser-demo-lokal",
+    "seedyai-vac-kokoro-training-phoneme"
+  ],
+  "backlink_proposals": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-onnx-fp32-int8"
+  ]
+}

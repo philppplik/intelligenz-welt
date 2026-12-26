@@ -1,0 +1,101 @@
+{
+  "slug": "seedyai-vac-kokoro-training-and-phonemes",
+  "lang": "en",
+  "type": "news",
+  "title": "What VAC gets from Kokoro, and what it does not",
+  "dek": "VAC does not load Kokoro-82M weights for inference, according to Seedyai. It uses Kokoro resources for text preparation, software components and training.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "The ONNX graph starts with phoneme IDs rather than raw text. [1][2]",
+    "Kokoro-82M generated synthetic speech for VAC's training corpus, according to the notices. [1][3]",
+    "The inference bundle does not include Kokoro-82M weights. [4][3]"
+  ],
+  "hero": {
+    "alt": "Speaking trumpet and perforated paper",
+    "caption": "Speaking trumpet and perforated paper.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Kokoro-82M appears in the VAC documentation in several different roles. It helps to distinguish training data, software components and the weights used at runtime. Seedyai describes VAC as a separate network that started with randomly initialized parameters. Its third-party notices also credit synthetic speech from Kokoro-82M as well as components and text processing tools from the Kokoro project. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "From written words to phoneme IDs"
+    },
+    {
+      "t": "p",
+      "x": "Before audio synthesis, the written input has to be mapped to speech sounds. The resulting phonemes are represented as numbers in a fixed vocabulary. VAC's ONNX graph starts with those IDs, plus a voice choice and a speed setting. It does not decide how to pronounce an unfamiliar name or expand an abbreviation from raw text on its own. That initial text processing step is outside the graph, even though the demo presents it as one action. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The local demo uses the Kokoro phoneme vocabulary and the Kokoro and misaki text processing stack. Seedyai says it does not load Kokoro-82M model weights for this job. Fetching a vocabulary configuration or other language resources is a different dependency from downloading a synthesis checkpoint. The notices also list several modules that build on open-source components from the Kokoro package. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What Kokoro supplied for training"
+    },
+    {
+      "t": "p",
+      "x": "The notices say Kokoro-82M generated synthetic speech for VAC's training corpus using sentences drawn from WikiText-103 as text prompts. They identify Paradee as a reference for the design and training recipe. This is consistent with random initialization: the term describes the values that a network starts with, not the source of examples it learns from or the design of its components. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The distinction gives a clearer picture than saying VAC was built without Kokoro. Its inference files do not contain Kokoro-82M weights. There are still documented dependencies and contributions in preprocessing, software and training material. The published bundle carries Apache 2.0 and identifies third-party attributions separately. These notices help a reader trace which pieces came from where, but do not tell them how the synthetic training speech affected a particular word, accent or style. That would require suitable examples and a separate evaluation. [1][4][5][3]"
+    },
+    {
+      "t": "p",
+      "x": "The files are meant for inference. The attribution describes how the project used synthetic examples, but the file list does not contain a full training corpus. [4][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC model card and evaluation setup",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC configuration and sizes in bytes",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC third-party notices and training sources",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/NOTICE",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC current revision file tree",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC Apache License 2.0",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/LICENSE",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is VAC a repackaged Kokoro model?",
+      "a": "Seedyai describes a separate model trained from random initialization using Kokoro resources for training and text preparation. [1][3]"
+    },
+    {
+      "q": "Does the VAC ONNX file take plain text?",
+      "a": "No. The demo accepts text, but the ONNX graph uses prepared phoneme IDs. [1][2]"
+    }
+  ]
+}

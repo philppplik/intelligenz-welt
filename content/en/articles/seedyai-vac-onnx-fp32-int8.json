@@ -1,0 +1,89 @@
+{
+  "slug": "seedyai-vac-onnx-fp32-int8",
+  "lang": "en",
+  "type": "news",
+  "title": "What changes between the two VAC ONNX exports",
+  "dek": "VAC ships FP32 and weight-quantized INT8 exports of the same model. The smaller file saves transfer size, but output duration can differ on some inputs.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "The files are 44,222,786 bytes and 10,808,758 bytes, respectively. [1][2]",
+    "The INT8 export quantizes weights, not the output audio. [1]",
+    "The runtime figures do not show a speed gain for every voice. [3]"
+  ],
+  "hero": {
+    "alt": "Two circuit boards of different sizes",
+    "caption": "Two circuit boards of different sizes.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "VAC comes in two ONNX files. The repository tree lists `vac.onnx` at 44,222,786 bytes and `vac_int8.onnx` at 10,808,758 bytes. That is 44.22 MB and 10.81 MB in decimal units. The second file is about 75.6 percent smaller by our calculation. This is a comparison of stored file sizes, not a measurement of memory, browser data use or the total size of everything in the repository. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "One interface, two weight formats"
+    },
+    {
+      "t": "p",
+      "x": "According to the configuration, INT8 changes how the weights are represented. Both exports take three inputs: prepared phoneme IDs, a speed setting and a voice ID. Both produce a 24 kHz waveform. The smaller file does not mean the user receives eight-bit audio. It does not change which voices are available or how the application selects them. The PyTorch files are packaged differently again, with a separate file for the text component and another for the decoder. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "There is a difference worth checking for projects that need audio to line up with a timeline. Seedyai reports that output duration can differ by up to about 100 milliseconds on a subset of its inputs. That is a figure from the project's documentation, not a guaranteed bound for every text. It is a reason to check the export with the material actually used in a video, lesson or synchronized display. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "The speed table is not a blanket result"
+    },
+    {
+      "t": "p",
+      "x": "The model card compares the exports using ONNX Runtime on a CPU with two threads and 50 held-out sentences per voice. For `af_heart`, it lists a synthesis rate of 4.0 times real time for FP32 and 4.9 times for INT8. The same table lists slightly lower speeds with INT8 for the other profiles. These are results supplied by Seedyai under its own setup, not an independent runtime comparison on other machines. [3][1]"
+    },
+    {
+      "t": "p",
+      "x": "The documented size saving is therefore the strongest reason to distinguish the exports. Shorter transfer and faster synthesis are separate questions, and a smaller file does not settle both. If precise timing matters, it is worth checking output duration as well as measuring synthesis time, rather than treating the format name as a predictor of either. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A fair local comparison would keep text, voice ID and speed fixed. Changing a setting while changing format would make any duration difference harder to interpret. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC configuration and sizes in bytes",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC current revision file tree",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC model card and evaluation setup",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the ONNX exports different model launches?",
+      "a": "No. They expose the same documented interface and the same four voice profiles. [3][1]"
+    },
+    {
+      "q": "Is INT8 always faster?",
+      "a": "The published comparison does not show that. The effect on speed varies by voice in the publisher's table. [3]"
+    }
+  ]
+}

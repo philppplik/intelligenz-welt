@@ -1,0 +1,109 @@
+{
+  "slug": "seedyai-vac-onnx-fp32-int8",
+  "lang": "de",
+  "type": "news",
+  "title": "VAC: Was sich zwischen FP32 und INT8 ändert",
+  "dek": "Die beiden ONNX-Dateien zu VAC bieten dasselbe Sprachmodell mit vier Stimmen. INT8 braucht weniger Speicherplatz; Unterschiede sind beim Timing möglich.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "FP32 umfasst 44.222.786 Bytes, INT8 10.808.758 Bytes. [1][2]",
+    "Die Quantisierung betrifft laut Konfiguration die Gewichte. [1]",
+    "Die kleinere Datei beweist weder kürzere Antwortzeit noch geringere RAM-Spitzen. [3][1]"
+  ],
+  "hero": {
+    "alt": "Zwei unterschiedlich große Platinen",
+    "caption": "Zwei unterschiedlich große Platinen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Beim Download des VAC-Modellpakets können Entwickler zwischen zwei ONNX-Dateien wählen. Die kleinere Datei ist insbesondere für Anwendungen mit einem begrenzten Downloadbudget interessant. Die vollständige Datei `vac.onnx` hat laut Dateibaum 44.222.786 Bytes. `vac_int8.onnx` hat 10.808.758 Bytes. Das sind rund 44,22 und 10,81 Megabyte in Dezimaleinheiten. Rechnerisch spart der zweite Export rund 75,6 Prozent Dateigröße. Diese Angabe bezieht sich auf die beiden gespeicherten Dateien, nicht auf den maximalen Arbeitsspeicher, das gesamte Paket oder den Netzverkehr einer Demo. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Schnittstelle bleibt gleich"
+    },
+    {
+      "t": "p",
+      "x": "Laut Modellkonfiguration verändert die Quantisierung die Darstellung der Gewichte. Beide Exporte erwarten dieselben drei Eingaben: bereits aufbereitete Laut-IDs, einen Tempowert und eine Stimmkennung. Beide geben eine Wellenform mit 24 Kilohertz aus. Dass die Gewichte des kleinen Exports in INT8 abgelegt sind, heißt also nicht, dass der fertige Ton eine Acht-Bit-Ausgabe wäre. Auch die Anzahl und Zuordnung der Stimmen ändern sich dabei nicht. [3][1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Dokumentation nennt einen Unterschied für Projekte, die gesprochene Abschnitte genau zu Bildern oder anderen Tonspuren ausrichten müssen. Der Anbieter berichtet von bis zu ungefähr 100 Millisekunden Abweichung in der Ausgabelänge bei einem Teil seiner Eingaben. Das ist keine zugesicherte Obergrenze für beliebige Texte. Eine Anwendung, die auf feste Zeitpositionen angewiesen ist, kann daraus eine Prüfanforderung ableiten, aber keine Garantie für die eigene Verarbeitung. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wann Tempoangaben helfen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte vergleicht beide Exporte mit ONNX Runtime auf einer CPU mit zwei Threads und 50 zurückgehaltenen Sätzen je Stimme. In dieser Tabelle verbessert sich das gemeldete Tempo der kleineren Fassung bei `af_heart` vom 4,0-Fachen auf das 4,9-Fache der Echtzeit. Bei anderen Profilen ist die kleinere Fassung in derselben Tabelle geringfügig langsamer. Die Zahlen sind Anbieterwerte unter diesem Aufbau und keine unabhängigen Messungen auf weiteren Geräten. [3][1]"
+    },
+    {
+      "t": "p",
+      "x": "Damit ist der belegte Vorteil des kleineren Exports die geringere Dateigröße. Ob sich das auch auf Startzeit oder Laufzeit auswirkt, hängt unter anderem vom Zielgerät und der Laufzeit ab. Für die Auswahl lohnt es sich, Dateitransfer, Rechenzeit und die Passung zu Schnittmarken getrennt zu betrachten. Die PyTorch-Dateien sind eine andere Paketdarstellung: Dort sind die Gewichte des Textteils und des Decoders separat abgelegt, statt jeweils in einem der beiden ONNX-Graphen zusammenzustecken. [3][1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Vergleich sollte beide Exporte mit demselben Text, derselben Stimmkennung und demselben Tempowert verwenden. Dann werden unterschiedliche Einstellungen nicht mit einem Formateffekt verwechselt. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC: Konfiguration und Byte-Größen",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Dateibaum der aktuellen Revision",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC: Modellkarte und Messprotokoll",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind die ONNX-Exporte zwei verschiedene Modelle?",
+      "a": "Nein. Beide Exporte haben dieselben vier Stimmprofile und dieselbe dokumentierte Ein- und Ausgabeschnittstelle. [3][1]"
+    },
+    {
+      "q": "Ist INT8 immer schneller?",
+      "a": "Das folgt aus den Daten nicht. Die Messreihe des Anbieters zeigt je nach Stimme Unterschiede in beide Richtungen. [3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Die beiden ONNX-Dateien zu VAC bieten dasselbe Sprachmodell mit vier Stimmen. INT8 braucht weniger Speicherplatz; Unterschiede sind beim Timing möglich.",
+  "related": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-vier-englische-stimmen",
+    "seedyai-vac-browser-demo-lokal",
+    "seedyai-vac-kokoro-training-phoneme"
+  ],
+  "short_answer": "VAC liegt als FP32- und als gewichtquantisierter INT8-Export vor. Beide ONNX-Dateien enthalten dasselbe Sprachmodell und bieten dieselben vier Stimmen. Laut Dateibaum sinkt die Dateigröße von 44,22 auf 10,81 Megabyte. Laut Seedyai kann die Ausgabe bei manchen Texten zeitlich um ungefähr 100 Millisekunden abweichen.",
+  "internal_link_proposals": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-vier-englische-stimmen",
+    "seedyai-vac-browser-demo-lokal",
+    "seedyai-vac-kokoro-training-phoneme"
+  ],
+  "backlink_proposals": [
+    "seedyai-vac-englische-sprachausgabe",
+    "seedyai-vac-vier-englische-stimmen"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "seedyai-vac-browser-demo-and-local-ui",
+  "lang": "en",
+  "type": "news",
+  "title": "What the VAC browser demo actually represents",
+  "dek": "VAC has a public browser demo and a separate local FastAPI interface. Both demonstrate the released model, but neither establishes a commercial API.",
+  "published": "2026-12-26T21:57:17+01:00",
+  "modified": "2026-12-26T21:57:17+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "VAC",
+    "Text-to-Speech",
+    "ONNX"
+  ],
+  "key_takeaways": [
+    "Hugging Face lists the browser Space as public and static. [1]",
+    "The bundled FastAPI demo describes a separate local setup. [2][3][4]",
+    "The model card linked to the Space at 01:53:30 UTC on December 26. [5]"
+  ],
+  "hero": {
+    "alt": "Open laptop with headphones",
+    "caption": "Open laptop with headphones.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Seedyai documents two interfaces for trying its VAC speech model. The Hugging Face Space is listed as public, uses the static SDK and names `Seedyai/Vac` as its model. Seedyai says it runs the synthesis in the visitor's browser with ONNX Runtime Web. The same model card describes a different demo setup included in the inference package. [2][6][1]"
+    },
+    {
+      "t": "h2",
+      "x": "In-browser is not the same as offline"
+    },
+    {
+      "t": "p",
+      "x": "The browser version uses JavaScript for text preparation according to Seedyai. Having the computation run in the browser does not guarantee that the page can be opened without an internet connection. The initial visit may require loading the page and the files it uses. The model card does not establish what a particular browser will keep in cache or retain when it is opened again. We did not run the browser demo. [2][1]"
+    },
+    {
+      "t": "p",
+      "x": "The local demo takes a different route. A FastAPI application performs synthesis using the two PyTorch weight files included in the bundle. The model card describes full-clip output and a second mode that plays back sections as they are synthesized. In the second mode, the program divides text into smaller passages, so playback can start before every passage is ready. This design does not tell a user how long the first segment will take on a particular computer or for a particular input. [2][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "The link has its own timestamp"
+    },
+    {
+      "t": "p",
+      "x": "The model repository records the upload of the model package on December 26 at 01:12:36 UTC. The addition of the link to the Space came at 01:53:30 UTC. Those commits record two different changes. The second identifies a change to the model card, not the first moment when the separately maintained Space worked for a visitor. The current Space metadata establishes that it is listed as a public, static project. [5][6][1]"
+    },
+    {
+      "t": "p",
+      "x": "The local FastAPI routes likewise do not imply a managed backend. A documented route that an application exposes on a user's machine is different from a commercial API that a provider operates for other people's applications. The sources we checked show no pricing, service commitment or dedicated support terms. It makes more sense to distinguish the public demonstration from projects that use the published model files directly. [2][7][6][1]"
+    },
+    {
+      "t": "p",
+      "x": "The static demo lives in its own repository. The model history tells readers when the model card pointed to it, rather than tracking every change to the interface. [5][1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "VAC demo static Space metadata",
+      "url": "https://huggingface.co/api/spaces/Seedyai/Vac-TTS-Demo",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC model card and evaluation setup",
+      "url": "https://huggingface.co/Seedyai/Vac",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC configuration and sizes in bytes",
+      "url": "https://huggingface.co/Seedyai/Vac/raw/main/config.json",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC current revision file tree",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC commit history in UTC",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC public browser demo",
+      "url": "https://huggingface.co/spaces/Seedyai/Vac-TTS-Demo",
+      "publisher": "Seedyai",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "VAC public access and model metadata",
+      "url": "https://huggingface.co/api/models/Seedyai/Vac",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the browser demo an API service?",
+      "a": "The Space is listed as static. The documented FastAPI endpoints belong to the local demo included in the model repository. [2][1]"
+    },
+    {
+      "q": "Did you run the demo?",
+      "a": "No. This account is based on the model card, the Space listing and its public metadata. [2][6][1]"
+    }
+  ]
+}
