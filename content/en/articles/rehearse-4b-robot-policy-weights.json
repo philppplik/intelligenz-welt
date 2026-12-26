@@ -1,0 +1,122 @@
+{
+  "slug": "rehearse-4b-robot-policy-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "Rehearse-4B releases weights for simulated robot tasks",
+  "dek": "Rehearse-4B is available as a BF16 checkpoint. The project reports success in 1,743 of 2,000 simulated LIBERO episodes and no tests on physical robots.",
+  "published": "2026-12-26T15:49:47+01:00",
+  "modified": "2026-12-26T15:49:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Rehearse-4B",
+    "Robotik",
+    "LIBERO",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The repository history documents the weight release on December 26, 2026. [1][2]",
+    "The evaluation release covers 2,000 episodes, including failures. [3]",
+    "No physical robot test or hosted model endpoint was verified. [4][3]"
+  ],
+  "hero": {
+    "alt": "Robot gripper holding a small ceramic bowl",
+    "caption": "Robot gripper holding a small ceramic bowl.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Rehearse-4B is available as a public checkpoint on Hugging Face. The model repository and its version history document weights and model documentation on December 26, 2026. The timeline shows several updates to the release material. It does not establish a precise public-access time, and the sources reviewed do not show a separate dated press announcement. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A policy, not an entire robot system"
+    },
+    {
+      "t": "p",
+      "x": "The release adapts Qwen3.5-4B to a specific manipulation setup. At each decision, the policy reads two camera views, state information and the history of the interaction. It returns one command for the end effector and gripper. The simulator carries out that instruction before the policy sees the next observation. The policy is one piece of that loop. [4][7]"
+    },
+    {
+      "t": "p",
+      "x": "The model name and the tensor inventory answer different questions. Rehearse-4B is the name of the release. Hugging Face separately reports the parameters registered in the files. The documentation identifies the Qwen model family as the starting point, rather than presenting the policy as a base model trained from scratch for manipulation. [4][1][7]"
+    },
+    {
+      "t": "h2",
+      "x": "What the 87.15 percent covers"
+    },
+    {
+      "t": "p",
+      "x": "The project reports 1,743 successes across 2,000 LIBERO episodes. The evaluation uses 50 initial states for each of 40 simulated tasks. Its public artifact includes the unsuccessful episodes as well as the successful ones. This makes the denominator visible and distinguishes the reported result from a video of a selected successful episode. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Of the 257 unsuccessful episodes, 255 stopped at the specified step limit. Two stopped after an action failed to parse. Those categories describe how runs ended, not the detailed cause of every missed goal. Inspecting a trace can help distinguish a model response from the action the simulator logged and the outcome the evaluation recorded. [4][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What is actually available"
+    },
+    {
+      "t": "p",
+      "x": "The model repository is public and ungated. The model card states that Apache 2.0 covers the published weights. The project also provides separate training data and evaluation artifacts. That does not make the license statement for the checkpoint a blanket statement about every input to the project. No hosted model API was verified in the sources reviewed. [4][1][3][5]"
+    },
+    {
+      "t": "p",
+      "x": "For a reader evaluating the release, the useful boundary is between a benchmark policy and a deployment claim. This experiment provides a record under a fixed simulator protocol, with named start states and stop rules. It does not establish how the policy would respond to changes in physical cameras, robot calibration or objects. The documentation reports no physical robot evaluation. [4][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Public checkpoint metadata",
+      "url": "https://huggingface.co/api/models/zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Model repository commit history",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "LIBERO: published results and evaluation protocol",
+      "url": "https://huggingface.co/datasets/zcheng256/rehearse-4b-libero-eval-results",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Rehearse-4B model card: results and post-training",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Published training dataset and curriculum",
+      "url": "https://huggingface.co/datasets/zcheng256/Rehearse-4B-Data",
+      "publisher": "Zhan Cheng / Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Published checkpoint file list",
+      "url": "https://huggingface.co/zcheng256/Rehearse-4B-LIBERO/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Qwen3.5-4B base model card",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "publisher": "Qwen / Hugging Face",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What can readers download?",
+      "a": "The model repository documents a BF16 checkpoint and companion files. Training data and evaluation outcomes have their own repositories. [4][3][5][6]"
+    },
+    {
+      "q": "Does the result measure physical robot performance?",
+      "a": "No. The reported evaluation ran in LIBERO simulation. [4][3]"
+    }
+  ]
+}
