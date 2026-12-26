@@ -1,0 +1,103 @@
+{
+  "slug": "deformer-vier-sekunden-fenster-overlap-add",
+  "lang": "de",
+  "type": "news",
+  "title": "DeFormer verarbeitet Musik in Vier-Sekunden-Fenstern",
+  "dek": "DeFormer verarbeitet Stereo-Audio bei 44,1 kHz in vier Sekunden langen Fenstern. Overlap-add fügt die Schätzungen aus überlappenden Fenstern zusammen.",
+  "published": "2026-12-26T09:50:02+01:00",
+  "modified": "2026-12-26T09:50:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Audio",
+    "Musiktrennung"
+  ],
+  "key_takeaways": [
+    "Das Modell erwartet intern 44,1-kHz-Stereo. [1]",
+    "Der Separator fügt überlappende Fenster per Overlap-add zusammen. [1]",
+    "Vier Sekunden Eingabedauer sind keine gemessene Ende-zu-Ende-Zeit. [1][2]"
+  ],
+  "hero": {
+    "alt": "Tonband zwischen Umlenkrollen",
+    "caption": "Tonband zwischen Umlenkrollen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DeFormer geht von Stereomusik mit 44,1 kHz aus. Das Modell verarbeitet sie in vier Sekunden langen Ausschnitten. Der Separator teilt längere Musik in überlappende Fenster auf und setzt die Ausgaben per Overlap-add wieder zusammen. Laut Karte rechnet er auch andere Abtastraten um. Die vier Sekunden sind daher eine Eingabegröße des Modells und keine Beschränkung der gesamten Songlänge. Die Angabe legt auch nicht fest, wann der erste brauchbare Ausgabeteil geliefert wird oder wie viel Zeit eine komplette Verarbeitung auf einem bestimmten Gerät braucht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum die Fenster überlappen"
+    },
+    {
+      "t": "p",
+      "x": "Bei einer einfachen Aufteilung an festen Grenzen ändern sich die Bedingungen am Rand eines Ausschnitts unmittelbar. Wenn zwei Fensterausgaben benachbarte Teile der Aufnahme enthalten, kann der Separator ihren gemeinsamen Abschnitt beim Zusammensetzen überblenden. Für die praktische Bewertung ist deshalb nicht nur ein isolierter Ausschnitt wichtig. Wenn der eigene Ansatz etwa hörbare Übergänge vermeiden soll, muss man auch um solche Grenzen und in Stellen mit schnellen Änderungen hören. Der Name Overlap-add ist für sich kein Qualitätsnachweis. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Modell zwischen Ein- und Ausgabe passiert"
+    },
+    {
+      "t": "p",
+      "x": "Der Forschungsbericht beschreibt eine komprimierte Darstellung des Audios. In dieser Darstellung modelliert DeFormer Zusammenhänge über Zeit und Frequenz und berücksichtigt Wechselwirkungen zwischen den geschätzten Spuren. Die einzelnen latenten Schätzungen werden über einen gemeinsamen Decoder wieder in Audiosignale überführt. Das erklärt, warum die Ausgabe mehrerer Kategorien kein Versprechen von zwölf unabhängigen Kopien eines separaten Modells ist. Die Größen S und M ändern die grundsätzliche Aufgabe nicht. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was man aus der Architektur nicht ableiten kann"
+    },
+    {
+      "t": "p",
+      "x": "Die Eingabedauer ist weder ein Durchsatzwert noch eine garantierte Startverzögerung oder Zusage für Live-Monitoring. Dafür bräuchte man Messungen mit der tatsächlichen Hardware, dem konkreten Checkpoint und der Software, die Audio einliest, verarbeitet und ausgibt. Die Dokumentation beschreibt hier den Offline-Ablauf und die Verarbeitung vorliegender Musik. Wir haben nicht gemessen, wie S oder M mit einer bestimmten Hardware einen Song bearbeiten. Für einen eigenen Vergleich sollten Anfang, Übergänge und Ende kontrolliert werden und beide Modelle denselben autorisierten Mix erhalten. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Test mit mehreren Dateilängen kann außerdem zwei verschiedene Effekte sichtbar machen. Die Zeit bis zum ersten Ergebnis enthält das Einlesen und Vorbereiten des Modells. Die Zeit für einen längeren Song enthält zusätzlich die wiederholte Verarbeitung der Fenster. Solche Messgrößen erst nach einem Test zu vergleichen ist sinnvoller, als beides auf die dokumentierten vier Sekunden zu setzen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meta DeFormer model card and benchmark tables",
+      "url": "https://huggingface.co/facebook/DeFormer",
+      "publisher": "Meta",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DeFormer research paper",
+      "url": "https://arxiv.org/abs/2612.27220",
+      "publisher": "DeFormer authors / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann der Separator längere Songs verarbeiten?",
+      "a": "Laut Modellkarte ja, indem er die Fenster zu längeren Ausgaben zusammensetzt. [1]"
+    },
+    {
+      "q": "Muss jede Eingabe schon bei 44,1 kHz vorliegen?",
+      "a": "Die Karte sagt, dass der Separator andere Abtastraten umrechnet. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "DeFormer verarbeitet Stereo-Audio bei 44,1 kHz in vier Sekunden langen Fenstern. Overlap-add fügt die Schätzungen aus überlappenden Fenstern zusammen.",
+  "related": [
+    "deformer-meta-musik-instrumentenspuren",
+    "deformer-zwoelf-spuren-musik-kategorien",
+    "deformer-s-m-checkpoints-parameter",
+    "deformer-csdr-moisesdb-benchmark"
+  ],
+  "short_answer": "DeFormer verarbeitet intern 44,1-kHz-Stereo-Audio und nutzt vier Sekunden lange Fenster. Für längere Musik fügt der Separator überlappende Fenster zusammen und rechnet andere Abtastraten um. Die Fensterdauer ist keine Messung der Latenz. Sie sagt weder aus, wie schnell ein Song verarbeitet wird, noch ob sich die Software live einsetzen lässt.",
+  "internal_link_proposals": [
+    "deformer-meta-musik-instrumentenspuren",
+    "deformer-zwoelf-spuren-musik-kategorien",
+    "deformer-s-m-checkpoints-parameter",
+    "deformer-csdr-moisesdb-benchmark"
+  ],
+  "backlink_proposals": [
+    "deformer-meta-musik-instrumentenspuren",
+    "deformer-zwoelf-spuren-musik-kategorien"
+  ]
+}

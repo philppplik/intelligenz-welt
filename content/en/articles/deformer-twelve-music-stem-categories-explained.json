@@ -1,0 +1,93 @@
+{
+  "slug": "deformer-twelve-music-stem-categories-explained",
+  "lang": "en",
+  "type": "news",
+  "title": "Why DeFormer does not promise 12 instruments",
+  "dek": "DeFormer estimates 12 fixed categories from stereo music. A stem is an output estimate, not evidence that an individual instrument is present or isolated.",
+  "published": "2026-12-26T09:50:02+01:00",
+  "modified": "2026-12-26T09:50:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Audio",
+    "Musiktrennung"
+  ],
+  "key_takeaways": [
+    "The model card defines 12 categories in a fixed order. [1]",
+    "Acoustic and electric guitar have separate categories. [1]",
+    "A category is not necessarily one original instrument or recording track. [1][2]"
+  ],
+  "hero": {
+    "alt": "Instrument parts beside a speaker",
+    "caption": "Instrument parts beside a speaker.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DeFormer produces 12 estimated sources from a stereo mix. The card specifies drums, bass, vocals, piano, acoustic guitar, electric guitar, wind, pitched percussion, keys, sitar, sound effects and strings. This is a list of output categories rather than a record of who played what. Some categories can be absent from a song. Others can represent multiple instruments or different parts of the same family. A strings stem is therefore not equivalent to the original set of instrument tracks that a producer might have stored before mixing the song. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Related sounds can still overlap"
+    },
+    {
+      "t": "p",
+      "x": "A source estimate can contain a useful target along with sounds from another part of the mix. Similar notes, instrument textures and effects can make it difficult to divide audio neatly. Listening to an example where one target is easy to hear tells little about a passage with layered instruments. A practical review should compare the stem with the original and record whether relevant details were lost or unexpected sounds remained. The name of a returned file is not an independent check of those properties. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The same model can be scored over fewer categories"
+    },
+    {
+      "t": "p",
+      "x": "Meta reports summary results on MoisesDB using 11 categories because that set has no sitar. That is an evaluation choice, not a separate release with one fewer output. It matters for comparisons with an internal test set that includes all the categories. Even where two results use the same metric, an average over different categories or material does not necessarily answer the same practical question. Read the exact table and its notes before interpreting the number. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Listen for what went missing, too"
+    },
+    {
+      "t": "p",
+      "x": "An evaluation can compare an isolated passage and a dense passage from authorized audio. It should listen for lost details as well as bleed from other sources and audible artifacts. If comparing the S and M checkpoints, keep the mix and playback conditions constant. One cleaner stem under those conditions does not establish what will happen in another arrangement. The public documentation is enough to identify the categories. We did not run either model on a song for this article. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Rights to original recordings remain separate from access to the weight files and from the quality of a separation. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Room sound and effects raise a related question. Whether some residual reverb matters depends on whether the output will be used to study a melody, audition an arrangement or produce another mix. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meta DeFormer model card and benchmark tables",
+      "url": "https://huggingface.co/facebook/DeFormer",
+      "publisher": "Meta",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DeFormer research paper",
+      "url": "https://arxiv.org/abs/2612.27220",
+      "publisher": "DeFormer authors / arXiv",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Creative Commons BY-NC 4.0 terms",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "publisher": "Creative Commons",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the list include vocals and effects?",
+      "a": "Yes. The card lists both as categories. [1]"
+    },
+    {
+      "q": "Can it return one track for every violin?",
+      "a": "The strings category is shared, not a promise of one output per instrument. [1][2]"
+    }
+  ]
+}

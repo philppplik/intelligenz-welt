@@ -1,0 +1,83 @@
+{
+  "slug": "deformer-four-second-windows-overlap-add",
+  "lang": "en",
+  "type": "news",
+  "title": "How DeFormer joins four-second audio windows",
+  "dek": "DeFormer processes 44.1 kHz stereo audio in four-second windows. The separator uses overlap-add to assemble the estimates for a longer recording.",
+  "published": "2026-12-26T09:50:02+01:00",
+  "modified": "2026-12-26T09:50:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Audio",
+    "Musiktrennung"
+  ],
+  "key_takeaways": [
+    "The model works on 44.1 kHz stereo audio internally. [1]",
+    "Its separator combines overlapping windows through overlap-add. [1]",
+    "Four seconds of audio per window is not a latency measurement. [1][2]"
+  ],
+  "hero": {
+    "alt": "Tape threaded between rollers",
+    "caption": "Tape threaded between rollers.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DeFormer uses four-second windows for a stereo music mix at 44.1 kHz. The card describes a separator that takes overlapping slices from a longer recording and combines the results with overlap-add. It also resamples audio at other input rates. The four seconds are thus a property of the audio sent into the model, not a maximum song length. They neither show when the first output will be ready nor establish how fast the pipeline processes a full recording on a particular device. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why combine estimates at an overlap?"
+    },
+    {
+      "t": "p",
+      "x": "The samples near a hard boundary in one window have less context on one side of that window. When neighboring windows cover part of the same material, the separator can combine the estimates rather than simply pasting disjoint results next to each other. The technique does not prove that all transitions are free of artifacts. If smooth boundaries matter, it is worth listening to transitions on the same authorized recording, especially through quick changes in the mix and near the start and end. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the model represents a mix"
+    },
+    {
+      "t": "p",
+      "x": "The paper describes a compact audio representation instead of predicting all the stems directly in the final waveform at the first stage. DeFormer models time and frequency relationships and lets different estimated source streams interact within that representation. A shared decoder brings the estimates back into audio. The design is consistent with returning several categories from the same mix, rather than treating the outputs as independent copies of a single-purpose system. It does not make the estimated stems ground truth. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the architecture does not tell us"
+    },
+    {
+      "t": "p",
+      "x": "Input window duration is not throughput, startup latency or a commitment to live monitoring. Those questions would require timing the actual pipeline with its hardware, selected checkpoint and audio input and output. The documented separation flow concerns a recording that is already available. We did not measure S or M on local hardware or establish a streaming mode. In a practical comparison, keep the input and listening setup consistent so that the difference under review is the checkpoint rather than a change of source or of playback. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "A longer test file also gives a way to keep startup cost apart from sustained processing. Timing only one short file would make it hard to distinguish loading the checkpoint from processing more windows. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meta DeFormer model card and benchmark tables",
+      "url": "https://huggingface.co/facebook/DeFormer",
+      "publisher": "Meta",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DeFormer research paper",
+      "url": "https://arxiv.org/abs/2612.27220",
+      "publisher": "DeFormer authors / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the separator process a song longer than one window?",
+      "a": "Yes. The model card says that it combines windows into longer outputs. [1]"
+    },
+    {
+      "q": "Must input already be at 44.1 kHz?",
+      "a": "The model card says that the separator resamples other input rates. [1]"
+    }
+  ]
+}

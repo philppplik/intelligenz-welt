@@ -1,0 +1,83 @@
+{
+  "slug": "deformer-csdr-moisesdb-benchmark-explained",
+  "lang": "en",
+  "type": "news",
+  "title": "What DeFormer's cSDR scores actually measure",
+  "dek": "Meta reports cSDR for an internal test set and MoisesDB. The aggregate results use different evaluation audio and do not average the same category count.",
+  "published": "2026-12-26T09:50:02+01:00",
+  "modified": "2026-12-26T09:50:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Meta",
+    "Audio",
+    "Musiktrennung"
+  ],
+  "key_takeaways": [
+    "The All row averages cSDR scores across the evaluated categories. [1]",
+    "MoisesDB lacks sitar, so All averages 11 categories there. [1]",
+    "No-VDB excludes vocals, drums and bass. [1]"
+  ],
+  "hero": {
+    "alt": "Mechanical balance with weights",
+    "caption": "Mechanical balance with weights.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The DeFormer model card reports a metric called cSDR in decibels, where higher is better under the same evaluation rules. It uses BSSEval v4 with one-second frames and reports the median of chunk-level SDR over evaluation windows. The All row averages the individual stem scores. A number from that row is neither a percentage of clean sound nor a probability that the separation will work on a particular song. It also does not tell you which categories contributed most to the average. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two test sets, different material"
+    },
+    {
+      "t": "p",
+      "x": "On the internal held-out set, Meta lists 7.36 dB for S and 7.88 dB for M in All. On MoisesDB the two numbers are 4.93 and 5.29 dB. MoisesDB has no sitar examples, so that All row averages 11 categories. The two sets also contain different recordings. Their aggregate scores are useful for comparisons within each evaluation, but do not isolate the effect of removing one category or establish performance on other music. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "No-VDB asks a narrower question"
+    },
+    {
+      "t": "p",
+      "x": "No-VDB groups together the categories left after excluding vocals, drums and bass. For S and M, the internal figures are 5.24 and 5.66 dB, respectively. On MoisesDB they are 2.52 and 2.84 dB. This row changes the score aggregation, not the set of outputs produced by the model. If extracting a vocal stem is the actual question, the vocals row has more direct relevance than a summary that excludes it. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The category can tell a different story"
+    },
+    {
+      "t": "p",
+      "x": "The higher All result for M does not mean its score rises in every row. On MoisesDB the card gives 0.52 dB for S and 0.33 dB for M for pitched percussion. A practical review should also listen for bleed, lost target detail and artifacts using the same authorized material for both versions. The figures in this article are provider results, not a new evaluation. The validation SI-SDR mentioned under training in the card is distinct from these reported cSDR tables. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Comparisons to another separator require more than a column with the same units. Check whether the split, reference stems, window selection and aggregation rules match. A number reported on a different collection cannot substitute for a side-by-side test on that same material, even if it also uses decibels. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Meta DeFormer model card and benchmark tables",
+      "url": "https://huggingface.co/facebook/DeFormer",
+      "publisher": "Meta",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "DeFormer research paper",
+      "url": "https://arxiv.org/abs/2612.27220",
+      "publisher": "DeFormer authors / arXiv",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does cSDR mean in the card?",
+      "a": "It reports the median over evaluation windows of chunk-level SDR, using BSSEval v4 with one-second frames. [1]"
+    },
+    {
+      "q": "Are these independent listening results?",
+      "a": "No. Meta's model card reports them. We did not reproduce the evaluation. [1]"
+    }
+  ]
+}
