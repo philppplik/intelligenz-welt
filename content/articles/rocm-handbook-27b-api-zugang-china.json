@@ -1,0 +1,125 @@
+{
+  "slug": "rocm-handbook-27b-api-zugang-china",
+  "lang": "de",
+  "type": "news",
+  "title": "ROCm-Handbook-27B: Was der API-Zugang abdeckt",
+  "dek": "AMD dokumentiert ROCm-Handbook-27B für Token Factory auf der China-Site. Ein kompatibles API-Format ist noch keine Aussage über weltweiten Zugang.",
+  "published": "2026-12-26T03:45:38+01:00",
+  "modified": "2026-12-26T03:45:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AMD",
+    "Radeon Cloud",
+    "API"
+  ],
+  "key_takeaways": [
+    "Token Factory ist nur auf der China-Site dokumentiert. [1][2]",
+    "AMD nennt einen API-Key und einen OpenAI-kompatiblen Chat-Completions-Endpunkt. [1][3]",
+    "Ein öffentlicher Katalog ist keine Verfügbarkeitsprüfung für ein Konto. [4][1]"
+  ],
+  "hero": {
+    "alt": "Metallstecker vor einer Buchse",
+    "caption": "Metallstecker vor einer Buchse.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "ROCm-Handbook-27B steht im Katalog von AMD Radeon Cloud. Wer daraus den Zugang für eine Integration ableiten will, muss allerdings den Katalog von der konkreten Konsole unterscheiden. AMD beschreibt Token Factory als gehosteten Dienst ausschließlich auf der China-Site. Die allgemeine Einführung führt GPU-Instanzen auf beiden Standorten auf, bezeichnet die Standorte aber als getrennte Bereitstellungen für verschiedene Regionen. Daraus folgt nicht, dass der Modellzugang auch auf der internationalen Site angeboten wird. [4][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der dokumentierte Weg aussieht"
+    },
+    {
+      "t": "p",
+      "x": "In der China-Konsole beschreibt AMD eine Karte mit Basisadresse und API-Schlüssel. Die Anfragen gehen an eine OpenAI-kompatible Chat-Completions-Schnittstelle, wobei der Modellname als Wert im Feld model übergeben wird. Das ist ein Format für Anfragen und Antworten, kein Zugang über ein Konto bei OpenAI. Die Token-Factory-Dokumentation trennt diesen verwalteten Weg ausdrücklich vom Bereitstellen eines eigenen Modells auf einer GPU-Instanz. [5][1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo der Katalog aufhört"
+    },
+    {
+      "t": "p",
+      "x": "Laut AMD ist die authentifizierte Modellliste maßgeblich für die Frage, was aktuell zur Verfügung steht. Wir haben keine Zugangsdaten verwendet und keine Anfrage an diese Liste oder an das Modell gesendet. Der Beleg reicht damit für die Katalogmeldung und den beschriebenen Zugangsweg, aber nicht für die individuelle Registrierung, Verfügbarkeit oder die Antwortzeit aus einer bestimmten Region. Auch aus einer erreichbaren Dokumentationsseite lässt sich das nicht sicher ableiten. [4][1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was vor einer Integration zu klären ist"
+    },
+    {
+      "t": "p",
+      "x": "Ein Team sollte zunächst prüfen, ob der Dienst organisatorisch überhaupt infrage kommt und ob die Dokumente, mit denen es testen will, für diesen Dienst freigegeben sind. Es sollte geheime Schlüssel nicht in gemeinsame Dateien übernehmen. Inhaltlich ist ein Test mit öffentlichem ROCm-Material und nachvollziehbaren Antworten aussagekräftiger als ein allgemeiner Chat: AMD sieht zu jeder Suche mitgegebene Belege vor. Erst danach sind Ausfälle und Antwortzeiten unter den tatsächlichen Bedingungen interessant. [5][1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Zur Planung kommen Grenzen jenseits der Modellantwort hinzu. Die Dokumentation nennt Limits pro Konto und Schlüssel sowie ein tägliches Punktekontingent. Außerdem beschreibt AMD Token Factory als Entwicklungs- und Testdienst, nicht als Angebot für Produktion. API-Kompatibilität vereinfacht die Anbindung, aber sie ändert weder diese Dienstgrenzen noch den Regionalstatus. Ohne kontrollierten Praxischeck bleibt beides eine Frage der dokumentierten Reichweite. [1][3][2]"
+    },
+    {
+      "t": "p",
+      "x": "Die Modelldokumentation nennt SGLang als Inferenzlaufzeit. Das ist eine Angabe zur verwalteten Bereitstellung, kein Versprechen, dass Nutzer ihre Laufzeit dort auswählen oder Einstellungen einer eigenen GPU-Instanz auf Token Factory übertragen können. Wer Betriebsdetails kontrollieren muss, sollte die beiden Produktwege getrennt bewerten. [5][1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Token Factory access, points and terms",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Radeon Cloud introduction and separate regions",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/zh-cn/introduction/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chat Completions API reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/api/chat-completions/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "AMD Radeon Cloud model catalog, December 25",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ROCm-Handbook-27B model reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich denselben Zugang über die internationale Radeon Cloud nutzen?",
+      "a": "Die geprüften Dokumente bestätigen das nicht. AMD trennt die Standorte und weist Token Factory der China-Site zu. [1][2]"
+    },
+    {
+      "q": "Muss ich eine GPU-Instanz starten?",
+      "a": "Nicht für den dokumentierten Token-Factory-Zugang. Eigene GPU-Instanzen führt AMD als getrennte Option auf. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "AMD dokumentiert ROCm-Handbook-27B für Token Factory auf der China-Site. Ein kompatibles API-Format ist noch keine Aussage über weltweiten Zugang.",
+  "related": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-referenztext-bilder-kontext",
+    "rocm-handbook-27b-punkte-statt-preis",
+    "rocm-handbook-27b-funktionsaufrufe-denkmodus"
+  ],
+  "short_answer": "Der Zugang zu ROCm-Handbook-27B ist über AMD Token Factory auf der China-Site dokumentiert. Ein API-Schlüssel und Chat Completions gehören zu diesem Weg. AMD betreibt Radeon Cloud in getrennten Regionen. Die internationale GPU-Plattform ist deshalb kein Nachweis für Zugang zu demselben gehosteten Modell.",
+  "internal_link_proposals": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-referenztext-bilder-kontext",
+    "rocm-handbook-27b-punkte-statt-preis",
+    "rocm-handbook-27b-funktionsaufrufe-denkmodus"
+  ],
+  "backlink_proposals": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-referenztext-bilder-kontext"
+  ]
+}

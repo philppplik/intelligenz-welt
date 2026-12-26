@@ -1,0 +1,105 @@
+{
+  "slug": "rocm-handbook-27b-tool-calling-no-thinking",
+  "lang": "en",
+  "type": "news",
+  "title": "ROCm-Handbook-27B: Tool calls without thinking",
+  "dek": "AMD documents tool calling and structured output for ROCm-Handbook-27B. The catalog's thinking column describes a separate property of the model.",
+  "published": "2026-12-26T03:45:38+01:00",
+  "modified": "2026-12-26T03:45:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AMD",
+    "Radeon Cloud",
+    "API"
+  ],
+  "key_takeaways": [
+    "The catalog's thinking column is separate from function calling. [1][2]",
+    "AMD documents tools and tool_choice for function calling. [1][3][4]",
+    "Its model page also documents JSON object and JSON schema output. [3]"
+  ],
+  "hero": {
+    "alt": "Vintage camera with a large lens",
+    "caption": "Vintage camera with a large lens.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The last column in the specifications table of AMD's Radeon Cloud catalog says whether each model thinks by default. It is marked no for ROCm-Handbook-27B. That mark is not about tools. The dedicated page describes a model that answers directly and also documents tool calling. The catalog separately describes function calling for the listed chat models. Readers choosing a model for an integration should treat these as separate capabilities. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the interface supports on paper"
+    },
+    {
+      "t": "p",
+      "x": "The endpoint accepts tool descriptions. For tool_choice the model page lists automatic selection, no tool, a requirement to call a tool, and a named function. A structured call returned by the API is not a process executed on the caller's machine. The application still has to parse it and decide whether to act. A basic evaluation can use harmless functions in a controlled setting and count missing calls, unusable arguments and wrong selections separately. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "A JSON response is not the same as a tool call"
+    },
+    {
+      "t": "p",
+      "x": "The model page documents JSON object and JSON schema settings. A structured response can help keep a reference number separate from the answer it supports. Meeting the requested format does not prove that the cited passage supports a claim. Reviewers should check the output structure, the authority of any action and the factual content separately. That is especially useful where the answer depends on technical instructions or a particular version of a guide. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Accepting a field does not mean applying it"
+    },
+    {
+      "t": "p",
+      "x": "AMD says this model accepts reasoning_effort values but ignores them. Its documented response has no separate reasoning text. That distinction can matter when the same client calls several models using an identical request template. An accepted request shows that the interface took the input, not that each setting did what it would on a different model. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "We did not make an inference request. These are documented features, not our measured success rates. AMD describes Token Factory as a trial and development service. The presence of parameters in the documentation does not make it a production offer or establish that a given integration will work as intended. [3][5][4]"
+    },
+    {
+      "t": "p",
+      "x": "An example set should also include a question that already has enough context and needs no tool. A test concerned only with whether any call appears can miss unnecessary or inappropriate calls. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMD Radeon Cloud model catalog, December 25",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chinese AMD Radeon Cloud model catalog",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/zh-cn/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ROCm-Handbook-27B model reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chat Completions API reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/api/chat-completions/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Token Factory access, points and terms",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the model run a tool on my machine by itself?",
+      "a": "The API can return a structured call. The client decides whether and how to handle it. [3][4]"
+    },
+    {
+      "q": "Can reasoning_effort enable a separate reasoning mode?",
+      "a": "The model page says the endpoint accepts the field, but the model ignores it and answers directly. [1][3]"
+    }
+  ]
+}

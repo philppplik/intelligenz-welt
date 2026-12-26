@@ -1,0 +1,99 @@
+{
+  "slug": "rocm-handbook-27b-references-vision-context",
+  "lang": "en",
+  "type": "news",
+  "title": "Why ROCm-Handbook-27B asks for reference text",
+  "dek": "AMD asks for ROCm references in every question. The catalog lists image input and a 262,144-token context, not tested quality at the window limit.",
+  "published": "2026-12-26T03:45:38+01:00",
+  "modified": "2026-12-26T03:45:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AMD",
+    "Radeon Cloud",
+    "API"
+  ],
+  "key_takeaways": [
+    "AMD asks callers to include reference material with each new question. [1][2]",
+    "The 262,144-token window counts prompt and output together. [1][2]",
+    "Images are supported and use part of the prompt budget, according to the model page. [3][2]"
+  ],
+  "hero": {
+    "alt": "Clip holding photographic prints",
+    "caption": "Clip holding photographic prints.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "AMD documents ROCm-Handbook-27B for Chinese-language questions about ROCm installation, drivers, frameworks and hardware. It asks for reference text in each question. Instead of assuming the model will find a relevant guide, the caller searches documentation or approved local material and sends passages with the question. AMD's model page suggests numbered references and a prompt asking the model to say when there is no answer in the supplied material. That is an instruction, not proof that the resulting citations will be sound. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Attach references to the current question"
+    },
+    {
+      "t": "p",
+      "x": "For multi-turn use, AMD recommends attaching references only to the current question. Earlier questions and answers stay in the history, while their old reference passages do not accumulate. One useful test is to give the model a new source that disagrees with an earlier answer and see whether it follows the current evidence. Another is to give it a real passage that is relevant but does not actually answer the question. [2][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Images and text use the same window"
+    },
+    {
+      "t": "p",
+      "x": "The catalog lists image input and a context of 262,144 tokens. The model page says prompt and completion share that limit and gives 1,024 image tokens for a 1,024-by-1,024 image as an example. That helps estimate the input size. It does not establish whether the model can inspect every detail in a long document or interpret a particular technical diagram correctly. Test questions with known answers are useful for images and text alike. [1][3][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Review citations rather than counting them"
+    },
+    {
+      "t": "p",
+      "x": "A reference number is worth checking against the original passage. A reviewer can record incorrect citations separately from cases where the model quotes the right passage but draws the wrong conclusion. For long-input tests, keep the question fixed and vary the amount of supporting material. Include at least one passage that the model ought to ignore. That makes the result easier to interpret than a single batch of unrelated long questions. [2][4]"
+    },
+    {
+      "t": "p",
+      "x": "The specifications here are AMD's documentation rather than results of our own inference run. A large context window is not an independent measurement of reading accuracy at the limit. AMD labels the model experimental. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Record the version of each source as well. A passage for a different release of ROCm can be relevant enough to sound plausible while giving the wrong answer for this installation. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMD Radeon Cloud model catalog, December 25",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ROCm-Handbook-27B model reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chinese AMD Radeon Cloud model catalog",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/zh-cn/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chat Completions API reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/api/chat-completions/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the model search AMD's documentation by itself?",
+      "a": "The documented workflow has the caller search first and supply the relevant passages in the question. [2]"
+    },
+    {
+      "q": "Is 262,144 the length of the answer I can request?",
+      "a": "No. AMD describes a window shared by the prompt and output, not a separate answer budget of that size. [2][4]"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "slug": "rocm-handbook-27b-funktionsaufrufe-denkmodus",
+  "lang": "de",
+  "type": "news",
+  "title": "ROCm-Handbook-27B: Werkzeuge ohne Denkmodus",
+  "dek": "AMD dokumentiert Werkzeugaufrufe und strukturierte Ausgabe für ROCm-Handbook-27B. Der Eintrag zum Denkmodus bezeichnet eine andere Modelleigenschaft.",
+  "published": "2026-12-26T03:45:38+01:00",
+  "modified": "2026-12-26T03:45:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AMD",
+    "Radeon Cloud",
+    "API"
+  ],
+  "key_takeaways": [
+    "Die Katalogspalte zum Denkmodus ist keine Spalte zu Funktionsaufrufen. [1][2]",
+    "Das Modellblatt nennt tools und tool_choice für Werkzeugaufrufe. [1][3][4]",
+    "AMD dokumentiert zudem JSON-Objekt und JSON-Schema im Modellblatt. [3]"
+  ],
+  "hero": {
+    "alt": "Historische Kamera mit großem Objektiv",
+    "caption": "Historische Kamera mit großem Objektiv.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Beim Blick in AMDs Modellkatalog sollte man die letzte Spalte der Spezifikationstabelle nicht mit Funktionsaufrufen verwechseln. Sie sagt, ob ein Modell standardmäßig denkt. Für ROCm-Handbook-27B steht dort ein Kreuz. Das eigene Modellblatt nennt das Modell direkt antwortend und dokumentiert gleichzeitig Werkzeugaufrufe. Auch die Modellübersicht führt Werkzeugfunktionen für die Chat-Modelle auf. Das sind zwei verschiedene Eigenschaften derselben Schnittstelle. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die API dokumentiert"
+    },
+    {
+      "t": "p",
+      "x": "Die Schnittstelle kann Werkzeugbeschreibungen entgegennehmen. Das Modellblatt nennt für tool_choice die Einstellungen automatisch, keines, erforderlich und eine benannte Funktion. Das bedeutet nicht, dass ein Modell selbst einen Prozess auf einem Rechner ausführt. Die Client-Anwendung muss eine zurückgegebene Aktion erkennen und separat entscheiden, ob sie ausgeführt werden darf. Für eine erste Prüfung genügen harmlose Werkzeuge in einer kontrollierten Testumgebung. Wichtig ist, unverarbeitbare Argumente und fehlende Aufrufe getrennt zu zählen. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Strukturierte Ausgabe ist eine eigene Funktion"
+    },
+    {
+      "t": "p",
+      "x": "AMD nennt auf dem Modellblatt sowohl JSON-Objekte als auch eine Einstellung für JSON-Schemata. Das ist von einem Werkzeugaufruf zu unterscheiden. Ein strukturiertes Antwortformat kann beispielsweise helfen, Referenznummer und Antworttext sauber zu trennen. Selbst wenn eine Ausgabe formal zum Schema passt, kann die referenzierte Stelle inhaltlich ungeeignet sein. Eine Anwendung sollte Form, Zuständigkeit und fachlichen Inhalt getrennt prüfen. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Parameter für Denkaufwand ändert das Verhalten laut AMD nicht"
+    },
+    {
+      "t": "p",
+      "x": "Das Modellblatt sagt, dass ROCm-Handbook-27B Werte für reasoning_effort akzeptiert, ohne dadurch eine Denkphase einzuschalten. Die dokumentierte Antwort enthält keinen separaten Denktext. Eine Anwendung sollte daher nicht aus der bloßen Annahme eines Parameters schließen, dass ein gewünschter Modus aktiv ist. Auch bei einer API, deren Oberfläche vertraut aussieht, bleibt das Verhalten vom ausgewählten Modell abhängig. [1][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Wir haben keinen Modellaufruf gesendet. Die Funktionsangaben beschreiben dokumentierte Unterstützung, nicht gemessene Trefferquoten oder Einsatzreife. Token Factory ist laut AMD ein Entwicklungs- und Testdienst. Das ist auch dann zu berücksichtigen, wenn Schnittstelle und Modellblatt die nötigen Felder für einen geplanten Ablauf nennen. [3][5][4]"
+    },
+    {
+      "t": "p",
+      "x": "Ein naheliegender Testfall wäre eine Fachfrage, bei der der mitgelieferte Auszug die Antwort schon enthält. Der Aufruf eines Werkzeugs wäre dann möglicherweise unnötig. Ein zweiter Fall kann eine ausdrückliche Anfrage an ein neutrales Testwerkzeug sein. So ließe sich prüfen, ob die Anwendung sowohl unerwartete Aufrufe als auch fehlende Aufrufe erkennt. Für die eigentliche ROCm-Auskunft sollte ein Prüfer außerdem in den Textbelegen nachsehen, ob die Antwort zu der angesprochenen Version und Umgebung passt. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMD Radeon Cloud model catalog, December 25",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chinese AMD Radeon Cloud model catalog",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/zh-cn/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "ROCm-Handbook-27B model reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/rocm-handbook-27b/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chat Completions API reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/api/chat-completions/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Token Factory access, points and terms",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Führt das Modell selbst ein Werkzeug auf meinem Rechner aus?",
+      "a": "Die API kann einen strukturierten Aufruf zurückgeben. Die Anwendung entscheidet, ob sie ihn verarbeitet oder ausführt. [3][4]"
+    },
+    {
+      "q": "Kann reasoning_effort einen Denkmodus aktivieren?",
+      "a": "Laut Modellblatt akzeptiert das Modell den Wert, ignoriert ihn aber und antwortet direkt. [1][3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "AMD dokumentiert Werkzeugaufrufe und strukturierte Ausgabe für ROCm-Handbook-27B. Der Eintrag zum Denkmodus bezeichnet eine andere Modelleigenschaft.",
+  "related": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-api-zugang-china",
+    "rocm-handbook-27b-referenztext-bilder-kontext",
+    "rocm-handbook-27b-punkte-statt-preis"
+  ],
+  "short_answer": "ROCm-Handbook-27B antwortet laut AMD direkt, ohne einen eigenen Denktext. Das Modellblatt führt trotzdem Werkzeugaufrufe sowie strukturierte JSON-Ausgabe auf. Im Modellkatalog bezeichnet das Kreuz neben dem Bildinput den Denkmodus und nicht die Werkzeugfunktion. Für die tatsächliche Zuverlässigkeit dieser Funktionen haben wir keinen eigenen Test durchgeführt.",
+  "internal_link_proposals": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-api-zugang-china",
+    "rocm-handbook-27b-referenztext-bilder-kontext",
+    "rocm-handbook-27b-punkte-statt-preis"
+  ],
+  "backlink_proposals": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-api-zugang-china"
+  ]
+}

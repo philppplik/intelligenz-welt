@@ -1,0 +1,125 @@
+{
+  "slug": "rocm-handbook-27b-punkte-statt-preis",
+  "lang": "de",
+  "type": "news",
+  "title": "ROCm-Handbook-27B: AMD rechnet in Punkten",
+  "dek": "AMD nennt 0,035 für Eingabe, 0,07 für Ausgabe und 0,0007 für Cache pro Million Tokens. Das sind Punkte für ein Tageslimit, keine Dollar oder Credits.",
+  "published": "2026-12-26T03:45:38+01:00",
+  "modified": "2026-12-26T03:45:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AMD",
+    "Radeon Cloud",
+    "API"
+  ],
+  "key_takeaways": [
+    "Die Einheit ist Punkte pro Million Tokens, nicht US-Dollar. [1][2][3]",
+    "Eingabe, Ausgabe und Cache haben getrennte Sätze. [1][2]",
+    "Das Tageslimit setzt AMD laut Anleitung um Mitternacht Pekinger Zeit zurück. [3]"
+  ],
+  "hero": {
+    "alt": "Mechanisches Zählwerk ohne Anzeige",
+    "caption": "Mechanisches Zählwerk ohne Anzeige.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Zahlen 0,035, 0,07 und 0,0007 in AMDs ROCm-Handbook-Zeile sehen aus wie API-Preise. Die Einheit in der Dokumentation ist jedoch Punkte pro Million Tokens. Der Katalog ordnet sie Eingabe, Ausgabe und Cache zu. Token Factory rechnet damit den Verbrauch gegen ein Tageskontingent an. AMD trennt diese Punkte ausdrücklich von Geld und von Cloud-Credits. Eine Tabelle in US-Dollar oder Euro wäre deshalb eine falsche Umdeutung. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was eine Umrechnung leisten kann"
+    },
+    {
+      "t": "p",
+      "x": "Für eine kleine Beispielrechnung kann man die veröffentlichten Sätze verwenden. Bei 100.000 Eingabetokens zum regulären Eingabesatz und 50.000 Ausgabetokens ergäben sich rechnerisch 0,0035 plus 0,0035, insgesamt 0,007 Punkte. Das ist eine Illustration ohne Cache und kein Dashboardwert. Ob ein bestimmter langer Referenztext technisch als Cache-Nutzung ausgewiesen wird, lässt sich nicht aus dem günstigen Satz allein ableiten. Ein Leser sollte keine Einsparung aus Wiederverwendung unterstellen, bevor er die konkrete Abrechnung prüfen kann. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein tägliches Limit ist nicht die einzige Grenze"
+    },
+    {
+      "t": "p",
+      "x": "AMD dokumentiert die Rücksetzung des Punktekontingents um Mitternacht Pekinger Zeit. Hinzu kommen Grenzen für Anfragen pro Minute und parallele Anfragen pro Konto und Schlüssel. Laut Anleitung kann bei Erreichen eines Limits eine 429-Antwort mit Hinweis auf einen späteren Versuch folgen. Eine Anwendung sollte diesen Zustand anders behandeln als eine falsche Modell-ID oder eine falsche Antwort. Ein kleiner Verbrauch an Punkten ist keine Auskunft über Durchsatz, Wartezeit oder garantierte Erreichbarkeit. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was für die Planung offenbleibt"
+    },
+    {
+      "t": "p",
+      "x": "Token Factory ist laut AMD für Tests und Entwicklung gedacht, nicht für Produktion. Der getrennte GPU-Dienst ist kein preisgleicher Ersatz, sondern eine andere Bereitstellung. Für einen Vergleich verschiedener APIs sind daher sowohl Einheit als auch Vertragszweck wichtig. Eine lange Referenzsammlung kann mehr Eingabetokens verbrauchen, doch daraus folgt kein Betrag, den ein Leser in Geld umrechnen könnte. [1][3][5]"
+    },
+    {
+      "t": "p",
+      "x": "Wer die Punkte für einen eigenen Test schätzt, sollte Eingabe und Ausgabe getrennt erfassen und die Anbieterangaben zum jeweiligen Konto prüfen. Die Katalogsätze können sich ändern. Für diesen Bericht wurde weder eine Kontoübersicht abgerufen noch eine Anfrage gesendet. Werte und Tageslimit stammen aus der öffentlichen Dokumentation. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Die veröffentlichten Werte eignen sich deshalb eher für eine Verbrauchsplanung als für eine Kostenrechnung. Wer etwa unterschiedlich lange Referenzpakete ausprobiert, kann zwei Entwürfe zunächst anhand ihrer Eingabelänge vergleichen. Für einen tatsächlichen Test müsste anschließend getrennt geprüft werden, welche Tokens der Dienst als Eingabe, Ausgabe oder Cache klassifiziert und wie der verfügbare Tagesrahmen sinkt. [1][3][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AMD Radeon Cloud model catalog, December 25",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chinese AMD Radeon Cloud model catalog",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/zh-cn/models/overview/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Token Factory access, points and terms",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/guides/token-factory/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Chat Completions API reference",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/api/chat-completions/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    },
+    {
+      "title": "Radeon Cloud introduction and separate regions",
+      "url": "https://amd-aim.github.io/radeon-cloud-docs/zh-cn/introduction/",
+      "publisher": "AMD",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Sind 0,07 Punkte 0,07 US-Dollar?",
+      "a": "Nein. AMD beschreibt Punkte als Verbrauchseinheit für das Tageslimit, getrennt von Geld und Credits. [1][3]"
+    },
+    {
+      "q": "Ist der Dienst ohne Limits nutzbar?",
+      "a": "Nein. Die Anleitung nennt ein Tageslimit sowie Grenzen für Anfragen und gleichzeitige Nutzung. [3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "AMD nennt 0,035 für Eingabe, 0,07 für Ausgabe und 0,0007 für Cache pro Million Tokens. Das sind Punkte für ein Tageslimit, keine Dollar oder Credits.",
+  "related": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-api-zugang-china",
+    "rocm-handbook-27b-referenztext-bilder-kontext",
+    "rocm-handbook-27b-funktionsaufrufe-denkmodus"
+  ],
+  "short_answer": "Für ROCm-Handbook-27B nennt AMD pro Million Tokens 0,035 Punkte für Eingabe, 0,07 für Ausgabe und 0,0007 für Cache. Die Punkte zählen gegen ein Tageslimit. Sie sind laut Anbieter weder Geld noch Credits. Token Factory bleibt ein begrenzter Test- und Entwicklungsdienst auf der China-Site.",
+  "internal_link_proposals": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-api-zugang-china",
+    "rocm-handbook-27b-referenztext-bilder-kontext",
+    "rocm-handbook-27b-funktionsaufrufe-denkmodus"
+  ],
+  "backlink_proposals": [
+    "rocm-handbook-27b-amd-radeon-cloud-start",
+    "rocm-handbook-27b-api-zugang-china"
+  ]
+}
