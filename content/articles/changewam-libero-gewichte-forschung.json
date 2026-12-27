@@ -1,0 +1,195 @@
+{
+  "slug": "changewam-libero-gewichte-forschung",
+  "lang": "de",
+  "type": "news",
+  "title": "ChangeWAM-LIBERO: Robotik-Checkpoint zum Herunterladen",
+  "dek": "ChangeWAM-LIBERO ist ohne Zugangssperre abrufbar. Der Upload stammt vom 17. Dezember, für den Betrieb braucht es zusätzlich Wan-Komponenten.",
+  "published": "2026-12-27T05:55:39+01:00",
+  "modified": "2026-12-27T05:55:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM",
+    "Robotik",
+    "World-Action-Modell"
+  ],
+  "key_takeaways": [
+    "Der Gewichtsupload ist für den 17. Dezember um 12:43:17 UTC dokumentiert. [1]",
+    "Die großen Testreihen mit 80,25 und 51,60 Prozent liefen vor dem Export der Datei. [2][3][4]",
+    "VAE und Textencoder müssen getrennt beschafft werden. [2][5]"
+  ],
+  "hero": {
+    "alt": "Roboterarm hebt eine Schale",
+    "caption": "Roboterarm hebt eine Schale.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Forschungscheckpoint namens ChangeWAM-LIBERO steht ohne Zugangssperre auf Hugging Face. Die Freigabe ist nicht von heute: Die Hub-Historie verzeichnet den Upload der Gewichte am 17. Dezember 2026 um 12:43:17 UTC, der erste sichtbare Codecommit auf GitHub liegt wenige Minuten davor. Beide Zeitstempel belegen die Commits, nicht die erste Minute, in der Dritte die Dateien sehen konnten. Der zugehörige Vorabdruck wurde bereits am 26. November eingereicht. [7][1][6][8]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Datei enthält"
+    },
+    {
+      "t": "p",
+      "x": "Die Freigabe besteht im Kern aus einer Safetensors-Datei mit 12.107.666.997 Bytes, also rund 12,1 Gigabyte. Laut Modellkarte steckt darin die trainierte Steuerungsstrategie samt Vorhersageköpfen. Die Strategie liest zwei aktuelle Kamerabilder, den Zustand des Roboters und eine sprachliche Anweisung. Daraus berechnet sie 32 Aktionen mit je sieben Werten und plant nach jeweils zehn Schritten neu. [2][9]"
+    },
+    {
+      "t": "h2",
+      "x": "Was zusätzlich nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Wer den Checkpoint ausführen will, braucht außerdem eingefrorene Komponenten, die nicht in der Datei liegen. Das Repository nennt den Wan2.2-VAE, den UMT5-Textencoder aus Wan2.2-TI2V-5B und den passenden Tokenizer aus Wan2.1-T2V-1.3B. Für die veröffentlichten Messungen kommen die Simulatoren und ihre Aufgabendaten hinzu. Es handelt sich also um keinen Download, der allein läuft. Einen gehosteten API-Dienst haben wir nicht gefunden. [5][10][11]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen der Modellkarte"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wurde die Strategie laut Team auf LIBERO. Ohne weiteres Nachtraining meldet es 80,25 Prozent auf LIBERO-Plus, gemittelt über vier gleich gewichtete Aufgabengruppen mit zusammen 10.030 Fällen. Auf LIBERO-Pro sind es 51,60 Prozent aus 8.000 Versuchen. Diese zweite Zahl umfasst die Kategorien Objekt, Position, Semantik und Aufgabe. Die Kategorie Environment ist ausdrücklich ausgeschlossen. Die Werte stammen vom Team selbst, wir haben sie nicht nachgemessen. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Dabei ist eine Einschränkung wichtig. Die beiden großen Testreihen liefen laut Prüfbelegen am Ausgangscheckpoint, bevor die herunterladbare Datei exportiert wurde. Für den Export selbst dokumentiert das Team Vergleiche der Gewichte und Aktionen sowie je eine Simulatorepisode auf LIBERO-Plus und LIBERO-Pro. Eine vollständige neue Auswertung der angebotenen Datei ist nicht belegt. [3][4][12][13][14]"
+    },
+    {
+      "t": "h2",
+      "x": "Offene Punkte"
+    },
+    {
+      "t": "p",
+      "x": "Auf der Modellkarte und in den Hub-Metadaten steht keine Lizenz für die Gewichte. Die Creative-Commons-Angabe beim Vorabdruck gilt für das Paper und lässt sich nicht auf die Modelldatei übertragen. Im Code-Repository liegt ein Hinweis zur MIT-Lizenz des Vorgängercodes Fast-WAM, eine eigene Lizenzdatei für das gesamte Projekt führt die geprüfte Dateiliste nicht auf. Die Karte begrenzt außerdem den Einsatz: Aktionsformat, Kameraaufbau und Normalisierung sind auf LIBERO zugeschnitten. Ein anderer Roboter braucht eine Anpassung. [2][7][6][15][16]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hub: Änderungshistorie in UTC",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO: Modellkarte",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "ChangeWAM / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: LIBERO-Pro",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/libero_pro_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: LIBERO-Plus",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/benchmark_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: offizielles Code-Repository",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "publisher": "ChangeWAM / GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Vorabdruck und Einreichungsdatum",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub: Modellmetadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub: sichtbare Codecommits in UTC",
+      "url": "https://api.github.com/repos/jjxjiaxue/ChangeWAM/commits",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub: Dateibaum mit Byte-Größen",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Modellkarte zum Checkpoint",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/MODEL_CARD.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Anleitung zur Auswertung",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/docs/EVALUATION.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: Modellvergleich nach Export",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/model_parity.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: Vergleich der Tensoren",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/weight_export.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: eine Simulatorepisode",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/eval_episode.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub: Dateiliste des Repositories",
+      "url": "https://api.github.com/repos/jjxjiaxue/ChangeWAM/git/trees/main?recursive=1",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Hinweise zu Drittanbietern",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/THIRD_PARTY.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist ChangeWAM-LIBERO ein Start von heute?",
+      "a": "Nein. Der Hub-Upload datiert vom 17. Dezember, der Vorabdruck vom 26. November. Wir berichten erst jetzt über die Freigabe. [1][6]"
+    },
+    {
+      "q": "Darf man die Gewichte frei verwenden?",
+      "a": "Das lässt sich aus den geprüften Seiten nicht ableiten. Weder die Modellkarte noch die Metadaten nennen eine Lizenz für die Gewichte. [2][7]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "ChangeWAM-LIBERO ist ohne Zugangssperre abrufbar. Der Upload stammt vom 17. Dezember, für den Betrieb braucht es zusätzlich Wan-Komponenten.",
+  "related": [
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-veraenderung-aktionsplanung",
+    "changewam-paper-checkpoint-zahlen",
+    "changewam-libero-wan-komponenten"
+  ],
+  "short_answer": "ChangeWAM-LIBERO ist ein Forschungscheckpoint für Robotermanipulation im Simulator LIBERO. Die Gewichte liegen seit dem Upload vom 17. Dezember 2026 auf Hugging Face. Ein eigenständig lauffähiges Paket ist die Datei nicht: VAE, Textencoder und Tokenizer aus dem Wan-Umfeld kommen separat. Eine ausdrückliche Lizenz für die Gewichte fand sich nicht.",
+  "internal_link_proposals": [
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-veraenderung-aktionsplanung",
+    "changewam-paper-checkpoint-zahlen",
+    "changewam-libero-wan-komponenten"
+  ],
+  "backlink_proposals": [
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-veraenderung-aktionsplanung"
+  ]
+}

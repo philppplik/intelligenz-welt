@@ -1,0 +1,175 @@
+{
+  "slug": "changewam-libero-research-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "ChangeWAM-LIBERO: a robotics checkpoint you can download",
+  "dek": "ChangeWAM-LIBERO is publicly downloadable. The upload dates to December 17, and running it requires additional frozen components from the Wan family.",
+  "published": "2026-12-27T05:55:39+01:00",
+  "modified": "2026-12-27T05:55:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM",
+    "Robotik",
+    "World-Action-Modell"
+  ],
+  "key_takeaways": [
+    "The weight upload is recorded on December 17 at 12:43:17 UTC. [1]",
+    "The large test series behind 80.25 and 51.60 percent ran before the file was exported. [2][3][4]",
+    "The VAE and text encoder have to be obtained separately. [2][5]"
+  ],
+  "hero": {
+    "alt": "Robot arm lifting a bowl",
+    "caption": "Robot arm lifting a bowl.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A research checkpoint called ChangeWAM-LIBERO is available on Hugging Face without an access gate. The release is not new today: the Hub history records the weight upload on December 17, 2026, at 12:43:17 UTC, and the first visible code commit on GitHub is a few minutes earlier. Both timestamps document commits, not the first minute at which outsiders could see the files. The related preprint was submitted on November 26. [7][1][6][8]"
+    },
+    {
+      "t": "h2",
+      "x": "What the file contains"
+    },
+    {
+      "t": "p",
+      "x": "The core of the release is one safetensors file of 12,107,666,997 bytes, about 12.1 gigabytes. According to the model card it holds the trained policy and its prediction heads. The policy reads two current camera images, the robot state and a written instruction. From these it computes 32 actions with seven values each and replans after every ten steps. [2][9]"
+    },
+    {
+      "t": "h2",
+      "x": "What else you need"
+    },
+    {
+      "t": "p",
+      "x": "Running the checkpoint also requires frozen components that are not in the file. The repository names the Wan2.2 VAE, the UMT5 text encoder from Wan2.2-TI2V-5B and the matching tokenizer from Wan2.1-T2V-1.3B. The published measurements also depend on the simulators and their task data. This is therefore not a download that runs by itself. We did not find a hosted API service. [5][10][11]"
+    },
+    {
+      "t": "h2",
+      "x": "The model card numbers"
+    },
+    {
+      "t": "p",
+      "x": "The team says it trained the policy on LIBERO. Without further fine-tuning it reports 80.25 percent on LIBERO-Plus, averaged over four equally weighted task groups with 10,030 cases in total. On LIBERO-Pro it reports 51.60 percent over 8,000 trials. That second figure covers the Object, Position, Semantic and Task categories. The Environment category is explicitly excluded. These are the team's own values, and we have not measured them again. [2][3][4]"
+    },
+    {
+      "t": "p",
+      "x": "One limitation matters here. According to the validation receipts, both large series ran on the source checkpoint before the downloadable file was exported. For the export itself the team documents comparisons of weights and actions, plus one simulator episode each on LIBERO-Plus and LIBERO-Pro. A full new evaluation of the offered file is not documented. [3][4][12][13][14]"
+    },
+    {
+      "t": "h2",
+      "x": "Open points"
+    },
+    {
+      "t": "p",
+      "x": "Neither the model card nor the Hub metadata states a license for the weights. The Creative Commons notice on the preprint covers the paper and cannot be carried over to the model file. The code repository includes the MIT notice of the upstream Fast-WAM code, but the file list we checked shows no license file for the project as a whole. The card also limits the scope: action format, camera layout and normalization are specific to LIBERO. Another robot would need an adaptation. [2][7][6][15][16]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Hub commit history in UTC",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO model card",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "ChangeWAM / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: LIBERO-Pro",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/libero_pro_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: LIBERO-Plus",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/benchmark_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM official code repository",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "publisher": "ChangeWAM / GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM preprint and submission date",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub model metadata and file list",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub visible code commits in UTC",
+      "url": "https://api.github.com/repos/jjxjiaxue/ChangeWAM/commits",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub file tree with byte sizes",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository model card for the checkpoint",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/MODEL_CARD.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository evaluation guide",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/docs/EVALUATION.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: model parity after export",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/model_parity.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: tensor comparison",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/weight_export.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: one simulator episode",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/eval_episode.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub repository file tree",
+      "url": "https://api.github.com/repos/jjxjiaxue/ChangeWAM/git/trees/main?recursive=1",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository third-party notices",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/THIRD_PARTY.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is ChangeWAM-LIBERO a launch from today?",
+      "a": "No. The Hub upload dates to December 17 and the preprint to November 26. We are only covering the release now. [1][6]"
+    },
+    {
+      "q": "Can the weights be used freely?",
+      "a": "The pages we checked do not support that conclusion. Neither the model card nor the metadata names a license for the weights. [2][7]"
+    }
+  ]
+}
