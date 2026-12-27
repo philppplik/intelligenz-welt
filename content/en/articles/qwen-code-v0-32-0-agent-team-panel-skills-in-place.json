@@ -1,0 +1,124 @@
+{
+  "slug": "qwen-code-v0-32-0-agent-team-panel-skills-in-place",
+  "lang": "en",
+  "type": "news",
+  "title": "Qwen Code v0.32.0 Adds a Live Agent Team Panel, Skills Run in Place",
+  "dek": "Qwen Code v0.32.0 shipped on 26 December 2026 with one breaking change: qwen serve stops copying Skills per turn and runs them from their installed paths, while Web Shell gains a live Agent Team panel.",
+  "published": "2026-12-27T12:01:30+01:00",
+  "modified": "2026-12-27T12:01:30+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Qwen Code",
+    "v0.32.0",
+    "coding agent",
+    "Agent Team",
+    "Skills",
+    "Web Shell",
+    "Alibaba",
+    "open source"
+  ],
+  "key_takeaways": [
+    "Qwen Code v0.32.0 was released on GitHub on 26 December 2026, a harness release with no new model weights and no benchmark scores. [1][2][3]",
+    "The project reports 275 commits since v0.31.1, with 75 features, 112 bug fixes, 16 performance improvements and 13 new contributors. [2][3]",
+    "Breaking change: qwen serve no longer copies Skills per turn and runs them from their installed paths, preserving relative imports, normal discovery, permissions and hooks. [1][2]",
+    "Web Shell adds a session-scoped live Agent Team panel with an overview of task progress, owners and blockers, plus a Members tab. [1][2][3]",
+    "Submission and verification are shown as separate states, so a worker submitted report never counts as a verification pass. [2]",
+    "External fork pull-request reviews now route through a host-side proxy without injecting real API keys into untrusted containers. [1][3]"
+  ],
+  "hero": {
+    "alt": "Archive room with tall wooden cubby shelves of blue and cream folders, a rolling ladder and a pin wall of blank colored task cards in evening window light",
+    "caption": "Skills stay on their shelf and the team board shows owners and blockers: Qwen Code v0.32.0 runs Skills in place. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Qwen Code v0.32.0 landed on GitHub on 26 December 2026, and it is worth reading as an operations release rather than a model launch. No new weights and no benchmark table came with it. What changed is how the harness runs Skills, how a team of agents is watched, and how untrusted code is kept away from credentials. The project reports 275 commits since v0.31.1, with 75 features, 112 bug fixes, 16 performance improvements and 13 new contributors. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The breaking change: Skills run where they live"
+    },
+    {
+      "t": "p",
+      "x": "The one breaking change sits in qwen serve. Serve no longer copies Skills per turn; it runs them directly from their installed paths, preserving relative imports and normal discovery, permissions and hooks. That fixes a real annoyance, because a per-turn copy breaks relative imports and separates a Skill from its own files. The trade-off is isolation: anyone whose Skills relied on the copy being separate from the original, or on state not being shared, should test before upgrading. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A live panel for agent teams"
+    },
+    {
+      "t": "p",
+      "x": "Web Shell adds a session-scoped live Agent Team panel, opened from completed team creation results, with an Overview of task progress, owners and unresolved blockers and a Members tab. Submission and verification are shown as separate states, so a worker submitted report never counts as a verification pass. Core also adds an experimental Swarm runtime and setting for multi-agent coordination, so treat that part as opt-in and unfinished rather than a default. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Safer reviews and a longer-lived daemon"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Fork safety: external fork pull-request reviews route through a host-side multi-upstream OpenAI pool proxy without injecting real API keys into untrusted containers. [1][3]",
+        "CLI shape: the new qwen CLI supports serve and daemon commands, and qwen serve can run the new CLI as its ACP child. [1][3]",
+        "Managed agents: session worktrees on SSH_LOCAL storage, a Personal Worker mode for local deployments and unified per-request telemetry via OpenTelemetry. [1][3]",
+        "Web Shell work surface: workspace file browsing and conflict-safe editing, table charts from selected rows and an Event Inbox Ask AI drawer. [1][2]",
+        "Scheduled tasks in serve gain webhook triggers with HMAC-SHA256 verification, delivery logs and starter templates. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What to test before upgrading"
+    },
+    {
+      "t": "p",
+      "x": "Two checks matter most. First, audit custom Skills under qwen serve: confirm relative imports resolve from the installed path and that shared state is acceptable. Second, if you run Agent Teams, confirm the panel states match your own verification process, because the release deliberately separates submitted from verified. No price was announced with v0.32.0; model and API costs remain whatever provider you connect. [2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When was Qwen Code v0.32.0 released?",
+      "a": "On 26 December 2026 on GitHub. It is a harness release with no new model weights and no benchmark scores. [1][2][3]"
+    },
+    {
+      "q": "What is the breaking change in Qwen Code v0.32.0?",
+      "a": "qwen serve no longer copies Skills per turn and runs them from their installed paths, preserving relative imports, normal discovery, permissions and hooks. [1][2]"
+    },
+    {
+      "q": "What does the Agent Team panel show?",
+      "a": "A session-scoped live view in Web Shell with task progress, owners, unresolved blockers and a Members tab, with submission and verification as separate states. [1][2]"
+    },
+    {
+      "q": "How large is the v0.32.0 release?",
+      "a": "The project reports 275 commits since v0.31.1, with 75 features, 112 bug fixes, 16 performance improvements and 13 new contributors. [2][3]"
+    },
+    {
+      "q": "How are external fork reviews handled now?",
+      "a": "They route through a host-side proxy without injecting real API keys into untrusted containers. [1][3]"
+    },
+    {
+      "q": "Does v0.32.0 change pricing?",
+      "a": "No price was announced. Model and API costs remain whatever provider the user connects. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Release v0.32.0",
+      "publisher": "QwenLM on GitHub",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Qwen Code v0.32.0 Adds a Live Agent Team Panel, Skills Now Run in Place",
+      "publisher": "AI Top Mix",
+      "url": "https://aitopmix.com/news/qwen-code-0-32-0-december-2026/",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Qwen Code Releases v0.32.0: Experimental Swarm Runtime, Web Shell Agent Team Panel, In-Place Serve Skills, and ACP Child CLI",
+      "publisher": "AICoder",
+      "url": "https://aicoder.com/news/news-20261226-qwen-code-v0-32-0-swarm-skills-acp-managed-agent",
+      "accessed": "2026-12-27"
+    }
+  ]
+}
