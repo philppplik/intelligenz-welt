@@ -1,0 +1,132 @@
+{
+  "slug": "vercel-auto-routing-ai-gateway-public-beta",
+  "lang": "en",
+  "type": "news",
+  "title": "Vercel Auto Routing Picks the AI Model per Request",
+  "dek": "Vercel put Auto Routing into public beta on AI Gateway on 26 December 2026. Pass vercel/auto and a decision model rates each request from Light to Frontier, then the gateway sends it to the top-ranked model while guarding warm prompt caches.",
+  "published": "2026-12-27T08:06:28+01:00",
+  "modified": "2026-12-27T08:06:28+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Vercel",
+    "AI Gateway",
+    "Auto Routing",
+    "vercel/auto",
+    "model routing",
+    "AI SDK",
+    "prompt caching",
+    "LLM costs"
+  ],
+  "key_takeaways": [
+    "Vercel launched Auto Routing in public beta on AI Gateway on 26 December 2026: applications pass the single model ID vercel/auto instead of naming a model themselves. [1][3]",
+    "A separate decision model, vercel/decision, rates each request across four difficulty tiers, Light, Standard, Advanced and Frontier, and never answers the prompt itself. [1][2]",
+    "The gateway then routes to the top-ranked model in that tier, ranking by capability first and estimated cache-adjusted price second, according to Vercel. [1]",
+    "Session affinity keeps a conversation on its model while the prompt cache is warm, so a cheaper switch only happens when the gain outweighs losing the cache. [1][2]",
+    "There is no routing surcharge, but you pay the served model's standard per-token rates plus the vercel/decision call whenever one runs, even if it changes nothing. [1][2][3]",
+    "Limits matter: it needs AI SDK 6 or later or the OpenAI and Anthropic APIs, bring-your-own-key is not supported, and you cannot pick a specific model by name. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Old railway signal cabin at dusk with a row of blue-handled iron point levers, large windows overlooking branching tracks in blue evening haze, a small stove and wooden floorboards",
+    "caption": "A signal box for model choice: Vercel Auto Routing rates each request and switches it to a fitting model. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most AI apps hard-code one model and pay its price for every prompt, from fixing a typo to untangling a concurrency bug. Vercel wants that choice made per request. On 26 December 2026 the company put Auto Routing into public beta on its AI Gateway: your application passes the single model ID vercel/auto, and the gateway decides which model actually answers. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "A decision model rates difficulty first"
+    },
+    {
+      "t": "p",
+      "x": "Before anything is answered, a dedicated decision model called vercel/decision reads the latest user message plus recent context and rates the request across four difficulty tiers: Light for mechanical single-step work such as renaming a symbol or fixing a typo, Standard for routine engineering or writing, Advanced for reasoning with some ambiguity, and Frontier for hard, open-ended or high-stakes work. The decision model never answers the prompt itself. AI Gateway then drops models and providers that cannot serve the request, for example because of context limits or team controls, and ranks the rest by capability first and estimated cache-adjusted price second. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The cache can veto the bargain"
+    },
+    {
+      "t": "p",
+      "x": "Naive per-prompt routing has a hidden cost in multi-turn and agent workflows: switching models throws away the warm prompt cache, so tens of thousands of tokens of files, history and tool results may have to be processed again. Vercel says vercel/auto therefore enables automatic caching by default and uses session affinity to pin a conversation to the model and provider that served it. While the cache is warm, the conversation stays put, even if a simpler request could run on a cheaper model; it moves up only when the extra capability outweighs losing the cache. Tool-result turns stay pinned with no decision call at all, and once the cache expires, the next message is rated freely again and can move to a cheaper model. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Steering in plain language, decisions in the open"
+    },
+    {
+      "t": "p",
+      "x": "Users can steer routing inside the conversation, including in coding agents such as Claude Code, with phrases like use your smartest model, switch to a lower intelligence model, or go back to auto. Vercel is explicit that you cannot pick a specific model by name: Auto Routing only steps up or down, jumps to the strongest eligible target, or returns to automatic ranking. Every decision is reported back in response metadata and in AI Gateway logs, including the served model, tier probabilities and the candidate list, so the choice is inspectable rather than hidden state. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What it costs and where it stops"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "No surcharge, two bills: there is no subscription fee or routing surcharge, but each request is billed as up to two standard requests, the served model plus the vercel/decision call when one runs. [1][2]",
+        "Decision calls bill even when they change nothing: if a rating runs and the pin keeps the conversation on the same model, or the answer arrives after its 1.5 second deadline, the tokens are still charged, according to the documentation. [2]",
+        "Compatibility: it works with AI SDK 6 or later, the OpenAI Chat Completions and Responses APIs and the Anthropic Messages API, for HTTP text requests only, with no batch jobs or WebSocket support. [2][3]",
+        "No bring-your-own-key: Auto Routing uses Vercel's provider credentials, so teams on negotiated provider contracts cannot use it yet. [1][2][3]",
+        "Privacy split: vercel/decision always runs on Zero Data Retention, no-training providers, while target calls follow your team's settings and do not require those protections by default. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Why this matters beyond Vercel"
+    },
+    {
+      "t": "p",
+      "x": "Model routing used to promise the cheapest adequate answer. Vercel's version admits the prompt cache is part of the price, which is why it sometimes refuses the bargain and keeps a conversation where it is. The curated target lineup is benchmark-scored and updates as labs ship new models, according to Vercel, so behaviour can change over time and teams should watch the gateway logs rather than assume a fixed model. For apps whose prompts vary wildly in difficulty, that trade looks sensible; for evaluations or reproducible output, Vercel itself says to call a model directly. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Vercel Auto Routing?",
+      "a": "A public beta feature on Vercel AI Gateway, launched on 26 December 2026, that picks the AI model for each text request sent to the model ID vercel/auto instead of the developer naming one model. [1][3]"
+    },
+    {
+      "q": "How does vercel/auto choose a model?",
+      "a": "The vercel/decision model rates the request across four difficulty tiers, Light, Standard, Advanced and Frontier. AI Gateway then ranks eligible models by capability first and estimated cache-adjusted price second and sends the request to the top-ranked one. [1][2]"
+    },
+    {
+      "q": "Does Auto Routing break prompt caches?",
+      "a": "It is designed not to. Session affinity pins a conversation to its model and provider while the cache is warm, tool-result turns stay pinned with no decision call, and re-rating to a cheaper model happens freely only once the cache has expired. [1][2]"
+    },
+    {
+      "q": "What does Auto Routing cost?",
+      "a": "There is no routing surcharge. You pay the served model's standard per-token rates plus the vercel/decision call whenever one runs, and a decision call is billed even if it does not change the model or answers after its 1.5 second deadline. [1][2][3]"
+    },
+    {
+      "q": "Which SDKs and APIs support vercel/auto?",
+      "a": "AI SDK 6 or later, the OpenAI Chat Completions and Responses APIs and the Anthropic Messages API, for HTTP text requests only. Batch jobs, WebSocket connections and bring-your-own-key setups are not supported. [2][3]"
+    },
+    {
+      "q": "Can I force a specific model through Auto Routing?",
+      "a": "No. You can ask in plain language for a smarter or cheaper model or return to automatic choice, but Auto Routing only steps between its curated targets; it does not let you name a model. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Auto Routing is now available on AI Gateway",
+      "publisher": "Vercel",
+      "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "AI Gateway Auto Routing",
+      "publisher": "Vercel Documentation",
+      "url": "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Vercel opens AI Gateway Auto Routing public beta with four tiers",
+      "publisher": "AI Weekly",
+      "url": "https://aiweekly.co/alerts/vercel-opens-ai-gateway-auto-routing-public-beta-with-four-tiers",
+      "accessed": "2026-12-27"
+    }
+  ]
+}
