@@ -1,0 +1,129 @@
+{
+  "slug": "blood-browser-26-mb-headless-browser-no-chromium",
+  "lang": "en",
+  "type": "news",
+  "title": "Blood Browser: A 26 MB Headless Browser With No Chromium",
+  "dek": "Context.dev open-sourced Blood Browser, a 26 MB headless browser written from scratch in Blood for scraping and AI agents. Maker tests claim far less memory than Chromium, with clear early limits.",
+  "published": "2026-12-27T17:56:23+01:00",
+  "modified": "2026-12-27T17:56:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Blood Browser",
+    "Context.dev",
+    "headless browser",
+    "web scraping",
+    "Playwright",
+    "Puppeteer",
+    "Selenium",
+    "MCP",
+    "AI agents",
+    "open source"
+  ],
+  "key_takeaways": [
+    "Context.dev open-sourced Blood Browser, a headless browser written from scratch in Blood that fits in one 26 MB file with no Chromium inside, under the MIT license. [1][2][3]",
+    "It runs page JavaScript and returns HTML, Markdown, text, links, JSON, screenshots or PDFs from the command line, an HTTP service or a built-in MCP server. [1][2][3]",
+    "Existing Playwright and Puppeteer scripts can connect over the Chrome DevTools Protocol, Selenium over WebDriver, usually by changing how the script connects. [1][2][3]",
+    "In Context.dev's own test, a local crawl of 933 pages took 3.77 seconds and 27.9 MiB of memory, against 14.49 seconds and 964 MiB for headless Chromium. [1][2]",
+    "On 240 recorded real pages replayed offline, the maker reports 8.60 pages per second against 4.67 for Chromium, with JavaScript enabled. [1]",
+    "Blood is pre-alpha and its TLS implementation is unaudited, audio and video do not play, and some protocol commands can report success without applying the change. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "A compact deep-blue roller press pulling a long blank paper web through steel rollers on a workshop bench in evening window light",
+    "caption": "One small engine, many pages: Blood Browser renders and extracts web pages without Chromium. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Context.dev has open-sourced Blood Browser, a headless browser for web scraping and automation written from scratch in the Blood language. The whole browser fits in one 26 MB file, there is no Chromium inside, and the code is on GitHub under the MIT license. The repository was created on 25 December 2026, and the launch post presents it as a tool for the jobs where a plain HTTP request is not enough because the page builds its content with JavaScript. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What it does instead of embedding Chromium"
+    },
+    {
+      "t": "p",
+      "x": "Blood Browser has its own HTML parser, JavaScript interpreter and rendering code, with a separate thread for network connections, cookies and proxies. It compiles JavaScript functions to bytecode and interprets them, which the maker contrasts with Chrome compiling hot code to machine instructions. From the command line it returns HTML after scripts have run, clean Markdown, text, links, structured JSON, full-page screenshots and PDFs, and a serve mode starts an HTTP service with a pool of workers for batches of independent URLs. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "For agent workflows, a built-in MCP server lets clients such as Claude Code, Codex and Cursor browse with it. Playwright and Puppeteer connect over the Chrome DevTools Protocol and Selenium over WebDriver, so an existing script mostly changes how it connects rather than what it does. The maker warns that only part of CDP and WebDriver is implemented and some commands can return success without applying the requested change, so a trusted test should run against both browsers with the same assertions. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Maker benchmarks, with the method attached"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Disk: 26 MB for Blood Browser against 273 MB for chrome-headless-shell 151, according to Context.dev. [1][2]",
+        "Local crawl: 933 pages in 3.77 seconds using 27.9 MiB of memory, against 14.49 seconds and 964 MiB for headless Chromium, as medians from 25 December 2026 on eight AMD EPYC cores. [1]",
+        "Real pages: 240 recorded pages replayed offline, eight at a time with JavaScript enabled, at 8.60 pages per second against 4.67 for Chromium, in the maker's test. [1]",
+        "Screenshot speed: the repository table lists 20 milliseconds from launch to picture on a small page, against 144 milliseconds for headless Chromium. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "These are maker-reported numbers on the maker's chosen workloads, and Context.dev says the gap narrows on heavier pages and Chrome wins some. Pages that spend most of their time running JavaScript can be faster in Chrome, and visual tests that must match Chrome rendering still belong in Chrome. Treat the figures as a reason to test on your own pages, counting correct records per minute, not as a general replacement claim. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Limits to know before you point it at real work"
+    },
+    {
+      "t": "p",
+      "x": "The project is explicit about its stage. Blood is pre-alpha, its TLS implementation is unaudited, and the guidance is to use test data and keep browser listeners private. Audio and video do not play, sites that block bots will block this browser too because it gives its own name, very heavy web apps can be slow, and it has not had a security audit, so untrusted pages should not be opened on a machine with secrets. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Platform support is also uneven. The launch post names Linux x64 or Arm64 and macOS 15 or later on Apple silicon, with Node.js 20 or later for the npx route, plus a Docker image that bundles fonts and runs as an unprivileged user. The repository describes an experimental native Windows x64 CLI build and points full CLI users to WSL or Docker. For a scraper or agent that mostly reads pages, that trade may be worth it. For anything holding credentials, the unaudited TLS warning decides first. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Blood Browser?",
+      "a": "An open-source headless browser from Context.dev, written from scratch in Blood, that fits in one 26 MB file with no Chromium inside and is released under the MIT license. [1][2]"
+    },
+    {
+      "q": "What can it return from a page?",
+      "a": "HTML after JavaScript has run, Markdown, text, links, structured JSON, screenshots and PDFs, through the command line, an HTTP service or its MCP server. [1][2][3]"
+    },
+    {
+      "q": "Does it work with Playwright and Puppeteer?",
+      "a": "Yes, over the Chrome DevTools Protocol, and Selenium connects over WebDriver. Only part of those protocols is implemented, so the maker advises running a trusted test against both browsers. [1][2]"
+    },
+    {
+      "q": "How much memory did it use in the maker's crawl test?",
+      "a": "Context.dev reports 27.9 MiB and 3.77 seconds for a local crawl of 933 pages, against 964 MiB and 14.49 seconds for headless Chromium. [1]"
+    },
+    {
+      "q": "When should you keep Chromium?",
+      "a": "For audio and video playback, visual tests that must match Chrome, pages needing browser APIs Blood Browser has not implemented, and JavaScript-heavy pages where Chrome can be faster. [1]"
+    },
+    {
+      "q": "Is it safe for pages with secrets?",
+      "a": "The maker says Blood is pre-alpha, its TLS implementation is unaudited and it has not had a security audit, so use test data and keep listeners private. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing Blood Browser",
+      "publisher": "Context.dev",
+      "url": "https://www.context.dev/blog/introducing-blood-browser",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "context-dot-dev/blood-browser",
+      "publisher": "Context.dev on GitHub",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Blood Browser by Context.dev",
+      "publisher": "Context.dev",
+      "url": "https://bloodbrowser.context.dev/",
+      "accessed": "2026-12-27"
+    }
+  ]
+}
