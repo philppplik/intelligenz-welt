@@ -1,0 +1,113 @@
+{
+  "slug": "changewam-change-prediction-actions",
+  "lang": "en",
+  "type": "news",
+  "title": "ChangeWAM: predicting change to guide robot actions",
+  "dek": "The method couples predictions of visible change with action planning. According to the paper, it generates no future video while controlling.",
+  "published": "2026-12-27T05:55:39+01:00",
+  "modified": "2026-12-27T05:55:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM",
+    "Robotik",
+    "World-Action-Modell"
+  ],
+  "key_takeaways": [
+    "ChangeWAM uses changes rather than absolute future targets as a learning signal. [1][2]",
+    "At run time the model does not have to compute a future video. [3][2]",
+    "The latency gain appears against 4D-WAM, not against Fast-WAM. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanical hand in three motion phases",
+    "caption": "Mechanical hand in three motion phases.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A robot that grasps an object changes its surroundings. ChangeWAM starts there. Rather than mainly predicting what a whole future image will look like, the model is meant to learn what is going to change. The authors argue that background textures then matter less, while motion and geometry matter more. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Two directions"
+    },
+    {
+      "t": "p",
+      "x": "The first path runs from video to action. Additional tokens in the video branch predict differences in the image, in depth and in gripper motion. The action branch reads these features while computing its next steps. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The second path runs back. From the action currently being proposed, the model estimates how the robot would move. During training, this information is meant to improve video prediction. An alignment of features and a feedback path bring what was learned there back into action generation. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "No future video at run time"
+    },
+    {
+      "t": "p",
+      "x": "Video prediction is mainly a training matter. At run time the video branch processes the current observation, and the action branch turns it into a sequence of 32 actions in ten denoising steps. No video of the future is produced. [3][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "The paper measures 639.6 milliseconds per action sequence. The 4D-WAM base method, which also computes future video, needs 1,019.8 milliseconds in the same comparison. Against Fast-WAM, which also works without that computation, latency rises from 528.2 to 639.6 milliseconds. These numbers apply to the authors' measurement setup and are no promise for other hardware. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the authors show about the effect"
+    },
+    {
+      "t": "p",
+      "x": "In a step-by-step comparison on LIBERO-Plus, 4D-WAM starts at 69.00 percent. With all additions the paper reports 80.13 percent. Replacing the change targets with absolute future values lowers the result to 76.57 percent. That supports the idea within this setup. We are not aware of an independent replication. [2]"
+    },
+    {
+      "t": "p",
+      "x": "For LIBERO training the paper lists 25,000 updates with a global batch size of 128. Depth targets come from a frozen teacher model called Pi3X, and motion targets from recorded gripper positions. In their comparisons the authors use the same training data, initialization and budget for base and addition. According to their description, no augmentation imitating the test disturbances was used. This is meant to isolate the effect of the new learning objectives. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The release is one specific policy built on 4D-WAM and trained for LIBERO. The paper's variants on other base models are not part of this file. Statements about the method and statements about the download should therefore be read separately. [3][5][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChangeWAM preprint and submission date",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM full text and tables",
+      "url": "https://arxiv.org/html/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO model card",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "ChangeWAM / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository model card for the checkpoint",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/MODEL_CARD.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM official code repository",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "publisher": "ChangeWAM / GitHub",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a world-action model?",
+      "a": "A model that links predictions about how a scene will develop with the generation of robot actions. [2]"
+    },
+    {
+      "q": "Is ChangeWAM always faster than its base model?",
+      "a": "No. In the paper, latency falls compared with 4D-WAM and rises compared with Fast-WAM. [2]"
+    }
+  ]
+}

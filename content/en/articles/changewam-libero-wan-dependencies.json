@@ -1,0 +1,167 @@
+{
+  "slug": "changewam-libero-wan-dependencies",
+  "lang": "en",
+  "type": "news",
+  "title": "Running ChangeWAM: one file is not enough",
+  "dek": "Besides the 12.1 gigabyte checkpoint you need a VAE, a text encoder and a tokenizer from Wan. A clear license for the weights is still missing.",
+  "published": "2026-12-27T05:55:39+01:00",
+  "modified": "2026-12-27T05:55:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM",
+    "Robotik",
+    "World-Action-Modell"
+  ],
+  "key_takeaways": [
+    "Three frozen Wan assets come separately. [1]",
+    "The documented route assumes Python 3.11 and CUDA. [2][1]",
+    "No explicit license is stated for the weights. [2][3]"
+  ],
+  "hero": {
+    "alt": "Open gear housing with three separate gears",
+    "caption": "Open gear housing with three separate gears.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The ChangeWAM-LIBERO weights are public and can be downloaded without an approval step. Getting the policy to run in the simulator still takes several building blocks. That matters because a single file can easily look like a finished model. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The building blocks"
+    },
+    {
+      "t": "p",
+      "x": "The main file is about 12.1 gigabytes and, according to the receipt, holds 1,727 tensors. Add the VAE from a converted Wan collection, the UMT5 text encoder from Wan2.2-TI2V-5B and the tokenizer from Wan2.1-T2V-1.3B. These parts come from other projects and fall under their terms. If you compute text features in advance you can skip the encoder at call time, but then you have to supply the features. [5][1][6][7]"
+    },
+    {
+      "t": "p",
+      "x": "Evaluation additionally needs LIBERO-Plus or LIBERO-Pro with their data. The team suggests separate environments because both import a package of the same name. Its tested setup includes Python 3.11, MuJoCo 3.3.2 and robosuite 1.4.0. [8]"
+    },
+    {
+      "t": "p",
+      "x": "The settings are fixed as well. The policy receives the current front and wrist camera images, the robot state and the instruction. It outputs 32 actions and executes ten of them before replanning. The configuration and normalization values for LIBERO are in the code repository. [2][1][9]"
+    },
+    {
+      "t": "h2",
+      "x": "Memory and checks"
+    },
+    {
+      "t": "p",
+      "x": "We found no minimum hardware requirement. The receipt for the model comparison records a peak of 12.72 GiB on an A800 with 80 gigabytes. It applies to one fixed example in that check and does not tell you whether a smaller card is enough. The receipt for the simulator episode shows one successful run of 91 steps. That is a functional check, not a success rate. [4][10]"
+    },
+    {
+      "t": "p",
+      "x": "The export receipt also has a narrow purpose. It checks whether the exported file, loaded strictly, produces the same actions as the source, on one fixed sample with two seeds. The large series with 10,030 and 8,000 cases ran earlier. Anyone using the offered file has evidence of a correct export, but no full new measurement. [11][12][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Settle the rights"
+    },
+    {
+      "t": "p",
+      "x": "Neither the model card nor the Hub metadata names a license for the weights. The repository points to the MIT license of the adopted Fast-WAM code, but the file list we checked has no license file for the whole project. The preprint license concerns the text. If you plan to do more than read, clarify the terms with the authors first. Being able to download something does not answer that question. [2][3][13][14][6]"
+    },
+    {
+      "t": "p",
+      "x": "We read the files and instructions but installed and ran nothing. Statements about whether it runs rest on the team's documentation. [1][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChangeWAM official code repository",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "publisher": "ChangeWAM / GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO model card",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "ChangeWAM / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub model metadata and file list",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: model parity after export",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/model_parity.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub file tree with byte sizes",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository third-party notices",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/THIRD_PARTY.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: tensor comparison",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/weight_export.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository evaluation guide",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/docs/EVALUATION.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository model card for the checkpoint",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/MODEL_CARD.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: one simulator episode",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/eval_episode.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: LIBERO-Pro",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/libero_pro_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Validation receipt: LIBERO-Plus",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/benchmark_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM preprint and submission date",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub repository file tree",
+      "url": "https://api.github.com/repos/jjxjiaxue/ChangeWAM/git/trees/main?recursive=1",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the checkpoint run with a single download?",
+      "a": "No. VAE, text encoder and tokenizer have to be fetched separately. [2][1]"
+    },
+    {
+      "q": "How much GPU memory is required?",
+      "a": "No minimum is stated. One receipt records a peak of 12.72 GiB on an A800 for a single sample. [4]"
+    }
+  ]
+}

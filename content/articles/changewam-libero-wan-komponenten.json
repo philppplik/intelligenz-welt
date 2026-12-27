@@ -1,0 +1,187 @@
+{
+  "slug": "changewam-libero-wan-komponenten",
+  "lang": "de",
+  "type": "news",
+  "title": "ChangeWAM ausführen: Eine Datei reicht dafür nicht",
+  "dek": "Zum Checkpoint von 12,1 Gigabyte kommen VAE, Textencoder und Tokenizer aus dem Wan-Umfeld. Eine klare Lizenz für die Gewichte fehlt bisher.",
+  "published": "2026-12-27T05:55:39+01:00",
+  "modified": "2026-12-27T05:55:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM",
+    "Robotik",
+    "World-Action-Modell"
+  ],
+  "key_takeaways": [
+    "Drei eingefrorene Wan-Bestandteile kommen separat hinzu. [1]",
+    "Der dokumentierte Weg setzt Python 3.11 und CUDA voraus. [2][1]",
+    "Für die Gewichte ist keine ausdrückliche Lizenz angegeben. [2][3]"
+  ],
+  "hero": {
+    "alt": "Offenes Getriebegehäuse mit drei einzelnen Zahnrädern",
+    "caption": "Offenes Getriebegehäuse mit drei einzelnen Zahnrädern.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Gewichte von ChangeWAM-LIBERO sind öffentlich und ohne Freigabeschritt abrufbar. Bis die Strategie im Simulator läuft, sind trotzdem mehrere Bausteine nötig. Das ist für die Einordnung wichtig, weil eine einzelne Datei leicht wie ein fertiges Modell wirkt. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Bausteine"
+    },
+    {
+      "t": "p",
+      "x": "Die Hauptdatei ist rund 12,1 Gigabyte groß. Sie enthält laut Beleg 1.727 Tensoren. Dazu kommen der VAE aus einer konvertierten Wan-Sammlung, der UMT5-Textencoder aus Wan2.2-TI2V-5B und der Tokenizer aus Wan2.1-T2V-1.3B. Diese Teile stammen von anderen Projekten und unterliegen deren Bedingungen. Wer Textmerkmale vorab berechnet, kann den Encoder beim Aufruf weglassen, muss die Merkmale dann aber liefern. [5][1][6][7]"
+    },
+    {
+      "t": "p",
+      "x": "Für die Auswertung braucht es zusätzlich LIBERO-Plus oder LIBERO-Pro mit ihren Daten. Das Team nennt getrennte Umgebungen, weil beide ein Paket mit demselben Namen importieren. Getestet wurde unter anderem mit Python 3.11, MuJoCo 3.3.2 und robosuite 1.4.0. [8]"
+    },
+    {
+      "t": "p",
+      "x": "Die Einstellungen sind ebenfalls festgelegt. Die Strategie erhält die aktuellen Bilder von Front- und Handgelenkkamera, den Roboterzustand und die Anweisung. Sie gibt 32 Aktionen aus, von denen zehn ausgeführt werden, bevor sie neu plant. Konfiguration und Normalisierungswerte für LIBERO liegen im Code-Repository. [2][1][9]"
+    },
+    {
+      "t": "h2",
+      "x": "Speicher und Prüfungen"
+    },
+    {
+      "t": "p",
+      "x": "Eine Hardware-Mindestanforderung haben wir nicht gefunden. Im Beleg zum Modellvergleich steht eine Spitzenbelegung von 12,72 GiB auf einer A800 mit 80 Gigabyte. Sie gilt für ein festes Beispiel in diesem Prüflauf und sagt nicht, ob eine kleinere Karte genügt. Der Beleg zur Simulatorepisode zeigt einen erfolgreichen Lauf mit 91 Schritten. Auch das ist eine Funktionsprobe und keine Quote. [4][10]"
+    },
+    {
+      "t": "p",
+      "x": "Auch der Prüfbeleg zum Export hat einen engen Zweck. Er vergleicht, ob die exportierte Datei bei strengem Laden dieselben Aktionen liefert wie der Ausgangsstand, und zwar an einer festen Probe mit zwei Zufallswerten. Die großen Testreihen mit 10.030 und 8.000 Fällen liefen vorher. Wer die angebotene Datei einsetzen will, hat damit Anhaltspunkte für einen korrekten Export, aber keine vollständige neue Messung. [11][12][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Rechte klären"
+    },
+    {
+      "t": "p",
+      "x": "Weder Modellkarte noch Hub-Metadaten nennen eine Lizenz für die Gewichte. Das Repository weist auf die MIT-Lizenz des übernommenen Fast-WAM-Codes hin, führt in der geprüften Dateiliste aber keine Lizenzdatei für das gesamte Projekt. Die Lizenz des Vorabdrucks betrifft den Text. Wer mehr als lesen will, sollte die Bedingungen vorher mit den Autoren klären. Dass etwas herunterladbar ist, beantwortet diese Frage nicht. [2][3][13][14][6]"
+    },
+    {
+      "t": "p",
+      "x": "Wir haben die Dateien und Anleitungen gelesen, aber nichts installiert und nichts ausgeführt. Aussagen zur Lauffähigkeit beruhen auf den Unterlagen des Teams. [1][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChangeWAM: offizielles Code-Repository",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "publisher": "ChangeWAM / GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO: Modellkarte",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "ChangeWAM / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub: Modellmetadaten und Dateiliste",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: Modellvergleich nach Export",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/model_parity.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Hub: Dateibaum mit Byte-Größen",
+      "url": "https://huggingface.co/api/models/jjxjiaxue/ChangeWAM-LIBERO/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Hinweise zu Drittanbietern",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/THIRD_PARTY.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: Vergleich der Tensoren",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/weight_export.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Anleitung zur Auswertung",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/docs/EVALUATION.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Modellkarte zum Checkpoint",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/MODEL_CARD.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: eine Simulatorepisode",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/eval_episode.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: LIBERO-Pro",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/libero_pro_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Prüfbeleg: LIBERO-Plus",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/validation/benchmark_receipt.json",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Vorabdruck und Einreichungsdatum",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub: Dateiliste des Repositories",
+      "url": "https://api.github.com/repos/jjxjiaxue/ChangeWAM/git/trees/main?recursive=1",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Läuft der Checkpoint mit nur einem Download?",
+      "a": "Nein. VAE, Textencoder und Tokenizer müssen getrennt geladen werden. [2][1]"
+    },
+    {
+      "q": "Wie viel Grafikspeicher ist nötig?",
+      "a": "Eine Mindestangabe fehlt. Ein Prüfbeleg nennt 12,72 GiB Spitzenbelegung auf einer A800 für eine einzelne Probe. [4]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Zum Checkpoint von 12,1 Gigabyte kommen VAE, Textencoder und Tokenizer aus dem Wan-Umfeld. Eine klare Lizenz für die Gewichte fehlt bisher.",
+  "related": [
+    "changewam-libero-gewichte-forschung",
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-veraenderung-aktionsplanung",
+    "changewam-paper-checkpoint-zahlen"
+  ],
+  "short_answer": "Die ChangeWAM-Datei enthält Strategie und Vorhersageköpfe, aber nicht alle Bausteine. Laut Repository braucht die Inferenz zusätzlich den Wan2.2-VAE, den UMT5-Textencoder und einen Tokenizer. Der Code setzt Python 3.11 und eine CUDA-fähige PyTorch-Installation voraus. Eine ausdrückliche Lizenz für die Gewichte nennt die Modellkarte nicht.",
+  "internal_link_proposals": [
+    "changewam-libero-gewichte-forschung",
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-veraenderung-aktionsplanung",
+    "changewam-paper-checkpoint-zahlen"
+  ],
+  "backlink_proposals": [
+    "changewam-libero-gewichte-forschung",
+    "changewam-libero-pro-position-aufgaben"
+  ]
+}

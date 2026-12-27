@@ -1,0 +1,133 @@
+{
+  "slug": "changewam-veraenderung-aktionsplanung",
+  "lang": "de",
+  "type": "news",
+  "title": "ChangeWAM: Veränderungen vorhersagen, um zu handeln",
+  "dek": "Das Verfahren koppelt die Vorhersage sichtbarer Veränderungen mit der Aktionsplanung. Beim Steuern erzeugt es laut Paper kein Zukunftsvideo.",
+  "published": "2026-12-27T05:55:39+01:00",
+  "modified": "2026-12-27T05:55:39+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "ChangeWAM",
+    "Robotik",
+    "World-Action-Modell"
+  ],
+  "key_takeaways": [
+    "ChangeWAM nutzt Veränderungen statt absoluter Zukunftsziele als Lernsignal. [1][2]",
+    "Zur Laufzeit muss das Modell kein Zukunftsvideo berechnen. [3][2]",
+    "Ein Latenzgewinn zeigt sich gegenüber 4D-WAM, nicht gegenüber Fast-WAM. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanische Hand in drei Bewegungsphasen",
+    "caption": "Mechanische Hand in drei Bewegungsphasen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Roboter, der ein Objekt greifen soll, verändert seine Umgebung. Daran setzt ChangeWAM an. Statt vor allem vorherzusagen, wie ein künftiges Bild insgesamt aussieht, soll das Modell lernen, was sich ändern wird. Die Autoren argumentieren, dass Hintergrundtexturen dabei weniger ins Gewicht fallen und Bewegung und Geometrie stärker. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Richtungen"
+    },
+    {
+      "t": "p",
+      "x": "Der erste Weg führt vom Video zur Aktion. Zusätzliche Token im Videozweig sagen Unterschiede im Bild, in der Tiefe und in der Bewegung des Greifers voraus. Der Aktionszweig liest diese Merkmale, während er seine nächsten Schritte berechnet. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Weg läuft zurück. Aus der gerade vorgeschlagenen Aktion schätzt das Modell, wie sich der Roboter bewegen würde. Diese Information soll im Training die Videovorhersage verbessern. Eine Angleichung der Merkmale und eine Rückführung bringen das dort Gelernte wieder in die Aktionsberechnung. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Ohne Zukunftsvideo im Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Die Videovorhersage gehört vor allem zum Training. Zur Laufzeit verarbeitet der Videozweig die aktuelle Beobachtung, der Aktionszweig berechnet daraus in zehn Entrauschungsschritten eine Folge von 32 Aktionen. Ein Video der Zukunft wird nicht erzeugt. [3][4][2]"
+    },
+    {
+      "t": "p",
+      "x": "Das Paper misst dafür 639,6 Millisekunden je Aktionsfolge. Das Basisverfahren 4D-WAM, das Zukunftsvideo mitberechnet, braucht im selben Vergleich 1.019,8 Millisekunden. Gegenüber Fast-WAM, das ebenfalls ohne diese Berechnung auskommt, steigt die Latenz dagegen von 528,2 auf 639,6 Millisekunden. Die Zahlen gelten für die Messumgebung der Autoren und sind keine Zusage für andere Hardware. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Autoren zur Wirkung zeigen"
+    },
+    {
+      "t": "p",
+      "x": "In einem schrittweisen Vergleich auf LIBERO-Plus beginnt 4D-WAM bei 69,00 Prozent. Mit allen Ergänzungen nennt das Paper 80,13 Prozent. Ersetzt man die Veränderungsziele durch absolute Zukunftswerte, sinkt das Ergebnis auf 76,57 Prozent. Das stützt die Idee innerhalb dieses Aufbaus. Eine unabhängige Wiederholung liegt uns nicht vor. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Zum Training nennt das Paper für LIBERO 25.000 Aktualisierungen bei einer globalen Batchgröße von 128. Die Tiefenziele stammen von einem eingefrorenen Lehrermodell namens Pi3X, die Bewegungsziele aus den aufgezeichneten Positionen des Greifers. Im Vergleich nutzen die Autoren für Basis und Ergänzung dieselben Trainingsdaten, dieselbe Initialisierung und dasselbe Budget. Augmentierungen, die Störungen aus dem Test nachahmen, kamen nach ihrer Darstellung nicht zum Einsatz. Das soll den Einfluss der neuen Lernziele sichtbar machen. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Veröffentlicht ist eine konkrete Strategie auf Basis von 4D-WAM, trainiert für LIBERO. Die im Paper ebenfalls untersuchten Varianten auf anderen Basismodellen sind nicht Teil dieser Datei. Deshalb sollte man Aussagen zum Verfahren und Aussagen zum Download getrennt lesen. [3][5][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ChangeWAM: Vorabdruck und Einreichungsdatum",
+      "url": "https://arxiv.org/abs/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: Volltext mit Tabellen",
+      "url": "https://arxiv.org/html/2611.36356",
+      "publisher": "Zhang et al. / arXiv",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM-LIBERO: Modellkarte",
+      "url": "https://huggingface.co/jjxjiaxue/ChangeWAM-LIBERO",
+      "publisher": "ChangeWAM / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Modellkarte zum Checkpoint",
+      "url": "https://raw.githubusercontent.com/jjxjiaxue/ChangeWAM/main/MODEL_CARD.md",
+      "publisher": "ChangeWAM",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ChangeWAM: offizielles Code-Repository",
+      "url": "https://github.com/jjxjiaxue/ChangeWAM",
+      "publisher": "ChangeWAM / GitHub",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist ein World-Action-Modell?",
+      "a": "Ein Modell, das Vorhersagen darüber, wie sich eine Szene entwickelt, mit der Erzeugung von Roboteraktionen verbindet. [2]"
+    },
+    {
+      "q": "Ist ChangeWAM immer schneller als sein Basismodell?",
+      "a": "Nein. Laut Paper sinkt die Latenz gegenüber 4D-WAM, gegenüber Fast-WAM steigt sie. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Das Verfahren koppelt die Vorhersage sichtbarer Veränderungen mit der Aktionsplanung. Beim Steuern erzeugt es laut Paper kein Zukunftsvideo.",
+  "related": [
+    "changewam-libero-gewichte-forschung",
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-paper-checkpoint-zahlen",
+    "changewam-libero-wan-komponenten"
+  ],
+  "short_answer": "ChangeWAM verbindet zwei Teile eines sogenannten World-Action-Modells. Ein Videozweig sagt voraus, wie sich Bild, Tiefe und Greiferbewegung ändern, und stützt damit die Aktionen. Umgekehrt schätzt der Aktionszweig die Folgen seiner Vorschläge. Beim Steuern wird laut Paper kein Zukunftsvideo erzeugt. Die Ergebnisse stammen von den Autoren.",
+  "internal_link_proposals": [
+    "changewam-libero-gewichte-forschung",
+    "changewam-libero-pro-position-aufgaben",
+    "changewam-paper-checkpoint-zahlen",
+    "changewam-libero-wan-komponenten"
+  ],
+  "backlink_proposals": [
+    "changewam-libero-gewichte-forschung",
+    "changewam-libero-pro-position-aufgaben"
+  ]
+}
