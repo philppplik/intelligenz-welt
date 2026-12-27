@@ -1,0 +1,128 @@
+{
+  "slug": "openmoss-eta-rl-27b-robot-agent-weights",
+  "lang": "en",
+  "type": "news",
+  "title": "OpenMOSS ETA-RL-27B: Robot Agent Weights Under Apache 2.0",
+  "dek": "OpenMOSS published ETA-RL-27B on Hugging Face on 26 December 2026. The 27B multimodal robot agent is a Qwen3.8-27B fine-tune trained with verifiable reinforcement learning, shipped as full BF16 weights under Apache 2.0.",
+  "published": "2026-12-27T09:59:47+01:00",
+  "modified": "2026-12-27T09:59:47+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenMOSS",
+    "ETA-RL-27B",
+    "robot agent",
+    "embodied AI",
+    "Qwen3.8-27B",
+    "reinforcement learning",
+    "Hugging Face",
+    "Apache 2.0"
+  ],
+  "key_takeaways": [
+    "OpenMOSS published ETA-RL-27B on Hugging Face on 26 December 2026, a 27B multimodal embodied agent fine-tuned from Qwen3.8-27B with end-to-end verifiable reinforcement learning. [1][2][3]",
+    "The release is the full unquantized BF16 checkpoint at RL step 436, in 8 Safetensors shards, under the Apache 2.0 license. [1][2]",
+    "It perceives multi-view RGB and RGB-D observations plus raw robot proprioception and acts through a Clean MCP control interface inside five open-source coding harnesses. [1][3]",
+    "Maker-reported simulation results reach 79.27 percent overall, 1,736 of 2,190 episodes across 438 Full-Bench tasks in six benchmarks. [1][2][3]",
+    "On the VLABench five tracks the card calls fully out of distribution, ETA-RL-27B scores 76.00 percent against 23.89 percent for the base model, according to OpenMOSS. [1][3]",
+    "All numbers are simulation results: the card warns they do not guarantee performance on physical robots or quantized exports, and asks for simulation validation, hardware safety limits and human supervision. [1][2]"
+  ],
+  "hero": {
+    "alt": "White and blue robot arm in a workshop at dusk reaching over a wooden workbench toward a small blue vase, tripod cameras and tool shelves behind it in evening window light",
+    "caption": "A robot arm at the workbench: ETA-RL-27B learns manipulation tasks and is driven through coding harnesses. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most robot model releases arrive as a demo video and a waitlist. OpenMOSS did the opposite on 26 December 2026: it published ETA-RL-27B on Hugging Face as downloadable weights. The model is a 27B multimodal embodied agent, fine-tuned from Qwen3.8-27B and trained with end-to-end verifiable reinforcement learning, and the repository holds the full unquantized BF16 checkpoint at RL step 436 in 8 Safetensors shards. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Driven like a coding agent, not a robot stack"
+    },
+    {
+      "t": "p",
+      "x": "The interface is the unusual part. ETA-RL-27B perceives multi-view RGB and RGB-D observations plus raw robot proprioception, reasons over long-horizon manipulation tasks, and interacts with simulation and real-robot environments through a Clean MCP control interface and an opt-in robot_sdk. It runs inside five open-source coding harnesses that developers already use for software work: pi, codex, kimi_code, opencode and deepseek_harness. In other words, the agent loop is not a proprietary robot framework; a coding harness is the runner and the robot, or its simulator, is the tool. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the simulation numbers say"
+    },
+    {
+      "t": "p",
+      "x": "OpenMOSS reports all results in pure BF16 with deterministic offline verifiers across the five harnesses. On Full-Bench, 438 tasks and 2,190 episodes across six benchmarks, the model succeeds in 1,736 episodes for 79.27 percent overall. The spread matters: LIBERO-Std reaches 86.92 percent and LIBERO-Pro2 86.00 percent, while RoboCasa kitchen tasks sit at 60.85 percent and dual-arm RoboTwin 2.0 at 66.00 percent, all maker-reported. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The generalization claim rests on VLABench. On its official five tracks, which the card describes as 100 percent out of distribution, ETA-RL-27B solves 190 of 250 episodes for 76.00 percent, against 59 of 247 and 23.89 percent for the step 0 base model. Prompt shape is worth real points, though: in paired same-seed ablations, reverting to upstream benchmark prompts without workspace verifier criteria drops Full-Bench to 68.24 percent, so a harness that formats prompts differently should expect a different score. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Download, architecture and license"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Weights: full BF16, 8 Safetensors shards at RL step 436, roughly 54.7 GB, with no hosted API, so you download and serve it yourself. [1][3]",
+        "Architecture: Qwen3_5ForConditionalGeneration with 48 GDN linear-attention layers plus 16 full-attention layers and a 262,144 token context. [1][3]",
+        "Companion: the aligned ETA-RL-27B-DSpine draft model enables faster lossless decoding with speculative execution. [1]",
+        "Setup detail: keep all shards together with the config, processor and tokenizer files, and format prompts with the bundled chat_template.jinja and processor_config.json. [1]",
+        "License: Apache 2.0, so fine-tuning, quantization and commercial use are permitted under its terms. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "The limits are printed on the card"
+    },
+    {
+      "t": "p",
+      "x": "OpenMOSS is unusually plain about the caveats. The results reflect this BF16 checkpoint under its standardized Clean MCP evaluation and do not guarantee equivalent performance on physical robots or quantized exports. Long-horizon, contact-rich and tight-tolerance manipulation remains challenging, no physical-robot numbers are published, and the card asks users to validate actions in simulation first, maintain independent hardware safety envelopes and keep human supervision on real robots. Read 76 percent as evidence the method learns in simulation, not as a promise about your robot arm. [1][2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is ETA-RL-27B?",
+      "a": "A 27B multimodal embodied robot agent from OpenMOSS, published on Hugging Face on 26 December 2026, fine-tuned from Qwen3.8-27B with end-to-end verifiable reinforcement learning. [1][2][3]"
+    },
+    {
+      "q": "Under what license are the ETA-RL-27B weights?",
+      "a": "Apache 2.0. The repository contains the full unquantized BF16 checkpoint at RL step 436 in 8 Safetensors shards. [1][2]"
+    },
+    {
+      "q": "How is ETA-RL-27B controlled?",
+      "a": "Through a Clean MCP control interface and an opt-in robot_sdk, inside five open-source coding harnesses: pi, codex, kimi_code, opencode and deepseek_harness. It takes multi-view RGB and RGB-D observations plus robot proprioception. [1][3]"
+    },
+    {
+      "q": "What scores does OpenMOSS report for ETA-RL-27B?",
+      "a": "79.27 percent overall on Full-Bench, 1,736 of 2,190 simulated episodes across 438 tasks, and 76.00 percent on the VLABench five tracks against 23.89 percent for the base model, all maker-reported simulation results. [1][3]"
+    },
+    {
+      "q": "Does ETA-RL-27B work on physical robots?",
+      "a": "That is unproven in the release. The card says simulation results do not guarantee performance on physical robots or quantized exports, and asks for simulation validation, independent hardware safety limits and human supervision first. [1][2]"
+    },
+    {
+      "q": "How large is the ETA-RL-27B download?",
+      "a": "Roughly 54.7 GB in BF16 across 8 shards, with a 262,144 token context and an optional DSpine draft model for speculative decoding. There is no hosted API. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "OpenMOSS Releases ETA-RL-27B Robot Agent Weights Under Apache 2.0",
+      "publisher": "AI Top Mix",
+      "url": "https://aitopmix.com/news/openmoss-eta-rl-27b-december-2026/",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "OpenMOSS ETA-RL-27B: a 27B robot agent driven by Codex and OpenCode, 76% on unseen simulated tasks (December 2026)",
+      "publisher": "Poixe AI Blog",
+      "url": "https://poixeai.github.io/blog/posts/en/eta-rl-27b-open-robot-agent/",
+      "accessed": "2026-12-27"
+    }
+  ]
+}
