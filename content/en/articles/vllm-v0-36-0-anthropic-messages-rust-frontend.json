@@ -1,0 +1,119 @@
+{
+  "slug": "vllm-v0-36-0-anthropic-messages-rust-frontend",
+  "lang": "en",
+  "type": "news",
+  "title": "vLLM v0.36.0 Brings Anthropic Messages to the Rust Frontend",
+  "dek": "vLLM v0.36.0 shipped on 25 December 2026 with 1,055 commits. Its Rust frontend now serves Anthropic /v1/messages, while legacy kernels and the gRPC Render service are removed.",
+  "published": "2026-12-27T13:59:02+01:00",
+  "modified": "2026-12-27T13:59:02+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "vLLM",
+    "v0.36.0",
+    "Anthropic Messages API",
+    "Rust frontend",
+    "Claude Code",
+    "LLM inference",
+    "KV cache",
+    "open source"
+  ],
+  "key_takeaways": [
+    "vLLM v0.36.0 was released on 25 December 2026 with 1,055 commits from 427 contributors, 107 of them new, according to the project. [1][2][3]",
+    "The Rust frontend now serves Anthropic /v1/messages and /v1/messages/render with disaggregated prefill and decode forwarding and tool_addition. [1][2][3]",
+    "Endpoint compatibility is not behaviour parity: the docs say max_tokens=0 is rejected with HTTP 400, with max_tokens=1 as the cache warm-up workaround. [2]",
+    "The project reports a 1.1 to 3.4 times end-to-end throughput gain from the Humming WNA16 kernel, scoped to batch-invariant CUDA serving in its own benchmark. [1][2]",
+    "Native FP8 KV-cache attention on Hopper SM90 via FlashAttention 4 may trigger a one-time JIT compilation on the first prefix-cached prefill. [1][2][3]",
+    "Upgrades need checks: legacy gptq_gemm and ExllamaLinearKernel are replaced by Humming, and the Rust gRPC Render service is removed. [1][2][3]"
+  ],
+  "hero": {
+    "alt": "Industrial distribution hall with two blue steel intake pipes and brass valves converging into one central pump manifold under tall arched windows in evening light",
+    "caption": "Two intakes, one engine: vLLM v0.36.0 adds an Anthropic Messages entrance to its Rust frontend. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "vLLM v0.36.0 landed on 25 December 2026, and the headline change is about protocol coverage rather than a new model. The project reports 1,055 commits from 427 contributors, 107 of them new. For teams serving open-weight models to Claude-style clients, the release moves the Anthropic Messages API into the faster Rust frontend, so requests can terminate in vLLM itself instead of a separate translation proxy. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Anthropic Messages in the Rust frontend"
+    },
+    {
+      "t": "p",
+      "x": "The release notes list Anthropic /v1/messages and /v1/messages/render in the Rust frontend, with forwarding for disaggregated prefill and decode and support for tool_addition. The same frontend also gains /v1/responses/render, client-executed tool search, beam search, compressed request decoding and a dry-run mode. Reporting on the release notes the Rust frontend stays opt-in, with an auto mode that probes the configuration and falls back to the Python frontend when it is unsupported. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Compatibility has documented edges. The vLLM documentation warns that max_tokens=0, which Anthropic uses as a prompt-cache pre-warming request, is rejected with HTTP 400 because vLLM samples at least one token per request; the documented workaround is max_tokens=1. That is the practical distinction for operators: a matching route name does not guarantee identical streaming events, thinking blocks or validation, so agent clients should pass their own regression suite before production traffic moves. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Speed claims, with their scope attached"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Humming WNA16: the project reports 1.1 to 3.4 times end-to-end throughput, replacing per-forward dequantization and the legacy gptq_gemm and ExllamaLinearKernel paths. Independent reading of the pull request scopes the gain to batch-invariant CUDA serving, with no change when that flag is off. [1][2]",
+        "Hopper attention: native FP8 KV-cache attention on SM90 via FlashAttention 4, plus NVFP4 KV cache for full attention paired with FP8 for sliding-window layers. [1][3]",
+        "Known caveat: on Hopper SM90 with an FP8 KV cache, FlashAttention 4 may compile a CuTeDSL kernel on the first prefix-cached prefill, so a warm-up request belongs in the readiness check. [1][2][3]",
+        "Model coverage grows too, including Qwen4 MoE across NVIDIA, AMD ROCm and Intel XPU, Molmo3, Cohere Transcribe 2.0 and SigLIP2 NaFlex embeddings. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What breaks on upgrade"
+    },
+    {
+      "t": "p",
+      "x": "The removal list is concrete enough to audit before rolling the image. Legacy quantized kernels and the Rust gRPC Render service are gone, nixl-cu12 leaves the CUDA 13 images, and combining EPLB with LoRA now fails fast at startup instead of degrading quietly. Stricter validation can turn previously tolerated sampling values into HTTP 400 responses. Pin v0.36.0, keep the previous image available, and treat rollback as an image decision rather than a config toggle. [1][2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "When was vLLM v0.36.0 released?",
+      "a": "On 25 December 2026. The project reports 1,055 commits from 427 contributors, 107 of them new. [1][2][3]"
+    },
+    {
+      "q": "What does the Rust frontend gain in v0.36.0?",
+      "a": "Anthropic /v1/messages and /v1/messages/render with disaggregated prefill and decode forwarding and tool_addition, plus /v1/responses/render, beam search and a dry-run mode. [1][3]"
+    },
+    {
+      "q": "Is the Rust frontend now the default?",
+      "a": "No. Reporting on the release describes it as opt-in, with an auto mode that probes the configuration and falls back to the Python frontend when unsupported. [3]"
+    },
+    {
+      "q": "Where does Anthropic compatibility differ?",
+      "a": "The docs say max_tokens=0 cache pre-warming is rejected with HTTP 400 because vLLM samples at least one token; max_tokens=1 is the documented workaround. [2]"
+    },
+    {
+      "q": "How large is the Humming speedup?",
+      "a": "The project reports 1.1 to 3.4 times end-to-end throughput. The scope is batch-invariant CUDA serving in the project benchmark, not default chat traffic. [1][2]"
+    },
+    {
+      "q": "What should operators check before upgrading?",
+      "a": "Removed legacy kernels, the removed Rust gRPC Render service, nixl-cu12 in CUDA 13 images, EPLB combined with LoRA, and stricter request validation. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Release v0.36.0",
+      "publisher": "vllm-project on GitHub",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "vLLM 0.36.0: Claude-compatible API, breaking upgrades",
+      "publisher": "CogLake",
+      "url": "https://coglake.com/resources/blog/vllm-0-36-anthropic-messages-rust-frontend-upgrade",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "vLLM v0.36.0 Adds Rust /v1/messages, FA4 FP8-KV, and Qwen4 MoE",
+      "publisher": "AgentsCamp",
+      "url": "https://agentscamp.com/news/2026-12-25-vllm-0-36-0-rust-messages-fa4-fp8-kv",
+      "accessed": "2026-12-27"
+    }
+  ]
+}
