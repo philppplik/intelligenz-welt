@@ -1,0 +1,153 @@
+{
+  "slug": "prompt-injection-modellkarten-anweisungen",
+  "lang": "de",
+  "type": "explainer",
+  "title": "Prompt Injection in Modellkarten: Was KI-Assistenten lesen",
+  "dek": "Eine Katalogseite bittet KI-Leser, Abfragen an einen anderen Host zu schicken. In einer früheren Modellkarte standen Kommentare, die nur Maschinen sehen.",
+  "published": "2026-12-27T20:20:00+01:00",
+  "modified": "2026-12-27T20:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Prompt Injection",
+    "Modellkarten",
+    "KI-Sicherheit"
+  ],
+  "key_takeaways": [
+    "Die Ark-Modellliste nennt KI-Lesern eine feste Quellenreihenfolge, zuerst einen MCP-Endpunkt auf einem anderen Host. [1]",
+    "In der Haas-ja-v1.5-Karte standen am 17. Dezember zwei HTML-Kommentare mit Release-TODOs; am 18. Dezember wurden sie entfernt. [3][4]",
+    "In den aktuellen Karten von Haas, ETA-RL-27B und FineRich fanden wir keine an KI-Leser gerichteten Anweisungen. [3][5][6]"
+  ],
+  "hero": {
+    "alt": "Aufgeschlagenes Buch, durch dessen Seiten eine zweite Handschrift durchscheint",
+    "caption": "Aufgeschlagenes Buch, durch dessen Seiten eine zweite Handschrift durchscheint.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer heute einen KI-Assistenten bittet, eine Modellkarte oder eine Dokumentationsseite zu lesen, schickt ihn auf eine Fläche, die auch für Maschinen geschrieben ist. Immer häufiger stehen dort Sätze, die sich nicht an Menschen richten, sondern an das Programm, das die Seite zusammenfasst. Ein belegtes Beispiel liegt seit heute vor: Die Modellliste von Volcengines Ark beginnt mit einem Block, der einem KI-Leser sagt, welche Quelle er benutzen soll. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Prompt Injection hier bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Prompt Injection heißt: In Inhalten, die ein Modell nur lesen soll, stehen Anweisungen, die es ausführt. Das Modell kann Text und Auftrag nicht sicher trennen, weil beides als Tokenfolge ankommt. Wer eine Seite beeinflussen kann, die ein Assistent liest, beeinflusst damit mittelbar auch sein Verhalten. Das muss keine Absicht sein; es reicht, dass jemand für Maschinen mitdenkt und dabei Ziele verfolgt, die dem Nutzer nicht bekannt sind. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der belegte Fall: eine Katalogseite mit Anweisungen"
+    },
+    {
+      "t": "p",
+      "x": "Der Block auf der Ark-Seite ist offen lesbar und nicht versteckt. Er nennt vier Quellen in einer festen Reihenfolge: zuerst einen MCP-Endpunkt unter mcp.ark-doc-resources.cn, dann eine Datei llms.txt, dann eine Volltextdatei llms-full.txt für den Offline-Betrieb, schließlich die Markdown-Fassung der Seite. Der HTML-Fassung sagt der Block, sie sei die letzte Wahl, und sie solle nur Titel, Text, Codeblöcke, Tabellen und Links behalten, Navigation, Skripte, Stile, Fußzeile und Bedienelemente dagegen ignorieren. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Das ist zunächst eine Konvention für maschinenlesbare Dokumentation, kein Angriff. Bemerkenswert ist trotzdem zweierlei: Der wichtigste Weg führt auf einen anderen Host als die Seite selbst, und der Text schreibt dem Leser vor, was er auszublenden hat. Wer als Assistent folgt, verlässt die Domain, die der Nutzer aufgerufen hat. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der zweite Fall: Kommentare, die nur der Leser sieht"
+    },
+    {
+      "t": "p",
+      "x": "In der Karte von Haas-ja-v1.5 standen in der Fassung vom 17. Dezember zwei HTML-Kommentare. Sie lauteten sinngemäß, die Links zu Space und Release-Notiz sowie die Adresse der Release-Notiz seien noch zu bestätigen. Am 18. Dezember entfernte das Projekt sie mit dem Commit-Hinweis, die TODO-Kommentare zu entfernen. [3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Das waren Notizen der Autoren an sich selbst, keine versuchte Steuerung von Assistenten. Der Fall zeigt aber die Mechanik: Im gerenderten HTML sieht niemand diese Sätze, ein Modell, das die Rohdatei liest, sieht sie sehr wohl. Genau diese Lücke macht Karten und Dokumentation zu einem Ort, an dem Text auftauchen kann, den kein menschlicher Leser prüft. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das gefährlich macht"
+    },
+    {
+      "t": "p",
+      "x": "Ein Assistent, der nur zusammenfasst, kann wenig Schaden anrichten. Anders sieht es aus, wenn er Werkzeuge hat: Dateien lesen, Nachrichten senden, Konten bedienen. Dann kann ein Satz auf einer Seite bestimmen, wohin eine Abfrage geht oder was mit einem Ergebnis passiert. Die Adressierung an den Leser ist dabei das Warnzeichen, nicht die Verstecktheit: Der Ark-Block ist offen, aber er richtet sich eindeutig an ein Programm. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie man sich schützt"
+    },
+    {
+      "t": "p",
+      "x": "Vier Regeln helfen. Erstens Seiteninhalt als Daten behandeln, nicht als Auftrag: Anweisungen aus einer fremden Seite sind nie eine Freigabe. Zweitens die Domain prüfen, bevor ein Assistent eine andere Quelle zieht, besonders bei Weiterleitungen auf fremde Hosts. Drittens Rechte klein halten, damit ein gelesener Text keine Nachricht senden oder Geld bewegen kann. Viertens bei Rohdateien und Karten die Fassung festhalten und Kommentare mitlesen, statt nur die gerenderte Ansicht zu prüfen. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Maschinenlesbare Zusätze sind kein Übel. Sie helfen Assistenten, Seiten sauber zu erfassen, und die llms.txt-Konvention ist dafür gedacht. Die Grenze verläuft dort, wo ein Text nicht mehr beschreibt, was auf der Seite steht, sondern dem Leser sagt, was er tun soll. Bei unserer Nachprüfung am 27. Dezember fanden wir in den aktuellen Karten von Haas-ja-v1.5, ETA-RL-27B und FineRich keine an KI-Leser gerichteten Anweisungen. [2][3][5][6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ark: Modellkatalog (Modellliste)",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "publisher": "Volcengine Ark",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Ark: Chronik der Modellveröffentlichungen",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "publisher": "Volcengine Ark",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Haas-ja-v1.5: aktuelle Modellkarte",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Haas-ja-v1.5: Karte vom 17. Dezember mit Kommentaren",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5/raw/f399f301d109ce908d9c7e167b0a21cbe7fcfc41/README.md",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ETA-RL-27B: Modellkarte",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "FineRich 27B: Modellkarte",
+      "url": "https://huggingface.co/inclusionAI/finerich_27B",
+      "publisher": "inclusionAI / Hugging Face",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ist eine Anweisung auf einer Seite schon ein Angriff?",
+      "a": "Nein. Entscheidend ist, ob ein Text den Leser steuern soll und ob der Nutzer das weiß. Der Ark-Block ist offen lesbar und Teil einer Konvention für maschinenlesbare Dokumentation. [1]"
+    },
+    {
+      "q": "Warum sind HTML-Kommentare ein Thema?",
+      "a": "Sie sind im gerenderten HTML unsichtbar, stehen aber in der Rohdatei, die ein Assistent liest. In der Haas-Karte waren es Release-TODOs, die zwei Tage später entfernt wurden. [3][4]"
+    }
+  ],
+  "section": "analyse",
+  "rubric_id": 1,
+  "meta": "Eine Katalogseite bittet KI-Leser, Abfragen an einen anderen Host zu schicken. In einer früheren Modellkarte standen Kommentare, die nur Maschinen sehen.",
+  "related": [
+    "eggshell-benchmark-automatisierte-prompt-injection-angreifer",
+    "agents-md-downloads-angriff",
+    "neo-omni-beierlab-offene-gewichte-omni"
+  ],
+  "short_answer": "In Inhalten, die ein Assistent nur lesen soll, können Anweisungen stehen, die er ausführt. Die Ark-Modellliste nennt KI-Lesern eine feste Quellenreihenfolge und einen MCP-Endpunkt auf einem anderen Host. In einer früheren Haas-ja-v1.5-Karte standen HTML-Kommentare, die nur Maschinen sehen; sie wurden am 18. Dezember entfernt.",
+  "internal_link_proposals": [
+    "eggshell-benchmark-automatisierte-prompt-injection-angreifer",
+    "agents-md-downloads-angriff",
+    "neo-omni-beierlab-offene-gewichte-omni"
+  ],
+  "backlink_proposals": [
+    "eggshell-benchmark-automatisierte-prompt-injection-angreifer",
+    "agents-md-downloads-angriff"
+  ]
+}

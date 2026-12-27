@@ -1,0 +1,135 @@
+{
+  "slug": "prompt-injection-model-cards-instructions",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Prompt injection in model cards: what assistants read along",
+  "dek": "A catalogue page asks AI readers to send queries to a different host. An earlier model card carried comments only machines could see.",
+  "published": "2026-12-27T20:20:00+01:00",
+  "modified": "2026-12-27T20:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Prompt Injection",
+    "Model Cards",
+    "AI Safety"
+  ],
+  "key_takeaways": [
+    "The Ark model list gives AI readers a fixed order of sources, starting with an MCP endpoint on a different host. [1]",
+    "The Haas-ja-v1.5 card carried two HTML comments with release TODOs on 17 December; they were removed on 18 December. [3][4]",
+    "In the current cards of Haas, ETA-RL-27B and FineRich we found no instructions aimed at AI readers. [3][5][6]"
+  ],
+  "hero": {
+    "alt": "Open book with a second handwriting showing through its pages",
+    "caption": "Open book with a second handwriting showing through its pages.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Anyone who asks an AI assistant to read a model card or a documentation page today sends it to a surface that is written for machines as well as people. More and more often it contains sentences aimed not at humans but at the program summarising the page. A verifiable example appeared today: the model list on Volcengine Ark opens with a block that tells an AI reader which source to use. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What prompt injection means here"
+    },
+    {
+      "t": "p",
+      "x": "Prompt injection means that content a model is only supposed to read contains instructions it follows. The model cannot reliably separate text from task, because both arrive as a token sequence. Anyone who can influence a page an assistant reads indirectly influences its behaviour. That need not be intentional; it is enough that someone thinks for machines while pursuing aims the user does not know about. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The verified case: a catalogue page with instructions"
+    },
+    {
+      "t": "p",
+      "x": "The block on the Ark page is openly readable and not hidden. It lists four sources in a fixed order: first an MCP endpoint at mcp.ark-doc-resources.cn, then an llms.txt file, then a full-text file llms-full.txt for offline use, finally the Markdown version of the page. The HTML version, the block says, is the last resort and should keep only title, body, code blocks, tables and links while ignoring navigation, scripts, styles, footer and interactive controls. [1]"
+    },
+    {
+      "t": "p",
+      "x": "That is first of all a convention for machine-readable documentation, not an attack. Two things are still notable: the most important route leads to a different host than the page itself, and the text prescribes what the reader should leave out. An assistant that follows leaves the domain the user opened. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The second case: comments only the reader sees"
+    },
+    {
+      "t": "p",
+      "x": "The Haas-ja-v1.5 card contained two HTML comments in its 17 December revision. In substance they said the links to the Space and the release note, and the address of the release note, still had to be confirmed. On 18 December the project removed them with a commit message about removing the TODO comments. [3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Those were authors' notes to themselves, not an attempt to steer assistants. The case still shows the mechanism: nobody sees those sentences in the rendered HTML, while a model reading the raw file sees them clearly. That gap makes cards and documentation a place where text can appear that no human reader checks. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Why that is dangerous"
+    },
+    {
+      "t": "p",
+      "x": "An assistant that only summarises can do little harm. It looks different when it has tools: reading files, sending messages, operating accounts. Then a sentence on a page can decide where a query goes or what happens to a result. Being addressed to the reader is the warning sign here, not being hidden: the Ark block is open, but it clearly addresses a program. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How to protect yourself"
+    },
+    {
+      "t": "p",
+      "x": "Four rules help. First, treat page content as data, not as an order: instructions from a foreign page are never an approval. Second, check the domain before an assistant pulls another source, especially when it redirects to foreign hosts. Third, keep permissions small so that a text someone read cannot send a message or move money. Fourth, pin the version of raw files and cards and read the comments, instead of checking only the rendered view. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Machine-readable additions are not a bad thing. They help assistants capture pages cleanly, and the llms.txt convention is meant for that. The line runs where a text stops describing what a page says and starts telling the reader what to do. In our own check on December 27 we found no instructions aimed at AI readers in the current cards of Haas-ja-v1.5, ETA-RL-27B and FineRich. [2][3][5][6]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ark model catalogue",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-list",
+      "publisher": "Volcengine Ark",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Ark model release announcements",
+      "url": "https://ark.volcengine.com/region:cn-beijing/docs/model-release-announcement",
+      "publisher": "Volcengine Ark",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Haas-ja-v1.5 current model card",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Haas-ja-v1.5 card of 17 December with comments",
+      "url": "https://huggingface.co/third-intelligence/Haas-ja-v1.5/raw/f399f301d109ce908d9c7e167b0a21cbe7fcfc41/README.md",
+      "publisher": "Third Intelligence / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "ETA-RL-27B model card",
+      "url": "https://huggingface.co/OpenMOSS-Team/ETA-RL-27B",
+      "publisher": "OpenMOSS / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "FineRich 27B model card",
+      "url": "https://huggingface.co/inclusionAI/finerich_27B",
+      "publisher": "inclusionAI / Hugging Face",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is an instruction on a page already an attack?",
+      "a": "No. What matters is whether a text aims to steer the reader and whether the user knows. The Ark block is openly readable and part of a convention for machine-readable documentation. [1]"
+    },
+    {
+      "q": "Why do HTML comments matter?",
+      "a": "They are invisible in the rendered HTML but sit in the raw file an assistant reads. In the Haas card they were release TODOs, removed two days later. [3][4]"
+    }
+  ]
+}
