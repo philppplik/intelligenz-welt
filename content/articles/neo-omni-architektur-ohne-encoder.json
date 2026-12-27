@@ -1,0 +1,139 @@
+{
+  "slug": "neo-omni-architektur-ohne-encoder",
+  "lang": "de",
+  "type": "news",
+  "title": "Neo-Omni: Ein Backbone ohne eigene Bild- und Audioencoder",
+  "dek": "Leichte Einbettungen bilden Bildflecken, Ton und Wörter auf eine Tokenfolge ab. Native RoPE gibt Bild und Ton dieselbe Zeitposition.",
+  "published": "2026-12-27T13:06:41+01:00",
+  "modified": "2026-12-27T13:06:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neo-Omni",
+    "Omni-Modelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Ein einzelner Backbone verarbeitet Bildflecken, Ton und Wörter zusammen. [1][2]",
+    "Native RoPE gibt Bild und Ton denselben Zeitbezug und erhält die räumliche Lage im Bild. [1][2][3]",
+    "Das Training lief laut Projekt in drei Stufen mit rund 80,81 Milliarden zusätzlichen Token. [3]"
+  ],
+  "hero": {
+    "alt": "Zwei Signalwege laufen in einem einzigen Kabel zusammen",
+    "caption": "Zwei Signalwege laufen in einem einzigen Kabel zusammen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die meisten Omni-Modelle kleben modalitätsspezifische Encoder an ein Sprachmodell. Neo-Omni geht den anderen Weg: Es bildet Bildflecken, Tonspuren und Wörter in einer einzigen Tokenfolge ab und lässt einen Backbone alles zusammen verarbeiten. Die Modellkarte nennt das ausdrücklich encoderfrei. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Folge statt drei Pfade"
+    },
+    {
+      "t": "p",
+      "x": "Nach Angaben des Projekts übernehmen leichte Einbettungsschichten die Umwandlung: Sie ordnen visuelle Patches, Audio und Wörter demselben Tokenraum zu. Ein einzelner Backbone verarbeitet die gemischte Folge, ohne dass ein eigener, vortrainierter Bild- oder Audioencoder vorgeschaltet ist. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Der Vorteil liegt auf der Hand: weniger bewegliche Teile, keine getrennten Gewichte für jede Modalität, ein durchgehender Kontext. Der Preis ist, dass das Modell diese Zuordnung selbst lernen muss, statt auf einen fertig trainierten Encoder zurückzugreifen."
+    },
+    {
+      "t": "h2",
+      "x": "Zeit und Ort im selben Bezug"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Kniff ist die Positionskodierung. Native RoPE weist einem Videobild und dem Ton in genau diesem Moment dieselbe zeitliche Position zu. Gleichzeitig bleibt die räumliche Lage der Bildflecken innerhalb des Bildes erhalten. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "Damit kann das Modell ein Geräusch an zwei Dinge binden: an den Zeitpunkt, zu dem es auftritt, und an das, was in diesem Moment auf dem Bildschirm zu sehen ist. Für Aufgaben wie die Frage, was passiert, als die Musik stoppt, ist genau diese Verbindung nötig. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Trainingsstufen"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt beschreibt drei Stufen: zuerst Spracherkennung und Übersetzung, dann allgemeines Ton- und Ton-Video-Verstehen, schließlich überwachtes Feintuning. Als zusätzliche Trainingsdaten nennt das Repository schätzungsweise 80,81 Milliarden Token. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Diese Angabe ist eine Schätzung des Projekts, keine gemessene Größe. Ein Vorabdruck, der Aufbau, Datenmischung und Ablationen belegen würde, ist noch nicht erschienen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Karte nicht beantwortet"
+    },
+    {
+      "t": "p",
+      "x": "Offen bleiben die Fragen, die den Betrieb betreffen: keine Angabe zur Mindestausstattung an Grafikspeicher, keine Latenzwerte, keine Angabe dazu, wie stark sich Bild- und Tonpfad gegenseitig verdrängen. [1][2] Für Video gilt ein Bild pro Sekunde mit höchstens 256 Bildern, das ist eine Voreinstellung und keine Aussage über längere Aufnahmen. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Wer den Aufbau nachbauen will, findet Code und Auswertung im Repository. Wer ihn belegen will, muss auf den Vorabdruck warten."
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb heißt encoderfrei vor allem weniger Vorverarbeitung. Es gibt keinen zweiten Gewichtssatz für Bild oder Ton, der mitgeladen werden muss, und keine Abstimmung zwischen zwei Modellen. Das vereinfacht den Start, verlagert aber die Fehlersuche: Wenn ein Ton falsch verstanden wird, sitzt die Ursache im selben Backbone wie das Bildverständnis und nicht in einem Encoder, den man isoliert prüfen könnte."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neo-Omni-2B: Modellkarte",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Neo-Omni-9B: Modellkarte",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni: README mit Architektur und Ergebnissen",
+      "url": "https://raw.githubusercontent.com/BeierLab/NEO-Omni/main/README.md",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni: Code-Repository",
+      "url": "https://github.com/BeierLab/NEO-Omni",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Braucht Neo-Omni einen separaten Audioencoder?",
+      "a": "Laut Karte und Repository nicht. Leichte Einbettungen bilden Ton, Bildflecken und Wörter direkt auf denselben Tokenraum ab, ein Backbone verarbeitet sie. [1][2][3]"
+    },
+    {
+      "q": "Wie wird Video verarbeitet?",
+      "a": "Standardmäßig mit einem Bild pro Sekunde und höchstens 256 Bildern. Für Videoeingaben verlangt die Anleitung FFmpeg 6 oder neuer. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Leichte Einbettungen bilden Bildflecken, Ton und Wörter auf eine Tokenfolge ab. Native RoPE gibt Bild und Ton dieselbe Zeitposition.",
+  "related": [
+    "neo-omni-beierlab-offene-gewichte-omni",
+    "neo-omni-2b-9b-parameter-und-dateien",
+    "neo-omni-benchmarks-elf-werte",
+    "neo-omni-start-und-lizenz-offen"
+  ],
+  "short_answer": "Neo-Omni verarbeitet Bild, Ton und Text in einer einzigen Tokenfolge. Leichte Einbettungsschichten ersetzen getrennte, vortrainierte Bild- und Audioencoder. Native RoPE ordnet Bild und Ton dieselbe Zeitposition zu und erhält die räumliche Lage der Bildflecken. Video liest das Modell standardmäßig mit einem Bild pro Sekunde.",
+  "internal_link_proposals": [
+    "neo-omni-beierlab-offene-gewichte-omni",
+    "neo-omni-2b-9b-parameter-und-dateien",
+    "neo-omni-benchmarks-elf-werte",
+    "neo-omni-start-und-lizenz-offen"
+  ],
+  "backlink_proposals": [
+    "neo-omni-beierlab-offene-gewichte-omni",
+    "neo-omni-2b-9b-parameter-und-dateien"
+  ]
+}

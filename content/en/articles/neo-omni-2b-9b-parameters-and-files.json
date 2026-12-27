@@ -1,0 +1,142 @@
+{
+  "slug": "neo-omni-2b-9b-parameters-and-files",
+  "lang": "en",
+  "type": "news",
+  "title": "Neo-Omni: 9B means 10.27 billion parameters here",
+  "dek": "The Hub metadata counts 2.91 and 10.27 billion BF16 parameters. The 2B sits at 5.83 gigabytes in two files, the 9B at 20.54 in five.",
+  "published": "2026-12-27T13:06:41+01:00",
+  "modified": "2026-12-27T13:06:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neo-Omni",
+    "Omni-Modelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "The 2B counts 2,914,883,456 parameters in two Safetensors files. [1]",
+    "The 9B counts 10,267,704,192 parameters in five Safetensors files. [2]",
+    "Neither file tree contains a license file. [3][4]"
+  ],
+  "hero": {
+    "alt": "Stacked metal plates in two thicknesses",
+    "caption": "Stacked metal plates in two thicknesses.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Two names, two numbers, one misunderstanding: the smaller Neo-Omni is called 2B and counts 2.91 billion parameters, the larger is called 9B and counts 10.27 billion. The labels come from the project, the numbers from the Hub metadata. Anyone planning memory or comparing models should work with the metadata."
+    },
+    {
+      "t": "h2",
+      "x": "The numbers side by side"
+    },
+    {
+      "t": "ul",
+      "items": [
+        " Neo-Omni-2B :  2,914,883,456  /  2  /  5,829,926,094 bytes  /  5,841,570,399 bytes ",
+        " Neo-Omni-9B :  10,267,704,192  /  5  /  20,535,575,520 bytes  /  20,547,216,471 bytes "
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Both figures come from the Hub metadata of December 27, 2026. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The total storage column is slightly larger than the weights alone. The difference is configuration, tokenizer, vocabulary, chat template and the index file for the Safetensors split. For planning storage that is the more realistic figure, because a loader reads those files too."
+    },
+    {
+      "t": "h2",
+      "x": "What sits in the repositories"
+    },
+    {
+      "t": "p",
+      "x": "Besides the two weight files the 2B contains config.json, tokenizer.json, tokenizer_config.json, vocab.json, merges.txt, added_tokens.json, special_tokens_map.json, chat_template.jinja and an index file. [3] The 9B is built the same way, only with five weight files instead of two. [4]"
+    },
+    {
+      "t": "p",
+      "x": "A license file is missing in both trees. [3][4] The metadata carries no license field either. [1][2] In practice that matters more than whether 9B means 9 or 10.27 billion: the number sets the memory, the license sets what is allowed."
+    },
+    {
+      "t": "h2",
+      "x": "What the numbers do not say"
+    },
+    {
+      "t": "p",
+      "x": "Downloading both sizes puts about 26.4 gigabytes on disk; for most comparisons one is enough. The 2B also pulls faster over a weak connection with two files than the 9B with five. That matters on a tight disk and a slow line, not for compute."
+    },
+    {
+      "t": "p",
+      "x": "A look at the side files shows how little they weigh: for the 2B, weights and total storage differ by 11,644,305 bytes, for the 9B by 11,640,951 bytes. That is under half a percent each. Anyone comparing packages by download size can go by the weights."
+    },
+    {
+      "t": "p",
+      "x": "The parameter count says nothing about speed, memory in operation or the smallest sensible card. The model cards name no minimum graphics memory. [7][8] BF16 means a run without quantisation has to hold at least the raw weights, plus working memory for image and audio processing."
+    },
+    {
+      "t": "p",
+      "x": "Trying the 2B takes far less memory than the 9B, and the file sizes already show that. Whether the smaller one suffices for a task is decided by the scores, not the parameters. Those sit in a separate article."
+    }
+  ],
+  "sources": [
+    {
+      "title": "2B Hub metadata",
+      "url": "https://huggingface.co/api/models/nn-wang/Neo-Omni-v1-1226-2B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "9B Hub metadata",
+      "url": "https://huggingface.co/api/models/nn-wang/Neo-Omni-v1-1226-9B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "2B file tree",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "9B file tree",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B/tree/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni code repository",
+      "url": "https://github.com/BeierLab/NEO-Omni",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni README with architecture and results",
+      "url": "https://raw.githubusercontent.com/BeierLab/NEO-Omni/main/README.md",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Neo-Omni-2B model card",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Neo-Omni-9B model card",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is the larger model called 9B when it has 10.27 billion parameters?",
+      "a": "The name follows the project, the number follows the metadata. The Hub metadata sums to 10,267,704,192 BF16 parameters. We go by the metadata and treat the name as a label. [2]"
+    },
+    {
+      "q": "Are the weights alone enough to start?",
+      "a": "Not without code. The repository provides the loader that reads a local checkpoint. It does not download weights. [5][6]"
+    }
+  ]
+}

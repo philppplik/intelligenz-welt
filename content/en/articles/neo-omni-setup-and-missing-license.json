@@ -1,0 +1,137 @@
+{
+  "slug": "neo-omni-setup-and-missing-license",
+  "lang": "en",
+  "type": "news",
+  "title": "Neo-Omni setup: hardware, download, unclear rights",
+  "dek": "Python 3.12, CUDA with BF16 and FFmpeg 6 are enough to start. The project loader does not download weights, and a license is missing everywhere.",
+  "published": "2026-12-27T13:06:41+01:00",
+  "modified": "2026-12-27T13:06:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neo-Omni",
+    "Omni-Modelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "Three steps suffice: clone the repository, install dependencies, load the checkpoint. [1][2][3]",
+    "The loader reads a local checkpoint and downloads no weights. [4]",
+    "A license is missing from the model cards, the Hub metadata and the code repository. [1][2][5][6][7]"
+  ],
+  "hero": {
+    "alt": "Toolbox with cable, plug and an open padlock",
+    "caption": "Toolbox with cable, plug and an open padlock.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Neo-Omni is not a service you call but a package you start yourself. The documented route is short: clone the repository, install dependencies, download the checkpoint, load it with the project loader. Anyone wanting to know beforehand whether the chain works on their machine should check the three points the project names."
+    },
+    {
+      "t": "h2",
+      "x": "The three requirements"
+    },
+    {
+      "t": "p",
+      "x": "First, Python 3.12. Second, a CUDA-capable graphics card with BF16 support. Third, for video, FFmpeg 6 or newer with ffmpeg and ffprobe on the path. [1][2][3] A minimum amount of graphics memory is named by none of the checked pages. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The sequence according to the card: clone the repository, install dependencies, pull the checkpoint into a local folder with the Hugging Face tool, then open it through the loader. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The loader downloads nothing"
+    },
+    {
+      "t": "p",
+      "x": "A detail that is easy to miss: the loader reads an already unpacked local checkpoint and downloads no weights itself. [4] Anyone pointing it at the wrong path gets a loading error rather than a helpful message about a missing download."
+    },
+    {
+      "t": "p",
+      "x": "For audio a path to an audio file is enough, for video a path to a video file. Video is read at one frame per second with a maximum of 256 frames. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "No service, no demo, no prices"
+    },
+    {
+      "t": "p",
+      "x": "There is a step before the weights: the repository ships tests that run without a checkpoint or datasets. [4] Anyone wanting to check dependencies and the Python version can start there, before 5.8 or 20.5 gigabytes go down the line."
+    },
+    {
+      "t": "p",
+      "x": "No hosted endpoint is documented. The model cards point to code and weights, not to an endpoint. [1][2] The README announces a browser demo for the 9B; the linked project page does not answer, although a branch for it exists in the repository. [3][4]"
+    },
+    {
+      "t": "p",
+      "x": "Two things follow for practice: there are no prices to compare because there is no offering, and there is no promised availability. Anyone who needs the model runs it themselves or rents a GPU."
+    },
+    {
+      "t": "h2",
+      "x": "The rights question stays open"
+    },
+    {
+      "t": "p",
+      "x": "The most important point comes last because it determines the start: no license is stated for the weights. Neither the model cards nor the Hub metadata name one, and the code repository carries no license file either. [1][2][5][6][7]"
+    },
+    {
+      "t": "p",
+      "x": "Downloadable is therefore not the same as usable. Anyone wanting Neo-Omni in production should settle the terms with the authors first. Until then the state is: technically accessible, legally unresolved."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neo-Omni-2B model card",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Neo-Omni-9B model card",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni code repository",
+      "url": "https://github.com/BeierLab/NEO-Omni",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni README with architecture and results",
+      "url": "https://raw.githubusercontent.com/BeierLab/NEO-Omni/main/README.md",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "2B Hub metadata",
+      "url": "https://huggingface.co/api/models/nn-wang/Neo-Omni-v1-1226-2B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "9B Hub metadata",
+      "url": "https://huggingface.co/api/models/nn-wang/Neo-Omni-v1-1226-9B",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "GitHub repository metadata and creation date",
+      "url": "https://api.github.com/repos/BeierLab/NEO-Omni",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there a hosted endpoint?",
+      "a": "Not in the checked sources. The cards name code and weights; the project page with the demo, linked from the README, does not answer. [1][3][4]"
+    },
+    {
+      "q": "What does it cost to run?",
+      "a": "The sources name no prices because there is no service. It stays with your own hardware or a rented GPU; the cards name no minimum setup. [1][2]"
+    }
+  ]
+}

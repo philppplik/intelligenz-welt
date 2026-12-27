@@ -1,0 +1,119 @@
+{
+  "slug": "neo-omni-architecture-without-encoders",
+  "lang": "en",
+  "type": "news",
+  "title": "Neo-Omni: one backbone without image or audio encoders",
+  "dek": "Lightweight embeddings map visual patches, sound and words into one token sequence. Native RoPE gives image and sound the same time position.",
+  "published": "2026-12-27T13:06:41+01:00",
+  "modified": "2026-12-27T13:06:41+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Neo-Omni",
+    "Omni-Modelle",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "A single backbone processes visual patches, sound and words together. [1][2]",
+    "Native RoPE gives image and sound the same time reference and keeps the spatial layout. [1][2][3]",
+    "Training ran in three stages with about 80.81 billion additional tokens. [3]"
+  ],
+  "hero": {
+    "alt": "Two signal paths merging into a single cable",
+    "caption": "Two signal paths merging into a single cable.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most omni models bolt modality-specific encoders onto a language model. Neo-Omni takes the other route: it maps visual patches, audio tracks and words into one token sequence and lets a single backbone process everything together. The model card calls the design encoder-free. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "One sequence instead of three paths"
+    },
+    {
+      "t": "p",
+      "x": "According to the project, lightweight embedding layers do the conversion: they assign visual patches, audio and words to the same token space. A single backbone processes the mixed sequence without a separate pretrained image or audio encoder in front of it. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The advantage is obvious: fewer moving parts, no separate weights per modality, one continuous context. The price is that the model has to learn that mapping itself instead of falling back on a finished encoder."
+    },
+    {
+      "t": "h2",
+      "x": "Time and place in one reference"
+    },
+    {
+      "t": "p",
+      "x": "The second trick is positional encoding. Native RoPE assigns a video frame and the sound at exactly that moment the same temporal position. At the same time the spatial layout of the patches within the frame is preserved. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "That lets the model tie a sound to two things: the moment it occurs and what is visible on screen at that moment. Tasks such as asking what happens when the music stops need exactly that link. [4]"
+    },
+    {
+      "t": "h2",
+      "x": "Three training stages"
+    },
+    {
+      "t": "p",
+      "x": "The project describes three stages: speech recognition and translation first, then general audio and audio-video understanding, finally supervised fine-tuning. As additional training data the repository names an estimated 80.81 billion tokens. [3]"
+    },
+    {
+      "t": "p",
+      "x": "That figure is the project's estimate, not a measured quantity. A preprint that would document design, data mix and ablations has not appeared yet. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the card leaves open"
+    },
+    {
+      "t": "p",
+      "x": "The operational questions stay open: no minimum graphics memory, no latency figures, no statement on how strongly the image and audio paths crowd each other out. [1][2] For video the default is one frame per second with a maximum of 256 frames, which is a setting, not a statement about longer recordings. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Anyone rebuilding the design finds code and evaluation in the repository. Anyone wanting evidence has to wait for the preprint."
+    },
+    {
+      "t": "p",
+      "x": "In operation, encoder-free mainly means less preprocessing. There is no second set of weights for image or sound to load alongside, and no coordination between two models. That simplifies the start but shifts the debugging: when a sound is misread, the cause sits in the same backbone as the image understanding, not in an encoder you could test on its own."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Neo-Omni-2B model card",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-2B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Neo-Omni-9B model card",
+      "url": "https://huggingface.co/nn-wang/Neo-Omni-v1-1226-9B",
+      "publisher": "nn-wang / Hugging Face",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni README with architecture and results",
+      "url": "https://raw.githubusercontent.com/BeierLab/NEO-Omni/main/README.md",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "NEO-Omni code repository",
+      "url": "https://github.com/BeierLab/NEO-Omni",
+      "publisher": "BeierLab",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Neo-Omni need a separate audio encoder?",
+      "a": "Not according to the card and the repository. Lightweight embeddings map sound, visual patches and words into the same token space, and one backbone processes them. [1][2][3]"
+    },
+    {
+      "q": "How is video processed?",
+      "a": "By default at one frame per second with a maximum of 256 frames. For video input the guide requires FFmpeg 6 or newer. [1][2]"
+    }
+  ]
+}
