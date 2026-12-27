@@ -1,0 +1,208 @@
+{
+  "slug": "flashcua-echtzeit-computer-use-100-millisekunden",
+  "lang": "de",
+  "type": "news",
+  "title": "FlashCUA: Computer-Use in rund 100 Millisekunden",
+  "dek": "Ein Team der Carnegie Mellon University beschleunigt offene Bildmodelle ohne Training. Im Zielspiel braucht Qwen4 im Schnitt 219 Millisekunden pro Treffer.",
+  "published": "2026-12-27T07:20:00+01:00",
+  "modified": "2026-12-27T07:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FlashCUA",
+    "Computer Use",
+    "Offene Modelle"
+  ],
+  "key_takeaways": [
+    "Ein offener Stack bringt Qwen4-35B-A3B auf etwa 100 Millisekunden pro Zug, ohne Training. [1]",
+    "Auf OSWorld-50 erreicht Qwen4 75,8 Prozent, DeepSeek-V4.1-Flash 87,6 Prozent bei kürzerer Laufzeit. [1]",
+    "Die Gewichte sind nicht enthalten, nötig ist eine B300- oder B200-Karte. [2][4]"
+  ],
+  "hero": {
+    "alt": "Ein Finger drückt einen großen runden Druckknopf",
+    "caption": "Ein Finger drückt einen großen runden Druckknopf.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenAI hat mit Skydive gezeigt, dass Computer-Use in Echtzeit möglich ist. Ein Team der Carnegie Mellon University legt jetzt einen offenen Baukasten nach: FlashCUA verbindet handelsübliche offene Bildmodelle mit einem eigenen Serving-Stack und kommt damit laut Projektbericht auf etwa 100 Millisekunden pro Zug. Trainiert wurde dafür nichts. Der Code steht seit dem 18. Dezember unter Apache 2.0 auf GitHub, der Bericht datiert vom 22. Dezember. [1][2][3][6]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Zeit bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht zerlegt einen Zug auf einem 1080p-Bildschirm in fünf Abschnitte: rund 25 Millisekunden für Bildaufnahme und Übertragung, 16 für den Bildencoder, 20 für das Vorlesen des Bildes, 19 für das Erzeugen der Aktion und 20 für Rückweg und Ausführung. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dafür kombiniert das Team mehrere bekannte Verfahren. Die Gewichte liegen in NVFP4, sensible Schichten bleiben in BF16. Megakernels fassen viele kleine GPU-Schritte zusammen. Eine spekulative Dekodierung prüft mehrere Kandidaten-Token in einem Durchlauf; laut Bericht steigt der Durchsatz damit von rund 225 auf 1.019 Token pro Sekunde. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommt ein eigenes Aktionsformat. Statt eines XML-Aufrufs mit rund 50 Token beschreibt RIL einen Klick in weniger als zehn Token, etwa in der Form click!511,413. Auf der Netzseite überträgt der Client nur geänderte Bildbereiche per H.265, hält eine QUIC-Verbindung offen und sucht den Server nahe am Client. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Schließlich laufen die Stufen versetzt. Während die GPU die Aktion für Bild eins erzeugt, lädt der Client schon Bild zwei hoch; während der Client klickt, liest der Server bereits das nächste Bild. Für einen einzelnen Zug ändert das nichts, für den Abstand zwischen zwei Aktionen eine Menge. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Messungen"
+    },
+    {
+      "t": "p",
+      "x": "Alle Zahlen stammen aus dem Projektbericht und sind eigene Messungen des Teams, keine unabhängige Prüfung. Auf dem OSWorld-50-Prüfstand von CUA-Speedrun nennt der Bericht für DeepSeek-V4.1-Flash-1214 87,6 Prozent Erfolg bei 7,83 Sekunden Median, für Qwen4-35B-A3B 75,8 Prozent bei 6,36 Sekunden und für Muse-Glimmer-30B 71,6 Prozent bei 6,50 Sekunden. Für Skydive stehen in derselben Tabelle 87,6 Prozent bei 13,4 Sekunden im Standardmodus und 88,3 Prozent bei 7,98 Sekunden im schnellsten Modus. [1]"
+    },
+    {
+      "t": "table",
+      "head": [
+        "Modell",
+        "Dekodierung",
+        "Bild vorlesen",
+        "Erste Antwort",
+        "Ein Zug"
+      ],
+      "rows": [
+        [
+          "Qwen4-35B-A3B",
+          "1.019 Token/s",
+          "rund 100.000 Token/s",
+          "44,7 ms",
+          "rund 100 ms"
+        ],
+        [
+          "Muse-Glimmer-30B",
+          "651 Token/s",
+          "rund 47.400 Token/s",
+          "94,8 ms",
+          "rund 200 ms"
+        ],
+        [
+          "Inkling-Small-2-594B",
+          "450 Token/s",
+          "rund 31.800 Token/s",
+          "116,5 ms",
+          "169,8 ms"
+        ],
+        [
+          "DeepSeek-V4.1-Flash-1214",
+          "1.340 Token/s",
+          "rund 45.000 Token/s",
+          "48,9 ms",
+          "113,9 ms"
+        ]
+      ],
+      "caption": "Durchsatz und Latenz je Modell nach Angaben des Projektberichts, gemessen auf B300-Karten. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Im Zielspiel Human Benchmark Aim Trainer, das keine Überlappung aufeinanderfolgender Züge zulässt, nennt der Bericht über je 30 Ziele 219 Millisekunden für Qwen4, 225 für DeepSeek-V4.1-Flash, 235 für Inkling-Small-2 und 383 für Muse-Glimmer. Für Skydive stehen dort 504 Millisekunden. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Einordnung fällt damit zwiespältig aus: Schneller ist FlashCUA in beiden Prüfungen, genauer nicht. Das beste eigene Ergebnis von 87,6 Prozent gleicht Skydives Standardmodus und liegt unter dessen 88,3 Prozent im schnellen Modus. Wer Skydive ersetzt, gewinnt Reaktionszeit und verliert bei Qwen4 rund zwölf Punkte Erfolgsquote. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was man zum Starten braucht"
+    },
+    {
+      "t": "p",
+      "x": "Die Gewichte sind nicht Teil des Repositories. Wer Qwen4 einsetzen will, braucht die NVFP4-Gewichte, den Tokenizer und einen passenden Prozessor und legt sie in ein eigenes Volume. Der dokumentierte Weg setzt Linux x86-64, Python 3.12, Rust mit Cargo, Xvfb sowie eine B300- oder B200-Karte voraus; der Server läuft über Modal und startet eine kostenpflichtige GPU. Eine lokale Variante über einen Fork des ninfer-Servers ist getestet, laut Repository auf einer RTX 5090. [2][4][5]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Hosting-Angebot gibt es nicht. Der Build-Test ohne GPU ist dagegen klein: Er prüft mit festen Modellantworten, ob Klicks an der richtigen Stelle landen, und braucht weder Gewichte noch Cloud-Zugang. Wer nur wissen will, ob die Kette auf dem eigenen Rechner aufgeht, kommt damit aus. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Grenzen und Datenschutz"
+    },
+    {
+      "t": "p",
+      "x": "Modelle und spekulative Entwürfe sind untrainiert; der Bericht sagt selbst, dass damit ein Teil der möglichen Geschwindigkeit liegen bleibt. Für Inkling räumt das Team einen Koordinatenfehler ein, bei dem Klicks 40 Pixel danebenlagen; für DeepSeek ist er behoben, für Inkling noch nicht. In den veröffentlichten Aufnahmen kommen Qwen4 und DeepSeek zum Einsatz. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen Hinweise für den Betrieb. Der Server speichert Anweisungen, Aktionen und Zeiten, standardmäßig auch Screenshots und Prompts; abschalten lässt sich das über eine Einstellung. Die Anleitung empfiehlt ein isoliertes Desktop-System in einem vertrauenswürdigen Netz, weil die Vermittlung den Schlüssel über einen unverschlüsselten TCP-Relay schickt und die QUIC-Variante kein öffentliches Serverzertifikat prüft. [5]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "FlashCUA ist kein neues Modell, sondern eine Serving-Arbeit. Der Bericht betont selbst, dass fast alle Ideen aus offener Forschung stammen und es vor allem um das Zusammenspiel ging. Genau darin liegt der Wert: Die Latenzgrenze sitzt nicht nur im Modell, sondern in Format, Netz und Taktung. Für offene Computer-Use-Agenten ist das eine brauchbare Blaupause, auch wenn die Genauigkeit noch nicht an Skydive heranreicht. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FlashCUA: Projektbericht der Carnegie Mellon University",
+      "url": "https://cmu-l3.github.io/blog/2026/flashcua/",
+      "publisher": "Carnegie Mellon University",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "FlashCUA: Code-Repository",
+      "url": "https://github.com/Pranjal2041/FlashCUA",
+      "publisher": "Pranjal Aggarwal / GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository-Metadaten: Anlagedatum, Lizenz, Aktivität",
+      "url": "https://api.github.com/repos/Pranjal2041/FlashCUA",
+      "publisher": "GitHub",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: README mit Schnellstart und Modelltabelle",
+      "url": "https://raw.githubusercontent.com/Pranjal2041/FlashCUA/main/README.md",
+      "publisher": "FlashCUA",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Anleitung für den Live-Betrieb",
+      "url": "https://raw.githubusercontent.com/Pranjal2041/FlashCUA/main/live/README.md",
+      "publisher": "FlashCUA",
+      "accessed": "2026-12-27"
+    },
+    {
+      "title": "Repository: Apache-Lizenz 2.0",
+      "url": "https://raw.githubusercontent.com/Pranjal2041/FlashCUA/main/LICENSE",
+      "publisher": "FlashCUA",
+      "accessed": "2026-12-27"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Braucht FlashCUA eigene Gewichte?",
+      "a": "Nein, aber ein fremdes Modell. Das Repository enthält Code und Prüfskripte. Für den Live-Betrieb braucht es die NVFP4-Gewichte von Qwen4 oder einem der anderen Modelle, dazu Tokenizer und Prozessor. [2][4]"
+    },
+    {
+      "q": "Ist FlashCUA genauer als Skydive?",
+      "a": "Nein. Im Bericht erreicht das beste eigene Ergebnis 87,6 Prozent auf OSWorld-50, Skydive im schnellsten Modus 88,3 Prozent. Schneller ist FlashCUA in beiden Prüfungen. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ein Team der Carnegie Mellon University beschleunigt offene Bildmodelle ohne Training. Im Zielspiel braucht Qwen4 im Schnitt 219 Millisekunden pro Treffer.",
+  "related": [
+    "deepseek-v4-1-flash-1214-offene-gewichte-computer-use",
+    "freefall-skydive-alternative",
+    "openai-skydive-stop-kontrolle",
+    "airglide-skydive-alternative"
+  ],
+  "short_answer": "FlashCUA ist ein offener Stack, der handelsübliche Bildmodelle ohne Training zu Echtzeit-Agenten macht. Mit Qwen4-35B-A3B nennt der Projektbericht etwa 100 Millisekunden pro Zug auf einer B300-Karte. Auf OSWorld-50 erreicht Qwen4 75,8 Prozent, DeepSeek-V4.1-Flash 87,6 Prozent. Die Gewichte sind nicht enthalten.",
+  "internal_link_proposals": [
+    "deepseek-v4-1-flash-1214-offene-gewichte-computer-use",
+    "freefall-skydive-alternative",
+    "openai-skydive-stop-kontrolle",
+    "airglide-skydive-alternative"
+  ],
+  "backlink_proposals": [
+    "deepseek-v4-1-flash-1214-offene-gewichte-computer-use",
+    "freefall-skydive-alternative"
+  ]
+}
