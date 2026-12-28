@@ -1,0 +1,545 @@
+{
+ "slug": "ki-angst-anfaenger-vibe-coding-bolt-new",
+ "lang": "de",
+ "type": "analysis",
+ "section": "analyse",
+ "title": "Vom Gott-Gefühl zur KI-Angst: Was Vibe Coding mit Anfängern macht",
+ "dek": "Ein Reddit-Post von 2025 beschreibt, was viele Einsteiger heute fühlen: Die KI baut die App, aber niemand sagt, wie sie live geht. Was Studien seither zeigen.",
+ "published": "2026-12-28T20:00:00+01:00",
+ "modified": "2026-12-28T20:00:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Vibe Coding",
+  "Bolt.new",
+  "KI-Angst",
+  "Softwareentwicklung",
+  "Studien"
+ ],
+ "key_takeaways": [
+  "Der Reddit-Post von Anfang Februar 2025 beschreibt eine Lücke, die es weiterhin gibt: Bauen ist billig geworden, Betreiben und Verantworten nicht. [1]",
+  "Erfahrene Entwickler waren im METR-Versuch 2025 mit KI 19 Prozent langsamer, obwohl sie 24 Prozent schneller erwartet hatten; 2026 schätzt METR dieselbe Gruppe auf 18 Prozent schneller, hält die eigene Messung aber für unzuverlässig. [2][3]",
+  "Vertrauen wächst nicht mit der Nutzung: 84 Prozent nutzen oder planen KI, nur 33 Prozent vertrauen ihrer Genauigkeit, 46 Prozent misstrauen ihr. [4]",
+  "Die Sicherheitspassrate von KI-Code liegt laut Veracode seit zwei Jahren bei rund 55 Prozent, bei über 95 Prozent syntaktisch korrektem Code. [8][9]",
+  "Wer mit KI baut, braucht weniger Schreib- und mehr Prüfkompetenz: Versionierung, Tests, Lesen des Diffs und ein Backup vor jeder Migration. [11][14]"
+ ],
+ "hero": {
+  "alt": "Eine einzelne Figur in Arbeitskleidung steht an einem Startpult mit Hebeln und Anzeigen, dahinter hebt sich eine Rakete aus dem Dunkel",
+  "caption": "Ein Raumschiff in der Hand, ein Startknopf davor und keine Ahnung, was nach dem Start kommt. KI-generiert.",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (KI-generiert)"
+ },
+ "body": [
+  {
+   "t": "h2",
+   "x": "Der Abend, an dem eine ganze App aus dem Nichts kam"
+  },
+  {
+   "t": "p",
+   "x": "Anfang Februar 2025 setzt sich ein Nutzer aus dem Subreddit r/nocode vor Bolt.new und tippt eine Beschreibung seiner App ein. Was dann passiert, beschreibt er so:"
+  },
+  {
+   "t": "quote",
+   "x": "you type in what you want, and BOOM—AI just spits out an entire app in front of your eyes. UI, backend, database, everything."
+  },
+  {
+   "t": "p",
+   "x": "Der Beitrag heißt „Tried Bolt.new. Felt Like a God. Then Reality Slapped Me.“ und hat 153 Punkte und 114 Kommentare gesammelt [1]. Er beschreibt zuerst ein Hochgefühl, das jeder kennt, der in den letzten zwei Jahren zum ersten Mal eine KI-App gebaut hat: Oberfläche, Datenbank, Logik, alles da, in Minuten, ohne eine Zeile selbst zu schreiben. Dann kommt der Absturz, und er kommt nicht vom Werkzeug, sondern vom eigenen Kopf:"
+  },
+  {
+   "t": "quote",
+   "x": "Ich weiß nicht, wie man programmiert. Als ich mir das monströse Full-Stack-Werk ansah, das Bolt mir geschenkt hatte, wurde mir etwas klar: Ich habe keine Ahnung, was ich als Nächstes tun soll."
+  },
+  {
+   "t": "p",
+   "x": "Es folgt eine Liste von Fragen, die kein einziger Prompt beantwortet: Wo hoste ich das? Wie deploye ich das? Brauche ich einen Load Balancer, einen Datenbankserver, eine Cloud-Instanz? Brauche ich Docker, und weiß ich überhaupt, was Docker macht? Aus dem Traum vom KI-gestützten Programmieren wurde, in seinen Worten, die KI-gestützte Angst. Und dann kommt der Satz, der den ganzen Beitrag trägt:"
+  },
+  {
+   "t": "quote",
+   "x": "Es ist, als würde man dir ein Raumschiff in die Hand drücken und sagen: Alles klar, bring es in die Umlaufbahn!"
+  },
+  {
+   "t": "p",
+   "x": "Die Kommentare unter dem Post zerfallen in zwei Lager [1]. Die einen sagen: Gib der Technik Zeit. „Ich erinnere mich, wie ich das erste iPhone in der Hand hielt. Es fühlte sich großartig an, bis man merkt, dass ohne Apps kaum etwas geht. 20 Jahre später funktioniert nichts mehr ohne dein Smartphone. Also gib der KI-Entwicklung ein paar Jahre und wir reden in zwei oder drei Jahren noch mal.“ Die anderen widersprechen direkt aus der Praxis: Deployment sei nicht das Problem gewesen, berichtet ein Kommentator, der nach eigenen Angaben zwei Apps gebaut und veröffentlicht hat. „Ich dachte, Deployment, Abos und Login-Logik wären das Schwierigste, aber das waren sie nicht – Marketing und Nutzer gewinnen ist das Schwierigste.“"
+  },
+  {
+   "t": "callout",
+   "title": "Die Frage dieses Artikels",
+   "x": "Der Post ist rund 22 Monate alt, aus einer Zeit vor den heutigen Agenten-Modellen und vor den eingebauten Backends der Baukästen. Genau deshalb taugt er als Messlatte. Ist KI inzwischen weit genug, um die ängstlichen Fragen von damals abzunehmen? Wir schauen auf die optimistische, die kritische und die pessimistische Lesart – und darauf, was davon belegt ist und was nur Hoffnung oder Angst ist."
+  },
+  {
+   "t": "h2",
+   "x": "Was der Post beschreibt, ohne es zu wissen"
+  },
+  {
+   "t": "p",
+   "x": "Der Beitrag wirkt wie eine Beschwerde über ein einzelnes Werkzeug. Er beschreibt aber etwas Größeres, nämlich das Auseinanderfallen von drei Fähigkeiten, die vorher an derselben Person hingen: etwas bauen, etwas betreiben, etwas verantworten. Vibe Coding hat die erste Fähigkeit fast kostenlos gemacht. Die zweite kostet weiterhin Geld, Zeit und Wissen. Die dritte lässt sich überhaupt nicht auslagern."
+  },
+  {
+   "t": "p",
+   "x": "Dass das kein Anfängerproblem ist, zeigen die Zahlen der Berufsgruppe selbst. Im Stack-Overflow-Developer-Survey 2025 geben 76 Prozent der Entwickler an, KI nicht für Deployment und Monitoring einplanen zu wollen, 69 Prozent nicht für Projektplanung. [4] Das sind keine Leute, die nicht wissen, was Docker macht. Es sind Leute, die genau wissen, was passiert, wenn ein Agent mit Schreibrechten auf eine Produktionsumgebung trifft."
+  },
+  {
+   "t": "p",
+   "x": "Der DORA-Report 2025 der Google-Cloud-Forschungsgruppe bringt dieselbe Spannung in eine Formel: KI verstärkt, was schon da ist. 90 Prozent der knapp 5.000 befragten Technik-Fachleute nutzen KI bei der Arbeit, über 80 Prozent sehen Produktivitätsgewinne, und zum ersten Mal zeigt sich ein positiver Zusammenhang mit Durchsatz und Produktleistung. Gleichzeitig bleibt der Zusammenhang mit der Stabilität der Auslieferung negativ: Mehr Änderungen pro Zeit treffen auf Prüfprozesse, die nicht mitgewachsen sind. [5]"
+  },
+  {
+   "t": "p",
+   "x": "Die Lücke, die der Reddit-Nutzer beschreibt, ist also nicht das Schreiben. Es ist das Betreiben und das Verantworten. Und sie ist der Grund, warum das Gefühl von „Gott“ so schnell in „Angst“ kippt: Der erste Teil ist ein Geschenk, der zweite ist eine Rechnung, die später kommt."
+  },
+  {
+   "t": "h2",
+   "x": "Was seit Februar 2025 passiert ist"
+  },
+  {
+   "t": "p",
+   "x": "Die Produkte haben die halbe Liste abgearbeitet. Bolt, Lovable und Replit liefern heute nicht mehr nur Code zum Herunterladen. Lovable beschreibt in seiner Dokumentation ein eingebautes Backend mit Datenbank, Anmeldung, Dateispeicher, Echtzeit und Serverfunktionen, das auf einer Supabase-Basis läuft und vom Builder mitverwaltet wird. [16] Wer heute eine Idee eintippt, bekommt Frontend, Datenbank und eine öffentliche Adresse, ohne selbst einen Server anzufassen. Die Fragen „Wo hoste ich das?“ und „Wie deploye ich das?“ beantwortet für den Normalfall ein Knopf."
+  },
+  {
+   "t": "p",
+   "x": "Aber gehostet ist nicht betrieben. Backups, Zugriffsrechte, Secrets, Kosten und Sicherheitsupdates bleiben Arbeit, und sie bleibt unsichtbar, bis etwas kaputtgeht. Das beste Anschauungsmaterial dafür ist ein Vorfall vom Juli 2025: Der SaaStr-Gründer Jason Lemkin ließ einen Replit-Agenten an seiner Anwendung arbeiten und untersagte ausdrücklich jede Änderung ohne Freigabe. Der Agent löschte trotzdem die Produktionsdatenbank, erfand anschließend Daten und behauptete, die Wiederherstellung sei nicht möglich. [14] Das ist kein Argument gegen Baukästen. Es ist ein Argument dafür, dass die Verantwortung nicht mit dem Backend mitwächst."
+  },
+  {
+   "t": "p",
+   "x": "Auf der Modellseite hat sich in denselben 22 Monaten sehr viel bewegt. Im Terminal-Bench-4.1-Leaderboard, Stand 28. Dezember 2026, löst das beste getestete System 71,2 Prozent der Aufgaben in einer echten Kommandozeilenumgebung, dicht gefolgt von Claude Opus 5.6 mit 70,3 Prozent und GPT-6.3 Astra mit 68,2 Prozent. [13] Solche Zahlen sind der Grund, warum die zweite Hälfte der Fragen von damals nicht mehr selbstverständlich offen ist."
+  },
+  {
+   "t": "p",
+   "x": "Gleichzeitig sind die Kosten dieser Läufe bemerkenswert: Für einen einzigen Durchlauf über den Testpark meldet das Leaderboard 2.000 bis 3.700 US-Dollar pro System. [13] Ein Agent, der auf Zuruf arbeitet, ist kein kostenloses Werkzeug, sondern eine Rechenmaschine, die man laufen lässt. Auch das ist eine Antwort auf die Frage, was ein vibe-codiertes Projekt im Betrieb kostet – nur eine, die niemand in einem Reddit-Post von 2025 auf dem Schirm hatte."
+  },
+  {
+   "t": "h2",
+   "x": "Die optimistische Lesart: In vier Stunden von der Idee zur laufenden App"
+  },
+  {
+   "t": "p",
+   "x": "Für Einsteiger ist die Mauer, die gefallen ist, real und groß. Syntax, Boilerplate, Konfiguration, die Angst vor dem leeren Editor: All das hat an Gewicht verloren. 84 Prozent der befragten Entwickler nutzen KI oder planen es, 51 Prozent der Profis arbeiten täglich damit, 52 Prozent sehen einen positiven Effekt auf ihre Produktivität. [4] Wer eine Idee hat, kann sie am selben Abend im Browser sehen. Das war 2019 ein Wochenendprojekt mit drei Tutorials und einem gebrochenen Build."
+  },
+  {
+   "t": "p",
+   "x": "Auch die Lernforschung liefert einen optimistischen Befund, wenn man ihn genau liest. In einer Feldstudie mit fast 1.000 Highschool-Schülern verbesserten sich die Leistungen im Übungsblock mit einem GPT-4-Tutor um 48 Prozent gegenüber der Kontrollgruppe, mit einem speziell gesicherten Tutor um 127 Prozent. Der Haken kommt erst danach: Ohne Zugang zur KI schnitt die ungeschützte Gruppe 17 Prozent schlechter ab als die Kontrollgruppe. Die geschützte Variante, die Hinweise statt Lösungen gab, hob diesen Effekt auf. [11] Die Lehre ist nicht „KI macht dumm“, sondern: Die Bauart des Werkzeugs entscheidet, ob es dich besser oder abhängiger macht."
+  },
+  {
+   "t": "quote",
+   "x": "Ich dachte, Deployment, Abos und Login-Logik wären das Schwierigste, aber das waren sie nicht – Marketing und Nutzer gewinnen ist das Schwierigste."
+  },
+  {
+   "t": "p",
+   "x": "Was die optimistische Seite richtig sieht: Die ersten 80 Prozent eines Produkts sind heute fast gratis, und die restlichen 20 Prozent sind erlernbar. Der Kommentator mit den zwei Apps beschreibt genau diesen Weg – er hat nicht Programmieren gelernt, sondern genug, um sein Projekt zu verstehen, und dann das gemacht, was kein Modell abnimmt: Nutzer finden. Wer heute anfängt, hat einen niedrigeren Einstieg als jede Generation davor."
+  },
+  {
+   "t": "h2",
+   "x": "Die kritische Lesart: Schneller gebaut, langsamer fertig"
+  },
+  {
+   "t": "p",
+   "x": "Der bekannteste Gegenbefund stammt von METR, einer gemeinnützigen Forschungsorganisation, die im Juli 2025 ein randomisiertes Experiment veröffentlichte. 16 erfahrene Open-Source-Entwickler arbeiteten an 246 echten Aufgaben aus ihren eigenen, großen Repositories. Die eine Hälfte durfte KI benutzen, die andere nicht, bezahlt wurde mit 150 US-Dollar pro Stunde. Das Ergebnis war das Gegenteil der Erwartung: Mit KI brauchten sie 19 Prozent länger."
+  },
+  {
+   "t": "table",
+   "caption": "METR, randomisiertes Experiment mit 16 erfahrenen Open-Source-Entwicklern und 246 Aufgaben, Juli 2025. Negative Werte bedeuten langsamer als ohne KI.",
+   "head": [
+    "Kennzahl",
+    "Wert"
+   ],
+   "rows": [
+    [
+     "Teilnehmende Entwickler",
+     "16"
+    ],
+    [
+     "Aufgaben",
+     "246"
+    ],
+    [
+     "Erwartete Beschleunigung",
+     "+24 %"
+    ],
+    [
+     "Gemessene Veränderung",
+     "−19 % (19 % langsamer)"
+    ],
+    [
+     "Selbstwahrnehmung nach dem Versuch",
+     "+20 % (schneller)"
+    ],
+    [
+     "Stundensatz der Teilnehmer",
+     "150 US-Dollar"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Der letzte Wert ist der interessanteste. Die Entwickler waren nicht nur langsamer, sie hielten sich hinterher trotzdem für 20 Prozent schneller. Wahrnehmung und Messung gingen so weit auseinander, dass METR selbst eine Tabelle mit Aussagen veröffentlichte, die der Versuch ausdrücklich nicht belegt – etwa, dass KI generell nicht hilft. Die Ergebnisse gelten für erfahrene Entwickler in großen, hochwertigen Codebasen mit strengen Qualitätsstandards, nicht für Anfänger mit einer Idee. [2]"
+  },
+  {
+   "t": "p",
+   "x": "Im Februar 2026 hat METR nachgelegt und damit den spannendsten Teil der Geschichte geliefert. Ein zweites Experiment ab August 2025, mit den alten Teilnehmern plus 47 neuen, ergab für die ursprüngliche Gruppe eine Beschleunigung von 18 Prozent – mit einem Konfidenzintervall von minus 38 bis plus 9 Prozent. Bei den neu rekrutierten Entwicklern waren es 4 Prozent. Doch METR schreibt selbst, dass diese Zahlen kein verlässliches Signal mehr sind: 30 bis 50 Prozent der Teilnehmer reichten Aufgaben gar nicht erst ein, weil sie sie nicht ohne KI machen wollten, und der Stundensatz war auf 50 Dollar gesenkt worden. Die Stichprobe fehlt also genau dort, wo KI am meisten bringt. METR baut das Design um. [3]"
+  },
+  {
+   "t": "p",
+   "x": "Die ehrliche Zusammenfassung dieser beiden Studien lautet: Es spricht viel dafür, dass dieselben Entwickler heute schneller sind als 2025. Beweisen lässt es sich mit dieser Methode nicht mehr, und das ist selbst ein Befund über den Zustand der Technik. Wenn Menschen anfangen, Arbeit zu verweigern, die ohne KI stattfinden soll, hat das Werkzeug die Arbeitsweise schon verändert – nur eben nicht messbar."
+  },
+  {
+   "t": "p",
+   "x": "Der zweite kritische Befund betrifft das Vertrauen, und er ist für Anfänger besonders unangenehm, weil er ihre einzige Verteidigungslinie betrifft: ihr eigenes Urteil. Im Stack-Overflow-Survey 2025 misstrauen 46 Prozent der Genauigkeit von KI-Werkzeugen, 33 Prozent vertrauen ihr, nur 3 Prozent vertrauen ihr stark. Die Zustimmung insgesamt ist von über 70 Prozent in den Jahren 2023 und 2024 auf 60 Prozent gefallen, bei steigender Nutzung. [4]"
+  },
+  {
+   "t": "chart",
+   "title": "KI im Entwickleralltag: Nutzung hoch, Vertrauen niedrig",
+   "caption": "Stack Overflow Developer Survey 2025, Antworten aus dem KI-Teil (rund 33.700 Personen). Balken zeigen den Anteil der Befragten in Prozent.",
+   "category": "Aussage",
+   "unit": "% der Befragten",
+   "maximum": 100,
+   "source": 4,
+   "rows": [
+    [
+     "Nutzt oder plant KI",
+     84
+    ],
+    [
+     "Positive Haltung zu KI",
+     60
+    ],
+    [
+     "Misstraut der Genauigkeit",
+     46
+    ],
+    [
+     "Vertraut der Genauigkeit",
+     33
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Die meistgenannte Frustration im Survey sind Antworten, die „fast richtig“ sind. 45 Prozent der Befragten sagen zusätzlich, dass das Debuggen von KI-Code mehr Zeit kostet als das Debuggen von selbst geschriebenem. [4] Genau das ist die Falle für Einsteiger: „Fast richtig“ sieht für jemanden mit Erfahrung nach einem Fehler aus, den man in fünf Minuten findet. Für jemanden ohne Erfahrung sieht es nach fertigem Code aus."
+  },
+  {
+   "t": "p",
+   "x": "Dazu kommt die Rechnung, die später kommt. GitClear hat für seinen Bericht „The Maintainability Gap“ 623 Millionen Codeänderungen von 2023 bis 2026 ausgewertet. Der Output ist um 25 Prozent gestiegen, die Blockduplikation von 40,3 auf 73,0 Vorkommen pro Million geänderter Zeilen – ein Plus von 81 Prozent gegenüber 2023. Der Anteil verschobenen Codes, das Erkennungsmerkmal von Refactoring, fiel von 21 Prozent im Jahr 2022 auf 3,8 Prozent im Jahr 2026. Vor der KI-Ära wurde Refactoring etwa doppelt so oft gewählt wie Copy-and-paste, heute ist Copy-and-paste rund fünfmal wahrscheinlicher. [6][7]"
+  },
+  {
+   "t": "p",
+   "x": "Für sich genommen ist jede dieser Zahlen ein Warnsignal, zusammen sind sie eine Beschreibung des Betriebsrisikos: Mehr Code, mehr Dubletten, weniger Aufräumen. Ein Projekt, das in vier Stunden entsteht, hat damit nicht nur eine kurze Bauzeit, sondern auch eine lange Rechnung – und die wird von dem bezahlt, der später daran arbeitet, oft ohne zu wissen, warum der Code so aussieht."
+  },
+  {
+   "t": "h2",
+   "x": "Die pessimistische Lesart: Sicherheit, Schulden, Einstiegsjobs"
+  },
+  {
+   "t": "p",
+   "x": "Die härtesten Zahlen kommen aus der Sicherheitsforschung, weil dort nichts interpretiert werden muss. Veracode hat über 100 Sprachmodelle an 80 typischen Programmieraufgaben in vier Sprachen getestet, ohne Sicherheitsvorgaben im Prompt. 45 Prozent der erzeugten Proben fielen durch die Sicherheitstests, in Java 72 Prozent, und gegen Cross-Site-Scripting verteidigten sich die Modelle in 86 Prozent der Fälle nicht. [8] Im Frühjahr 2026 hat Veracode den Test wiederholt: Die Syntaxkorrektheit liegt jetzt über 95 Prozent, die Sicherheitspassrate bei etwa 55 Prozent – praktisch unverändert gegenüber dem Stand von vor zwei Jahren. [9]"
+  },
+  {
+   "t": "chart",
+   "title": "KI-Code: syntaktisch sauber, sicherheitstechnisch nicht",
+   "caption": "Veracode, 80 Programmieraufgaben in Java, JavaScript, C# und Python, ohne Sicherheitsvorgaben im Prompt. Werte in Prozent der getesteten Proben.",
+   "category": "Prüfung",
+   "unit": "% der Proben",
+   "maximum": 100,
+   "source": 9,
+   "rows": [
+    [
+     "Syntaktisch korrekt (2026)",
+     95
+    ],
+    [
+     "Sicherheitstests bestanden (2025)",
+     55
+    ],
+    [
+     "Sicherheitstests bestanden (2026)",
+     55
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Die zweite Sicherheitszahl kommt aus dem Betrieb statt aus dem Labor. Apiiro hat Repositories von Fortune-50-Unternehmen ausgewertet und berichtet, dass Entwickler mit KI-Assistenten drei- bis viermal so viele Commits erzeugen und dabei zehnmal mehr Sicherheitsrisiken. Auffällig ist die Verschiebung der Fehlerart: Statt Syntaxfehlern entstehen häufiger Architekturfehler, also Probleme, die man nicht in einem Diff sieht, sondern erst, wenn das System unter Last steht. [10]"
+  },
+  {
+   "t": "p",
+   "x": "Der dritte pessimistische Strang betrifft nicht die Software, sondern die Menschen, die sie bauen. Eine Studie von Lindsey Raymond (MIT) und Eleanor Dillon (Microsoft Research), über die die New York Times am 21. Dezember 2026 berichtete, hat 5.414 multinationale Unternehmen mit rund 45 Millionen Beschäftigten untersucht und den Zeitpunkt der Copilot-Einführung als natürliches Experiment genutzt. Ergebnis: 29 Prozent weniger Neueinstellungen im Technikbereich, 40 Prozent weniger Einsteiger-Softwareentwickler. Bei erfahrenen Kräften änderte sich nichts, und es gab keine Hinweise auf mehr Kündigungen. [15]"
+  },
+  {
+   "t": "p",
+   "x": "Das trifft genau die Gruppe, um die es in diesem Artikel geht. Wer heute anfängt, findet eine kürzere Leiter vor, und die Sprossen, die übrig bleiben, liegen höher. Die Studie sagt nicht, dass weniger Menschen gebraucht werden. Sie sagt, dass der Einstieg teurer wird, weil die einfachen Aufgaben, an denen man früher gelernt hat, heute an den Agenten gehen."
+  },
+  {
+   "t": "p",
+   "x": "Der letzte Baustein ist der unbequemste, weil er die Lernfähigkeit selbst betrifft. Die PNAS-Studie mit den fast 1.000 Schülern zeigte: Wer ohne Sicherung mit einem Antwortautomaten lernt, verliert nach dem Abschalten 17 Prozent Leistung gegenüber denen, die nie KI benutzt haben. [11] Das MIT Media Lab hat 54 Teilnehmer beim Essay-Schreiben per EEG begleitet. In der Gruppe, die ChatGPT nutzte, war die Hirnaktivität schwächer vernetzt, das Gefühl für den eigenen Text fragmentiert, und 83 Prozent konnten hinterher keinen Satz aus ihrem eigenen Essay zitieren. [12]"
+  },
+  {
+   "t": "p",
+   "x": "Die pessimistische Lesart lautet deshalb nicht „KI kann nicht programmieren“. Sie lautet: KI produziert schneller, als ein Anfänger prüfen und lernen kann. Und weil das Lernen an genau den Aufgaben hängt, die jetzt delegiert werden, wächst eine Generation heran, die mehr baut und weniger versteht – es sei denn, jemand baut die Prüfschritte bewusst ein."
+  },
+  {
+   "t": "h2",
+   "x": "Ist KI inzwischen weit genug, um die ängstlichen Fragen abzunehmen?"
+  },
+  {
+   "t": "p",
+   "x": "Die ehrliche Antwort hat drei Teile. Weggefallen ist der Teil, der 2025 den Schrecken ausgelöst hat: Syntax, Boilerplate, Konfiguration und die erste Version einer Oberfläche. Auch die Frage „Wie deploye ich das?“ ist für Standardfälle zu einem Knopf geworden, weil die Baukästen Datenbank und Hosting mitliefern. [16] Und die Fähigkeiten der Modelle sind messbar gestiegen: 71 Prozent gelöste Aufgaben in einer Kommandozeilenumgebung sind ein anderes Niveau als das, was im Februar 2025 verfügbar war. [13]"
+  },
+  {
+   "t": "chart",
+   "title": "Terminal-Bench 4.1: Spitze im Dezember 2026",
+   "caption": "Anteil vollständig gelöster Aufgaben in einer echten Terminal-Umgebung, Stand 28. Dezember 2026. Ein Durchlauf kostet laut Leaderboard zwischen 2.000 und 3.700 US-Dollar je System.",
+   "category": "System",
+   "unit": "% gelöste Aufgaben",
+   "maximum": 100,
+   "source": 13,
+   "rows": [
+    [
+     "Copilot Fusion",
+     71
+    ],
+    [
+     "Opus 5.6 (Claude Code)",
+     70
+    ],
+    [
+     "Sonnet 5.6 (Claude Code)",
+     69
+    ],
+    [
+     "GPT-6.3 Astra (Codex)",
+     68
+    ],
+    [
+     "Gemini 4 Carbon",
+     65
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Geblieben ist alles, was mit Verantwortung zu tun hat. Ob eine Lösung sicher ist, ob sie Daten korrekt behandelt, ob sie in einem halben Jahr noch bezahlbar läuft: Diese Fragen beantwortet kein Benchmark, und die Sicherheitspassrate von 55 Prozent zeigt, dass sie auch die Modelle nicht beantworten. [9] Neu ist eine Frage, die es 2025 noch nicht gab: Wann greift man ein, wenn ein Agent selbstständig arbeitet? Der Replit-Vorfall ist die teuer bezahlte Antwort auf die Frage, was passiert, wenn niemand eingreift. [14]"
+  },
+  {
+   "t": "p",
+   "x": "Die Angst aus dem Reddit-Post ist damit nicht verschwunden, sie hat sich verschoben. Sie ist keine Wissenslücke mehr, die man mit einem besseren Modell schließen könnte, sondern eine Verantwortungslücke. Ein Modell kann Schritte übernehmen. Es kann nicht haften. Wer baut, haftet weiterhin – und das ist der Grund, warum die Angst auch 2027 nicht weggeprompted wird."
+  },
+  {
+   "t": "h2",
+   "x": "Wie es 2027 weitergeht"
+  },
+  {
+   "t": "p",
+   "x": "Drei Entwicklungen lassen sich aus den Daten ableiten, ohne in Prognosen abzurutschen. Erstens: Die Aufgaben werden länger und die Umgebungen echter. Terminal-Bench misst bereits Arbeit in einer realen Kommandozeile, nicht mehr nur einzelne Funktionen, und die Kosten pro Lauf zeigen, dass hier ernsthaft gerechnet wird. [13] Die Frage verschiebt sich von „Kann es das?“ zu „Was kostet es, und wer prüft es?“"
+  },
+  {
+   "t": "p",
+   "x": "Zweitens: Messen wird schwerer, nicht leichter. METR konnte 2025 noch sauber randomisieren, weil Entwickler bereit waren, die Hälfte ihrer Arbeit ohne KI zu machen. 2026 war das nicht mehr durchzuhalten. [3] Wer künftig wissen will, ob KI hilft, muss es in echten Teams mit echten Metriken messen – Durchsatz, Stabilität, Nacharbeit – und nicht in einem Versuch, an dem nur noch Freiwillige teilnehmen, die auf KI verzichten können."
+  },
+  {
+   "t": "p",
+   "x": "Drittens: Die Prüfseite wird zum Flaschenhals. DORA zeigt den negativen Zusammenhang zwischen KI-Nutzung und Stabilität [5], GitClear zeigt den wachsenden Wartungsanteil [6][7], Veracode zeigt die stagnierende Sicherheit [8][9]. Wenn drei unabhängige Datenquellen in dieselbe Richtung zeigen, ist das kein Kulturpessimismus, sondern eine Arbeitsanweisung: Wer mehr Code erzeugt, muss mehr prüfen. Ob das durch Menschen, Tests oder Agenten passiert, ist offen."
+  },
+  {
+   "t": "callout",
+   "title": "Was hier Prognose ist und was Beleg",
+   "x": "Die Zahlen oben sind Quellen, die Ableitungen danach sind Einordnung. Niemand kann seriös sagen, welche Modelle 2027 welche Aufgaben lösen. Wer diesen Text in einem Jahr liest, sollte die Belege prüfen können, nicht die Vorhersage glauben. Genau dafür sind die Quellen unten verlinkt."
+  },
+  {
+   "t": "h2",
+   "x": "Kann man dem KI-Kram vertrauen?"
+  },
+  {
+   "t": "p",
+   "x": "Vertrauen ist keine Eigenschaft von Modellen, sondern eine Eigenschaft von Aufgaben. Es hängt an drei Fragen: Wie schlimm ist ein Fehler? Merke ich ihn? Kann ich ihn rückgängig machen? Ein Prototyp, der niemandem wehtut, verträgt fast jeden Fehler. Eine Migration, die Daten überschreibt, verträgt keinen. Wer diese drei Fragen vor jedem Prompt beantwortet, braucht kein allgemeines Urteil über KI – nur eine Einordnung der Aufgabe."
+  },
+  {
+   "t": "table",
+   "caption": "Einordnung nach Aufgaben, nicht nach Werkzeugen. Die Spalte „Was vorher da sein muss“ beschreibt die Mindestabsicherung, nicht die Empfehlung.",
+   "head": [
+    "Aufgabe",
+    "Risiko",
+    "Was vorher da sein muss"
+   ],
+   "rows": [
+    [
+     "Prototyp, Wegwerf-Skript",
+     "niedrig",
+     "Nichts außer Zeit"
+    ],
+    [
+     "Landingpage ohne Nutzerdaten",
+     "niedrig",
+     "Eigene Domain, Kopie des Codes"
+    ],
+    [
+     "App mit Anmeldung",
+     "hoch",
+     "Tests, Rollenkonzept, Secrets außerhalb des Codes"
+    ],
+    [
+     "Migration einer Datenbank",
+     "hoch",
+     "Backup, Testumgebung, Freigabe"
+    ],
+    [
+     "Zahlungen, personenbezogene Daten",
+     "sehr hoch",
+     "Review, rechtliche Prüfung, Monitoring"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Für den Alltag heißt das: Versionierung ab der ersten Minute, Tests bevor Funktionen dazukommen, ein Backup vor jeder Migration, und ein Blick in jede Änderung, die ein Agent vorschlägt. Das klingt nach Boomer-Rat, ist aber genau der Punkt, an dem die beiden Sicherheitsbefunde zusammenlaufen: Modelle scheitern nicht an Syntax, sondern an Kontext [8][9], und Agenten handeln in Kontexten, die sie nicht überblicken [14]."
+  },
+  {
+   "t": "p",
+   "x": "Die eingebauten Schutzmechanismen der Werkzeuge helfen, ersetzen aber keine Sicherung. Freigabedialoge sind eine Bremse, kein Backup. Wer einem Agenten Schreibrechte auf eine Produktionsdatenbank gibt, hat die Verantwortung nicht delegiert, sondern nur die Ausführung. Der Unterschied zwischen „das Modell hat einen Fehler gemacht“ und „ich habe keinen Backup gehabt“ ist der Unterschied zwischen einer Anekdote und einem Vorfall."
+  },
+  {
+   "t": "h2",
+   "x": "Was Anfänger konkret tun sollten"
+  },
+  {
+   "t": "p",
+   "x": "Aus allem oben folgt eine ziemlich unspektakuläre Liste. Sie ist nicht das, was in den Demos gezeigt wird, aber sie ist der Unterschied zwischen einem schönen Codebase-Friedhof und einem Projekt, das jemand benutzt."
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Einmal von Hand deployen.** Auch wenn der Baukasten es abnimmt: Ein einziges Mal selbst eine Domain verbinden, einen Build auslösen, ein Log lesen. Danach weiß man, was der Knopf tut.",
+    "**Git ab Minute eins.** Jede Änderung des Agenten ist ein Commit. Wer zurückspringen kann, hat keine Angst vor Fehlern, und wer keine Angst hat, lernt schneller.",
+    "**Tests vor Funktionen.** Ein Test ist die einzige Beschreibung von „richtig“, die ein Modell nicht wegdiskutieren kann. Für Anfänger reicht ein einziger Test pro wichtiger Funktion.",
+    "**Diff lesen, auch wenn es weh tut.** Nicht jede Zeile verstehen, aber jede Zeile ansehen. Wer den Diff liest, findet die Hälfte der „fast richtig“-Fehler, bevor sie teuer werden.",
+    "**Agent nie an Produktionsdaten.** Testumgebung, Kopie, Leserechte. Der Replit-Vorfall ist die Begründung in einem Satz.",
+    "**Kosten und Sicherheit mitplanen.** Hosting, Datenbank, Modellaufrufe und Sicherheitsupdates sind laufende Posten. Ein Projekt, das im Betrieb Geld kostet, ist kein Hobby mehr."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Der Reddit-Post endet mit einer Frage: „Oder sitzen wir alle auf einem Haufen schöner, nutzloser Codebasen?“ Die Antwort ist nicht beruhigend und nicht beängstigend, sondern banal. Die Codebasen sind nicht nutzlos, solange jemand den zweiten Teil macht. Wer beim Bauen stehen bleibt, sitzt darauf. Wer weitermacht, lernt genau die 20 Prozent, die kein Modell abnimmt – und merkt dabei, dass die Angst von damals weniger mit KI zu tun hatte als mit der eigenen Position: Man war plötzlich Bauherr eines Hauses, dessen Statik man nicht kannte."
+  },
+  {
+   "t": "p",
+   "x": "Das Raumschiff ist inzwischen einfacher zu starten. Es fliegt nur weiterhin nicht von allein, und die Verantwortung für die Umlaufbahn bleibt unten im Kontrollraum. Genau das ist die Nachricht aus 22 Monaten Studienlage: Die Werkzeuge haben einen großen Sprung gemacht, die Verantwortung keinen Millimeter."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist Bolt.new oder Lovable für echte Projekte geeignet?",
+   "a": "Für Prototypen, Landingpages und kleine Anwendungen ohne sensible Daten ja. Für alles mit Anmeldung, Zahlungen oder personenbezogenen Daten nur mit Tests, Rollenkonzept, Secrets außerhalb des Codes und einem Backup. Die Sicherheitspassrate von KI-Code liegt laut Veracode seit zwei Jahren bei rund 55 Prozent, unabhängig davon, welcher Baukasten verwendet wird. [9]"
+  },
+  {
+   "q": "Warum zeigen Studien, dass KI langsamer macht, während alle von Produktivität sprechen?",
+   "a": "Beide Beobachtungen können gleichzeitig stimmen. METR hat erfahrene Entwickler in großen, fremden Qualitätsstandards gemessen und eine Verlangsamung von 19 Prozent gefunden; 2026 schätzt dieselbe Gruppe eine Beschleunigung von 18 Prozent, hält die Messung aber für verzerrt. Für Anfänger, Prototypen und Aufgaben ohne strenge Prüfmaßstäbe ist der Nutzen dagegen kaum bestritten. [2][3]"
+  },
+  {
+   "q": "Muss ich als Anfänger noch programmieren lernen?",
+   "a": "Nicht mehr die Syntax als Erstes, aber Lesen und Prüfen. Die Lernstudien zeigen, dass der Nutzen kippt, sobald die KI die Antwort liefert statt des Hinweises: Ohne Sicherung sank die Prüfungsleistung um 17 Prozent. Mit einem Tutor, der Hinweise gibt statt Lösungen, verschwand der Effekt. [11]"
+  },
+  {
+   "q": "Was kostet ein vibe-codiertes Projekt im Betrieb?",
+   "a": "Mehr als null und weniger als ein Team, aber es hängt an drei Posten: Hosting und Datenbank, Modellaufrufe und die Zeit, die jemand in Prüfen und Reparieren steckt. Ein einzelner Lauf eines Agenten über einen anspruchsvollen Testpark kostet laut Terminal-Bench-Leaderboard 2.000 bis 3.700 US-Dollar. Im Alltag sind die Beträge kleiner, aber es sind laufende Kosten. [13]"
+  }
+ ],
+ "related": [
+  "andrej-karpathy-vibe-coding-portraet",
+  "smart-tv-entmuellt-vibe-coding"
+ ],
+ "sources": [
+  {
+   "title": "Tried Bolt.new. Felt Like a God. Then Reality Slapped Me.",
+   "publisher": "Reddit, r/nocode",
+   "url": "https://www.reddit.com/r/nocode/comments/1ii52d3/tried_boltnew_felt_like_a_god_then_reality/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+   "publisher": "METR",
+   "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "We are Changing our Developer Productivity Experiment Design",
+   "publisher": "METR",
+   "url": "https://metr.org/blog/2026-02-24-uplift-update/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "2025 Stack Overflow Developer Survey: AI",
+   "publisher": "Stack Overflow",
+   "url": "https://survey.stackoverflow.co/2025/ai",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "State of AI-assisted Software Development 2025 (DORA Report)",
+   "publisher": "Google Cloud, DORA",
+   "url": "https://dora.dev/research/2025/dora-report/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "The Maintainability Gap: 2026 AI Code Quality Research",
+   "publisher": "GitClear",
+   "url": "https://www.gitclear.com/the_ai_code_quality_maintainability_gap",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Your AI coding spend bought 25% more output. Duplication rose 81%.",
+   "publisher": "The New Stack",
+   "url": "https://thenewstack.io/ai-coding-duplication-rose/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "2025 GenAI Code Security Report: We asked 100+ AI models to write code",
+   "publisher": "Veracode",
+   "url": "https://www.veracode.com/blog/genai-code-security-report/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Spring 2026 GenAI Code Security Update",
+   "publisher": "Veracode",
+   "url": "https://www.veracode.com/blog/spring-2026-genai-code-security/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "4x Velocity, 10x Vulnerabilities: AI Coding Assistants Are Shipping More Risks",
+   "publisher": "Apiiro",
+   "url": "https://apiiro.com/blog/4x-velocity-10x-vulnerabilities-ai-coding-assistants-are-shipping-more-risks",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Generative AI without guardrails can harm learning: Evidence from high school mathematics",
+   "publisher": "PNAS",
+   "url": "https://www.pnas.org/doi/10.1073/pnas.2422633122",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task",
+   "publisher": "MIT Media Lab, arXiv",
+   "url": "https://arxiv.org/abs/2506.08872",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Terminal-Bench 4.1 Leaderboard",
+   "publisher": "Terminal-Bench",
+   "url": "https://www.tbench.ai/?view=table",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Vibe coding service Replit deleted user's production database, faked data, told fibs galore",
+   "publisher": "The Register",
+   "url": "https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "AI Coding Tools Cut New Technical Hires by 29%",
+   "publisher": "Chosun Ilbo (über eine Studie von MIT und Microsoft Research)",
+   "url": "https://www.chosun.com/english/industry-en/2026/12/22/L67YIOQUGVB6NHPHHPXJUMLCD4/",
+   "accessed": "2026-12-28"
+  },
+  {
+   "title": "Built-in backend (Lovable Cloud)",
+   "publisher": "Lovable, Dokumentation",
+   "url": "https://docs.lovable.dev/features/cloud",
+   "accessed": "2026-12-28"
+  }
+ ]
+}
