@@ -1,0 +1,127 @@
+{
+  "slug": "dt-ocr-1-0-0-8b-document-ocr-omnidocbench",
+  "lang": "en",
+  "type": "news",
+  "title": "DT-OCR-1.0: 0.8B Document OCR Tops OmniDocBench v1.6",
+  "dek": "Ant Digital Technologies released DT-OCR-1.0 weights on 28 December 2026, a 0.8B Apache 2.0 document OCR model. Maker scores put it first on OmniDocBench v1.6 and second on Real5.",
+  "published": "2026-12-28T15:59:59+01:00",
+  "modified": "2026-12-28T15:59:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DT-OCR-1.0",
+    "document OCR",
+    "OmniDocBench",
+    "Ant Digital Technologies",
+    "inclusionAI",
+    "Qwen3.5",
+    "PP-DocLayoutV4",
+    "Apache 2.0",
+    "table recognition",
+    "formula recognition"
+  ],
+  "key_takeaways": [
+    "DT-OCR-1.0 weights landed on Hugging Face on 28 December 2026, with open-source code on GitHub the same day, under Apache 2.0. [1][2]",
+    "The recognition model is about 0.853B parameters in BF16, fine-tuned from Qwen3.5, with 24 language layers and 12 vision layers. [1][2]",
+    "Maker-reported OmniDocBench v1.6 overall is 97.83 across 1,651 pages, ranked first in the comparison on the project page. [1]",
+    "On Real5-OmniDocBench the maker reports 94.07 overall, second among 18 compared models, so the lead depends on the benchmark. [1]",
+    "Throughput is reported at 4.09 pages per second at concurrency 160 on a single A800 GPU, rising to 6.77 pages per second with HPS serving. [1]",
+    "Limits are documented plainly: missed characters, split digits, formula errors and reading-order slips can occur, and cross-page table stitching is not included. [2]"
+  ],
+  "hero": {
+    "alt": "An archive reading room in evening light with shelves of blue archival boxes, an open blank-paged ledger, loose blank sheets and a brass magnifying glass on a worn wooden table",
+    "caption": "Reading pages region by region: DT-OCR-1.0 turns PDFs and images into Markdown, HTML tables and LaTeX formulas. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ant Digital Technologies released the DT-OCR-1.0 model weights on Hugging Face on 28 December 2026 and published the open-source code on GitHub the same day. The project is a lightweight document OCR system for printed text, tables and mathematical formulas, released under Apache 2.0. A technical report is still listed as coming soon, so what exists today is weights, code and the maker's own benchmark tables. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Two stages: layout first, then reading"
+    },
+    {
+      "t": "p",
+      "x": "DT-OCR-1.0 is not a single end-to-end reader. For PDFs and images, PP-DocLayoutV4 analyzes the page layout to locate and classify each region, and the 0.8B recognition model then reads the contents of each region. The parser assembles the result in reading order into a Markdown document, using LaTeX for formulas and HTML for tables, plus structured JSON with pixel coordinates and reading order. Cropped text, table or formula images can also go straight to the recognizer, skipping layout detection. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Recognition model: about 0.853B parameters in BF16, fine-tuned from Qwen3.5, with 24 language layers and 12 vision layers. [1][2]",
+        "Exact count on the model card: 852,985,920 weight elements, split into 752,393,024 language and 100,592,896 vision, with the layout model loaded separately and not counted. [2]",
+        "Inputs listed are PDF, PNG, JPEG, WebP, BMP and TIFF; outputs are Markdown, HTML tables, LaTeX formulas and JSON. [2]",
+        "Mixed Chinese and English layouts, multiple columns and multi-page PDFs are the stated target, processed page by page. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "First on one benchmark, second on the other"
+    },
+    {
+      "t": "p",
+      "x": "The headline number is maker-reported: 97.83 overall on OmniDocBench v1.6 across 1,651 pages, ranked first in the comparison on the project page, with Formula CDM at 98.90, Table TEDS at 97.11, Table TEDS-S at 98.75 and Text Edit at 0.0251, where lower is better. The repository also ships an OmniDocBench reproduction guide with data preparation, inference and scoring through the official evaluator, which makes the claim checkable rather than just asserted. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The second benchmark tempers the story. On Real5-OmniDocBench the maker reports 94.07 overall, second among the 18 compared models, with Text at 96.18, Formula CDM at 91.20, Table TEDS at 94.81 and Table TEDS-S at 97.14. The team evaluated DT-OCR-1.0 and PaddleOCR-VL-1.8 itself, while scores for the other 16 models come from the Real5 results in the PaddleOCR-VL-1.8 model card, so that table mixes two evaluation setups and should be read that way. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Speed is the other half of the pitch. The maker reports a 95.95 two-benchmark mean score at 4.09 pages per second at concurrency 160 on a single A800 GPU, measured with synchronous inference, and 6.77 pages per second at a 95.94 mean score with HPS, PaddleX High Stability Serving. Those are vendor throughput figures on datacenter hardware, not a promise for a small local card. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Running it, and what can still go wrong"
+    },
+    {
+      "t": "p",
+      "x": "The quick start asks for Linux x86_64, Python 3.10 and one NVIDIA GPU with a CUDA 12.8-compatible driver. A download script fetches the Hugging Face weights and PP-DocLayoutV4 automatically, a server script starts the vLLM-backed recognizer, and a parse command turns a PDF or image into Markdown with optional page visualizations. The model card notes layout analysis can run on CPU, with GPU recommended, and that one or more recognizer replicas can be deployed. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The documented limits matter for real archives. Recognition can miss characters, split digits, misread formulas or assign regions the wrong reading order, multi-page files are handled page by page, and cross-page table stitching and chart question answering are not part of this release or its evaluation. The team advises checking important values, formulas and scanned documents against the original, and warns to confirm that any upstream service is allowed to receive sensitive document images before sending them. [2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is DT-OCR-1.0?",
+      "a": "A lightweight document OCR system from Ant Digital Technologies that turns PDFs and images into Markdown, HTML tables, LaTeX formulas and structured JSON. Weights and code were released on 28 December 2026 under Apache 2.0. [1][2]"
+    },
+    {
+      "q": "How big is DT-OCR-1.0?",
+      "a": "About 0.853B parameters in BF16, fine-tuned from Qwen3.5, with 24 language layers and 12 vision layers. The PP-DocLayoutV4 layout model is loaded separately and not counted in that figure. [1][2]"
+    },
+    {
+      "q": "Did DT-OCR-1.0 really top OmniDocBench?",
+      "a": "The maker reports 97.83 overall on OmniDocBench v1.6 across 1,651 pages, ranked first in its comparison, and ships a reproduction guide using the official evaluator. On Real5-OmniDocBench it reports 94.07, second among 18 models. [1]"
+    },
+    {
+      "q": "How fast is DT-OCR-1.0?",
+      "a": "Maker-reported throughput is 4.09 pages per second at concurrency 160 on a single A800 GPU, rising to 6.77 pages per second with HPS serving at a near-identical mean score. [1]"
+    },
+    {
+      "q": "What do I need to run DT-OCR-1.0?",
+      "a": "Linux x86_64, Python 3.10 and one NVIDIA GPU with a CUDA 12.8-compatible driver for the documented quick start. Layout analysis can run on CPU, with GPU recommended. [1][2]"
+    },
+    {
+      "q": "What are DT-OCR-1.0's limits?",
+      "a": "Missed characters, split digits, formula errors and reading-order slips can occur. Multi-page files are processed page by page, with no cross-page table stitching and no chart question answering in this release. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ant-research/DT-OCR",
+      "publisher": "Ant Digital Technologies on GitHub",
+      "url": "https://github.com/ant-research/DT-OCR",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "DT-OCR-1.0 model card",
+      "publisher": "Ant Digital Technologies on GitHub",
+      "url": "https://github.com/ant-research/DT-OCR/blob/main/MODEL_CARD.md",
+      "accessed": "2026-12-28"
+    }
+  ]
+}
