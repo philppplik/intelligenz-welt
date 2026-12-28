@@ -2,6 +2,7 @@
 from html import escape
 from datetime import date
 from hashlib import sha256
+import math
 import json
 from pathlib import Path
 import shutil
@@ -22,6 +23,8 @@ CSS = '''
 .lfit-metrics strong{margin-right:8px}.lfit-status{border-left:3px solid var(--line);padding-left:7px}.lfit-room{border-color:#2a9e76}.lfit-tight{border-color:#bb8124}.lfit-short{border-color:#d26b70}
 .lfit button[type=reset]{background:var(--bg);color:var(--fg)}.lfit-actions{display:flex;gap:10px;flex-wrap:wrap}.lfit label small{display:block;font-weight:400;margin-top:3px}
 .lfit details{margin:20px 0;padding:12px 0;border-block:1px solid var(--line)}.lfit summary{font-weight:750;cursor:pointer}.lfit details li{margin:.6em 0;overflow-wrap:anywhere}
+.lfit-answer{border-left:3px solid var(--ac);padding:2px 0 2px 14px;margin:18px 0;font-size:17px;line-height:1.65;max-width:720px}
+.lfit-tw{overflow-x:auto;margin:14px 0 6px}.lfit-table{width:100%;border-collapse:collapse;font-size:15px}.lfit-table caption{caption-side:top;text-align:left;font-size:13px;color:var(--mut);padding:0 0 8px}.lfit-table th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}.lfit-table td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 @media(max-width:680px){.lfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.lfit-grid,#local-fit-results li{grid-template-columns:minmax(0,1fr)}}
 '''
@@ -38,12 +41,58 @@ BODY = '''<main class="w"><article class="lfit"><p class="eyebrow">IW-Werkzeug �
 <p id="local-fit-guidance" class="lfit-info"></p><div class="lfit-actions"><button type="submit">Speicherbedarf schätzen</button><button type="reset">Zurücksetzen</button></div></form>
 <noscript><p>Für die interaktive Schätzung ist JavaScript nötig. Die Paketdaten stehen unten.</p></noscript>
 <p id="local-fit-summary" role="status" aria-atomic="true"></p><div id="local-fit-results"></div></div>
-<h2>Was die Schätzung aussagt</h2><p>Trag den tatsächlich <strong>freien</strong> Speicher ein, nicht die Größe im Datenblatt. Wir rechnen die gerundete Paketgröße von GB in GiB um und schlagen einen groben Puffer für Laufzeit und Kontext auf. „Puffer vorhanden“ bedeutet, dass dein nutzbarer Speicher die obere Schätzung erreicht. Es ist kein Gerätetest und keine Garantie. Gerade bei langen Kontexten hängt der echte Bedarf stark von Modell und Laufzeit ab.</p>
+__REFERENCE__<h2>Was die Schätzung aussagt</h2><p>Trag den tatsächlich <strong>freien</strong> Speicher ein, nicht die Größe im Datenblatt. Wir rechnen die gerundete Paketgröße von GB in GiB um und schlagen einen groben Puffer für Laufzeit und Kontext auf. „Puffer vorhanden“ bedeutet, dass dein nutzbarer Speicher die obere Schätzung erreicht. Es ist kein Gerätetest und keine Garantie. Gerade bei langen Kontexten hängt der echte Bedarf stark von Modell und Laufzeit ab.</p>
 <p>Die Schätzung gilt für Text, ein Modell und eine Anfrage zugleich. Sie prüft keine Treiber, Geschwindigkeit, Bildverarbeitung oder Aufteilung auf CPU und GPU. Der Plattencheck vergleicht nur mit der gerundeten Downloadgröße; bereits vorhandene Dateien und temporärer Platz sind nicht berücksichtigt. Der Rechner scannt nichts und speichert oder überträgt keine Eingaben.</p>
 <details><summary>Geprüfte Ollama-Pakete und Originalquellen (__COUNT__)</summary><p>Stand: __DATE__. Kontext und Eingaben laut Ollama-Katalog, keine Aussage über den praktisch nutzbaren Kontext auf deinem Gerät. Andere Tags können abweichen.</p><ul>__SOURCES__</ul></details>
 <p class="lfit-info"><a href="https://docs.ollama.com/context-length">Ollama: Kontext und Speicher</a> · <a href="https://docs.ollama.com/faq">Ollama: Hinweise zu RAM und VRAM</a></p>
 </article></main><script id="local-fit-catalog" type="application/json">__CATALOG__</script><script defer src="/assets/local-ki-fit.js"></script>'''
 
+
+# The same planning allowance the interactive estimator uses (tools/local_fit/fit.js):
+# weights in GiB + a context/runtime buffer, rounded up to half a GiB.
+CONTEXTS = (2048, 4096, 8192, 16384, 32000)
+REFERENCE_SIZES = (1, 2, 4, 8, 14, 24, 32, 70)
+REFERENCE_CONTEXT = 4096
+
+
+def estimate(pkg_gb, context):
+    weights = pkg_gb * 1e9 / 2 ** 30
+    low = math.ceil((weights + 0.75 + context / 4096 * 0.25) * 2) / 2
+    high = math.ceil((weights * 1.15 + 1.25 + context / 4096 * 0.75) * 2) / 2
+    return low, high
+
+
+def _de(value):
+    return ('%.1f' % value).replace('.', ',')
+
+
+def reference_section():
+    rows = ''.join(
+        '<tr><td>%s GB</td><td>%s GiB</td><td>%s–%s GiB</td></tr>'
+        % (_de(gb).replace(',0', ''), _de(gb * 1e9 / 2 ** 30), _de(estimate(gb, REFERENCE_CONTEXT)[0]),
+           _de(estimate(gb, REFERENCE_CONTEXT)[1]))
+        for gb in REFERENCE_SIZES)
+    eight = estimate(8, REFERENCE_CONTEXT)
+    return (
+        '<h2>Wie viel Speicher braucht ein lokales Modell?</h2>'
+        '<p class="lfit-answer"><strong>Kurzantwort:</strong> Der Speicherbedarf besteht aus den Modellgewichten '
+        'plus einem Puffer für Kontext und Laufzeit. Ein Paket mit 8 GB braucht bei 4.096 Token Kontext etwa '
+        '%s bis %s GiB freien Speicher, ein Paket mit 24 GB etwa %s bis %s GiB. Als Faustregel gelten 10 bis 20 '
+        'Prozent Reserve zusätzlich zum reinen Gewichtsspeicher.</p>'
+        '<p>Gerechnet wird in GiB, weil Betriebssysteme und Laufzeiten so messen, die Paketgröße bei Ollama aber in '
+        'GB angegeben ist. Untere Grenze: Gewichte + 0,75 GiB + 0,25 GiB je 4.096 Token Kontext. Obere Grenze: '
+        '1,15 × Gewichte + 1,25 GiB + 0,75 GiB je 4.096 Token. Gerundet wird auf halbe GiB. Das sind '
+        'Planungswerte, keine Messung am Gerät: Architektur, Quantisierung und die eingesetzte Laufzeit verschieben '
+        'den echten Bedarf.</p>'
+        '<div class="lfit-tw"><table class="lfit-table"><caption>Referenzwerte bei 4.096 Token Kontext '
+        '(Planungswerte, keine Messung)</caption><thead><tr><th scope="col">Paketgröße</th>'
+        '<th scope="col">Gewichte</th><th scope="col">Bedarf mit Kontext und Puffer</th></tr></thead>'
+        '<tbody>%s</tbody></table></div>'
+        '<p class="lfit-info">Dieselbe Rechnung nutzt der Rechner oben; dort kannst du Kontext, Reserve und '
+        'Speichertyp selbst setzen. Quelle der Paketgrößen: <a href="https://ollama.com/library">Ollama-Bibliothek</a>.'
+        '</p>'
+        % (_de(eight[0]), _de(eight[1]), _de(estimate(24, REFERENCE_CONTEXT)[0]),
+           _de(estimate(24, REFERENCE_CONTEXT)[1]), rows))
 
 def render_body(catalog):
     def source_line(model):
@@ -55,6 +104,7 @@ def render_body(catalog):
     return (BODY.replace('__COUNT__', str(len(items)))
             .replace('__DATE__', date.fromisoformat(catalog['checked']).strftime('%d.%m.%Y'))
             .replace('__SOURCES__', ''.join(map(source_line, items)))
+            .replace('__REFERENCE__', reference_section())
             .replace('__CATALOG__', json.dumps(catalog, ensure_ascii=True).replace('<', r'\u003c')))
 
 

@@ -4,11 +4,15 @@ BASE = 'https://intelligenz-welt.de'
 ORG_ID = BASE + '/#org'
 PERSON_ID = 'https://philipp-paulik.de/#person'
 AUTHOR_URL = BASE + '/redakteur/philipp-paulik/'
+# Verified third-party reference to the magazine itself (AIBeat directory entry,
+# published 2026-12-05). The magazine runs no social profiles of its own, so the
+# author's profiles stay on the founder entity and are not copied here.
+LISTING_URL = 'https://www.aibeat.dev/news/intelligenz-welt-ai-news-and-model-radar'
 
 
 def organization():
-    # No sameAs until we have profiles of the magazine itself. The author's
-    # profiles describe a different entity, linked here as founder.
+    # sameAs carries only pages that describe this magazine. Everything else is a
+    # policy page on the site itself, which schema.org defines as absolute URLs.
     return {
         '@type': 'NewsMediaOrganization',
         '@id': ORG_ID,
@@ -20,6 +24,14 @@ def organization():
         'description': ('Unabhängiges deutschsprachiges KI-Magazin von Philipp Paulik: KI- und LLM-News, '
                         'Live-Radar trendender Open-Source-Modelle und Artikel zu Agenten, Modellen und Strategie.'),
         'alternateName': ['Intelligenz-Welt', 'IW'],
+        'sameAs': [LISTING_URL],
+        'masthead': BASE + '/redakteur/',
+        'publishingPrinciples': BASE + '/redaktion/',
+        'correctionsPolicy': BASE + '/korrekturen/',
+        'ethicsPolicy': BASE + '/transparenz/',
+        'actionableFeedbackPolicy': BASE + '/kontakt/',
+        'ownershipFundingInfo': BASE + '/ueber-uns/',
+        'missionCoveragePrioritiesPolicy': BASE + '/was-ist-intelligenz-welt/',
     }
 
 

@@ -21,12 +21,51 @@ def fmt_dot(iso):
  y,m,dd=str(iso).split('-');return '%d.%d.%s'%(int(dd),int(m),y)
 CSS='''
 /* Sourced portrait directory */
-.portraits{padding-top:34px;padding-bottom:48px}.portraits h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.03em;margin:16px 0}.portraits .p-lead{font-size:19px;max-width:760px;color:var(--p-muted);line-height:1.6}.p-topline{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p-ac)}.p-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.p-tabs a{font-size:13px;border:1px solid var(--p-line);border-radius:999px;padding:8px 15px;text-decoration:none}.p-tabs a[aria-current=page],.p-tabs a:hover{background:var(--p-fg);color:var(--p-bg)}.p-note{border:1px solid rgba(127,127,127,.28);background:var(--p-soft);padding:15px 18px;font-size:13px;line-height:1.6;margin:24px 0;color:var(--p-muted)}.p-filter{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:28px 0 18px}.p-filter label{font-size:12px;display:flex;flex-direction:column;gap:6px}.p-filter label:first-child{flex:1;min-width:180px}.p-filter input,.p-filter select{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--p-line);border-radius:8px;padding:9px 12px;background:var(--p-bg);color:var(--p-fg);width:100%}.p-filter input:focus-visible,.p-filter select:focus-visible{outline:3px solid var(--p-ac);outline-offset:2px}.p-count{font-size:12px;color:var(--p-muted)}.p-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.p-card{border:1px solid var(--p-line);padding:24px;border-radius:14px;min-width:0;background:var(--p-bg)}.p-logo{display:inline-flex;width:160px;height:64px;align-items:center;justify-content:flex-start;vertical-align:middle;margin:4px 0 12px;background:#fff;flex:none}.p-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}.p-logo-dark{background:#161616;padding:12px}.p-card .p-type{display:block;margin:0}.p-logo+.p-source{max-width:720px}.p-card:hover{border-color:var(--p-ac)}.p-card h2{font-size:21px;line-height:1.25;margin:14px 0 10px;letter-spacing:-.02em}.p-card h2 a{text-decoration:none}.p-card p{font-size:14px;color:var(--p-muted);margin:10px 0 18px}.p-avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--p-soft);color:var(--p-ac);border:1px solid var(--p-line);border-radius:12px;font-size:14px;font-weight:800}.p-type{font-size:11px;color:var(--p-muted);margin-left:10px}.p-link{font-size:13px;color:var(--p-ac);text-decoration:none}.p-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:32px;align-items:start;margin-top:32px}.p-panel{border:1px solid var(--p-line);border-radius:14px;padding:24px;margin-bottom:22px}.p-panel h2{margin:0 0 14px;font-size:21px;line-height:1.3}.p-panel p,.p-panel li{font-size:15px;line-height:1.75}.p-panel ul{padding-left:20px}.p-panel a{text-decoration:underline;text-underline-offset:3px}.p-facts{margin:0}.p-facts>div{padding:12px 0;border-top:1px solid var(--p-line)}.p-facts dt{font-size:12px;color:var(--p-muted)}.p-facts dd{font-size:15px;font-weight:600;margin:4px 0 0;overflow-wrap:anywhere}.p-source{font-size:12px!important;color:var(--p-muted);overflow-wrap:anywhere}.p-source li{font-size:13px}.p-scores{overflow:auto}.p-scores table{width:100%;font-size:14px;border-collapse:collapse}.p-scores th,.p-scores td{padding:12px;text-align:left;border-bottom:1px solid var(--p-line);vertical-align:top;min-width:110px}.p-scores td:first-child{width:auto}.p-scores td:last-child{min-width:200px}.p-scores td,.p-scores th{white-space:normal!important}.p-scores small{display:block;white-space:normal;font-size:12px;color:var(--p-muted);max-width:380px}[data-portrait-footer] a{display:inline!important}[data-portrait-footer]{font-size:12px}.p-empty{padding:24px;border:1px dashed var(--p-line);border-radius:12px;color:var(--p-muted)}.p-home{margin:30px auto;padding-top:24px;padding-bottom:24px;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line)}.p-home h2{font-size:23px;margin:0 0 8px}.p-home p{font-size:14px;color:var(--p-muted);margin:8px 0}.p-home .p-tabs{margin:16px 0 0}.p-breadcrumb{font-size:12px;color:var(--p-muted)}.p-breadcrumb a{text-decoration:none}.p-stand{font-size:12px;color:var(--p-muted);margin-top:20px}
+.portraits{padding-top:34px;padding-bottom:48px}.portraits h1{font-size:clamp(32px,5vw,56px);line-height:1.1;letter-spacing:-.03em;margin:16px 0}.portraits .p-lead{font-size:19px;max-width:760px;color:var(--p-muted);line-height:1.6}.p-topline{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--p-ac)}.p-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.p-tabs a{font-size:13px;border:1px solid var(--p-line);border-radius:999px;padding:8px 15px;text-decoration:none}.p-tabs a[aria-current=page],.p-tabs a:hover{background:var(--p-fg);color:var(--p-bg)}.p-note{border:1px solid rgba(127,127,127,.28);background:var(--p-soft);padding:15px 18px;font-size:13px;line-height:1.6;margin:24px 0;color:var(--p-muted)}.p-filter{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:28px 0 18px}.p-filter label{font-size:12px;display:flex;flex-direction:column;gap:6px}.p-filter label:first-child{flex:1;min-width:180px}.p-filter input,.p-filter select{font:inherit;font-size:15px;min-height:44px;border:1px solid var(--p-line);border-radius:8px;padding:9px 12px;background:var(--p-bg);color:var(--p-fg);width:100%}.p-filter input:focus-visible,.p-filter select:focus-visible{outline:3px solid var(--p-ac);outline-offset:2px}.p-count{font-size:12px;color:var(--p-muted)}.p-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.p-card{border:1px solid var(--p-line);padding:24px;border-radius:14px;min-width:0;background:var(--p-bg)}.p-logo{display:inline-flex;width:160px;height:64px;align-items:center;justify-content:flex-start;vertical-align:middle;margin:4px 0 12px;background:#fff;flex:none}.p-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}.p-logo-dark{background:#161616;padding:12px}.p-card .p-type{display:block;margin:0}.p-logo+.p-source{max-width:720px}.p-card:hover{border-color:var(--p-ac)}.p-card h2{font-size:21px;line-height:1.25;margin:14px 0 10px;letter-spacing:-.02em}.p-card h2 a{text-decoration:none}.p-card p{font-size:14px;color:var(--p-muted);margin:10px 0 18px}.p-avatar{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;background:var(--p-soft);color:var(--p-ac);border:1px solid var(--p-line);border-radius:12px;font-size:14px;font-weight:800}.p-type{font-size:11px;color:var(--p-muted);margin-left:10px}.p-link{font-size:13px;color:var(--p-ac);text-decoration:none}.p-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(230px,1fr);gap:32px;align-items:start;margin-top:32px}.p-panel{border:1px solid var(--p-line);border-radius:14px;padding:24px;margin-bottom:22px}.p-panel h2{margin:0 0 14px;font-size:21px;line-height:1.3}.p-panel p,.p-panel li{font-size:15px;line-height:1.75}.p-panel ul{padding-left:20px}.p-panel a{text-decoration:underline;text-underline-offset:3px}.p-facts{margin:0}.p-facts>div{padding:12px 0;border-top:1px solid var(--p-line)}.p-facts dt{font-size:12px;color:var(--p-muted)}.p-facts dd{font-size:15px;font-weight:600;margin:4px 0 0;overflow-wrap:anywhere}.p-source{font-size:12px!important;color:var(--p-muted);overflow-wrap:anywhere}.p-source li{font-size:13px}.p-scores{overflow:auto}.p-scores table{width:100%;font-size:14px;border-collapse:collapse}.p-scores th,.p-scores td{padding:12px;text-align:left;border-bottom:1px solid var(--p-line);vertical-align:top;min-width:110px}.p-scores td:first-child{width:auto}.p-scores td:last-child{min-width:200px}.p-scores td,.p-scores th{white-space:normal!important}.p-scores small{display:block;white-space:normal;font-size:12px;color:var(--p-muted);max-width:380px}[data-portrait-footer] a{display:inline!important}[data-portrait-footer]{font-size:12px}.p-empty{padding:24px;border:1px dashed var(--p-line);border-radius:12px;color:var(--p-muted)}.p-home{margin:30px auto;padding-top:24px;padding-bottom:24px;border-top:1px solid var(--p-line);border-bottom:1px solid var(--p-line)}.p-home h2{font-size:23px;margin:0 0 8px}.p-home p{font-size:14px;color:var(--p-muted);margin:8px 0}.p-home .p-tabs{margin:16px 0 0}.p-breadcrumb{font-size:12px;color:var(--p-muted)}.p-breadcrumb a{text-decoration:none}.p-stand{font-size:12px;color:var(--p-muted);margin-top:20px}.p-answer{border-left:3px solid var(--p-ac);padding:2px 0 2px 14px;margin:16px 0 4px;font-size:16px;line-height:1.65;max-width:780px}.p-facts-tw{overflow-x:auto}.p-facts-table{width:100%;border-collapse:collapse;font-size:15px}.p-facts-table th{text-align:left;font-weight:600;color:var(--p-muted);font-size:12px;padding:10px 14px 10px 0;border-top:1px solid var(--p-line);vertical-align:top;white-space:nowrap}.p-facts-table td{padding:10px 0;border-top:1px solid var(--p-line);font-weight:600;overflow-wrap:anywhere}#faq h3{font-size:16px;line-height:1.4;margin:16px 0 4px}#faq h3:first-of-type{margin-top:0}#faq p{margin:0 0 4px}
 @media(max-width:900px){.p-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.p-layout{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:540px){.p-grid{grid-template-columns:minmax(0,1fr)}.p-card,.p-panel{padding:20px}.portraits{padding-top:24px}.portraits .p-lead{font-size:17px}.p-filter label{flex:1;min-width:100%}.p-tabs{gap:8px}.p-tabs a{font-size:12px;padding:8px 12px}}
 '''
 FILTER_JS='''(function(){var q=document.getElementById('pq'),s=document.getElementById('pc'),a=Array.from(document.querySelectorAll('[data-portrait]')),count=document.getElementById('pcount'),empty=document.getElementById('pempty');if(!q)return;function n(t){return t.toLocaleLowerCase('de').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'')}function f(){var term=n(q.value),c=s?s.value:'';var hits=0;a.forEach(function(x){var ok=n(x.textContent).includes(term)&&(!c||x.dataset.company===c);x.hidden=!ok;if(ok)hits++});count.textContent=hits+' von '+a.length+' Portraits';empty.hidden=hits!==0}q.addEventListener('input',f);if(s)s.addEventListener('change',f);f()})();'''
 KINDS={'companies':('Unternehmen','unternehmen'),'models':('KI-Modelle','ki-modelle'),'benchmarks':('Benchmarks','benchmarks')}
+# Answer-shaped questions built strictly from the reviewed facts of a portrait.
+# Only labels with an unambiguous reading get a template; everything else stays out.
+FAQ_LABELS={
+ 'Kontextfenster':'Wie groß ist das Kontextfenster von %s?',
+ 'Kontext':'Wie groß ist das Kontextfenster von %s?',
+ 'Maximale Ausgabe':'Wie viele Token kann %s höchstens ausgeben?',
+ 'Parameter':'Wie viele Parameter hat %s?',
+ 'Parameter gesamt / aktiv':'Wie viele Parameter hat %s, und wie viele davon sind aktiv?',
+ 'Lizenz':'Unter welcher Lizenz steht %s?',
+ 'Lizenz der Gewichte':'Unter welcher Lizenz stehen die Gewichte von %s?',
+ 'Gewichtslizenz':'Unter welcher Lizenz stehen die Gewichte von %s?',
+ 'API-ID':'Unter welcher Modell-ID ist %s über die API erreichbar?',
+ 'Eingabe → Ausgabe':'Welche Ein- und Ausgaben unterstützt %s?',
+ 'Veröffentlicht':'Wann wurde %s veröffentlicht?',
+ 'Veröffentlichung':'Wann wurde %s veröffentlicht?',
+}
+def portrait_faq(x):
+ rich=x.get('rich_model') or {}
+ pairs=rich.get('faq') or (x.get('rich') or {}).get('faq') or []
+ out=[]
+ for item in pairs:
+  if isinstance(item,(list,tuple)) and len(item)>=2:out.append((str(item[0]),str(item[1])))
+  elif isinstance(item,dict):
+   q=item.get('q') or item.get('question');a=item.get('a') or item.get('answer')
+   if q and a:out.append((str(q),str(a)))
+ if out:return out[:6]
+ faqs=[('Was ist %s?'%x['name'],x['summary'])];seen=set()
+ for f in x.get('facts',[]):
+  t=FAQ_LABELS.get(f['label'])
+  if not t or f['label'] in seen:continue
+  seen.add(f['label']);faqs.append((t%x['name'],f['value']))
+  if len(faqs)>=5:break
+ return faqs
+def answer_box(x):
+ key=[f for f in x.get('facts',[]) if f['label'] in ('Kontextfenster','Kontext','Parameter','Lizenz','Eingabe → Ausgabe','API-ID')][:3]
+ tail=''
+ if key:
+  tail=' Auf einen Blick: %s.'%', '.join('%s %s'%(f['label'],f['value']) for f in key)
+ return '<p class="p-answer"><strong>Kurz:</strong> %s%s</p>'%(E(x['summary']),E(tail))
 def validate(d):
  assert d['schema_version']==1
  for group in ['companies','models','benchmarks']:
@@ -124,6 +163,7 @@ def render(site,out):
   docs.append({'t':label+' im Portrait','u':p,'k':'Verzeichnis','d':intro,'g':label,'x':intro,'ts':0,'dt':fmt_dot(d['reviewed'])})
   for x in d[g]:
    p=path(g,x['slug']);keys=list(x['sources']);body='<div class="p-topline">%s · Portrait</div><h1>%s</h1><p class="p-lead">%s</p><p class="p-stand">Quellen geprüft am %s · Redaktion: Philipp Paulik</p>'%(label,E(x['name']),E(x['summary']),fmt_de(x.get('checked') or (x.get('rich_model') or {}).get('checked') or d['reviewed']))
+   body+=answer_box(x)
    if g=='models':
     co=next(c for c in d['companies'] if c['slug']==x['company']);body+='<p><a class="p-link" href="%s">%s: %s →</a></p>'%(path('companies',co['slug']),'Herausgeber der Variante' if x.get('variant_publisher') is True else 'Beteiligte Forschungseinrichtung' if x['slug']=='changewam-libero' and co['slug']=='shanghai-ai-laboratory' else 'Entwickler',E(co['name']))
    body+='<div class="p-layout"><div><section class="p-panel"><h2>%s</h2><p>%s</p></section>'%('Technische Einordnung' if technical else 'Kurz erklärt',E(x['detail'] if technical or g=='models' else x['summary']))
@@ -146,12 +186,15 @@ def render(site,out):
     linked=[m for m in d['models'] if m['company']==x['slug']]
     if linked:
      body+='<section class="p-panel"><h2>Modelle im Verzeichnis</h2><ul>'+''.join('<li><a href="%s">%s</a> · %s</li>'%(path('models',m['slug']),E(m['name']),E(m['summary'])) for m in linked)+'</ul></section>'
+   faqs=portrait_faq(x)
+   if faqs and not (x.get('rich_model') or x.get('rich')):
+    body+='<section class="p-panel" id="faq"><h2>Häufige Fragen</h2>'+''.join('<h3>%s</h3><p>%s</p>'%(E(q),E(a)) for q,a in faqs)+'<p class="p-source">Antworten aus den unten verlinkten Quellen; Stand je Quelle.</p></section>'
    body+='</div><aside>'
    if g!='benchmarks':
-    facts=x['facts'] if technical or g=='models' else x['facts'][:2];body+='<section class="p-panel"><h2>Steckbrief</h2><dl class="p-facts">'
+    facts=x['facts'] if technical or g=='models' else x['facts'][:2];body+='<section class="p-panel"><h2>Steckbrief</h2><div class="p-facts-tw"><table class="p-facts-table"><tbody>'
     for f in facts:
-     keys.append(f['source']);body+='<div><dt>'+E(f['label'])+'</dt><dd>'+E(f['value'])+'</dd></div>'
-    body+='</dl><p class="p-source">Angaben laut den unten verlinkten Primärquellen.</p></section>'
+     keys.append(f['source']);body+='<tr><th scope="row">'+E(f['label'])+'</th><td>'+E(f['value'])+'</td></tr>'
+    body+='</tbody></table></div><p class="p-source">Angaben laut den unten verlinkten Primärquellen.</p></section>'
    body+=refs(keys)+'</aside></div>'
    if g=='models' and x.get('rich_model'):body=body.split('<div class="p-layout">')[0]+rich_model(x,d,technical)+refs(keys)
    if g in ('models','companies') and not x.get('rich') and not x.get('rich_model'):body+=ecosystem(x,d)
@@ -166,7 +209,7 @@ def render(site,out):
    published=x.get('published','2026-10-19')
    citations=[d['sources'][k]['url'] for k in dict.fromkeys(keys)]
    company=(path('companies',co['slug']),co['name']) if g=='models' else None
-   ld=portrait_schema(base,p,path(g),label,x['name'],x['summary'],g,x,published,checked,citations,company) if not technical else {'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':published,'dateModified':checked,'author':{'@type':'Person','name':'Philipp Paulik'},'citation':citations,'mainEntityOfPage':base+p}
+   ld=portrait_schema(base,p,path(g),label,x['name'],x['summary'],g,x,published,checked,citations,company,faq=faqs) if not technical else {'@context':'https://schema.org','@type':'Article','headline':x['name']+' im Portrait','description':x['summary'],'datePublished':published,'dateModified':checked,'author':{'@type':'Person','name':'Philipp Paulik'},'citation':citations,'mainEntityOfPage':base+p}
    if not technical and g in ('models','companies'):
     from iw_workbooks import card as dossier
     card_html,product=dossier(x['slug'],KINDS[g][1])

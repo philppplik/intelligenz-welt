@@ -1,7 +1,7 @@
 """Structured data mirrors the visible editorial portrait and breadcrumb trail."""
 
 def portrait_schema(base, path, index, label, title, summary, group, row,
-                    published, checked, citations, company=None):
+                    published, checked, citations, company=None, faq=None):
     canonical = base+path
     entity_id = canonical + ('#organization' if group == 'companies' else '#model' if group == 'models' else '#benchmark')
     subject = {'@type':'Organization' if group=='companies' else 'Thing',
@@ -20,4 +20,10 @@ def portrait_schema(base, path, index, label, title, summary, group, row,
     breadcrumb={'@type':'BreadcrumbList','@id':canonical+'#breadcrumb',
                 'itemListElement':[{'@type':'ListItem','position':i,'name':name,'item':base+url}
                                    for i,(name,url) in enumerate([('Intelligenz Welt','/'),(label,index),(title,path)],1)]}
-    return {'@context':'https://schema.org','@graph':[article,subject,breadcrumb]}
+    graph = [article, subject, breadcrumb]
+    # The visible question block is mirrored here so answer engines can quote it.
+    if faq:
+        graph.append({'@type':'FAQPage','@id':canonical+'#faq',
+                      'mainEntity':[{'@type':'Question','name':q,
+                                     'acceptedAnswer':{'@type':'Answer','text':a}} for q, a in faq]})
+    return {'@context':'https://schema.org','@graph':graph}

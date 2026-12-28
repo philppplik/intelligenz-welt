@@ -227,6 +227,9 @@ add_pillar_backlinks(OUT)
 # English pilot (/en/): handpicked portraits, subdirectory + hreflang.
 subprocess.check_call([sys.executable,'../tools/en_pilot.py',OUT])
 
+# Reciprocal hreflang between the German and English hubs (idempotent post-pass).
+subprocess.check_call([sys.executable,'../tools/iw_hreflang.py',OUT])
+
 # Final isolated pass: advertising, consent and activation gates (no third-party code by default).
 subprocess.check_call([sys.executable,'../tools/monetization.py',OUT])
 

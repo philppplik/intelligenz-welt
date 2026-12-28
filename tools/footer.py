@@ -45,7 +45,7 @@ def main(out):
         '<button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>'
         '<a href="/werben/">Werben &amp; Kooperationen</a><a href="/werbung/">Werbung &amp; Affiliate</a><a href="/kontakt/">Kontakt</a></div>'
         '</div></div><div class="iwf-rule"></div><div class="iwf-bottom"><div>'
-        '<p>© %d Intelligenz Welt</p><p style="margin:6px 0 0"><b>Schwesterseite:</b> <a href="https://kifachblatt.de">KI Fachblatt (kifachblatt.de), deutschsprachiges KI-Fachmagazin</a></p></div></div></div></footer>')
+        '<p>© %d Intelligenz Welt</p><p style="margin:6px 0 0">Herausgeber und verantwortlich für den Inhalt: <a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></p><p style="margin:6px 0 0"><b>Schwesterseite:</b> <a href="https://kifachblatt.de">KI Fachblatt (kifachblatt.de), deutschsprachiges KI-Fachmagazin</a></p></div></div></div></footer>')
     import datetime
     year = datetime.datetime.now().year
     n = 0
