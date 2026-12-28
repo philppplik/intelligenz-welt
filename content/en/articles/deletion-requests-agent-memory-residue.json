@@ -1,0 +1,111 @@
+{
+  "slug": "deletion-requests-agent-memory-residue",
+  "lang": "en",
+  "type": "news",
+  "title": "Deleting in agent memory: what stays behind",
+  "dek": "A test examines what remains in an agent's memory after a deletion request. Even a complete cascade does not stop the erased fact being inferred.",
+  "published": "2026-12-28T08:15:00+01:00",
+  "modified": "2026-12-28T08:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agents",
+    "Memory",
+    "Privacy"
+  ],
+  "key_takeaways": [
+    "Memory systems rewrite user facts into summaries and indexes, so deletion is more than removing one entry. [1]",
+    "A complete deletion cascade removes every copy; with no independent support left, the fact is not recovered. [1]",
+    "If one entry naming a near-identifying landmark stays, the deleted city is still produced in 98.5 percent of requests. [1]"
+  ],
+  "hero": {
+    "alt": "A hand erasing a handwritten line on a card, with the erased line faintly visible underneath",
+    "caption": "A hand erasing a handwritten line on a card, with the erased line faintly visible underneath.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tell an AI assistant to forget something and you expect it to be gone. A new test shows how hard that is: even when deletion runs through every dependency, the erased fact can often be inferred from what remains. The work appeared on arXiv on 24 December. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why deleting is not erasing"
+    },
+    {
+      "t": "p",
+      "x": "Memory systems for agents do not just store what a user said. They keep rewriting it into summaries, entity indexes for people and places, and inferred conclusions. A deletion request is only satisfied if the fact can no longer be reconstructed from the remaining store. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The authors split the leftovers into three kinds. Copies are further transcriptions of the same fact. Lineage means entries derived from the deleted one, such as summaries and index entries. The third kind is the interesting one: entries that are harmless on their own but together support exactly the deleted fact. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the test is built"
+    },
+    {
+      "t": "p",
+      "x": "Earlier audits had a problem: how strongly a deleted fact was supported elsewhere was fixed by the data rather than by the experimental design, so it was unclear how much a complete deletion cascade can remove. The new setup, called Remnant, sets the independent support of each deleted fact by design and compares deletion policies that differ only in which entries they touch. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Recovery is measured against two extremes, the full store and the empty one, so each leftover can be assigned to one of the three kinds. The experiment runs on 200 fictional users with a single open-weight model of 27 billion parameters. Code and implementation are released. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What a complete cascade achieves"
+    },
+    {
+      "t": "p",
+      "x": "When deletion runs through all dependencies, every copy disappears. With no independent support elsewhere in the store, the deleted fact is never recovered. That is the good part: with a clean chain, deletion works. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The break comes from outside. If even one entry remains that names a well-known landmark, and that landmark almost identifies the city, the deleted city is still produced in 98.5 percent of requests when the reader is told to give its best guess. The entry itself does not name the city. The support comes from the combination. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Summaries write back"
+    },
+    {
+      "t": "p",
+      "x": "Two further findings concern day-to-day operation. Recomputed summaries sometimes write the city back into the store although the entry was deleted. And an audit that asks one yes-or-no question per retained item does not lower the hit rate. Checking automatically whether the fact still appears somewhere therefore misses the inference. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The work offers no solution but a clean decomposition of the problem, and it says itself that every memory system must decide whether to track dependencies more completely or widen the scope of deletion. Its limits are clear: 200 invented users, a single open model with 27 billion parameters, a fixed reader with a fixed instruction. The 98.5 percent figure holds for exactly this setup with a landmark that nearly identifies the city, not as a general hit rate. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For products with memory the message is still practical: a deletion that removes the one entry is not a deletion. And the check afterwards has to look for what can be inferred from the rest, not only for what is still written there. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Decomposing the Residue of Deletion Requests in Agent Memory (arXiv 2612.41075)",
+      "url": "https://arxiv.org/abs/2612.41075",
+      "publisher": "arXiv",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Remnant, full text (v1)",
+      "url": "https://arxiv.org/html/2612.41075v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is deleting the entry enough?",
+      "a": "No. Copies, derived summaries and several harmless entries together can keep supporting the deleted fact. [1]"
+    },
+    {
+      "q": "Does the 98.5 percent figure generalise?",
+      "a": "No. It holds for the test setup with one remaining entry that nearly identifies the city and a reader told to guess. [1]"
+    }
+  ]
+}
