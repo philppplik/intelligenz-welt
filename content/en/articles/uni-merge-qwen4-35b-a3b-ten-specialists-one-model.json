@@ -1,0 +1,135 @@
+{
+  "slug": "uni-merge-qwen4-35b-a3b-ten-specialists-one-model",
+  "lang": "en",
+  "type": "news",
+  "title": "Uni-Merge Qwen4-35B-A3B: Ten Specialists Merged Into One Model",
+  "dek": "inclusionAI fused ten Apache 2.0 specialists on Qwen4-35B-A3B into one sparse MoE checkpoint with no retraining. Maker scores rise most on security tests, and official GGUF builds are included.",
+  "published": "2026-12-28T08:13:07+01:00",
+  "modified": "2026-12-28T08:13:07+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Uni-Merge",
+    "inclusionAI",
+    "Qwen4-35B-A3B",
+    "model merging",
+    "CalibFlow",
+    "open weights",
+    "Apache 2.0",
+    "GGUF",
+    "llama.cpp",
+    "sparse MoE"
+  ],
+  "key_takeaways": [
+    "inclusionAI published Uni-Merge-Qwen4-35B-A3B-General-10in1 on Hugging Face on 27 December 2026 under Apache 2.0, fusing ten specialists built on Qwen4-35B-A3B into one sparse MoE checkpoint. [1][2]",
+    "The ten inputs are three full BF16 fine-tunes and seven PEFT LoRA or surgical adapters, merged with the CalibFlow method with, the maker says, zero retraining and zero inference overhead. [1][3]",
+    "In inclusionAI's own evaluation, the All-19 core average rises from 75.13 to 77.64, with SecEval up 17.40 points and C-Eval up 16.27 points against the base model. [1]",
+    "The repository holds 105.9 GiB of BF16 safetensors plus official GGUF builds: Q8_0 at 55.33 GiB and Q4_K_M at 41.10 GiB, with an 857.6 MiB vision projector. [1][2]",
+    "The maker says offloading the per-layer embedding table to host RAM lets the Q4_K_M build run on a single 24 GB GPU or an Apple Silicon Mac. [1][2]",
+    "All benchmark and perplexity figures are maker-reported and compare against the base model, so how much of each individual specialist survives the merge still needs independent checks. [1][4]"
+  ],
+  "hero": {
+    "alt": "Several blue tributary streams braiding through dark wet stones and pine forest into one wide calm river in an alpine valley at evening light",
+    "caption": "Ten specialists, one checkpoint: Uni-Merge fuses Qwen4-35B-A3B fine-tunes and adapters without retraining. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "inclusionAI has published Uni-Merge-Qwen4-35B-A3B-General-10in1 on Hugging Face, a vision-language checkpoint made by merging ten open specialists that all start from Qwen4-35B-A3B. The GGUF companion repository is dated 27 December 2026, the license is Apache 2.0, and the result is a single sparse mixture of experts checkpoint in bfloat16 rather than a new architecture. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What went into the merge"
+    },
+    {
+      "t": "p",
+      "x": "The roster mixes three full BF16 fine-tunes with seven PEFT LoRA or surgical adapters, spanning math and general reasoning, software engineering, GUI and computer use, security, creative writing, concise tool calling, deep reasoning distillation and video temporal grounding. The full fine-tunes are Swift-Qwen4-35B-A3B, ThinkingCap-Qwen4-35B-A3B and inclusionAI's own Agent-Venus-35BA3B, and the card states that all ten inputs are Apache 2.0. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The merging method is CalibFlow, described on the card as base-anchored sparse MoE hybrid merging. The arXiv paper behind it, submitted on 23 December 2026, combines a weight-based proxy with prompt activations to decide where to match each specialist, and can include the pretrained base model as a zero-target boundary on unlabeled general prompts. The authors report tests across four pretrained base models from two architecture families, merging 4 to 16 experts. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Maker scores, largest where specialists were added"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "All-19 core average: 75.13 for the base model to 77.64 for the merge, a gain of 2.51 points in inclusionAI's evaluation. [1]",
+        "Security: SecEval 60.60 to 78.00 and CTI-MCQ 63.00 to 74.40, the two largest gains on the card. [1]",
+        "General: C-Eval 59.81 to 76.08 and IFEval 76.34 to 81.70, while vision gains are smaller, with MMMU 76.78 to 77.78. [1]",
+        "Coding and tools: HumanEval+ 87.80 to 90.85, LiveCodeBench 48.00 to 50.86 and BFCL-v3 84.27 to 86.29. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Read those numbers as maker-reported. The card notes unified BF16 serving with thinking enabled where applicable, but the comparison is against the base model, not against each specialist on its home turf. A merge can beat the base everywhere shown and still give back part of a specialist's edge, and the card's headline tables focus on gains. Independent reproduction on your own prompts is the check that matters before this replaces a specialist in a pipeline. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Running it locally"
+    },
+    {
+      "t": "p",
+      "x": "The main repository holds both formats. BF16 safetensors at the root take 105.9 GiB and work with transformers, vLLM and SGLang, while the gguf folder carries official imatrix GGUF builds with sensitive layers protected: Q8_0 at 55.33 GiB in three shards, Q4_K_M at 41.10 GiB in two shards, and an unquantized mmproj-F16 vision tower at 857.6 MiB. Held-out perplexity is reported at 8.4495 for BF16, 8.4880 for Q8_0 and 8.4787 for Q4_K_M, again as maker measurements. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "For smaller machines, inclusionAI points to offloading Qwen4's per-layer embedding lookup table to host RAM, which the maker says lets Q4_K_M run smoothly on a single 24 GB GPU or an Apple Silicon Mac. Treat that as a setup to verify at your context length, since the file itself is 41.10 GiB before the vision projector. The Uni-merge toolkit behind the release is also open source under Apache 2.0, with 17 merging methods including CalibFlow, so the recipe can be inspected and rerun on other specialists. [1][2][4]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Uni-Merge-Qwen4-35B-A3B-General-10in1?",
+      "a": "A sparse MoE vision-language checkpoint from inclusionAI that fuses ten Apache 2.0 specialists built on Qwen4-35B-A3B into one bfloat16 model, published on Hugging Face in December 2026. [1][2]"
+    },
+    {
+      "q": "Was the merged model retrained?",
+      "a": "No. inclusionAI says the CalibFlow merge needs zero retraining and adds zero inference overhead, combining three full BF16 fine-tunes and seven LoRA or surgical adapters. [1][3]"
+    },
+    {
+      "q": "How much did scores improve?",
+      "a": "In the maker's evaluation the All-19 core average rises from 75.13 to 77.64 against the base model, with SecEval up 17.40 points and C-Eval up 16.27 points. [1]"
+    },
+    {
+      "q": "What files can I download?",
+      "a": "BF16 safetensors at 105.9 GiB, plus official GGUF builds: Q8_0 at 55.33 GiB, Q4_K_M at 41.10 GiB and an 857.6 MiB mmproj-F16 vision projector. [1][2]"
+    },
+    {
+      "q": "Can it run on a 24 GB GPU?",
+      "a": "The maker says yes for Q4_K_M if the per-layer embedding table is offloaded to host RAM, but verify memory use at your own context length. [1][2]"
+    },
+    {
+      "q": "What license applies?",
+      "a": "Apache 2.0 for the checkpoint, the GGUF builds and the Uni-merge toolkit, according to the model cards and repository. [1][2][4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "publisher": "inclusionAI on Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF",
+      "publisher": "inclusionAI on Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1-GGUF",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "CalibFlow: Self-Calibrated Spectral Flow for Training-Free Model Merging",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.38977",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "inclusionAI/Uni-merge",
+      "publisher": "inclusionAI on GitHub",
+      "url": "https://github.com/inclusionAI/Uni-merge",
+      "accessed": "2026-12-28"
+    }
+  ]
+}
