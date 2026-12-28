@@ -1,0 +1,127 @@
+{
+  "slug": "sand-ai-magi-2-betrieb",
+  "lang": "de",
+  "type": "news",
+  "title": "MAGI-2 braucht acht Karten mit 240 Gigabyte",
+  "dek": "Der Transformer belegt 965 Gigabyte, dazu kommen vier fremde Bausteine. Ohne acht Karten mit je rund 240 Gigabyte startet das Modell nicht.",
+  "published": "2026-12-29T00:13:00+01:00",
+  "modified": "2026-12-29T00:13:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Sand AI",
+    "Videogenerierung",
+    "Betrieb"
+  ],
+  "key_takeaways": [
+    "Der Betrieb verlangt acht Grafikkarten mit je rund 240 GB; Karten mit 80 oder 141 GB können die Gewichte nicht halten. [1]",
+    "Jede Karte hält etwa 146 GB Gewichte, die Spitze liegt bei rund 195 GB, bei langen 720p-Clips bis 233 GB. [1]",
+    "Mit NVFP4-Experten sank der Spitzenbedarf im vLLM-Test von 166,98 auf 89,41 Gibibyte, die Rechenzeit blieb praktisch gleich. [3]"
+  ],
+  "hero": {
+    "alt": "Servergehäuse mit acht dicht gesetzten Beschleunigerkarten und dicken Stromkabeln",
+    "caption": "Servergehäuse mit acht dicht gesetzten Beschleunigerkarten und dicken Stromkabeln.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "MAGI-2 lässt sich nicht auf einer Workstation betreiben. Das Repository nennt als Voraussetzung acht Grafikkarten mit je rund 240 Gigabyte Speicher; Karten mit 80 oder 141 Gigabyte können die Gewichte nicht halten. Wer das Modell ausprobieren will, braucht also eine Maschine, wie sie sonst für das Training großer Modelle gebaut wird. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo der Speicher hingeht"
+    },
+    {
+      "t": "p",
+      "x": "Jede der acht Karten hält etwa 146 Gigabyte der Gewichte in bf16. Die Spitze liegt bei rund 195 Gigabyte auf der ersten Karte, und zwar in dem Moment, in dem der Textencoder läuft. Nur lange Clips in 720 Zeilen gehen darüber hinaus, bis etwa 233 Gigabyte bei 30 Sekunden und 25 Bildern pro Sekunde. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Dazu kommen die Bausteine, die nicht im Modellrepository liegen. Der Textencoder Qwen3.5-27B belegt 56 Gigabyte, das Videomodell für die erste Bildfläche 2,8 Gigabyte, das Audiomodell 0,6 Gigabyte und der Turbo-Decoder 0,4 Gigabyte. Zusammen mit den 965 Gigabyte des Transformers sind das rund 1.025 Gigabyte an Dateien, die vor dem ersten Lauf heruntergeladen werden müssen. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Software verlangt"
+    },
+    {
+      "t": "p",
+      "x": "Verlangt werden PyTorch 2.9 mit CUDA 13.0, flash-attn ab Version 2.7.4 und cuDNN ab Version 9.15. Der Hinweis auf cuDNN ist praktisch: Ältere Fassungen bringen die bf16-3D-Faltungen der beiden VAE-Schichten in den Speichernotstand. Der Textencoder braucht zusätzlich eine feste Version der Transformers-Bibliothek. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Für den Einstieg gibt es ein Container-Abbild auf Docker Hub, gebaut auf dem NVIDIA-Image 25.10. Es enthält nur die Abhängigkeiten; Code und Gewichte werden beim Start eingehängt. Wer selbst baut, kann den Commit im Abbild vermerken lassen und hinterher unter einer festen Pfadangabe nachlesen, welcher Stand enthalten ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Quantisierung bringt"
+    },
+    {
+      "t": "p",
+      "x": "Am Tag der Freigabe hat das vLLM-Team MAGI-2 in seiner Omni-Variante zum Laufen gebracht und einen Lauf auf acht B300-Karten dokumentiert. Derselbe Zehn-Sekunden-Clip in 720p brauchte in der Standardgenauigkeit 166,98 Gibibyte Spitze und 116,05 Sekunden. Mit Experten in NVFP4 sank der Spitzenbedarf auf 89,41 Gibibyte, die Zeit auf 111,58 Sekunden. Die Zwischenstufe MXFP8 lag bei 114,73 Gibibyte und 114,15 Sekunden. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Bemerkenswert ist das Verhältnis: Fast die Hälfte des Speichers lässt sich einsparen, ohne dass die Rechenzeit leidet. Das Team schreibt selbst dazu, dass jede Konfiguration nur einmal gemessen wurde und der Zeitunterschied von 1,78 Sekunden nicht als belastbare Beschleunigung zu lesen ist. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Wer MAGI-2 produktiv betreiben will, plant am besten in Karten mit 240 Gigabyte und in Quantisierung. Die Speicherersparnis durch NVFP4 ist der einzige dokumentierte Weg, mit deutlich kleineren Maschinen auszukommen, und selbst dann bleibt es ein Mehrkartensystem. Für einzelne Tests ist das Modell damit nichts für den Heimrechner, sondern eine Sache für Institute und Firmen mit eigener Beschleunigerflotte. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Offen bleibt die Frage nach dem Betrieb auf weniger Karten. Das Repository nennt keine Variante für vier Karten, und die verfügbaren Messungen stammen von einem einzelnen Lauf. Wer kleinere Maschinen einsetzen will, muss selbst messen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SandAI-org/MAGI-2 auf GitHub, Betriebsanleitung",
+      "url": "https://github.com/SandAI-org/MAGI-2",
+      "publisher": "GitHub",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Sand AI: MAGI-2, Modellkarte mit Bausteinen und Speicherbedarf",
+      "url": "https://huggingface.co/sand-ai/MAGI-2",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 Support",
+      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+      "publisher": "vLLM",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Läuft MAGI-2 auf einer einzelnen Karte?",
+      "a": "Nein. Acht Karten mit je rund 240 Gigabyte sind Pflicht; Karten mit 80 oder 141 Gigabyte können die Gewichte nicht aufnehmen. [1]"
+    },
+    {
+      "q": "Hilft Quantisierung?",
+      "a": "Ja, laut vLLM-Test sinkt der Spitzenbedarf mit NVFP4-Experten von 166,98 auf 89,41 Gibibyte bei praktisch gleicher Rechenzeit. Gemessen wurde jede Konfiguration einmal. [3]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Der Transformer belegt 965 Gigabyte, dazu kommen vier fremde Bausteine. Ohne acht Karten mit je rund 240 Gigabyte startet das Modell nicht.",
+  "related": [
+    "sand-ai-magi-2-start-gewichte",
+    "sand-ai-magi-2-architektur",
+    "sand-ai-magi-2-lizenz"
+  ],
+  "short_answer": "MAGI-2 verlangt acht Grafikkarten mit je rund 240 Gigabyte Speicher, weil jede Karte etwa 146 Gigabyte Gewichte hält und die Spitze bei rund 195 Gigabyte liegt. Mit den vier fremden Bausteinen kommen rund 1.025 Gigabyte an Dateien zusammen. Im vLLM-Test sank der Spitzenbedarf mit NVFP4-Experten auf 89,41 Gibibyte bei praktisch gleicher Rechenzeit.",
+  "internal_link_proposals": [
+    "sand-ai-magi-2-start-gewichte",
+    "sand-ai-magi-2-architektur",
+    "sand-ai-magi-2-lizenz"
+  ],
+  "backlink_proposals": [
+    "sand-ai-magi-2-start-gewichte",
+    "sand-ai-magi-2-architektur"
+  ]
+}
