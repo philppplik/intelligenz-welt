@@ -1,129 +1,129 @@
 {
-  "slug": "sand-ai-magi-2-architektur",
-  "lang": "de",
-  "type": "news",
-  "title": "Wie MAGI-2 Bild und Ton in einer Folge rechnet",
-  "dek": "Video, Ton und Text liegen im Modell als eine Tokenfolge auf gemeinsamer Zeitachse. Daraus erklärt sich, warum 27 Milliarden aktive Parameter reichen.",
-  "published": "2026-12-29T00:12:00+01:00",
-  "modified": "2026-12-29T00:12:00+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Sand AI",
-    "Videogenerierung",
-    "Architektur"
-  ],
-  "key_takeaways": [
-    "MAGI-2 hat 40 Schichten; die Schichten 2 bis 37 sind Mischungsexperten mit 256 Experten pro Kopf, acht davon aktiv pro Token. [1]",
-    "Video, Ton und Text bilden eine gemeinsame Tokenfolge; ein Zehn-Sekunden-Clip in 720p ergibt 226.800 Videotoken und 431 Audiotoken. [3]",
-    "Bild und Ton werden in 16 Schritten gemeinsam entrauscht und danach getrennt dekodiert. [3]"
-  ],
-  "hero": {
-    "alt": "Filmstreifen und Tonband, zu einem Strang geflochten",
-    "caption": "Filmstreifen und Tonband, zu einem Strang geflochten.",
-    "ai_generated": true
+ "slug": "sand-ai-magi-2-architektur",
+ "lang": "de",
+ "type": "news",
+ "title": "Wie MAGI-2 Bild und Ton in einer Folge rechnet",
+ "dek": "Video, Ton und Text liegen im Modell als eine Tokenfolge auf gemeinsamer Zeitachse. Daraus erklärt sich, warum 27 Milliarden aktive Parameter reichen.",
+ "published": "2026-12-29T00:22:48+01:00",
+ "modified": "2026-12-29T00:22:48+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Sand AI",
+  "Videogenerierung",
+  "Architektur"
+ ],
+ "key_takeaways": [
+  "MAGI-2 hat 40 Schichten; die Schichten 2 bis 37 sind Mischungsexperten mit 256 Experten pro Kopf, acht davon aktiv pro Token. [1]",
+  "Video, Ton und Text bilden eine gemeinsame Tokenfolge; ein Zehn-Sekunden-Clip in 720p ergibt 226.800 Videotoken und 431 Audiotoken. [3]",
+  "Bild und Ton werden in 16 Schritten gemeinsam entrauscht und danach getrennt dekodiert. [3]"
+ ],
+ "hero": {
+  "alt": "Filmstreifen und Tonband, zu einem Strang geflochten",
+  "caption": "Filmstreifen und Tonband, zu einem Strang geflochten.",
+  "ai_generated": true
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "MAGI-2 erzeugt Bild und Ton nicht nacheinander, sondern in einem gemeinsamen Rechenlauf. Möglich macht das eine Entscheidung auf der Ebene der Darstellung: Video, Ton und Text liegen als eine einzige Folge von Token vor, auf einer gemeinsamen Zeitachse. Die Modellkarte und der Tag-0-Beitrag des vLLM-Projekts beschreiben den Aufbau im Detail. [1][3]"
   },
-  "body": [
-    {
-      "t": "p",
-      "x": "MAGI-2 erzeugt Bild und Ton nicht nacheinander, sondern in einem gemeinsamen Rechenlauf. Möglich macht das eine Entscheidung auf der Ebene der Darstellung: Video, Ton und Text liegen als eine einzige Folge von Token vor, auf einer gemeinsamen Zeitachse. Die Modellkarte und der Tag-0-Beitrag des vLLM-Projekts beschreiben den Aufbau im Detail. [1][3]"
-    },
-    {
-      "t": "h2",
-      "x": "Vierzig Schichten, zwei Bauarten"
-    },
-    {
-      "t": "p",
-      "x": "Der Transformer hat 40 Schichten mit einer inneren Breite von 6144. Die Schichten 2 bis 37 sind Mischungsexperten: 256 Experten pro Kopf, von denen pro Token acht aktiv werden. Die ersten beiden und die letzten beiden Schichten sind dicht, rechnen also immer voll. Das erklärt den Unterschied zwischen 482 Milliarden Parametern insgesamt und rund 27 Milliarden, die pro Token tatsächlich durchgerechnet werden. [1]"
-    },
-    {
-      "t": "p",
-      "x": "Die Vorgeschichte hilft beim Einordnen. Im August 2026 erschien eine Vorschau mit rund 114 Milliarden Parametern und etwa 6 Milliarden aktiven, damals als erste Veröffentlichung der eigenen Mischungsexperten-Architektur. Der jetzige Stand skaliert dieses Grundmodell um mehr als das Vierfache und die Trainingsdaten auf rund vier Billionen Token. [4]"
-    },
-    {
-      "t": "h2",
-      "x": "Wie aus Text ein Clip mit Ton wird"
-    },
-    {
-      "t": "p",
-      "x": "Ein Beispiel aus dem vLLM-Beitrag macht die Größenverhältnisse greifbar. Für einen Zehn-Sekunden-Clip in 720 Zeilen bei 25 Bildern pro Sekunde entstehen 250 Einzelbilder. Die liegen im Modell nicht als Bilder vor, sondern als Gitter aus 63 zeitlichen Scheiben mit je 45 mal 80 Positionen, also 226.800 Videotoken. Der zugehörige Ton kommt mit 431 Token aus. Beide Ströme werden mit dem Text und eventuellen Referenzen in eine Folge gepackt. [3]"
-    },
-    {
-      "t": "p",
-      "x": "In jedem der 16 Entrauschungsschritte aktualisiert der Transformer beide Ströme. Ton und Bild nutzen unterschiedliche Rauschpläne, die Aufmerksamkeit aber läuft über beide gemeinsam. Erst dadurch kann das Modell den Ton eines Bechers, der auf eine Untertasse trifft, an die Bewegung im Bild koppeln statt ihn nur daneben zu legen. Nach dem Entrauschen werden beide Ströme getrennt dekodiert. [3]"
-    },
-    {
-      "t": "h2",
-      "x": "Was das Modell festhält und was es variiert"
-    },
-    {
-      "t": "p",
-      "x": "Ein festgelegtes erstes Bild bleibt während des gesamten Samplings unverändert, damit eine Fortsetzung an die Vorlage anschließt. Eine Anfrage kann zusätzlich Referenzbilder, Referenzvideos und Referenzton enthalten; der Ankündigungsbeitrag nennt bis zu 20 solcher Medien pro Anfrage. Die Ausgabe entsteht direkt in 540 oder 720 Zeilen, bei 25 oder 12,5 Bildern pro Sekunde, mit Stereo-Ton in 44,1 Kilohertz, in 16 Schritten und ohne gesonderte Führung. Ein Hochrechnungsschritt oder eine Zwischenbildberechnung ist laut Repository nicht Teil der Kette. [1][2][4]"
-    },
-    {
-      "t": "h2",
-      "x": "Einordnung"
-    },
-    {
-      "t": "p",
-      "x": "Der gemeinsame Zahlenraum ist der eigentliche Unterschied zu Kettensystemen, die erst ein Video erzeugen und dann eine Tonspur darauf legen. Er erklärt auch, warum das Modell so groß werden musste: Wer Bild und Ton in einer Folge rechnet, braucht ein Modell, das beide Arten von Struktur gleichzeitig trägt. Die 27 Milliarden aktiven Parameter pro Token sind für ein Videomodell dieser Qualität bemerkenswert sparsam, die 965 Gigabyte Gewichte sind es nicht. [1][3]"
-    },
-    {
-      "t": "p",
-      "x": "Offen bleibt die Bewertung. Sand AI hat im November einen technischen Bericht mit vollständigen Auswertungen angekündigt; er ist noch nicht erschienen. Die verfügbaren Zahlen stammen aus dem Ankündigungsbeitrag und aus einem einzelnen Lauf des vLLM-Teams. [3][4]"
-    }
-  ],
-  "sources": [
-    {
-      "title": "Sand AI: MAGI-2, Modellkarte auf Hugging Face",
-      "url": "https://huggingface.co/sand-ai/MAGI-2",
-      "publisher": "Hugging Face",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "SandAI-org/MAGI-2 auf GitHub",
-      "url": "https://github.com/SandAI-org/MAGI-2",
-      "publisher": "GitHub",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 Support",
-      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
-      "publisher": "vLLM",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Sand AI: MAGI-2, A 480B Frontier Video Generation Model",
-      "url": "https://sand.ai/blog/magi-2/",
-      "publisher": "Sand AI",
-      "accessed": "2026-12-29"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Warum ist das Modell so groß?",
-      "a": "Weil Bild und Ton in einer gemeinsamen Folge gerechnet werden. Das Modell muss beide Arten von Struktur gleichzeitig tragen; 482 Milliarden Parameter insgesamt, rund 27 Milliarden pro Token aktiv. [1]"
-    },
-    {
-      "q": "Gibt es eine Hochrechnung?",
-      "a": "Nein. Laut Repository entsteht die Ausgabe direkt in 540 oder 720 Zeilen, ohne eigenen Hochrechnungs- oder Zwischenbildschritt. [2]"
-    }
-  ],
-  "section": "news",
-  "rubric_id": 1,
-  "meta": "Video, Ton und Text liegen im Modell als eine Tokenfolge auf gemeinsamer Zeitachse. Daraus erklärt sich, warum 27 Milliarden aktive Parameter reichen.",
-  "related": [
-    "sand-ai-magi-2-start-gewichte",
-    "sand-ai-magi-2-betrieb",
-    "sand-ai-magi-2-lizenz"
-  ],
-  "short_answer": "MAGI-2 rechnet Video, Ton und Text als eine gemeinsame Tokenfolge auf einer Zeitachse. Der Transformer hat 40 Schichten, davon 36 als Mischungsexperten mit 256 Experten pro Kopf und acht aktiven pro Token. Bild und Ton werden in 16 Schritten gemeinsam entrauscht und danach getrennt dekodiert; ein Zehn-Sekunden-Clip in 720p entspricht 226.800 Videotoken.",
-  "internal_link_proposals": [
-    "sand-ai-magi-2-start-gewichte",
-    "sand-ai-magi-2-betrieb",
-    "sand-ai-magi-2-lizenz"
-  ],
-  "backlink_proposals": [
-    "sand-ai-magi-2-start-gewichte",
-    "sand-ai-magi-2-betrieb"
-  ]
+  {
+   "t": "h2",
+   "x": "Vierzig Schichten, zwei Bauarten"
+  },
+  {
+   "t": "p",
+   "x": "Der Transformer hat 40 Schichten mit einer inneren Breite von 6144. Die Schichten 2 bis 37 sind Mischungsexperten: 256 Experten pro Kopf, von denen pro Token acht aktiv werden. Die ersten beiden und die letzten beiden Schichten sind dicht, rechnen also immer voll. Das erklärt den Unterschied zwischen 482 Milliarden Parametern insgesamt und rund 27 Milliarden, die pro Token tatsächlich durchgerechnet werden. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Die Vorgeschichte hilft beim Einordnen. Im August 2026 erschien eine Vorschau mit rund 114 Milliarden Parametern und etwa 6 Milliarden aktiven, damals als erste Veröffentlichung der eigenen Mischungsexperten-Architektur. Der jetzige Stand skaliert dieses Grundmodell um mehr als das Vierfache und die Trainingsdaten auf rund vier Billionen Token. [4]"
+  },
+  {
+   "t": "h2",
+   "x": "Wie aus Text ein Clip mit Ton wird"
+  },
+  {
+   "t": "p",
+   "x": "Ein Beispiel aus dem vLLM-Beitrag macht die Größenverhältnisse greifbar. Für einen Zehn-Sekunden-Clip in 720 Zeilen bei 25 Bildern pro Sekunde entstehen 250 Einzelbilder. Die liegen im Modell nicht als Bilder vor, sondern als Gitter aus 63 zeitlichen Scheiben mit je 45 mal 80 Positionen, also 226.800 Videotoken. Der zugehörige Ton kommt mit 431 Token aus. Beide Ströme werden mit dem Text und eventuellen Referenzen in eine Folge gepackt. [3]"
+  },
+  {
+   "t": "p",
+   "x": "In jedem der 16 Entrauschungsschritte aktualisiert der Transformer beide Ströme. Ton und Bild nutzen unterschiedliche Rauschpläne, die Aufmerksamkeit aber läuft über beide gemeinsam. Erst dadurch kann das Modell den Ton eines Bechers, der auf eine Untertasse trifft, an die Bewegung im Bild koppeln statt ihn nur daneben zu legen. Nach dem Entrauschen werden beide Ströme getrennt dekodiert. [3]"
+  },
+  {
+   "t": "h2",
+   "x": "Was das Modell festhält und was es variiert"
+  },
+  {
+   "t": "p",
+   "x": "Ein festgelegtes erstes Bild bleibt während des gesamten Samplings unverändert, damit eine Fortsetzung an die Vorlage anschließt. Eine Anfrage kann zusätzlich Referenzbilder, Referenzvideos und Referenzton enthalten; der Ankündigungsbeitrag nennt bis zu 20 solcher Medien pro Anfrage. Die Ausgabe entsteht direkt in 540 oder 720 Zeilen, bei 25 oder 12,5 Bildern pro Sekunde, mit Stereo-Ton in 44,1 Kilohertz, in 16 Schritten und ohne gesonderte Führung. Ein Hochrechnungsschritt oder eine Zwischenbildberechnung ist laut Repository nicht Teil der Kette. [1][2][4]"
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "Der gemeinsame Zahlenraum ist der eigentliche Unterschied zu Kettensystemen, die erst ein Video erzeugen und dann eine Tonspur darauf legen. Er erklärt auch, warum das Modell so groß werden musste: Wer Bild und Ton in einer Folge rechnet, braucht ein Modell, das beide Arten von Struktur gleichzeitig trägt. Die 27 Milliarden aktiven Parameter pro Token sind für ein Videomodell dieser Qualität bemerkenswert sparsam, die 965 Gigabyte Gewichte sind es nicht. [1][3]"
+  },
+  {
+   "t": "p",
+   "x": "Offen bleibt die Bewertung. Sand AI hat im November einen technischen Bericht mit vollständigen Auswertungen angekündigt; er ist noch nicht erschienen. Die verfügbaren Zahlen stammen aus dem Ankündigungsbeitrag und aus einem einzelnen Lauf des vLLM-Teams. [3][4]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Sand AI: MAGI-2, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/sand-ai/MAGI-2",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "SandAI-org/MAGI-2 auf GitHub",
+   "url": "https://github.com/SandAI-org/MAGI-2",
+   "publisher": "GitHub",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 Support",
+   "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+   "publisher": "vLLM",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Sand AI: MAGI-2, A 480B Frontier Video Generation Model",
+   "url": "https://sand.ai/blog/magi-2/",
+   "publisher": "Sand AI",
+   "accessed": "2026-12-29"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Warum ist das Modell so groß?",
+   "a": "Weil Bild und Ton in einer gemeinsamen Folge gerechnet werden. Das Modell muss beide Arten von Struktur gleichzeitig tragen; 482 Milliarden Parameter insgesamt, rund 27 Milliarden pro Token aktiv. [1]"
+  },
+  {
+   "q": "Gibt es eine Hochrechnung?",
+   "a": "Nein. Laut Repository entsteht die Ausgabe direkt in 540 oder 720 Zeilen, ohne eigenen Hochrechnungs- oder Zwischenbildschritt. [2]"
+  }
+ ],
+ "section": "news",
+ "rubric_id": 1,
+ "meta": "Video, Ton und Text liegen im Modell als eine Tokenfolge auf gemeinsamer Zeitachse. Daraus erklärt sich, warum 27 Milliarden aktive Parameter reichen.",
+ "related": [
+  "sand-ai-magi-2-start-gewichte",
+  "sand-ai-magi-2-betrieb",
+  "sand-ai-magi-2-lizenz"
+ ],
+ "short_answer": "MAGI-2 rechnet Video, Ton und Text als eine gemeinsame Tokenfolge auf einer Zeitachse. Der Transformer hat 40 Schichten, davon 36 als Mischungsexperten mit 256 Experten pro Kopf und acht aktiven pro Token. Bild und Ton werden in 16 Schritten gemeinsam entrauscht und danach getrennt dekodiert; ein Zehn-Sekunden-Clip in 720p entspricht 226.800 Videotoken.",
+ "internal_link_proposals": [
+  "sand-ai-magi-2-start-gewichte",
+  "sand-ai-magi-2-betrieb",
+  "sand-ai-magi-2-lizenz"
+ ],
+ "backlink_proposals": [
+  "sand-ai-magi-2-start-gewichte",
+  "sand-ai-magi-2-betrieb"
+ ]
 }

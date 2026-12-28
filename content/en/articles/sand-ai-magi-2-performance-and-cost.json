@@ -1,119 +1,119 @@
 {
-  "slug": "sand-ai-magi-2-performance-and-cost",
-  "lang": "en",
-  "type": "news",
-  "title": "MAGI-2: what outside measurements show and what is missing",
-  "dek": "Two tooling projects measured MAGI-2 on release day. The throughput figures are usable; an independent quality study is not available.",
-  "published": "2026-12-29T00:13:30+01:00",
-  "modified": "2026-12-29T00:13:30+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Sand AI",
-    "Video Generation",
-    "Benchmarks"
-  ],
-  "key_takeaways": [
-    "SGLang cites 115.5 seconds on eight H200 and 122.6 seconds on four B300 for ten seconds of 720p with sound. [1]",
-    "vLLM measures 111.58 seconds on eight B300 with quantised experts, 116.05 seconds at standard precision. [2]",
-    "The leaderboard move from 998.5 to 1150.3 is a vendor claim; an independent quality study with human raters is missing. [3]"
-  ],
-  "hero": {
-    "alt": "Old brass weights on a balance scale next to a film reel",
-    "caption": "Old brass weights on a balance scale next to a film reel.",
-    "ai_generated": true
+ "slug": "sand-ai-magi-2-performance-and-cost",
+ "lang": "en",
+ "type": "news",
+ "title": "MAGI-2: what outside measurements show and what is missing",
+ "dek": "Two tooling projects measured MAGI-2 on release day. The throughput figures are usable; an independent quality study is not available.",
+ "published": "2026-12-29T00:22:50+01:00",
+ "modified": "2026-12-29T00:22:50+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Sand AI",
+  "Video Generation",
+  "Benchmarks"
+ ],
+ "key_takeaways": [
+  "SGLang cites 115.5 seconds on eight H200 and 122.6 seconds on four B300 for ten seconds of 720p with sound. [1]",
+  "vLLM measures 111.58 seconds on eight B300 with quantised experts, 116.05 seconds at standard precision. [2]",
+  "The leaderboard move from 998.5 to 1150.3 is a vendor claim; an independent quality study with human raters is missing. [3]"
+ ],
+ "hero": {
+  "alt": "Old brass weights on a balance scale next to a film reel",
+  "caption": "Old brass weights on a balance scale next to a film reel.",
+  "ai_generated": true
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "A model launch brings two kinds of numbers: the vendor's and those of outsiders who got it running. For MAGI-2 both exist, and they tell different stories. The vendor talks about peak scores, the outsiders measure throughput and cost. [1][3]"
   },
-  "body": [
-    {
-      "t": "p",
-      "x": "A model launch brings two kinds of numbers: the vendor's and those of outsiders who got it running. For MAGI-2 both exist, and they tell different stories. The vendor talks about peak scores, the outsiders measure throughput and cost. [1][3]"
-    },
-    {
-      "t": "h2",
-      "x": "What the vendor reports"
-    },
-    {
-      "t": "p",
-      "x": "Sand AI cites a jump from 998.5 to 1150.3 points averaged over four tasks on the Artificial Analysis video arena, 151.8 points above its own August preview. The model generates up to 30 seconds at 1080 lines and 25 frames per second with sound, supports up to 20 reference media per request, a shared timeline for picture and sound, and video editing. [3]"
-    },
-    {
-      "t": "p",
-      "x": "These are vendor claims. The post contains no comparison with other models on the same leaderboard, and the promised technical report with full evaluations has not appeared. [3]"
-    },
-    {
-      "t": "h2",
-      "x": "What outsiders measured"
-    },
-    {
-      "t": "p",
-      "x": "On release day two independent projects reported support. The vLLM team cites 111.58 seconds with quantised experts and 116.05 seconds at standard precision for a ten-second 720p clip on eight B300 cards. The SGLang team cites 115.5 seconds on eight H200 cards and 122.6 seconds on four B300; on eight AMD MI355X cards it reaches 68.5 seconds with a speech-safe eight-bit quantisation and 56.6 seconds with a four-bit variant. [1][2]"
-    },
-    {
-      "t": "p",
-      "x": "The four-card run stands out. Sand AI's reference implementation requires eight cards with about 240 gigabytes each; SGLang shows that four cards of the newest generation also work, if more slowly. Anyone planning deployment has two paths rather than one. [1][4]"
-    },
-    {
-      "t": "h2",
-      "x": "What it costs"
-    },
-    {
-      "t": "p",
-      "x": "The SGLang team converts the measured runtimes into cost: self-hosted, a second of video comes to USD 0.031 to 0.044, or USD 1.89 to 2.64 per minute. That is 4.8 to 8.0 times cheaper than the 720p API prices of Seedance 2.5 and 2.6. The calculation rests on assumptions about card prices and utilisation that the post states but that need not hold in every environment. [1]"
-    },
-    {
-      "t": "h2",
-      "x": "Where the numbers diverge"
-    },
-    {
-      "t": "p",
-      "x": "Small differences show how closely one has to look. vLLM cites 226,800 video tokens for a ten-second clip, SGLang 227,285; the gap probably comes from a different grid split. SGLang names 4,096 routed experts per layer, the model card 256 experts per head. Both can be true if the figures count at different levels. Anyone quoting should name the source. [1][2][4]"
-    },
-    {
-      "t": "h2",
-      "x": "Reading"
-    },
-    {
-      "t": "p",
-      "x": "The bottom line is a model that delivers roughly what the vendor promises when outsiders measure it: about two minutes for ten seconds of video with sound on current hardware. The practical difference from older video models is not image quality alone but that sound and picture arise in one pass, so lips and noises orient themselves on the same timeline. [1][2]"
-    },
-    {
-      "t": "p",
-      "x": "One gap remains for assessment: there is no independent quality study with human raters, only vendor claims about a leaderboard and throughput measurements from two tooling projects. Anyone wanting to judge quality has to generate clips and watch them. [1][3]"
-    }
-  ],
-  "sources": [
-    {
-      "title": "LMSYS: SGLang Diffusion and Miles add day-0 support for MAGI-2",
-      "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
-      "publisher": "LMSYS Org",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 support",
-      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
-      "publisher": "vLLM",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Sand AI: MAGI-2, A 480B Frontier Video Generation Model",
-      "url": "https://sand.ai/blog/magi-2/",
-      "publisher": "Sand AI",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Sand AI: MAGI-2 model card on Hugging Face",
-      "url": "https://huggingface.co/sand-ai/MAGI-2",
-      "publisher": "Hugging Face",
-      "accessed": "2026-12-29"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Are there independent measurements?",
-      "a": "Yes for throughput: vLLM and SGLang measured MAGI-2 on release day. There is no independent quality study with human raters. [1][2]"
-    },
-    {
-      "q": "Does it run on four cards?",
-      "a": "According to SGLang yes, on four B300 at 122.6 seconds for ten seconds of 720p. Sand AI's reference implementation requires eight cards. [1]"
-    }
-  ]
+  {
+   "t": "h2",
+   "x": "What the vendor reports"
+  },
+  {
+   "t": "p",
+   "x": "Sand AI cites a jump from 998.5 to 1150.3 points averaged over four tasks on the Artificial Analysis video arena, 151.8 points above its own August preview. The model generates up to 30 seconds at 1080 lines and 25 frames per second with sound, supports up to 20 reference media per request, a shared timeline for picture and sound, and video editing. [3]"
+  },
+  {
+   "t": "p",
+   "x": "These are vendor claims. The post contains no comparison with other models on the same leaderboard, and the promised technical report with full evaluations has not appeared. [3]"
+  },
+  {
+   "t": "h2",
+   "x": "What outsiders measured"
+  },
+  {
+   "t": "p",
+   "x": "On release day two independent projects reported support. The vLLM team cites 111.58 seconds with quantised experts and 116.05 seconds at standard precision for a ten-second 720p clip on eight B300 cards. The SGLang team cites 115.5 seconds on eight H200 cards and 122.6 seconds on four B300; on eight AMD MI355X cards it reaches 68.5 seconds with a speech-safe eight-bit quantisation and 56.6 seconds with a four-bit variant. [1][2]"
+  },
+  {
+   "t": "p",
+   "x": "The four-card run stands out. Sand AI's reference implementation requires eight cards with about 240 gigabytes each; SGLang shows that four cards of the newest generation also work, if more slowly. Anyone planning deployment has two paths rather than one. [1][4]"
+  },
+  {
+   "t": "h2",
+   "x": "What it costs"
+  },
+  {
+   "t": "p",
+   "x": "The SGLang team converts the measured runtimes into cost: self-hosted, a second of video comes to USD 0.031 to 0.044, or USD 1.89 to 2.64 per minute. That is 4.8 to 8.0 times cheaper than the 720p API prices of Seedance 2.5 and 2.6. The calculation rests on assumptions about card prices and utilisation that the post states but that need not hold in every environment. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Where the numbers diverge"
+  },
+  {
+   "t": "p",
+   "x": "Small differences show how closely one has to look. vLLM cites 226,800 video tokens for a ten-second clip, SGLang 227,285; the gap probably comes from a different grid split. SGLang names 4,096 routed experts per layer, the model card 256 experts per head. Both can be true if the figures count at different levels. Anyone quoting should name the source. [1][2][4]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "The bottom line is a model that delivers roughly what the vendor promises when outsiders measure it: about two minutes for ten seconds of video with sound on current hardware. The practical difference from older video models is not image quality alone but that sound and picture arise in one pass, so lips and noises orient themselves on the same timeline. [1][2]"
+  },
+  {
+   "t": "p",
+   "x": "One gap remains for assessment: there is no independent quality study with human raters, only vendor claims about a leaderboard and throughput measurements from two tooling projects. Anyone wanting to judge quality has to generate clips and watch them. [1][3]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "LMSYS: SGLang Diffusion and Miles add day-0 support for MAGI-2",
+   "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support",
+   "publisher": "LMSYS Org",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 support",
+   "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+   "publisher": "vLLM",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Sand AI: MAGI-2, A 480B Frontier Video Generation Model",
+   "url": "https://sand.ai/blog/magi-2/",
+   "publisher": "Sand AI",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Sand AI: MAGI-2 model card on Hugging Face",
+   "url": "https://huggingface.co/sand-ai/MAGI-2",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-29"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Are there independent measurements?",
+   "a": "Yes for throughput: vLLM and SGLang measured MAGI-2 on release day. There is no independent quality study with human raters. [1][2]"
+  },
+  {
+   "q": "Does it run on four cards?",
+   "a": "According to SGLang yes, on four B300 at 122.6 seconds for ten seconds of 720p. Sand AI's reference implementation requires eight cards. [1]"
+  }
+ ]
 }

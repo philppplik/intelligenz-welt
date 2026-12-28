@@ -1,111 +1,111 @@
 {
-  "slug": "sand-ai-magi-2-architecture",
-  "lang": "en",
-  "type": "news",
-  "title": "How MAGI-2 computes picture and sound in one sequence",
-  "dek": "Video, audio and text sit in the model as one token sequence on a shared timeline. That explains why 27 billion active parameters suffice.",
-  "published": "2026-12-29T00:12:00+01:00",
-  "modified": "2026-12-29T00:12:00+01:00",
-  "author": "philipp-paulik",
-  "tags": [
-    "Sand AI",
-    "Video Generation",
-    "Architecture"
-  ],
-  "key_takeaways": [
-    "MAGI-2 has 40 layers; layers 2 to 37 are mixture-of-experts with 256 experts per head, eight active per token. [1]",
-    "Video, audio and text form one shared token sequence; a ten-second 720p clip is 226,800 video tokens and 431 audio tokens. [3]",
-    "Picture and sound are denoised together in 16 steps and decoded separately afterwards. [3]"
-  ],
-  "hero": {
-    "alt": "Film strip and audio tape braided into a single strand",
-    "caption": "Film strip and audio tape braided into a single strand.",
-    "ai_generated": true
+ "slug": "sand-ai-magi-2-architecture",
+ "lang": "en",
+ "type": "news",
+ "title": "How MAGI-2 computes picture and sound in one sequence",
+ "dek": "Video, audio and text sit in the model as one token sequence on a shared timeline. That explains why 27 billion active parameters suffice.",
+ "published": "2026-12-29T00:22:48+01:00",
+ "modified": "2026-12-29T00:22:48+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Sand AI",
+  "Video Generation",
+  "Architecture"
+ ],
+ "key_takeaways": [
+  "MAGI-2 has 40 layers; layers 2 to 37 are mixture-of-experts with 256 experts per head, eight active per token. [1]",
+  "Video, audio and text form one shared token sequence; a ten-second 720p clip is 226,800 video tokens and 431 audio tokens. [3]",
+  "Picture and sound are denoised together in 16 steps and decoded separately afterwards. [3]"
+ ],
+ "hero": {
+  "alt": "Film strip and audio tape braided into a single strand",
+  "caption": "Film strip and audio tape braided into a single strand.",
+  "ai_generated": true
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "MAGI-2 does not produce picture and sound one after the other but in a single pass. What makes that possible is a decision at the level of representation: video, audio and text exist as one sequence of tokens on a shared timeline. The model card and the vLLM project's day-0 post describe the design in detail. [1][3]"
   },
-  "body": [
-    {
-      "t": "p",
-      "x": "MAGI-2 does not produce picture and sound one after the other but in a single pass. What makes that possible is a decision at the level of representation: video, audio and text exist as one sequence of tokens on a shared timeline. The model card and the vLLM project's day-0 post describe the design in detail. [1][3]"
-    },
-    {
-      "t": "h2",
-      "x": "Forty layers, two kinds"
-    },
-    {
-      "t": "p",
-      "x": "The transformer has 40 layers with a hidden size of 6144. Layers 2 to 37 are mixture-of-experts layers: 256 experts per head, eight of which are active per token. The first two and the last two layers are dense, so they always compute in full. That explains the gap between 482 billion parameters in total and about 27 billion actually computed per token. [1]"
-    },
-    {
-      "t": "p",
-      "x": "The history helps with orientation. In August 2026 a preview appeared with about 114 billion parameters and roughly 6 billion active, the first release of the company's own mixture-of-experts architecture. The current model scales that base more than fourfold and the training data to about four trillion tokens. [4]"
-    },
-    {
-      "t": "h2",
-      "x": "How text becomes a clip with sound"
-    },
-    {
-      "t": "p",
-      "x": "An example from the vLLM post makes the proportions tangible. A ten-second clip at 720 lines and 25 frames per second yields 250 frames. Inside the model these are not images but a grid of 63 temporal slices with 45 by 80 positions each, or 226,800 video tokens. The matching audio needs 431 tokens. Both streams are packed into one sequence together with the text and any references. [3]"
-    },
-    {
-      "t": "p",
-      "x": "In each of the 16 denoising steps the transformer updates both streams. Audio and video use different noise schedules, but attention spans both together. That is what lets the model tie the sound of a cup meeting a saucer to the motion in the picture rather than merely placing it alongside. After denoising the two streams are decoded separately. [3]"
-    },
-    {
-      "t": "h2",
-      "x": "What the model holds fixed and what it varies"
-    },
-    {
-      "t": "p",
-      "x": "A locked first frame stays unchanged throughout sampling so a continuation matches the reference. A request can also carry reference images, videos and audio; the announcement post names up to 20 such items per request. Output is generated directly at 540 or 720 lines, at 25 or 12.5 frames per second, with stereo audio at 44.1 kilohertz, in 16 steps and without classifier-free guidance. According to the repository there is no separate upscaling or frame interpolation stage. [1][2][4]"
-    },
-    {
-      "t": "h2",
-      "x": "Reading"
-    },
-    {
-      "t": "p",
-      "x": "The shared numerical space is the real difference from chained systems that first generate a video and then lay a soundtrack over it. It also explains why the model had to get this big: whoever computes picture and sound in one sequence needs a model that carries both kinds of structure at once. The 27 billion active parameters per token are remarkably lean for a video model of this quality; the 965 gigabytes of weights are not. [1][3]"
-    },
-    {
-      "t": "p",
-      "x": "What remains open is evaluation. Sand AI promised a technical report with full evaluations in November; it has not appeared. The available numbers come from the announcement post and from a single run by the vLLM team. [3][4]"
-    }
-  ],
-  "sources": [
-    {
-      "title": "Sand AI: MAGI-2 model card on Hugging Face",
-      "url": "https://huggingface.co/sand-ai/MAGI-2",
-      "publisher": "Hugging Face",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "SandAI-org/MAGI-2 on GitHub",
-      "url": "https://github.com/SandAI-org/MAGI-2",
-      "publisher": "GitHub",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 support",
-      "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
-      "publisher": "vLLM",
-      "accessed": "2026-12-29"
-    },
-    {
-      "title": "Sand AI: MAGI-2, A 480B Frontier Video Generation Model",
-      "url": "https://sand.ai/blog/magi-2/",
-      "publisher": "Sand AI",
-      "accessed": "2026-12-29"
-    }
-  ],
-  "faq": [
-    {
-      "q": "Why is the model so large?",
-      "a": "Because picture and sound are computed in one shared sequence. The model has to carry both kinds of structure at once: 482 billion parameters in total, about 27 billion active per token. [1]"
-    },
-    {
-      "q": "Is there an upscaling stage?",
-      "a": "No. According to the repository output is generated directly at 540 or 720 lines, without a separate upscaling or frame interpolation step. [2]"
-    }
-  ]
+  {
+   "t": "h2",
+   "x": "Forty layers, two kinds"
+  },
+  {
+   "t": "p",
+   "x": "The transformer has 40 layers with a hidden size of 6144. Layers 2 to 37 are mixture-of-experts layers: 256 experts per head, eight of which are active per token. The first two and the last two layers are dense, so they always compute in full. That explains the gap between 482 billion parameters in total and about 27 billion actually computed per token. [1]"
+  },
+  {
+   "t": "p",
+   "x": "The history helps with orientation. In August 2026 a preview appeared with about 114 billion parameters and roughly 6 billion active, the first release of the company's own mixture-of-experts architecture. The current model scales that base more than fourfold and the training data to about four trillion tokens. [4]"
+  },
+  {
+   "t": "h2",
+   "x": "How text becomes a clip with sound"
+  },
+  {
+   "t": "p",
+   "x": "An example from the vLLM post makes the proportions tangible. A ten-second clip at 720 lines and 25 frames per second yields 250 frames. Inside the model these are not images but a grid of 63 temporal slices with 45 by 80 positions each, or 226,800 video tokens. The matching audio needs 431 tokens. Both streams are packed into one sequence together with the text and any references. [3]"
+  },
+  {
+   "t": "p",
+   "x": "In each of the 16 denoising steps the transformer updates both streams. Audio and video use different noise schedules, but attention spans both together. That is what lets the model tie the sound of a cup meeting a saucer to the motion in the picture rather than merely placing it alongside. After denoising the two streams are decoded separately. [3]"
+  },
+  {
+   "t": "h2",
+   "x": "What the model holds fixed and what it varies"
+  },
+  {
+   "t": "p",
+   "x": "A locked first frame stays unchanged throughout sampling so a continuation matches the reference. A request can also carry reference images, videos and audio; the announcement post names up to 20 such items per request. Output is generated directly at 540 or 720 lines, at 25 or 12.5 frames per second, with stereo audio at 44.1 kilohertz, in 16 steps and without classifier-free guidance. According to the repository there is no separate upscaling or frame interpolation stage. [1][2][4]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "The shared numerical space is the real difference from chained systems that first generate a video and then lay a soundtrack over it. It also explains why the model had to get this big: whoever computes picture and sound in one sequence needs a model that carries both kinds of structure at once. The 27 billion active parameters per token are remarkably lean for a video model of this quality; the 965 gigabytes of weights are not. [1][3]"
+  },
+  {
+   "t": "p",
+   "x": "What remains open is evaluation. Sand AI promised a technical report with full evaluations in November; it has not appeared. The available numbers come from the announcement post and from a single run by the vLLM team. [3][4]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Sand AI: MAGI-2 model card on Hugging Face",
+   "url": "https://huggingface.co/sand-ai/MAGI-2",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "SandAI-org/MAGI-2 on GitHub",
+   "url": "https://github.com/SandAI-org/MAGI-2",
+   "publisher": "GitHub",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "vLLM: MAGI-2 on vLLM-Omni, Day-0 support",
+   "url": "https://vllm.ai/blog/2026-12-29-magi2-day0",
+   "publisher": "vLLM",
+   "accessed": "2026-12-29"
+  },
+  {
+   "title": "Sand AI: MAGI-2, A 480B Frontier Video Generation Model",
+   "url": "https://sand.ai/blog/magi-2/",
+   "publisher": "Sand AI",
+   "accessed": "2026-12-29"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why is the model so large?",
+   "a": "Because picture and sound are computed in one shared sequence. The model has to carry both kinds of structure at once: 482 billion parameters in total, about 27 billion active per token. [1]"
+  },
+  {
+   "q": "Is there an upscaling stage?",
+   "a": "No. According to the repository output is generated directly at 540 or 720 lines, without a separate upscaling or frame interpolation step. [2]"
+  }
+ ]
 }
