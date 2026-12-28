@@ -76,6 +76,7 @@ import report_visuals as RV
 RV.load_logos(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'))
 CSS+=RV.CSS_COMMON+RV.CSS_WEB
 CSS+='\n/* Deutsche Silbentrennung (html lang=de): nur Fliesstext, nie Ueberschriften, Zitate, Code, Navigation */\np,li,dd,figcaption,td,h1,h2,h3,h4,h5,h6{-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3;hyphenate-limit-lines:2;overflow-wrap:break-word}\nblockquote,blockquote p,pre,code,kbd,samp,a.btn,button,nav,nav *,.nav *,.menu *,.crumbs,.crumbs *,.tags,.tags *,.chip,.badge,th{-webkit-hyphens:manual;hyphens:manual}\n'
+CSS+='\n/* Zitierhinweis und Daten-Download (AEO): Quelle nennen, Daten maschinenlesbar anbieten */\n.iwl-cite{border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:32px 0 8px;background:var(--soft)}\n.iwl-cite h2{margin:0 0 8px;font-size:19px;letter-spacing:-.01em}\n.iwl-cite p{margin:8px 0;font-size:15px;line-height:1.6;color:var(--mut)}\n.iwl-cite .iwl-cite-sample{color:var(--fg);border-left:3px solid var(--ac);padding-left:12px}\n.iwl-cite a{text-decoration:underline;text-underline-offset:2px}\n'
 open(OUT+'/style.css','w').write(CSS)
 # A versioned IW-only asset, inherited by every route made from the site shell.
 from pathlib import Path
@@ -146,7 +147,21 @@ home='''<div class="w iw-rail-home"><div class="hero"><h1>Was in der KI-Welt ger
 from iw_entity import homepage_schema, organization
 urls.append(page('/','Intelligenz Welt: KI-News, Modell-Radar und Artikel','Intelligenz Welt (intelligenz-welt.de), deutschsprachiges KI-Magazin: KI- und LLM-News, Modell-Radar und Artikel zu Agenten, Modellen und Strategie.',home,homepage_schema('philipp.l.paulik@gmail.com')))
 urls.append(page('/news/','KI-News: Das Archiv | Intelligenz Welt','Aktuelle Nachrichten zu KI, LLMs und Agenten aus The Decoder, The Verge, TechCrunch, Hugging Face, Hacker News und heise. Automatisch aktualisiert.','<div class="w"><div class="hero"><h1>KI-News</h1><p>%s</p></div>%s%s</div>'%(upd,RV.web_news(ai,models,NOW),newsli(ai,300,archive=True)),act='/news/'))
-urls.append(page('/modelle/','Modell-Radar: Trending LLMs | Intelligenz Welt','Die aktuell meistbeachteten Modelle auf Hugging Face, täglich aktualisiert: Likes, Downloads und Aufgabenbereich.','<div class="w"><div class="hero"><h1>Modell-Radar</h1><p>Die 20 am stärksten trendenden Modelle auf Hugging Face.</p></div>%s<p>Verlinkte Namen öffnen das passende Porträt. Modelle ohne eigenes Porträt bleiben ohne Link. <a class="radar-portrait-link" href="/ki-modelle/">Alle Modellporträts ansehen</a>.</p>%s</div>'%(RV.web_models(ai,models,NOW,radar_links),mtable(20,radar_links)),act='/modelle/'))
+import csv as _csv
+def radar_data():
+    rows=[{'rang':i+1,'modell':m['id'],'url':m['url'],'aufgabe':m['tag'] or '','likes':m['likes'],'downloads':m['dl'],'stand':NOW.strftime('%Y-%m-%d')} for i,m in enumerate(models[:20])]
+    (Path(OUT)/'assets').mkdir(parents=True,exist_ok=True)
+    with open(OUT+'/assets/modell-radar.csv','w',newline='',encoding='utf-8') as f:
+        w=_csv.writer(f,delimiter=';');w.writerow(['rang','modell','huggingface_url','aufgabe','likes','downloads','stand']);w.writerows([[r['rang'],r['modell'],r['url'],r['aufgabe'],r['likes'],r['downloads'],r['stand']] for r in rows])
+    json.dump({'titel':'Modell-Radar: Trending LLMs','herausgeber':'Intelligenz Welt','url':BASE+'/modelle/','stand':NOW.strftime('%Y-%m-%dT%H:%M:%S%z'),'quelle':'https://huggingface.co/models?sort=trending','hinweis':'Likes und Downloads sind Momentaufnahmen der Hugging-Face-Modell-API.','modelle':rows},open(OUT+'/assets/modell-radar.json','w'),ensure_ascii=False,indent=1)
+    cite='Intelligenz Welt: „Modell-Radar: Trending LLMs“, Stand %s, %s/modelle/'%(NOW.strftime('%d.%m.%Y %H:%M'),BASE)
+    return ('<section class="iwl-cite" aria-labelledby="iwl-cite-h"><h2 id="iwl-cite-h">Diese Daten zitieren</h2>'
+      '<p>Die Tabelle oben gibt es als CSV und JSON, mit Stand, Quelle und Aufgabenbereich. Wer sie verwendet, nennt Intelligenz Welt als Quelle.</p>'
+      '<p class="iwl-cite-sample">%s</p>'
+      '<p><a href="/assets/modell-radar.csv" download>CSV herunterladen</a> · <a href="/assets/modell-radar.json" download>JSON</a> · <a href="/api/">API für Partner</a></p>'
+      '<p>Rohdaten: Hugging Face (Trending), abgerufen über die öffentliche Modell-API. Likes und Downloads sind Momentaufnahmen, keine Qualitätsaussage.</p></section>')%esc(cite)
+
+urls.append(page('/modelle/','Modell-Radar: Trending LLMs | Intelligenz Welt','Die aktuell meistbeachteten Modelle auf Hugging Face, täglich aktualisiert: Likes, Downloads und Aufgabenbereich.','<div class="w"><div class="hero"><h1>Modell-Radar</h1><p>Die 20 am stärksten trendenden Modelle auf Hugging Face.</p></div>%s<p>Verlinkte Namen öffnen das passende Porträt. Modelle ohne eigenes Porträt bleiben ohne Link. <a class="radar-portrait-link" href="/ki-modelle/">Alle Modellporträts ansehen</a>.</p>%s%s</div>'%(RV.web_models(ai,models,NOW,radar_links),mtable(20,radar_links),radar_data()),act='/modelle/'))
 SUCHE_BODY = '''<div class="w"><div class="hero"><h1>Suche</h1><p>Alles auf Intelligenz Welt durchsuchen: Artikel, KI-News, Modell- und Unternehmens-Portr\u00e4ts, Tools und Ratgeber. Die Suche l\u00e4uft lokal in deinem Browser, ohne Tracking.</p></div>
 <form class="sform" role="search" action="/suche/" method="get"><label class="sr" for="sq">Suchbegriff</label><input id="sq" name="q" type="search" placeholder="z. B. Claude, Bildgenerierung, OpenAI, Agenten \u2026" autocomplete="off"><button class="btn" type="submit">Suchen</button></form>
 <div id="schips" class="schips" role="group" aria-label="Nach Inhaltstyp filtern" hidden></div>
@@ -229,6 +244,9 @@ subprocess.check_call([sys.executable,'../tools/en_pilot.py',OUT])
 
 # Reciprocal hreflang between the German and English hubs (idempotent post-pass).
 subprocess.check_call([sys.executable,'../tools/iw_hreflang.py',OUT])
+
+# Author page (Philipp Paulik): built here so the route check sees it, idempotent.
+subprocess.check_call([sys.executable,'../authorpage/authorpage.py','iw',OUT,'--assets','../authorpage/assets'])
 
 # Final isolated pass: advertising, consent and activation gates (no third-party code by default).
 subprocess.check_call([sys.executable,'../tools/monetization.py',OUT])

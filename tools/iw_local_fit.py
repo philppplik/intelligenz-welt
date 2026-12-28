@@ -23,6 +23,7 @@ CSS = '''
 .lfit-metrics strong{margin-right:8px}.lfit-status{border-left:3px solid var(--line);padding-left:7px}.lfit-room{border-color:#2a9e76}.lfit-tight{border-color:#bb8124}.lfit-short{border-color:#d26b70}
 .lfit button[type=reset]{background:var(--bg);color:var(--fg)}.lfit-actions{display:flex;gap:10px;flex-wrap:wrap}.lfit label small{display:block;font-weight:400;margin-top:3px}
 .lfit details{margin:20px 0;padding:12px 0;border-block:1px solid var(--line)}.lfit summary{font-weight:750;cursor:pointer}.lfit details li{margin:.6em 0;overflow-wrap:anywhere}
+.lfit-cite{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:28px 0 8px;background:var(--soft)}.lfit-cite h2{margin:0 0 8px;font-size:19px}.lfit-cite p{margin:8px 0;font-size:15px;line-height:1.6;color:var(--mut)}.lfit-cite .lfit-cite-sample{color:var(--fg);border-left:3px solid var(--ac);padding-left:12px}.lfit-cite a{text-decoration:underline;text-underline-offset:2px}
 .lfit-answer{border-left:3px solid var(--ac);padding:2px 0 2px 14px;margin:18px 0;font-size:17px;line-height:1.65;max-width:720px}
 .lfit-tw{overflow-x:auto;margin:14px 0 6px}.lfit-table{width:100%;border-collapse:collapse;font-size:15px}.lfit-table caption{caption-side:top;text-align:left;font-size:13px;color:var(--mut);padding:0 0 8px}.lfit-table th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}.lfit-table td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 @media(max-width:680px){.lfit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -45,6 +46,7 @@ __REFERENCE__<h2>Was die Schätzung aussagt</h2><p>Trag den tatsächlich <strong
 <p>Die Schätzung gilt für Text, ein Modell und eine Anfrage zugleich. Sie prüft keine Treiber, Geschwindigkeit, Bildverarbeitung oder Aufteilung auf CPU und GPU. Der Plattencheck vergleicht nur mit der gerundeten Downloadgröße; bereits vorhandene Dateien und temporärer Platz sind nicht berücksichtigt. Der Rechner scannt nichts und speichert oder überträgt keine Eingaben.</p>
 <details><summary>Geprüfte Ollama-Pakete und Originalquellen (__COUNT__)</summary><p>Stand: __DATE__. Kontext und Eingaben laut Ollama-Katalog, keine Aussage über den praktisch nutzbaren Kontext auf deinem Gerät. Andere Tags können abweichen.</p><ul>__SOURCES__</ul></details>
 <p class="lfit-info"><a href="https://docs.ollama.com/context-length">Ollama: Kontext und Speicher</a> · <a href="https://docs.ollama.com/faq">Ollama: Hinweise zu RAM und VRAM</a></p>
+__CITE__
 </article></main><script id="local-fit-catalog" type="application/json">__CATALOG__</script><script defer src="/assets/local-ki-fit.js"></script>'''
 
 
@@ -105,7 +107,35 @@ def render_body(catalog):
             .replace('__DATE__', date.fromisoformat(catalog['checked']).strftime('%d.%m.%Y'))
             .replace('__SOURCES__', ''.join(map(source_line, items)))
             .replace('__REFERENCE__', reference_section())
+            .replace('__CITE__', citation_section(catalog))
             .replace('__CATALOG__', json.dumps(catalog, ensure_ascii=True).replace('<', r'\u003c')))
+
+
+CITE_URL = 'https://intelligenz-welt.de' + PATH
+
+
+def data_rows(catalog):
+    rows = []
+    for model in catalog['packages']:
+        low, high = estimate(model['gb'], REFERENCE_CONTEXT)
+        rows.append({'paket': model['tag'], 'name': model['name'], 'groesse_gb': model['gb'],
+                     'quantisierung': model['fmt'], 'max_kontext': model['maxContext'],
+                     'bild_eingabe': bool(model['vision']),
+                     'bedarf_gib_4096': '%s-%s' % (_de(low), _de(high)),
+                     'quelle': model['url'], 'stand': catalog['checked']})
+    return rows
+
+
+def citation_section(catalog):
+    stamp = date.fromisoformat(catalog['checked']).strftime('%d.%m.%Y')
+    cite = 'Intelligenz Welt: „Welche KI läuft lokal? RAM- und VRAM-Rechner“, Stand %s, %s' % (stamp, CITE_URL)
+    return ('<section class="lfit-cite" aria-labelledby="lfit-cite-h"><h2 id="lfit-cite-h">Diese Daten zitieren</h2>'
+            '<p>Die Paketliste mit geschätztem Bedarf gibt es als CSV und JSON, mit Stand und Originalquelle je Paket.</p>'
+            '<p class="lfit-cite-sample">%s</p>'
+            '<p><a href="/assets/lokale-ki-rechner.csv" download>CSV herunterladen</a> · '
+            '<a href="/assets/lokale-ki-rechner.json" download>JSON</a></p>'
+            '<p>Paketgrößen laut Ollama-Katalog (Stand %s). Die Bedarfsspalte ist die Planungsschätzung dieser Seite, '
+            'keine Messung am Gerät.</p></section>' % (escape(cite), stamp))
 
 
 def emit(page,out,base):
@@ -118,5 +148,16 @@ def emit(page,out,base):
     catalog=json.loads((Path(__file__).parent/'local_fit/catalog.json').read_text(encoding='utf-8'))
     url=page(PATH,TITLE+' | Intelligenz Welt',DESC,render_body(catalog).replace('/assets/local-ki-fit.js', '/assets/local-ki-fit.js?v=' + script_version),
         {'@context':'https://schema.org','@type':'WebApplication','name':TITLE,'url':base+PATH,'applicationCategory':'UtilitiesApplication','inLanguage':'de','description':DESC})
+    rows = data_rows(catalog)
+    import csv as _csv
+    with open(Path(out)/'assets'/'lokale-ki-rechner.csv', 'w', newline='', encoding='utf-8') as fh:
+        w = _csv.writer(fh, delimiter=';')
+        w.writerow(['paket', 'name', 'groesse_gb', 'quantisierung', 'max_kontext', 'bild_eingabe', 'bedarf_gib_4096_tokens', 'quelle', 'stand'])
+        for r in rows:
+            w.writerow([r['paket'], r['name'], ('%g' % r['groesse_gb']).replace('.', ','), r['quantisierung'], r['max_kontext'], 'ja' if r['bild_eingabe'] else 'nein', r['bedarf_gib_4096'], r['quelle'], r['stand']])
+    (Path(out)/'assets'/'lokale-ki-rechner.json').write_text(json.dumps({
+        'titel': TITLE, 'herausgeber': 'Intelligenz Welt', 'url': base + PATH,
+        'stand': catalog['checked'], 'schaetzung': 'Gewichte in GiB plus Planungspuffer fuer Kontext und Laufzeit bei 4096 Tokens, gerundet auf halbe GiB',
+        'pakete': rows}, ensure_ascii=False, indent=1), encoding='utf-8')
     f=Path(out)/PATH.strip('/')/'index.html';f.write_text(f.read_text().replace('</head>',f'<link rel="stylesheet" href="/assets/local-ki-fit.css?v={css_version}"></head>',1),encoding='utf-8')
     return url
