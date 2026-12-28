@@ -1,0 +1,129 @@
+{
+  "slug": "rsibench-agents-rebuild-harness",
+  "lang": "en",
+  "type": "news",
+  "title": "RSIBench: agents rebuild their own harness",
+  "dek": "A new benchmark lets models rewrite their own tooling with frozen weights. On unseen tasks that is worth up to 8.33 points, and one model loses.",
+  "published": "2026-12-28T08:10:00+01:00",
+  "modified": "2026-12-28T08:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "RSIBench",
+    "Agents",
+    "Self-improvement"
+  ],
+  "key_takeaways": [
+    "In RSIBench an agent rewrites 18 parts of its own harness while the weights stay fixed. [1][2]",
+    "Across 28 runs with seven models the held-out gain was positive for all, between 0.55 and 8.33 points. [2]",
+    "GPT-5.5 loses 8.33 points on held-out tasks despite gains in training; transfer between domains is uneven. [2]"
+  ],
+  "hero": {
+    "alt": "Mechanical hand tightening a screw on its own wrist",
+    "caption": "Mechanical hand tightening a screw on its own wrist.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "An agent that rewrites its own tooling and then rewrites the rewritten version: that is what a new test examines. RSIBench appeared on arXiv on 24 December and asks a question that has mostly stayed theoretical. With frozen weights, can a model improve the software it runs inside, and does that help on tasks it never saw while editing? [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What is actually being rebuilt"
+    },
+    {
+      "t": "p",
+      "x": "The harness is the code around a model. It decides what the model sees, how it calls tools, how it checks results and when it hands work to subagents. On long tasks with many tool outputs, it is the difference between a context that overflows and one that holds. In this benchmark the harness is an open codebase with 18 editable parts. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The loop: the model works on training tasks, then reviews its own traces and proposes a change to the harness. A change is kept only if it raises the mean training score, improves at least two tasks and avoids severe regressions on tasks the current harness already solved. The next round then runs with the changed harness, five rounds in total. The weights stay fixed; only the software changes. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The decisive check comes afterwards"
+    },
+    {
+      "t": "p",
+      "x": "What counts is not the training score but performance on held-out tasks. The benchmark holds 100 verifier-backed tasks, split evenly between training and testing, across four domains: Terminal, Environment Learning, Software Engineering and Science. The tasks come from four existing suites, among them Terminal-Bench 2.1 and ScienceAgentBench. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The gap between the first and the final harness on the unseen tasks is the RSI lift, in percentage points. Across 28 five-round runs with seven models the lift was positive for all seven, but it ranges from 0.55 to 8.33 points. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Who gains and who does not"
+    },
+    {
+      "t": "p",
+      "x": "Claude Opus 5 leads with 8.33 points and improves in all four domains. In software engineering it added a completion check that prompts the agent to reread the request and rerun targeted tests; its held-out score rose from 66.67 to 79.17. [2]"
+    },
+    {
+      "t": "p",
+      "x": "For GPT-5.5 the picture is uncomfortable: 0.55 points overall, and it loses 8.33 points on the held-out tasks even though it had improved on the Science training tasks. That case is the authors' argument for their method. A harness that scores better in training can be worth nothing on new tasks. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What happens across domains"
+    },
+    {
+      "t": "p",
+      "x": "Transfer between domains is selective and not symmetric. Opus 5's harness evolved on software engineering brings 16.67 points in Science but costs 4.38 points in Environment Learning. Across three models tested, mean transfer ranges from minus 0.89 to plus 5.00 points. Within the same domain, 16 of 21 runs with an accepted change improved. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which changes help"
+    },
+    {
+      "t": "p",
+      "x": "The answer depends on the model. When the authors restricted edits to prompts on a single surface in Terminal, Opus 5 gained 15.56 points while DeepSeek V4 Pro lost 4.44. The same intervention helps one model and hurts another. Strikingly, initial scores barely predict how much a model will gain: the rank correlation across the 28 runs is minus 0.018. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Feedback appears on a small scale. In 8 of 28 runs an agent built on an earlier revision, and in 7 of those 8 the held-out score improved. In the final round four of five accepted revisions came from agents already running a revised harness. The authors also ran a 30-round variant. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The test is deliberately small: one harness, one task set, five rounds. It does not show models accelerating their own improvement. It shows that a model with fixed weights can measurably improve its own software, that such gains often fail to transfer to new tasks, and that the effect depends on the model. Anyone reading claims about self-improvement should first ask what was measured on. [2]"
+    },
+    {
+      "t": "p",
+      "x": "Code and data are on the project page. The tasks themselves come from established suites, while selection and analysis sit with the author team; an independent check of the results is not part of the work. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses? (arXiv 2612.41450)",
+      "url": "https://arxiv.org/abs/2612.41450",
+      "publisher": "arXiv",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "RSIBench, Volltext (v1)",
+      "url": "https://arxiv.org/html/2612.41450v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "RSIBench Projektseite mit Code und Daten",
+      "url": "https://rsigym.org/",
+      "publisher": "RSI Gym",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do the models improve themselves?",
+      "a": "Only their software. The weights stay fixed; up to 18 parts of the harness the model runs in are edited. [2]"
+    },
+    {
+      "q": "Are the results independently verified?",
+      "a": "No. The tasks come from established suites, but selection and analysis sit with the author team. Code and data are published. [1][3]"
+    }
+  ]
+}
