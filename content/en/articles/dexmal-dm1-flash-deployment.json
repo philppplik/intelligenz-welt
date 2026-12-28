@@ -1,0 +1,109 @@
+{
+  "slug": "dexmal-dm1-flash-deployment",
+  "lang": "en",
+  "type": "news",
+  "title": "Running DM1-Flash on a single graphics card",
+  "dek": "One container, one RTX 4090, 21 gigabytes of memory: that is how the robot model runs locally. A hosted service is not part of the release.",
+  "published": "2026-12-28T10:06:00+01:00",
+  "modified": "2026-12-28T10:06:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dexmal",
+    "Robotics",
+    "Deployment"
+  ],
+  "key_takeaways": [
+    "DM1-Flash runs through the Dexinf container and needs Linux x86-64, Docker, the NVIDIA Container Toolkit and a CUDA 12.8 driver. [1]",
+    "A single RTX 4090 with 24 GB was tested, plus about 21 GB of memory and 20.2 GB of disk; H100 PCIe, RTX 4090 D and H200 are unsupported. [1]",
+    "Requests go to v1/infer with mode, robot profile and output form; nine profiles are built in and there is no hosted endpoint. [1]"
+  ],
+  "hero": {
+    "alt": "A single graphics card with visible cooling fins and power connector on a workbench",
+    "caption": "A single graphics card with visible cooling fins and power connector on a workbench.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DM1-Flash is not offered through an interface on the network but run locally. The model card describes the route through a container called Dexinf and a single graphics card. Anyone who wants to try the model sets up a server on the machine that also runs the robot software. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the machine needs"
+    },
+    {
+      "t": "p",
+      "x": "The card asks for Linux on x86-64, Docker, the NVIDIA Container Toolkit and a driver compatible with CUDA 12.8. The container detects the graphics card itself. According to the card, the RTX 4090, the H100 with 80 gigabytes and the RTX PRO 6000 Blackwell are supported. Both modes were tested on a single RTX 4090 with 24 gigabytes, with detection additionally verified on an H100. Explicitly unsupported are the RTX 4090 D, the H100 PCIe and the H200. [1]"
+    },
+    {
+      "t": "p",
+      "x": "At startup the container needs about 21 gigabytes of free host memory and 20.2 gigabytes of disk for the model, plus room for Docker and temporary files. The server can be bound to the local machine only, in the example to 127.0.0.1 on port 8000. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How startup works"
+    },
+    {
+      "t": "p",
+      "x": "First the container image is pulled, then the model directory is mounted read-only into the container and the server started with serve-checkpoint. A readiness call to ready shows when the model is loaded; the card suggests repeating it for up to 150 seconds. If the profile is not detected automatically it can be set with a target name, for the RTX 4090, the H100 or the RTX PRO 6000. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The service is stopped with a stop command and a grace period of 180 seconds so running requests can finish. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What comes out"
+    },
+    {
+      "t": "p",
+      "x": "Requests go to v1/infer, either as form data or as JSON with encoded images. The client sends the instruction, the robot state and the camera images. Three settings shape the result: the mode with or without a visible rationale, the robot profile and the output form. Absolute targets in space or joint angles are both available; for the latter the server does the inverse kinematics. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Nine robot profiles are built in, among them PiperX, ALOHA, Franka, SO101 and ARX5. For the PiperX example the server returns 50 steps with 14 values each plus the compute time in milliseconds. For another profile the client queries its metadata and gets camera order, dimensions and units. For SO101 with NexArm joint feedback the client additionally needs a calibration file with a checksum. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The approach is deliberately conservative: a fixed image, a fixed profile, a local port. That lowers the barrier for anyone with a card in the machine and keeps latency short because no network hop sits in between. It also means someone has to operate the container; without Docker and the NVIDIA tools nothing runs. [1]"
+    },
+    {
+      "t": "p",
+      "x": "One detail matters in practice: the container only runs on the listed hardware. Anyone who wants an H100 PCIe or an H200 gets no support according to the card, even though those cards are faster than the tested RTX 4090. That limits use in data centres that order exactly those cards. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dexmal: DM1-Flash model card with serving guide",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Dexinf container on Docker Hub",
+      "url": "https://hub.docker.com/r/dexmal/dexinf",
+      "publisher": "Docker Hub",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "dexmal/opendm on GitHub",
+      "url": "https://github.com/dexmal/opendm",
+      "publisher": "GitHub",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use DM1-Flash as a service on the network?",
+      "a": "No. There is no hosted endpoint; the model runs in your own container, in the example locally on port 8000. [1]"
+    },
+    {
+      "q": "Is a consumer card enough?",
+      "a": "According to the model card yes, an RTX 4090 with 24 gigabytes was tested in both modes. Other cards such as the RTX 4090 D are unsupported. [1]"
+    }
+  ]
+}

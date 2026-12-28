@@ -1,0 +1,127 @@
+{
+  "slug": "dexmal-dm1-flash-betrieb",
+  "lang": "de",
+  "type": "news",
+  "title": "DM1-Flash auf einer Grafikkarte betreiben",
+  "dek": "Ein Container, eine RTX 4090, 21 Gigabyte Arbeitsspeicher: So läuft das Robotermodell lokal. Ein gehosteter Dienst ist nicht vorgesehen.",
+  "published": "2026-12-28T10:06:00+01:00",
+  "modified": "2026-12-28T10:06:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dexmal",
+    "Robotik",
+    "Betrieb"
+  ],
+  "key_takeaways": [
+    "DM1-Flash läuft über den Container Dexinf, verlangt Linux x86-64, Docker, das NVIDIA Container Toolkit und einen Treiber für CUDA 12.8. [1]",
+    "Getestet ist eine einzelne RTX 4090 mit 24 GB, dazu rund 21 GB Arbeitsspeicher und 20,2 GB Platte; H100 PCIe, RTX 4090 D und H200 werden nicht unterstützt. [1]",
+    "Anfragen laufen über v1/infer mit Modus, Roboterprofil und Ausgabeform; neun Profile sind hinterlegt, ein gehosteter Endpunkt existiert nicht. [1]"
+  ],
+  "hero": {
+    "alt": "Einzelne Grafikkarte mit sichtbaren Kühlrippen und Stromanschluss auf einer Werkbank",
+    "caption": "Einzelne Grafikkarte mit sichtbaren Kühlrippen und Stromanschluss auf einer Werkbank.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DM1-Flash wird nicht über eine Schnittstelle im Netz angeboten, sondern lokal betrieben. Die Modellkarte beschreibt den Weg über einen Container namens Dexinf und eine einzelne Grafikkarte. Wer das Modell ausprobieren will, richtet damit einen eigenen Server auf dem Rechner ein, auf dem die Robotersoftware läuft. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Rechner mitbringen muss"
+    },
+    {
+      "t": "p",
+      "x": "Verlangt werden Linux auf x86-64, Docker, das NVIDIA Container Toolkit und ein Treiber, der zu CUDA 12.8 passt. Der Container erkennt die Grafikkarte selbst. Unterstützt werden laut Karte die RTX 4090, die H100 mit 80 Gigabyte und die RTX PRO 6000 Blackwell. Getestet wurden beide Betriebsarten auf einer einzelnen RTX 4090 mit 24 Gigabyte, die Erkennung zusätzlich auf einer H100. Ausdrücklich nicht unterstützt sind die RTX 4090 D, die H100 PCIe und die H200. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beim Start braucht der Container rund 21 Gigabyte freien Arbeitsspeicher und 20,2 Gigabyte Platte für das Modell, dazu Platz für Docker und Zwischendateien. Der Server wird auf Wunsch nur lokal gebunden, im Beispiel an die Adresse 127.0.0.1 auf Port 8000. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Start abläuft"
+    },
+    {
+      "t": "p",
+      "x": "Zuerst wird das Container-Abbild geladen, dann das Modellverzeichnis schreibgeschützt in den Container gehängt und der Server mit dem Befehl serve-checkpoint gestartet. Ein Bereitschaftsaufruf auf die Adresse ready zeigt an, wann das Modell geladen ist; die Karte empfiehlt, ihn bis zu 150 Sekunden lang zu wiederholen. Wird das Profil nicht automatisch erkannt, lässt es sich mit einem Zielnamen fest vorgeben, etwa für die RTX 4090, die H100 oder die RTX PRO 6000. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beendet wird der Dienst mit einem Stopp-Befehl und einer Frist von 180 Sekunden, damit laufende Anfragen zu Ende laufen können. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was am Ende herauskommt"
+    },
+    {
+      "t": "p",
+      "x": "Anfragen gehen an die Adresse v1/infer, wahlweise als Formulardaten oder als JSON mit kodierten Bildern. Der Client schickt die Anweisung, den Zustand des Roboters und die Bilder der Kameras. Drei Angaben bestimmen das Ergebnis: der Modus mit oder ohne sichtbare Begründung, das Roboterprofil und die Ausgabeform. Zur Wahl stehen absolute Zielpunkte im Raum oder Gelenkwinkel, für die der Server die Umkehrrechnung übernimmt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Neun Roboterprofile sind hinterlegt, darunter PiperX, ALOHA, Franka, SO101 und ARX5. Für das Beispiel mit PiperX liefert der Server 50 Schritte mit je 14 Werten und die Rechenzeit in Millisekunden. Wer ein anderes Profil nutzt, fragt dessen Metadaten ab und erfährt dort Kamerareihenfolge, Dimensionen und Einheiten. Für den Fall SO101 mit NexArm-Gelenkrückmeldung verlangt der Client zusätzlich eine Kalibrierungsdatei mit Prüfsumme. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz ist bewusst konservativ: ein festes Abbild, ein festes Profil, ein lokaler Port. Das senkt die Hürde für alle, die eine Karte im Rechner haben, und hält Latenzen kurz, weil keine Netzwerkstrecke dazwischenliegt. Es verlangt aber auch, dass jemand den Container selbst betreibt; ohne Docker und NVIDIA-Werkzeuge geht nichts. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Ein Detail ist praktisch wichtig: Der Container läuft nur auf der angegebenen Hardware. Wer eine H100 PCIe oder eine H200 einsetzen will, bekommt laut Karte keine Unterstützung, obwohl diese Karten schneller sind als die getestete RTX 4090. Das schränkt den Betrieb in Rechenzentren ein, die genau solche Karten bestellen. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dexmal: DM1-Flash, Modellkarte mit Betriebsanleitung",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Dexinf-Container auf Docker Hub",
+      "url": "https://hub.docker.com/r/dexmal/dexinf",
+      "publisher": "Docker Hub",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "dexmal/opendm auf GitHub",
+      "url": "https://github.com/dexmal/opendm",
+      "publisher": "GitHub",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Kann ich DM1-Flash als Dienst im Netz nutzen?",
+      "a": "Nein. Es gibt keinen gehosteten Endpunkt; das Modell läuft im eigenen Container, im Beispiel lokal auf Port 8000. [1]"
+    },
+    {
+      "q": "Reicht eine Verbraucherkarte?",
+      "a": "Laut Modellkarte ja, eine RTX 4090 mit 24 Gigabyte wurde in beiden Betriebsarten getestet. Andere Karten wie die RTX 4090 D werden nicht unterstützt. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ein Container, eine RTX 4090, 21 Gigabyte Arbeitsspeicher: So läuft das Robotermodell lokal. Ein gehosteter Dienst ist nicht vorgesehen.",
+  "related": [
+    "dexmal-dm1-flash-start",
+    "dexmal-dm1-flash-architektur",
+    "dexmal-dm1-flash-benchmarks"
+  ],
+  "short_answer": "DM1-Flash läuft lokal über den Container Dexinf auf Linux x86-64 mit Docker, NVIDIA Container Toolkit und einem Treiber für CUDA 12.8. Getestet ist eine einzelne RTX 4090 mit 24 Gigabyte, dazu rund 21 Gigabyte Arbeitsspeicher und 20,2 Gigabyte Platte. Anfragen gehen an v1/infer mit Modus, Roboterprofil und Ausgabeform; einen gehosteten Endpunkt gibt es nicht.",
+  "internal_link_proposals": [
+    "dexmal-dm1-flash-start",
+    "dexmal-dm1-flash-architektur",
+    "dexmal-dm1-flash-benchmarks"
+  ],
+  "backlink_proposals": [
+    "dexmal-dm1-flash-start",
+    "dexmal-dm1-flash-benchmarks"
+  ]
+}
