@@ -1,0 +1,131 @@
+{
+  "slug": "sci-llm-jp-4-8b-thinking-academic-research-model",
+  "lang": "en",
+  "type": "news",
+  "title": "sci-llm-jp-4-8b-thinking: 8B Academic Model Scores 64.9",
+  "dek": "Japan's National Institute of Informatics released sci-llm-jp-4-8b-thinking on 28 December 2026, its first public model built for academic research in Japanese and English.",
+  "published": "2026-12-28T17:58:20+01:00",
+  "modified": "2026-12-28T17:58:20+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "sci-llm-jp-4-8b-thinking",
+    "LLM-jp",
+    "National Institute of Informatics",
+    "academic LLM",
+    "SciBench",
+    "GPQA Diamond",
+    "SciCode",
+    "Japanese LLM",
+    "scientific reasoning",
+    "open model"
+  ],
+  "key_takeaways": [
+    "sci-llm-jp-4-8b-thinking was released on 28 December 2026 by the LLM-jp Academic Domain Working Group at Japan's National Institute of Informatics. [1][2]",
+    "It is LLM-jp's first publicly available model designed specifically for academic research, supporting Japanese and English. [1][2]",
+    "On the team's own LLM-jp SciBench v1.1 suite of 11 academic datasets, the maker reports a 64.9 average, ahead of llm-jp-4.1-8b-thinking at 53.2 and Qwen3-8B at 59.9 in the same table. [1]",
+    "The same table puts Qwen3.5-9B ahead overall at 73.6, while sci-llm-jp leads on SciCode-Verified with 46.7. [1]",
+    "Training started from llm-jp-4-8b-base with 150B tokens of continual pre-training, two SFT stages and two reinforcement learning stages. [1]",
+    "Limits are stated plainly: 5.7% of GPQA Diamond EN outputs still hit the 64K limit, safety benchmarks have not been run, and outputs need independent verification. [1]"
+  ],
+  "hero": {
+    "alt": "A university laboratory in evening light with a brass microscope, glass flasks with deep blue liquid, shelves of unlabeled specimen jars and blank bound journals by tall windows",
+    "caption": "Built for the lab notebook, not the chat window: sci-llm-jp-4-8b-thinking targets science questions, scientific coding and literature work in Japanese and English. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Japan's National Institute of Informatics (NII) released sci-llm-jp-4-8b-thinking on 28 December 2026. The 8B reasoning model supports Japanese and English and comes from the LLM-jp Academic Domain Working Group, part of the Research and Development Center for Large Language Models (LLMC). The announcement calls it LLM-jp's first public model specialized for the academic domain, with the weights linked on Hugging Face. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What it is for"
+    },
+    {
+      "t": "p",
+      "x": "The intended uses are narrow and research-shaped: science questions and problem solving in Japanese and English, scientific coding such as scientific computing, literature assistance together with a compatible search tool, analyzing scientific data, and research on reasoning models. The team groups the target abilities into domain knowledge, multi-step reasoning, scientific coding and Japanese to English bilingual ability, so that a question asked in Japanese should not score noticeably worse than the same question in English. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How it was trained"
+    },
+    {
+      "t": "p",
+      "x": "Training started from llm-jp-4-8b-base. Continual pre-training used 150B tokens, of which 80% were academic documents and 20% replay of the earlier pre-training and mid-training corpora. The academic pool held 194B tokens, with about 120B sampled, including peS2o, PubMed Central Open Access texts and their Japanese machine translations, OpenAlex papers, arXiv and Japanese abstracts from JDream and JAIRO. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "SFT 1: a 43.6B-token mixture, more than 70% science, math and STEM data, with long reasoning traces from several teacher models. [1]",
+        "SFT 2: 10B tokens, half tool-use trajectories for tool calling and scientific coding, half replay of SFT 1 data. [1]",
+        "Reinforcement learning: two stages on the same 100K verifiable prompts, first with a 32K reasoning budget, then extended to 64K. [1]",
+        "The released model supports a total context length of 65,536 tokens and was trained with a maximum response length of 61,440 tokens. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "64.9 on the team's own science suite"
+    },
+    {
+      "t": "p",
+      "x": "The headline score is maker-reported. On LLM-jp SciBench v1.1, a suite of 11 academic datasets in four groups covering STEM QA, scientific coding, medical questions and math, sci-llm-jp-4-8b-thinking averages 64.9. In the same table llm-jp-4.1-8b-thinking scores 53.2 and Qwen3-8B in thinking mode 59.9, while Qwen3.5-9B leads overall at 73.6. All tasks are zero-shot, and reasoning that hits the length limit without finishing is scored as wrong. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Inside that table, the clearest win is scientific coding: 46.7 on SciCode-Verified, the highest score among the compared models, ahead of Qwen3.5-9B at 39.4. On GPQA Diamond the model scores 68.5 in English and 68.6 in Japanese, so the bilingual gap the team set out to close is effectively zero on that task, while Qwen3-8B drops 4.7 points in Japanese. Math averages 74.8 across the four tasks, and JMedQA reaches 83.3. Research-frontier questions stay hard: HLE-Diamond is 3.2, with every compared 8B to 9B model below 5. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Limits worth reading before use"
+    },
+    {
+      "t": "p",
+      "x": "The technical blog is unusually direct about what can go wrong. At high reasoning effort the model occasionally repeats itself until it hits the token limit, and 5.7% of GPQA Diamond EN outputs are still truncated at the 64K context limit. For Japanese inputs the reasoning is usually in English while the final answer follows the question language, and much of the Japanese training data is machine-translated, so outputs may read as translated. Tool use expects native function calling in the Harmony format, and dropping earlier reasoning from a multi-step tool loop made about one third of answers come back empty in the team's tests. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Safety is the largest open item. The model is intended for research and experimental use, safety behaviour comes mainly from about 1.5K AnswerCarefully v2 examples in the SFT data, and the team says it has not evaluated the model on safety benchmarks. Outputs may contain factual, reasoning or coding errors and should be independently verified, particularly in medical and other high-stakes applications. The training data is also dominated by English academic text, especially biomedical literature, and may reflect those biases. Next, the team plans larger models such as a 33B dense model. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is sci-llm-jp-4-8b-thinking?",
+      "a": "An 8B reasoning model from the LLM-jp Academic Domain Working Group at Japan's National Institute of Informatics, released on 28 December 2026 as LLM-jp's first public model designed specifically for academic research in Japanese and English. [1][2]"
+    },
+    {
+      "q": "How was sci-llm-jp-4-8b-thinking trained?",
+      "a": "From llm-jp-4-8b-base, with 150B tokens of continual pre-training on mostly academic texts, two supervised fine-tuning stages and two reinforcement learning stages with verifiable rewards. [1]"
+    },
+    {
+      "q": "How well does sci-llm-jp-4-8b-thinking score?",
+      "a": "The maker reports a 64.9 average on its own LLM-jp SciBench v1.1 suite of 11 academic datasets, ahead of llm-jp-4.1-8b-thinking at 53.2 and Qwen3-8B at 59.9 in the same table, but behind Qwen3.5-9B at 73.6. [1]"
+    },
+    {
+      "q": "Where is sci-llm-jp-4-8b-thinking strongest?",
+      "a": "Scientific coding in the maker's table: 46.7 on SciCode-Verified, the highest among the compared models. GPQA Diamond is nearly equal in English at 68.5 and Japanese at 68.6. [1]"
+    },
+    {
+      "q": "What context length does sci-llm-jp-4-8b-thinking support?",
+      "a": "A total context length of 65,536 tokens, trained with a maximum response length of 61,440 tokens. [1]"
+    },
+    {
+      "q": "What are the limits of sci-llm-jp-4-8b-thinking?",
+      "a": "Reasoning can loop until the token limit, with 5.7% of GPQA Diamond EN outputs truncated at 64K. Safety benchmarks have not been run, and the team says outputs should be independently verified, especially for medical and other high-stakes use. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Introducing sci-llm-jp-4-8b-thinking: a large language model for academic research",
+      "publisher": "National Institute of Informatics, LLMC",
+      "url": "https://llmc.nii.ac.jp/en/llm-jp/blog/sci-llm-jp-4-8b-thinking/",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "sci-llm-jp-4-8b-thinking release announcement, 2026.12.28",
+      "publisher": "National Institute of Informatics, LLMC",
+      "url": "https://llmc.nii.ac.jp/topics/20261228/",
+      "accessed": "2026-12-28"
+    }
+  ]
+}
