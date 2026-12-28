@@ -1,0 +1,129 @@
+{
+  "slug": "dexmal-dm1-flash-5b-robot-foundation-model",
+  "lang": "en",
+  "type": "news",
+  "title": "Dexmal DM1-Flash: 5B Robot Model Thinks, Then Grasps",
+  "dek": "Dexmal released DM1-Flash on 28 December 2026, a 5B Apache 2.0 robot foundation model with Thinking and Non-Thinking modes. Maker tests span eight robot setups and a single RTX 4090.",
+  "published": "2026-12-28T10:04:40+01:00",
+  "modified": "2026-12-28T10:04:40+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DM1-Flash",
+    "Dexmal",
+    "OpenDM",
+    "robot foundation model",
+    "vision language action",
+    "embodied AI",
+    "Apache 2.0",
+    "Qwen3.5-4B",
+    "dexterous manipulation",
+    "open weights"
+  ],
+  "key_takeaways": [
+    "Dexmal officially released DM1-Flash on 28 December 2026, with the Hugging Face checkpoint dated 27 December 2026 and weights under Apache 2.0. [1][2]",
+    "The 5B robot foundation model unifies reasoning and dexterous manipulation in one policy, with a Thinking mode for explicit reasoning and a Non-Thinking mode for low-latency actions. [1][2]",
+    "In Dexmal's own real-world test, Thinking mode completed 336 of 534 trials across 178 tasks, a 62.92 percent success rate, against 54.87 percent for Non-Thinking mode. [1]",
+    "One checkpoint was tested without fine-tuning on 78 tasks across eight robot configurations, reaching 88.46 percent on W1 but only 23.08 percent on an unseen SO-101 plus NexArm setup. [1]",
+    "On public benchmarks the maker reports 75.14 percent zero-shot on LIBERO-PRO over 10,000 trials and 61.25 percent on the 120-task RoboLab set. [1][2]",
+    "Inference runs through the Dexinf Docker runtime and was tested by Dexmal on a single RTX 4090 with 24 GB, needing 20.2 GiB of disk for the model. [1][2]"
+  ],
+  "hero": {
+    "alt": "Two articulated robot arms with plain grippers reaching toward blue and red wooden blocks on a worn workshop bench in evening window light",
+    "caption": "One policy, two speeds: DM1-Flash can reason explicitly or act directly across robot setups. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dexmal has officially released DM1-Flash, a lightweight 5B-parameter robot foundation model that puts reasoning and dexterous manipulation in a single policy. The OpenDM repository dates the release to 28 December 2026, the Hugging Face checkpoint is dated 27 December 2026, and both the DM1-Flash weights and the Qwen3.5-4B backbone are licensed under Apache 2.0. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Thinking mode, Non-Thinking mode, one checkpoint"
+    },
+    {
+      "t": "p",
+      "x": "The model learns what to do and how to move from robot demonstrations paired with the reasoning behind each action, according to Dexmal. It can read text in a scene, work through multistep tasks and correct errors from visual feedback, while a shared action representation is meant to carry the same checkpoint across different robot configurations without fine-tuning. Thinking mode exposes explicit reasoning, Non-Thinking mode skips it for direct, low-latency action generation. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "That split shows up in the maker's own numbers. Across 178 real-world tasks with three initial layouts each, Thinking mode completed 336 of 534 trials for 62.92 percent success and 83.15 percent mean task completion, while Non-Thinking mode reached 54.87 percent. Dexmal reports 64.25 seconds per success and 24.86 successes per hour in Thinking mode, so the reasoning buys accuracy in this test without the very long runtimes the same table lists for large general models. Read all of it as maker-reported until independent labs rerun the setup. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Cross-embodiment is the hard claim"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "One checkpoint, no fine-tuning: 78 tasks across eight robot configurations in Dexmal's cross-embodiment test. [1]",
+        "Strongest setup: W1 at 88.46 percent success, followed by Franka at 69.23 percent and YAM at 60.26 percent. [1]",
+        "Weakest setups: Dual PiperX at 33.33 percent, single-arm SO-101 at 38.46 percent and the unseen SO-101 plus NexArm combination at 23.08 percent. [1]",
+        "Public benchmarks, same checkpoint: LIBERO-PRO 75.14 percent zero-shot over 10,000 trials, RoboLab 61.25 percent over 120 tasks, RoboDojo-Sim 35.03 percent over 42 tasks. [1][2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The spread matters more than the headline. A single policy that holds up on several arms is useful, but success dropping to roughly one trial in four on an unseen configuration is the honest limit of zero-shot transfer here. Dexmal also reports 35.00 percent on the real-world RoboChallenge Zero set of 8 tasks and 40 trials, at 166.13 seconds per trial, which the maker calls the fastest of the 12 models evaluated. That is a speed result on a small task set, not proof of general superiority. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Running it, and what is still missing"
+    },
+    {
+      "t": "p",
+      "x": "Serving goes through Dexinf, a companion Rust and CUDA inference framework shipped as a Docker runtime with an HTTP API. Dexmal tested both modes on a single RTX 4090 with 24 GB and verified GPU detection on an H100 80GB, with about 21 GiB of free host RAM at startup and 20.2 GiB of disk for the model. Supported profiles cover nine robot types, and the card warns to check calibration, synchronize camera frames with measured robot state and validate targets in simulation or a controlled environment before running on hardware. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Separate fine-tuned checkpoints for the simulated Unitree G1 in LocoManiLab reach 50.26 percent combined on policy generalization over 234 equally weighted tasks and 80.57 percent under domain randomization, but unseen tasks and scenes pull the combined score down sharply. Supervised fine-tuning code and recipes for DM1-Flash are still listed as coming in an upcoming update, so today this is a downloadable policy to evaluate, not yet a full training stack. [2][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is DM1-Flash?",
+      "a": "A 5B-parameter robot foundation model from Dexmal that unifies reasoning and dexterous manipulation in one policy, released on 28 December 2026 under Apache 2.0. [1][2]"
+    },
+    {
+      "q": "What is the difference between Thinking and Non-Thinking mode?",
+      "a": "Thinking mode reasons explicitly before acting and reached 62.92 percent in Dexmal's real-world test, while Non-Thinking mode generates actions directly for lower latency and reached 54.87 percent. [1]"
+    },
+    {
+      "q": "Does one checkpoint work on different robots?",
+      "a": "Dexmal tested one checkpoint without fine-tuning on 78 tasks across eight configurations, from 88.46 percent on W1 down to 23.08 percent on an unseen SO-101 plus NexArm setup. [1]"
+    },
+    {
+      "q": "How did it score on public benchmarks?",
+      "a": "The maker reports 75.14 percent zero-shot on LIBERO-PRO over 10,000 trials, 61.25 percent on RoboLab and 35.00 percent on RoboChallenge Zero. [1][2]"
+    },
+    {
+      "q": "What hardware do I need to run it?",
+      "a": "Dexmal tested both modes on a single RTX 4090 with 24 GB through the Dexinf Docker runtime, with about 21 GiB of host RAM and 20.2 GiB of disk for the model. [1]"
+    },
+    {
+      "q": "Can I fine-tune DM1-Flash today?",
+      "a": "Not with official recipes yet. The OpenDM repository says supervised fine-tuning code and recipes will come in an upcoming update, although separate LocoManiLab checkpoints are already published. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dexmal/DM1-Flash",
+      "publisher": "Dexmal on Hugging Face",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "dexmal/opendm",
+      "publisher": "Dexmal on GitHub",
+      "url": "https://github.com/dexmal/opendm",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Dexmal/DM1-Flash-LocoManiLab",
+      "publisher": "Dexmal on Hugging Face",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash-LocoManiLab",
+      "accessed": "2026-12-28"
+    }
+  ]
+}
