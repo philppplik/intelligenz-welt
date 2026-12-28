@@ -1,0 +1,99 @@
+{
+  "slug": "dexmal-dm1-flash-architecture",
+  "lang": "en",
+  "type": "news",
+  "title": "How DM1-Flash links reasoning and grasping",
+  "dek": "A 4B vision-language backbone plans, a 0.8B action expert moves. One unified grasp point makes the same model run across eight robots.",
+  "published": "2026-12-28T10:05:00+01:00",
+  "modified": "2026-12-28T10:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dexmal",
+    "Robotics",
+    "Architecture"
+  ],
+  "key_takeaways": [
+    "DM1-Flash pairs a 4B vision-language backbone with an 800M action expert that produces continuous actions via flow matching. [1]",
+    "The backbone reads a chronological sequence of synchronised cameras and produces a rationale first, then an action plan. [1]",
+    "A uniformly defined tool centre point per robot-gripper pair keeps movement comparable across robot bodies. [1]"
+  ],
+  "hero": {
+    "alt": "Robot arm with a separate control module bolted to its base and a thick cable between them",
+    "caption": "Robot arm with a separate control module bolted to its base and a thick cable between them.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DM1-Flash is not one large network but a tandem. A vision-language backbone with four billion parameters handles perception and planning, and an action expert with 800 million parameters turns that into movement. The technical report describes both parts and how they are wired together. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The backbone sees a sequence, not a single image"
+    },
+    {
+      "t": "p",
+      "x": "At each decision point the model arranges past and current observations chronologically into a multi-view memory. Each observation consists of synchronised images from several cameras; in the report's example an external view plus one from each wrist. Only that sequence lets the model judge how a movement is going rather than just one state. [1]"
+    },
+    {
+      "t": "p",
+      "x": "From that sequence and the instruction the backbone autoregressively produces a chain of two parts: first the thinking, a rationale for what to do next and why, then the answer, the plan for the next step. In the example the rationale notes that the plate is still above the raised door track and needs more depth before it can be set down. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The action expert turns that into motion"
+    },
+    {
+      "t": "p",
+      "x": "The second part reads representations from several layers of the backbone, not just the last one. Conditioned on them it predicts a velocity field and integrates it to turn pure noise into a sequence of actions. The method is conditional flow matching; it produces continuous values rather than a pick from fixed bins. The output covers both arms, the grippers and the mobile base. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Training has two stages. In the first, backbone and expert learn jointly from robot data from several sources and from multimodal text and image corpora; the backbone learns through language modelling on the annotated rationales, the expert through flow matching on the actions. The second stage adds 1,564 manipulation tasks in two simulators. There an expert policy takes over whenever the robot stalls or deviates from the goal, and the corrections flow back into the training buffer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "One grasp point for every robot"
+    },
+    {
+      "t": "p",
+      "x": "The most interesting trick sits in its own section. To make the same movement mean the same thing across robots, the team defines a unified tool centre point for every pair of robot and gripper. The origin sits midway between the contact points of the two fingertips with the gripper nearly closed. The X-axis follows the approach direction, the Y-axis the opening direction, and the Z-axis follows from the cross product. On robots with a wrist camera the Y-axis points to the finger that appears on the left in the image. That keeps the relation between image features and movement direction the same across robots. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The architecture is deliberately asymmetric: the heavy language understanding sits in the backbone, the fast motion output in a small expert. That is exactly why five billion parameters can be enough for a robot model. The unified grasp point definition is the part most worth copying, because it needs no new training and rests on geometry alone. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The report names its own limits: the vocabulary of rationales comes from annotated demonstrations, and the second training stage runs in simulators rather than on real robots. How well the transfer to a new robot really works only shows up in measurement. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dexmal: DM1-Flash, Towards Dexterous Intelligence (technical report, PDF)",
+      "url": "https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf",
+      "publisher": "Dexmal",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Dexmal: DM1-Flash model card on Hugging Face",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why two parts instead of one model?",
+      "a": "The large part handles perception and planning, the small one produces movement quickly. That keeps the model at five billion parameters. [1]"
+    },
+    {
+      "q": "What is the unified grasp point?",
+      "a": "A tool centre point defined identically for every robot-gripper pair, midway between the fingertips with fixed axes. The same action therefore means the same thing on every robot. [1]"
+    }
+  ]
+}

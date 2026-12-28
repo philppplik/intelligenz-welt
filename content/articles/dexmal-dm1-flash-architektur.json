@@ -1,0 +1,117 @@
+{
+  "slug": "dexmal-dm1-flash-architektur",
+  "lang": "de",
+  "type": "news",
+  "title": "Wie DM1-Flash Denken und Greifen verbindet",
+  "dek": "Ein Sprach-Bild-Rücken mit 4B plant, ein Aktionsspezialist mit 0,8B bewegt. Ein einheitlicher Greifpunkt macht dasselbe Modell auf acht Robotern lauffähig.",
+  "published": "2026-12-28T10:05:00+01:00",
+  "modified": "2026-12-28T10:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dexmal",
+    "Robotik",
+    "Architektur"
+  ],
+  "key_takeaways": [
+    "DM1-Flash verbindet einen Sprach-Bild-Rücken mit 4B Parametern und einen Aktionsspezialisten mit 800M, der über Fluss-Matching kontinuierliche Aktionen erzeugt. [1]",
+    "Der Rücken verarbeitet eine chronologische Folge synchronisierter Kameras und erzeugt erst eine Begründung, dann einen Aktionsplan. [1]",
+    "Ein einheitlich definierter Werkzeugpunkt je Roboter-Greifer-Paar hält die Bewegung über Roboterkörper hinweg vergleichbar. [1]"
+  ],
+  "hero": {
+    "alt": "Roboterarm mit separatem Steuermodul am Fuß und dickem Kabel dazwischen",
+    "caption": "Roboterarm mit separatem Steuermodul am Fuß und dickem Kabel dazwischen.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DM1-Flash ist keine einzige große Netzstruktur, sondern ein Tandem. Ein Sprach-Bild-Rücken mit vier Milliarden Parametern übernimmt Wahrnehmung und Planung, ein Aktionsspezialist mit 800 Millionen Parametern erzeugt daraus die eigentliche Bewegung. Der technische Bericht beschreibt beide Teile und wie sie verbunden sind. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Rücken sieht eine Bildfolge, nicht ein Bild"
+    },
+    {
+      "t": "p",
+      "x": "Zu jedem Entscheidungszeitpunkt ordnet das Modell vergangene und aktuelle Beobachtungen chronologisch zu einem mehrteiligen Gedächtnis. Jede Beobachtung besteht aus synchronisierten Bildern mehrerer Kameras; im Beispiel des Berichts sind das eine Außenansicht und je eine Ansicht aus dem linken und rechten Handgelenk. Erst diese Bildfolge erlaubt es dem Modell, den Verlauf einer Bewegung zu beurteilen statt nur einen Zustand. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Aus dieser Folge und dem Auftrag erzeugt der Rücken autoregressiv eine Kette aus zwei Teilen: erst das Denken, also eine Begründung, was als Nächstes zu tun ist und warum, dann die Antwort, also den Plan für den nächsten Schritt. Die Begründung nennt im Beispiel etwa, dass die Platte noch über der erhöhten Türschiene steht und mehr Tiefe braucht, bevor sie abgesetzt werden kann. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Aktionsspezialist macht daraus Bewegung"
+    },
+    {
+      "t": "p",
+      "x": "Der zweite Teil liest Darstellungen aus mehreren Schichten des Rückens, nicht nur aus der letzten. Bedingt auf diese Darstellungen sagt er ein Geschwindigkeitsfeld voraus und integriert es, um aus reinem Rauschen eine Folge von Aktionen zu erzeugen. Dieses Verfahren heißt bedingtes Fluss-Matching; es liefert kontinuierliche Werte statt einer Auswahl aus festen Kästchen. Die Ausgabe umfasst beide Arme, die Greifer und die bewegliche Basis. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wird in zwei Stufen. In der ersten lernen Rücken und Spezialist gemeinsam aus Roboterdaten mehrerer Quellen und aus multimodalen Text- und Bildkorpora; der Rücken lernt über Sprachmodellierung auf den annotierten Begründungen, der Spezialist über das Fluss-Matching auf den Aktionen. In der zweiten Stufe kommen 1.564 Manipulationsaufgaben in zwei Simulatoren dazu. Dort greift eine Expertenpolicy ein, sobald der Roboter hängt oder vom Ziel abweicht, und die Korrekturen fließen zurück in den Trainingsspeicher. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein Greifpunkt für alle Roboter"
+    },
+    {
+      "t": "p",
+      "x": "Der interessanteste Kunstgriff steht in einem eigenen Abschnitt. Damit dieselbe Bewegung auf verschiedenen Robotern dasselbe bedeutet, definiert das Team für jedes Paar aus Roboter und Greifer einen einheitlichen Werkzeugpunkt. Der Ursprung liegt in der Mitte zwischen den Kontaktpunkten der beiden Fingerspitzen bei fast geschlossenem Greifer. Die X-Achse zeigt in Anfahrtsrichtung, die Y-Achse in Öffnungsrichtung, die Z-Achse ergibt sich aus dem Kreuzprodukt. Bei Robotern mit Handgelenkkamera zeigt die Y-Achse zu dem Finger, der im Bild links erscheint. So bleibt die Beziehung zwischen Bildmerkmalen und Bewegungsrichtung über alle Roboter gleich. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Architektur ist bewusst asymmetrisch: Das schwere Sprachverstehen sitzt im Rücken, die schnelle Bewegungsausgabe in einem kleinen Spezialisten. Genau das erklärt, warum fünf Milliarden Parameter für ein Robotermodell reichen können. Die einheitliche Definition des Greifpunkts ist der Teil, der sich am ehesten als Vorbild für andere Projekte lesen lässt, weil sie ohne neues Training auskommt und rein geometrisch begründet ist. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Grenzen nennt der Bericht selbst: Das Vokabular an Begründungen stammt aus annotierten Demonstrationen, und die zweite Trainingsstufe läuft in Simulatoren, nicht auf echten Robotern. Wie gut die Übertragung auf einen neuen Roboter wirklich ist, zeigt erst die Messung. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dexmal: DM1-Flash, Towards Dexterous Intelligence (technischer Bericht, PDF)",
+      "url": "https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf",
+      "publisher": "Dexmal",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Dexmal: DM1-Flash, Modellkarte auf Hugging Face",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum zwei Teile statt eines Modells?",
+      "a": "Der große Teil übernimmt Wahrnehmung und Planung, der kleine erzeugt schnell die Bewegung. So bleibt das Modell mit fünf Milliarden Parametern klein. [1]"
+    },
+    {
+      "q": "Was ist der einheitliche Greifpunkt?",
+      "a": "Ein für jedes Roboter-Greifer-Paar gleich definierter Werkzeugpunkt zwischen den Fingerspitzen, mit fester Achsenlage. Dadurch bedeutet dieselbe Aktion auf jedem Roboter dasselbe. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ein Sprach-Bild-Rücken mit 4B plant, ein Aktionsspezialist mit 0,8B bewegt. Ein einheitlicher Greifpunkt macht dasselbe Modell auf acht Robotern lauffähig.",
+  "related": [
+    "dexmal-dm1-flash-start",
+    "dexmal-dm1-flash-benchmarks",
+    "dexmal-dm1-flash-betrieb"
+  ],
+  "short_answer": "DM1-Flash besteht aus einem Sprach-Bild-Rücken mit vier Milliarden Parametern und einem Aktionsspezialisten mit 800 Millionen. Der Rücken verarbeitet eine Bildfolge mehrerer Kameras und erzeugt erst eine Begründung, dann einen Plan; der Spezialist macht daraus über Fluss-Matching kontinuierliche Bewegungen. Ein einheitlicher Werkzeugpunkt hält die Bewegung über Roboterkörper hinweg vergleichbar.",
+  "internal_link_proposals": [
+    "dexmal-dm1-flash-start",
+    "dexmal-dm1-flash-benchmarks",
+    "dexmal-dm1-flash-betrieb"
+  ],
+  "backlink_proposals": [
+    "dexmal-dm1-flash-start",
+    "dexmal-dm1-flash-benchmarks"
+  ]
+}
