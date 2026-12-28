@@ -1,0 +1,133 @@
+{
+  "slug": "dexmal-dm1-flash-release",
+  "lang": "en",
+  "type": "news",
+  "title": "Dexmal DM1-Flash: a 5B robot model released openly",
+  "dek": "Dexmal releases a five-billion-parameter robot model under Apache 2.0. A single 21.6 GB file runs on one RTX 4090, and two modes are available.",
+  "published": "2026-12-28T10:00:00+01:00",
+  "modified": "2026-12-28T10:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Dexmal",
+    "Robotics",
+    "Open Weights"
+  ],
+  "key_takeaways": [
+    "DM1-Flash has five billion parameters, split into a 4B vision-language backbone and a 0.8B action expert. [1][4]",
+    "The weights are under Apache 2.0 with no access gate; one Safetensors file is about 21.6 GB. [1][2]",
+    "According to the model card a single RTX 4090 with 24 GB suffices; the 62.92 percent success rate on 178 tasks comes from the vendor. [1][4]"
+  ],
+  "hero": {
+    "alt": "Robot hand holding a small block between two fingers",
+    "caption": "Robot hand holding a small block between two fingers.",
+    "ai_generated": true
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Dexmal has released a five-billion-parameter robot model. DM1-Flash is meant to combine task planning and dexterous manipulation in a single policy, meaning one model that outputs movements directly. The official announcement is dated 28 December, but the weights have been on Hugging Face since 25 December. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What exactly was released"
+    },
+    {
+      "t": "p",
+      "x": "The model is under Apache 2.0, with no access gate and no approval process; the model card lists the licence and the base model accordingly. The weights are a single Safetensors file of 21,598,151,696 bytes, about 21.6 gigabytes. Configuration files, a tokenizer of nearly 20 megabytes, normalisation statistics and an inference script come with it. There is no repository release; the code sits directly in the repository. [1][2][3]"
+    },
+    {
+      "t": "p",
+      "x": "The parameters split into two parts: a vision-language backbone with four billion parameters and an action expert with 800 million. The model card names Qwen3.5-4B as the base. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What the model is meant to do"
+    },
+    {
+      "t": "p",
+      "x": "DM1-Flash is not a chat model with a robot interface but a policy. It reads text in the scene, plans multistep tasks, executes them and corrects errors from the camera image. Two modes are available: a thinking mode that first produces a reasoning trace and then an action plan, and a direct mode for fast reactions without visible reasoning. [1][4]"
+    },
+    {
+      "t": "p",
+      "x": "The action output is kept robot-agnostic so the same model runs on different bodies. The model card names nine profiles, among them PiperX, ALOHA, Franka, SO101 and ARX5. One example call returns 50 steps with 14 values each. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What running it takes"
+    },
+    {
+      "t": "p",
+      "x": "Serving uses a container called Dexinf, version 0.1.0. According to the model card a single RTX 4090 with 24 gigabytes is enough, plus about 21 gigabytes of free host memory and 20.2 gigabytes of disk. H100 with 80 gigabytes and RTX PRO 6000 Blackwell are also supported. Explicitly unsupported are the RTX 4090 D, the H100 PCIe and the H200. Instructions for serving through vLLM-Omni were added on 28 December. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Neither the model card nor the repository names a hosted endpoint. Anyone who wants to use the model runs it themselves; a mirror on ModelScope is linked. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the vendor's numbers say"
+    },
+    {
+      "t": "p",
+      "x": "Dexmal reports a 62.92 percent success rate on 178 real manipulation tasks without additional training. The previous generation DM0.5 reaches 24.16 percent in the same comparison, the comparison model Skydive 34.27, and GPT-6.3 Astra 74.16 percent. On time per successful task DM1-Flash leads clearly with 64 seconds on average. [4][5]"
+    },
+    {
+      "t": "p",
+      "x": "These figures come from the vendor and have not been independently retested. They appear in the technical report and in press coverage that cites Dexmal. [4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "What stands out is the ratio of size to ambition: five billion parameters is small for a robot model, and the vendor positions it precisely on running on a single consumer card. Equally notable is the licence. Apache 2.0 allows commercial use without further conditions, which is rare for robot models of this size. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "What remains open is robustness. The technical report is a PDF on the project page; there is no preprint on arXiv and no peer review. Anyone planning production use has to measure accuracy on their own robot. [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dexmal: DM1-Flash model card on Hugging Face",
+      "url": "https://huggingface.co/Dexmal/DM1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Hugging Face API: model info and commit history",
+      "url": "https://huggingface.co/api/models/Dexmal/DM1-Flash/commits/main",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "dexmal/opendm on GitHub",
+      "url": "https://github.com/dexmal/opendm",
+      "publisher": "GitHub",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Dexmal: DM1-Flash, Towards Dexterous Intelligence (technical report, PDF)",
+      "url": "https://dexmal.github.io/opendm/paper/DM1-Flash-Towards-Dexterous-Intelligence.pdf",
+      "publisher": "Dexmal",
+      "accessed": "2026-12-28"
+    },
+    {
+      "title": "Pandaily: Dexmal Open-Sources DM1-Flash",
+      "url": "https://pandaily.com/dexmal-open-sources-dm1-flash-5b-embodied-foundation-model",
+      "publisher": "Pandaily",
+      "accessed": "2026-12-28"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is DM1-Flash free to use?",
+      "a": "Yes, the weights are under Apache 2.0 with no access gate. There is no hosted endpoint, though; serving runs through your own container. [1][2]"
+    },
+    {
+      "q": "Does it need a large GPU?",
+      "a": "According to the model card a single RTX 4090 with 24 gigabytes is enough, plus about 21 gigabytes of memory and 20.2 gigabytes of disk. [1]"
+    }
+  ]
+}
