@@ -577,10 +577,9 @@ def patch_site(out, arts):
         t = open(f, encoding='utf-8').read(); o = t
         if 'href="/artikel/">Artikel</a>' not in t and '<a class="l" href="/suche/">' in t:
             t = re.sub(r'(<a class="l[^"]*" href="/suche/">)', link + r'\1', t, count=1)
-        # Nur in der alten Seitenvorlage ergaenzen, deren Footer keinen Redaktion-Link hat.
-        # Sonst landet der Link am ersten Kontakt-Link im Fliesstext (z. B. /redaktion).
-        if '<footer><div class="w c">' in t and 'href="/redaktion/"' not in t and '<a href="/kontakt/">Kontakt</a>' in t:
-            t = t.replace('<a href="/kontakt/">Kontakt</a>', '<a href="/kontakt/">Kontakt</a><a href="/redaktion/">Redaktion</a>', 1)
+        # Der Redaktion-Link steht im Footer (tools/footer.py). Frueher wurde er hier am ersten
+        # Kontakt-Link eingefuegt; auf Seiten mit Kontakt-Link im Text (z. B. /redaktion) landete
+        # er damit mitten im Satz. Darum entfaellt die Einfuegung.
         if False:
             sec = '<h2 class="sec" id="neueste-artikel">Neueste Artikel <a href="/artikel/">Alle →</a></h2><div class="cards">' + ''.join(card(a) for a in arts[:6]) + '</div>'
             pass
