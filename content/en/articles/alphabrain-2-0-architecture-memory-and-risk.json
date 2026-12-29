@@ -1,0 +1,112 @@
+{
+  "slug": "alphabrain-2-0-architecture-memory-and-risk",
+  "lang": "en",
+  "type": "news",
+  "title": "A memory that costs only 1.6 percent",
+  "dek": "AlphaBrain 2.0 keeps tasks alive for hours, checks its own uncertainty and adapts on the device. The memory share is small, the evidence is company claims.",
+  "published": "2026-12-29T10:35:00+01:00",
+  "modified": "2026-12-29T10:35:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AlphaBrain 2.0",
+    "Architecture",
+    "Robotics",
+    "Memory"
+  ],
+  "key_takeaways": [
+    "The memory module accounts for about 1.6 percent of the parameters; with roughly 2.4 hours of history, response time and memory use stayed stable. [1]",
+    "When accumulated uncertainty crosses a threshold, the robot can slow, stop or ask for help. [1]",
+    "The RoboCasa365 evaluation release names Qwen3-VL-4B as the base, a 16-layer action expert, three cameras and an action horizon of 50 steps. [3]"
+  ],
+  "hero": {
+    "alt": "Small brass gear meshing with a large worn steel gear",
+    "caption": "Small brass gear meshing with a large worn steel gear.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A robot tidying a kitchen for an hour has to remember what it already cleared. That is where the AlphaBrain 2.0 architecture starts. The company names three parts: memory over hours, a check of its own uncertainty, and adjustment on the device itself. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The memory"
+    },
+    {
+      "t": "p",
+      "x": "The memory module accounts for about 1.6 percent of the total parameters, according to the company. In a test with roughly 2.4 hours of history, response time and memory use stayed stable instead of growing with the length of the history. That is the decisive point: a memory that gets more expensive every minute is useless for a working day. How the module is built internally is in the technical report; it has not been checked independently. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The uncertainty check"
+    },
+    {
+      "t": "p",
+      "x": "While generating actions the model reads signals about how sure it is. When accumulated hesitation crosses a threshold, the system can slow or stop the robot, or ask an external model or on-site staff for help. This is an attempt at a known problem: a model that smoothly grasps the wrong thing is harder to spot than one that stops. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Adjustment on the device"
+    },
+    {
+      "t": "p",
+      "x": "On top comes what the company calls recursive self-improvement on the device: feedback from the site is meant to adjust individual weights without recomputing the whole dataset. How much is learned that way, and how the model is prevented from getting worse, does not follow from the announcement. That is the part to read up in the report. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The interface"
+    },
+    {
+      "t": "p",
+      "x": "Control runs through four inputs: text, target points, gripper poses in space and sub-goal images. The company says the model accepts them from pretraining on, and that adding target points, poses and images changes median response time on the same graphics card by less than one percent. The robot can run alone or pull in a large general model for planning and correction. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the evaluation release shows"
+    },
+    {
+      "t": "p",
+      "x": "In the released package for RoboCasa365 the setup can be read concretely: a vision-language model on a Qwen3-VL-4B base plus a 16-layer flow-matching action expert, three cameras (left, right, wrist), an action horizon of 50 steps, 15 execution steps and 10 denoising steps. That is the one version that can be checked publicly; the figures for the full architecture exist only in the report. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The three parts are not an invention but the consistent joining of known ideas: memory across rounds, a confidence check before acting, adjustment at the place of use. What is new is the combination in one model and the open statement of how small the memory share is. Whether the architecture holds in operation is decided by replications; until there are any, it remains a description of the setup with company figures. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Zhipingfang open-sources AlphaBrain 2.0, hour-level memory",
+      "url": "https://www.huxiu.com/moment/1308585.html",
+      "publisher": "Huxiu",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Zhipingfang open-sources AlphaBrain 2.0",
+      "url": "https://www.jiemian.com/article/15500421.html",
+      "publisher": "Jiemian",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "AlphaBrain2_0_RoboCasa365 evaluation release",
+      "url": "https://github.com/AlphaBrainGroup/AlphaBrain2_0_RoboCasa365",
+      "publisher": "GitHub",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How large is the memory?",
+      "a": "About 1.6 percent of the total parameters, according to the company. In a test with roughly 2.4 hours of history, response time and memory use stayed stable. [1]"
+    },
+    {
+      "q": "What happens under uncertainty?",
+      "a": "The model reads uncertainty signals while generating actions. Above a threshold the system can slow down, stop, or ask an external model or on-site staff for help. [1]"
+    }
+  ]
+}
