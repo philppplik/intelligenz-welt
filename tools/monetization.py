@@ -123,8 +123,7 @@ def main(out):
         # Printable reports deliberately do not acquire a consent UI or commercial content.
         if f.parent.name=='berichte' and f.name!='index.html': continue
         t = t.replace('</head>','<link rel="stylesheet" href="/assets/monetization/'+assets['consent.css']+'"></head>',1)
-        if '<a href="/kontakt/">Kontakt</a>' in t:
-            t = t.replace('<a href="/kontakt/">Kontakt</a>','<a href="/kontakt/">Kontakt</a><a href="/werben/">Werben &amp; Kooperationen</a><a href="/werbung/">Werbung &amp; Affiliate</a><a href="/cookies/">Cookies &amp; Einstellungen</a><button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>',1)
+        # Rechtslinks und Consent-Button liefert bereits tools/footer.py; ein zweiter Satz hier landete im ersten Kontakt-Link der Seite (z. B. mitten im Einleitungssatz von /redaktion).
         if spot and (f==out/'index.html' or f.parent.parent.name=='artikel'):
             at = t.find('<footer')
             t = t[:at]+'<div class="w">'+spot+'</div>'+t[at:]
