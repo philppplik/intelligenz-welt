@@ -35,7 +35,7 @@ def slug(n): return re.sub(r'[^a-z0-9]+', '-', (n or '').lower()).strip('-')
 def mark(src, out):
     s = slug(src)
     if s and (out / 'assets' / 'source-icons' / (s + '.png')).is_file():
-        return '<img src="/assets/source-icons/%s.png" width="18" height="18" alt="" decoding="async">' % s
+        return '<img src="/assets/source-icons/%s.png" width="18" height="18" alt="%s" decoding="async">' % (s, html.escape(src))
     w = [x for x in (src or '').split() if x]
     hue = int(hashlib.sha256(s.encode()).hexdigest()[:4], 16) % 360
     return '<span class="iwt-mono" style="--h:%d" aria-hidden="true">%s</span>' % (hue, html.escape((''.join(x[0] for x in w[:2]) or '?').upper()))

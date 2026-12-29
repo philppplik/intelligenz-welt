@@ -349,8 +349,8 @@ def card(a):
 
 def card_img(a, first=False):
     th = '/assets/editorial/%s-800.jpg' % a['slug'] if os.path.exists(os.path.join(ROOT, 'content/images/%s-800.jpg' % a['slug'])) else '/assets/editorial/%s.jpg' % a['slug']
-    return ('<a class="card cardi" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="" %s decoding="async"><div class="cb"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></div></a>'
-            % (a['slug'], th, '' if first else 'loading="lazy"', ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
+    return ('<a class="card cardi" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" %s decoding="async"><div class="cb"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></div></a>'
+            % (a['slug'], th, E(a['title']), '' if first else 'loading="lazy"', ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
 
 LIST_CSS = ('<style>.w.pl{max-width:1180px;margin:0 auto;padding:0 20px}.pl .tag{align-self:flex-start;width:fit-content}.pl .hero{margin-bottom:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.chips a{font-size:13px;font-weight:600;padding:6px 13px;border:1px solid var(--line);border-radius:99px;color:var(--fg);background:#fff}.chips a:hover,.chips a.on{background:var(--ac);border-color:var(--ac);color:#fff}'
  '.pl .lead{margin-top:20px}.pl .lead-main h2{font-size:32px}.pl .lead-main .tag,.pl .th .tag,.pl .lead-side .tag{margin-top:2px}'
@@ -376,12 +376,12 @@ def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
         h += ('<section class="lead" aria-label="Top-Story"><a class="lead-main" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">%s<h2>%s</h2><p>%s</p><div class="meta">%s</div></a><div class="lead-side">'
               % (l['slug'], thumb(l), E(l['hero']['alt']), tag(l), E(l['title']), E(l['dek']), fmt_t(l)))
         for a in top[1:]:
-            h += '<a href="/artikel/%s/"><img src="%s" width="104" height="70" alt="" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), fmt_t(a))
+            h += '<a href="/artikel/%s/"><img src="%s" width="104" height="70" alt="%s" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), E(a['title']), tag(a), E(a['title']), fmt_t(a))
         h += '</div></section>'
     if grid:
         h += '<div class="tgrid f">'
         for a in grid:
-            h += '<a class="th" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="" loading="lazy" decoding="async">%s<h3>%s</h3>%s<div class="meta">%s</div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), ('<p class="dek">%s</p>' % E(trunc_dek(a['dek']))) if trunc_dek(a['dek']) else '', fmt_t(a))
+            h += '<a class="th" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" loading="lazy" decoding="async">%s<h3>%s</h3>%s<div class="meta">%s</div></a>' % (a['slug'], thumb(a), E(a['title']), tag(a), E(a['title']), ('<p class="dek">%s</p>' % E(trunc_dek(a['dek']))) if trunc_dek(a['dek']) else '', fmt_t(a))
         h += '</div>'
     day = None
     for a in rest:
@@ -390,7 +390,7 @@ def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
             if day is not None: h += '</div>'
             day = d
             h += '<h2 class="dh">%s</h2><div class="dl">' % d
-        h += '<a href="/artikel/%s/"><img src="%s" width="132" height="74" alt="" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), tag(a), E(a['title']), a['_pub'].strftime('%H:%M') + ' Uhr')
+        h += '<a href="/artikel/%s/"><img src="%s" width="132" height="74" alt="%s" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), E(a['title']), tag(a), E(a['title']), a['_pub'].strftime('%H:%M') + ' Uhr')
     if day is not None: h += '</div>'
     return hh + LIST_CSS + h + '</div>' + foot
 
@@ -506,7 +506,7 @@ def home_grid(rows):
     for a in rows:
         url = '/artikel/%s/' % a['slug']
         dek = a['dek'] if len(a['dek']) <= 150 else a['dek'][:150].rsplit(' ', 1)[0].rstrip(' ,;:.') + '\u2026'
-        cards.append(f'<a class="hp-card" href="{url}"><img src="{thumb(a)}" alt="" width="800" height="450" loading="lazy" decoding="async">'
+        cards.append(f'<a class="hp-card" href="{url}"><img src="{thumb(a)}" alt="{E(a["title"])}" width="800" height="450" loading="lazy" decoding="async">'
                      f'<div><div class="iwd-cardtop"><span class="tag">{E(SECTIONS[a["section"]])}</span><span class="meta">{fmt_t(a)}</span></div>'
                      f'<h3>{E(a["title"])}</h3><p class="iwd-dek">{E(dek)}</p></div></a>')
     return '<div class="hp-card-grid">' + ''.join(cards) + '</div>'
@@ -539,7 +539,7 @@ def home_news(arts, rows, total):
     if side:
         h += '<aside class="iw-rail-right" aria-label="Auch aktuell"><div class="iw-rail-panel"><div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
         for a in side:
-            h += '<a href="/artikel/%s/"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="" loading="lazy" decoding="async"></a>' % (a['slug'], tag(a), E(a['title']), fmt_t(a), thumb(a))
+            h += '<a href="/artikel/%s/"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="%s" loading="lazy" decoding="async"></a>' % (a['slug'], tag(a), E(a['title']), fmt_t(a), thumb(a), E(a['title']))
         h += '</div></div></aside>'
     items = [{'@type': 'ListItem', 'position': i+1, 'url': f'{BASE}/artikel/{a["slug"]}/', 'name': a['title']} for i, a in enumerate((arts[:HOME_FEATURED] + rows)[:10])]
     return h + '</section><!--iwd-ad-top-->' + home_archive(rows, 1, total, first=True) + '<div id="iwd-media-slot"></div></div>' + ld_script({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items})

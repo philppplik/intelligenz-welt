@@ -51,7 +51,7 @@ def label(url, publisher=''):
 
 def site(url, publisher=''):
     name, key = label(url, publisher)
-    icon = (f'<img src="/assets/quellen/{key}.svg" width="16" height="16" alt="" loading="lazy" decoding="async">'
+    icon = (f'<img src="/assets/quellen/{key}.svg" width="16" height="16" alt="{escape(name)}" loading="lazy" decoding="async">'
             if key in ICONS else f'<i aria-hidden="true">{escape(name[:1].upper())}</i>')
     return f'{icon}<span>{escape(name)}</span>'
 

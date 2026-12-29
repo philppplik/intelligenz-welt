@@ -111,7 +111,7 @@ def src_mark(name):
     """Local source icon (no hotlinks) or a monogram fallback."""
     slug=src_slug(name)
     if slug and os.path.isfile(os.path.join(SRC_ICON_DIR,slug+'.png')):
-        return '<img class="si" src="/assets/source-icons/%s.png" width="20" height="20" alt="" loading="lazy" decoding="async">'%slug
+        return '<img class="si" src="/assets/source-icons/%s.png" width="20" height="20" alt="%s" loading="lazy" decoding="async">'%(slug,esc(name))
     words=[w for w in re.split(r'\s+',(name or '').strip()) if w]
     mono=(''.join(w[0] for w in words[:2]) or '?').upper()
     hue=int(hashlib.sha256(slug.encode()).hexdigest()[:4],16)%360
