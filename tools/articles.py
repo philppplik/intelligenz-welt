@@ -20,7 +20,7 @@ DISCLOSURE = ('Transparenzhinweis: Dieser Artikel ist ein redaktioneller Beitrag
               '(Recherche und Textentwurf). Alle Quellen sind unten verlinkt; Zahlen und Aussagen stammen aus diesen Quellen. '
               'Die News-Übersicht auf dieser Seite wird dagegen automatisch aus öffentlichen Feeds aggregiert. '
               '<a href="/transparenz/">So arbeiten wir</a>.')
-IMG_AI_NOTE = 'Das Titelbild ist KI-generiert und im Bild entsprechend gekennzeichnet. '
+IMG_AI_NOTE = 'Das Titelbild ist ein fotorealistisches KI-Bild und im Bild entsprechend gekennzeichnet. '
 def photo_credit(d):
     # Frei lizenziertes Foto: credit_author (+Lizenz/Quelle) statt KI-Label. Nur mit ai_generated false.
     if d.get('ai_generated') or not d.get('credit_author'): return None
@@ -41,9 +41,10 @@ def valid_credit(d, s, where):
     for k in ('license_url', 'source_url'):
         if d.get('credit_' + k) and not str(d['credit_' + k]).startswith('https://'): err(s, where + ': credit_%s muss https sein' % k)
 def disclosure(hero):
-    # KI-Hinweis nur, wenn das Titelbild tatsaechlich KI-generiert ist (hero.ai_generated).
+    # Sichtbarer KI-Hinweis nur bei fotorealistischen KI-Bildern (hero.ai_generated + hero.photoreal).
+    # Illustrative KI-Grafiken brauchen keine Kennzeichnung mehr.
     parts = DISCLOSURE.split('Die News-Übersicht', 1)
-    if hero.get('ai_generated'):
+    if hero.get('ai_generated') and hero.get('photoreal'):
         return parts[0] + IMG_AI_NOTE + 'Die News-Übersicht' + parts[1]
     return DISCLOSURE
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -205,7 +206,7 @@ def body_html(a):
             pos = b.get('align', 'center')
             cls = 'fig' + (' fig-'+pos if pos in ('left', 'right') else '')
             w, h = jpeg_size(os.path.join(ROOT, 'content/images', b['file']))
-            cap = E(b['caption']) + (credit_html(photo_credit(b)) if photo_credit(b) else (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else ''))
+            cap = E(b['caption']) + (credit_html(photo_credit(b)) if photo_credit(b) else (' · Illustration: KI-generiert' if b.get('ai_generated') and b.get('photoreal') and 'KI' not in b['caption'] else ''))
             out.append('<figure class="%s"><img src="/assets/editorial/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (cls, E(b['file']), E(b['alt']), w, h, cap))
     return '\n'.join(out)
 
@@ -276,7 +277,7 @@ def article_page(a, arts, head, foot):
     xr = a.get('external_reading')
     xr = ('<p class="note xr-ext">Weiterlesen (extern): <a href="%s" rel="noopener" target="_blank">%s</a> \u2013 %s</p>' % (E(xr['url']), E(xr['label']), E(xr['note']))) if xr else ''
     more = ('<h2>Weitere Artikel</h2><ul class="more">' + ''.join('<li><a href="/artikel/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel) + '</ul>') if rel else ''
-    hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''))
+    hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · Illustration: KI-generiert' if h.get('ai_generated') and h.get('photoreal') and 'KI-generiert' not in h['caption'] else ''))
     mins = max(2, round(words(a) / 200))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(a['_mod']))) if a['_mod'] != a['_pub'] else ''
     srcset = ' srcset="/assets/editorial/%s-800.jpg 800w, %s 1600w" sizes="(min-width:1200px) 1010px, (max-width:800px) 100vw, 760px"' % (s, img_rel) if has800 else ''

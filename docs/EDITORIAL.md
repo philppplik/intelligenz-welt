@@ -6,7 +6,7 @@ For new generated covers, use the [cover art direction](COVER-ART.md) for both e
 
 ## Layout
 - `content/articles/<slug>.json` - one article (format below)
-- `content/images/<slug>.jpg` - hero image, 1600x900 JPEG, max 350 KB, with the visible label "KI-generiert" burned into the pixels when AI-made. Optional `<slug>-800.jpg` (800x450) enables `srcset`.
+- `content/images/<slug>.jpg` - hero image, 1600x900 JPEG, max 350 KB. Illustrative AI covers carry no label. Only photorealistic AI images get the visible label "KI-generiert" burned into the pixels, plus `"photoreal": true` in `hero`. Optional `<slug>-800.jpg` (800x450) enables `srcset`.
 - `tools/articles.py` - renderer, called at the end of `site/build.py`. Stdlib only. Fails the build with a clear message on invalid input.
 - `tools/search.py` + `tools/search.js` - site search on `/suche/`: the build writes `search-index.json` (articles, legacy analyses, latest 300 KI-Pulse headlines, main pages); the page searches it locally in the browser (umlaut- and typo-tolerant, no external service).
 - `site/` - site generator (`build.py`, `data.py`, `common.py`, `src/`). It used to live only inside `payload-*.b64`; the unpack step in `.github/workflows/pages.yml` uses `--skip-old-files`, so the committed files win. The payload files are now obsolete and can be removed together with that step.
