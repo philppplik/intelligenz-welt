@@ -36,7 +36,7 @@ LINK = re.compile(r'<a (?:id="(cr\d+-\d+)" )?href="#q(\d+)"[^>]*>.*?</a>')
 
 
 @lru_cache(maxsize=2048)
-def site(url, publisher=''):
+def label(url, publisher=''):
     host = (urlsplit(url).hostname or '').removeprefix('www.')
     name = NAMES.get(host)
     if not name:
@@ -46,6 +46,11 @@ def site(url, publisher=''):
         key = 'github.com'
     if key not in ICONS:
         key = max((h for h in ICONS if host.endswith('.' + h)), key=len, default=host)
+    return name, key
+
+
+def site(url, publisher=''):
+    name, key = label(url, publisher)
     icon = (f'<img src="/assets/quellen/{key}.svg" width="16" height="16" alt="" loading="lazy" decoding="async">'
             if key in ICONS else f'<i aria-hidden="true">{escape(name[:1].upper())}</i>')
     return f'{icon}<span>{escape(name)}</span>'
@@ -84,8 +89,17 @@ def install(text, sources):
     def ref(match):
         try:
             s = sources[int(match[1]) - 1]
-            return match[0] + pill(s['url'], s['title'], s.get('publisher', '')) + ' '
         except (ValueError, IndexError):
             return match[0]
+        name = label(s['url'], s.get('publisher', ''))[0]
+        opening, title, closing = match[2], match[3], match[4]
+        # The pill already names the publisher: drop the same name from the visible title.
+        if len(name) > 2 and title.lower().startswith(name.lower()):
+            rest = title[len(name):]
+            trimmed = re.sub(r'^\s*[:\u2013\u2014-]?\s*', '', rest, count=1)
+            if len(trimmed) > 3:
+                title = trimmed
+        return '<li id="q%s">%s %s%s%s' % (match[1], pill(s['url'], s['title'], s.get('publisher', '')),
+                                            opening, title, closing)
 
-    return re.sub(r'<li id="q(\d+)">(?=<a href="https://)', ref, text)
+    return re.sub(r'<li id="q(\d+)">(?=<a href="https://)(<a href="https://[^"]+"[^>]*>)(.*?)(</a>)', ref, text)
