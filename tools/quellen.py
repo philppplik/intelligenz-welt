@@ -52,12 +52,17 @@ def site(url, publisher=''):
 
 
 def pill(url, title, publisher='', number='', anchor=None):
+    """A source pill. In the text it is a jump mark to the source list, in the list it links out."""
     if not url.startswith('https://'):
         raise ValueError('Quellenlink benötigt HTTPS')
     prefix = f' id="{anchor}"' if anchor else ''
-    note = f'<a class="source-no" href="#q{number}" aria-label="Zum Beleg {number}">{number}</a>' if number else ''
+    body = site(url, publisher)
+    if number:
+        return (f'<span class="source-pill"{prefix}><a href="#q{number}" '
+                f'aria-label="Zum Beleg {number} im Quellenverzeichnis" title="{escape(title)}">'
+                f'{body}<span class="source-no">{number}</span></a></span>')
     return (f'<span class="source-pill"{prefix}><a href="{escape(url)}" rel="external noopener" '
-            f'title="{escape(title)}">{site(url, publisher)}</a>{note}</span>')
+            f'title="{escape(title)}">{body}</a></span>')
 
 
 def install(text, sources):
