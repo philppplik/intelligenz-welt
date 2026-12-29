@@ -1,4 +1,4 @@
-"""Submit newly published or materially updated IW articles after Pages deployment."""
+"""Submit newly published or materially updated IW pages after Pages deployment."""
 import argparse
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -22,6 +22,17 @@ ROUTE = re.compile(r'/(artikel|en/articles)/([a-z0-9][a-z0-9-]*)/')
 KEY = re.compile(r'[a-zA-Z0-9-]{8,128}')
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 STATE = Path('data/indexnow-state.json')
+# Core pages are not articles, so they carry no sitemap revision. They are
+# submitted once per CORE_REVISION instead of on every deploy: their HTML
+# changes constantly (article lists, radar counters), so a content hash
+# would fire on nearly every build. Bump CORE_REVISION after a redesign or
+# another material change to resubmit them exactly once.
+CORE_REVISION = '2026-12-29T16:24:00+01:00'
+CORE_PAGES = {
+    BASE + '/': 'index.html',
+    BASE + '/en/': 'en/index.html',
+    BASE + '/en/newsletter/': 'en/newsletter/index.html',
+}
 
 
 class Head(HTMLParser):
@@ -46,6 +57,12 @@ def route(url):
         raise ValueError('Not a canonical IW article URL')
     prefix, slug = match.groups()
     return slug if prefix == 'artikel' else 'en/articles/' + slug
+
+
+def identifier(url):
+    if url in CORE_PAGES:
+        return 'core:' + urlsplit(url).path
+    return route(url)
 
 
 def stamp(value):
@@ -88,6 +105,17 @@ def candidates(out, state, now=None):
             head.feed(file.read_text(encoding='utf-8').partition('</head>')[0])
             if not head.noindex and head.canonicals == [url]:
                 result[url] = rev
+    for url, relative in CORE_PAGES.items():
+        previous = state.get(identifier(url))
+        if previous and stamp(previous) >= stamp(CORE_REVISION):
+            continue
+        file = out / relative
+        if not file.is_file():
+            continue
+        head = Head()
+        head.feed(file.read_text(encoding='utf-8').partition('</head>')[0])
+        if not head.noindex and head.canonicals == [url]:
+            result[url] = CORE_REVISION
     return dict(sorted(result.items()))
 
 
@@ -99,12 +127,12 @@ def build(out, manifest, key):
         (out / (key + '.txt')).write_text(key + '\n', encoding='utf-8')
     pending = candidates(out, read_state()) if key else {}
     manifest.write_text(json.dumps(pending, ensure_ascii=False) + '\n', encoding='utf-8')
-    print(f'IndexNow: {len(pending)} Artikel im Deployment-Artefakt')
+    print(f'IndexNow: {len(pending)} URLs im Deployment-Artefakt')
 
 
 def send(pending, key, open_url=urlopen, sleep=time.sleep):
     for url, revision in pending.items():
-        route(url)
+        identifier(url)
         stamp(revision)
     if not pending or not key:
         print('IndexNow: keine Meldung nötig (keine URLs oder kein Key).')
@@ -150,10 +178,10 @@ def send(pending, key, open_url=urlopen, sleep=time.sleep):
 def merge_acknowledgements(state, accepted):
     merged = dict(state)
     for url, rev in accepted.items():
-        identifier = route(url)
-        old = merged.get(identifier)
+        name = identifier(url)
+        old = merged.get(name)
         if not old or stamp(old) < stamp(rev):
-            merged[identifier] = rev
+            merged[name] = rev
     return merged
 
 
