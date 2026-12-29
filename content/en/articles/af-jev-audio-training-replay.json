@@ -1,0 +1,101 @@
+{
+  "slug": "af-jev-audio-training-replay",
+  "lang": "en",
+  "type": "news",
+  "title": "When the model stops listening",
+  "dek": "Adding new skills through adapters makes audio models deaf to the sound. A training replay with emphasis examples wins back 5.2 points.",
+  "published": "2026-12-29T07:17:00+01:00",
+  "modified": "2026-12-29T07:17:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Language Models",
+    "Audio",
+    "Training"
+  ],
+  "key_takeaways": [
+    "With new adapters and no replay of old data, audio models lose their tie to the signal and decide from the text. [1]",
+    "A replay that swaps part of its data for emphasis examples gains 5.2 points on same-text stress pairs, with no loss on other skills. [1]",
+    "On 53 tasks the method matches or beats the compared models in every directly comparable configuration. [1]"
+  ],
+  "hero": {
+    "alt": "Vintage studio microphone in close-up, a single sound wave ridge in front of it",
+    "caption": "Vintage studio microphone in close-up, a single sound wave ridge in front of it.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Glasses should say who is speaking, in what tone and in which surroundings. That needs a fast decision, not a transcript. Models of the JEV kind return it in a single forward pass without generating an answer. The catch appears when new skills are added: once adapters come in, the model stops paying attention to the sound. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What breaks when skills are added"
+    },
+    {
+      "t": "p",
+      "x": "The authors describe the pattern this way: with new adapters and no replay of old data, the model loses its tie to the audio signal. It then decides from what the text suggests, not from what can be heard. A model meant to tell emphasis apart keeps answering fluently, but it no longer listens. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The counter-proposal"
+    },
+    {
+      "t": "p",
+      "x": "AF-JEV builds on the open model Muse Spark Open and is trained with a method called Prosody-Contrast Replay. Instead of repeating more generic data, it swaps part of the replay for hard items whose answer depends on emphasis. Only the emphasised word changes, and with it the correct answer. It costs no more compute than the usual replay. Output runs through three primitives covering selection, a yes-no judgement and scoring. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The numbers"
+    },
+    {
+      "t": "p",
+      "x": "On pairs with identical text where only the emphasis matters, the method sits 5.2 points above a matched replay without those items, with no detectable loss on the other skills. Extended to 53 tasks it matches or beats the compared models AudioJev, Qwen-Audio-Jev and Optio-Audio-Jev in every configuration that can be compared directly. On a second base model, Qwen2-Audio, the same method works, so it does not depend on one model. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why that is more than a metric"
+    },
+    {
+      "t": "p",
+      "x": "The paper moves the question. It used to be how much old data is replayed when skills are added. Here it is which data: examples that can only be solved with sound keep the model listening. The authors sum it up: what is replayed, not only how much, decides whether a model keeps listening. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The paper is a preprint dated 23 December with 14 authors under a licence granting no exclusive rights. The 53 tasks and the hard items come from the authors themselves, and the comparisons hold only where configurations are directly comparable; nobody has re-measured it independently. Anyone adopting the approach also has to build such items for each new skill, which is the work the method does not remove. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For operations one useful question remains: does a team check, after every new adapter, that the model still reacts to sound? A test with identical text and different emphasis is cheap, and it shows the failure before it reaches a product. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "AF-JEV: Audio-Faithful JEV Models That Keep Listening as They Learn New Skills (arXiv 2612.38166)",
+      "url": "https://arxiv.org/abs/2612.38166",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Full text (v1)",
+      "url": "https://arxiv.org/html/2612.38166v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a JEV model?",
+      "a": "A model that returns a structured decision in a single forward pass instead of a written answer, without generating intermediate steps. That saves time in applications that only need a verdict. [1]"
+    },
+    {
+      "q": "What is different about the replay?",
+      "a": "It no longer repeats more generic data but swaps part of it for examples whose answer depends on emphasis. That keeps the model dependent on the sound at the same compute cost. [1]"
+    }
+  ]
+}
