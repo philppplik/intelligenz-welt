@@ -1,0 +1,113 @@
+{
+  "slug": "agent-memory-pesto",
+  "lang": "en",
+  "type": "news",
+  "title": "The agent forgets its own conclusion",
+  "dek": "A model corrects its answer, then names the old state. A new paper keeps intermediate conclusions in a latent store and measures whether answers follow.",
+  "published": "2026-12-29T07:11:00+01:00",
+  "modified": "2026-12-29T07:11:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agents",
+    "Language Models",
+    "Memory"
+  ],
+  "key_takeaways": [
+    "The paper describes how intermediate conclusions stay locked in the internal state, so the final answer no longer follows them. [1]",
+    "Pesto keeps a latent memory with 32 slots, updated every 128 reasoning tokens, and trains the answer stage against a full-context reference. [1]",
+    "It is measured on five benchmarks with two base models, including four answer-faithfulness quantities; the paper reports better values than every baseline. [1]"
+  ],
+  "hero": {
+    "alt": "An open notebook, one struck-through line reappearing as a faint print on the next page",
+    "caption": "An open notebook, one struck-through line reappearing as a faint print on the next page.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "An agent reads in one session that a painting was moved from the living room to the bedroom and corrects its answer. Two steps later it names the living room again. A new paper takes this example from the LongMemEval memory test as its starting point: the conclusion was right, it simply did not hold until the final answer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the error arises"
+    },
+    {
+      "t": "p",
+      "x": "The authors call it reasoning-state discontinuity. Intermediate conclusions often sit not in the text but in the model's internal states. They are barely used later, and the answer need not reflect the conclusions drawn along the way. Keeping the history in context does not by itself make it effective. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the approach does"
+    },
+    {
+      "t": "p",
+      "x": "Pesto, for Persistent Reasoning-State Integration, keeps a latent memory across the rounds of a long run. It has 32 slots of dimension 512 and is updated every 128 reasoning tokens through gates. It is read in through an attention-guided connection inside the model's computation blocks, not as text at the front of the prompt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Training has two stages, and the base model stays frozen. First the model, with its reasoning history masked, is trained to match the predictions and internal states it would reach with the full context; it generates that reference itself. Then answer generation is trained to follow the conclusion derived from memory even when parts of the history are missing. This uses 3,000 training tasks kept separate from the test data, two epochs per stage and three runs with different seeds. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What is measured"
+    },
+    {
+      "t": "p",
+      "x": "Five benchmarks on two base models: HotpotQA, 2WikiMHQA and MuSiQue for questions that combine evidence from several documents, plus LongMemEval-S and LoCoMo for conversational memory over long periods. The comparison covers twelve methods in three groups, including keeping the full context, summaries, text memory and other latent stores. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Beyond exact match and F1, the paper measures four answer-faithfulness quantities: how often the pre-answer conclusion is correct, how often the answer matches that conclusion, how often a correct conclusion is retained, and how often an explicitly stated wrong conclusion is still corrected. That is the interesting part, because a correct answer alone says nothing about whether it follows from the history. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The results"
+    },
+    {
+      "t": "p",
+      "x": "According to the paper Pesto beats every baseline in both tables, with larger margins on conversational memory than on multi-hop questions. On faithfulness it has the highest values for agreement between answer and conclusion and for retention of correct conclusions, and it also corrects wrong explicit conclusions more often. The abstract states no single headline figure; the numbers sit in the tables, and we do not quote any we have not read from them ourselves. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The ablations show which parts matter where. On HotpotQA aligning the answer stage helps most, on 2WikiMHQA memory access at answer time, and MuSiQue depends more on carrying state across rounds. On LongMemEval-S, removing the carry-over costs the most. On cost, the call pattern stays the same and the token count is close to keeping the full context, but reading and writing the memory adds latency and memory use, and the two-stage training costs compute once. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The work comes from the University of Hong Kong and the University of British Columbia and is a preprint dated 26 December. It is not an independent check: reference and base model are the same model with full context, so the ceiling is the base model's own capability, and the baselines were trained on the same 3,000 tasks. Anyone adopting the approach has to count the two training stages and the memory, not just inference. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The practical point holds regardless: an agent that runs for a long time needs a trace of its own conclusions, not only of its conversations. Whether a latent store is the right place for that is open; that the difference is measurable is what the paper shows with its four faithfulness quantities. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "When Thought Takes Hold: Persistent Reasoning Memory for Long-Horizon LLM Agents (arXiv 2612.42852)",
+      "url": "https://arxiv.org/abs/2612.42852",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Full text (v1)",
+      "url": "https://arxiv.org/html/2612.42852v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the problem on long runs?",
+      "a": "A model draws a correct conclusion along the way, for example after a new piece of information, and still names the old state in its final answer. The paper calls this reasoning-state discontinuity. [1]"
+    },
+    {
+      "q": "Does the memory replace a long context?",
+      "a": "It is meant to add to it. The token count stays close to keeping the full context, with added latency and memory for the latent store and a one-off two-stage training. [1]"
+    }
+  ]
+}

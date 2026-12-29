@@ -1,0 +1,131 @@
+{
+  "slug": "agenten-gedaechtnis-pesto",
+  "lang": "de",
+  "type": "news",
+  "title": "Der Agent vergisst seinen eigenen Schluss",
+  "dek": "Ein Modell korrigiert seine Antwort und nennt danach den alten Stand. Eine neue Arbeit hält Zwischenschlüsse in einem latenten Speicher.",
+  "published": "2026-12-29T07:11:00+01:00",
+  "modified": "2026-12-29T07:11:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agenten",
+    "Sprachmodelle",
+    "Gedächtnis"
+  ],
+  "key_takeaways": [
+    "Die Arbeit beschreibt, wie Zwischenschlüsse im internen Zustand stecken bleiben und die endgültige Antwort ihnen dann nicht mehr folgt. [1]",
+    "Pesto hält einen latenten Speicher mit 32 Plätzen, aktualisiert alle 128 Reasoning-Token, und trainiert die Antwortphase an einer Referenz mit vollem Kontext. [1]",
+    "Gemessen wird auf fünf Prüfungen mit zwei Grundmodellen, darunter vier Größen zur Antworttreue; die Arbeit meldet durchweg bessere Werte als alle Vergleichsverfahren. [1]"
+  ],
+  "hero": {
+    "alt": "Aufgeschlagenes Notizbuch, eine durchgestrichene Zeile erscheint auf der nächsten Seite als blasser Abdruck",
+    "caption": "Aufgeschlagenes Notizbuch, eine durchgestrichene Zeile erscheint auf der nächsten Seite als blasser Abdruck.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Agent liest in einer Sitzung, dass ein Bild vom Wohnzimmer ins Schlafzimmer umgehängt wurde, und korrigiert seine Antwort. Zwei Schritte später nennt er wieder das Wohnzimmer. Dieses Beispiel aus dem Gedächtnistest LongMemEval nimmt eine neue Arbeit als Ausgangspunkt: Der Schluss war richtig, er hat nur nicht bis zur endgültigen Antwort gehalten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie der Fehler entsteht"
+    },
+    {
+      "t": "p",
+      "x": "Die Autoren nennen es Diskontinuität des Reasoning-Zustands. Zwischenschlüsse stehen oft nicht im Text, sondern nur in den internen Zuständen des Modells. Dort werden sie später kaum genutzt, und die Antwort muss die im Verlauf gezogenen Schlüsse nicht widerspiegeln. Wer den Verlauf im Kontext behält, hat ihn damit noch nicht wirksam gemacht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Ansatz macht"
+    },
+    {
+      "t": "p",
+      "x": "Pesto, ausgeschrieben Persistent Reasoning-State Integration, hält einen latenten Speicher über die Runden eines langen Laufs. Er hat 32 Plätze der Dimension 512 und wird alle 128 Reasoning-Token aktualisiert, über Tore gesteuert. Eingelesen wird er über eine aufmerksamkeitsgeführte Verbindung, die in die Rechenblöcke des Modells eingreift, nicht als Text vorne im Prompt. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Trainiert wird in zwei Stufen, und das Grundmodell bleibt dabei eingefroren. Zuerst soll das Modell mit maskiertem Verlauf die Vorhersagen und internen Zustände treffen, die es mit vollem Kontext erreichen würde; die Referenz erzeugt es selbst. Dann wird die Antwortphase darauf trainiert, dem aus dem Speicher abgeleiteten Schluss zu folgen, auch wenn Teile des Verlaufs fehlen. Dafür dienen 3000 Trainingsaufgaben, die von den Testdaten getrennt sind, zwei Epochen je Stufe und drei Läufe mit verschiedenen Zufallszahlen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was gemessen wird"
+    },
+    {
+      "t": "p",
+      "x": "Fünf Prüfungen auf zwei Grundmodellen: HotpotQA, 2WikiMHQA und MuSiQue für Fragen, die Belege aus mehreren Dokumenten verbinden, dazu LongMemEval-S und LoCoMo für Gesprächsgedächtnis über lange Zeiträume. Verglichen wird mit zwölf Verfahren aus drei Gruppen, darunter volle Kontextbehaltung, Zusammenfassungen, Textgedächtnis und andere latente Speicher. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Neben Treffern und F1 misst die Arbeit vier Größen zur Antworttreue: wie oft der Schluss vor der Antwort korrekt ist, wie oft die Antwort zu diesem Schluss passt, wie oft ein korrekter Schluss erhalten bleibt und wie oft ein ausdrücklich falscher Schluss noch korrigiert wird. Das ist der interessante Teil, weil eine richtige Antwort allein nichts darüber sagt, ob sie aus dem Verlauf folgt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Ergebnisse"
+    },
+    {
+      "t": "p",
+      "x": "Laut Arbeit schlägt Pesto in beiden Tabellen alle Vergleichsverfahren, mit größeren Abständen beim Gesprächsgedächtnis als bei den Mehrsprung-Fragen. Bei der Antworttreue liegen die Werte für Übereinstimmung von Antwort und Schluss sowie für den Erhalt korrekter Schlüsse am höchsten, und auch falsche ausdrückliche Schlüsse werden häufiger korrigiert. Die Zusammenfassung der Arbeit nennt keine einzelne Kopfzahl; die Zahlen stehen in den Tabellen, und wir zitieren hier keine, die wir nicht selbst aus ihnen gelesen haben. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Die Zerlegung zeigt, welche Teile wofür zählen. Auf HotpotQA bringt die Ausrichtung der Antwortphase am meisten, auf 2WikiMHQA der Speicherzugriff beim Antworten, und MuSiQue hängt stärker an der Weitergabe über Runden. Auf LongMemEval-S kostet es am meisten, die Weitergabe ganz zu entfernen. Beim Aufwand bleibt das Muster der Aufrufe gleich, die Zahl der Token ähnlich wie bei voller Kontextbehaltung, dafür kommen Laufzeit und Speicher für Lesen und Schreiben des Speichers hinzu, und das zweistufige Training kostet einmalig Rechenzeit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Arbeit kommt von der University of Hong Kong und der University of British Columbia und ist eine Vorveröffentlichung vom 26. Dezember. Sie ist keine unabhängige Prüfung: Referenz und Grundmodell sind dasselbe Modell mit vollem Kontext, die Obergrenze ist also die eigene Fähigkeit des Grundmodells, und die Vergleichsverfahren wurden auf denselben 3000 Aufgaben trainiert. Wer den Ansatz übernehmen will, muss die zwei Trainingsstufen und den Speicher mitrechnen, nicht nur die Inferenz. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Der praktische Punkt bleibt unabhängig davon bestehen: Ein Agent, der lange läuft, braucht eine Spur seiner eigenen Schlüsse, nicht nur seiner Gespräche. Ob dafür ein latenter Speicher der richtige Ort ist, ist offen; dass der Unterschied messbar ist, zeigt die Arbeit mit ihren vier Größen zur Antworttreue. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "When Thought Takes Hold: Persistent Reasoning Memory for Long-Horizon LLM Agents (arXiv 2612.42852)",
+      "url": "https://arxiv.org/abs/2612.42852",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Volltext der Arbeit (v1)",
+      "url": "https://arxiv.org/html/2612.42852v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist das Problem an langen Läufen?",
+      "a": "Ein Modell zieht unterwegs einen richtigen Schluss, etwa nach einer neuen Information, und nennt in der endgültigen Antwort trotzdem den alten Stand. Die Arbeit nennt das Diskontinuität des Reasoning-Zustands. [1]"
+    },
+    {
+      "q": "Ersetzt der Speicher einen langen Kontext?",
+      "a": "Er soll ihn ergänzen. Die Zahl der Token bleibt ähnlich wie bei voller Kontextbehaltung, dazu kommen Laufzeit und Speicher für den latenten Speicher sowie ein einmaliges zweistufiges Training. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Ein Modell korrigiert seine Antwort und nennt danach den alten Stand. Eine neue Arbeit hält Zwischenschlüsse in einem latenten Speicher.",
+  "related": [
+    "anthropic-agenten-gedaechtnis-dreaming",
+    "amazon-far-ora-robotik-gewichte",
+    "dexmal-dm1-flash-architektur"
+  ],
+  "short_answer": "Eine Arbeit der University of Hong Kong untersucht, warum Agenten über lange Läufe ihre eigenen Zwischenschlüsse verlieren. Ihr Verfahren Pesto hält einen latenten Speicher mit 32 Plätzen und wird alle 128 Reasoning-Token aktualisiert. Auf fünf Prüfungen mit zwei Grundmodellen meldet sie bessere Werte als zwölf Vergleichsverfahren, auch bei vier Größen zur Antworttreue.",
+  "internal_link_proposals": [
+    "anthropic-agenten-gedaechtnis-dreaming",
+    "amazon-far-ora-robotik-gewichte",
+    "dexmal-dm1-flash-architektur"
+  ],
+  "backlink_proposals": [
+    "anthropic-agenten-gedaechtnis-dreaming",
+    "amazon-far-ora-robotik-gewichte"
+  ]
+}
