@@ -45,7 +45,7 @@ def main(out):
         '<button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>'
         '<a href="/werben/">Werben &amp; Kooperationen</a><a href="/werbung/">Werbung &amp; Affiliate</a><a href="/kontakt/">Kontakt</a></div>'
         '</div></div><div class="iwf-rule"></div><div class="iwf-bottom"><div>'
-        '<p>© %d Intelligenz Welt</p><p style="margin:6px 0 0">Herausgeber und verantwortlich für den Inhalt: <a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></p><p style="margin:6px 0 0"><b>Schwesterseite:</b> <a href="https://kifachblatt.de">KI Fachblatt (kifachblatt.de), deutschsprachiges KI-Fachmagazin</a></p></div></div></div>'
+        '@@BOTTOM@@</div></div></div>'
         '<div class="iwd-word" aria-hidden="true">IntelligenzWelt</div></footer>')
     import datetime
     year = datetime.datetime.now().year
@@ -58,7 +58,7 @@ def main(out):
         old = t[i:j]
         port = '' if 'data-portrait-footer' in old else None
         has_port = 'data-portrait-footer' in old
-        ft = footer % (about, year)
+        ft = footer % about
         # Plain Google deep link: no requests to Google until the reader follows it.
         english = f.relative_to(out).parts[0] == 'en'
         label = 'Add to Google favorites' if english else 'Zu Google-Favoriten hinzufügen'
@@ -71,7 +71,13 @@ def main(out):
             band = ('<div class="iwd-dispatch"><div class="w"><div><strong>Das Wichtigste der KI-Welt, jeden Abend.</strong>'
                     '<p>Die Tagesausgabe als PDF: die wichtigsten Meldungen des Tages, das Modell-Radar, keine Werbung. Kostenlos.</p></div>'
                     '<a href="/tagesbericht-anmelden/">Zur Tagesausgabe <span aria-hidden="true">\u2197</span></a></div></div>')
-        ft = band + ft
+        if english:
+            bottom = ('<p>© %d Intelligenz Welt – Published by and responsible for content: '
+                      '<a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></p>' % year)
+        else:
+            bottom = ('<p>© %d Intelligenz Welt – Herausgeber und verantwortlich für den Inhalt: '
+                      '<a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></p>' % year)
+        ft = band + ft.replace('@@BOTTOM@@', bottom)
         ft = ft.replace('@@FAVORITES@@', f'<a class="iwf-favorites" href="{GOOGLE_FAVORITES}" rel="noreferrer" lang="{"en" if english else "de"}">{label}</a>')
         ft = ft.replace('@@PORT@@', '<a href="/unternehmen/">Unternehmens-Portraits</a><a href="/ki-modelle/">KI-Modell-Portraits</a>' if has_port else '')
         t = t[:i] + ft + t[j:]
