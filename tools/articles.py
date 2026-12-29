@@ -21,6 +21,10 @@ DISCLOSURE = ('Transparenzhinweis: Dieser Artikel ist ein redaktioneller Beitrag
               'Die News-Übersicht auf dieser Seite wird dagegen automatisch aus öffentlichen Feeds aggregiert. '
               '<a href="/transparenz/">So arbeiten wir</a>.')
 IMG_AI_NOTE = 'Das Titelbild ist KI-generiert und im Bild entsprechend gekennzeichnet. '
+def ai_labeled(h):
+    # Sichtbare KI-Kennzeichnung nur, wenn nicht als eigene Illustration gefuehrt (hero.illustrative).
+    return bool(h.get('ai_generated')) and not h.get('illustrative')
+
 def photo_credit(d):
     # Frei lizenziertes Foto: credit_author (+Lizenz/Quelle) statt KI-Label. Nur mit ai_generated false.
     if d.get('ai_generated') or not d.get('credit_author'): return None
@@ -43,7 +47,7 @@ def valid_credit(d, s, where):
 def disclosure(hero):
     # KI-Hinweis nur, wenn das Titelbild tatsaechlich KI-generiert ist (hero.ai_generated).
     parts = DISCLOSURE.split('Die News-Übersicht', 1)
-    if hero.get('ai_generated'):
+    if ai_labeled(hero):
         return parts[0] + IMG_AI_NOTE + 'Die News-Übersicht' + parts[1]
     return DISCLOSURE
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -205,7 +209,7 @@ def body_html(a):
             pos = b.get('align', 'center')
             cls = 'fig' + (' fig-'+pos if pos in ('left', 'right') else '')
             w, h = jpeg_size(os.path.join(ROOT, 'content/images', b['file']))
-            cap = E(b['caption']) + (credit_html(photo_credit(b)) if photo_credit(b) else (' · Illustration: KI-generiert' if b.get('ai_generated') and 'KI' not in b['caption'] else ''))
+            cap = E(b['caption']) + (credit_html(photo_credit(b)) if photo_credit(b) else (' · Illustration: KI-generiert' if ai_labeled(b) and 'KI' not in b['caption'] else ''))
             out.append('<figure class="%s"><img src="/assets/editorial/%s" alt="%s" width="%d" height="%d" loading="lazy" decoding="async"><figcaption>%s</figcaption></figure>' % (cls, E(b['file']), E(b['alt']), w, h, cap))
     return '\n'.join(out)
 
@@ -276,7 +280,7 @@ def article_page(a, arts, head, foot):
     xr = a.get('external_reading')
     xr = ('<p class="note xr-ext">Weiterlesen (extern): <a href="%s" rel="noopener" target="_blank">%s</a> \u2013 %s</p>' % (E(xr['url']), E(xr['label']), E(xr['note']))) if xr else ''
     more = ('<h2>Weitere Artikel</h2><ul class="more">' + ''.join('<li><a href="/artikel/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel) + '</ul>') if rel else ''
-    hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · Illustration: KI-generiert' if h.get('ai_generated') and 'KI-generiert' not in h['caption'] else ''))
+    hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · ' + E(h['credit']) if h.get('credit') and not ai_labeled(h) else (' · Illustration: KI-generiert' if ai_labeled(h) and 'KI-generiert' not in h['caption'] else '')))
     mins = max(2, round(words(a) / 200))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(a['_mod']))) if a['_mod'] != a['_pub'] else ''
     srcset = ' srcset="/assets/editorial/%s-800.jpg 800w, %s 1600w" sizes="(min-width:1200px) 1010px, (max-width:800px) 100vw, 760px"' % (s, img_rel) if has800 else ''
@@ -406,7 +410,7 @@ def redaktion_page(head, foot):
          '<p>Intelligenz Welt wird von Philipp Paulik betrieben und verantwortet (<a href="/impressum/">Impressum</a>, <a href="/redakteur/philipp-paulik/">Autorenprofil</a>, <a href="/kontakt/">Kontakt</a>).</p>'
          '<h2>Zwei Bereiche</h2><p>Die <a href="/news/">KI-News</a> und das Modell-Radar werden automatisch aus öffentlichen Feeds und APIs aggregiert und führen zu den Originalquellen. Die <a href="/artikel/">Artikel</a> sind eigene redaktionelle Beiträge.</p>'
          '<h2 id="ki-einsatz">Einsatz von KI</h2><p>Artikel entstehen mit KI-Unterstützung (Recherche und Textentwurf). Themenauswahl, Quellenprüfung und Veröffentlichung verantwortet Philipp Paulik. Jeder Artikel nennt seine Quellen; Zahlen und Aussagen stammen aus diesen Quellen. Wir erfinden keine Zitate, Zahlen oder Studien und kennzeichnen Unsicherheit im Text.</p>'
-         '<h2 id="bildrechte">Bilder</h2><p>Titelbilder sind entweder KI-generiert — dann im Bild mit „KI-generiert“ gekennzeichnet — oder eigene Datengrafiken der Redaktion, erkennbar am Hinweis „Eigene Grafik“. Sie sind Symbolbilder und kein offizielles Material der genannten Unternehmen. Alle Bilder haben einen Alternativtext. Eine Verlinkung mit Quellenangabe (Intelligenz Welt, intelligenz-welt.de) ist erlaubt; für weitere Nutzung bitte per E-Mail anfragen.</p>'
+         '<h2 id="bildrechte">Bilder</h2><p>Titelbilder sind eigene Illustrationen der Redaktion, die mit KI-Unterstützung entstehen, oder eigene Datengrafiken, erkennbar am Hinweis „Eigene Grafik“. Fotorealistische KI-Bilder kennzeichnen wir zusätzlich als solche. Titelbilder sind Symbolbilder und kein offizielles Material der genannten Unternehmen. Alle Bilder haben einen Alternativtext. Eine Verlinkung mit Quellenangabe (Intelligenz Welt, intelligenz-welt.de) ist erlaubt; für weitere Nutzung bitte per E-Mail anfragen.</p>'
          '<h2>Korrekturen</h2><p>Fehler werden im Artikel korrigiert. Bei inhaltlichen Änderungen setzen wir das Aktualisierungsdatum und vermerken die Korrektur im Text. Hinweise bitte per E-Mail an die Adresse im <a href="/kontakt/">Kontakt</a>.</p>'
          '<h2>Werbung und Unabhängigkeit</h2><p>Intelligenz Welt verkauft derzeit keine Anzeigen und nimmt keine bezahlten Beiträge an. Einzelne Artikel können Affiliate-Links enthalten, bei denen wir eine Provision erhalten können; sie sind am Artikelanfang und direkt am Link als Anzeige bzw. Affiliate-Link gekennzeichnet (<a href=\"/werbung/\">Werbung &amp; Affiliate</a>). Wir nehmen keine Stellung zu parteipolitischen Themen.</p></article>')
     return hh + b + foot

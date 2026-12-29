@@ -176,7 +176,7 @@ def page(a):
     caption = esc(h['caption'])
     if credit:
         caption += ' · © %s, <a href="%s" rel="noopener">%s</a>, <a href="%s" rel="noopener">original image</a>'%(esc(credit['author']),esc(credit['license_url']),esc(credit['license']),esc(credit['source_url']))
-    elif h['ai_generated']: caption += ' · AI-generated illustration'
+    elif h['ai_generated'] and not h.get('illustrative'): caption += ' · AI-generated illustration'
     elif h.get('credit'): caption += ' · '+esc(h['credit'])
     b = ''
     for k in a['body']:
