@@ -1,0 +1,112 @@
+{
+  "slug": "llada3-live-inside-thinker-and-talker",
+  "lang": "en",
+  "type": "news",
+  "title": "Two models, one token set, one timeline",
+  "dek": "LLaDA3.0-Live splits thinking and speaking into Thinker and Talker, joined by a router. The build explains where the milliseconds come from.",
+  "published": "2026-12-29T11:10:00+01:00",
+  "modified": "2026-12-29T11:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Live",
+    "Architecture",
+    "Speech model",
+    "Inference"
+  ],
+  "key_takeaways": [
+    "The encoder cuts 16 kHz audio into 400-millisecond chunks and turns each into five embeddings. [1]",
+    "The Thinker has 7.9 billion parameters as a mixture of experts with 1.3 billion active and verifies its own token proposals; 2.63 tokens per forward pass on average. [1]",
+    "The Talker produces 24 kHz audio in 80-millisecond frames; a router maps token IDs, and without it the build does not run. [1]"
+  ],
+  "hero": {
+    "alt": "Two interlocking metal rings, one brass, one steel",
+    "caption": "Two interlocking metal rings, one brass, one steel.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A speech model that listens while it speaks has to do two things at once: understand what is being said and produce sound. LLaDA3.0-Live splits that work across two models joined by a shared token set. The model card describes the build closely enough to follow where the milliseconds come from. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The input"
+    },
+    {
+      "t": "p",
+      "x": "The encoder takes mono audio at 16 kilohertz and cuts it into 400-millisecond chunks. Each chunk becomes five embeddings. That is the size at which the model hears the world: not as a wave but as short slices with five numbers each. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The thinker"
+    },
+    {
+      "t": "p",
+      "x": "The Thinker is a mixture of experts with 7.9 billion parameters, 1.3 billion of them active per token. From the embeddings it produces the conversation state, the text to be spoken and control events. To stay fast it combines two objectives in one model: ordinary next-step prediction and block-wise diffusion. The trick is a proposal scheme: the Thinker drafts tokens in a block and then verifies them with the same model instead of handing them to a second one. On average that yielded 2.63 tokens per forward pass. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The speaker"
+    },
+    {
+      "t": "p",
+      "x": "The Talker takes text and makes sound: 24 kilohertz, in frames of 80 milliseconds, through a temporal predictor and a waveform decoder. Pitch, speaking rate, loudness, emotion, dialect and nonverbal sounds can be controlled. The first audio frame appeared about 10 milliseconds after synthesis began, per the company. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The router in between"
+    },
+    {
+      "t": "p",
+      "x": "A router maps the Thinker's token IDs onto the Talker's. Anyone rebuilding the setup has to carry that part: the model card points out that the repository root offers no shared AutoModel and that both models load from their own directories, with both tokenizers kept together. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What that means in operation"
+    },
+    {
+      "t": "p",
+      "x": "The hardware notes are concrete. The Thinker needs Linux, Python 3.12, Transformers 5.2 and a CUDA GPU with BF16. The Talker alone also runs on a CPU. A demo shares one card between the two, and concurrent conversations are meant for two cards, one per model, served through SGLang. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The split is the interesting part, not the parameter count. A speech model that writes a text to the end and then speaks cannot be interrupted; here thinking and speaking run on one timeline and the router holds them together. Whether the build stays this fast in other hands is open: the latency figures are the provider's, and the model card itself says network time is missing from the hosted interface's numbers. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/LLaDA3.0-Live model card",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Model card, raw with hardware notes",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live/raw/main/README.md",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex (arXiv 2612.44721)",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why two models?",
+      "a": "Because thinking and speaking have different requirements. The Thinker decides what is said or done, the Talker turns that into sound. They are joined by a router that maps token IDs. [1]"
+    },
+    {
+      "q": "What hardware does the build need?",
+      "a": "The Thinker needs Linux, Python 3.12, Transformers 5.2 and a CUDA GPU with BF16. The Talker alone runs on a CPU; concurrent conversations are meant for two cards, one per model. [2]"
+    }
+  ]
+}

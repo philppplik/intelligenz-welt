@@ -1,0 +1,108 @@
+{
+  "slug": "llada3-live-delegating-to-agents",
+  "lang": "en",
+  "type": "news",
+  "title": "A conversation that offloads work",
+  "dek": "LLaDA3.0-Live passes requests by voice to a desktop agent while the conversation continues. Measured, 53 percent of requests are solved.",
+  "published": "2026-12-29T11:10:00+01:00",
+  "modified": "2026-12-29T11:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Live",
+    "Agents",
+    "Speech model",
+    "Delegation"
+  ],
+  "key_takeaways": [
+    "The Thinker emits control events, the runtime checks them and routes confirmed requests to an external agent. [1]",
+    "On Full-Duplex-Bench v3 the model reaches 53.0 percent Pass@1, the same with each of three backends tested. [1]",
+    "The link to the Venus agent is a proof of concept; roughly every second request is not solved on the first attempt. [1]"
+  ],
+  "hero": {
+    "alt": "A hand passing a small tool to a smaller mechanical gripper",
+    "caption": "A hand passing a small tool to a smaller mechanical gripper.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A conversation with an agent has a break in it: you say what you want, then you wait until the agent is done. LLaDA3.0-Live tries to remove that break by handing work off while the conversation continues. You can redirect it mid-sentence, and the agent carries on with the new request. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the handoff is meant to work"
+    },
+    {
+      "t": "p",
+      "x": "Besides conversation state and speech text, the Thinker produces control events. The runtime checks those events and routes confirmed requests to an external agent. Dialogue and background work run separately: the model collects results and brings them back into the conversation without the speaker waiting. The report describes this as decoupling dialogue, execution and information integration. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The partner shown"
+    },
+    {
+      "t": "p",
+      "x": "The example is the Venus agent, which operates a desktop. You can give it new instructions by voice while it works, for instance checking Friday instead of Monday. The model card calls this a proof of concept. Anyone deriving a product from it has to build the connection themselves. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the handoff achieves"
+    },
+    {
+      "t": "p",
+      "x": "It is measured on Full-Duplex-Bench v3, a test for delegation requests. The result is 53.0 percent Pass@1, with each of three backends tested: Qwen3.5-9B, DeepSeek4.1-Flash and Ling3.2-Flash. That the rate holds across all three is the more interesting part: it apparently does not depend on which model does the work. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What 53 percent means"
+    },
+    {
+      "t": "p",
+      "x": "Roughly every second request is not solved on the first attempt. For a system that sounds confident in conversation, that is a sobering number. It separates two things marketing tends to blur: conversational quality and task completion. A model can listen fluently, take interruptions and still miss half the tasks. [1]"
+    },
+    {
+      "t": "p",
+      "x": "What stands out is that the Thinker does not carry the requests out itself. It phrases them as control events, the runtime checks them and passes them on. That puts the quality of the handoff in two places: the model's phrasing and the runtime's check. Which check that is and how strict it is does not follow from the announcement; the report has it. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The approach is right in principle: an agent working in the background should not block the conversation. Whether the split holds in practice depends on details the announcement lacks: how the model knows a request is finished, how it reports errors, and what happens when two requests run at once. Anyone building this should measure the handoff on their own tasks, not with the number from the model card. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/LLaDA3.0-Live model card",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Model card, raw",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live/raw/main/README.md",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex (arXiv 2612.44721)",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is being handed over?",
+      "a": "Confirmed requests from the conversation. The Thinker emits control events, the runtime checks them and sends them to an external agent, for example Venus for desktop work. [1]"
+    },
+    {
+      "q": "How well does it work?",
+      "a": "On Full-Duplex-Bench v3 it is 53.0 percent Pass@1 with each of three backends. Roughly every second request needs more than one attempt. [1]"
+    }
+  ]
+}

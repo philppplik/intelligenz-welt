@@ -1,0 +1,130 @@
+{
+  "slug": "llada3-live-aufbau-thinker-talker",
+  "lang": "de",
+  "type": "news",
+  "title": "Zwei Modelle, ein Tokensatz, eine Zeitachse",
+  "dek": "LLaDA3.0-Live trennt Denken und Sprechen in Thinker und Talker, verbunden über einen Router. Der Aufbau erklärt, wo die Millisekunden entstehen.",
+  "published": "2026-12-29T11:10:00+01:00",
+  "modified": "2026-12-29T11:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Live",
+    "Architektur",
+    "Sprachmodell",
+    "Inferenz"
+  ],
+  "key_takeaways": [
+    "Der Encoder schneidet 16-kHz-Ton in 400-Millisekunden-Stücke und macht aus jedem fünf Einbettungen. [1]",
+    "Der Thinker hat 7,9 Milliarden Parameter als Mischung aus Experten mit 1,3 Milliarden aktiven und prüft eigene Token-Vorschläge; im Schnitt 2,63 Token je Durchlauf. [1]",
+    "Der Talker erzeugt 24-kHz-Ton in 80-Millisekunden-Rahmen; ein Router bildet Token-Nummern ab, und ohne ihn läuft der Aufbau nicht. [1]"
+  ],
+  "hero": {
+    "alt": "Zwei ineinandergreifende Metallringe, einer aus Messing, einer aus Stahl",
+    "caption": "Zwei ineinandergreifende Metallringe, einer aus Messing, einer aus Stahl.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Sprachmodell, das während des Sprechens zuhört, muss zwei Dinge gleichzeitig tun: verstehen, was gerade gesagt wird, und Ton erzeugen. LLaDA3.0-Live teilt diese Arbeit auf zwei Modelle auf, die über einen gemeinsamen Tokensatz verbunden sind. Die Modellkarte beschreibt den Aufbau so genau, dass sich nachvollziehen lässt, wo die Millisekunden entstehen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Eingang"
+    },
+    {
+      "t": "p",
+      "x": "Der Encoder nimmt Mono-Ton mit 16 Kilohertz und schneidet ihn in Stücke von 400 Millisekunden. Aus jedem Stück macht er fünf Einbettungen. Das ist die Größe, in der das Modell die Welt hört: nicht als Welle, sondern als kurze Abschnitte mit je fünf Zahlen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Denker"
+    },
+    {
+      "t": "p",
+      "x": "Der Thinker ist eine Mischung aus Experten mit 7,9 Milliarden Parametern, von denen je Token 1,3 Milliarden aktiv sind. Er erzeugt aus den Einbettungen den Gesprächszustand, den Text, der gesprochen werden soll, und Steuerbefehle. Damit das schnell genug geht, verbindet er zwei Ziele in einem Modell: normale Vorhersage des nächsten Schritts und blockweise Diffusion. Der Trick dabei ist ein Vorschlagsverfahren: Der Thinker entwirft Token im Block und prüft sie anschließend mit demselben Modell, statt sie einem zweiten Modell zu geben. Im Schnitt kamen so 2,63 Token je Durchlauf heraus. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Sprecher"
+    },
+    {
+      "t": "p",
+      "x": "Der Talker bekommt Text und macht daraus Ton: 24 Kilohertz, in Rahmen von 80 Millisekunden, über einen zeitlichen Prädiktor und einen Wellendecoder. Steuern lässt sich dabei Tonhöhe, Sprechgeschwindigkeit, Lautstärke, Emotion, Dialekt und nonverbale Laute. Das erste Stück Ton lag laut Hersteller etwa 10 Millisekunden nach Beginn der Synthese vor. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Router dazwischen"
+    },
+    {
+      "t": "p",
+      "x": "Zwischen beiden liegt ein Router, der die Token-Nummern des Thinkers auf die des Talkers abbildet. Wer den Aufbau nachbaut, muss diesen Teil mitnehmen: Die Modellkarte weist ausdrücklich darauf hin, dass das Wurzelverzeichnis kein gemeinsames AutoModel anbietet und beide Modelle aus ihren eigenen Ordnern geladen werden, samt beider Tokenizer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das für den Betrieb heißt"
+    },
+    {
+      "t": "p",
+      "x": "Die Hardwareangaben sind konkret. Der Thinker braucht Linux, Python 3.12, Transformers 5.2 und eine CUDA-Grafikkarte mit BF16. Der Talker allein läuft auch auf einer CPU. Für eine Demo teilen sich beide eine Karte, für gleichzeitige Gespräche sind zwei Karten vorgesehen, eine je Modell, mit Auslieferung über SGLang. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Aufteilung ist der interessante Teil, nicht die Zahl der Parameter. Ein Sprachmodell, das einen Text erst fertig schreibt und dann spricht, kann nicht unterbrochen werden; hier laufen Denken und Sprechen auf einer Zeitachse, und der Router hält sie zusammen. Ob der Aufbau in fremden Händen so schnell bleibt, ist offen: Die Latenzangaben sind Herstellerwerte, und die Modellkarte sagt selbst, dass die Netzwerkzeit in den Werten der gehosteten Schnittstelle fehlt. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/LLaDA3.0-Live, Modellkarte",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Modellkarte, Rohfassung mit Hardwareangaben",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live/raw/main/README.md",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex (arXiv 2612.44721)",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Warum zwei Modelle?",
+      "a": "Weil Denken und Sprechen unterschiedliche Anforderungen haben. Der Thinker entscheidet, was gesagt oder getan wird, der Talker erzeugt daraus Ton. Verbunden sind sie über einen Router, der Token-Nummern abbildet. [1]"
+    },
+    {
+      "q": "Welche Hardware braucht der Aufbau?",
+      "a": "Der Thinker braucht Linux, Python 3.12, Transformers 5.2 und eine CUDA-Grafikkarte mit BF16. Der Talker allein läuft auf einer CPU; für gleichzeitige Gespräche sind zwei Karten vorgesehen, eine je Modell. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "LLaDA3.0-Live trennt Denken und Sprechen in Thinker und Talker, verbunden über einen Router. Der Aufbau erklärt, wo die Millisekunden entstehen.",
+  "related": [
+    "llada3-live-vollduplex-sprachmodell",
+    "llada3-live-messwerte-latenz-einordnung",
+    "minicpm-o-5-5-duplex-modi"
+  ],
+  "short_answer": "LLaDA3.0-Live teilt die Arbeit auf zwei Modelle. Der Encoder schneidet 16-kHz-Ton in 400-Millisekunden-Stücke mit fünf Einbettungen. Der Thinker mit 7,9 Milliarden Parametern und 1,3 Milliarden aktiven prüft eigene Vorschläge und kommt im Schnitt auf 2,63 Token je Durchlauf. Der Talker erzeugt 24-kHz-Ton in 80-Millisekunden-Rahmen, ein Router verbindet beide.",
+  "internal_link_proposals": [
+    "llada3-live-vollduplex-sprachmodell",
+    "llada3-live-messwerte-latenz-einordnung",
+    "minicpm-o-5-5-duplex-modi"
+  ],
+  "backlink_proposals": [
+    "llada3-live-vollduplex-sprachmodell",
+    "llada3-live-messwerte-latenz-einordnung"
+  ]
+}
