@@ -34,9 +34,25 @@ def breadcrumb(base, parts):
     return {'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
         {'@type':'ListItem','position':i,'name':label,'item':base+path} for i,(path,label) in enumerate(entries,1)]}
 
+DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag']
+MONTHS_DE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+
+
+def dateline_label():
+    import datetime
+    try:
+        from zoneinfo import ZoneInfo
+        now = datetime.datetime.now(ZoneInfo('Europe/Berlin'))
+    except Exception:
+        now = datetime.datetime.now()
+    return '%s, %d. %s %d' % (DAYS[now.weekday()], now.day, MONTHS_DE[now.month - 1], now.year), now.date().isoformat()
+
+
 def topic_bar():
-    return '<nav class="iwl-topics" aria-label="Rubriken">' + ''.join(
-        f'<a href="/rubriken/#{slug}">{e(label)}</a>' for slug,label,*_ in TOPICS) + '</nav>'
+    label, iso = dateline_label()
+    return ('<div class="iwd-line"><nav class="iwl-topics" aria-label="Rubriken"><strong>Im Fokus</strong>' + ''.join(
+        f'<a href="/rubriken/#{slug}">{e(label_)}</a>' for slug, label_, *_ in TOPICS)
+        + f'</nav><time datetime="{iso}">{e(label)}</time></div>')
 
 def cards(links):
     return '<div class="iwl-cards">' + ''.join(

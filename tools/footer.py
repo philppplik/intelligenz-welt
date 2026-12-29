@@ -37,7 +37,7 @@ def main(out):
     about = '<a href="/ueber-uns/">Über uns</a><a href="/was-ist-intelligenz-welt/">Was ist Intelligenz Welt</a>' if (out / 'ueber-uns' / 'index.html').exists() else ''
     footer = ('<footer class="iwf"><div class="w"><div class="iwf-top"><div class="iwf-brand">'
         '<a class="iwf-logo" href="/"><img src="/assets/branding/logo.svg" alt="" width="28" height="28"><span>Intelligenz<b>Welt</b></span></a>'
-        '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p>@@FAVORITES@@</div>'
+        '<p>KI-News, Modell-Radar und Artikel auf Deutsch. News werden automatisch aus öffentlichen RSS-Feeds und APIs aggregiert.</p><div class="iwf-ink" aria-hidden="true"></div>@@FAVORITES@@</div>'
         '<div class="iwf-cols">'
         '<div><h4>Magazin</h4><a href="/news/">KI-News</a><a href="/modelle/">Modell-Radar</a><a href="/berichte/">Tagesausgabe (PDF)</a><a href="/embed-rss-feed/">Embed RSS Feed (DE/EN)</a><a href="https://www.aibeat.dev/news/intelligenz-welt-ai-news-and-model-radar" target="_blank" rel="noopener">Empfohlen: AIBeat</a>@@PORT@@<a href="/ki-plattformen/">KI-Plattformen</a><a href="/ki-benchmarks/">KI-Analysen &amp; Benchmarks</a><a href="/api/">API-Dokumentation</a></div>'
         '<div><h4>Redaktion</h4>%s<a href="/redaktion/">Redaktion</a><a href="/transparenz/">KI-Transparenz</a><a href="/korrekturen/">Korrekturen</a><a href="/quellen/">Quellen</a></div>'
@@ -45,7 +45,8 @@ def main(out):
         '<button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button><span id="iw-consent-status" class="sr" role="status"></span>'
         '<a href="/werben/">Werben &amp; Kooperationen</a><a href="/werbung/">Werbung &amp; Affiliate</a><a href="/kontakt/">Kontakt</a></div>'
         '</div></div><div class="iwf-rule"></div><div class="iwf-bottom"><div>'
-        '<p>© %d Intelligenz Welt</p><p style="margin:6px 0 0">Herausgeber und verantwortlich für den Inhalt: <a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></p><p style="margin:6px 0 0"><b>Schwesterseite:</b> <a href="https://kifachblatt.de">KI Fachblatt (kifachblatt.de), deutschsprachiges KI-Fachmagazin</a></p></div></div></div></footer>')
+        '<p>© %d Intelligenz Welt</p><p style="margin:6px 0 0">Herausgeber und verantwortlich für den Inhalt: <a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></p><p style="margin:6px 0 0"><b>Schwesterseite:</b> <a href="https://kifachblatt.de">KI Fachblatt (kifachblatt.de), deutschsprachiges KI-Fachmagazin</a></p></div></div></div>'
+        '<div class="iwd-word" aria-hidden="true">IntelligenzWelt</div></footer>')
     import datetime
     year = datetime.datetime.now().year
     n = 0
@@ -61,6 +62,17 @@ def main(out):
         # Plain Google deep link: no requests to Google until the reader follows it.
         english = f.relative_to(out).parts[0] == 'en'
         label = 'Add to Google favorites' if english else 'Zu Google-Favoriten hinzufügen'
+        if english:
+            # The English newsletter page ships with the /en/ pilot; until then the band links to the German page.
+            nl = '/en/newsletter/' if (out / 'en' / 'newsletter' / 'index.html').exists() else '/newsletter/'
+            band = ('<div class="iwd-dispatch"><div class="w"><div><strong>The AI world, once a day.</strong>'
+                    '<p>The daily brief as a PDF: the day\u2019s most important stories, the model radar, no ads. Free.</p></div>'
+                    '<a href="' + nl + '">To the newsletter <span aria-hidden="true">\u2197</span></a></div></div>')
+        else:
+            band = ('<div class="iwd-dispatch"><div class="w"><div><strong>Das Wichtigste der KI-Welt, jeden Abend.</strong>'
+                    '<p>Die Tagesausgabe als PDF: die wichtigsten Meldungen des Tages, das Modell-Radar, keine Werbung. Kostenlos.</p></div>'
+                    '<a href="/tagesbericht-anmelden/">Zur Tagesausgabe <span aria-hidden="true">\u2197</span></a></div></div>')
+        ft = band + ft
         ft = ft.replace('@@FAVORITES@@', f'<a class="iwf-favorites" href="{GOOGLE_FAVORITES}" rel="noreferrer" lang="{"en" if english else "de"}">{label}</a>')
         ft = ft.replace('@@PORT@@', '<a href="/unternehmen/">Unternehmens-Portraits</a><a href="/ki-modelle/">KI-Modell-Portraits</a>' if has_port else '')
         t = t[:i] + ft + t[j:]

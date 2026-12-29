@@ -166,12 +166,30 @@ def load(now, reserved):
     arts.sort(key=lambda a: a['_pub'], reverse=True)
     return arts
 
+TOC = [[]]
+
+
+def slug_id(text):
+    s = re.sub(r'<[^>]+>', '', text or '')
+    s = (s.lower().replace('ä', 'ae').replace('ö', 'oe').replace('ü', 'ue').replace('ß', 'ss'))
+    s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+    return s[:60] or 'abschnitt'
+
+
 def body_html(a):
     out = []
+    seen = {}
     for b in a['body']:
         t = b['t']
         if t == 'p': out.append('<p>%s</p>' % inline(b['x']))
-        elif t in ('h2', 'h3'): out.append('<%s>%s</%s>' % (t, inline(b['x']), t))
+        elif t in ('h2', 'h3'):
+            hid = ''
+            if t == 'h2':
+                base = slug_id(b['x']); n = seen.get(base, 0) + 1; seen[base] = n
+                hid = base if n == 1 else '%s-%d' % (base, n)
+                TOC[0].append((hid, b['x']))
+                hid = ' id="%s"' % hid
+            out.append('<%s%s>%s</%s>' % (t, hid, inline(b['x']), t))
         elif t in ('ul', 'ol'): out.append('<%s>%s</%s>' % (t, ''.join('<li>%s</li>' % inline(i) for i in b['items']), t))
         elif t == 'quote':
             c = ''
@@ -253,7 +271,7 @@ def article_page(a, arts, head, foot):
         graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in a['faq']]})
     hh = head_for(head, '%s | Intelligenz Welt' % (a.get('seo_title') or a['title']), (a.get('seo_desc') or meta_trunc(a['dek'])), url, 'article', img_abs, h['alt'], a['published'], a['modified'], ld_script({'@context': 'https://schema.org', '@graph': graph}) + ''.join('<meta property="article:tag" content="%s">' % E(t) for t in a['tags']) + '<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">')
     rel = [x for x in arts if x['slug'] in a.get('related', [])] or [x for x in arts if x['slug'] != s][:4]
-    faq = ('<h2>Häufige Fragen</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q['q']), inline(q['a'])) for q in a['faq'])) if a.get('faq') else ''
+    faq = ('<h2 id="haeufige-fragen">Häufige Fragen</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q['q']), inline(q['a'])) for q in a['faq'])) if a.get('faq') else ''
     src = ''.join('<li id="q%d"><a href="%s" rel="noopener" target="_blank">%s</a> (%s%s)@@BK%d@@</li>' % (i + 1, E(x['url']), E(x['title']), E(x['publisher']), (', abgerufen %s' % E(x['accessed'])) if x.get('accessed') else '', i + 1) for i, x in enumerate(a['sources']))
     xr = a.get('external_reading')
     xr = ('<p class="note xr-ext">Weiterlesen (extern): <a href="%s" rel="noopener" target="_blank">%s</a> \u2013 %s</p>' % (E(xr['url']), E(xr['label']), E(xr['note']))) if xr else ''
@@ -264,21 +282,40 @@ def article_page(a, arts, head, foot):
     srcset = ' srcset="/assets/editorial/%s-800.jpg 800w, %s 1600w" sizes="(min-width:1200px) 1010px, (max-width:800px) 100vw, 760px"' % (s, img_rel) if has800 else ''
     facts = ''.join('<li>%s</li>' % inline(k) for k in a['key_takeaways'])
     method = ''
-    if a.get('method'): method += '<h2>Methode</h2>' + ''.join('<p>%s</p>' % inline(x) for x in ([a['method']] if isinstance(a['method'], str) else a['method']))
+    if a.get('method'): method += '<h2 id="methode">Methode</h2>' + ''.join('<p>%s</p>' % inline(x) for x in ([a['method']] if isinstance(a['method'], str) else a['method']))
     lim = a.get('limitations')
     if isinstance(lim, str): lim = [x for x in lim.split('\n') if x.strip()]
     if lim: method += '<h3>Grenzen</h3>' + (('<p>%s</p>' % inline(lim[0])) if isinstance(a.get('limitations'), str) and len(lim) == 1 else '<ul>%s</ul>' % ''.join('<li>%s</li>' % inline(l) for l in lim))
+    TOC[0] = []
+    bodyhtml = body_html(a)
+    toc = list(TOC[0])
+    if a.get('method'): toc.append(('methode', 'Methode'))
+    if a.get('faq'): toc.append(('haeufige-fragen', 'Häufige Fragen'))
+    toc.append(('quellen', 'Quellen'))
+    toc_html = ''.join('<a href="#%s">%s</a>' % (E(i), E(t)) for i, t in toc)
+    topic = E((a.get('tags') or [''])[0]) if a.get('tags') else ''
+    cue = ('<p class="iwd-cue"><span class="cap">%s</span><span class="topic">%s</span></p>'
+           % (E(SECTIONS[a['section']]), topic)) if topic else ('<p class="iwd-cue"><span class="cap">%s</span></p>' % E(SECTIONS[a['section']]))
+    nxt = ('<a class="iwd-next" href="/artikel/%s/"><span class="cap">Nächste Geschichte</span><strong>%s</strong></a>'
+           % (rel[0]['slug'], E(rel[0]['title']))) if rel else ''
+    share_top = share_block(url, a['title'], 'iw', True)
     body = ('<article class="art ed"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Intelligenz Welt</a> / <a href="/thema/%s/">%s</a></nav>'
-            '<span class="tag">%s</span><h1>%s</h1><p class="byline">Von <a rel="author" href="%s">Philipp Paulik</a>, Redaktion Intelligenz Welt · mit KI-Unterstützung erstellt, redaktionell verantwortet (<a href="/transparenz/">so arbeiten wir</a>) · <time datetime="%s">%s</time>%s · %d Min. Lesezeit</p>'
+            '%s<h1>%s</h1><p class="iwd-dek">%s</p>'
+            '<p class="byline">Von <a rel="author" href="%s">Philipp Paulik</a>, Redaktion Intelligenz Welt · mit KI-Unterstützung erstellt, redaktionell verantwortet (<a href="/transparenz/">so arbeiten wir</a>) · <time datetime="%s">%s</time>%s · %d Min. Lesezeit</p>'
+            '%s<div class="iwd-cols"><aside class="iwd-contents" aria-label="Inhalt"><b>Inhalt</b>%s</aside><div class="iwd-main">'
             '<figure><img src="%s"%s width="1600" height="900" alt="%s" fetchpriority="high" decoding="async"><figcaption>%s</figcaption></figure>'
-            '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s<h2>Quellen</h2><ol class="src">%s</ol>%s%s%s<p class="note">%s</p></article>') % (
-        a['section'], SECTIONS[a['section']], E(SECTIONS[a['section']]), E(a['title']), AUTHOR_URL, a['published'], de_date(a['_pub']), modtxt, mins,
-        img_rel, srcset, E(h['alt']), hero_cap, facts, body_html(a), method, faq, src, xr, more, share_block(url, a['title'], 'iw'), disclosure(h))
+            '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s'
+            '<h2 id="quellen">Quellen</h2><ol class="src">%s</ol>%s%s%s%s<p class="note">%s</p>'
+            '</div></div></article>') % (
+        a['section'], SECTIONS[a['section']], cue, E(a['title']), E(a['dek']), AUTHOR_URL, a['published'], de_date(a['_pub']), modtxt, mins,
+        share_top, toc_html,
+        img_rel, srcset, E(h['alt']), hero_cap, facts, bodyhtml, method, faq, src, xr, nxt, more, share_block(url, a['title'], 'iw'), disclosure(h))
     if a.get('sponsored'):
         sp = a['sponsored']
         body = body.replace(' Min. Lesezeit</p>', ' Min. Lesezeit</p><aside class="adnote" role="note"><strong>%s</strong> <span>%s</span> <a href="/werbung/">Mehr zur Kennzeichnung</a></aside>' % (E(sp['label']), E(sp['text'])), 1)
-    body = body.replace('</p><figure>', '</p>' + share_block(url, a['title'], 'iw', True) + '<figure>', 1)
-    return finalize_cites(hh + body + foot)
+    page = finalize_cites(hh + body + foot)
+    from quellen import install as source_pills
+    return source_pills(page, a['sources'])
 
 CRCSS = 'sup.cr{font-size:.72em;line-height:0;white-space:nowrap}sup.cr a{text-decoration:none;padding:0 .12em;border-radius:3px}sup.cr a:hover,sup.cr a:focus-visible{background:#dbeafe;text-decoration:underline}.ed .src li{scroll-margin-top:90px;padding:2px 6px;margin-left:-6px;border-radius:5px}.ed .src li:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea;animation:qflash 2.2s ease-out}sup.cr a:target{background:#dbeafe;box-shadow:0 0 0 2px #7fb0ea}sup.cr a[id]{scroll-margin-top:120px}.ed .src .bk{margin-left:.5em;font-size:.9em;text-decoration:none;white-space:nowrap}.ed .src .bk:hover,.ed .src .bk:focus-visible{text-decoration:underline}@keyframes qflash{0%{background:#9cc4f2}100%{background:#dbeafe}}@media(prefers-reduced-motion:reduce){.ed .src li:target{animation:none}}'
 CSS = CSS.replace('</style>', '.ed figcaption a{color:inherit;text-decoration:underline;text-underline-offset:2px}</style>', 1)
@@ -464,18 +501,26 @@ def home_grid(rows):
     cards = []
     for a in rows:
         url = '/artikel/%s/' % a['slug']
+        dek = a['dek'] if len(a['dek']) <= 150 else a['dek'][:150].rsplit(' ', 1)[0].rstrip(' ,;:.') + '\u2026'
         cards.append(f'<a class="hp-card" href="{url}"><img src="{thumb(a)}" alt="" width="800" height="450" loading="lazy" decoding="async">'
-                     f'<div><span class="tag">{E(SECTIONS[a["section"]])}</span><h3>{E(a["title"])}</h3><div class="meta">{fmt_t(a)}</div></div></a>')
+                     f'<div><div class="iwd-cardtop"><span class="tag">{E(SECTIONS[a["section"]])}</span><span class="meta">{fmt_t(a)}</span></div>'
+                     f'<h3>{E(a["title"])}</h3><p class="iwd-dek">{E(dek)}</p></div></a>')
     return '<div class="hp-card-grid">' + ''.join(cards) + '</div>'
 
 
 def home_archive(rows, num, total, first=False):
     from home_pager import pager
-    title = 'Weitere Artikel' if first else 'Artikel dieser Seite'
+    title = 'Im Magazin' if first else 'Artikel dieser Seite'
     anchor = ' id="archiv"' if first else ''
-    return (f'<section{anchor} aria-labelledby="neueste-artikel"><div class="hp-archive-head">'
-            f'<h2 id="neueste-artikel">{title}</h2><a href="/artikel/">Zum Artikelportal ↗</a></div>'
-            + home_grid(rows) + pager(num, total) + '</section>')
+    head = (f'<section{anchor} aria-labelledby="neueste-artikel"><div class="hp-archive-head">'
+            f'<h2 id="neueste-artikel">{title}</h2><a href="/artikel/">Zum Artikelportal \u2197</a></div>')
+    if first:
+        head += ('<form class="iwd-mag-search" action="/suche/" method="get" role="search">'
+                 '<label class="sr" for="magq">Magazin durchsuchen</label>'
+                 '<input id="magq" name="q" type="search" placeholder="Modell, Thema oder Begriff \u2026" autocomplete="off">'
+                 '<button type="submit">Suchen</button></form>'
+                 '<p class="iwd-mag-note">Durchsucht alle eigenen Beitr\u00e4ge und den KI-Pulse.</p>')
+    return head + home_grid(rows) + pager(num, total) + '</section>'
 
 
 def home_news(arts, rows, total):
@@ -493,7 +538,7 @@ def home_news(arts, rows, total):
             h += '<a href="/artikel/%s/"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="" loading="lazy" decoding="async"></a>' % (a['slug'], tag(a), E(a['title']), fmt_t(a), thumb(a))
         h += '</div></div></aside>'
     items = [{'@type': 'ListItem', 'position': i+1, 'url': f'{BASE}/artikel/{a["slug"]}/', 'name': a['title']} for i, a in enumerate((arts[:HOME_FEATURED] + rows)[:10])]
-    return h + '</section>' + home_archive(rows, 1, total, first=True) + '</div>' + ld_script({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items})
+    return h + '</section><!--iwd-ad-top-->' + home_archive(rows, 1, total, first=True) + '<div id="iwd-media-slot"></div></div>' + ld_script({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items})
 
 
 def patch_home(out, arts):

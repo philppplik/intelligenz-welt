@@ -1,0 +1,86 @@
+"""Static source pills: publisher favicon + name + evidence number.
+
+Ported from the KI-Fachblatt citation renderer. Works on the markup the IW article
+renderer already emits (`<sup class="cr"><a id="crN-K" href="#qN">N</a></sup>` and
+`<li id="qN"><a href="https://…">…</a>`), so no editorial change is needed.
+Usage: from quellen import install; html = install(html, article['sources'])
+"""
+import os
+from functools import lru_cache
+from html import escape
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+
+ICON_DIR = Path(os.path.dirname(os.path.abspath(__file__))) / 'quellen-icons'
+
+NAMES = {
+    'arxiv.org': 'arXiv', 'huggingface.co': 'Hugging Face', 'github.com': 'GitHub',
+    'openai.com': 'OpenAI', 'anthropic.com': 'Anthropic', 'ai.google.dev': 'Google AI',
+    'blog.google': 'Google', 'research.google': 'Google Research', 'deepmind.google': 'Google DeepMind',
+    'genai.owasp.org': 'OWASP', 'heise.de': 'heise', 'crfm.stanford.edu': 'Stanford CRFM',
+    'techcrunch.com': 'TechCrunch', 'ai.meta.com': 'Meta AI', 'dev.meta.ai': 'Meta',
+    'en.wikipedia.org': 'Wikipedia', 'wikipedia.org': 'Wikipedia', 'openrouter.ai': 'OpenRouter',
+    'theverge.com': 'The Verge', 'venturebeat.com': 'VentureBeat', 'reuters.com': 'Reuters',
+    'nvidia.com': 'NVIDIA', 'microsoft.com': 'Microsoft', 'meta.com': 'Meta', 'x.ai': 'xAI',
+    'mistral.ai': 'Mistral AI', 'cohere.com': 'Cohere', 'together.ai': 'Together AI',
+    'groq.com': 'Groq', 'aws.amazon.com': 'AWS', 'cloud.google.com': 'Google Cloud',
+    'learn.microsoft.com': 'Microsoft Learn', 'developer.nvidia.com': 'NVIDIA Developer',
+    'nature.com': 'Nature', 'science.org': 'Science', 'ieee.org': 'IEEE', 'acm.org': 'ACM',
+    'springer.com': 'Springer', 'link.springer.com': 'Springer', 'sciencedirect.com': 'Elsevier',
+    'doi.org': 'DOI', 'youtube.com': 'YouTube', 'reddit.com': 'Reddit', 'medium.com': 'Medium',
+}
+ICONS = {f.stem for f in ICON_DIR.glob('*.svg')} if ICON_DIR.is_dir() else set()
+CITE = re.compile(r'<sup(?: class="cr")?>\s*\[?<a (?:id="cr\d+-\d+" )?href="#q\d+"[^>]*>.*?</sup>')
+LINK = re.compile(r'<a (?:id="(cr\d+-\d+)" )?href="#q(\d+)"[^>]*>.*?</a>')
+
+
+@lru_cache(maxsize=2048)
+def site(url, publisher=''):
+    host = (urlsplit(url).hostname or '').removeprefix('www.')
+    name = NAMES.get(host)
+    if not name:
+        name = publisher if 1 < len(publisher) <= 23 and publisher != 'Primärquelle' else host
+    key = host
+    if key not in ICONS and key.endswith('.github.io'):
+        key = 'github.com'
+    if key not in ICONS:
+        key = max((h for h in ICONS if host.endswith('.' + h)), key=len, default=host)
+    icon = (f'<img src="/assets/quellen/{key}.svg" width="16" height="16" alt="" loading="lazy" decoding="async">'
+            if key in ICONS else f'<i aria-hidden="true">{escape(name[:1].upper())}</i>')
+    return f'{icon}<span>{escape(name)}</span>'
+
+
+def pill(url, title, publisher='', number='', anchor=None):
+    if not url.startswith('https://'):
+        raise ValueError('Quellenlink benötigt HTTPS')
+    prefix = f' id="{anchor}"' if anchor else ''
+    note = f'<a class="source-no" href="#q{number}" aria-label="Zum Beleg {number}">{number}</a>' if number else ''
+    return (f'<span class="source-pill"{prefix}><a href="{escape(url)}" rel="external noopener" '
+            f'title="{escape(title)}">{site(url, publisher)}</a>{note}</span>')
+
+
+def install(text, sources):
+    """Replace plain [n] citations with pills and prefix every source-list entry."""
+    def group(match):
+        links = []
+        for anchor, num in LINK.findall(match[0]):
+            if not 0 < int(num) <= len(sources):
+                return match[0]
+            s = sources[int(num) - 1]
+            try:
+                links.append(pill(s['url'], s['title'], s.get('publisher', ''), num, anchor))
+            except ValueError:
+                return match[0]
+        return ' '.join(links)
+
+    text = CITE.sub(group, text)
+
+    def ref(match):
+        try:
+            s = sources[int(match[1]) - 1]
+            return match[0] + pill(s['url'], s['title'], s.get('publisher', '')) + ' '
+        except (ValueError, IndexError):
+            return match[0]
+
+    return re.sub(r'<li id="q(\d+)">(?=<a href="https://)', ref, text)

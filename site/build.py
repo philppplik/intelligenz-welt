@@ -290,16 +290,20 @@ from pathlib import Path
 _media = Path('../content/media-trust')
 _media_home = Path(OUT) / 'index.html'
 _media_html = _media_home.read_text(encoding='utf-8')
-_media_marker = '<section class="iwl-more" aria-labelledby="iwl-home">'
+_media_marker = '<div id="iwd-media-slot"></div>'
 if _media_html.count(_media_marker) != 1:
     raise RuntimeError('IW homepage media references anchor missing')
-_media_html = _media_html.replace(_media_marker, (_media / 'home.html').read_text(encoding='utf-8') + _media_marker, 1)
+_media_html = _media_html.replace(_media_marker, (_media / 'home.html').read_text(encoding='utf-8'), 1)
 _media_html = _media_html.replace('</head>', '<link rel="stylesheet" href="/assets/media-trust/rail.css?v=3"></head>', 1)
 _media_home.write_text(_media_html, encoding='utf-8')
 shutil.copytree(_media, Path(OUT) / 'assets/media-trust', dirs_exist_ok=True, ignore=shutil.ignore_patterns('*.html'))
 
 # Empty ad slots + first-party loader (m.* Werbung). Invisible without an active campaign. Keep last.
 subprocess.check_call([sys.executable,'../tools/ads_slots.py',OUT])
+
+# Editorial redesign sheet (structure from the KI-Fachblatt system, IW type unchanged).
+# Last stylesheet in the head on purpose.
+subprocess.check_call([sys.executable,'../tools/iw_redesign.py',OUT])
 
 # Widgets are script-free and excluded from the site's consent and advertising passes.
 write_widgets(OUT, BASE)
