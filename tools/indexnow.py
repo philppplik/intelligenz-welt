@@ -88,14 +88,14 @@ def candidates(out, state, now=None):
         for row in ET.parse(source).getroot().findall(NS + 'url'):
             url = row.findtext(NS + 'loc', '')
             try:
-                identifier = route(url)
+                ident = route(url)
                 rev = row.findtext(NS + 'lastmod', '')
                 dt = stamp(rev)
             except ValueError:
                 continue
-            if dt > now or (identifier not in state and dt < START):
+            if dt > now or (ident not in state and dt < START):
                 continue
-            previous = state.get(identifier)
+            previous = state.get(ident)
             if previous and stamp(previous) >= dt:
                 continue
             file = out / urlsplit(url).path.strip('/') / 'index.html'
