@@ -1,0 +1,127 @@
+{
+  "slug": "mobius-1-flash-9b-loop-transformer-decision-model",
+  "lang": "en",
+  "type": "news",
+  "title": "MOBIUS-1 Flash: 9B Loop Transformer Decides in 70 ms",
+  "dek": "The vLLM Semantic Router team released MOBIUS-1 Flash on 28 December 2026, a 9B Apache-2.0 decision model that answers structured questions with confidence instead of generating text.",
+  "published": "2026-12-29T08:01:08+01:00",
+  "modified": "2026-12-29T08:01:08+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MOBIUS-1 Flash",
+    "vLLM Semantic Router",
+    "loop transformer",
+    "decision model",
+    "Apache-2.0",
+    "open weights",
+    "AI routing",
+    "Decision Bench",
+    "FP8",
+    "INT4"
+  ],
+  "key_takeaways": [
+    "MOBIUS-1 Flash was released on 28 December 2026 by the vLLM Semantic Router team as a 9B open model under Apache-2.0. [1][2]",
+    "It is a decision model, not a text generator: give it text, an image, a video or a PDF and it returns structured answers with a confidence value. [1][2]",
+    "Twelve of its 32 layers run twice with the same weights, so a question passes through 44 layers of depth while only 32 layers are stored. [1]",
+    "Maker-reported speed is a 70 ms median for one question and 222 ms for 64 questions about a roughly 2,000-token text, measured in FP8 on one AMD Instinct MI325X. [1][2]",
+    "On Decision Bench the maker reports 93.1% for BF16, 92.8% for FP8 and 92.3% for INT4, from its own runs with the board's tools. [1]",
+    "The INT4 build is 6.4 GiB and the team says the model with all six extensions fits a 12 GB graphics card, a separate claim from the data-center speed timing. [1]"
+  ],
+  "hero": {
+    "alt": "Inside an old railway signal box at dusk, worn steel point levers with blue handles in front of large windows overlooking diverging tracks curving away through light fog",
+    "caption": "Which way should this request go? MOBIUS-1 Flash is built for routing-style decisions, answering many structured questions from one read with confidence attached. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The vLLM Semantic Router team released MOBIUS-1 Flash on 28 December 2026. It is a 9B open model under Apache-2.0, and it does not write essays. Give it a text, an image, a video or a PDF, ask structured questions, and it returns answers with how sure it is. The larger MOBIUS-1 at 30B stays, in the team's words, the largest and strongest of the family, while Flash is the one to put in front of everything. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "A loop transformer that decides"
+    },
+    {
+      "t": "p",
+      "x": "The architecture is the headline. Twelve of the 32 layers, the ones in the middle, stand in three groups of four, and each group runs twice with the same weights. A question therefore goes 44 layers deep into a model that stores 32 layers, with nothing extra to download or keep in memory. The team frames the point plainly: most of what software asks a model is a decision, such as whether a message is spam, which team should take a ticket, or whether an agent is done. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Nine kinds of question, one read"
+    },
+    {
+      "t": "p",
+      "x": "The core makes choices, answers yes or no and gives scores. Six extensions plug into the frozen core and add extract, span, verify, relation, box and track questions, without changing the core's own answers. Options, labels and fields are described in plain words, with no fine-tuning and no prompt templates, according to the maker. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "One question: 70 ms median latency, maker-reported. [1]",
+        "64 questions about one roughly 2,000-token text: 222 ms, versus 4.5 seconds asked one by one. [1]",
+        "Up to 256 questions share one read on the test card, and one request may bring 4,096 questions, all answered in 8.3 seconds. [1]",
+        "All of these timings are FP8 on one AMD Instinct MI325X, a data-center accelerator. [1][2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "93.1% on Decision Bench, maker-run"
+    },
+    {
+      "t": "p",
+      "x": "The benchmark numbers are maker-reported and should be read that way. On Decision Bench, 1,071 questions from everyday software, BF16 gets 93.1% right (997 of 1,071), FP8 92.8% and INT4 92.3%. The team says both this and its 71.5 on the Jev Decision Index across 37 public benchmarks are its own runs with the boards' own tools, so no independent result is claimed at launch. Calibration is part of the pitch: on Decision Bench the model says 92% on average and is right 93% of the time, with an expected calibration error of 0.02, which is what a routing threshold would rely on. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Three builds, and a hardware caveat"
+    },
+    {
+      "t": "p",
+      "x": "Three builds ship under Apache-2.0: BF16 at 15.7 GiB, FP8 at 9.2 GiB and INT4 at 6.4 GiB. The FP8 model card says the 9.2 GiB weights fit a 16 GB graphics card with all six extensions loaded at 11.8 GiB together, and the launch post says the INT4 model with all six extensions fits a 12 GB desktop card. Keep the two claims apart: the speed was timed in FP8 on a data-center card, and the launch materials publish no latency figure for INT4 on a 12 GB card. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "Serving is the unfinished part. The FP8 card says to serve it with vLLM Semantic Router for the speeds on the page, and lists native support in vLLM, SGLang, Ollama, llama.cpp and Transformers as next, not present. The quick start loads through Transformers with remote code enabled, which is worth reading before it touches production data. The intended jobs are routing, agent guardrails, evaluation, grounding, document checks and privacy filtering, wherever software has to decide before a larger model is called. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is MOBIUS-1 Flash?",
+      "a": "A 9B open decision model from the vLLM Semantic Router team, released on 28 December 2026 under Apache-2.0. It answers structured questions about text, images, video or PDFs with confidence values instead of generating text. [1][2]"
+    },
+    {
+      "q": "What is a loop transformer in MOBIUS-1 Flash?",
+      "a": "Twelve of its 32 layers, in three groups of four in the middle, run twice with the same weights, so a question passes through 44 layers of depth while only 32 layers are stored. [1]"
+    },
+    {
+      "q": "How fast is MOBIUS-1 Flash?",
+      "a": "Maker-reported: a 70 ms median for one question and 222 ms for 64 questions about a roughly 2,000-token text, measured in FP8 on one AMD Instinct MI325X. [1][2]"
+    },
+    {
+      "q": "How well does MOBIUS-1 Flash score?",
+      "a": "The maker reports 93.1% on Decision Bench for BF16 (997 of 1,071), 92.8% for FP8 and 92.3% for INT4, from its own runs with the board's tools. [1]"
+    },
+    {
+      "q": "What hardware does MOBIUS-1 Flash need?",
+      "a": "The INT4 build is 6.4 GiB and the team says the model with all six extensions fits a 12 GB graphics card. The FP8 weights are 9.2 GiB and fit a 16 GB card with extensions at 11.8 GiB together. [1][2]"
+    },
+    {
+      "q": "What are the limits of MOBIUS-1 Flash?",
+      "a": "Benchmarks and timings are maker-reported, speed was timed on a data-center GPU rather than the 12 GB card, and native support in vLLM, SGLang, Ollama, llama.cpp and Transformers is listed as next. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MOBIUS-1 Flash: the Loop Transformer that decides",
+      "publisher": "vLLM Semantic Router",
+      "url": "https://vllm-sr.ai/blog/mobius-1-flash",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "vllm-sr/mobius-1-flash-FP8 model card",
+      "publisher": "Hugging Face, vllm-sr",
+      "url": "https://huggingface.co/vllm-sr/mobius-1-flash-FP8",
+      "accessed": "2026-12-29"
+    }
+  ]
+}
