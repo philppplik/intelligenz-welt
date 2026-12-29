@@ -63,8 +63,7 @@ def main(out):
         english = f.relative_to(out).parts[0] == 'en'
         label = 'Add to Google favorites' if english else 'Zu Google-Favoriten hinzufügen'
         if english:
-            # The English newsletter page ships with the /en/ pilot; until then the band links to the German page.
-            nl = '/en/newsletter/' if (out / 'en' / 'newsletter' / 'index.html').exists() else '/newsletter/'
+            nl = '/en/newsletter/'
             band = ('<div class="iwd-dispatch"><div class="w"><div><strong>The AI world, once a day.</strong>'
                     '<p>The daily brief as a PDF: the day\u2019s most important stories, the model radar, no ads. Free.</p></div>'
                     '<a href="' + nl + '">To the newsletter <span aria-hidden="true">\u2197</span></a></div></div>')
