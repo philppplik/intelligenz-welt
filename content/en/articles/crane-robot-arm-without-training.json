@@ -1,0 +1,119 @@
+{
+  "slug": "crane-robot-arm-without-training",
+  "lang": "en",
+  "type": "news",
+  "title": "One arm, one camera, no training",
+  "dek": "An off-the-shelf vision-language model steers a cheap robot arm through coarse commands. Across ten tasks it beats nine fine-tuned models.",
+  "published": "2026-12-29T07:13:00+01:00",
+  "modified": "2026-12-29T07:13:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Robotics",
+    "Language Models",
+    "Agents"
+  ],
+  "key_takeaways": [
+    "120 of 150 trials succeed, or 0.80, against 0.53 for the best fine-tuned model; the setup leads on nine of ten tasks. [1]",
+    "One wrist camera and one demonstration per object suffice; joint angles and safe motion stay in fixed code. [1]",
+    "The price is time: a median of 10.6 minutes and 24 model calls per trial on bread on a plate. [1]"
+  ],
+  "hero": {
+    "alt": "Small desktop setup with a single lens at the wrist that reads like an eye",
+    "caption": "Small desktop setup with a single lens at the wrist that reads like an eye.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A robot arm wipes a mark off a whiteboard, puts a slice of bread on a plate and pulls an oven handle. None of these tasks was trained. Two researchers at Oakland University and the University of Florida steer a cheap desktop arm with an off-the-shelf vision-language model and reach a success rate above that of fine-tuned specialist models. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the setup works"
+    },
+    {
+      "t": "p",
+      "x": "The model gets no access to individual joints. A harness offers it only a handful of coarse functions, such as grasp, move and check. The model plans the task, guides the gripper using the camera image and checks progress along the way. Everything mechanical stays in fixed code: turning targets into joint angles, safe motion and replaying a demonstrated object interaction. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The equipment is minimal. One wrist camera is enough, with no second camera, no depth sensor and no camera calibration. One demonstration per object suffices, and the system takes its safety limits from a short hand-guided recording of the workspace. Because nothing is learned for a specific scene, the setup can move to another location or onto another arm without retraining. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What was measured"
+    },
+    {
+      "t": "p",
+      "x": "Testing uses ten tasks from the VLA-REPLICA benchmark on the SO-101 arm, following its protocol, with 15 trials per task. The comparison is against published results from nine fine-tuned models, including pi-0.5, SmolVLA and GR00T. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The results"
+    },
+    {
+      "t": "p",
+      "x": "Across all ten tasks 120 of 150 trials succeed, or 0.80. The best fine-tuned model reaches 0.53. The setup leads on nine of the ten tasks, failing only at folding a towel. On individual tasks the gaps are large: wiping the whiteboard 14 of 15 trials against 0.53, pressing a button the requested number of times 10 of 15 against 0.27, shaking pepper over a plate 9 of 15 against 0.33. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Moving to a second arm"
+    },
+    {
+      "t": "p",
+      "x": "The same code with the same instructions runs on a second arm with a different wrist camera. There it succeeds in 27 of 35 trials on the seven shared tasks, or 0.77, against 82 of 105 on the first arm. On a kitchen counter, without repeating any part of the setup, it succeeds in 41 of 50 trials, or 0.82, against 65 of 80 at its first site. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What it costs"
+    },
+    {
+      "t": "p",
+      "x": "Time. Over 15 bread-on-plate trials the median was 10.6 minutes and 24 model calls per trial, about 28 seconds per call including the arm's motion. Across the ten tasks the median ranged from 4 to 15 minutes per trial. A fine-tuned model answers in a fraction of that but needs datasets and training for each robot and setting. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The evaluation is the authors' own. The benchmark protocol is adopted, the comparison numbers come from the cited papers and were not re-run; there are two arms at two sites, but the same ten tasks. The success criteria are stricter than the benchmark in one place, because wiping had to happen at least twice and part of the mark had to be gone, and looser in another, because the eraser did not have to be put down. [1]"
+    },
+    {
+      "t": "p",
+      "x": "What stands out is less the rate than the direction: much of what robot models usually learn sits here in fixed code and in one demonstration per object. Whether that holds when tasks get longer or objects behave differently than shown is not answered; the paper shows ten short grasps in a controlled setting. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object (arXiv 2612.42946)",
+      "url": "https://arxiv.org/abs/2612.42946",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Full text (v1)",
+      "url": "https://arxiv.org/html/2612.42946v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Code and setup instructions",
+      "url": "https://github.com/sunnyraj10411/CRANE",
+      "publisher": "GitHub",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does training-free mean?",
+      "a": "No model is adapted for the tasks. An off-the-shelf vision-language model plans through a small set of coarse functions and fixed code handles everything mechanical. One demonstration per object sets how it is grasped. [1]"
+    },
+    {
+      "q": "How long does one grasp take?",
+      "a": "For bread on a plate a median of 10.6 minutes and 24 model calls, about 28 seconds per call including motion. Across the ten tasks the median ranged from 4 to 15 minutes per trial. [1]"
+    }
+  ]
+}
