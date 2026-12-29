@@ -1,0 +1,113 @@
+{
+  "slug": "llada3-live-full-duplex-speech-model",
+  "lang": "en",
+  "type": "news",
+  "title": "A speech model that listens while it talks",
+  "dek": "Ant Group's LLaDA3.0-Live listens while speaking and can be interrupted mid-sentence. The weights are open, the licence only half of them.",
+  "published": "2026-12-29T11:10:00+01:00",
+  "modified": "2026-12-29T11:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0-Live",
+    "Speech model",
+    "Ant Group",
+    "Full duplex",
+    "Weights"
+  ],
+  "key_takeaways": [
+    "LLaDA3.0-Live is an open speech-to-speech model for Chinese and English that listens while it speaks and handles interruptions. [1]",
+    "The Thinker has 7.9 billion parameters as a mixture of experts with 1.3 billion active, and the Talker claims 10 milliseconds to the first audio frame. [1]",
+    "The weights sit ungated on Hugging Face, 17.08 gigabytes for the Thinker and 4.97 for the Talker; only the Thinker ships a licence. [2]"
+  ],
+  "hero": {
+    "alt": "Vintage telephone handset in close-up, earpiece and mouthpiece merging into a spiral",
+    "caption": "Vintage telephone handset in close-up, earpiece and mouthpiece merging into a spiral.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A speech model that finishes listening before it answers has a drawback: it cannot be interrupted. Ant Group's research team has released LLaDA3.0-Live, an open model that keeps listening while it speaks, reacts to a brief mm-hmm and stops when interrupted. The weights are on Hugging Face. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the model is built"
+    },
+    {
+      "t": "p",
+      "x": "Three parts work together. A streaming audio encoder takes in the sound, a language model called Thinker with 7.9 billion parameters as a mixture of experts, 1.3 billion of them active per token, decides what to do, and a decoder called Talker produces the answer as an audio stream. All three sit on a shared timeline, which is what makes pauses, backchannels and interruptions representable at all. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For latency the Thinker uses two objectives in one model: ordinary next-step prediction and block-wise diffusion. That yields a proposal scheme that checks its own candidates before they are emitted. The Talker claims 10 milliseconds for the first audio frame and is meant to control pitch, emotion, dialect and paralinguistics. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the model can be measured on"
+    },
+    {
+      "t": "p",
+      "x": "The announcement names two figures. On the Conversational Dynamics benchmark of the Artificial Analysis Intelligence Index the model reaches 94.3 out of 100. On Full-Duplex-Bench v1.5 it stopped speaking an average of 600 milliseconds after an interruption began and replied 990 milliseconds after it ended. Both are company claims; there is no independent measurement. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Delegating, not just talking"
+    },
+    {
+      "t": "p",
+      "x": "The more unusual part is handing work to other systems. The model separates the conversation from work in the background: when a search or a computer-use agent is running, you can redirect it mid-sentence by voice, for example to another day. The link to the Venus agent that operates a desktop is, per the company, a proof of concept, not a finished product. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What is in the package"
+    },
+    {
+      "t": "p",
+      "x": "The weights are available on Hugging Face without a gate: 17.08 gigabytes for the Thinker, 4.97 gigabytes for the Talker, plus folders for a router and assets. The Thinker ships with an Apache 2.0 licence, the Talker does not; there is no licence file there. The LEGAL.md at the root is not a licence text but a note that Chinese comments in the code take precedence. The GitHub repository is Apache 2.0 and was created on 23 December. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Full duplex is currently one of the few places where speech models differ in practice: a model that listens while speaking feels different in a conversation from one that waits. The figures, however, are self-reported, and the licence situation is half settled. Anyone putting the model into a product has to ask the provider about the speaker part. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex (arXiv 2612.44721)",
+      "url": "https://arxiv.org/abs/2612.44721",
+      "publisher": "arXiv",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "inclusionAI/LLaDA3.0-Live model card",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "inclusionAI/LLaDA3.0-Live on GitHub",
+      "url": "https://github.com/inclusionAI/LLaDA3.0-Live",
+      "publisher": "GitHub",
+      "accessed": "2026-12-29"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does full duplex mean?",
+      "a": "The model listens while it speaks. It can react to backchannels, pause, or stop on an interruption instead of finishing its own answer first. [1]"
+    },
+    {
+      "q": "How fast does it react?",
+      "a": "Per the company it stopped an average of 600 milliseconds after an interruption began on Full-Duplex-Bench v1.5 and replied 990 milliseconds after it ended. [2]"
+    },
+    {
+      "q": "Are the weights free to use?",
+      "a": "The Thinker ships an Apache 2.0 licence; for the Talker there is no licence file in the repository. Anyone using the speaker part has to ask the provider. [2]"
+    }
+  ]
+}
