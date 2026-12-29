@@ -56,6 +56,22 @@ def site(url, publisher=''):
     return f'{icon}<span>{escape(name)}</span>'
 
 
+def _strip_prefix(title, name):
+    """Drop a publisher name that opens the title, tolerating hyphens and underscores."""
+    norm, idx = [], []
+    for i, ch in enumerate(title):
+        n = ' ' if ch in ' _-' else ch.lower()
+        if n == ' ' and (not norm or norm[-1] == ' '):
+            continue
+        norm.append(n); idx.append(i)
+    ntitle = ''.join(norm)
+    nname = re.sub(r' +', ' ', ''.join(' ' if c in ' _-' else c.lower() for c in name))
+    if not nname or not ntitle.startswith(nname):
+        return None
+    rest = re.sub(r'^\s*[:\u2013\u2014-]?\s*', '', title[idx[len(nname) - 1] + 1:], count=1)
+    return rest if len(rest) > 3 else None
+
+
 def pill(url, title, publisher='', number='', anchor=None):
     """A source pill. In the text it is a jump mark to the source list, in the list it links out."""
     if not url.startswith('https://'):
@@ -94,10 +110,9 @@ def install(text, sources):
         name = label(s['url'], s.get('publisher', ''))[0]
         opening, title, closing = match[2], match[3], match[4]
         # The pill already names the publisher: drop the same name from the visible title.
-        if len(name) > 2 and title.lower().startswith(name.lower()):
-            rest = title[len(name):]
-            trimmed = re.sub(r'^\s*[:\u2013\u2014-]?\s*', '', rest, count=1)
-            if len(trimmed) > 3:
+        if len(name) > 2:
+            trimmed = _strip_prefix(title, name)
+            if trimmed:
                 title = trimmed
         return '<li id="q%s">%s %s%s%s' % (match[1], pill(s['url'], s['title'], s.get('publisher', '')),
                                             opening, title, closing)
