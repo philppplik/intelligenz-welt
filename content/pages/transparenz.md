@@ -20,7 +20,7 @@ Seit dem 2. August 2026 gelten die Transparenzpflichten des Artikels 50 der euro
 Wir kennzeichnen unsere KI-unterstützten Beiträge trotzdem freiwillig und dauerhaft, weil wir Transparenz für den richtigen Weg halten und Leserinnen und Leser wissen sollen, wie unsere Inhalte entstehen.
 
 - **Texte:** Redaktionelle Beiträge tragen den Hinweis „mit KI-Unterstützung erstellt, redaktionell verantwortet".
-- **Bilder:** KI-generierte Titelbilder tragen den Hinweis „KI-generiert" im Bild und in der Bildunterschrift.
+- **Bilder:** Illustrative Titelbilder entstehen mit KI-Unterstützung und sind in den strukturierten Bilddaten als KI-erzeugt gekennzeichnet. Fotorealistische KI-Bilder tragen zusätzlich den sichtbaren Hinweis „KI-generiert" im Bild und in der Bildunterschrift.
 - **Deepfakes:** Wir veröffentlichen keine Bild-, Ton- oder Videoinhalte, die reale Personen, Orte oder Ereignisse täuschend echt nachbilden. Unsere Titelbilder sind Symbolbilder.
 - **Chatbots:** Auf dieser Website interagieren Sie nicht mit einem KI-System. Es gibt keinen Chatbot und keine KI-gesteuerte Personalisierung.
 

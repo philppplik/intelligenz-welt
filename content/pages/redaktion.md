@@ -20,7 +20,7 @@ Artikel entstehen mit KI-Unterstützung (Recherche und Textentwurf). Themenauswa
 
 ## Bilder
 
-Titelbilder sind KI-generiert und im Bild mit „KI-generiert" gekennzeichnet. Sie sind Symbolbilder und kein offizielles Material der genannten Unternehmen. Alle Bilder haben einen Alternativtext. Eine Verlinkung mit Quellenangabe (Intelligenz Welt, intelligenz-welt.de) ist erlaubt; für weitere Nutzung bitte per E-Mail anfragen.
+Titelbilder sind eigene Illustrationen der Redaktion, die mit KI-Unterstützung entstehen, oder eigene Datengrafiken, erkennbar am Hinweis „Eigene Grafik“. Illustrative Titelbilder sind in den strukturierten Bilddaten als KI-erzeugt gekennzeichnet. Fotorealistische KI-Bilder kennzeichnen wir zusätzlich sichtbar als solche. Sie sind Symbolbilder und kein offizielles Material der genannten Unternehmen. Alle Bilder haben einen Alternativtext. Eine Verlinkung mit Quellenangabe (Intelligenz Welt, intelligenz-welt.de) ist erlaubt; für weitere Nutzung bitte per E-Mail anfragen.
 
 ## Korrekturen
 
