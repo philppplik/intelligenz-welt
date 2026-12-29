@@ -1,0 +1,129 @@
+{
+  "slug": "diffusers-0-44-0-ideogram-4-6-serve-quantization",
+  "lang": "en",
+  "type": "news",
+  "title": "Diffusers 0.44.0 Adds Ideogram 4.6 Editing and diffusers serve",
+  "dek": "Hugging Face Diffusers 0.44.0, released 29 December 2026, adds Ideogram 4.6 dev image editing, an experimental HTTP serving command, two quantization paths and combined tensor plus context parallelism.",
+  "published": "2026-12-29T13:59:35+01:00",
+  "modified": "2026-12-29T13:59:35+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Diffusers 0.44.0",
+    "Hugging Face",
+    "Ideogram 4.6",
+    "diffusers serve",
+    "image editing",
+    "quantization",
+    "Comfy Kitchen",
+    "EntroPack"
+  ],
+  "key_takeaways": [
+    "Diffusers 0.44.0 was released on 29 December 2026 with Ideogram 4.6 dev generation and reference-image editing. [1]",
+    "Ideogram 4.6 dev runs 12 steps by default with a single transformer pass per step, and snapback restores unchanged pixels from the first reference when sizes match. [1][2]",
+    "The new experimental diffusers serve command exposes a pipeline over HTTP, listens on 127.0.0.1:8000 by default and has no built-in authentication. [1]",
+    "Comfy loads prequantized checkpoints that can mix INT8 ConvRot, FP8 and NVFP4 layers, while EntroPack compresses at load time toward 3.5 bits per parameter without a calibration dataset. [1]",
+    "Tensor and context parallelism can now be combined in one ParallelConfig, for example sharding weights four ways and splitting the sequence in two on eight GPUs. [1]",
+    "Deprecations include the diffusers-cli alias, scheduled for removal in 1.0.0, and Mochi and Shap-E pipelines, whose last supported version is 0.43.0. [1]"
+  ],
+  "hero": {
+    "alt": "A photographic print workshop at dusk with large blank prints hanging from a drying line, a wooden enlarger and trays of blank paper in the foreground, tall windows with evening light behind",
+    "caption": "Diffusers 0.44.0 turns image pipelines into editable, servable workflows, from Ideogram 4.6 reference edits to an HTTP endpoint. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Hugging Face released Diffusers 0.44.0 on 29 December 2026. The headline is practical rather than a new model: you can now edit images with Ideogram 4.6 dev, serve a pipeline over HTTP from the command line, and split both model weights and long sequences across GPUs. The release also adds two ways to run compressed models and two new attention backends from Comfy Kitchen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ideogram 4.6 dev edits from reference images"
+    },
+    {
+      "t": "p",
+      "x": "Ideogram 4.6 dev generates images from text and edits them with one or more reference images. Both Ideogram46Pipeline and the modular pipeline use 12 steps by default, with a single transformer pass per step and no classifier-free guidance by default. For an edit, pass reference_images and omit height and width to keep the original dimensions, so the output lines up with the image it edits. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The detail that matters for repeated edits is snapback. When the output size matches the first reference, the default snapback=True restores unchanged pixels from that reference, which helps preserve details across repeated edits. It needs opencv-python; without it, pass snapback=False to keep the raw output. The docs add the caveat that regions the prompt does not mention can still differ slightly, and that an edit changing the whole image only slightly can be partly reverted by snapback. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "diffusers serve: one command to an HTTP endpoint"
+    },
+    {
+      "t": "p",
+      "x": "The new experimental diffusers serve command exposes a pipeline over HTTP. Clients can discover supported tasks and parameters, submit a generation, stream progress and download the result, and pipelines that support LoRA can accept adapters per request. A remote flag runs the server on Hugging Face Jobs instead. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The safety note is explicit in the release notes and worth repeating: the server listens on 127.0.0.1:8000 by default and has no built-in authentication, so keep it on a trusted network. The underlying Generative Media Spec API is still in alpha, so treat the interface as experimental rather than a stable serving contract. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two quantization paths, one parallelism config"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Comfy loads prequantized checkpoints through ComfyQuantizationConfig. A single file can mix INT8 ConvRot, FP8 and NVFP4 layers with floating-point layers, and Comfy Kitchen selects the implementation for your hardware. [1]",
+        "EntroPack compresses weights at load time toward a target such as 3.5 bits per parameter for linear weights, with no calibration dataset required. Embeddings and biases keep their original precision. [1]",
+        "Tensor parallelism shards weights while context parallelism splits the sequence with Ring or Ulysses attention. Both can now be configured in one ParallelConfig, for example weights sharded four ways and the sequence split in two on eight GPUs, provided the model has both plans. [1]",
+        "Attention adds comfy_kitchen_int8 and comfy_kitchen_sol backends for INT8 and sparse attention during inference. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What to migrate before the next releases"
+    },
+    {
+      "t": "p",
+      "x": "The deprecation list has dates attached. The diffusers-cli alias is deprecated and scheduled for removal in 1.0.0, so scripts should call diffusers directly. MochiPipeline, ShapEPipeline and ShapEImg2ImgPipeline are deprecated with 0.43.0 as their last supported version. P-H3-Image is now P-Image-OSS, with imports to update before 0.45.0, and the experimental remote VAE service is no longer supported, with remote_encode and remote_decode deprecated for removal in 1.0.0. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For teams running image pipelines, 0.44.0 is a workflow release: reference-image editing with pixel preservation, a quick HTTP endpoint for trusted networks, compressed checkpoints without a calibration set, and a single config for the two parallelism strategies. The limits are equally clear, an alpha serving API with no authentication, snapback that can revert subtle global edits, and models that need both parallelism plans before the combined mode works. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is new in Diffusers 0.44.0?",
+      "a": "Ideogram 4.6 dev generation and reference-image editing, the experimental diffusers serve HTTP command, Comfy and EntroPack quantization, combined tensor plus context parallelism, and two Comfy Kitchen attention backends. [1]"
+    },
+    {
+      "q": "How does Ideogram 4.6 dev editing work in Diffusers?",
+      "a": "Pass reference_images with one list of images per prompt and omit height and width to keep the original dimensions. It runs 12 steps by default with one transformer pass per step, and snapback restores unchanged pixels from the first reference when sizes match. [1][2]"
+    },
+    {
+      "q": "Is diffusers serve safe to expose publicly?",
+      "a": "No. It listens on 127.0.0.1:8000 by default, has no built-in authentication and should stay on a trusted network. The API spec is still in alpha. [1]"
+    },
+    {
+      "q": "What is the difference between Comfy and EntroPack quantization?",
+      "a": "Comfy loads prequantized checkpoints that can mix INT8 ConvRot, FP8 and NVFP4 layers in one file. EntroPack compresses weights at load time toward a target such as 3.5 bits per parameter, with no calibration dataset required. [1]"
+    },
+    {
+      "q": "Can tensor and context parallelism be combined?",
+      "a": "Yes, in one ParallelConfig, for example sharding weights four ways and splitting the sequence in two on eight GPUs. The model needs both a tensor and a context parallelism plan. [1]"
+    },
+    {
+      "q": "What is deprecated in Diffusers 0.44.0?",
+      "a": "The diffusers-cli alias (removal in 1.0.0), Mochi and Shap-E pipelines (last supported version 0.43.0), the P-H3-Image name in favour of P-Image-OSS before 0.45.0, and the experimental remote VAE service. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Diffusers 0.44.0: Ideogram 4.6 dev, diffusers serve, quantization, and hybrid parallelism",
+      "publisher": "GitHub, Hugging Face",
+      "url": "https://github.com/huggingface/diffusers/releases/tag/v0.44.0",
+      "accessed": "2026-12-29"
+    },
+    {
+      "title": "Ideogram 4.6 dev pipeline documentation",
+      "publisher": "Hugging Face Diffusers docs",
+      "url": "https://huggingface.co/docs/diffusers/main/en/api/pipelines/ideogram4_6",
+      "accessed": "2026-12-29"
+    }
+  ]
+}
