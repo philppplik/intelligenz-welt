@@ -1,0 +1,94 @@
+{
+ "schema_version": 1,
+ "reviewed": "2026-12-30",
+ "sources": {
+  "iw-la-1": {
+   "title": "LLaDA3.0-Air-Preview auf Hugging Face",
+   "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-30"
+  },
+  "iw-la-2": {
+   "title": "LLaDA3.0, Projektseite von Ant Group InclusionAI",
+   "url": "https://www.inclusion-ai.org/LLaDA3.0/",
+   "publisher": "InclusionAI",
+   "accessed": "2026-12-30"
+  }
+ },
+ "models": [
+  {
+   "slug": "llada3-0-air-preview",
+   "company": "inclusionai",
+   "name": "LLaDA3.0-Air-Preview",
+   "initials": "L3",
+   "seo_title": "LLaDA3.0-Air-Preview: Ants offenes Vision-Sprach-Modell",
+   "summary": "LLaDA3.0-Air-Preview ist ein Vision-Sprach-Modell mit über 100 Milliarden Parametern von Ant Group. Es entwirft Token blockweise und prüft sie in einem Durchgang. Die Gewichte stehen unter MIT, umfassen 249,8 GB und laufen nur auf eigener Hardware.",
+   "detail": "Grundlage ist Ling-3.2-Air mit 124 Milliarden Parametern und 5,5 Milliarden aktiven, mit hybrider Aufmerksamkeit aus KDA und Gated MLA. Ant hat darauf mit zwei Zielen weiter trainiert: nächstes Token vorhersagen und maskierte Blöcke rekonstruieren.",
+   "access": "Offene Gewichte auf Hugging Face, MIT, ohne Freigabeantrag, 53 Dateien mit 249,8 GB. Kein gehosteter Zugang. Der dokumentierte Betrieb ist ein SGLang-Server aus einer festgeschriebenen Branch mit vier BF16-Karten.",
+   "license": "MIT für die Gewichte. Für den Anteil des Basismodells und den mitgelieferten Code verweist die Modellkarte auf eine Notizdatei mit Drittlizenzen.",
+   "limits": "Alle Benchmarks stammen vom Anbieter, eine unabhängige Nachmessung fehlt. Die Karte nennt die Messumstände und warnt selbst, dass die multimodale Genauigkeit nahe einer Million Token ungeprüft ist. Preview im Namen. Stand 30. Dezember 2026.",
+   "published": "2026-12-30",
+   "checked": "2026-12-30",
+   "sources": [
+    "iw-la-1",
+    "iw-la-2"
+   ],
+   "facts": [
+    {
+     "label": "Zugang",
+     "value": "offene Gewichte, MIT, kein gehosteter Zugang",
+     "source": "iw-la-1"
+    },
+    {
+     "label": "Umfang",
+     "value": "249,8 GB in 53 Dateien, Snapshot etwa 233 GiB",
+     "source": "iw-la-1"
+    },
+    {
+     "label": "Basismodell",
+     "value": "Ling-3.2-Air, 124B-A5.5B MoE",
+     "source": "iw-la-1"
+    },
+    {
+     "label": "Betrieb",
+     "value": "SGLang-Branch, vier BF16-Karten, Tensor-Parität vier",
+     "source": "iw-la-1"
+    },
+    {
+     "label": "Kontext",
+     "value": "262.144 Token nativ, 1.048.576 mit vierfachem YaRN",
+     "source": "iw-la-1"
+    }
+   ],
+   "rich_model": {
+    "name": "LLaDA3.0-Air-Preview",
+    "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+    "headline": "Blöcke entwerfen, einmal prüfen",
+    "checked": "2026-12-30",
+    "answer": "LLaDA3.0-Air-Preview ist ein Vision-Sprach-Modell mit über 100 Milliarden Parametern von Ant Group, seit dem 30. Dezember unter MIT auf Hugging Face. Es entwirft Token blockweise per Block-Diffusion und prüft sie in einem autoregressiven Durchgang. Der Betrieb verlangt vier Grafikkarten.",
+    "technical": "Das Modell baut auf Ling-3.2-Air auf und wurde mit maskierter Block-Rekonstruktion weiter trainiert. BiKDA erlaubt Kontext in beide Richtungen innerhalb eines Blocks, SOLDIFF lernt die Reihenfolge des Aufdeckens, ein TVCE-Korrekturkopf bewertet Kandidaten ohne weiteren Durchlauf.",
+    "practical": "Der Download umfasst 249,8 GB, der dokumentierte Server läuft mit vier BF16-Karten und einer aktiven Anfrage. Der Kontext liegt nativ bei 262.144 Token, mit vierfachem YaRN bei 1.048.576.",
+    "sections": [
+     [
+      "Was das Verfahren bringt",
+      "Der Anbieter nennt 3,27-fachen Speedup bei allgemeinen Aufgaben, 2,44-fach je Modellschritt bei Agentenaufgaben und 2,58-fach bei Bild-Sprach-Aufgaben, gemessen gegen dasselbe Modell."
+     ],
+     [
+      "Was zu prüfen bleibt",
+      "Alle Benchmarks stammen vom Anbieter. Die Karte legt die Messumstände offen und warnt vor kleinen Beschriftungen, Einheiten und Rechnungen in Bildaufgaben."
+     ]
+    ],
+    "faq": [
+     [
+      "Kann ich das Modell ohne eigene Hardware nutzen?",
+      "Nein. Es gibt keinen gehosteten Zugang, nur den Download und einen Server auf vier Grafikkarten."
+     ],
+     [
+      "Ist es dasselbe wie LLaDA3.0-Live?",
+      "Nein. Live ist das Sprachmodell für Echtzeitgespräche, Air das Vision-Sprach-Modell für den eigenen Server."
+     ]
+    ]
+   }
+  }
+ ]
+}
