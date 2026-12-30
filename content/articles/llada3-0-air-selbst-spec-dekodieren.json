@@ -1,0 +1,138 @@
+{
+  "slug": "llada3-0-air-selbst-spec-dekodieren",
+  "lang": "de",
+  "type": "news",
+  "title": "Blöcke entwerfen, einmal prüfen",
+  "dek": "Das Modell schreibt mehrere Token gleichzeitig und prüft sie in einem Durchlauf. Der Anbieter nennt 3,27-fachen Speedup, gemessen gegen dasselbe Modell.",
+  "published": "2026-12-30T15:55:00+01:00",
+  "modified": "2026-12-30T15:55:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0",
+    "Diffusion",
+    "Dekodierung",
+    "Sprachmodell"
+  ],
+  "key_takeaways": [
+    "Selbst-spekulatives Dekodieren entwirft Token blockweise per Block-Diffusion und prüft sie mit einem einzigen autoregressiven Durchlauf; ein separates Entwurfsmodell braucht es nicht. [1]",
+    "Der Anbieter nennt End-to-End-Beschleunigungen von 3,27-fach bei allgemeinen Aufgaben, 2,44-fach je Modellschritt bei Agentenaufgaben und 2,58-fach bei Bild-Sprach-Aufgaben. [1]",
+    "Die Werte sind gegen dieselbe Modellversion in BF16 gemessen, Geschwindigkeit und Qualität wurden getrennt erhoben; die Qualitätswerte isolieren den Beitrag der Korrektur nicht. [1]"
+  ],
+  "hero": {
+    "alt": "Ein Setzkasten, in dem ein ganzer Buchstabenblock auf einmal gesetzt und mit einer Lupe geprüft wird",
+    "caption": "Blockweise entworfen, in einem Zug geprüft: Das ist der Kern des Verfahrens. Illustration: Intelligenz Welt",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein autoregressives Modell schreibt ein Token nach dem anderen. LLaDA3.0-Air-Preview versucht einen anderen Weg: Es entwirft mehrere Token gleichzeitig und prüft sie anschließend in einem Durchlauf. Das Verfahren nennt sich selbst-spekulatives Dekodieren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wie das Entwerfen funktioniert"
+    },
+    {
+      "t": "p",
+      "x": "Der Entwurf entsteht über Block-Diffusion. Innerhalb eines Blocks sehen Token den Kontext in beide Richtungen, über Blockgrenzen hinweg bleibt die Reihenfolge erhalten; diesen Teil nennt die Modellkarte BiKDA. Ein Trainingsverfahren namens SOLDIFF lernt, welche maskierten Token zuerst aufgedeckt werden. Ein Korrekturkopf namens TVCE bewertet spätere Kandidaten anhand früherer Entwürfe neu, ohne einen weiteren Durchlauf durch das Modell. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum kein Entwurfsmodell nötig ist"
+    },
+    {
+      "t": "p",
+      "x": "Spekulatives Dekodieren braucht üblicherweise ein zweites, kleineres Modell, das Kandidaten vorlegt. Hier übernimmt das Block-Diffusionsverfahren diese Rolle im selben Modell, und der autoregressive Durchlauf prüft nur noch. Das spart Speicher und einen zweiten Satz Gewichte. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter vergleicht gegen dieselbe Modellversion in BF16 mit rein autoregressivem Dekodieren. End-to-End nennt er 3,27-fach bei allgemeinen Aufgaben, 2,44-fach je Modellschritt bei Agentenaufgaben und 2,58-fach bei Bild-Sprach-Aufgaben. Auf der Ebene des Dekodierens sind es 3,38, 3,35 und 2,65. In einem Einzelanfrage-Test über sechs Mathematik- und Programmierprüfungen reichten die Werte von 2,29-fach bis 4,05-fach. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen nicht sagen"
+    },
+    {
+      "t": "p",
+      "x": "Bei Agentenaufgaben hängt die Gesamtzeit auch an der Latenz der Werkzeuge; die Modellkarte schreibt das selbst dazu. Und sie trennt ausdrücklich Geschwindigkeit und Qualität: Die Qualitätswerte zeigen nicht, welchen Anteil die Korrektur am Ergebnis hat. Wer den Speedup als Qualitätsbeweis liest, liest zu viel hinein. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das praktisch bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "Schnelleres Dekodieren senkt die Kosten pro Anfrage, nicht den Speicherbedarf. Bei 250 GB Gewichten bleibt die Hardwareanforderung dieselbe; der Gewinn liegt in der Auslastung. Für Anwendungen mit vielen kurzen Anfragen ist das der relevante Teil, für lange Dokumente mit Bildern weniger. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Grenze liegt"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte nennt zwei Vorbehalte, die zum Verfahren passen. Bei Bildaufgaben mit kleinen Beschriftungen, Einheiten und Rechnungen soll man das Ergebnis nachprüfen, und Werkzeugaufrufe brauchen Begrenzung und Freigabe. Wer schneller dekodiert, bekommt mehr Antworten in derselben Zeit, aber keine verlässlicheren. Das Verfahren ändert die Geschwindigkeit, nicht die Sorgfalt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz ist interessant, weil er zwei Ideen verbindet, die getrennt gut funktionieren: paralleles Entwerfen aus der Diffusionsfamilie und strenges Prüfen aus der autoregressiven Familie. Ob er sich durchsetzt, hängt an der Qualität bei gleicher Hardware, und dazu fehlt die unabhängige Messung. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaDA3.0-Air-Preview auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0, Projektseite von Ant Group InclusionAI",
+      "url": "https://www.inclusion-ai.org/LLaDA3.0/",
+      "publisher": "InclusionAI",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0-Live auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Braucht das Verfahren ein zweites Modell?",
+      "a": "Nein. Der Entwurf entsteht im selben Modell über Block-Diffusion, der autoregressive Durchlauf prüft ihn. Ein separates Entwurfsmodell ist nicht nötig. [1]"
+    },
+    {
+      "q": "Gilt der 3,27-fache Speedup immer?",
+      "a": "Nein. Der Wert gilt für allgemeine Aufgaben; bei Agentenaufgaben nennt der Anbieter 2,44-fach je Modellschritt, bei Bild-Sprach-Aufgaben 2,58-fach. Die Werte hängen von Aufgabe, Hardware und Servereinstellung ab. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Das Modell schreibt mehrere Token gleichzeitig und prüft sie in einem Durchlauf. Der Anbieter nennt 3,27-fachen Speedup, gemessen gegen dasselbe Modell.",
+  "related": [
+    "llada3-0-air-preview-start",
+    "llada3-live-aufbau-thinker-talker",
+    "llada3-live-messwerte-latenz-einordnung"
+  ],
+  "short_answer": "LLaDA3.0-Air-Preview entwirft Token blockweise per Block-Diffusion und prüft sie in einem einzigen autoregressiven Durchlauf, ohne zweites Entwurfsmodell. Der Anbieter nennt 3,27-fachen Speedup bei allgemeinen Aufgaben, 2,44-fach je Modellschritt bei Agentenaufgaben und 2,58-fach bei Bild-Sprach-Aufgaben. Der Gewinn liegt in der Auslastung, nicht im Speicherbedarf.",
+  "internal_link_proposals": [
+    "llada3-0-air-preview-start",
+    "llada3-live-aufbau-thinker-talker",
+    "llada3-live-messwerte-latenz-einordnung"
+  ],
+  "backlink_proposals": [
+    "llada3-0-air-preview-start",
+    "llada3-live-aufbau-thinker-talker"
+  ]
+}

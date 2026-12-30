@@ -1,0 +1,128 @@
+{
+  "slug": "llada3-0-air-four-gpus",
+  "lang": "en",
+  "type": "news",
+  "title": "Four GPUs and a server from one branch",
+  "dek": "The model runs only through an SGLang branch, with four cards and one active request. Plus a 262,144-token context, a million with YaRN.",
+  "published": "2026-12-30T16:05:00+01:00",
+  "modified": "2026-12-30T16:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0",
+    "Deployment",
+    "SGLang",
+    "Hardware"
+  ],
+  "key_takeaways": [
+    "The only documented route is an SGLang server from a pinned branch, with four BF16-capable cards, tensor parallelism four and one active request. [1]",
+    "The context is 262,144 tokens natively; without YaRN the default command serves up to 73,728 tokens, with fourfold YaRN up to 1,048,576. [1]",
+    "The card warns itself: multimodal accuracy near a million tokens is unverified, and the KV cache has to fit before long prompts. [1]"
+  ],
+  "hero": {
+    "alt": "Four server blades in a rack with cable bundles beside a heavy copper coil",
+    "caption": "Four cards, one server, one context: operation is the real hurdle. Illustration: Intelligenz Welt",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "With 250 GB of weights, operation is not a footnote. The model card for LLaDA3.0-Air-Preview describes exactly one route, and it is narrow. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The server"
+    },
+    {
+      "t": "p",
+      "x": "It needs an SGLang server from a pinned branch, on Linux, with four GPUs that support BF16 and FlashAttention-3. The sample command sets tensor parallelism four, the fa3 attention backend and exactly one request at a time. That is a deliberate choice: the method with the correction head is built for single requests. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The download"
+    },
+    {
+      "t": "p",
+      "x": "The full snapshot comes to about 233 GiB according to the card. If you already have it locally, point the server at the directory. No extra model is needed; the vision encoder and the correction head are inside the package. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The context"
+    },
+    {
+      "t": "p",
+      "x": "Natively 262,144 tokens. The default command serves up to 73,728 because YaRN is off. With fourfold YaRN the limit rises to 1,048,576 tokens, and the card names the settings: factor four, base 262,144, rope_theta six million. The limit covers input and output together. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the card warns"
+    },
+    {
+      "t": "p",
+      "x": "Two caveats are stated outright. First, the KV cache has to match the length before long prompts run. Second, multimodal accuracy near a million tokens is unverified; the short image task was tested with this setting, nothing more. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The switches"
+    },
+    {
+      "t": "p",
+      "x": "For operation the card names several options. Thinking is the default, with temperature 1.0, top_p 0.95 and top_k 20; the sample image uses temperature 0.6. For text only you disable vision on the server. To compare, you can run purely autoregressive or with standalone block diffusion. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The sample task"
+    },
+    {
+      "t": "p",
+      "x": "The card includes a short vision task for checking the setup: a chart with eight ten-minute slots, an energy budget of 12 and 13 watt-hours and a blackout in one slot. The answer is included. It shows what matters in such tasks: units, arithmetic and whether a slot is valid at all. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A metric for operation"
+    },
+    {
+      "t": "p",
+      "x": "For throughput the card names one: usage.tpf reports generated tokens per forward pass, drafting and verification counted together. Anyone wanting to measure the advertised speedup on their own setup has a handle instead of an estimate. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Four cards, 233 GiB and a custom branch make a statement: the model targets teams with their own infrastructure, not a side project. Anyone only wanting to test whether the method holds should start with the smaller open models of the same family. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaDA3.0-Air-Preview auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0, Projektseite von Ant Group InclusionAI",
+      "url": "https://www.inclusion-ai.org/LLaDA3.0/",
+      "publisher": "InclusionAI",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0-Live auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many GPUs does it take?",
+      "a": "The documented sample command uses four BF16-capable cards with FlashAttention-3 and tensor parallelism four. [1]"
+    },
+    {
+      "q": "How long can the context be?",
+      "a": "262,144 tokens natively. The default command serves up to 73,728 tokens, with fourfold YaRN up to 1,048,576 for input and output combined. [1]"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "llada3-0-air-betrieb-vier-grafikkarten",
+  "lang": "de",
+  "type": "news",
+  "title": "Vier Grafikkarten und ein Server auf einer Branch",
+  "dek": "Das Modell läuft nur über einen SGLang-Zweig, mit vier Karten und einer aktiven Anfrage. Dazu 262.144 Token Kontext, mit YaRN eine Million.",
+  "published": "2026-12-30T16:05:00+01:00",
+  "modified": "2026-12-30T16:05:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0",
+    "Betrieb",
+    "SGLang",
+    "Hardware"
+  ],
+  "key_takeaways": [
+    "Der einzige dokumentierte Weg ist ein SGLang-Server aus einer festgeschriebenen Branch, mit vier BF16-fähigen Karten, Tensor-Parität vier und einer aktiven Anfrage. [1]",
+    "Der Kontext liegt nativ bei 262.144 Token; ohne YaRN liefert der Standardbefehl bis 73.728 Token, mit vierfachem YaRN bis 1.048.576. [1]",
+    "Die Karte warnt selbst: Bei fast einer Million Token ist die multimodale Genauigkeit nicht geprüft, und der KV-Speicher muss vor langen Prompts passen. [1]"
+  ],
+  "hero": {
+    "alt": "Vier Serverblades in einem Rack mit Kabelbündeln, daneben eine schwere Kupferspule",
+    "caption": "Vier Karten, ein Server, ein Kontext: Der Betrieb ist die eigentliche Hürde. Illustration: Intelligenz Welt",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Bei einem Modell mit 250 GB Gewichten ist der Betrieb kein Nebensatz. Die Modellkarte von LLaDA3.0-Air-Preview beschreibt genau einen Weg, und der ist eng. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Server"
+    },
+    {
+      "t": "p",
+      "x": "Gebraucht wird ein SGLang-Server aus einer festgeschriebenen Branch, auf Linux, mit vier Grafikkarten, die BF16 und FlashAttention-3 können. Der Beispielbefehl setzt Tensor-Parität vier, die Aufmerksamkeitsumsetzung fa3 und genau eine gleichzeitig laufende Anfrage. Das ist eine bewusste Wahl: Das Verfahren mit dem Korrekturkopf ist auf Einzelanfragen ausgelegt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Download"
+    },
+    {
+      "t": "p",
+      "x": "Der vollständige Snapshot umfasst nach Angabe der Karte etwa 233 GiB. Wer ihn schon lokal hat, zeigt dem Server einfach das Verzeichnis. Ein zusätzliches Modell ist nicht nötig, der Vision-Encoder und der Korrekturkopf stecken im Paket. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Kontext"
+    },
+    {
+      "t": "p",
+      "x": "Nativ sind 262.144 Token. Der Standardbefehl liefert bis 73.728 Token, weil YaRN aus ist. Mit vierfachem YaRN steigt die Grenze auf 1.048.576 Token, und die Karte nennt die Einstellungen dafür: Faktor vier, Basis 262.144, rope_theta sechs Millionen. Die Grenze gilt für Eingabe und Ausgabe zusammen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wo die Karte warnt"
+    },
+    {
+      "t": "p",
+      "x": "Zwei Vorbehalte stehen ausdrücklich in der Karte. Erstens: Der KV-Speicher muss zur Länge passen, bevor lange Prompts laufen. Zweitens: Die multimodale Genauigkeit nahe einer Million Token ist nicht geprüft; die kurze Bildaufgabe wurde mit dieser Einstellung getestet, mehr nicht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Schalter"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb nennt die Karte mehrere Optionen. Denken ist voreingestellt, mit Temperatur 1,0, top_p 0,95 und top_k 20; für das Beispielbild wird Temperatur 0,6 verwendet. Wer nur Text will, schaltet die Bildverarbeitung am Server ab. Wer vergleichen will, kann rein autoregressiv oder mit eigenständiger Block-Diffusion starten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Beispielaufgabe"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte liefert eine kurze Bildaufgabe mit, an der sich der Betrieb prüfen lässt: ein Diagramm mit acht Zehn-Minuten-Slots, ein Energiebudget von 12 und 13 Wattstunden und ein Ausfall in einem Slot. Die Lösung steht dabei. Sie zeigt, worauf es bei solchen Aufgaben ankommt: Einheiten, Rechnungen und die Frage, ob ein Slot überhaupt gültig ist. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Eine Kennzahl für den Betrieb"
+    },
+    {
+      "t": "p",
+      "x": "Für die Auslastung nennt die Karte eine Größe: usage.tpf meldet erzeugte Token je Vorwärtsdurchlauf, Entwurf und Prüfung zusammengezählt. Wer den beworbenen Speedup im eigenen Betrieb nachmessen will, hat damit einen Anhaltspunkt statt einer Schätzung. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Vier Karten, 233 GiB und eine eigene Branch sind eine Ansage: Das Modell ist für Teams mit eigener Infrastruktur gedacht, nicht für den Einstieg nebenbei. Wer nur prüfen will, ob das Verfahren trägt, sollte zuerst die kleineren offenen Modelle derselben Familie ansehen. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaDA3.0-Air-Preview auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0, Projektseite von Ant Group InclusionAI",
+      "url": "https://www.inclusion-ai.org/LLaDA3.0/",
+      "publisher": "InclusionAI",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0-Live auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie viele Grafikkarten braucht der Betrieb?",
+      "a": "Der dokumentierte Beispielbefehl setzt vier BF16-fähige Karten mit FlashAttention-3 und Tensor-Parität vier. [1]"
+    },
+    {
+      "q": "Wie lang kann der Kontext sein?",
+      "a": "Nativ 262.144 Token. Der Standardbefehl liefert bis 73.728 Token, mit vierfachem YaRN bis 1.048.576 Token für Eingabe und Ausgabe zusammen. [1]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Das Modell läuft nur über einen SGLang-Zweig, mit vier Karten und einer aktiven Anfrage. Dazu 262.144 Token Kontext, mit YaRN eine Million.",
+  "related": [
+    "llada3-0-air-preview-start",
+    "llada3-0-air-selbst-spec-dekodieren",
+    "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung"
+  ],
+  "short_answer": "LLaDA3.0-Air-Preview läuft nur über einen festgeschriebenen SGLang-Zweig, mit vier BF16-Karten, Tensor-Parität vier und einer aktiven Anfrage. Der Snapshot umfasst etwa 233 GiB. Der Kontext liegt nativ bei 262.144 Token, mit vierfachem YaRN bei 1.048.576. Die multimodale Genauigkeit nahe einer Million Token ist laut Karte ungeprüft.",
+  "internal_link_proposals": [
+    "llada3-0-air-preview-start",
+    "llada3-0-air-selbst-spec-dekodieren",
+    "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung",
+    "minicpm-o-5-5-lokal-speicher-formate"
+  ],
+  "backlink_proposals": [
+    "llada3-0-air-preview-start",
+    "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung"
+  ]
+}

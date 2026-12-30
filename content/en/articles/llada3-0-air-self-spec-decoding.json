@@ -1,0 +1,120 @@
+{
+  "slug": "llada3-0-air-self-spec-decoding",
+  "lang": "en",
+  "type": "news",
+  "title": "Draft blocks, verify once",
+  "dek": "The model writes several tokens at once and verifies them in one pass. The vendor claims a 3.27x speedup, measured against the same model.",
+  "published": "2026-12-30T15:55:00+01:00",
+  "modified": "2026-12-30T15:55:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LLaDA3.0",
+    "Diffusion",
+    "Decoding",
+    "Language model"
+  ],
+  "key_takeaways": [
+    "Self-speculative decoding drafts tokens block by block with block diffusion and verifies them in a single autoregressive pass; no separate draft model is needed. [1]",
+    "The vendor claims end-to-end speedups of 3.27x on general tasks, 2.44x per model step on agentic tasks and 2.58x on vision-language tasks. [1]",
+    "The figures compare against the same model in BF16, speed and quality were measured separately, and the quality scores do not isolate the correction step. [1]"
+  ],
+  "hero": {
+    "alt": "A type case where a whole block of letters is set at once and checked with a loupe",
+    "caption": "Drafted in blocks, verified in one pass: that is the core of the method. Illustration: Intelligenz Welt",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "An autoregressive model writes one token after another. LLaDA3.0-Air-Preview tries a different route: it drafts several tokens at once and then verifies them in a single pass. The method is called self-speculative decoding. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the drafting works"
+    },
+    {
+      "t": "p",
+      "x": "The draft comes from block diffusion. Inside a block, tokens see context in both directions, while order is preserved across block boundaries; the card calls this BiKDA. A training method named SOLDIFF learns which masked tokens to reveal first. A correction head named TVCE rescores later candidates using earlier drafts without another backbone pass. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why no draft model is needed"
+    },
+    {
+      "t": "p",
+      "x": "Speculative decoding usually needs a second, smaller model to propose candidates. Here block diffusion takes that role inside the same model, and the autoregressive pass only verifies. That saves memory and a second set of weights. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The numbers"
+    },
+    {
+      "t": "p",
+      "x": "The vendor compares against the same model in BF16 with purely autoregressive decoding. End to end it claims 3.27x on general tasks, 2.44x per model step on agentic tasks and 2.58x on vision-language tasks. At the decoding level the figures are 3.38, 3.35 and 2.65. In a single-request test across six maths and coding benchmarks the range ran from 2.29x to 4.05x. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the numbers do not say"
+    },
+    {
+      "t": "p",
+      "x": "On agentic tasks total time also depends on tool latency, and the card says so itself. It also separates speed from quality explicitly: the quality scores do not show how much of the result the correction contributes. Reading the speedup as a quality proof reads too much into it. The method changes speed, not care. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What it means in practice"
+    },
+    {
+      "t": "p",
+      "x": "Faster decoding lowers the cost per request, not the memory requirement. At 250 GB of weights the hardware demand stays the same; the gain sits in throughput. For applications with many short requests that is the relevant part, for long documents with images less so. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the limit sits"
+    },
+    {
+      "t": "p",
+      "x": "The card names two caveats that fit the method. On visual tasks with small labels, units and calculations it says to double-check the result, and tool calls need limits and approval. Faster decoding gives more answers in the same time, not more reliable ones. The method changes speed, not care. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The approach is interesting because it joins two ideas that work well separately: parallel drafting from the diffusion family and strict verification from the autoregressive family. Whether it prevails depends on quality at equal hardware, and for that the independent measurement is missing. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "LLaDA3.0-Air-Preview auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0, Projektseite von Ant Group InclusionAI",
+      "url": "https://www.inclusion-ai.org/LLaDA3.0/",
+      "publisher": "InclusionAI",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "LLaDA3.0-Live auf Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the method need a second model?",
+      "a": "No. Drafting happens inside the same model through block diffusion and the autoregressive pass verifies it. A separate draft model is not needed. [1]"
+    },
+    {
+      "q": "Does the 3.27x speedup always apply?",
+      "a": "No. That figure is for general tasks; on agentic tasks the vendor claims 2.44x per model step and 2.58x on vision-language tasks. The values depend on workload, hardware and serving settings. [1]"
+    }
+  ]
+}
