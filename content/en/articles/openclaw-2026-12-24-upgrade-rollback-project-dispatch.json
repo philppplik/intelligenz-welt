@@ -1,0 +1,139 @@
+{
+  "slug": "openclaw-2026-12-24-upgrade-rollback-project-dispatch",
+  "lang": "en",
+  "type": "news",
+  "title": "OpenClaw 2026.12.24 Keeps Chats When an Upgrade Rolls Back",
+  "dek": "OpenClaw released version 2026.12.24 on 30 December 2026 with 692 pull requests: a failed upgrade now rolls back without losing chats, plugin installs need a review first, and worker dispatch moves from cwd to projectId.",
+  "published": "2026-12-30T14:01:18+01:00",
+  "modified": "2026-12-30T14:01:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "OpenClaw",
+    "AI agents",
+    "open source",
+    "agent platform",
+    "Claude Code",
+    "plugin security",
+    "upgrade rollback",
+    "multi-agent"
+  ],
+  "key_takeaways": [
+    "OpenClaw 2026.12.24 was released on 30 December 2026 and covers 692 pull requests in its contribution record, with 5 highlights, 15 feature changes and 69 fixes. [1][3]",
+    "If an upgrade fails, rolling back now keeps your chats and restores HEARTBEAT.md, the file that lists standing checks. [1]",
+    "When you ask for a plugin or skill, the agent first shows an install card so you can review the installation before it starts, and plugin listings expose website, privacy policy and terms. [1]",
+    "Coordinators now start workers by projectId in sessions_create, or omit it for the destination defaults. Calls that still pass cwd are rejected, so automation must be updated before upgrading. [1]",
+    "Tool Search can be turned on or off per agent and now accepts Chinese search terms, and terminal users can steer a running turn or queue messages and commands. [1]",
+    "On Windows, the next Claude Code call no longer pauses for eight seconds, and ACP detects Antigravity installed after the Gateway started. [1]"
+  ],
+  "hero": {
+    "alt": "A small unmarked fishing boat returning toward a stone quay at blue dusk, with mooring ropes, iron bollards, wooden crates and a life ring in the foreground and calm harbor water behind",
+    "caption": "A safe return to harbor when conditions turn, the rollback idea behind this release. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "OpenClaw released version 2026.12.24 on 30 December 2026, and the headline is not a new model skill. It is recovery. The release covers 692 pull requests in its contribution record, organised as 5 highlights, 15 feature changes and 69 fixes in the project's own changelog. [1][3] OpenClaw is an open-source AI assistant that runs on your own computer and meets you in channels such as Discord, Slack, Telegram and WhatsApp, with state and credentials on your own hardware. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "A failed upgrade no longer eats your chats"
+    },
+    {
+      "t": "p",
+      "x": "The first highlight is the rollback path: if an upgrade fails, rolling back keeps your chats and restores HEARTBEAT.md. [1] That matters because an agent platform accumulates exactly the state people least want to rebuild by hand, namely conversation history and the standing checks that tell the agent what to watch. A related highlight covers knowledge pages, whose owners can now compare saved versions and restore an earlier title and text without losing the version they replace. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Review before anything installs"
+    },
+    {
+      "t": "p",
+      "x": "The second theme is install governance. When you ask for a plugin or skill, the agent now shows an install card so you can review the installation before it starts. [1] Plugins can also be filtered by capability, and you can check a plugin's website, privacy policy and terms before installing it. [1] Newly installed plugins become the default for the tools they provide, which makes that pre-install review the moment where the decision actually happens. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Rollback keeps chats and restores HEARTBEAT.md after a failed upgrade. [1]",
+        "Plugin and skill installs start with a reviewable install card, not with the install itself. [1]",
+        "Telegram accounts connect to a new bot with a one-time link, with a choice over whether the bot can see ordinary group messages. [1]",
+        "On iPhone, model, effort or speed can change without losing a draft, and voice notes can be sent straight from the recorder. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "One change needs action before you upgrade"
+    },
+    {
+      "t": "p",
+      "x": "Coordinators that dispatch workers get a breaking migration. In sessions_create, cwd is replaced by projectId, or the field can be omitted to use the destination defaults. Calls that still pass cwd are rejected rather than deprecated. [1] Anyone running multi-agent automation on OpenClaw should update those calls before upgrading, because a coordinator that still sends a working directory will fail at dispatch time, not at install time. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "Around that change sit smaller workflow improvements. Tool Search can be turned on or off per agent and searched with Chinese terms. In the terminal, users can steer the current turn or queue messages, commands and shell lines while the agent works. New remote access setups use OpenClaw ID v2, which administrators can set up while signed in through Tailscale or Cloudflare Access. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Coding fixes and a January deadline for plugin authors"
+    },
+    {
+      "t": "p",
+      "x": "Two fixes will be felt daily by coding users. On Windows, the next Claude Code call no longer pauses for eight seconds. And ACP now detects Antigravity installed after the Gateway started, instead of missing it until a restart. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Plugin authors should also read the deprecations section. The changelog lists synchronous Plugin SDK contracts with a removeAfter date of 31 December 2026 and states that removal ships in the first January 2027 stable release, in several cases without an SDK major version bump. The dates are review points, not removals in this release, but the window to migrate to the async replacements is days, not months. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Taken together, 2026.12.24 reads like a platform growing into operations: upgrades that can fail safely, installs that ask first, and dispatch that names a project instead of a folder. The cost of that maturity is the one hard migration, from cwd to projectId, and it is better done deliberately before the upgrade than discovered after it. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is OpenClaw?",
+      "a": "An open-source AI assistant that runs on your own computer and works in channels such as Discord, Slack, Telegram and WhatsApp, with state, memory and credentials on your own hardware. [2]"
+    },
+    {
+      "q": "When was OpenClaw 2026.12.24 released?",
+      "a": "On 30 December 2026. The release covers 692 pull requests, with 5 highlights, 15 feature changes and 69 fixes. [1][3]"
+    },
+    {
+      "q": "What happens now when an upgrade fails?",
+      "a": "Rolling back keeps your chats and restores HEARTBEAT.md, instead of losing conversation history in the failed upgrade. [1]"
+    },
+    {
+      "q": "What must I change before upgrading?",
+      "a": "Coordinator automation that calls sessions_create must pass projectId, or omit it for the destination defaults, instead of cwd. Calls that still pass cwd are rejected. [1]"
+    },
+    {
+      "q": "How do plugin installs change?",
+      "a": "The agent shows an install card for review before a plugin or skill installation starts, and plugins can be filtered by capability with website, privacy policy and terms visible before installing. [1]"
+    },
+    {
+      "q": "Which coding fixes stand out?",
+      "a": "On Windows, the next Claude Code call no longer pauses for eight seconds, and ACP detects Antigravity installed after the Gateway started. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenClaw changelog 2026.12.24",
+      "publisher": "OpenClaw, GitHub",
+      "url": "https://github.com/openclaw/openclaw/blob/v2026.12.24/CHANGELOG/2026.12.24.md",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OpenClaw repository and README",
+      "publisher": "OpenClaw, GitHub",
+      "url": "https://github.com/openclaw/openclaw",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OpenClaw Releases v2026.12.24 With 692 PRs",
+      "publisher": "AICoder",
+      "url": "https://aicoder.com/news/news-20261230-openclaw-v2026-12-24-swarm-project-tool-search-rollback",
+      "accessed": "2026-12-30"
+    }
+  ]
+}
