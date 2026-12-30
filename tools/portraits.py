@@ -246,7 +246,8 @@ def render(site,out):
    navlink='<a class="p-nav" href="%s">Portraits</a>'%path('models') if technical else '<a class="l p-nav" href="%s">Portraits</a>'%path('models')
    text=text.replace(marker,marker+navlink,1)
   if 'data-portrait-footer' not in text:
-   idx=text.find('<footer')
+   idx=text.find('<footer><div class="w c">')
+   if idx<0: idx=text.rfind('<footer')
    if idx>=0:
     end=text.find('</footer>',idx);text=text[:end]+'<div class="%s" data-portrait-footer><p><a href="%s">Unternehmens-Portraits</a> · <a href="%s">KI-Modell-Portraits</a>%s</p></div>'%(wrap,path('companies'),path('models'),(' · <a href="'+path('benchmarks')+'">Benchmark-Portraits</a>') if technical else '')+text[end:]
   if f==out/'index.html' and 'id="portrait-verzeichnis"' not in text:

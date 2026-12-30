@@ -197,7 +197,7 @@ def body_html(a):
         elif t in ('ul', 'ol'): out.append('<%s>%s</%s>' % (t, ''.join('<li>%s</li>' % inline(i) for i in b['items']), t))
         elif t == 'quote':
             c = ''
-            if b.get('cite'): c = '<footer>%s</footer>' % (('<a href="%s" rel="noopener">%s</a>' % (E(b['url']), E(b['cite']))) if b.get('url') else E(b['cite']))
+            if b.get('cite'): c = '<cite class="qsrc">%s</cite>' % (('<a href="%s" rel="noopener">%s</a>' % (E(b['url']), E(b['cite']))) if b.get('url') else E(b['cite']))
             out.append('<blockquote><p>%s</p>%s</blockquote>' % (inline(b['x']), c))
         elif t == 'table':
             cap = '<caption>%s</caption>' % E(b['caption']) if b.get('caption') else ''
