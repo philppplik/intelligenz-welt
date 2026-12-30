@@ -1,0 +1,193 @@
+{
+  "slug": "indirect-prompt-injection-what-the-rise-shows",
+  "lang": "en",
+  "type": "news",
+  "title": "Indirect prompt injection: what the rise really shows",
+  "dek": "Agents read the web, and the web writes back. What sits behind the 32 percent, why operators inject themselves, and what actually protects.",
+  "published": "2026-12-30T16:35:00+01:00",
+  "modified": "2026-12-30T19:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Prompt injection",
+    "Agents",
+    "Security",
+    "AI strategy"
+  ],
+  "key_takeaways": [
+    "Google's sweep of Common Crawl reports a 32 percent relative rise in malicious injections between November 2025 and February 2026, with no baseline; a circulating 340 percent figure has no source. [1]",
+    "The broadest study finds 15,387 validated cases on the open web. About 70 percent of the instructions sit in non-rendered HTML, and 65.8 percent of the pages carrying an injection had carried it a year earlier. [2]",
+    "Detection helps little, structure helps a lot: in 5,200 tests across 13 models, models followed up to 8 percent of embedded instructions on plain text, but only 0.2 to 1.1 percent when page structure was preserved. Architectural measures are what work. [1][2][3][4]"
+  ],
+  "hero": {
+    "alt": "An open book whose pages send thin threads towards a microphone standing beside it",
+    "caption": "The web writes back: instructions arrive with the content.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Agents read the web. That is where the problem starts: anyone who can write page content can leave instructions a model will later follow. Indirect prompt injection is therefore not a model defect but a property of open data sources."
+    },
+    {
+      "t": "quote",
+      "x": "Meine KI-Agenten melden es mir immer häufiger zurück: Sie stoßen im Web und in Datenströmen auf manipulierte Drittanweisungen, klassische, oft schädigende Prompt Injections. Dieses Phänomen nimmt rasant zu. Gerade heute, wo Personal AI Agents wie Muse oder Dot tief in den Alltag von Millionen Menschen vordringen, wird dieser Angriffsvektor brandgefährlich. Wir müssen uns dringend fragen: Woher rührt dieser messbare Anstieg und welche strategischen Sicherheitsmaßnahmen schützen unsere autonomen Agenten vor feindlicher Übernahme?",
+      "cite": "Philipp Paulik, KI strategist"
+    },
+    {
+      "t": "p",
+      "x": "The quote makes two claims that can be checked: a measurable rise, and the question of what explains it. Both are more complicated than the number circulating in the industry. Two names in it need clearing up: Dot here means Dots from OpenAI, not the earlier Dot from the startup New Computer. Muse is Meta's agent. Both work with access to accounts, which is exactly why they are the interesting case."
+    },
+    {
+      "t": "h2",
+      "x": "What the 32 percent really says"
+    },
+    {
+      "t": "p",
+      "x": "Google's security team published a sweep of Common Crawl in April 2026, covering two to three billion crawled pages per monthly snapshot. It found that the share of pages with malicious indirect injections grew by 32 percent in relative terms between November 2025 and February 2026. The report gives no baseline. A relative figure without a base says little about absolute prevalence. A 340 percent figure that circulates has no traceable source and does not belong in an analysis. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The study that sets the frame"
+    },
+    {
+      "t": "p",
+      "x": "The broadest measurement so far comes from a team around Khodayari, Zhang, Acharya and Pellegrino, published as arXiv 2604.27202. They analysed 1.2 billion URLs from 24.8 million hosts and identified 15,387 validated cases of indirect prompt injection on 11,722 pages. 78.4 percent of them sit in the page's own content rather than in embedded third-party content. About 70 percent of the instructions appear in non-rendered HTML, meaning headers, comments or metadata, and are invisible to readers. [2]"
+    },
+    {
+      "t": "callout",
+      "title": "Card: how long injections stay",
+      "x": "For persistence the team looked for archived versions of the same pages. Of those still retrievable for an earlier date, 93.1 percent already carried the injection three months before, 77.3 percent six months before and 65.8 percent twelve months before. The authors read that as long-term practice by site owners rather than a short campaign. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Not every find is an attack"
+    },
+    {
+      "t": "p",
+      "x": "The most important caveat concerns attribution. Some of the instructions come from operators who want to keep AI agents out or steer their behaviour, not from attackers. The data shows dedicated header variants for this, such as X-AI-Overlords, X-AI-License and X-Bot-Instructions; X-AI alone accounts for 6,535 cases. Counting every injection as an attack overstates the threat; hiding them misses the part that does harm. That distinction is the actual story. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What attacks look like in practice"
+    },
+    {
+      "t": "p",
+      "x": "Palo Alto Networks Unit 42 documented the first case observed in the wild in March 2026: attackers tried to get past an AI-based ad review system to promote scam products. The campaign ran from December 2025 and hid its instructions through encoding, obfuscation and visual concealment, among other tricks. At GitHub Copilot, CVE-2025-53773 showed in August 2025 a chain that used a crafted file in the repository to switch on automatic command execution and then ran commands without asking; Microsoft rated the flaw 7.8 on CVSS, severity important. [5][6]"
+    },
+    {
+      "t": "callout",
+      "title": "Card: proven, unproven, open",
+      "x": "Proven: a 32 percent relative rise in the malicious segment, with no baseline; 15,387 validated cases from 1.2 billion URLs; 65.8 percent persistence over twelve months; 77 against 84 percent for CaMeL. Unproven: the 340 percent figure in circulation. It has no source and is named here only so it stops travelling. Open: an absolute rate, independent tests of the large agents, and field results for protective measures."
+    },
+    {
+      "t": "p",
+      "x": "The study's most useful finding is not about detection but about delivery. In 5,200 controlled tests across 13 models and four representations, smaller models followed up to 8 percent of embedded instructions on plain text. Once page structure survived, meaning comments, metadata and invisible elements were not flattened into plain text, the rate fell to 0.2 to 1.1 percent. Filtering for suspicious phrasing works at the wrong end: 99 percent of injections try to override the task outright, and 43 percent reinforce that with jailbreak language. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The two agents in question"
+    },
+    {
+      "t": "callout",
+      "title": "Card: Meta Muse",
+      "x": "Meta's Muse launched on 8 September 2026 in the US and Canada. Citi, using Sensor Tower data, puts daily active users at 2.74 million in October, 5.34 million in November and around 9.2 million on average in December, with one December day above 11.3 million. These are market researchers' estimates, not figures from Meta. The agent has access to money, which is exactly what makes it interesting for injections. No independent security test specific to Muse exists. [7]"
+    },
+    {
+      "t": "callout",
+      "title": "Card: OpenAI Dots",
+      "x": "OpenAI's Dots has been available since 29 September 2026 and since 14 December 2026 also in the European Economic Area, Switzerland and the UK. Each Dot runs on its own cloud computer with its own browser and access to thousands of connected apps. In the mode called proactive research a Dot keeps working while nobody watches, and it can sign in with stored logins. That is the riskiest scenario for indirect injection: an agent that reads on its own while the user is away. It is not the same product as the earlier Dot from the startup New Computer, which was shut down in September 2025. [8]"
+    },
+    {
+      "t": "h2",
+      "x": "What actually protects"
+    },
+    {
+      "t": "p",
+      "x": "The strongest measures are architectural, not filter-based. CaMeL, from Google DeepMind and ETH Zurich, separates planning from data access: a privileged model builds the plan from the user request, a quarantined model without tool access reads the untrusted data, and an interpreter checks the permissions before every call. On AgentDojo, CaMeL solved 77 percent of tasks with provable security against 84 percent unprotected, at 2.82 times the input tokens under attack. Text-to-text attacks remain possible. [3]"
+    },
+    {
+      "t": "p",
+      "x": "Rules that need no research come on top: tools get only the permissions they need, reading is the default, and a human approves sending, paying, deleting and publishing. Close outbound channels, so no automatic images or links from unknown domains. Export only visible content before reading. Use keyword filters as a supplement only, because they miss paraphrases. And log what the agent does, with arguments. [4]"
+    },
+    {
+      "t": "callout",
+      "title": "Card: AI as strategist",
+      "x": "Philipp Paulik runs Intelligenz Welt and KI Fachblatt, describes himself as an AI strategist and says he has worked with AI since 2022. The details about him come from himself, his own publications and GitHub; there are no independent outside sources. The quote above is his wording and has been confirmed by him. [To the author profile](/redakteur/philipp-paulik/)."
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The rise is real, its size is not. What can be shown: thousands of validated injections on the open web, a high share of them invisible, a long dwell time, and a growing share of operators injecting themselves. What is missing: a robust absolute rate, independent tests of the major agents, and field evidence that defences hold what they promise in the lab. Until then the honest answer to the question about the rise is: it is measurable, but nobody has the denominator. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Google Security Blog: AI threats in the wild, 23 April 2026",
+      "url": "https://blog.google/security/prompt-injections-web/",
+      "publisher": "Google",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Indirect Prompt Injection in the Wild, arXiv 2604.27202 (v2, 4 November 2026)",
+      "url": "https://arxiv.org/abs/2604.27202",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "CaMeL: Defeating Prompt Injections by Design, IEEE SaTML 2026 (arXiv 2503.18813)",
+      "url": "https://arxiv.org/abs/2503.18813",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OWASP Top 10 for LLM Applications",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "publisher": "OWASP",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Unit 42: Fooling AI Agents, web-based indirect prompt injection in the wild, 3 March 2026",
+      "url": "https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/",
+      "publisher": "Palo Alto Networks",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Microsoft Security Update Guide: CVE-2025-53773, GitHub Copilot and Visual Studio",
+      "url": "https://msrc.microsoft.com/update-guide/en-US/vulnerability/CVE-2025-53773",
+      "publisher": "Microsoft",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "TIKR: Meta's Muse hits 9.2 million daily users, Citi says, 27 December 2026",
+      "url": "https://www.tikr.com/blog/metas-muse-hits-9-2-million-daily-users-more-than-triple-octobers-citi-says-thats-great-news-for-metas-ad-machine",
+      "publisher": "TIKR",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OpenAI: Introducing dots, 29 September 2026",
+      "url": "https://openai.com/index/introducing-dots/",
+      "publisher": "OpenAI",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is an indirect prompt injection?",
+      "a": "An instruction that does not come from the user but sits in a document, a web page or an email an agent reads. The model follows it as if it came from the user. [1][2]"
+    },
+    {
+      "q": "How big is the rise really?",
+      "a": "Google reports a 32 percent relative rise between November 2025 and February 2026, without a baseline. The absolute prevalence is therefore unknown. The open-web study counts 15,387 validated cases, about 70 percent of them in non-rendered HTML. [1][2]"
+    },
+    {
+      "q": "What protects best?",
+      "a": "Architecture rather than filters: separate permissions for planning and data access, reading as the default, approval before consequential actions and closed outbound channels. [3][4]"
+    }
+  ],
+  "short_answer": "Google's sweep of Common Crawl reports a 32 percent relative rise in malicious indirect injections between November 2025 and February 2026, with no baseline. A study counts 15,387 validated cases on the open web, about 70 percent of them in non-rendered HTML. Some come from site operators trying to keep agents out. Architectural measures are what protect."
+}
