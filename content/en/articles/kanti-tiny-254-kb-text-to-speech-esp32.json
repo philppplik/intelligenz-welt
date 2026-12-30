@@ -1,0 +1,132 @@
+{
+  "slug": "kanti-tiny-254-kb-text-to-speech-esp32",
+  "lang": "en",
+  "type": "news",
+  "title": "Kanti Tiny Puts English Text-to-Speech in 254 KB, Engine Included",
+  "dek": "Kanti Tiny is an open-source English text-to-speech voice in plain C99: 260,241 bytes for voice, engine, dictionary and rules, 24 kHz output, no memory allocation, and measured runs on ESP32-C3 and ESP32-P4 boards.",
+  "published": "2026-12-30T17:56:53+01:00",
+  "modified": "2026-12-30T17:56:53+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Kanti Tiny",
+    "text to speech",
+    "TTS",
+    "ESP32",
+    "microcontroller",
+    "embedded AI",
+    "open source",
+    "C99",
+    "offline speech"
+  ],
+  "key_takeaways": [
+    "Kanti Tiny is an English text-to-speech voice that fits in 254 KB with the engine included, the project reports. [1][2]",
+    "The current byte count is 260,241 bytes on an ESP32-S3 build: 189,893 bytes of voice weights, 2,417 of lookup tables, 35,440 of pronunciation data and 32,491 of program code. [1][2]",
+    "It is plain C99 with no memory allocation and 24 kHz mono output, and code, weights and docs are under Apache-2.0. [1]",
+    "On a real ESP32-C3 it took 9.96 seconds to generate 1.65 seconds of speech, about 6 seconds of work per second of speech. [1][2]",
+    "On a real ESP32-P4 with PSRAM it measured 0.5 seconds of work per second of speech on two cores, the project reports. [1]",
+    "Limits are stated plainly: English only, and in the project's tests about 1 in 5 rare words and more than 1 in 3 rare names came out wrong. [1]"
+  ],
+  "hero": {
+    "alt": "A small unmarked blue circuit board wired to a tiny round speaker on a worn wooden electronics workbench in evening window light, with tools and component boxes behind",
+    "caption": "A voice small enough for a microcontroller board and a tiny speaker. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most text-to-speech comparisons assume a cloud round trip or a model measured in megabytes. Kanti Tiny goes the other way. The project, whose GitHub repository was created on 27 December 2026, describes an English voice in 254 KB with the engine included, written in plain C99 with no memory allocation and 24 kHz sound. [1] The point is firmware: a device that has to say a name or a label nobody knew at the factory, with no network and almost no storage. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the 254 KB actually holds"
+    },
+    {
+      "t": "p",
+      "x": "The headline number is a byte count, and the project breaks it down. Built for an ESP32-S3, Kanti Tiny totals 260,241 bytes: 189,893 bytes of voice weights, 2,417 bytes of lookup tables, 35,440 bytes of English pronunciation data and 32,491 bytes of program code, split between the voice engine and the word rules. [1][2] Without the code, the speech data alone is 227,750 bytes. [2] An earlier write-up from 29 December still quoted 259,878 bytes, so the project has updated its count since; use the current figure. [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Total size: 254 KB, currently counted as 260,241 bytes including program code. [1][2]",
+        "Voice weights: 189,893 bytes, plus 2,417 bytes of lookup tables. [1]",
+        "Pronunciation dictionary and rules: 35,440 bytes. [1]",
+        "Working memory: about 0.5 MB of RAM, with no memory allocation at runtime. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "There is no Python, no model file to load and no operating system call in the engine, and no espeak-ng or ONNX Runtime underneath: words become sounds through the dictionary and rules already counted in the 254 KB. [1] The engine also reads numbers, prices, times, dates, version numbers and measurements as words. [1] A 50-sentence test compares sample count and checksum against reference results, and the project expects 50 of 50 sentences to match sample for sample. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Measured on two real boards, estimated on the rest"
+    },
+    {
+      "t": "p",
+      "x": "The board table is unusually honest about what has actually run. Kanti Tiny has run on a real ESP32-C3 and a real ESP32-P4; the other boards are estimates or emulator runs, and several small boards need more memory than they have. [1] On the ESP32-C3, whose build needs 287 KB and no extra memory chip, generating the sentence Hello, I am Kanti took 9.96 seconds for 1.65 seconds of speech, roughly 6 seconds of work per second of speech, with every sample matching the desktop build. [1][2] On an ESP32-P4 with PSRAM, the project reports 0.5 seconds of work per second of speech on two cores with the vector unit, measured on a real board. [1]"
+    },
+    {
+      "t": "p",
+      "x": "That spread decides where this voice belongs today. On the C3 it is a pause-then-speak prompt voice, not a conversational one. On the P4 class it keeps up with playback. The ESP32-S3 builds, the stated target class, have so far matched the desktop output in an emulator rather than on a real board, with speed estimates around keeping up with speech on two cores. [1][2] Treat those as estimates until a real S3 measurement lands."
+    },
+    {
+      "t": "h2",
+      "x": "How you run it, and what it cannot do"
+    },
+    {
+      "t": "p",
+      "x": "On macOS or Linux you need a C99 compiler and GNU Make, then make kanti builds a program that writes a 24 kHz mono WAV from a sentence. [1] Python and JavaScript packages are published as pip install kanti-tts and npm install kanti-tts, the same engine runs in the browser as WebAssembly, and an Android app uses it as a system voice. [1][2] Code, weights and docs are Apache-2.0, samples are CC0, and the project says you can sell products with it if you ship the NOTICE and CMUDICT-LICENSE files. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The limits are just as clearly labelled. It is English only, with one voice. Common words are right far more often than rare ones: in the project's own tests about 1 in 5 rare words and more than 1 in 3 rare names came out wrong, and respelling is the suggested fix. [1] Training used about 11 hours of speech the team made with another text-to-speech model and then filtered and aligned, with sentences partly from its own dataset of things devices say and partly from Wikipedia. [1] A larger 5.4 MB voice, Kanti Small, can be played on the project page, but its open weights were still listed as coming in the next days. [1][2] For a sensor, a thermostat or a setup wizard that must speak a name typed in the field, 254 KB with the engine included is the whole argument."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Kanti Tiny?",
+      "a": "An open-source English text-to-speech voice in plain C99 that fits in 254 KB with the engine included, producing 24 kHz mono sound with no memory allocation. [1]"
+    },
+    {
+      "q": "How big is it exactly?",
+      "a": "The project currently counts 260,241 bytes on an ESP32-S3 build: 189,893 bytes of voice weights, 2,417 of lookup tables, 35,440 of pronunciation data and 32,491 of program code. [1][2]"
+    },
+    {
+      "q": "Which boards has it really run on?",
+      "a": "A real ESP32-C3 and a real ESP32-P4, the project reports. Other boards are emulator runs or size checks, and their speeds are estimates. [1]"
+    },
+    {
+      "q": "How fast is it on an ESP32-C3?",
+      "a": "About 6 seconds of work per second of speech: 9.96 seconds to generate a 1.65 second sentence on a real board. [1][2]"
+    },
+    {
+      "q": "What licence covers it?",
+      "a": "Apache-2.0 for code, weights and docs, with CC0 samples. The project says products can be sold with it if the NOTICE and CMUDICT-LICENSE files ship along. [1]"
+    },
+    {
+      "q": "What are the main limits?",
+      "a": "English only and one voice. In the project's tests about 1 in 5 rare words and more than 1 in 3 rare names came out wrong. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "kantiai/kanti-tts: English text to speech in 254 KB, engine included. Plain C99",
+      "publisher": "Kanti AI on GitHub",
+      "url": "https://github.com/kantiai/kanti-tts",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Kanti AI: Neural speech for microcontrollers",
+      "publisher": "Kanti AI",
+      "url": "https://kantiai.com/#try",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Kanti TTS: 254 KB CPU-Only Neural Speech in Plain C99",
+      "publisher": "Developers Digest",
+      "url": "https://www.developersdigest.tech/blog/kanti-tts-254kb-cpu-only-open-source-neural-tts-2026",
+      "accessed": "2026-12-30"
+    }
+  ]
+}
