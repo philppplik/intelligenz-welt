@@ -1,0 +1,112 @@
+{
+  "slug": "gwm-elysium-world-model-live-rendering",
+  "lang": "en",
+  "type": "news",
+  "title": "A world that forms while you steer it",
+  "dek": "GWM-Elysium-v1 generates image and sound in real time while taking new instructions. In its own runs the seam break rate falls to 0.6 percent.",
+  "published": "2026-12-30T07:10:00+01:00",
+  "modified": "2026-12-30T07:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GWM-Elysium",
+    "World model",
+    "Video generation",
+    "Shanghai Innovation Institute"
+  ],
+  "key_takeaways": [
+    "GWM-Elysium-v1 joins a planner agent with a renderer that keeps world state across rounds through a carried reference sequence. [1]",
+    "One renderer serves seven tasks: 17 frames per chunk, 24 frames per second, four denoising steps, 32 kilohertz stereo where sound is involved. [2]",
+    "The seam break rate falls from 17.5 to 0.6 percent across 238 multi-turn sessions, per the paper; the benchmark results are its own measurements. [1]"
+  ],
+  "hero": {
+    "alt": "Paper boat on a dark desk beside a lamp, the scene trailing into a row of identical frames",
+    "caption": "Paper boat on a dark desk beside a lamp, the scene trailing into a row of identical frames.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A paper boat sits on a dark desk. A second later the lamp switches on, then the camera moves closer. Each instruction changes what happens next and leaves the frames before it in place. GWM-Elysium-v1 from the Shanghai Innovation Institute is a world model that works exactly like that: it generates image and sound in real time while taking new instructions as it goes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How planning and rendering connect"
+    },
+    {
+      "t": "p",
+      "x": "The system has two parts. A planner, itself an agent, turns the user's intention into a sequence of control commands. A renderer turns those into a continuous stream of image and sound. They are joined by a carried reference sequence: a state that survives across rounds so the world does not start over with every instruction. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Seven tasks, one renderer"
+    },
+    {
+      "t": "p",
+      "x": "The renderer comes from a bidirectional base model that the authors turned into a causal one with few steps. The same model serves seven interactive tasks, from generating video with matching audio to editing a live camera feed. It emits 17 frames per chunk at 24 frames per second in four denoising steps, with 32 kilohertz stereo for tasks that carry sound. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the seams tear"
+    },
+    {
+      "t": "p",
+      "x": "The hard part is the switch: when a new instruction arrives mid-run, a jump can appear at the seam. The authors introduce a measure for it, the seam break rate. With a scoring method that includes the frames before the switch, it falls in their runs from 17.5 to 0.6 percent, measured across 238 multi-turn sessions. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The results"
+    },
+    {
+      "t": "p",
+      "x": "According to the authors the model beats its own bidirectional base on all five benchmarks, surpasses specialised editing and rendering tools, and ranks first on RefVIE-Bench, WorldDraft and the generalisation split of SolarRenderer-Bench, ahead of commercial models. Those are their own measurements; there is no independent test. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What is in the package"
+    },
+    {
+      "t": "p",
+      "x": "Hugging Face holds a 16.6 gigabyte adapter built on MiniMax H3 plus two configuration files. The adapter is a derivative under the MiniMax H3 community licence; its territorial restrictions and acceptable-use rules continue to apply. The inference code and the Qwen3-VL-32B image encoder are separately Apache 2.0. For a rebuild the card names a fixed-seed example, a reference file with 153 frames at 832 by 480 pixels and 6.375 seconds of stereo audio. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Interactive world models are currently a race on latency and consistency, and both are quantified here: four steps per chunk and a seam break rate below one percent in the authors' own runs. Whether that holds when another team runs the adapter on a different card is open. The licence is no blank cheque either: whoever passes the adapter on passes on a derivative under a licence that attaches conditions to its use. [1][2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction (arXiv 2612.45408)",
+      "url": "https://arxiv.org/abs/2612.45408",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OpenGWM/GWM-Elysium-v1 model card",
+      "url": "https://huggingface.co/OpenGWM/GWM-Elysium-v1",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "OpenGWM/GWM-Elysium on GitHub",
+      "url": "https://github.com/OpenGWM/GWM-Elysium",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is a world model here?",
+      "a": "A model that does not generate a scene once but keeps rendering it forward while taking new instructions, without discarding the part already shown. [1]"
+    },
+    {
+      "q": "Which licence covers the adapter?",
+      "a": "The adapter is a derivative under the MiniMax H3 community licence, with territorial restrictions and use rules. The inference code and the Qwen3-VL-32B encoder are separately Apache 2.0. [2]"
+    }
+  ]
+}
