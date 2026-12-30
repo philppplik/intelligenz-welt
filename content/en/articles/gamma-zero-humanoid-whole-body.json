@@ -1,0 +1,108 @@
+{
+  "slug": "gamma-zero-humanoid-whole-body",
+  "lang": "en",
+  "type": "news",
+  "title": "The hand decides, the body follows",
+  "dek": "Gamma-Zero plans the interaction first for humanoid robots and derives the whole-body motion from it. Training used over 11,000 hours of egocentric video.",
+  "published": "2026-12-30T07:10:00+01:00",
+  "modified": "2026-12-30T07:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Gamma-Zero",
+    "Humanoids",
+    "Robotics",
+    "World model"
+  ],
+  "key_takeaways": [
+    "Gamma-Zero works in three stages: goal and interaction trajectory, then a whole-body motion, then motor commands through a fast controller. [1]",
+    "Training used more than 11,000 hours of egocentric manipulation recordings with motion annotation of varying precision. [1]",
+    "The middle stage sees the image only through the top stage's interaction states; the summary names no percentages. [1]"
+  ],
+  "hero": {
+    "alt": "Upper body of a humanoid robot reaching for a cup, motion ghosts showing several possible stances",
+    "caption": "Upper body of a humanoid robot reaching for a cup, motion ghosts showing several possible stances.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "When you reach for a cup you do not just move your arm. Your torso turns, your weight shifts, sometimes you take a step. For a humanoid robot exactly that coordination is the problem: the same action can be carried out with many different whole-body motions. A report by six authors turns this into an approach. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Three levels instead of one"
+    },
+    {
+      "t": "p",
+      "x": "The model, named Gamma-Zero, works on three stages. The top one says what should happen: it generates future egocentric images and the interaction trajectory. The middle stage turns that into a coordinated whole-body motion that fits the interaction. The bottom stage translates it into motor commands with a controller that runs at high frequency. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The idea behind it"
+    },
+    {
+      "t": "p",
+      "x": "Because the same interaction can be reached in many ways, a model does not have to learn every whole-body motion separately. It can learn the interaction from human recordings and derive the motion from it. Training used more than 11,000 hours of egocentric manipulation recordings, with motion annotation of varying precision. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A detail that explains the design"
+    },
+    {
+      "t": "p",
+      "x": "The middle stage does not see the image itself. It gets visual context only through the evolving interaction states of the top stage, within a single denoising process. That is a deliberate restriction: the motion should follow the goal, not the raw frame. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What was measured"
+    },
+    {
+      "t": "p",
+      "x": "Testing uses LocoManiLab and HumanoidArena, two collections of tasks where walking and grasping come together. The authors speak of competitive results, especially on tasks that demand sustained coordination, and of a lead over all compared methods on the physical robot. The summary names no percentages; they are in the report's tables. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The paper is a preprint dated 28 December under a licence granting no exclusive rights. Involved are China Telecom's artificial intelligence institute, three universities and a robotics company; code is on GitHub. Without an independent replication and without figures in the summary the finding stays qualitative: the approach is plausible and the training volume large, but the ranking is the authors'. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "What is interesting is the direction, not the placing: instead of retraining a humanoid for each task, the action is taken from human recordings and the motion generated to fit. Whether that holds on uneven ground and with objects that behave differently than shown is the open question. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gamma-Zero: A Coarse-to-Fine World-Action Model for Humanoid Loco-Manipulation (arXiv 2612.44265)",
+      "url": "https://arxiv.org/abs/2612.44265",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Full text (v1)",
+      "url": "https://arxiv.org/html/2612.44265",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "gamma-robot/gamma-zero on GitHub",
+      "url": "https://github.com/gamma-robot/gamma-zero",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why three stages?",
+      "a": "Because goal, motion and motor control run at different speeds. The top stage fixes the interaction, the middle stage generates a fitting whole-body motion, the bottom stage regulates it at high frequency. [1]"
+    },
+    {
+      "q": "How much data is in it?",
+      "a": "More than 11,000 hours of egocentric manipulation recordings, with motion annotation of varying precision. [1]"
+    }
+  ]
+}
