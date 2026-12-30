@@ -1,0 +1,118 @@
+{
+  "slug": "stem-fission-memory-and-limits",
+  "lang": "en",
+  "type": "news",
+  "title": "Seven GB for four stems, four for the small variant",
+  "dek": "The large variant needs seven GB of memory, the small one four and runs about 40 times faster. What that means for your own machine.",
+  "published": "2026-12-30T15:15:00+01:00",
+  "modified": "2026-12-30T15:15:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Stem Fission",
+    "Source separation",
+    "Memory footprint",
+    "Music"
+  ],
+  "key_takeaways": [
+    "v1-Large needs 1034 million parameters, 4.1 GB of files and seven GB of memory at bf16; v1-Small gets by with 444 million parameters, 1.8 GB and four GB. [1]",
+    "The small variant runs about 40 times faster than the large one and is meant for devices with little memory. [2]",
+    "The repository holds 12 files totalling 9.55 GB, 3.36 GB of it for the large encoder; code and weights are MIT. [1]"
+  ],
+  "hero": {
+    "alt": "Three hard drives of different size on a workbench beside a laptop and a pair of headphones",
+    "caption": "Three variants, three demands: the small one runs on a laptop, the large one needs a card.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most model releases omit the number that matters in daily use: how much memory a run needs. Stem Fission gives it, separately for each of the three variants. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The three checkpoints"
+    },
+    {
+      "t": "p",
+      "x": "v1-Large is the default at 1034 million parameters, 4.1 GB of files and seven GB of memory at bf16. v1-Small has 444 million parameters, 1.8 GB and needs four GB; according to the repository it runs about 40 times faster and is meant for devices where the large variant does not fit. dereverb-v1-Large has 909 million parameters, 3.6 GB and also needs seven GB, but takes only isolated vocals and separates them from reverb. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the repository weighs"
+    },
+    {
+      "t": "p",
+      "x": "All three variants sit in one repository with 12 files and 9.55 GB. The largest single files are the two encoders at 3.36 GB each, one for the large variant and one for reverb removal; the separators themselves weigh between 0.16 and 0.28 GB. Anyone who only needs the small variant still downloads the whole repository unless they pull individual files. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How to start it"
+    },
+    {
+      "t": "p",
+      "x": "The tool installs with uv from the repository, requires Python 3.11 or newer and explicitly recommends a GPU. The call is one command with the audio file, and the weights download on first use. Anyone building their own pipeline can take the reference implementation; the repository notes that inference can be sped up considerably with tuned kernels. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The licence"
+    },
+    {
+      "t": "p",
+      "x": "Code and weights are MIT, without a territorial limit and without a user threshold. The audio encoder weights derive from PupuM2D and are MIT as well. For commercial use that is the simplest starting point an open model can offer. [1][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What stays open"
+    },
+    {
+      "t": "p",
+      "x": "An independent measurement is missing. The repository gives no runtime for CPU-only operation, no figure for memory use on very long files, and no number for how much reverb removal changes voice quality. Anyone wiring the model into a chain should test those three points on their own material. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Seven GB is a mid-range card today, four GB a laptop with reasonably current graphics. Stem Fission is therefore not a data-centre model but a desk model. The bottleneck is less the memory than the question of whether the separation holds on your own material. Anyone building karaoke today gets by with the small variant. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "facebook/stem-fission auf Hugging Face",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "facebookresearch/stem-fission, Repository",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Stem Fission: Source Separation Using Pre-learned Embeddings, arXiv 2612.27694",
+      "url": "https://arxiv.org/abs/2612.27694",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "PupuM2D, Repository",
+      "url": "https://github.com/sizigi/PupuM2D",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much memory do I need?",
+      "a": "Seven GB at bf16 for v1-Large and for reverb removal, four GB for v1-Small. File sizes are 4.1, 1.8 and 3.6 GB. [1]"
+    },
+    {
+      "q": "Does Stem Fission run without a GPU?",
+      "a": "The repository explicitly recommends a GPU and gives no runtime for CPU-only operation. Without a card, test the small variant. [2]"
+    }
+  ]
+}

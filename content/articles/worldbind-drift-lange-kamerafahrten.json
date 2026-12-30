@@ -1,0 +1,145 @@
+{
+  "slug": "worldbind-drift-lange-kamerafahrten",
+  "lang": "de",
+  "type": "news",
+  "title": "Warum Weltmodelle beim Zurückkehren scheitern",
+  "dek": "Zwei Arten von Gedächtnis, zwei Fehler: Das eine verwechselt Flächen, das andere verliert die Ausrichtung. WorldBind trennt beides.",
+  "published": "2026-12-30T14:45:00+01:00",
+  "modified": "2026-12-30T14:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldBind",
+    "Weltmodell",
+    "3D-Gedächtnis",
+    "Video"
+  ],
+  "key_takeaways": [
+    "Explizite 3D-Gedächtnisse ordnen Flächen über räumliche Nähe zu und verwechseln sie dadurch; abrufbasierte Gedächtnisse verlieren die Ausrichtung über neue Blickwinkel. [2]",
+    "WorldBind verfolgt Zuordnungen in zwei Dimensionen, aktualisiert die 3D-Geometrie nur bei mehrfach bestätigten Strahlen und verankert das Aussehen an geprüften früheren Schlüsselbildern. [2]",
+    "Ob das den Drift wirklich beseitigt, ist bisher nur auf der Projektseite und in der ORBIA-Rangliste belegt; eine unabhängige Nachmessung fehlt. [3][4]"
+  ],
+  "hero": {
+    "alt": "Ein Flur, der sich in die Tiefe wiederholt, ein Raster auf dem Boden und zwei Kameras an den Enden",
+    "caption": "Derselbe Flur, zweimal gesehen: Das Raster auf dem Boden zeigt, ob die Ansichten zusammenpassen.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ein Weltmodell erzeugt ein Video, während die Kamera sich bewegt. Fährt sie durch einen Raum und kehrt zurück, sollte derselbe Raum zu sehen sein. Genau dort scheitern die meisten Modelle, und die Ursache liegt im Gedächtnis. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Fehler der expliziten Karte"
+    },
+    {
+      "t": "p",
+      "x": "Explizite 3D-Gedächtnisse legen Flächen an und ordnen neue Beobachtungen über räumliche Nähe zu. Das klingt einfach und ist fehleranfällig: Zwei Flächen, die nah beieinander liegen, aber nicht dieselbe sind, werden zusammengelegt; eine Fläche, die aus einem anderen Winkel anders aussieht, wird geteilt. Dazu kommt das Überschreiben an Ort und Stelle, bei dem eine neue Beobachtung eine ältere ersetzt, auch wenn die ältere die verlässlichere war. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Fehler der Wiederauffindung"
+    },
+    {
+      "t": "p",
+      "x": "Abrufbasierte Gedächtnisse speichern Bilder und holen ähnliche Ansichten zurück. Ihnen fehlt die gemeinsame Flächenausrichtung über neue Blickwinkel. Kommt die Kamera zurück, werden leicht verschobene Beobachtungen als neu gespeichert, und diese verschobenen Bilder verseuchen die nächsten Runden. Der Fehler wächst mit jeder Rückkehr. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was WorldBind anders macht"
+    },
+    {
+      "t": "p",
+      "x": "WorldBind trennt zwei Dinge, die sonst zusammenfallen: die Zuordnung in der Fläche und die Aktualisierung im Raum. Zuordnungen werden in zwei Dimensionen verfolgt, die 3D-Geometrie wird nur aktualisiert, wenn mehrere Blickrichtungen zusammenpassen, und das Aussehen hängt an geprüften früheren Schlüsselbildern, die über die Flächentiefe in die neue Ansicht zurückgerechnet werden. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das kostet"
+    },
+    {
+      "t": "p",
+      "x": "Der Ansatz braucht Tiefe und Merkmale von außen: Depth Anything 3 und UFM-G, beide mit festgeschriebenen Commits. Das Modell selbst gibt es in zwei Fassungen, Fast mit wenigen Schritten und Base mit 50 Schritten. Wer den Mechanismus prüfen will, muss also mehr laden als nur ein Gewichtspaket. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum der Speicher kompakt bleibt"
+    },
+    {
+      "t": "p",
+      "x": "Ein zweiter Punkt ist der Speicher: Das Projekt nennt einen kompakten Speicherbedarf als Eigenschaft des Verfahrens. Das ist plausibel, weil nur bestätigte Flächen aktualisiert werden und das Aussehen an einer begrenzten Zahl geprüfter Schlüsselbilder hängt. Eine Zahl zum Speicherbedarf über lange Fahrten nennt die Projektseite aber nicht. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was man nachmessen müsste"
+    },
+    {
+      "t": "p",
+      "x": "Das Projekt nennt Tests mit kontrollierten Gedächtnisfehlern, mehrfachen Rückkehren und langen Fahrten. Im Beispielbefehl steht eine Bewertung der Rückkehr, die sich abschalten lässt; genau sie wäre der Punkt für eine eigene Messung. Eine unabhängige Nachprüfung gibt es bisher nicht, die Werte auf der Rangliste sind die des Projekts und der Ranglistenseite. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Der interessante Teil ist nicht die Platzierung, sondern die Trennung der Zuständigkeiten: Zuordnung in der Fläche, Bestätigung im Raum, Aussehen aus geprüften Bildern. Wer selbst an Weltmodellen arbeitet, kann diese drei Schritte unabhängig von WorldBind übernehmen. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldBind-Fast auf Hugging Face",
+      "url": "https://huggingface.co/TencentARC/WorldBind-Fast",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "TencentARC/WorldBind, Repository",
+      "url": "https://github.com/TencentARC/WorldBind",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "WorldBind, Projektseite",
+      "url": "https://jarrentwu1031.github.io/WorldBind/",
+      "publisher": "Tencent ARC Lab",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "ORBIA v1.1 Leaderboard",
+      "url": "https://orbia-bench.github.io/",
+      "publisher": "ORBIA",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was ist Drift bei Weltmodellen?",
+      "a": "Drift heißt, dass die erzeugte Szene nach einer Kamerafahrt und einer Rückkehr nicht mehr zur Ausgangsansicht passt. Ursache sind fehlerhafte Flächenzuordnungen und verschobene Wiederauffindungen im Gedächtnis. [2]"
+    },
+    {
+      "q": "Ist WorldBind unabhängig geprüft?",
+      "a": "Nein. Die Werte stehen auf der ORBIA-Rangliste und in der Projektbeschreibung; eine unabhängige Nachmessung mit eigenem Material gibt es bisher nicht. [3][4]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Zwei Arten von Gedächtnis, zwei Fehler: Das eine verwechselt Flächen, das andere verliert die Ausrichtung. WorldBind trennt beides.",
+  "related": [
+    "worldbind-surfel-gedaechtnis-weltmodell",
+    "everworld-omni-base-turbo-50-sechs-schritte",
+    "deepmind-genie-4-audio-welten"
+  ],
+  "short_answer": "Weltmodelle scheitern beim Zurückkehren an ihrem Gedächtnis: Explizite 3D-Karten verwechseln Flächen über räumliche Nähe, abrufbasierte Gedächtnisse verlieren die Ausrichtung. WorldBind verfolgt Zuordnungen in zwei Dimensionen, aktualisiert Geometrie nur bei bestätigten Strahlen und verankert das Aussehen an geprüften Schlüsselbildern. Der Fehler wächst sonst mit jeder Rückkehr.",
+  "internal_link_proposals": [
+    "worldbind-surfel-gedaechtnis-weltmodell",
+    "everworld-omni-base-turbo-50-sechs-schritte",
+    "deepmind-genie-4-audio-welten",
+    "rh-h3-infinite-video-audio-zehn-minuten"
+  ],
+  "backlink_proposals": [
+    "worldbind-surfel-gedaechtnis-weltmodell",
+    "everworld-omni-base-turbo-50-sechs-schritte"
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "slug": "worldbind-drift-long-camera-paths",
+  "lang": "en",
+  "type": "news",
+  "title": "Why world models fail when the camera returns",
+  "dek": "Two kinds of memory, two kinds of failure: one confuses surfaces, the other loses alignment over new views. WorldBind separates the two.",
+  "published": "2026-12-30T14:45:00+01:00",
+  "modified": "2026-12-30T14:45:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldBind",
+    "World model",
+    "3D memory",
+    "Video"
+  ],
+  "key_takeaways": [
+    "Explicit 3D memories associate surfaces by spatial proximity and therefore confuse them; retrieval-based memories lose alignment across new viewpoints. [2]",
+    "WorldBind tracks correspondences in two dimensions, updates 3D geometry only when several rays agree, and anchors appearance to verified earlier keyframes. [2]",
+    "Whether that really removes drift is so far shown only on the project page and the ORBIA leaderboard; an independent rerun is missing. [3][4]"
+  ],
+  "hero": {
+    "alt": "A corridor repeating into depth with a grid on the floor and two cameras at either end",
+    "caption": "The same corridor seen twice: the grid on the floor shows whether the views agree.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A world model generates video while the camera moves. If it drives through a room and comes back, the same room should be there. That is where most models fail, and the cause sits in the memory. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The failure of the explicit map"
+    },
+    {
+      "t": "p",
+      "x": "Explicit 3D memories create surfaces and attach new observations by spatial proximity. That sounds simple and is error-prone: two surfaces that are close but not the same get merged, a surface that looks different from another angle gets split. On top of that comes in-place overwriting, where a new observation replaces an older one even when the older was the more reliable. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The failure of retrieval"
+    },
+    {
+      "t": "p",
+      "x": "Retrieval-based memories store frames and fetch similar views. They lack a shared surface alignment across new viewpoints. When the camera returns, slightly shifted observations are easily stored as new, and those shifted frames contaminate the next rounds. The error grows with every return. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What WorldBind does differently"
+    },
+    {
+      "t": "p",
+      "x": "WorldBind separates two things that usually fall together: association on the surface and the update in space. Correspondences are tracked in two dimensions, 3D geometry is updated only when several rays agree, and appearance hangs on verified earlier keyframes that are warped back into the new view through surfel depth. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What that costs"
+    },
+    {
+      "t": "p",
+      "x": "The approach needs depth and features from outside: Depth Anything 3 and UFM-G, both at pinned commits. The model itself comes in two versions, Fast with few steps and Base with 50. Anyone wanting to check the mechanism therefore downloads more than one weight package. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the memory stays compact"
+    },
+    {
+      "t": "p",
+      "x": "A second point is memory: the project lists a compact footprint as a property of the method. That is plausible, because only confirmed surfaces are updated and appearance hangs on a limited number of verified keyframes. The project page gives no figure for the footprint across long paths, though. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What would need measuring"
+    },
+    {
+      "t": "p",
+      "x": "The project names tests with controlled memory corruptions, multi-cycle revisits and long paths. The sample command contains a revisit score that can be switched off; that is exactly the place for an own measurement. There is no independent check yet, and the leaderboard values are those of the project and of the leaderboard page. [1][3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The interesting part is not the placement but the separation of duties: association on the surface, confirmation in space, appearance from verified frames. Anyone working on world models can adopt those three steps independently of WorldBind. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldBind-Fast auf Hugging Face",
+      "url": "https://huggingface.co/TencentARC/WorldBind-Fast",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "TencentARC/WorldBind, Repository",
+      "url": "https://github.com/TencentARC/WorldBind",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "WorldBind, Projektseite",
+      "url": "https://jarrentwu1031.github.io/WorldBind/",
+      "publisher": "Tencent ARC Lab",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "ORBIA v1.1 Leaderboard",
+      "url": "https://orbia-bench.github.io/",
+      "publisher": "ORBIA",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is drift in world models?",
+      "a": "Drift means that after a camera path and a return the generated scene no longer matches the starting view. The cause is faulty surface association and shifted retrievals in the memory. [2]"
+    },
+    {
+      "q": "Has WorldBind been independently checked?",
+      "a": "No. The figures sit on the ORBIA leaderboard and in the project description; there is no independent rerun on outside material yet. [3][4]"
+    }
+  ]
+}

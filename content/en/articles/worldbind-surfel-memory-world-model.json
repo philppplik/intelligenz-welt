@@ -1,0 +1,124 @@
+{
+  "slug": "worldbind-surfel-memory-world-model",
+  "lang": "en",
+  "type": "news",
+  "title": "WorldBind: a memory made of surfaces for world models",
+  "dek": "Tencent ARC Lab releases a camera-controlled world model under Apache 2.0. Its memory is meant to stop scenes from falling apart when the camera returns.",
+  "published": "2026-12-30T14:30:00+01:00",
+  "modified": "2026-12-30T14:30:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WorldBind",
+    "World model",
+    "Open weights",
+    "Tencent"
+  ],
+  "key_takeaways": [
+    "WorldBind-Fast and WorldBind-Base have been on Hugging Face since 28 December, Apache 2.0 and ungated; Fast totals 88.6 GB, Base 59.5 GB. [1][2]",
+    "The model keeps a memory of surfaces plus older keyframes so long camera paths do not drift apart on return. [3][4]",
+    "On the ORBIA leaderboard it lists 76.80 overall and 75.75 for 3D consistency; the third and first place claims come from the project. Part of the weights carries a non-commercial licence. [1][3][5]"
+  ],
+  "hero": {
+    "alt": "A camera on a tripod in an empty room, surface markers spreading from it across the space",
+    "caption": "A memory of surfaces: the camera returns, the scene holds.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Tencent ARC Lab and the Huazhong University of Science and Technology have released WorldBind, a camera-controlled video world model with a memory of its own. The weights have been on Hugging Face since 28 December, under Apache 2.0 and without a gate. [1][2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What is released"
+    },
+    {
+      "t": "p",
+      "x": "Two packages: WorldBind-Fast as a pre-merged, distilled checkpoint for fast inference, and WorldBind-Base as a 50-step model. Fast is the larger download at 88.6 GB, because it bundles the shared Helios components, the pre-merged transformer, the adapter and the initial weights for training Base. Base comes to 59.5 GB. Both repositories are open without a request. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the model does differently"
+    },
+    {
+      "t": "p",
+      "x": "The memory couples explicit 3D surfels with textures from older keyframes. Surface correspondences are tracked in two dimensions, 3D geometry is updated only when several views agree, and appearance hangs on verified earlier frames that are warped back through surfel depth. The point is that a scene is still the same scene after a long path and a return. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What the leaderboard says"
+    },
+    {
+      "t": "p",
+      "x": "The project points to the ORBIA leaderboard: 76.80 overall and 75.75 for 3D self-consistency. Both figures also appear on the leaderboard's own page. That WorldBind is third among 35 models and first on 3D consistency is stated in the project repository, not on the leaderboard page we read. [3][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the licence has an exception"
+    },
+    {
+      "t": "p",
+      "x": "Apache 2.0 covers the model but not everything inside it. The initial weights of the representation encoder derive from DINO and VGGT and, according to the model card, fall under FAIR's non-commercial research licence. Anyone using WorldBind commercially has to check that part, even though the repository says Apache 2.0. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What running it takes"
+    },
+    {
+      "t": "p",
+      "x": "The instructions name Linux, a BF16-capable Nvidia card, Python 3.12 and ffmpeg. Two foreign models come on top with pinned commits: Depth Anything 3 and UFM-G. Fast is self-contained for the Helios parts but still needs those two for depth and features. A 65-frame preview run is documented as a sample command. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "WorldBind is a research model with open weights and a clear mechanism, not a tool for mass deployment. Trying it shows how world models organise memory. Deploying it means settling the licence question and the dependencies first. The teaser on the project page runs 961 frames at 16 fps, about a minute, and returns to its starting point, which is exactly where most world models fail. [4]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WorldBind-Fast auf Hugging Face",
+      "url": "https://huggingface.co/TencentARC/WorldBind-Fast",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "WorldBind-Base auf Hugging Face",
+      "url": "https://huggingface.co/TencentARC/WorldBind-Base",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "TencentARC/WorldBind, Repository",
+      "url": "https://github.com/TencentARC/WorldBind",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "WorldBind, Projektseite",
+      "url": "https://jarrentwu1031.github.io/WorldBind/",
+      "publisher": "Tencent ARC Lab",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "ORBIA v1.1 Leaderboard",
+      "url": "https://orbia-bench.github.io/",
+      "publisher": "ORBIA",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use WorldBind commercially?",
+      "a": "The model is Apache 2.0, but the initial weights of the representation encoder fall under FAIR's non-commercial research licence. For commercial use that part needs checking. [1]"
+    },
+    {
+      "q": "Which package should I download?",
+      "a": "Fast is the larger download at 88.6 GB but self-contained and built for fast inference. Base totals 59.5 GB and needs the shared components from the Fast package. [1][2]"
+    }
+  ]
+}

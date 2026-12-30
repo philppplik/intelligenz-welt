@@ -1,0 +1,126 @@
+{
+  "slug": "stem-fission-four-stems",
+  "lang": "en",
+  "type": "news",
+  "title": "Stem Fission splits songs into four stems",
+  "dek": "Meta releases a separation model under MIT: 1034 million parameters, 4.1 GB, seven GB of memory. The figures are in the paper, not just on the card.",
+  "published": "2026-12-30T15:00:00+01:00",
+  "modified": "2026-12-30T15:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Stem Fission",
+    "Source separation",
+    "Music",
+    "Open weights"
+  ],
+  "key_takeaways": [
+    "Stem Fission separates vocals, drums, bass and the rest, sits under MIT and has been open on Hugging Face since 24 December. [1][2]",
+    "In the paper Meta reports an average cSDR of 14.97 dB on MUSDB18-HQ, with 15.30 for vocals, 16.84 for drums, 15.68 for bass and 12.05 for the rest. [3]",
+    "The approach conditions separation on features from a self-supervised music model trained without isolated stems; an independent rerun is missing. [3]"
+  ],
+  "hero": {
+    "alt": "Four tape reels above a mixing desk, one strand of tape splitting into four runs",
+    "caption": "One tape, four reels: work that used to be manual should now run in one pass.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Meta has released Stem Fission, a model for separating music stems. It splits a song into vocals, drums, bass and the rest, sits under the MIT licence and has been on Hugging Face without a gate since 24 December. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What it separates"
+    },
+    {
+      "t": "p",
+      "x": "Four stems from a stereo recording: vocals, drums, bass and other. A second model is built for isolated vocals only and separates them from reverb. The card lists three checkpoints, all in the same repository. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The figures from the paper"
+    },
+    {
+      "t": "p",
+      "x": "On the standard MUSDB18-HQ dataset the paper reports an average cSDR of 14.97 dB: 15.30 for vocals, 16.84 for drums, 15.68 for bass and 12.05 for the rest. Under the strictest joint museval protocol 14.48 dB remain. The authors call it a new state of the art across every stem, including against commercial products. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the trick lies"
+    },
+    {
+      "t": "p",
+      "x": "Conventional separators learn from mixtures with known isolated stems, and such recordings are scarce. Stem Fission instead conditions separation on features from a self-supervised music model called PupuM2D, trained on millions of songs without isolated stems. The paper runs single-variable ablations over backbone, encoder scale, spectral front end, band count, transformer geometry and temporal context. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "What that means in practice"
+    },
+    {
+      "t": "p",
+      "x": "In practice it means a stereo recording can be split into four files without anyone needing the multitrack. The remaining channel holds everything that is not vocals, bass or drums, so guitars, keys, strings and effects. Karaoke needs the vocal part, a remix needs all four stems. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What listeners say"
+    },
+    {
+      "t": "p",
+      "x": "The model card claims human listeners rate its output as highly as the real stems on average. It gives no protocol with participant count, excerpts or selection method, so the claim stays a claim, plausible as it sounds. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What is missing"
+    },
+    {
+      "t": "p",
+      "x": "There is no independent rerun; every figure comes from the authors. Anyone deploying it should test separation on their own material, because MUSDB18-HQ is a small dataset of Western pop and says little about other genres. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Stem Fission is a well documented step on a problem many people know: karaoke, remixing, transcription and archive work all need separated stems. The open licence makes it a serious alternative to commercial services that bill per stem. Anyone who needs a single stem is still better served by a service. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "facebook/stem-fission auf Hugging Face",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "facebookresearch/stem-fission, Repository",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Stem Fission: Source Separation Using Pre-learned Embeddings, arXiv 2612.27694",
+      "url": "https://arxiv.org/abs/2612.27694",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "PupuM2D, Repository",
+      "url": "https://github.com/sizigi/PupuM2D",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which stems does Stem Fission separate?",
+      "a": "Vocals, drums, bass and the rest. A second model additionally separates reverb from isolated vocals. [1]"
+    },
+    {
+      "q": "Can I use the model commercially?",
+      "a": "Yes. Code and weights are MIT, and the encoder weights derived from PupuM2D are MIT as well. [1][2]"
+    }
+  ]
+}

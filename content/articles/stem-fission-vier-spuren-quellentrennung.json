@@ -1,0 +1,145 @@
+{
+  "slug": "stem-fission-vier-spuren-quellentrennung",
+  "lang": "de",
+  "type": "news",
+  "title": "Stem Fission trennt Songs in vier Spuren",
+  "dek": "Meta gibt ein Trennmodell unter MIT frei: 1034 Millionen Parameter, 4,1 GB, sieben GB Speicher. Die Zahlen stehen im Paper, nicht nur auf der Karte.",
+  "published": "2026-12-30T15:00:00+01:00",
+  "modified": "2026-12-30T15:00:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Stem Fission",
+    "Quellentrennung",
+    "Musik",
+    "Offene Gewichte"
+  ],
+  "key_takeaways": [
+    "Stem Fission trennt Gesang, Schlagzeug, Bass und Rest, steht unter MIT und liegt seit dem 24. Dezember offen auf Hugging Face. [1][2]",
+    "Im Paper nennt Meta für MUSDB18-HQ einen durchschnittlichen cSDR von 14,97 dB, mit 15,30 für Gesang, 16,84 für Schlagzeug, 15,68 für Bass und 12,05 für den Rest. [3]",
+    "Der Ansatz bedingt die Trennung auf Merkmale eines selbstüberwachten Musikmodells, das ohne getrennte Spuren trainiert wurde; eine unabhängige Nachmessung fehlt. [3]"
+  ],
+  "hero": {
+    "alt": "Vier Tonbandspulen über einem Mischpult, ein Bandstrang teilt sich in vier Läufe",
+    "caption": "Ein Band, vier Spulen: Was vorher Handarbeit war, soll ein Modell in einem Lauf trennen.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Meta hat mit Stem Fission ein Modell zur Trennung von Musikspuren veröffentlicht. Es zerlegt einen Song in Gesang, Schlagzeug, Bass und den Rest, steht unter MIT-Lizenz und liegt seit dem 24. Dezember ohne Freigabeantrag auf Hugging Face. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Modell trennt"
+    },
+    {
+      "t": "p",
+      "x": "Vier Spuren aus einer Stereoaufnahme: vocals, drums, bass und other. Dazu kommt ein zweites Modell, das nur für isolierten Gesang gedacht ist und ihn von Hall trennt. Die Karte listet drei Checkpoints, die alle im selben Repository liegen. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Zahlen aus dem Paper"
+    },
+    {
+      "t": "p",
+      "x": "Auf dem Standarddatensatz MUSDB18-HQ nennt das Paper einen durchschnittlichen cSDR von 14,97 dB: 15,30 für Gesang, 16,84 für Schlagzeug, 15,68 für Bass und 12,05 für den Rest. Unter dem strengsten gemeinsamen museval-Protokoll bleiben 14,48 dB. Die Autoren bezeichnen das als neuen Stand der Technik über alle Spuren hinweg, auch gegenüber kommerziellen Produkten. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Der eigentliche Kniff"
+    },
+    {
+      "t": "p",
+      "x": "Herkömmliche Trenner lernen aus Mischungen mit bekannt getrennten Spuren, und solche Aufnahmen sind knapp. Stem Fission bedingt die Trennung stattdessen auf Merkmale aus einem selbstüberwachten Musikmodell namens PupuM2D, das auf Millionen von Songs ohne getrennte Spuren trainiert wurde. Das Paper prüft in Einzelvergleichen, welche Bausteine zählen: Backbone, Encodergröße, Spektralfrontend, Bandanzahl, Transformergeometrie und zeitlicher Kontext. [3][4]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das praktisch bedeutet"
+    },
+    {
+      "t": "p",
+      "x": "In der Praxis heißt das: Eine Stereoaufnahme lässt sich in vier Dateien zerlegen, ohne dass jemand die Multitrack-Aufnahme braucht. Der Rest-Kanal enthält alles, was nicht Gesang, Bass oder Schlagzeug ist, also Gitarren, Tasten, Streicher und Effekte. Für Karaoke reicht der Gesangsanteil, für einen Remix braucht es alle vier Spuren. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was Zuhörer sagen"
+    },
+    {
+      "t": "p",
+      "x": "Die Modellkarte behauptet, menschliche Zuhörer bewerteten die Ergebnisse im Durchschnitt genauso hoch wie die echten Spuren. Ein Protokoll mit Teilnehmerzahl, Ausschnitten und Auswahlverfahren nennt die Karte nicht; die Angabe bleibt damit eine Behauptung, auch wenn sie plausibel klingt. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Eine unabhängige Nachmessung gibt es nicht, alle Werte stammen von den Autoren. Wer das Modell produktiv einsetzt, sollte die Trennung an eigenem Material prüfen, weil MUSDB18-HQ ein kleiner Datensatz mit westlicher Popmusik ist und über andere Genres wenig aussagt. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Stem Fission ist damit ein sauber dokumentierter Schritt bei einem Problem, das viele kennen: Karaoke, Remix, Transkription und Archivarbeit brauchen getrennte Spuren. Die offene Lizenz macht das Modell zur ernsthaften Alternative zu kommerziellen Diensten, die Spur für Spur abrechnen. Wer nur eine Spur braucht, fährt mit einem Dienst weiter besser. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "facebook/stem-fission auf Hugging Face",
+      "url": "https://huggingface.co/facebook/stem-fission",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "facebookresearch/stem-fission, Repository",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Stem Fission: Source Separation Using Pre-learned Embeddings, arXiv 2612.27694",
+      "url": "https://arxiv.org/abs/2612.27694",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "PupuM2D, Repository",
+      "url": "https://github.com/sizigi/PupuM2D",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Welche Spuren trennt Stem Fission?",
+      "a": "Gesang, Schlagzeug, Bass und den Rest. Ein zweites Modell trennt zusätzlich Hall von isoliertem Gesang. [1]"
+    },
+    {
+      "q": "Darf ich das Modell kommerziell nutzen?",
+      "a": "Ja. Code und Gewichte stehen unter MIT, die Encoder-Gewichte stammen aus PupuM2D und stehen ebenfalls unter MIT. [1][2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Meta gibt ein Trennmodell unter MIT frei: 1034 Millionen Parameter, 4,1 GB, sieben GB Speicher. Die Zahlen stehen im Paper, nicht nur auf der Karte.",
+  "related": [
+    "stem-fission-speicher-grenzen",
+    "deformer-meta-musik-instrumentenspuren",
+    "deformer-zwoelf-spuren-musik-kategorien"
+  ],
+  "short_answer": "Stem Fission ist ein Modell zur Trennung von Musikspuren unter MIT, offen seit dem 24. Dezember. Es zerlegt Songs in Gesang, Schlagzeug, Bass und Rest. Im Paper stehen 14,97 dB durchschnittlicher cSDR auf MUSDB18-HQ, 15,30 für Gesang und 16,84 für Schlagzeug. Unabhängig nachgemessen ist das nicht.",
+  "internal_link_proposals": [
+    "stem-fission-speicher-grenzen",
+    "deformer-meta-musik-instrumentenspuren",
+    "deformer-zwoelf-spuren-musik-kategorien",
+    "sherryomni-1-0-akustiktraining-qwen4"
+  ],
+  "backlink_proposals": [
+    "deformer-meta-musik-instrumentenspuren",
+    "deformer-zwoelf-spuren-musik-kategorien"
+  ]
+}

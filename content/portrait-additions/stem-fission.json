@@ -1,0 +1,121 @@
+{
+ "schema_version": 1,
+ "sources": {
+  "iw-sf-1": {
+   "title": "facebook/stem-fission auf Hugging Face",
+   "url": "https://huggingface.co/facebook/stem-fission",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-30"
+  },
+  "iw-sf-2": {
+   "title": "facebookresearch/stem-fission, Repository",
+   "url": "https://github.com/facebookresearch/stem-fission",
+   "publisher": "GitHub",
+   "accessed": "2026-12-30"
+  },
+  "iw-sf-3": {
+   "title": "Stem Fission: Source Separation Using Pre-learned Embeddings, arXiv 2612.27694",
+   "url": "https://arxiv.org/abs/2612.27694",
+   "publisher": "arXiv",
+   "accessed": "2026-12-30"
+  },
+  "iw-sf-4": {
+   "title": "PupuM2D, Repository",
+   "url": "https://github.com/sizigi/PupuM2D",
+   "publisher": "GitHub",
+   "accessed": "2026-12-30"
+  }
+ },
+ "models": [
+  {
+   "slug": "stem-fission",
+   "company": "meta",
+   "name": "Stem Fission",
+   "initials": "SF",
+   "seo_title": "Stem Fission: Metas offenes Modell zur Trennung von Musikspuren",
+   "summary": "Stem Fission zerlegt einen Song in Gesang, Schlagzeug, Bass und den Rest. Das Modell von Meta steht unter MIT, liegt seit dem 24. Dezember offen auf Hugging Face und kommt in drei Varianten mit sieben, vier und sieben GB Speicherbedarf.",
+   "detail": "Die Trennung wird auf Merkmale eines selbstüberwachten Musikmodells namens PupuM2D bedingt, das ohne getrennte Spuren trainiert wurde. Im Paper nennt Meta für MUSDB18-HQ einen durchschnittlichen cSDR von 14,97 dB, mit 15,30 für Gesang und 16,84 für Schlagzeug. Eine unabhängige Nachmessung gibt es nicht.",
+   "access": "Offene Gewichte auf Hugging Face, ohne Freigabeantrag, drei Checkpoints in einem Repository mit 9,55 GB. Installation über uv aus dem GitHub-Repository, Aufruf über ein Kommando mit der Audiodatei.",
+   "license": "MIT für Code und Gewichte. Die Gewichte der Audio-Encoder stammen aus PupuM2D und stehen ebenfalls unter MIT. Keine Gebietsgrenze, keine Schwelle für Nutzerzahlen.",
+   "limits": "Alle Qualitätsangaben stammen von den Autoren; MUSDB18-HQ ist ein kleiner Datensatz mit westlicher Popmusik. Die Behauptung, Zuhörer bewerteten die Ergebnisse wie echte Spuren, ist auf der Modellkarte nicht mit einem Protokoll belegt. Stand 30. Dezember 2026.",
+   "published": "2026-12-24",
+   "checked": "2026-12-30",
+   "sources": [
+    "iw-sf-1",
+    "iw-sf-2",
+    "iw-sf-3",
+    "iw-sf-4"
+   ],
+   "facts": [
+    {
+     "label": "Lizenz",
+     "value": "MIT für Code und Gewichte",
+     "source": "iw-sf-1"
+    },
+    {
+     "label": "Spuren",
+     "value": "Gesang, Schlagzeug, Bass, Rest",
+     "source": "iw-sf-1"
+    },
+    {
+     "label": "v1-Large",
+     "value": "1034 Millionen Parameter, 4,1 GB Datei, 7 GB Speicher",
+     "source": "iw-sf-1"
+    },
+    {
+     "label": "v1-Small",
+     "value": "444 Millionen Parameter, 1,8 GB, 4 GB, rund 40-mal schneller",
+     "source": "iw-sf-2"
+    },
+    {
+     "label": "Halltrennung",
+     "value": "909 Millionen Parameter, 3,6 GB, nur für isolierten Gesang",
+     "source": "iw-sf-1"
+    },
+    {
+     "label": "Benchmark",
+     "value": "14,97 dB durchschnittlicher cSDR auf MUSDB18-HQ",
+     "source": "iw-sf-3"
+    },
+    {
+     "label": "Freigabe",
+     "value": "24. Dezember 2026",
+     "source": "iw-sf-1"
+    }
+   ],
+   "rich_model": {
+    "name": "Stem Fission",
+    "url": "https://huggingface.co/facebook/stem-fission",
+    "headline": "Vier Spuren aus einer Stereoaufnahme",
+    "checked": "2026-12-30",
+    "answer": "Stem Fission ist Metas offenes Modell zur Trennung von Musikspuren: Gesang, Schlagzeug, Bass und Rest. Es steht unter MIT, liegt seit dem 24. Dezember auf Hugging Face und kommt in drei Varianten. Die große braucht sieben GB Speicher, die kleine vier und läuft rund 40-mal schneller. Im Paper stehen 14,97 dB durchschnittlicher cSDR auf MUSDB18-HQ.",
+    "technical": "Statt aus Mischungen mit bekannten Spuren zu lernen, bedingt das Modell die Trennung auf Merkmale eines selbstüberwachten Musikmodells, das auf Millionen Songs ohne getrennte Spuren trainiert wurde. Das Paper prüft in Einzelvergleichen Backbone, Encodergröße, Spektralfrontend, Bandanzahl, Transformergeometrie und zeitlichen Kontext. Ein zweites Modell trennt Hall von isoliertem Gesang.",
+    "practical": "Die Installation läuft über uv aus dem Repository, Python 3.11 oder neuer, eine Grafikkarte wird ausdrücklich empfohlen. Der Aufruf ist ein Kommando mit der Audiodatei, die Gewichte werden beim ersten Lauf geladen. Das Repository umfasst 9,55 GB in zwölf Dateien; wer nur die kleine Variante braucht, lädt ohne gezielte Auswahl trotzdem alles.",
+    "sections": [
+     [
+      "Was das Modell trennt",
+      "Vier Spuren aus einer Stereoaufnahme: Gesang, Schlagzeug, Bass und alles Übrige. Dazu kommt eine Variante, die nur isolierten Gesang nimmt und ihn von Hall trennt. Für Karaoke reicht der Gesangsanteil, für einen Remix braucht es alle vier."
+     ],
+     [
+      "Woher die Qualität kommt",
+      "Die Trennung hängt an Merkmalen aus einem Musikmodell, das ohne getrennte Spuren auskommt. Damit lässt sich das Modell auf einem Korpus trainieren, der viel größer ist als die wenigen Datensätze mit echten Multitrack-Aufnahmen."
+     ],
+     [
+      "Was zu prüfen bleibt",
+      "Alle Zahlen stammen von den Autoren, eine unabhängige Nachmessung fehlt. MUSDB18-HQ deckt westliche Popmusik ab; wer andere Genres trennt, sollte das an eigenem Material prüfen und dabei Speicher und Laufzeit der kleinen Variante vergleichen."
+     ]
+    ],
+    "faq": [
+     [
+      "Darf ich Stem Fission kommerziell nutzen?",
+      "Ja. Code und Gewichte stehen unter MIT, die Encoder-Gewichte aus PupuM2D ebenfalls."
+     ],
+     [
+      "Wie viel Speicher braucht das Modell?",
+      "Sieben GB bei bf16 für die große Variante und für die Halltrennung, vier GB für die kleine Variante."
+     ]
+    ]
+   }
+  }
+ ]
+}
