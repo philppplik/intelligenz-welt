@@ -72,16 +72,23 @@ def _strip_prefix(title, name):
     return rest if len(rest) > 3 else None
 
 
-def pill(url, title, publisher='', number='', anchor=None):
-    """A source pill. In the text it is a jump mark to the source list, in the list it links out."""
+def pill(url, title, publisher='', number='', anchor=None, number_link=True):
+    """A source pill. In the text it is a jump mark to the source list, in the list it links out.
+
+    The evidence number rides along in both places: in the text it jumps to the source entry,
+    in the source list it is a plain marker, so the list keeps the same look as the text.
+    """
     if not url.startswith('https://'):
         raise ValueError('Quellenlink benötigt HTTPS')
     prefix = f' id="{anchor}"' if anchor else ''
     body = site(url, publisher)
-    if number:
+    if number and number_link:
         return (f'<span class="source-pill"{prefix}><a href="#q{number}" '
                 f'aria-label="Zum Beleg {number} im Quellenverzeichnis" title="{escape(title)}">'
                 f'{body}<span class="source-no">{number}</span></a></span>')
+    if number:
+        return (f'<span class="source-pill"{prefix}><a href="{escape(url)}" rel="external noopener" '
+                f'title="{escape(title)}">{body}</a><span class="source-no">{number}</span></span>')
     return (f'<span class="source-pill"{prefix}><a href="{escape(url)}" rel="external noopener" '
             f'title="{escape(title)}">{body}</a></span>')
 
@@ -114,7 +121,8 @@ def install(text, sources):
             trimmed = _strip_prefix(title, name)
             if trimmed:
                 title = trimmed
-        return '<li id="q%s">%s %s%s%s' % (match[1], pill(s['url'], s['title'], s.get('publisher', '')),
+        return '<li id="q%s">%s %s%s%s' % (match[1], pill(s['url'], s['title'], s.get('publisher', ''),
+                                                            number=match[1], number_link=False),
                                             opening, title, closing)
 
     return re.sub(r'<li id="q(\d+)">(?=<a href="https://)(<a href="https://[^"]+"[^>]*>)(.*?)(</a>)', ref, text)
