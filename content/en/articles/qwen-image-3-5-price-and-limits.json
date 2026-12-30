@@ -1,0 +1,112 @@
+{
+  "slug": "qwen-image-3-5-price-and-limits",
+  "lang": "en",
+  "type": "news",
+  "title": "What an image costs, and where the limits are",
+  "dek": "Qwen-Image-3.5 bills input and output images separately, in 1K and 2K. With many references the input becomes pricier than the result.",
+  "published": "2026-12-30T10:10:00+01:00",
+  "modified": "2026-12-30T10:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Qwen-Image-3.5",
+    "Pricing",
+    "API",
+    "Alibaba"
+  ],
+  "key_takeaways": [
+    "Prices per the page: 0.008 dollars per 1K input image, 0.012 per 1K output image, 0.024 per 2K output image. [1]",
+    "Our own calculation: 1,000 images in 1K cost 12 dollars of output; with ten references per image, 80 dollars of input comes on top. [1]",
+    "Limits: 991,000 input tokens, 128,000 output, 10 concurrent requests, 200 queued, 60 requests per minute, Singapore region. [1][2]"
+  ],
+  "hero": {
+    "alt": "Coin counting machine in close-up, identical brass discs falling into a tray, a metal gauge beside it",
+    "caption": "Coin counting machine in close-up, identical brass discs falling into a tray, a metal gauge beside it.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "For an image model that runs only through an interface, the price per image decides whether it is worth using. Qwen-Image-3.5 has a clear schedule for that, and it is more granular than it looks at first. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The prices"
+    },
+    {
+      "t": "p",
+      "x": "The model page lists four items: 0.008 dollars per 1K input image, 0.012 per 1K output image, 0.008 per 2K input image and 0.024 per 2K output image. Input images here are the references sent along, output images the result. Anyone working with ten references and producing one 2K image therefore does not pay the output price alone. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What that means in practice"
+    },
+    {
+      "t": "p",
+      "x": "Our own calculation, explicitly not the provider's: 1,000 output images in 1K cost 12 dollars, in 2K 24 dollars. With ten references in 1K per image, that adds 0.08 dollars per image, or 80 dollars on 1,000 images. At 2K output the output item doubles to 24 dollars per 1,000 images. Anyone sending many references pays more for input than for output. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The limits"
+    },
+    {
+      "t": "p",
+      "x": "Documented are one million tokens of context, of which at most 991,000 input tokens and 128,000 output tokens. On top come ten concurrent requests, 200 tasks in the asynchronous queue and 60 requests per minute. The interface sits in the ap-southeast-1 region, Singapore, with the International and Global deployment scopes. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "What follows from that"
+    },
+    {
+      "t": "p",
+      "x": "Sixty requests per minute is plenty for an individual and too little for a catalogue of ten thousand images. There the asynchronous queue is needed, and it is capped at 200 tasks. Anyone planning a larger run has to send images in blocks and budget the waiting time. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The comparison with the press"
+    },
+    {
+      "t": "p",
+      "x": "Coverage described the release at around 0.08 yuan per image. That fits the order of magnitude but is a second-hand conversion; the page itself counts in dollars and scales by resolution and by input or output. For a calculation, use the dollar prices on the page, not the rounded figure from a report. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The price is low enough that failed attempts are bearable, and that is the real advantage with image models: you can produce ten variants and take the best. The limits are what shapes operation. Anyone building an image service should therefore test the queue and the rate first, not the quality. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Qwen-Image-3.5, model page with pricing and limits",
+      "url": "https://qwencloud.com/models/qwen-image-3.5",
+      "publisher": "QwenCloud",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "qwen-image-3.5, Alibaba Cloud Model Studio",
+      "url": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/qwen-image-3-5",
+      "publisher": "Alibaba Cloud",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Model releases, entry for 30 December 2026",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "publisher": "QwenCloud",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is every reference image billed?",
+      "a": "Yes, the page lists input images as a separate item: 0.008 dollars per image in 1K and in 2K. With ten references per request that adds up. [1]"
+    },
+    {
+      "q": "How many requests run at once?",
+      "a": "Ten concurrent requests, 200 tasks in the asynchronous queue and 60 requests per minute. [1]"
+    }
+  ]
+}
