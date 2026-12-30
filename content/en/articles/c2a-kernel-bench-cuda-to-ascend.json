@@ -1,0 +1,111 @@
+{
+  "slug": "c2a-kernel-bench-cuda-to-ascend",
+  "lang": "en",
+  "type": "news",
+  "title": "A touchstone for rewriting compute kernels",
+  "dek": "C2A-Kernel-Bench has agents move 115 kernels from CUDA to Ascend. The four best run after 10 to 23 percent of the budget, then up to 4 times faster.",
+  "published": "2026-12-30T07:10:00+01:00",
+  "modified": "2026-12-30T07:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "C2A-Kernel-Bench",
+    "CUDA",
+    "Ascend",
+    "Coding agents",
+    "Benchmark"
+  ],
+  "key_takeaways": [
+    "115 real tasks, a fixed budget: agents move existing CUDA or Triton kernels to Ascend 910B3 and are to make them faster. [1]",
+    "The four best of ten models had a working version after a median 10 to 23 percent of the budget and then became 2.41 to 4.05 times faster. [1]",
+    "Despite similar pass rates of 91 to 97 percent the final performance differs widely; correctness is only the start. [1]"
+  ],
+  "hero": {
+    "alt": "A precision metal part lifted with tweezers from one socket toward a differently shaped socket",
+    "caption": "A precision metal part lifted with tweezers from one socket toward a differently shaped socket.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A compute kernel that runs fast on an Nvidia card is not automatically fast on Huawei's Ascend accelerator. The two architectures think about computing differently: on one side many identical units, on the other separate matrix and vector works, explicitly managed on-chip memory, and sections that have to be synchronised. A paper by three authors turns that into a test for coding agents. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the test demands"
+    },
+    {
+      "t": "p",
+      "x": "C2A-Kernel-Bench consists of 115 real tasks. The agent receives existing source code in CUDA or Triton and a fixed wall-clock budget. It is to move the kernel onto one or more Ascend 910B3 and make it faster. Three things are scored: whether the result is correct, how fast it is, and how much time was used. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why it is more than translation"
+    },
+    {
+      "t": "p",
+      "x": "The authors call the process continuous kernel evolution: measure, change, measure again, under time pressure. That is exactly where coding agents differ. Translating syntax is not enough because the architecture demands other decisions, such as how data sits between the works and when to synchronise. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The results"
+    },
+    {
+      "t": "p",
+      "x": "Ten frontier models were tested. The four best reached a first working version after a median of 10 to 23 percent of the budget. They then improved on the tasks they ultimately passed by a factor of 2.41 to 4.05 in geometric mean over that first version. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Where the numbers diverge"
+    },
+    {
+      "t": "p",
+      "x": "The remainder is notable: although the leading agents have similarly high pass rates, 91 to 97 percent, the final performance of their kernels differs widely. The report sees the real finding there: functional correctness is the start, not the result. Anyone checking only whether a kernel runs misses the difference the remaining time could have made. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why it goes beyond one vendor"
+    },
+    {
+      "t": "p",
+      "x": "The effort of moving models to other accelerators grows with the stock of kernels written for a single platform. A test that measures porting and optimisation under time pressure is therefore also a measure of how expensive a hardware switch really is. That the task is objectively measurable makes it usable as a touchstone. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The paper is a preprint dated 28 December under a licence granting no exclusive rights, three authors, no independent replication. The 115 tasks come from existing code, and the budget is wall-clock time and thus depends on machine load. Anyone adopting the model ranking should re-measure it in their own setup. [1]"
+    },
+    {
+      "t": "p",
+      "x": "What is useful is the shape of the test: not a single pass rate but first run, final speed and time spent, reported separately. That shows whether an agent quickly builds something that works or polishes one kernel for a long time. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration (arXiv 2612.44332)",
+      "url": "https://arxiv.org/abs/2612.44332",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Full text (v1)",
+      "url": "https://arxiv.org/html/2612.44332",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is measured?",
+      "a": "Three things separately: whether the ported kernel is correct, how fast it ends up, and how much of the fixed budget went into the first working version. [1]"
+    },
+    {
+      "q": "Why is translation not enough?",
+      "a": "Because the architectures compute differently. On Ascend the matrix and vector works are separate, on-chip memory is managed explicitly and the sections have to be synchronised. That demands other decisions than a syntax swap. [1]"
+    }
+  ]
+}
