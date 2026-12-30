@@ -1,0 +1,140 @@
+{
+  "slug": "minicpm-o-5-5-lokal-speicher-formate",
+  "lang": "de",
+  "type": "news",
+  "title": "Von 15,5 bis 71,9 GB: Was MiniCPM-o 5.5 lokal braucht",
+  "dek": "Sechs Gewichtsformate, vier Speicherklassen: MiniCPM-o 5.5 liegt zwischen 15,5 und 71,9 GB. Was auf welche Karte passt und wo die Angaben enden.",
+  "published": "2026-12-30T11:20:00+01:00",
+  "modified": "2026-12-30T11:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MiniCPM-o 5.5",
+    "Quantisierung",
+    "Lokaler Betrieb",
+    "Speicherbedarf"
+  ],
+  "key_takeaways": [
+    "Die Gewichte von MiniCPM-o 5.5 liegen zwischen 15,5 GB in der kleinsten Mischquantisierung und 71,9 GB in BF16; das ist mehr als Faktor vier. [2][3]",
+    "Eigene Rechnung: 35 Milliarden Parameter in BF16 ergeben 70 GB, ausgeliefert sind 71,9 GB; bei vier Bit wären es 17,5 GB, AWQ und GPTQ liegen mit 24,1 GB darüber. [1][2]",
+    "Die Anbieterangabe von 7,58 GiB auf einem M4 iPad ist keine Dateigröße, sondern ein optimierter Pfad mit Lookahead Expert Scheduling 2.0; kein ausgeliefertes Format liegt so niedrig. [2]"
+  ],
+  "hero": {
+    "alt": "Sieben Stahlgewichte abnehmender Dicke auf einer Werkbank, daneben ein Messschieber",
+    "caption": "Gewichte in abnehmender Dicke: Die kleinste Variante wiegt ein Fünftel der größten. Symbolbild, KI-generiert.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer MiniCPM-o 5.5 lokal betreiben will, entscheidet zuerst über das Format und erst danach über die Hardware. Die Gewichte liegen in vier Repositories und mehreren Quantisierungen auf Hugging Face; zwischen der kleinsten Variante mit 15,5 GB und dem vollen BF16-Satz mit 71,9 GB liegen 56,4 GB. Wir haben die Dateigrößen am 30. Dezember aus den Repositories zusammengerechnet. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Stufen"
+    },
+    {
+      "t": "p",
+      "x": "BF16 besteht aus 16 Dateien mit 71,9 GB. Das GGUF-Repository bietet dieselben Gewichte als geteilte BF16-Dateien mit 69,4 GB, dazu Q8_0 mit 36,9 GB, Q4_K_M mit 21,2 GB und eine Mischquantisierung namens mix_q3gud_im mit 15,5 GB. AWQ und GPTQ kommen auf je 24,1 GB. Das Entwurfsmodell VL-only-DSpark liegt bei 0,78 GB. Alle Zahlen sind Dateigrößen aus dem Dateibaum, keine Herstellerangaben zum Arbeitsspeicher. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was 35 Milliarden Parameter bedeuten"
+    },
+    {
+      "t": "p",
+      "x": "Eine eigene Rechnung, als solche gekennzeichnet: 35 Milliarden Parameter in BF16 mit zwei Byte je Wert ergeben 70 GB. Die ausgelieferten Dateien kommen auf 71,9 GB; die Differenz steckt in Einbettungen, Audiokodierer und Bildverarbeitung. Bei vier Bit wären es rechnerisch 17,5 GB, AWQ und GPTQ liegen mit 24,1 GB darüber, weil nicht alle Teile gleich stark verkleinert werden. Wer diese Zahlen als Speicherbedarf liest, liegt zu niedrig: Kontextspeicher und die Puffer für laufende Audio- und Videostreams kommen obendrauf, und dazu nennt die Modellkarte keine Zahl. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Welche Karte reicht"
+    },
+    {
+      "t": "p",
+      "x": "Aus den Dateigrößen folgt eine grobe Einordnung, mehr nicht. 15,5 GB passen auf eine Karte mit 16 GB, lassen aber kaum Platz für Kontext. 21,2 GB in Q4_K_M belegen auf einer 24-GB-Karte rund 88 Prozent, bevor das erste Bild ankommt; 24 GB sind damit die Untergrenze, nicht die Empfehlung. AWQ und GPTQ mit 24,1 GB brauchen dieselbe Klasse. Wer BF16 fahren will, liegt bei 71,9 GB und braucht eine Karte mit 80 GB oder eine Maschine mit gemeinsamem Speicher über 96 GB. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die 7,58 GiB aus der Ankündigung"
+    },
+    {
+      "t": "p",
+      "x": "Der Anbieter nennt eine Speicherersparnis von 82 Prozent, von 42,4 auf 7,58 GiB, und eine P95-Latenz von 0,88 statt 2,28 Sekunden je Frame, erreicht auf einem M4 iPad. Diese Zahl ist keine Dateigröße. Kein ausgeliefertes Format liegt bei 7,58 GiB; das kleinste sind 15,5 GB. Die Angabe beschreibt einen optimierten Pfad mit Lookahead Expert Scheduling 2.0 und zusätzlicher Quantisierung, dessen Rezept nicht als Datei im Repository liegt. Wir haben sie nicht nachgemessen und geben sie als Anbieterangabe wieder. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Was das Entwurfsmodell nicht kann"
+    },
+    {
+      "t": "p",
+      "x": "VL-only-DSpark ist ein Entwurfsmodell für spekulatives Dekodieren, 0,78 GB groß, und deckt nur Text und Bild ab. Den Duplexbetrieb unterstützt es nicht. Wer es einsetzt, beschleunigt einzelne Anfragen und verliert die Eigenschaft, für die das Modell gebaut wurde. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Betriebswege"
+    },
+    {
+      "t": "p",
+      "x": "Für den Betrieb nennt das Projekt vLLM, vLLM-Omni, SGLang-Omni und llama.cpp-omni, dazu einen einfachen Echtzeitserver in Python für WebSocket-Sitzungen. Die GGUF-Dateien sind für llama.cpp-omni gedacht, die Safetensors für die Server. Ein Aufbau mit 24 GB und Q4_K_M ist damit der günstigste Einstieg, BF16 mit vLLM der teuerste. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Lokal betreibbar ist kein Ja oder Nein, sondern eine Kombination aus Format, Karte und Geduld. 15,5 GB laufen auf einer Karte der Mittelklasse, 71,9 GB brauchen eine Maschine, die die wenigsten haben. Zwischen beiden liegt Faktor 4,6, und die Benchmarkzahlen des Anbieters gelten für keine dieser Konfigurationen, solange niemand sie nachfährt. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenBMB/MiniCPM-o, Repository mit Deployment-Hinweisen",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "MiniCPM-o 5.5 auf Hugging Face",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "MiniCPM-o-5_5-gguf auf Hugging Face",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie viel Speicher brauche ich für MiniCPM-o 5.5?",
+      "a": "Das hängt vom Format ab: 15,5 GB in der kleinsten Mischquantisierung, 21,2 GB in Q4_K_M, 24,1 GB in AWQ oder GPTQ, 36,9 GB in Q8_0 und 71,9 GB in BF16. Kontextspeicher und Puffer für laufende Streams kommen obendrauf. [2][3]"
+    },
+    {
+      "q": "Läuft MiniCPM-o 5.5 mit 7,58 GiB, wie angekündigt?",
+      "a": "Diese Zahl beschreibt einen optimierten Pfad auf einem M4 iPad mit Lookahead Expert Scheduling 2.0 und zusätzlicher Quantisierung. Als Download liegt sie nicht vor; das kleinste Format sind 15,5 GB. [2]"
+    }
+  ],
+  "section": "news",
+  "rubric_id": 1,
+  "meta": "Sechs Gewichtsformate, vier Speicherklassen: MiniCPM-o 5.5 liegt zwischen 15,5 und 71,9 GB. Was auf welche Karte passt und wo die Angaben enden.",
+  "related": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-duplex-benchmarks",
+    "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung"
+  ],
+  "short_answer": "MiniCPM-o 5.5 liegt in vier Repositories zwischen 15,5 GB und 71,9 GB. BF16 braucht 71,9 GB, Q4_K_M 21,2 GB, AWQ und GPTQ je 24,1 GB, die kleinste Mischquantisierung 15,5 GB. Die Anbieterangabe von 7,58 GiB beschreibt einen optimierten Pfad auf einem iPad, nicht eine downloadbare Datei.",
+  "internal_link_proposals": [
+    "minicpm-o-5-5-api-start",
+    "minicpm-o-5-5-duplex-benchmarks",
+    "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung",
+    "fastflowlm-1-0-16-qwen4-low-memory-dflash-2-ryzen-ai-npu",
+    "llava-onevision-2-5-4b-9b-gewichte-lizenz"
+  ],
+  "backlink_proposals": [
+    "minicpm-o-5-5-api-start",
+    "qwen4-35b-a3b-laptop-litert-lm-lokaler-agent-anleitung"
+  ]
+}

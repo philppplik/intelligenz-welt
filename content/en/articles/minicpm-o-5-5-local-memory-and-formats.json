@@ -1,0 +1,120 @@
+{
+  "slug": "minicpm-o-5-5-local-memory-and-formats",
+  "lang": "en",
+  "type": "news",
+  "title": "From 15.5 to 71.9 GB: What MiniCPM-o 5.5 needs locally",
+  "dek": "Six weight formats, four memory classes: MiniCPM-o 5.5 spans 15.5 to 71.9 GB. Which card each fits, and where the published figures stop.",
+  "published": "2026-12-30T11:20:00+01:00",
+  "modified": "2026-12-30T11:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "MiniCPM-o 5.5",
+    "Quantisation",
+    "Local deployment",
+    "Memory footprint"
+  ],
+  "key_takeaways": [
+    "The weights of MiniCPM-o 5.5 range from 15.5 GB in the smallest mixed quantisation to 71.9 GB in BF16, a factor of 4.6. [2][3]",
+    "Our own calculation: 35 billion parameters in BF16 come to 70 GB, and the shipped files to 71.9 GB; at four bits the arithmetic gives 17.5 GB, while AWQ and GPTQ land at 24.1 GB. [1][2]",
+    "The maker's 7.58 GiB on an M4 iPad is not a file size but an optimised path with Lookahead Expert Scheduling 2.0; no shipped format comes close. [2]"
+  ],
+  "hero": {
+    "alt": "Seven steel weight plates of decreasing thickness on a workbench beside a caliper",
+    "caption": "Weights in decreasing thickness: the smallest variant is a fifth of the largest. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Anyone who wants to run MiniCPM-o 5.5 locally picks a format first and hardware second. The weights sit in four Hugging Face repositories across several quantisations; between the smallest variant at 15.5 GB and the full BF16 set at 71.9 GB lie 56.4 GB. We added up the file sizes from the repositories on 30 December. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The steps"
+    },
+    {
+      "t": "p",
+      "x": "BF16 comes as 16 files totalling 71.9 GB. The GGUF repository offers the same weights as split BF16 files at 69.4 GB, plus Q8_0 at 36.9 GB, Q4_K_M at 21.2 GB and a mixed quantisation called mix_q3gud_im at 15.5 GB. AWQ and GPTQ are 24.1 GB each. The VL-only-DSpark draft model is 0.78 GB. All figures are file sizes from the repository trees, not maker statements about memory use. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What 35 billion parameters mean"
+    },
+    {
+      "t": "p",
+      "x": "Our own calculation, marked as such: 35 billion parameters in BF16 at two bytes per value come to 70 GB. The shipped files add up to 71.9 GB; the difference sits in embeddings, the audio encoder and the vision tower. At four bits the arithmetic gives 17.5 GB, and AWQ and GPTQ land at 24.1 GB because not every part is compressed equally. Read as a memory requirement, those numbers are too low: context memory and the buffers for live audio and video streams come on top, and the model card publishes no figure for that. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Which card is enough"
+    },
+    {
+      "t": "p",
+      "x": "The file sizes allow a rough classification, nothing more. 15.5 GB fits a 16 GB card but leaves little room for context. 21.2 GB in Q4_K_M fills about 88 percent of a 24 GB card before the first frame arrives, so 24 GB is the floor rather than the recommendation. AWQ and GPTQ at 24.1 GB need the same class. Anyone wanting BF16 is at 71.9 GB and needs an 80 GB card or a machine with more than 96 GB of shared memory. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "The 7.58 GiB from the announcement"
+    },
+    {
+      "t": "p",
+      "x": "The maker reports an 82 percent cut in memory footprint, from 42.4 to 7.58 GiB, and a P95 frame latency of 0.88 seconds instead of 2.28, achieved on an M4 iPad. That figure is not a file size. No shipped format sits at 7.58 GiB; the smallest is 15.5 GB. The claim describes an optimised path with Lookahead Expert Scheduling 2.0 and additional quantisation, whose recipe is not published as a file in the repository. We did not reproduce it and report it as a maker statement. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the draft model cannot do"
+    },
+    {
+      "t": "p",
+      "x": "VL-only-DSpark is a draft model for speculative decoding, 0.78 GB in size, and covers text and vision only. It does not support duplex mode. Using it speeds up individual requests and gives up the property the model was built for. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "The serving routes"
+    },
+    {
+      "t": "p",
+      "x": "For deployment the project names vLLM, vLLM-Omni, SGLang-Omni and llama.cpp-omni, plus a simple Python realtime server for WebSocket sessions. The GGUF files are meant for llama.cpp-omni, the safetensors for the servers. A 24 GB setup with Q4_K_M is therefore the cheapest entry point, BF16 with vLLM the most expensive. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "Running it locally is not a yes or no but a combination of format, card and patience. 15.5 GB runs on a mid-range card, 71.9 GB needs a machine few have. Between the two lies a factor of 4.6, and the maker's benchmark figures hold for none of these configurations until someone reruns them. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "OpenBMB/MiniCPM-o, repository with deployment notes",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "MiniCPM-o 5.5 on Hugging Face",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "MiniCPM-o-5_5-gguf on Hugging Face",
+      "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5-gguf",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much memory does MiniCPM-o 5.5 need?",
+      "a": "It depends on the format: 15.5 GB in the smallest mixed quantisation, 21.2 GB in Q4_K_M, 24.1 GB in AWQ or GPTQ, 36.9 GB in Q8_0 and 71.9 GB in BF16. Context memory and buffers for live streams come on top. [2][3]"
+    },
+    {
+      "q": "Does MiniCPM-o 5.5 run in 7.58 GiB as announced?",
+      "a": "That figure describes an optimised path on an M4 iPad with Lookahead Expert Scheduling 2.0 and additional quantisation. It is not available as a download; the smallest format is 15.5 GB. [2]"
+    }
+  ]
+}
