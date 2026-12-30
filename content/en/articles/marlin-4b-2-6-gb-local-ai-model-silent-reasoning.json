@@ -1,0 +1,131 @@
+{
+  "slug": "marlin-4b-2-6-gb-local-ai-model-silent-reasoning",
+  "lang": "en",
+  "type": "news",
+  "title": "Marlin-4B: 2.6 GB Local AI Model at 114.9 Tokens per Second",
+  "dek": "Simeron Technologies released Marlin-4B on 29 December 2026, a 2.6 GB Apache 2.0 local model trained on Qwen3.5-4B. It reasons silently in up to 512 internal slots and reports 66.0% across six exams.",
+  "published": "2026-12-30T08:01:33+01:00",
+  "modified": "2026-12-30T08:01:33+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Marlin-4B",
+    "Simeron Technologies",
+    "local AI model",
+    "open weights",
+    "Apache 2.0",
+    "Qwen3.5-4B",
+    "Ollama",
+    "latent reasoning"
+  ],
+  "key_takeaways": [
+    "Simeron Technologies published Marlin-4B on 29 December 2026 as open weights under Apache 2.0, trained on Qwen3.5-4B with zero extra parameters. [1][2]",
+    "The 4-bit Q4_K_M file is 2.6 GB with a 256K context window, and the makers report 114.9 tokens per second on an Apple M4 Max. [1][2]",
+    "Marlin-4B reasons inside a bounded internal budget of up to 512 slots and returns short direct answers instead of long visible thinking text. [1]",
+    "In the makers' own six-exam table Marlin-4B averages 66.0%, ahead of Devstral Small 2 24B at 65.1% but behind Gemma 4 12B at 78.0% and stock Qwen3.5-9B at 68.8%. [1][2]",
+    "The 66.0% figure is the BF16 run with k=8 soft projection. Standard drop-in k=1 decoding, which any inference engine runs, scores 64.8% in the same table. [1]",
+    "The method behind it, recurrent KV memory for looped language models, is documented in a paper submitted on 23 December 2026 and revised on 26 December 2026. [3]"
+  ],
+  "hero": {
+    "alt": "An old film editing workshop in blue evening light with a loop of plain film strip running between two large metal reels on a wooden bench, film cans on shelves and a tall window behind",
+    "caption": "Marlin-4B reasons in a bounded internal loop before answering briefly, like a film loop running silently between two reels. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Simeron Technologies released Marlin-4B on 29 December 2026, an open-weight local AI model that fits in a 2.6 GB 4-bit file and runs at a maker-reported 114.9 tokens per second on an Apple M4 Max. The weights are published on Hugging Face under Apache 2.0, trained on Qwen3.5-4B, with code, an evaluation suite and raw result logs in a public GitHub repository. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Silent reasoning in up to 512 slots"
+    },
+    {
+      "t": "p",
+      "x": "Marlin-4B is described by its authors, Konstantinos Sarantinos and Gregory Sarantinos, as a silent-reasoning model. It reasons inside a bounded internal budget of up to 512 slots and returns short direct answers, with zero extra parameters over the Qwen3.5-4B base. The model card reports 5.0 visible tokens on GPQA Diamond and 8.4 on MATH-500, against 1,656.5 and 979.9 for stock Qwen3.5-9B in the same setup. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The idea comes from the accompanying paper on recurrent KV memory for looped language models, submitted on 23 December 2026 and revised on 26 December 2026. Looped models reuse the same Transformer blocks across loops, but their intermediate hidden states drift off the input embedding manifold and overwrite the same token position. Marlin projects those states back onto the input embeddings with top-k soft decoding and RMS matching, then writes them into dedicated key-value memory slots after the start token, so later loops can use them without visible chain-of-thought text. [2][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the benchmark table actually says"
+    },
+    {
+      "t": "p",
+      "x": "All scores are maker-reported from the authors' own zero-shot greedy harness, with temperature 0.0, a 2,048-token cap for baselines and the 512-slot budget for Marlin. Across GPQA Diamond, MATH-500, HumanEval, MBPP, IFEval and LiveCodeBench v6, Marlin-4B averages 66.0%. That puts it ahead of Devstral Small 2 24B at 65.1% in a 14.3 GB file and Ministral 3 14B at 62.7%, and the authors call it the leading model under 4 GB in their 13-model suite. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The same table also shows the ceiling. Gemma 4 12B averages 78.0%, Gemma 4 E4B 69.2% and stock Qwen3.5-9B 68.8%, all at two to three times the memory and an estimated 3.6 to 4.1 times longer decode. Marlin-4B wins on size and speed per point of accuracy, not on the top score, and the release materials say so themselves. [1]"
+    },
+    {
+      "t": "p",
+      "x": "One detail matters for anyone downloading the file. The 66.0% average is the BF16 run with k=8 soft projection during the internal slots. Standard drop-in k=1 decoding, which runs in any inference engine, scores 64.8% in the same six exams. The model card also notes 4-bit drift: on a 30-problem M4 Max Q4_K_M slice, GPQA fell from 54.0% in BF16 to 43.3%, while HumanEval and MATH-500 held up. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Running it locally"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Ollama pulls the 2.6 GB Q4_K_M build in one command with a bundled concise system prompt, and a 2.0 GB IQ3_M variant is listed for smaller devices. [1][2]",
+        "llama.cpp needs version 1.2.0, build 13368 or newer, for the Qwen3.5 fused tensors, with Flash Attention and an 8-bit KV cache in the documented speed setup. [1][2]",
+        "A browser demo, a free T4 Colab notebook at a reported 60 tokens per second, LM Studio and PocketPal AI on phones are listed as further routes. [1][2]",
+        "Two sibling models round out the release: Marlin-9B at 5.3 GB under Apache 2.0, and Marlin-4B-Dory under OpenMDW-1.1. [2]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The paper is equally clear about limits. Fixed memory slots still saturate on GSM8K and CRUXEval, and the second phase overfits on 60 low-resource Greek chains. With weights, code and raw logs public, the practical test is now simple: anyone with a laptop can download the 2.6 GB file and check whether silent reasoning holds up outside the authors' harness. [1][3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Marlin-4B?",
+      "a": "Marlin-4B is an open-weight local AI model from Simeron Technologies, released on 29 December 2026 and trained on Qwen3.5-4B. It reasons silently in up to 512 internal slots and returns short direct answers with zero extra parameters. [1][2]"
+    },
+    {
+      "q": "How big is Marlin-4B and how fast does it run?",
+      "a": "The 4-bit Q4_K_M file is 2.6 GB with a 256K context window. The makers report 114.9 tokens per second on an Apple M4 Max, and a 2.0 GB IQ3_M variant at 106.2 tokens per second on the same machine. [1]"
+    },
+    {
+      "q": "Under what licence is Marlin-4B released?",
+      "a": "Apache 2.0, according to both the Hugging Face model card and the GitHub repository. The sibling Marlin-9B is also Apache 2.0, while Marlin-4B-Dory uses OpenMDW-1.1. [1][2]"
+    },
+    {
+      "q": "Does Marlin-4B really beat larger models?",
+      "a": "In the makers' own six-exam table it averages 66.0%, ahead of Devstral Small 2 24B at 65.1% but behind Gemma 4 12B at 78.0%, Gemma 4 E4B at 69.2% and stock Qwen3.5-9B at 68.8%. All figures are maker-reported. [1][2]"
+    },
+    {
+      "q": "What is the difference between the 66.0% and 64.8% scores?",
+      "a": "The 66.0% average is the BF16 run with k=8 soft projection during the internal slots. Standard drop-in k=1 decoding, which any inference engine runs, scores 64.8% in the same table. [1]"
+    },
+    {
+      "q": "How can I try Marlin-4B?",
+      "a": "Through Ollama in one command, llama.cpp 1.2.0 or newer, LM Studio, PocketPal AI on phones, a browser demo or a free T4 Colab notebook, according to the model card and repository. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SimeronAI/Marlin-4B model card",
+      "publisher": "Simeron Technologies, Hugging Face",
+      "url": "https://huggingface.co/SimeronAI/Marlin-4B",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "simeronAI/marlin: Recurrent KV memory for looped language models",
+      "publisher": "Simeron Technologies, GitHub",
+      "url": "https://github.com/simeronAI/marlin",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Marlin: Recurrent KV Memory for Looped Language Models, arXiv:2612.39723",
+      "publisher": "Konstantinos Sarantinos and Gregory Sarantinos, arXiv",
+      "url": "https://arxiv.org/abs/2612.39723",
+      "accessed": "2026-12-30"
+    }
+  ]
+}
