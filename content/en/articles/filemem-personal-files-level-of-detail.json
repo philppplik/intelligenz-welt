@@ -1,0 +1,102 @@
+{
+  "slug": "filemem-personal-files-level-of-detail",
+  "lang": "en",
+  "type": "news",
+  "title": "A memory that looks things up when needed",
+  "dek": "FileMem stores memories of personal files at several levels of detail and checks whether an observation supports a claim. Unsupported: 4.9 percent.",
+  "published": "2026-12-30T07:10:00+01:00",
+  "modified": "2026-12-30T07:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "FileMem",
+    "Agents",
+    "Memory",
+    "Files"
+  ],
+  "key_takeaways": [
+    "FileMem stores observations at several fidelities and checks per claim whether an observation can carry it; otherwise it inspects the source region. [1]",
+    "On HippoCamp it reaches 65.6 File F1 and 61.4 percent accuracy with a 27-billion base model; against ChatGPT desktop it is 65.6 versus 35.3 in File F1. [1]",
+    "Unsupported statements fall from 11.7 to 4.9 percent, and media processing time on follow-up questions drops by 26.7 percent. [1]"
+  ],
+  "hero": {
+    "alt": "Stack of worn paper files with a magnifying glass over an opened page",
+    "caption": "Stack of worn paper files with a magnifying glass over an opened page.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Ask an assistant for a figure from an invoice and you often get an answer drawn from a summary. The summary was good enough to find the invoice but not to support the amount. Three researchers call this the level-of-detail gap and build a memory that closes it. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What FileMem does differently"
+    },
+    {
+      "t": "p",
+      "x": "The system stores observations at several fidelities: text, caption, structure, and alongside them a pointer to the place in the original. For every claim that supports an answer it checks two things: whether the observation is eligible for that kind of statement, and whether its content supports the statement. If that is not enough, it looks at the relevant region of the source within a cost budget and keeps the new observation for later questions. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The numbers"
+    },
+    {
+      "t": "p",
+      "x": "Testing uses HippoCamp, a collection of questions about personal files in text, image, audio and video. With a Qwen3.8-27B base model FileMem reaches 65.6 File F1 and 61.4 percent accuracy on the factual questions. Against the ChatGPT desktop application with GPT-5.2 the File F1 is almost double (65.6 versus 35.3), with accuracy 1.4 points lower (61.4 versus 62.8). [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the approach costs elsewhere"
+    },
+    {
+      "t": "p",
+      "x": "Two further figures matter more in operation than the hit rate. The share of statements without support falls from 11.7 to 4.9 percent against a pure memory baseline. And because checked observations are reused, the compute time for image and audio processing across a sequence of media questions drops by 26.7 percent. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why the level of detail is the real subject"
+    },
+    {
+      "t": "p",
+      "x": "Most memory systems optimise for retrieval: whatever helps find the right file gets stored. That is too little as soon as an answer has to be backed up. The paper reverses the question: not what is cheap to store but what is needed to support a particular statement. Looking at the original is then not a failure but part of the method. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The paper is a preprint dated 26 December under a free licence with three authors; code is on GitHub. The comparison figures come from the authors' own runs, the ChatGPT desktop values from the cited application rather than an independent test. And HippoCamp is a single dataset: whether the lead holds on real, untidy hard drives is open. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "What is most useful is the metric hardly anyone reports: the share of unsupported statements. An assistant that claims less but backs it up is worth more day to day than one that guesses right more often. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FileMem: Remembering Personal Files at the Right Level of Detail (arXiv 2612.42665)",
+      "url": "https://arxiv.org/abs/2612.42665",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "synvo-ai/FileMem on GitHub",
+      "url": "https://github.com/synvo-ai/FileMem",
+      "publisher": "GitHub",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the level-of-detail gap?",
+      "a": "A summary can be good enough to find the right file but too coarse to support a specific statement. FileMem therefore checks whether an observation carries the claim and otherwise inspects the original. [1]"
+    },
+    {
+      "q": "What does that cost?",
+      "a": "Compute for the lookups. Because checked observations are reused, media processing time on follow-up questions drops by 26.7 percent against the baseline. [1]"
+    }
+  ]
+}
