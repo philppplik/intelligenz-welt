@@ -1,0 +1,102 @@
+{
+  "slug": "speedcua-computer-use-agents-self-play",
+  "lang": "en",
+  "type": "news",
+  "title": "A clicker and a planner taking turns",
+  "dek": "SpeedCUA pairs a four-billion executor with a 27-billion supervisor. On OSWorld-Verified it reaches 65.6 percent at 146 seconds per task.",
+  "published": "2026-12-30T07:10:00+01:00",
+  "modified": "2026-12-30T07:10:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Computer-use agents",
+    "Agents",
+    "Self-play",
+    "SpeedCUA"
+  ],
+  "key_takeaways": [
+    "SpeedCUA splits the work: a four-billion executor acts, a 27-billion supervisor plans, checks and takes over hard tasks. [1]",
+    "On OSWorld-Verified the pair reaches 65.6 percent at 146.2 seconds per task, 3.14 times faster than the supervisor alone per the paper. [1]",
+    "Training alternates with a frozen counterpart and a reward that pays for success and for few steps at once. [1]"
+  ],
+  "hero": {
+    "alt": "Two runners in a relay changeover, the smaller handing the baton to the taller",
+    "caption": "Two runners in a relay changeover, the smaller handing the baton to the taller.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "An agent operating a computer has a timing problem. While it thinks, the page changes, the offer is gone, the game moves on. Small models click fast but plan badly; large ones plan well and are slow. A paper by four authors proposes pairing them without making the small one wait for the large one. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Who does what"
+    },
+    {
+      "t": "p",
+      "x": "SpeedCUA consists of two models. A four-billion-parameter executor clicks and types: clicks, input, short lines of code. A 27-billion-parameter supervisor plans, gives corrections, checks whether a task is done, and takes over when it gets hard. The difference from known pairings is the flow: the executor keeps working instead of waiting for an answer at every step. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "How the two learn together"
+    },
+    {
+      "t": "p",
+      "x": "Training runs in rounds the authors call collaborative self-play. Each round collects joint rollouts. Then the supervisor is trained while the executor stays frozen; after that the executor is trained while the new supervisor stays frozen. Both share a reward with two parts: task solved and task solved in few steps. The second is the actual lever, because it rewards acting fast rather than only acting right. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The numbers"
+    },
+    {
+      "t": "p",
+      "x": "On OSWorld-Verified, SpeedCUA reaches 65.6 percent under the cua-speedrun protocol and needs 146.2 seconds per task. Against a supervisor alone that is 3.14 times the throughput according to the authors, and 3.67 times against a separately trained 27-billion model. On Realtime-Bench, which tests web and game tasks with narrow time windows, it solves 5 of 12 web and 2 of 8 game tasks, above the strongest comparison models. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why that is more than a speed exercise"
+    },
+    {
+      "t": "p",
+      "x": "The split answers a problem every agentic application knows: the strong component is expensive and slow, the fast one is weak. Chaining them adds the delays. Letting them work in parallel and allowing the fast part to escalate when in doubt saves time. The price is a new failure mode: the executor can take a wrong turn before the supervisor notices. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The paper is a preprint dated 25 December under a free licence, four authors, no independent replication. The figures come from the authors' own runs; the comparison models are taken from their publications, possibly with different settings. And 65.6 percent means roughly one task in three is not solved, supervisor included. [1]"
+    },
+    {
+      "t": "p",
+      "x": "For practice the open question is how often the supervisor has to step in and what an intervention costs. Both are in the paper's tables, not in the summary; anyone adopting the approach should measure it on their own tasks. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Real-Time Computer Use Agents with Asymmetric Self-Play (arXiv 2612.41976)",
+      "url": "https://arxiv.org/abs/2612.41976",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    },
+    {
+      "title": "Full text (v1)",
+      "url": "https://arxiv.org/html/2612.41976v1",
+      "publisher": "arXiv",
+      "accessed": "2026-12-30"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why two models instead of one?",
+      "a": "Because speed and planning need different sizes. The small executor acts fast, the large supervisor plans and corrects. They work in parallel instead of waiting in sequence. [1]"
+    },
+    {
+      "q": "What does the training reward?",
+      "a": "A shared reward in two parts: task solved and task solved in few steps. The second rewards acting fast. [1]"
+    }
+  ]
+}
