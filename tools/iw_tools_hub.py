@@ -11,7 +11,7 @@ CATS = [
  ('agenten', 'Agenten und Automatisierung', 'Workflows, Agenten-Baukästen und Dienste, die Aufgaben selbstständig abarbeiten.',
   'langflow dify flowise n8n-ai pipedream zapier make manus genspark lindy gumloop relevance-ai openclaw'),
  ('bild', 'Bild und Design', 'Bildgenerierung, Upscaling und kreative Studios.',
-  'higgsfield envato-ai krea magnific midjourney leonardo-ai adobe-firefly bfl-dev-playground canva-magic-studio ideogram'),
+  'higgsfield envato-ai krea magnific midjourney leonardo-ai adobe-firefly bfl-dev-playground canva-magic-studio ideogram openfini'),
  ('video-audio', 'Video und Audio', 'KI-Clips, Avatare, Schnitt, Stimme und Musik.',
   'google-flow runway luma-dream-machine pika elevenlabs-studio descript heygen synthesia captions invideo-ai capcut veed opusclip suno kling-ai'),
  ('daten', 'Recherche und Daten', 'KI-Suche, Quellenarbeit und Literaturrecherche mit Belegen.',
