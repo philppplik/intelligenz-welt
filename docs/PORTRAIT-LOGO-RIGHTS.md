@@ -86,3 +86,12 @@ Nicht eingebaut in dieser Runde: Feagine (Wortmarke steht nur als Fließtext im 
 | opendrivelab | https://opendrivelab.com/ | Offizielle Bildmarke der Website, unverändert (128 px) | Markenrechtliche Schutzschwelle prüfen; Auflösung ist knapp |
 
 Nicht eingebaut: OrcaRouter (nur eine Maskottchen-Grafik, keine Wortmarke), XPeng Robotics (nur das Konzernlogo von XPeng, kein eigenes Team-Logo), RunningHub, Sand AI und Dexmal (Seiten liefern ohne JavaScript kein Logo-Asset).
+
+### Nachtrag Unternehmens-Porträts, 31.12.2026 (vierte Runde)
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| adventists-ai | https://adventists.ai/ | Offizielles Logo der Website, unverändert | Markenrechtliche Schutzschwelle prüfen; keine Partnerschaft implizieren |
+| apus | https://apusapps.com/ | Offizielles Logo der Website, unverändert, weiße Fassung auf dunkler Fläche | Markenrechtliche Schutzschwelle prüfen |
+| tensorplay | https://tensorplay.ai/ | Offizielle Bildmarke der Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| openmoss | https://openmoss.github.io/ | Offizielles Teamlogo der Projektseite, unverändert | Markenrechtliche Schutzschwelle prüfen |
