@@ -7,7 +7,7 @@ class PortraitDataTests(unittest.TestCase):
  def setUp(self):self.d=json.loads((ROOT/'content/portraits.json').read_text())
  def test_schema_and_source_references(self):m.validate(self.d)
  def test_expanded_scope(self):
-  self.assertEqual([len(self.d[k]) for k in ('companies','models','benchmarks')],[13,48,4])
+  self.assertEqual([len(self.d[k]) for k in ('companies','models','benchmarks')],[14,48,4])
  def test_no_unattributed_score(self):
   for s in self.d['scores']:
    self.assertTrue(s['reported_by']);self.assertTrue(s['setup']);self.assertTrue(s['variant']);self.assertTrue(s['metric'])
