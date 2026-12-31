@@ -1,0 +1,189 @@
+{
+ "slug": "aaronson-ambainis-vermutung-beweis-erklaert",
+ "title": "Aaronson-Ambainis-Vermutung: Was der Beweis bedeutet – und was nicht",
+ "dek": "Ein KI-System hat 2026 eine offene Vermutung der Quantenkomplexität bewiesen. Was die Aaronson-Ambainis-Vermutung aussagt, was der Beweis zeigt und was offen bleibt.",
+ "section": "analyse",
+ "type": "explainer",
+ "published": "2026-12-31T16:18:00+01:00",
+ "modified": "2026-12-31T16:18:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Quantencomputing",
+  "Komplexitätstheorie",
+  "Beweis",
+  "Lean",
+  "KI-Forschung"
+ ],
+ "key_takeaways": [
+  "Die Vermutung von Scott Aaronson und Andris Ambainis aus den Jahren 2008/2009 sagt: Jedes Polynom niedrigen Grades auf dem Booleschen Würfel hat eine Variable mit spürbarem Einfluss.",
+  "Daraus folgt, dass Quantenrechner bei Ja/Nein-Fragen auf fast allen zufälligen Eingaben höchstens polynomiell weniger Anfragen brauchen als klassische Rechner.",
+  "Das Unternehmen Physical Superintelligence meldete am 6. November 2026 einen Beweis, den der Beweisprüfer Lean vollständig akzeptierte; ein Journal-Review steht aus.",
+  "Seit dem 4. Dezember gibt es zusätzlich einen kurzen Beweis von drei Forschern der Stony Brook University, zuletzt als Version 3 vom 29. Dezember. Der Beweis widerlegt keine Quantenvorteile wie Shors Faktorisierung."
+ ],
+ "hero": {
+  "alt": "Ein Würfelgitter aus hellen und dunklen Punkten, eine einzelne Spalte leuchtet stärker hervor",
+  "caption": "Ein Würfel voller Variablen, eine davon mit spürbarem Einfluss: der Kern der Vermutung, schematisch.",
+  "ai_generated": false,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Es gibt nicht viele offene Fragen der Quantenkomplexität, bei denen sich die Fachwelt einig war, dass sie zentral ist. Die Vermutung von Scott Aaronson und Andris Ambainis gehörte dazu. 2026 wurde sie nach Angaben des Unternehmens Physical Superintelligence (PSI) bewiesen, von einem Forschungssystem, in dem Instanzen eines nicht öffentlichen Anthropic-Modells liefen [1]. Inzwischen gibt es zusätzlich einen kurzen, von Menschen geschriebenen Beweis. Grund genug, den Gegenstand einmal sortiert aufzuschreiben."
+  },
+  {
+   "t": "h2",
+   "x": "Die Vermutung in einem Satz"
+  },
+  {
+   "t": "p",
+   "x": "Sei p ein Polynom vom Grad d in n Ja/Nein-Variablen, dessen Werte zwischen 0 und 1 liegen und dessen Varianz nicht verschwindend klein ist. Dann gibt es eine Variable, deren Umklappen den Wert im Mittel spürbar ändert, und zwar um mindestens 1/poly(d). Anschaulich: Ein Polynom niedrigen Grades, das nicht fast konstant ist, muss irgendwo empfindlich auf eine einzelne Variable reagieren [2][4]."
+  },
+  {
+   "t": "p",
+   "x": "Das klingt nach einer Aussage aus der Analysis, nicht nach Quantencomputern. Der Zusammenhang kommt über ein Resultat von Beals, Buhrman, Cleve, Mosca und de Wolf von 1998: Ein Quantenalgorithmus, der T Abfragen an seine Eingabe macht, hat eine Annahmewahrscheinlichkeit, die sich als Polynom vom Grad höchstens 2T in den Eingabebits schreiben lässt. Gibt es in diesem Polynom eine einflussreiche Variable, kann ein klassischer Rechner sie abfragen, den Einfluss herausrechnen und das Verfahren wiederholen, bis das Polynom fast konstant ist. Damit hat er die Antwort des Quantenalgorithmus mit polynomiell vielen Abfragen nachgebaut [4]."
+  },
+  {
+   "t": "h2",
+   "x": "Was daraus folgt"
+  },
+  {
+   "t": "p",
+   "x": "Aus der Vermutung folgt: Für Entscheidungsprobleme, die auf fast allen zufälligen Eingaben beantwortet werden sollen, gibt es keinen superpolynomialen Vorteil der Quantenabfragekomplexität. In der Sprache der Komplexitätsklassen heißt das, dass man P nicht von BQP relativ zu einem zufälligen Orakel trennen kann, ohne die Frage unrelativiert zu lösen. Das beantwortet eine Frage von Fortnow und Rogers aus dem Jahr 1998 [4]."
+  },
+  {
+   "t": "p",
+   "x": "Wichtig ist die Reichweite: Die Aussage betrifft Abfragen, also wie oft ein Algorithmus in seine Eingabe schaut, und sie betrifft fast alle Eingaben, nicht jede. Sie sagt nichts über die Laufzeit im üblichen Sinne und nichts über Probleme mit verborgener Struktur. Genau dort lebt Shors Faktorisierung, die von einer periodischen Struktur profitiert."
+  },
+  {
+   "t": "h2",
+   "x": "Was im November gemeldet wurde"
+  },
+  {
+   "t": "p",
+   "x": "PSI veröffentlichte am 6. November ein Manuskript und eine vollständige Formalisierung in Lean 4 [1][2]. Nach Angaben des Unternehmens hatte das System am dritten Tag des Durchlaufs einen vollständigen Beweis, den Lean akzeptierte; danach verbesserte es das Ergebnis zweimal, und Lean akzeptierte auch die endgültige Fassung. Der Beweis folgt einem Plan von Shachar Lovett und Jiapeng Zhang und ersetzt eine von ihnen als Vermutung stehengelassene Ungleichung; weitere Bausteine stammen unter anderem von David Reimer sowie von Agarwal und Ben-David."
+  },
+  {
+   "t": "p",
+   "x": "Die bewiesene Schranke ist konkret: Der Einfluss einer Variablen ist mindestens eine Konstante mal Varianz hoch 5/2 geteilt durch Grad hoch 6, mit einer Konstanten von etwa 0,0025 [2]. Das ist die Art von Aussage, die man in einer Veröffentlichung nachrechnen kann, und genau das ist in den Wochen danach passiert."
+  },
+  {
+   "t": "h2",
+   "x": "Was der maschinelle Beweis prüft – und was nicht"
+  },
+  {
+   "t": "p",
+   "x": "Die Lean-Entwicklung ist laut Repository vollständig: keine Platzhalter, keine zusätzlichen Axiome, keine Taktiken, die das Vertrauen untergraben. Geprüft wurde mit zwei unabhängigen Implementierungen des Lean-Kernels, zusätzlich mit einem Vergleichswerkzeug, das die vier Hauptsätze gegen eine Datei hält, die nur die Vermutung importiert, und die Beweise mit einem zweiten, in Rust geschriebenen Prüfer nachrechnet [2]. Ein Kontrollprojekt mit einer falschen Aussage wurde von beiden Prüfern abgelehnt, was zeigt, dass die Prüfung tatsächlich greift."
+  },
+  {
+   "t": "p",
+   "x": "Was ein Beweisprüfer nicht leistet: Er prüft nicht, ob die formalisierte Aussage die ursprüngliche Vermutung trifft. Dafür hat PSI die Aussage in eine eigene Datei isoliert, die nur die Standardbibliothek importiert, damit ein Mensch den Klartext gegenlesen kann. Das ist der Teil, der von Menschen abhängt, und er ist bei jedem formalisierten Beweis der kritische Punkt."
+  },
+  {
+   "t": "h2",
+   "x": "Der kurze menschliche Beweis"
+  },
+  {
+   "t": "p",
+   "x": "Im August 2026 hatten vier Forscher der Stanford University einen Spezialfall gelöst: keinen exponentiellen Vorteil für Quantenalgorithmen, die ihre Eingabe in einer festen Zahl paralleler Runden lesen [5]. Sie lasen danach den vollständigen Beweis, schickten Kommentare und schrieben eine kürzere Darstellung. Diese Arbeit von Thomas Huffstutler, David Miloschewsky und Supartha Podder liegt seit dem 9. November auf arXiv, die aktuelle Version 3 vom 29. Dezember 2026 [3]."
+  },
+  {
+   "t": "p",
+   "x": "Ihr Ergebnis ist bemerkenswert aufgeräumt: Für eine partielle Boolesche Funktion mit Quantenabfragekomplexität Q(f) berechnet ein deterministischer Algorithmus die Funktion auf mindestens dem Anteil 1 − ε ihres Definitionsbereichs mit O(Q(f) hoch 5 geteilt durch ε mal δ) Abfragen. Die Autoren nutzen aus dem ursprünglichen Beweis nur einen Spezialfall einer Zertifikatsungleichung und geben dafür einen eigenständigen Beweis. Im Anhang leiten sie zusätzlich eine stärkere Variante der Vermutung her."
+  },
+  {
+   "t": "h2",
+   "x": "Was der Beweis nicht bedeutet"
+  },
+  {
+   "t": "p",
+   "x": "Aaronson selbst hat die Einordnung in seinem Blog in vier Sätzen zusammengefasst: Ja, eine KI hat ein großes offenes Problem gelöst. Nein, das beendet keine Quantenüberlegenheit und ändert nicht, wie Quantencomputer gebaut werden. Was es tut: eine Klasse möglicher Quantenvorteile ausschließen, von denen die meisten ohnehin nicht geglaubt haben, dass es sie gibt. Und: seine Vorhersage war richtig [4]."
+  },
+  {
+   "t": "p",
+   "x": "Praktisch heißt das: Shors Algorithmus bleibt unberührt, Gattersynthese und Fehlerkorrektur bleiben unberührt. Betroffen ist eine theoretische Aussage über Abfragemodelle, nicht die Frage, ob Quantencomputer für bestimmte Probleme nützlich sind."
+  },
+  {
+   "t": "callout",
+   "title": "Status am 31. Dezember 2026",
+   "x": "Es gibt eine vollständige Lean-Formalisierung, die von zwei Kerneln akzeptiert wurde, einen unabhängigen kurzen Beweis von drei Forschern und eine wachsende Zahl von Kommentaren aus der Fachwelt. Ein Journal-Review steht weiterhin aus. Für die Praxis der Quanteninformatik ändert sich nichts; für die Theorie ist eine jahrelang offene Frage geschlossen."
+  },
+  {
+   "t": "h2",
+   "x": "Was offen ist"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Ein Peer-Review in einer Fachzeitschrift, mit der üblichen Prüfung der Aussage gegen den Klartext.",
+    "Die Übertragung auf andere Modelle: Die Vermutung ist über Abfragen formuliert, nicht über Laufzeit.",
+    "Die stärkere Variante aus dem Anhang des kurzen Beweises, die noch nicht überall nachgerechnet ist.",
+    "Die Frage, wie viel des Ergebnisses dem Harness und wie viel dem Modell zuzurechnen ist. PSI beschreibt den Ablauf, veröffentlicht aber nicht die Protokolle der Modellläufe."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Zum Hintergrund der KI-Beweise in der Mathematik in diesem Jahr: [OpenAI meldet KI-Beweise zu ETH, Kakeya und QCD](/artikel/openai-eth-widerlegung-kakeya-qcd/) und [PSIs Ankündigung im November](/artikel/psi-unveroeffentlichtes-anthropic-modell-beweis/)."
+  }
+ ],
+ "sources": [
+  {
+   "title": "A proof of the Aaronson-Ambainis conjecture",
+   "publisher": "Physical Superintelligence (PSI)",
+   "url": "https://psi.inc/research/aaronson-ambainis/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "physical-superintelligence/aaronson-ambainis (Paper und Lean-4-Formalisierung)",
+   "publisher": "GitHub",
+   "url": "https://github.com/physical-superintelligence/aaronson-ambainis",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "A short proof of the Aaronson-Ambainis Conjecture (arXiv:2611.12795, v3)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2611.12795",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Aaronson-Ambainis Conjecture proved! (By AI, of course)",
+   "publisher": "Shtetl-Optimized / Scott Aaronson",
+   "url": "https://scottaaronson.blog/?p=10295",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "No exponential quantum speedup for parallel-round algorithms (arXiv:2608.19158)",
+   "publisher": "arXiv / Stanford",
+   "url": "https://arxiv.org/abs/2608.19158",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was besagt die Aaronson-Ambainis-Vermutung?",
+   "a": "Jedes Polynom niedrigen Grades auf dem Booleschen Würfel mit nicht verschwindender Varianz hat eine Variable mit Einfluss von mindestens 1/poly(d). Daraus folgt, dass Quantenrechner bei Ja/Nein-Fragen auf fast allen zufälligen Eingaben höchstens polynomiell weniger Abfragen brauchen als klassische Rechner."
+  },
+  {
+   "q": "Ist der Beweis gesichert?",
+   "a": "Die Lean-Formalisierung ist öffentlich und laut Repository vollständig, ohne Platzhalter und Zusatzaxiome, geprüft von zwei unabhängigen Kernel-Implementierungen. Zusätzlich gibt es einen kurzen Beweis von drei Forschern der Stony Brook University. Ein Journal-Review fehlt weiterhin."
+  },
+  {
+   "q": "Widerlegt das Quantenüberlegenheit?",
+   "a": "Nein. Es schließt eine bestimmte Klasse von Vorteilen aus, nämlich superpolynomiale Vorteile bei Abfragen für Ja/Nein-Fragen auf fast allen Eingaben. Shors Faktorisierung und Probleme mit verborgener Struktur bleiben unberührt."
+  },
+  {
+   "q": "Welches Modell hat den Beweis gefunden?",
+   "a": "PSI nennt nur ein nicht öffentliches Anthropic-Modell, dessen Instanzen in einem internen Forschungssystem liefen. Das Modell ist weder benannt noch öffentlich verfügbar."
+  }
+ ],
+ "related": [
+  "psi-unveroeffentlichtes-anthropic-modell-beweis",
+  "openai-eth-widerlegung-kakeya-qcd",
+  "exponential-time-hypothesis-widerlegung-erklaert",
+  "qcd-yang-mills-openai-beweis-erklaert"
+ ],
+ "lang": "de",
+ "seo_title": "Aaronson-Ambainis-Vermutung: Beweis einfach erklärt",
+ "seo_desc": "Aaronson-Ambainis-Vermutung: was sie aussagt, was PSI im November bewiesen hat, was Lean prüft und warum Quantenüberlegenheit bleibt."
+}

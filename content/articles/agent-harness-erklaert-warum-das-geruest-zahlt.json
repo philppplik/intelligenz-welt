@@ -1,0 +1,190 @@
+{
+ "slug": "agent-harness-erklaert-warum-das-geruest-zahlt",
+ "title": "Agent-Harness erklärt: Warum das Gerüst ums Modell die Ergebnisse macht",
+ "dek": "Harness heißt alles um das Modell: Prompts, Werkzeuge, Gedächtnis, Guardrails. Der Überblick mit Beispielen, Googles Harness² und den Grenzen von Benchmarks.",
+ "section": "praxis",
+ "type": "explainer",
+ "published": "2026-12-31T16:17:00+01:00",
+ "modified": "2026-12-31T16:17:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Agenten",
+  "Harness",
+  "Benchmarks",
+  "Google",
+  "Open Source"
+ ],
+ "key_takeaways": [
+  "Ein Harness ist das laufende Gerüst um ein Sprachmodell: System-Prompt, Werkzeuge, Gedächtnis, Guardrails, Sub-Agenten, Skills, Skripte und Plugins.",
+  "Derselbe Modellstand kann in verschiedenen Harnesses sehr unterschiedliche Werte erzielen; beim ARC-AGI-3 von GPT-6 Astra lagen 62,7 und 99,9 Prozent zwischen zwei Konfigurationen.",
+  "Google hat mit Harness² im Oktober ein offenes Gerüst veröffentlicht, das seine eigenen Komponenten automatisch verbessert, ohne die Modellgewichte anzufassen.",
+  "Ein Benchmark-Wert ohne Angabe von Harness, Einstellungen und Kosten pro Lauf ist für Vergleiche kaum brauchbar."
+ ],
+ "hero": {
+  "alt": "Ein einzelner leuchtender Kern in einem mehrschichtigen Rahmen aus dünnen Metallstreben",
+  "caption": "Ein Kern, viele Schichten: das Modell und das Gerüst, das seine Werkzeuge und Kontexte steuert.",
+  "ai_generated": false,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Wer über KI-Agenten spricht, meint selten nur das Modell. Zwischen Modell und Aufgabe liegt eine Schicht, die festlegt, was das Modell sieht, welche Werkzeuge es aufrufen darf, wie Ergebnisse gekürzt werden und wann ein Lauf endet. Diese Schicht heißt Harness. Sie entscheidet 2026 mindestens so stark über Ergebnisse wie die Wahl des Modells."
+  },
+  {
+   "t": "h2",
+   "x": "Was ein Harness ist"
+  },
+  {
+   "t": "p",
+   "x": "Lilian Weng, früher bei OpenAI und heute Mitgründerin von Thinking Machines Lab, beschreibt den Harness in einem viel gelesenen Essay vom Juli 2026 als das System um ein Basismodell herum: Es organisiert die Ausführung und entscheidet, wie das Modell denkt und plant, Werkzeuge aufruft und handelt, Kontext wahrnimmt und verwaltet [3]. Der Unterschied zu einem langen Prompt ist der Punkt: Ein Prompt ist Text, den das Modell liest. Ein Harness ist laufender Code, der Werkzeuge ausführt, Ergebnisse kürzt, Dateien schreibt, Tests wiederholt und den Lauf beendet."
+  },
+  {
+   "t": "p",
+   "x": "Googles Harness² zählt in seinem Repository acht bearbeitbare Komponenten auf: System-Prompt, Guardrails, Gedächtnis, Tool-Anleitungen, Sub-Agenten, Skills, Skripte und Plugins [1]. Wer selbst einen Agenten baut, hat fast immer genau diese acht Stellen im Code, auch wenn er sie anders nennt."
+  },
+  {
+   "t": "h2",
+   "x": "Warum das die Zahlen verschiebt"
+  },
+  {
+   "t": "p",
+   "x": "Die deutlichsten Belege kommen aus Vergleichen, in denen nur das Gerüst wechselt. Die folgende Übersicht nennt Beispiele, die auf dieser Seite ausführlicher beschrieben sind."
+  },
+  {
+   "t": "table",
+   "caption": "Beispiele, in denen vor allem der Harness die Ergebnisse verändert hat. Alle Werte sind Hersteller- oder Projektangaben; unabhängige Nachbauten fehlen in den meisten Fällen.",
+   "head": [
+    "Fall",
+    "Was sich änderte",
+    "Ergebnis"
+   ],
+   "rows": [
+    [
+     "GPT-6 Astra, ARC-AGI-3",
+     "Standard- gegen Provider-Adapter-Harness",
+     "62,7 gegen 99,9 Prozent"
+    ],
+    [
+     "PLE-Benchmark auf Hugging Face",
+     "sechs offene Modelle, verschiedene Harnesses",
+     "Rangfolge dreht sich je nach Harness"
+    ],
+    [
+     "MiniMax Code, 230 Aufgaben",
+     "acht Coding-Harnesses, derselbe Checkpoint",
+     "beste sechs Scores 1,31 Punkte auseinander, Token-Kosten bis Faktor 2,8"
+    ],
+    [
+     "IBM CUGA auf VAKRA",
+     "Harness-Umbau, gleiches Modell",
+     "Multihop-Erfolg 19 auf 52,8 Prozent"
+    ],
+    [
+     "Freehand gegen Erstanbieter-Harnesses",
+     "minimaler Harness, starke Modelle",
+     "in 11 von 11 Einstellungen vorn, im Schnitt 5,1 Punkte"
+    ],
+    [
+     "Agensh, ProgramBench",
+     "ein gegen 128 Agenten",
+     "mittlere Pass-Rate 19,31 auf 28,78 Prozent"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Die Fälle zeigen zwei Dinge gleichzeitig. Erstens: Ein Score ohne Harness-Angabe sagt wenig. Der Unterschied zwischen 62,7 und 99,9 Prozent auf ARC-AGI-3 entsteht nicht durch ein neues Modell, sondern dadurch, ob der Agent seinen eigenen Reasoning-Zustand zwischen Anfragen behalten darf ([zur Analyse](/artikel/arc-prize-astra-harness-luecke/)). Zweitens: Es gibt keinen universell besten Harness. Freehand gewinnt mit starken Modellen, verliert aber mit schwächeren, weil dort die Voreinstellungen der Erstanbieter mehr auffangen ([zum Vergleich](/artikel/freehand-microsoft-agenten-harness-modell-entscheidet/))."
+  },
+  {
+   "t": "h2",
+   "x": "Googles Harness²: das Gerüst verbessert sich selbst"
+  },
+  {
+   "t": "p",
+   "x": "Harness² steht unter Apache-2.0 auf GitHub, das Paper liegt seit dem 9. Oktober auf arXiv [1][2]. Der Mechanismus heißt Propose-Probe-Compose: Zwei Änderungsvorschläge werden erstellt, unter gleichen Bedingungen gegen einen Referenzlauf getestet, und übernommen wird nur, was einen messbaren Verhaltensunterschied zeigt. Laut Paper brachte ein einzelner Durchlauf bis zu 11,5 Punkte auf WorkBuddy-Bench, 4,5 auf JobBench und 11,8 Prozentpunkte bei der Teilbestehensrate von LAB; mit fünf parallelen Zweigen kamen weitere 3,9, 4,2 und 6,7 hinzu."
+  },
+  {
+   "t": "p",
+   "x": "Zwei Einschränkungen gehören dazu: Alle Werte stammen von Google, und die Zugewinne durch Rekursion werden mit jedem Schritt kleiner. Auffällig ist auch die Besetzung: Die ausführenden Agenten liefen auf Gemini 3.5 Flash und GLM-5, das Editor-Modell, das die Änderungen vorschlägt, war Claude Opus 4.8. Ein Google-Paper, das ein Anthropic-Modell für die eigentliche Optimierung wählt, ist ungewöhnlich offen ([zur ausführlichen Einordnung](/artikel/google-harness2-open-source-agenten/))."
+  },
+  {
+   "t": "h2",
+   "x": "Die Gegenposition: weniger Gerüst, mehr Modell"
+  },
+  {
+   "t": "p",
+   "x": "Freehand geht den umgekehrten Weg: ein Laufzeit-Prompt von rund 200 Wörtern, eine Shell, ein eigenes Gedächtnis, ein Kostenmeter, sonst nichts. Mit Frontier-Modellen schlägt dieser Minimalismus die etablierten Harnesses; mit schwächeren Modellen kehrt sich das Bild um. Das ist kein Widerspruch zu Harness², sondern dieselbe Beobachtung von der anderen Seite: Wie viel Gerüst nötig ist, hängt davon ab, wie viel das Modell selbst trägt."
+  },
+  {
+   "t": "h2",
+   "x": "Wie du einen Harness bewertest"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Gleiche Aufgabe, gleiches Budget, gleiche Werkzeuge: Sonst misst man Konfigurationen, nicht Modelle.",
+    "Token-Kosten und Laufzeit mitloggen. Ein Spitzenwert, der das Vierfache kostet, ist eine andere Aussage.",
+    "Werkzeugfehler getrennt zählen. Ein Agent, der an einer kaputten Schnittstelle scheitert, ist kein Modellproblem.",
+    "Den Lauf wiederholen. Viele Harnesses sind nicht deterministisch, einzelne Ausreißer sagen wenig.",
+    "Aufschreiben, was der Harness durfte: Netzwerkzugriff, Dateisystem, Zeitlimits. Ohne diese Angaben ist ein Ergebnis nicht übertragbar."
+   ]
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "Harness-Engineering ist derzeit der billigste Hebel für bessere Agenten: kein neues Training, keine neue GPU, nur ein sorgfältiger Umbau der Schicht um das Modell. Genau deshalb ist die Angabe \"welcher Harness\" inzwischen so wichtig wie die Modellversion. Wer Benchmarks liest, sollte beides verlangen."
+  }
+ ],
+ "sources": [
+  {
+   "title": "google-research/harness2 (Repository und README)",
+   "publisher": "GitHub / Google Research",
+   "url": "https://github.com/google-research/harness2",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Harness²: Recursive Agent Harnessing for an Open World (arXiv:2610.14224)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/abs/2610.14224",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Harness Engineering for Self-Improvement",
+   "publisher": "Lil'Log / Lilian Weng",
+   "url": "https://lilianweng.github.io/posts/2026-07-04-harness/",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist ein Harness dasselbe wie ein Agent-Framework?",
+   "a": "Weitgehend. Framework ist der Baukasten, Harness das laufende Gerüst um ein bestimmtes Modell. Ein Framework kann mehrere Harnesses hervorbringen; entscheidend sind die Einstellungen, mit denen ein Lauf tatsächlich stattfindet."
+  },
+  {
+   "q": "Verändert Harness² die Modelle?",
+   "a": "Nein. Die Modellgewichte bleiben eingefroren. Optimiert werden Prompts, Werkzeuge, Gedächtnis, Guardrails und Abläufe."
+  },
+  {
+   "q": "Warum unterscheiden sich Benchmark-Werte so stark?",
+   "a": "Weil Modelle unterschiedlich gut darin sind, ein Gerüst zu nutzen. Ein Harness, der einem starken Modell Freiheit lässt, bremst ein schwaches. Dazu kommen Kontextfenster, Werkzeugbeschreibungen und Zeitlimits."
+  },
+  {
+   "q": "Brauche ich einen eigenen Harness?",
+   "a": "Für die meisten Aufgaben reicht ein etablierter. Eigenbau lohnt, wenn du eine sehr spezielle Werkzeugkette hast oder messen willst, wie viel das Modell allein trägt."
+  }
+ ],
+ "related": [
+  "google-harness2-open-source-agenten",
+  "arc-prize-astra-harness-luecke",
+  "hugging-face-agenten-evals-harness-rangfolge-ple",
+  "cuga-vakra-agenten-harness-konfiguration-multihop",
+  "freehand-microsoft-agenten-harness-modell-entscheidet",
+  "minimax-code-harness-effizienz-57-prozent-weniger-token",
+  "deepseek-superagent-open-source-prototyp"
+ ],
+ "lang": "de",
+ "seo_title": "Agent-Harness: Definition, Beispiele und Googles Harness²",
+ "seo_desc": "Was ist ein Agent-Harness? Definition, die acht Komponenten, Beispiele von Harness² bis Freehand und warum der Harness Benchmark-Werte verschiebt."
+}

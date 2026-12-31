@@ -1,0 +1,195 @@
+{
+ "slug": "exponential-time-hypothesis-widerlegung-erklaert",
+ "title": "Exponential Time Hypothesis widerlegt: Was das für Algorithmen heißt",
+ "dek": "3-SAT in subexponentieller Zeit: OpenAI und Anthropic haben die ETH 2026 widerlegt. Was die Hypothese aussagte, was jetzt gilt und welche Fragen offen sind.",
+ "section": "analyse",
+ "type": "explainer",
+ "published": "2026-12-31T16:19:00+01:00",
+ "modified": "2026-12-31T16:19:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Komplexitätstheorie",
+  "ETH",
+  "OpenAI",
+  "Anthropic",
+  "Algorithmen"
+ ],
+ "key_takeaways": [
+  "Die Exponential Time Hypothesis (ETH) besagte, dass 3-SAT nicht deutlich schneller als durch Ausprobieren lösbar ist. Auf ihr ruhten hunderte Härteergebnisse.",
+  "Am 26. Oktober 2026 meldeten OpenAI und Anthropic unabhängig voneinander Algorithmen, die 3-SAT in subexponentieller Zeit lösen, und zwar gleich für das schwierigere Zählproblem.",
+  "Anthropics Paper nennt das Ergebnis rein asymptotisch und ohne Bedeutung für die Praxis; eine Lean-Formalisierung liegt vor, ein Journal-Review nicht.",
+  "Die Folgen reichen bis in die Kryptografie: Forschende haben bereits schnellere Algorithmen für Faktorisierung, diskrete Logarithmen und Gitterprobleme veröffentlicht."
+ ],
+ "hero": {
+  "alt": "Zwei gegenläufige Treppen aus dünnen Linien, deren Stufen nach rechts flacher werden",
+  "caption": "Von exponentiellem zu subexponentiellem Wachstum: zwei Kurven, die sich annähern.",
+  "ai_generated": false,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Die Exponential Time Hypothesis galt 25 Jahre lang als eine der belastbarsten Annahmen der Informatik. Sie sagte, grob gesprochen, dass sich das Erfüllbarkeitsproblem 3-SAT nicht deutlich schneller lösen lässt als durch systematisches Ausprobieren. Am 26. Oktober 2026 meldeten OpenAI und Anthropic innerhalb von Stunden unabhängig voneinander Algorithmen, die genau das tun [1]. Was das bedeutet, ist komplizierter als die Schlagzeile."
+  },
+  {
+   "t": "h2",
+   "x": "Was die ETH aussagt"
+  },
+  {
+   "t": "p",
+   "x": "3-SAT fragt, ob sich für eine Formel aus Oder-Verknüpfungen von je drei Variablen eine Belegung finden lässt, die alle Bedingungen erfüllt. Der naive Weg probiert bis zu 2 hoch n Belegungen durch. Über die Jahre fanden Forschende Verbesserungen bis etwa 1,307 hoch n, was weiter exponentiell ist. Zwischen exponentiell und polynomial liegt der Bereich des Subexponentiellen, also etwa 2 hoch Wurzel n. Ende der 1990er formulierten Russell Impagliazzo, Ramamohan Paturi und Francis Zane die Vermutung, dass es einen solchen Algorithmus nicht gibt [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Warum eine Widerlegung so viel bewegt"
+  },
+  {
+   "t": "p",
+   "x": "3-SAT ist kein Nischenproblem, sondern der Knotenpunkt eines Netzes. Hunderte, vielleicht tausende Ergebnisse haben die Form: Wenn 3-SAT so hart ist wie die ETH sagt, dann ist auch dieses andere Problem hart. Diese konditionalen unteren Schranken prägen die Graphentheorie, Datenbanken, Bioinformatik und Geometrie. Fällt die Annahme, verliert all das seine Begründung, ohne dass damit automatisch ein schnellerer Algorithmus gefunden wäre [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Wie es im Oktober ablief"
+  },
+  {
+   "t": "table",
+   "caption": "Chronologie nach der Berichterstattung von Quanta und den Veröffentlichungen der Beteiligten. Die Ergebnisse sind nicht peer-reviewt.",
+   "head": [
+    "Datum",
+    "Ereignis"
+   ],
+   "rows": [
+    [
+     "5. Oktober 2026",
+     "Ein Paper beschreibt einen Anthropic-Algorithmus, der zwei der vier Härte-Säulen untergräbt"
+    ],
+    [
+     "21. Oktober 2026",
+     "Ryan Williams informiert Russell Impagliazzo über den ETH-Befund"
+    ],
+    [
+     "26. Oktober 2026",
+     "OpenAI veröffentlicht; Anthropic meldet innerhalb von Stunden einen eigenen Beweis"
+    ],
+    [
+     "November 2026",
+     "Forschende veröffentlichen schnellere Algorithmen für Faktorisierung, diskrete Logarithmen und Gitterprobleme"
+    ],
+    [
+     "21. Dezember 2026",
+     "Quanta Magazine ordnet die Folgen für die gesamte Theorie ein"
+    ]
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Die beiden Algorithmen"
+  },
+  {
+   "t": "p",
+   "x": "OpenAI beschreibt einen Weg über die Permanente einer Matrix und Polynominterpolation: Man sucht ein Polynom, das an einer Stelle die gesuchte Permanente liefert und an anderen Stellen leicht berechenbare Werte hat, rekonstruiert daraus das ganze Polynom und übersetzt zurück in die Sprache von 3-SAT. Der Algorithmus kombiniert bekannte Bausteine, aber die Kombination war offenbar niemandem eingefallen [1]."
+  },
+  {
+   "t": "p",
+   "x": "Anthropics Paper mit dem Titel \"A 2 o(n) Time Algorithm for 3-SAT\" beschreibt einen deterministischen Algorithmus und löst zusätzlich das schwierigere Zählproblem #3-SAT in Zeit 2 hoch O(n log log n geteilt durch Wurzel log n) [2]. Die Autorenangabe lautet Claude, Anthropic. Im Repository steht ausdrücklich: Das Ergebnis ist rein asymptotisch und sagt nichts über das Lösen von Formeln in der Praxis. Die Lean-4-Formalisierung wurde ebenfalls von KI-Modellen geschrieben; die zentrale Datei stellt die Aussage \"ETH ist falsch\" auf Turingmaschinen der Standardbibliothek und importiert sonst nichts [2]."
+  },
+  {
+   "t": "h2",
+   "x": "Was Lean prüft und was nicht"
+  },
+  {
+   "t": "p",
+   "x": "Ein Beweisprüfer bestätigt, dass die formalen Schritte stimmen und die Aussage aus den Axiomen folgt. Er bestätigt nicht, dass die formalisierte Aussage die umgangssprachliche Behauptung trifft. Genau diese Übersetzungsarbeit ist bei beiden Ergebnissen der offene Teil: Bei Anthropic ist die Aussagedatei bewusst kurz gehalten, damit ein Mensch sie gegen das Papier lesen kann; bei OpenAI sortiert das öffentliche Repositorium die Ergebnisse nach Verifikationsstand."
+  },
+  {
+   "t": "h2",
+   "x": "Was das für Kryptografie heißt"
+  },
+  {
+   "t": "p",
+   "x": "Verschlüsselung ruht auf der Annahme, dass bestimmte Probleme hart sind. Wenn eine ganze Klasse von Härteannahmen fällt, geraten diese Annahmen unter Druck. Laut Quanta sind bereits Arbeiten erschienen, die die neuen Techniken auf ganzzahlige Faktorisierung, diskrete Logarithmen und strukturierte Gitterprobleme anwenden, also auf Probleme, die in wichtigen Protokollen stecken. Unmittelbare Sicherheitslücken beschreibt niemand; die Aussage ist schwächer und unbequemer: Viele der Annahmen könnten sich als zu optimistisch erweisen [1]."
+  },
+  {
+   "t": "h2",
+   "x": "Was offen ist"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Ein Peer-Review der beiden Ergebnisse. Bis dahin sind es veröffentlichte, formalisierte Behauptungen.",
+    "Die vierte Härte-Säule, die Hypothese der orthogonalen Vektoren, steht noch. Impagliazzo erwartet, dass sie nicht bis zum Frühjahr hält.",
+    "Die Frage P gegen NP ist nicht widerlegt, aber das Vertrauen in die Intuition dahinter ist beschädigt. Einzelne Forschende nennen inzwischen eine einprozentige Chance, dass P gleich NP ist.",
+    "Praktische Algorithmen. Subexponentiell heißt nicht schnell; für realistische Formelgrößen kann die Verbesserung bedeutungslos sein."
+   ]
+  },
+  {
+   "t": "callout",
+   "title": "Status am 31. Dezember 2026",
+   "x": "Zwei unabhängige, Lean-formalisierte Algorithmen, keine Peer-Review, eine Fachwelt, die ihre konditionalen Ergebnisse neu sortiert. Wer die ETH in einem Text noch als geltende Annahme zitiert, zitiert den Stand vor Oktober."
+  },
+  {
+   "t": "p",
+   "x": "Zur Vorgeschichte und zu den beiden anderen Mathematik-Meldungen von OpenAI: [OpenAI meldet KI-Beweise zu ETH, Kakeya und QCD](/artikel/openai-eth-widerlegung-kakeya-qcd/). Zum Beweis der Aaronson-Ambainis-Vermutung im selben Jahr: [Was der Beweis bedeutet](/artikel/aaronson-ambainis-vermutung-beweis-erklaert/)."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+   "publisher": "Quanta Magazine",
+   "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "A 2^o(n) Time Algorithm for 3-SAT (Paper und Lean-Formalisierung)",
+   "publisher": "GitHub / Anthropic",
+   "url": "https://github.com/anthropics/formal-math/blob/main/eth/README.md",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "openai/math (Repositorium mit Lean-Formalisierungen)",
+   "publisher": "GitHub / OpenAI",
+   "url": "https://github.com/openai/math",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Anthropic: Claude also refuted the Exponential Time Hypothesis",
+   "publisher": "Skimwire",
+   "url": "https://www.skimwire.com/anthropic-claude-refutes-exponential-time-hypothesis/",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "AI overturns ETH",
+   "publisher": "Horizons, National University of Singapore",
+   "url": "https://horizons.comp.nus.edu.sg/stories/ai-overturns-eth/full.html",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist die ETH jetzt sicher widerlegt?",
+   "a": "Es liegen zwei unabhängige, öffentlich dokumentierte und formalisierte Algorithmen vor, die 3-SAT subexponentiell lösen. Ein Journal-Review fehlt. Bis dahin gilt: sehr ernst zu nehmen, aber nicht abschließend begutachtet."
+  },
+  {
+   "q": "Wird 3-SAT jetzt praktisch schneller gelöst?",
+   "a": "Nicht zwangsläufig. Die Ergebnisse sind asymptotisch: Sie sagen, wie die Laufzeit mit der Problemgröße wächst, nicht wie schnell ein konkreter Solver auf einer konkreten Formel ist. Manche Techniken dürften langfristig in Solver wandern."
+  },
+  {
+   "q": "Sind meine verschlüsselten Daten jetzt unsicher?",
+   "a": "Es gibt keinen bekannten Angriff, der daraus unmittelbar folgt. Betroffen sind Härteannahmen, auf denen Sicherheitsbeweise ruhen. Die Forschung dazu läuft erst seit Wochen."
+  },
+  {
+   "q": "Was ist der Unterschied zwischen ETH und P gegen NP?",
+   "a": "Die ETH ist eine viel stärkere, konkretere Annahme über 3-SAT. P gegen NP ist die allgemeinere Frage, ob jedes leicht prüfbare Problem auch leicht lösbar ist. Die ETH-Widerlegung widerlegt P ungleich NP nicht, untergräbt aber die Intuition dahinter."
+  }
+ ],
+ "related": [
+  "openai-eth-widerlegung-kakeya-qcd",
+  "aaronson-ambainis-vermutung-beweis-erklaert",
+  "qcd-yang-mills-openai-beweis-erklaert",
+  "psi-unveroeffentlichtes-anthropic-modell-beweis"
+ ],
+ "lang": "de",
+ "seo_title": "Exponential Time Hypothesis widerlegt: einfach erklärt",
+ "seo_desc": "Exponential Time Hypothesis (ETH): Bedeutung, Widerlegung durch OpenAI und Anthropic, Folgen für Kryptografie und was noch offen ist."
+}

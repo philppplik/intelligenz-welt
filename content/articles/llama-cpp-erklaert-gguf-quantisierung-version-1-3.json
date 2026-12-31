@@ -1,0 +1,234 @@
+{
+ "slug": "llama-cpp-erklaert-gguf-quantisierung-version-1-3",
+ "title": "llama.cpp erklärt: GGUF, Quantisierung und was Version 1.3 bringt",
+ "dek": "llama.cpp lässt Sprachmodelle lokal laufen. Der Überblick zu GGUF, Quantisierung und Backends, zu den Neuerungen bis Version 1.3.0 und zu den Grenzen im Alltag.",
+ "section": "tools",
+ "type": "explainer",
+ "published": "2026-12-31T16:14:00+01:00",
+ "modified": "2026-12-31T16:14:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "llama.cpp",
+  "GGUF",
+  "Quantisierung",
+  "Lokale KI",
+  "Open Source"
+ ],
+ "key_takeaways": [
+  "llama.cpp ist die C/C++-Bibliothek, auf der viele lokale KI-Apps laufen; seit dem 13. November 2026 ist ihre öffentliche C-Schnittstelle semantisch versioniert.",
+  "Version 1.3.0 vom 31. Dezember 2026 bringt einen Dienstmodus für llama-server, einen Cache auf der Platte und neue Modellarchitekturen.",
+  "GGUF ist ein Behältnis für Gewichte, Tokenizer und Metadaten, keine Modellfamilie; die Quantisierung entscheidet über Speicherbedarf und Qualitätsverlust.",
+  "Ob ein Modell schnell läuft, hängt an Speicherbandbreite, Backend und Kontextlänge, nicht an der Parameterzahl allein."
+ ],
+ "hero": {
+  "alt": "Dunkle Schaltkreisfläche mit gestapelten Datenblöcken, die sich in kleinere, dichtere Blöcke auflösen",
+  "caption": "Vom vollen Gewicht zum kleineren Paket: Quantisierung in Schichten, schematisch gezeichnet.",
+  "ai_generated": false,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Wer heute ein Sprachmodell auf dem eigenen Rechner startet, landet fast immer bei llama.cpp, oft ohne es zu merken. Ollama, LM Studio, Jan und viele kleinere Apps setzen auf die C++-Bibliothek oder liefern sie mit. Am 13. November 2026 hat das Projekt Version 1.0 erreicht, am 31. Dezember 2026 folgte Version 1.3.0 [2, 5]. Grund genug für einen Überblick: was die Bibliothek tut, was GGUF und Quantisierung bedeuten und wo im Alltag die Grenzen liegen."
+  },
+  {
+   "t": "h2",
+   "x": "Was llama.cpp ist"
+  },
+  {
+   "t": "p",
+   "x": "llama.cpp ist eine Inferenz-Bibliothek in C und C++, 2023 von Georgi Gerganov als Portierung der ersten offenen LLaMA-Gewichte gestartet, zunächst für reine CPU-Ausführung. Sie lädt Gewichte, baut den Rechengrafen und gibt Token für Token aus. Die Tensor-Operationen liegen in der Schwesterbibliothek ggml. Trainieren kann sie nichts, eine Oberfläche bringt sie nicht mit [1]."
+  },
+  {
+   "t": "p",
+   "x": "Ausgeliefert werden mehrere Werkzeuge: llama-cli für den Chat im Terminal, llama-server mit OpenAI-kompatiblen Endpunkten und llama-bench für Messungen. Laut dem Team unterstützt die Bibliothek mehr als 150 Architekturvarianten und alle gängigen Speculative-Decoding-Verfahren [2]. Genau diese Breite ist der Grund, warum andere Programme sie als Unterbau wählen, statt selbst Kerne für jede neue Modellarchitektur zu schreiben."
+  },
+  {
+   "t": "h2",
+   "x": "GGUF: eine Datei für Gewichte und Metadaten"
+  },
+  {
+   "t": "p",
+   "x": "GGUF bündelt Gewichte, Tokenizer und Metadaten in einer Datei und löste 2023 das ältere GGML-Format ab. Für den Betrieb ist das praktisch: Die Datei lässt sich speicherkartiert einbinden, ein Metadatenfeld nennt Architektur und Quantisierung, und ein Werkzeug kann vor dem Laden prüfen, ob die Laufzeit die Architektur kennt. GGUF ist deshalb kein Modell, sondern ein Behältnis. Dieselben Gewichte gibt es oft in mehreren GGUF-Varianten, die sich nur in der Quantisierung unterscheiden."
+  },
+  {
+   "t": "h2",
+   "x": "Quantisierung: was Q4_K_M bedeutet"
+  },
+  {
+   "t": "p",
+   "x": "Quantisierung senkt die Bits pro Gewicht. Aus 16 Bit werden zum Beispiel knapp 5, das Paket schrumpft auf rund ein Drittel, und das Modell passt eher in eine Grafikkarte. Der Preis ist Qualität, und der ist nicht bei jeder Aufgabe gleich sichtbar. Die K-Quantisierungen mischen Genauigkeiten innerhalb einer Schicht: wichtige Teile bleiben höher aufgelöst, der Rest wird gröber gespeichert."
+  },
+  {
+   "t": "table",
+   "caption": "Grobe Richtwerte für gängige K-Quantisierungen. Die Dateigröße hängt zusätzlich vom Modell ab; Qualitätsverluste zeigen sich je nach Aufgabe unterschiedlich stark.",
+   "head": [
+    "Quantisierung",
+    "Bits je Gewicht (ca.)",
+    "Typischer Einsatz"
+   ],
+   "rows": [
+    [
+     "Q8_0",
+     "8,5",
+     "wenn Speicher reichlich da ist und Qualität zählt"
+    ],
+    [
+     "Q6_K",
+     "6,6",
+     "guter Kompromiss auf 16 GB und mehr"
+    ],
+    [
+     "Q5_K_M",
+     "5,7",
+     "Mittelweg zwischen Größe und Treue"
+    ],
+    [
+     "Q4_K_M",
+     "4,8",
+     "übliche Wahl für 8 bis 16 GB Speicher"
+    ],
+    [
+     "Q3_K_M",
+     "3,9",
+     "wenn es knapp wird, mit spürbaren Verlusten"
+    ],
+    [
+     "Q2_K",
+     "2,6",
+     "Notlösung für sehr kleine Geräte"
+    ]
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Für den Speicherbedarf zählt nicht die Downloadgröße allein: Kontext, Zwischenspeicher und die Laufzeit kommen dazu. Wie sich das zusammensetzt, steht im Ratgeber [Speicherbedarf lokaler Modelle](/artikel/lokale-ki-modelle-ram-vram-kontext-speicher/)."
+  },
+  {
+   "t": "h2",
+   "x": "Version 1.0: das Stabilitätsversprechen"
+  },
+  {
+   "t": "p",
+   "x": "Der Sprung auf 1.0 im November war vor allem ein Versprechen an Entwickler: Die öffentliche C-Schnittstelle folgt jetzt semantischer Versionierung. Ein Major-Sprung bedeutet inkompatible Änderungen, ein Minor rückwärtskompatible Funktionen und neue Modelle, ein Patch Fehlerkorrekturen. Wer auf llama.cpp baut, kann eine Major-Version festpinnen, statt dem master-Branch zu folgen [2][3]."
+  },
+  {
+   "t": "p",
+   "x": "Bemerkenswert offen war der Hinweis, dass die 1.0 selbst 35 veraltete Funktionen entfernt und Teile der Schnittstelle umbenannt hat. Das Stabilitätsversprechen gilt für die Zukunft, nicht für den Wechsel auf 1.0. Dazu kam ein breites Vertriebsnetz: Docker, Debian-Pakete, Homebrew, conda-forge, MacPorts, Winget und ein XCFramework für iOS und macOS, dazu eine Testinfrastruktur mit eigenen Runnern von NVIDIA, AMD, Qualcomm, Arm, IBM und Intel [2]."
+  },
+  {
+   "t": "h2",
+   "x": "1.2 und 1.3: Dienstmodus, Cache und neue Modelle"
+  },
+  {
+   "t": "p",
+   "x": "Version 1.2.0 vom 16. Dezember ergänzte einen Dienstmodus für den Inferenzserver: ein Kontrollsocket, eigene Verwaltungsbefehle und Servicerouten, dazu ein Entladen mit Warteoption und eine ehrlichere Kennzeichnung von Antworten, die an einem Limit abbrechen [4]. Version 1.3.0 vom 31. Dezember baut darauf auf: Der Dienstmodus trägt jetzt den Befehl llama serve, der Experten-Cache kann auf die Platte ausweichen, Teile des KV-Caches lassen sich auslagern, Aktivierungen laufen in BF16, und der Server behält Prompt-Caches über Neustarts [5]."
+  },
+  {
+   "t": "p",
+   "x": "Dazu kommen neue Architekturen im selben Release, unter anderem GLM-5.4, MiniCPM-o 5.5 und Mistral NemoChonk, sowie ggml in Version 1.4.0. Wer lokal mehrere Anwendungen mit Modellen versorgt, ist damit näher an dem, was bisher nur größere Serving-Stacks boten."
+  },
+  {
+   "t": "h2",
+   "x": "So sieht der Einstieg aus"
+  },
+  {
+   "t": "p",
+   "x": "Die folgenden Zeilen sind Beispiele, keine vollständige Anleitung. Die Optionen hängen am Build und ändern sich zwischen Versionen; die verbindliche Auskunft gibt die Hilfe des jeweiligen Programms."
+  },
+  {
+   "t": "code",
+   "x": "# Chat im Terminal, alle Layer auf die GPU\nllama-cli -m modell-Q4_K_M.gguf -ngl 99 -c 8192\n\n# Lokaler Server mit OpenAI-kompatibler Schnittstelle\nllama-server -m modell-Q4_K_M.gguf --host 127.0.0.1 --port 8080 -ngl 99"
+  },
+  {
+   "t": "p",
+   "x": "-ngl legt fest, wie viele Schichten auf die Grafikkarte wandern, -c die Kontextlänge. Beides ist ein Kompromiss: Mehr Layer auf der GPU sind schneller, kosten aber Speicher, den der Kontext ebenfalls braucht."
+  },
+  {
+   "t": "h2",
+   "x": "Wo die Grenzen liegen"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Die Ausgabegeschwindigkeit hängt an der Speicherbandbreite. Ein Modell mit mehr Parametern ist nicht automatisch langsamer, wenn es dünn besetzt rechnet.",
+    "Langer Kontext kostet Speicher, oft mehr als ein größeres Quant. Wer 32K Kontext braucht, sollte zuerst den Kontext senken, nicht die Genauigkeit.",
+    "Die Bibliothek ist schnell, aber nicht automatisch gut eingestellt: Thread-Anzahl, Batch-Größe und Backend entscheiden mit.",
+    "Ein stabiles C-API-Versprechen bedeutet nicht, dass sich Kommandozeilen-Optionen genauso verhalten."
+   ]
+  },
+  {
+   "t": "callout",
+   "title": "Einordnung",
+   "x": "llama.cpp ist kein Produkt mit Support, sondern Infrastruktur, die von sehr vielen Projekten getragen wird. Wer es direkt einsetzt, sollte die Version pinnen, den Speicherbedarf am eigenen Gerät messen und die eigene Aufgabe als Maßstab nehmen, nicht einen Benchmark aus dem Netz."
+  },
+  {
+   "t": "h2",
+   "x": "Was das für dich heißt"
+  },
+  {
+   "t": "p",
+   "x": "Für den Einstieg reicht meist ein fertiges Paket aus einer App. Wer mehr Kontrolle will, pinnt eine Major-Version, wählt die Quantisierung nach dem tatsächlich freien Speicher und prüft mit einer eigenen Testaufgabe, ob das kleinere Paket noch trägt. Für die Frage, welche Modelle überhaupt lokal sinnvoll sind, hilft der Überblick im [Ratgeber lokale KI](/wissen/ki-lokal/)."
+  }
+ ],
+ "sources": [
+  {
+   "title": "llama.cpp (Repository und Dokumentation)",
+   "publisher": "GitHub / ggml-org",
+   "url": "https://github.com/ggml-org/llama.cpp",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "llama.cpp v1.0.0: A stronger foundation",
+   "publisher": "Hugging Face / ggml-org",
+   "url": "https://huggingface.co/blog/ggml-org/llama-cpp-v1",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "v1.0.0 release notes",
+   "publisher": "GitHub / ggml-org",
+   "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "v1.2.0 release notes",
+   "publisher": "GitHub / ggml-org",
+   "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.2.0",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "v1.3.0 release notes",
+   "publisher": "GitHub / ggml-org",
+   "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ist llama.cpp dasselbe wie Ollama?",
+   "a": "Nein. Ollama ist eine Anwendung mit eigenem Modellkatalog und eigener Verwaltung; im Hintergrund nutzt sie häufig llama.cpp als Laufzeit. Wer llama.cpp direkt verwendet, bekommt mehr Einstellungen und weniger Bequemlichkeit."
+  },
+  {
+   "q": "Welche Quantisierung passt zu 16 GB Speicher?",
+   "a": "Meist Q4_K_M, bei kleineren Modellen auch Q5_K_M oder Q6_K. Entscheidend ist der frei verfügbare Speicher nach Abzug von Kontext und System, nicht die Zahl auf der Verpackung. Mit einer eigenen Testaufgabe lässt sich prüfen, ob das kleinere Paket reicht."
+  },
+  {
+   "q": "Läuft llama.cpp ohne Grafikkarte?",
+   "a": "Ja. Die Bibliothek ist für CPU-Ausführung entstanden. Ohne GPU ist die Ausgabe langsamer, und die Speicherbandbreite des Rechners wird zum bestimmenden Wert."
+  },
+  {
+   "q": "Bricht Version 1.0 alten Code?",
+   "a": "Kann sein. Die 1.0 hat selbst 35 veraltete Funktionen entfernt und Schnittstellen umbenannt. Das Versprechen stabiler Versionierung gilt für künftige Sprünge, nicht rückwirkend für den Wechsel."
+  }
+ ],
+ "related": [
+  "llama-cpp-1-0-stabile-api-semantische-versionen",
+  "llama-cpp-1-2-service-modus-modellverwaltung",
+  "lokale-ki-modelle-ram-vram-kontext-speicher",
+  "hy-mt3-gguf-lokale-uebersetzung-llama-cpp"
+ ],
+ "lang": "de",
+ "seo_title": "llama.cpp 1.3: GGUF, Quantisierung und Neuerungen erklärt",
+ "seo_desc": "llama.cpp 1.3.0, GGUF und Quantisierung erklärt: was sich seit 1.0 geändert hat, welches Quant zu welchem Speicher passt und wo die Grenzen liegen."
+}
