@@ -241,6 +241,10 @@ emit_glossar(page, OUT, BASE)
 # Schwerpunkt ChatGPT fuer Unternehmen: /chatgpt-business/ + /chatgpt-unternehmensprofil/ (tools/iw_chatgpt_business.py).
 from iw_chatgpt_business import emit as emit_chatgpt_business
 emit_chatgpt_business(page, OUT, BASE)
+# Unternehmens-Bereiche (/openai/, /google/, /mistral/, /deepseek/, /spacexsi/, /microsoft/, /meta/, /alibaba/).
+# Hub, Modelluebersicht, Unternehmens-/Finanzseite und FAQ je Anbieter (tools/iw_company_areas.py).
+from iw_company_areas import build as build_company_areas
+build_company_areas(page, OUT, BASE)
 # Search index: last step of the build, so it also indexes pages created by the passes above.
 
 # Curated versioned portraits, after editorial pages and the local search index.
