@@ -64,3 +64,14 @@ Alle Motive stammen von der Eigentümerseite oder dem offiziellen Brand-/Presski
 Nicht eingebaut, weil keine belastbare Quelle: Apple (Logo-Nutzung nur mit Lizenz), Adobe (Brand-Seite nicht erreichbar), Ideogram, Unsloth, Picsart (Bot-Sperren), OpenBMB (Verbindungsabbrüche), StepFun (Seite ohne abrufbares Logo), Shanghai AI Lab (Domain nicht erreichbar), Meituan (nur Maskottchen auffindbar), Kunlun Tech/Skywork (nur 80-px-Icon eines anderen Produkts).
 
 Technischer Hinweis: Für weiße Logos liest `tools/portraits.py` das Manifest-Feld `dark` und rendert die Kachel auf `#161616` (`.p-logo-dark`); die Assets selbst werden nicht umgefärbt. Dateiherkunft, Abrufdatum und SHA256 stehen in `content/portrait-logos/manifest.json`.
+
+### Nachtrag Unternehmens-Porträts, 31.12.2026 (zweite Runde)
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| inception-labs | https://www.inceptionlabs.ai/ | Wortmarke als Inline-SVG der offiziellen Website, Farbe auf Schwarz gesetzt | Markenrechtliche Schutzschwelle prüfen; keine Partnerschaft implizieren |
+| fortytwo | https://fortytwo.network/ | Wortmarke als Inline-SVG der offiziellen Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| cenia | https://cenia.cl/ | Offizielles Logo der Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| llm-jp | https://llm-jp.nii.ac.jp/ | Offizielle Bildmarke des LLM-jp-Zentrums (llmc.nii.ac.jp); die Wortmarke der Datei ist weiß und auf hellem Grund nicht sichtbar, daher nur die Bildmarke | Markenrechtliche Schutzschwelle prüfen |
+
+Nicht eingebaut in dieser Runde: Feagine (Wortmarke steht nur als Fließtext im Seiten-Code, kein Bild-Asset), Thinking Machines und Third Intelligence (kein Logo-Asset auf der Eigentümerseite, nur Text-Wortmarke). Zyphra und Gradium haben im selben Lauf bereits ein Logo aus paralleler Arbeit erhalten und blieben hier unangetastet.
