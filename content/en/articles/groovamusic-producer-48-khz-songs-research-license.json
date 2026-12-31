@@ -1,0 +1,134 @@
+{
+  "slug": "groovamusic-producer-48-khz-songs-research-license",
+  "lang": "en",
+  "type": "news",
+  "title": "GroovaMusic Producer Makes 48 kHz Stereo Songs, Research Only",
+  "dek": "Ant Group's inclusionAI released the Producer weights and inference code for GroovaMusic on 30 December 2026: style prompt plus structured lyrics in, a complete 48 kHz stereo song out, under a non-commercial academic research licence.",
+  "published": "2026-12-31T08:02:31+01:00",
+  "modified": "2026-12-31T08:02:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "GroovaMusic",
+    "AI music generation",
+    "text to music",
+    "inclusionAI",
+    "Ant Group",
+    "open weights",
+    "48 kHz",
+    "music AI",
+    "research licence"
+  ],
+  "key_takeaways": [
+    "inclusionAI released the inference code and pretrained weights for Producer, the audio-making half of GroovaMusic, the model card states. [1]",
+    "Producer takes a style prompt and structured lyrics and returns a complete 48 kHz stereo song, saved as a WAV file by the example script. [1]",
+    "The other half, Composer, which turns text or image requests into style prompts and lyrics, is not included in this release. [1][2]",
+    "The technical report was submitted to arXiv on 30 December 2026 and describes continuous music representations instead of quantized tokens. [2]",
+    "The licence allows only non-commercial academic research: commercial use, production deployment and hosted generation services are prohibited. [1][3]",
+    "The model card gives no guarantee of factual, stylistic, lyric or copyright correctness, and output can vary with hardware and software versions. [1]"
+  ],
+  "hero": {
+    "alt": "An empty recording room in evening window light with an acoustic guitar on a stand, a studio microphone on a boom arm, an upright piano and shelves of unmarked instrument cases behind",
+    "caption": "A song generator whose released half starts where the lyrics and style prompt are already written. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "GroovaMusic is Ant Group inclusionAI's end-to-end music generation agent, built to turn a request in text, images or both into a coherent full-length song. [1] What you can download now is half of that system. The model card says the team released the inference code and pretrained weights for Producer, an autoregressive model that generates complete 48 kHz stereo songs from a style prompt and structured lyrics. [1] The planning and agent orchestration around it, including Composer, are explicitly not part of this release. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What Producer takes in and puts out"
+    },
+    {
+      "t": "p",
+      "x": "The input is two strings: a style prompt and lyrics, with section tags such as intro, verse, chorus, bridge and outro marking the song structure. [1] The output is a 48 kHz stereo waveform, which the command-line example saves as song.wav. [1] An optional mode adds intermediate ABC planning, a text notation for the melody, through the same inference interface. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Input: one style prompt plus structured lyrics with section tags. [1]",
+        "Output: a complete 48 kHz stereo song as a WAV file. [1]",
+        "Checkpoint: a groova directory with the Producer weights and tokenizer, plus an msvae directory with the waveform decoder. [1]",
+        "Setup: clone the GitHub repository, install the requirements, download the full model repository with the Hugging Face CLI, then run infer.py. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Inside, Producer runs in three stages, according to the model card: a language model conditions generation on the style prompt and lyrics, an autoregressive model generates continuous acoustic representations, and the Msvae decoder converts those representations into the 48 kHz stereo waveform. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why continuous representations are the bet"
+    },
+    {
+      "t": "p",
+      "x": "The technical report, submitted to arXiv on 30 December 2026, frames the design choice plainly. [2] Producer uses continuous music representations to avoid the fine acoustic detail that quantization into discrete tokens loses. [2] The trade-off is stability: predicting continuous values step by step can accumulate error and degrade, or even collapse, the latter half of a piece, the authors write. [2] Their stated countermeasures are a semantically rich music representation, supervision and perturbation during pre-training, ABC-based chain-of-thought reasoning and multiple rounds of reinforcement learning. [2] Those are the makers' claims from their own experiments, including favourable subjective ratings from their in-house experts, not an independent evaluation. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Research only, and that is not fine print"
+    },
+    {
+      "t": "p",
+      "x": "The GroovaMusic Academic Research License, copyright 2026 Ant Group, grants a royalty-free licence solely for non-commercial academic research, including experiments, evaluation, system comparison and reproduction of published findings. [3] It prohibits any commercial purpose, production use whether or not a fee is charged, and offering the model through an API, website or app that generates music for others. [3] It also bars using the materials or outputs to train another AI model, except for derivatives that stay under the same licence or detectors for AI-generated audio. [3] Third-party components keep their upstream licences. [1][3]"
+    },
+    {
+      "t": "p",
+      "x": "The model card is equally direct about limits: generated content can vary across hardware, dependency versions, attention kernels and inference backends, and the model does not guarantee factual, stylistic, lyric or copyright correctness. [1] Users are responsible for the prompts, lyrics, references and generated audio they use or distribute. [1] So the practical read is narrow and clear: researchers can now run and inspect a 48 kHz song generator locally, while anyone who wanted a product, a hosted service or the full text-and-image agent still has neither the licence nor the missing Composer half."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is GroovaMusic Producer?",
+      "a": "The released audio-making half of inclusionAI's GroovaMusic agent: an autoregressive model that turns a style prompt and structured lyrics into a complete 48 kHz stereo song. [1]"
+    },
+    {
+      "q": "Is the whole GroovaMusic agent downloadable?",
+      "a": "No. Composer and the planning and agent orchestration are not included in this release, the model card states. [1]"
+    },
+    {
+      "q": "What do you feed it?",
+      "a": "A style prompt and lyrics as two strings, with section tags such as intro, verse, chorus, bridge and outro. [1]"
+    },
+    {
+      "q": "Can you use it commercially?",
+      "a": "No. The GroovaMusic Academic Research License allows only non-commercial academic research and prohibits commercial use, production deployment and hosted generation services. [3]"
+    },
+    {
+      "q": "When was the technical report published?",
+      "a": "It was submitted to arXiv on 30 December 2026 as arXiv:2612.48515. [2]"
+    },
+    {
+      "q": "What limits does the model card state?",
+      "a": "Output can vary with hardware and software versions, and there is no guarantee of factual, stylistic, lyric or copyright correctness. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/GroovaMusic model card",
+      "publisher": "inclusionAI on Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/GroovaMusic",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "GroovaMusic: An End-to-End Music Generation Agent Built Around a Stable Autoregressive Text-to-Music Model with Continuous Representations",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.48515",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "GroovaMusic Academic Research License (LICENSE.txt)",
+      "publisher": "Ant Group via Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/GroovaMusic/blob/main/LICENSE.txt",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "GroovaMusic project page",
+      "publisher": "inclusionAI",
+      "url": "https://www.inclusion-ai.org/GroovaMusic/",
+      "accessed": "2026-12-31"
+    }
+  ]
+}
