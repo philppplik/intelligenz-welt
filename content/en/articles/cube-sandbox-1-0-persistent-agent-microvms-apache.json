@@ -1,0 +1,121 @@
+{
+  "slug": "cube-sandbox-1-0-persistent-agent-microvms-apache",
+  "lang": "en",
+  "type": "news",
+  "title": "Cube Sandbox 1.0 Preview: Persistent MicroVMs for AI Agents",
+  "dek": "Tencent Cloud previewed Cube Sandbox 1.0 on 31 December 2026: Apache 2.0 agent sandboxes in dedicated-kernel microVMs that pause, snapshot, clone and recover across cluster nodes.",
+  "published": "2026-12-31T15:58:59+01:00",
+  "modified": "2026-12-31T15:58:59+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Cube Sandbox",
+    "Tencent Cloud",
+    "AI agents",
+    "microVM",
+    "sandbox",
+    "Kubernetes",
+    "E2B",
+    "open source",
+    "Apache 2.0"
+  ],
+  "key_takeaways": [
+    "Tencent Cloud previewed the upcoming general availability of Cube Sandbox 1.0 on 31 December 2026; it is a preview of a future GA release, not the GA itself. [1]",
+    "Each sandbox runs in a microVM with a dedicated operating system kernel, built on RustVMM and KVM, and Tencent reports an average cold start under 60 ms in a bare-metal benchmark. [1][2]",
+    "Version 1.0 pairs persistent workspaces with cluster operations: pause and resume, snapshots, parallel cloning, rollback, cross-node recovery and staged Kubernetes upgrades. [1]",
+    "The limits are stated plainly: cold rebuilds after a host failure do not restore process memory, and pause-resume upgrades require clients to reconnect. [1]",
+    "The project is Apache 2.0, E2B SDK compatible, and Tencent says the underlying technology has handled about 10 billion production invocations. [1][2]",
+    "Benchmark numbers are vendor-measured and environment-dependent; the Cubestor report itself warns they are not performance guarantees for other setups. [3]"
+  ],
+  "hero": {
+    "alt": "A transparent blue-tinted glass cube enclosure holding a small server rack in a data-center aisle, with rows of dark server cabinets receding behind it in evening window light",
+    "caption": "One isolated cube per agent: Cube Sandbox 1.0 promises persistent microVM workspaces that pause and resume. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "AI agents that run code need somewhere safe to run it, and increasingly they need that place to survive between steps. On 31 December 2026 Tencent Cloud previewed the upcoming general availability release of Cube Sandbox 1.0, its open-source elastic sandbox platform for AI agents. [1] The pitch is a shift in emphasis: the April 2026 open-source release gave agents an isolated environment for running code and calling tools, while 1.0 adds persistent execution environments plus the tools to deploy, monitor and maintain them across a production cluster. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A dedicated kernel per agent, started in milliseconds"
+    },
+    {
+      "t": "p",
+      "x": "Cube Sandbox is built on RustVMM and Kernel-based Virtual Machine (KVM), so each sandbox runs in a microVM with its own operating system kernel rather than sharing a host kernel. [1][2] Tencent reports that in a published bare-metal benchmark a single sandbox cold-started in under 60 ms on average, and the repository adds the fine print: 60 ms at single concurrency, and under 50 concurrent creations an average of 67 ms with P95 at 90 ms and P99 at 137 ms. [1][2] Memory overhead is put at under 5 MB per sandbox through copy-on-write sharing and Linux DAMON reclaim, measured with sandbox specifications up to 32 GB. [2] All of these figures are vendor-reported."
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Persistent workspaces: preserve state for long-running agents, pause idle sandboxes, resume eligible ones on compatible nodes after state synchronisation. [1]",
+        "Snapshots and cloning: snapshot a running sandbox without shutting it down, explore several branches from one checkpoint, roll back in milliseconds under tested conditions. [1]",
+        "Recovery and upgrades: rebuild eligible sandboxes on healthy nodes after a host failure and upgrade Kubernetes compute nodes in batches. [1]",
+        "Isolation: dedicated kernel per sandbox, managed service credentials kept outside the sandbox, eBPF-based network isolation and egress filtering. [1][2]",
+        "Operations: single-node, Kubernetes, hybrid or offline deployment, built-in web console, OpenTelemetry traces, metrics, logs and lifecycle webhooks. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What the benchmark report actually measured"
+    },
+    {
+      "t": "p",
+      "x": "The numbers behind the preview come with their own caveats, which is to Tencent's credit. Its Cubestor multi-node benchmark ran on a three-node cluster of Tencent Cloud PVM instances with 16 vCPU AMD EPYC 9754 processors and 32 GiB of memory each, using 2 vCPU and 2000 MiB sandboxes on version 0.9.0. [3] In that setup, local template start averaged 189.4 ms at single concurrency and 243.1 ms at concurrency 10, local resume 175.4 ms, and cross-node resume 767.7 ms, each across 10 valid samples per cell. [3] The report warns up front that results depend heavily on hardware, network, template contents and cache state and should not be read as guarantees for other environments. [3] Note also that these lifecycle figures are far above the under-60-ms cold-start headline, which comes from a different bare-metal test. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Limits worth knowing before the GA"
+    },
+    {
+      "t": "p",
+      "x": "Tencent states two operational constraints in the announcement itself: cold cross-node rebuilds after a host failure do not restore live process memory, and node upgrades that rely on pause and resume require clients to reconnect. [1] In other words, persistence protects files and runtime state, not a running process through a host loss. The practical entry point is compatibility: the platform is E2B SDK compatible, and the repository claims switching from E2B Cloud takes one environment variable with zero client code changes, a vendor claim teams should verify against their own templates. [2] Tencent says the technology has handled approximately 10 billion production invocations, the project is Apache 2.0, listed in the CNCF Landscape, and the repository showed 13,794 stars when checked. [1][2] For platform teams running coding or research agents for hours at a time, 1.0 is the release to watch, with the GA date still to come. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is Cube Sandbox 1.0?",
+      "a": "The upcoming general availability release of Tencent Cloud's open-source sandbox platform for AI agents, previewed on 31 December 2026. The GA itself has not shipped yet. [1]"
+    },
+    {
+      "q": "How is each sandbox isolated?",
+      "a": "Each sandbox runs in a microVM with a dedicated operating system kernel, built on RustVMM and KVM, with managed credentials kept outside the sandbox. [1][2]"
+    },
+    {
+      "q": "How fast does it start?",
+      "a": "Tencent reports an average cold start under 60 ms in a bare-metal benchmark at single concurrency; at 50 concurrent creations the repository reports 67 ms average, 90 ms P95 and 137 ms P99. [1][2]"
+    },
+    {
+      "q": "What does persistence cover, and what does it not?",
+      "a": "Workspaces preserve files and runtime state across pause and resume, and snapshots support cloning and rollback. Cold rebuilds after a host failure do not restore process memory. [1]"
+    },
+    {
+      "q": "Is it compatible with existing agent code?",
+      "a": "It is E2B SDK compatible; the repository claims switching from E2B Cloud needs one environment variable and no client code changes. [2]"
+    },
+    {
+      "q": "Under which licence is it released?",
+      "a": "Apache 2.0. Tencent says the underlying technology has handled about 10 billion production invocations. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Tencent Cloud Previews Cube Sandbox 1.0, an Open-Source Sandbox Platform for AI Agents at Scale",
+      "publisher": "PR Newswire / Tencent Cloud",
+      "url": "https://www.prnewswire.com/news-releases/tencent-cloud-previews-cube-sandbox-1-0--an-open-source-sandbox-platform-for-ai-agents-at-scale-302975794.html",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TencentCloud/CubeSandbox repository",
+      "publisher": "GitHub",
+      "url": "https://github.com/TencentCloud/CubeSandbox",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "CubeSandbox Cubestor Multi-Node Performance Benchmark",
+      "publisher": "CubeSandbox",
+      "url": "https://cubesandbox.com/blog/posts/2026-12-04-cubesandbox-cubestor-perf-benchmark",
+      "accessed": "2026-12-31"
+    }
+  ]
+}
