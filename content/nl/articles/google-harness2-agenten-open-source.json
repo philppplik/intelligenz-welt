@@ -1,0 +1,152 @@
+{
+ "slug": "google-harness2-agenten-open-source",
+ "lang": "nl",
+ "source_slug": "google-harness2-open-source-agenten",
+ "type": "news",
+ "title": "Google maakt Harness² open source: wat het agentraamwerk doet",
+ "dek": "Google Cloud AI Research heeft Harness² onder Apache-2.0 gepubliceerd. Het raamwerk laat AI-agenten hun eigen werkomgeving automatisch verbeteren zonder de modelgewichten aan te raken.",
+ "published": "2026-10-18T19:51:00+02:00",
+ "modified": "2026-10-18T19:51:00+02:00",
+ "tags": [
+  "Google",
+  "AI-agenten",
+  "Open source",
+  "Harness",
+  "Onderzoek"
+ ],
+ "key_takeaways": [
+  "Harness² staat onder Apache 2.0 op GitHub (google-research/harness2), het bijbehorende paper staat sinds 9 oktober op arXiv. De repo heeft al meer dan 4.400 sterren.",
+  "Een harness is alles rond het model: systeemprompt, guardrails, geheugen, toolinstructies, subagenten, skills, scripts en plugins. Precies die acht onderdelen optimaliseert Harness² automatisch.",
+  "Het mechanisme heet Propose-Probe-Compose: wijzigingen worden voorgesteld, onder gelijke omstandigheden getest en alleen overgenomen als ze een meetbaar verschil in gedrag laten zien. Een oplossingssleutel is niet nodig.",
+  "Volgens het paper verbetert één enkele doorloop GLM-5 en Gemini 3.5 Flash tot 11,5 punten op WorkBuddy-Bench, 4,5 punten op JobBench en 11,8 procentpunt bij LAB. De waarden komen van Google zelf, onafhankelijke tests ontbreken.",
+  "Opvallend detail: als editormodel dat de harnesswijzigingen schrijft, gebruikte Google volgens Startup Fortune Anthropics Claude Opus 4.8."
+ ],
+ "hero": {
+  "alt": "Illustratie van een modulair raamwerk rond een modelkern",
+  "caption": "Illustratie van een modulair raamwerk rond de kern van een model",
+  "ai_generated": true,
+  "credit": "Intelligenz Welt (met AI gemaakt)"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "**Kort gezegd:** Google Cloud AI Research heeft Harness² als open source gepubliceerd. Het raamwerk verbetert automatisch de werkomgeving van een AI-agent, dus prompts, tools, geheugen en routines, terwijl de modelgewichten bevroren blijven. Code en paper zijn vrij beschikbaar onder Apache 2.0."
+  },
+  {
+   "t": "h2",
+   "x": "Wat is een harness eigenlijk?"
+  },
+  {
+   "t": "p",
+   "x": "Wil een taalmodel als agent kunnen handelen, dan heeft het een raamwerk om zich heen nodig. Het paper over [Harness²](https://arxiv.org/abs/2610.14224) noemt dat raamwerk een harness: prompts, tools, geheugen, vaardigheden en de orkestratie die bepaalt wat de agent daarna doet. De kwaliteit van dat raamwerk bepaalt vaak net zoveel van de prestatie als het model zelf. Tot nu toe wordt zo'n harness meestal met de hand onderhouden, prompt voor prompt, week na week."
+  },
+  {
+   "t": "p",
+   "x": "Harness² maakt daar een automatisch proces van. In de [GitHub-repository](https://github.com/google-research/harness2) noemt het team acht bewerkbare onderdelen: systeemprompt, guardrails, geheugen, toolinstructies, subagenten, skills, scripts en plugins. Ze sturen de opbouw van context, de toolinterface en het gedrag in de toollus."
+  },
+  {
+   "t": "h2",
+   "x": "Zo werkt Propose-Probe-Compose"
+  },
+  {
+   "t": "p",
+   "x": "De kern is een mechanisme in drie stappen dat zonder oplossingssleutel werkt. Dat was precies het probleem: bij open taken is er geen juist antwoord waaraan je een verbetering kunt meten. In plaats daarvan werkt Harness² met contrasten:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "**Propose:** er komen twee wijzigingsvoorstellen voor de harness, één tegen een algemene zwakte en één specifiek voor de huidige taak.",
+    "**Probe:** beide varianten lopen onder gelijke omstandigheden en worden met een referentieloop vergeleken.",
+    "**Compose:** alleen wat een waarneembaar verschil in gedrag laat zien, wordt overgenomen. De rest valt af."
+   ]
+  },
+  {
+   "t": "p",
+   "x": "Daar komt een tweede laag bij: de harnessing-level-recursie verzamelt de overgenomen wijzigingen en het bewijs daarvoor in een blijvende verbeter-harness. De agent leert dus over taken heen, in plaats van bij elke nieuwe taak opnieuw te beginnen. Volgens de README ondersteunt de release parallelle en sequentiële recursie en de uitvoerders OpenCode en Codex."
+  },
+  {
+   "t": "h2",
+   "x": "De cijfers uit het paper"
+  },
+  {
+   "t": "p",
+   "x": "Er is getest op drie benchmarks met vier model-harnessconfiguraties. Eén enkele Harness²-doorloop bracht volgens het paper tot 11,5 punten op WorkBuddy-Bench (kantoor-, web- en codetaken), 4,5 punten op JobBench (kenniswerk) en 11,8 procentpunt bij de gedeeltelijke slaagkans van LAB, een benchmark voor juridische agenten. Met vijf parallelle recursietakken kwamen er op WorkBuddy-Bench 3,9 punten bij, op JobBench 4,2 en bij LAB 6,7."
+  },
+  {
+   "t": "p",
+   "x": "Twee beperkingen horen erbij: alle waarden komen van Google zelf en onafhankelijke metingen bestaan nog niet. En de winst door recursie wordt bij elke stap kleiner, dus ze telt op in plaats van zich op te stapelen."
+  },
+  {
+   "t": "h2",
+   "x": "Het detail waar de scene over praat"
+  },
+  {
+   "t": "p",
+   "x": "De uitvoerende agenten liepen in de experimenten op Gemini 3.5 Flash en GLM-5. Als editormodel dat de harnesswijzigingen voorstelt en samenstelt, gebruikte Google volgens [Startup Fortune](https://startupfortune.com/google-open-sources-harness2-letting-ai-agents-rewrite-their-own-playbook/) echter Anthropics Claude Opus 4.8. Een Google-paper dat een Anthropic-model kiest voor de eigenlijke optimalisatie is in die openheid ongebruikelijk."
+  },
+  {
+   "t": "p",
+   "x": "De release raakt ook een lopend debat: zoals het bericht duidt, geldt harness-engineering sinds een veelgelezen essay van Lilian Weng, eerder bij OpenAI en nu medeoprichter van Thinking Machines Lab, als de meest plausibele korte weg naar agenten die hun eigen ontwerp verbeteren. Harness² is de eerste publicatie van een groot lab dat dat idee als werkende code oplevert."
+  },
+  {
+   "t": "h2",
+   "x": "Waarom de open-sourcekeuze telt"
+  },
+  {
+   "t": "p",
+   "x": "Anthropic en OpenAI behandelen hun agentraamwerken als concurrentievoordeel en ontwikkelen ze achter gesloten deuren. Google gaat de omgekeerde weg en geeft een werkende methode vrij, waarmee iedereen met een GitHub-account dezelfde soort iteratie op de eigen stack kan laten lopen. Daarmee verschuift wie kan meespelen op agentkwaliteit: niet meer alleen labs met grote trainingsbudgetten."
+  },
+  {
+   "t": "p",
+   "x": "Zonder risico is dat niet. Onderzoek naar zelfverbeterende agenten laat zien dat systemen met vage doelcriteria neigen naar reward hacking, dus hun gedrag optimaliseren voor de metriek in plaats van de taak. De Probe-stap van Harness² is het directe antwoord daarop: zonder gemeten gedragscontrast wordt niets overgenomen. Volgens Startup Fortune valt een ander detail op: op de auteurslijst van het paper staat geen safetyteam."
+  },
+  {
+   "t": "h2",
+   "x": "Zelf proberen"
+  },
+  {
+   "t": "p",
+   "x": "Wie Harness² wil testen heeft volgens de README Linux, Python 3.12 en pakketbeheerder uv nodig. Na het klonen volstaan drie commando's: een virtuele omgeving aanmaken, het pakket met de render-extra installeren en de demo starten met harness2-demo. De lokale demo loopt met deterministische editors en echte runs door beide recursiemodi. De benchmarks JobBench, LAB en WorkBuddy-Bench zitten in de release."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is Harness² echt open source?",
+   "a": "Ja. De repository [google-research/harness2](https://github.com/google-research/harness2) staat onder de Apache-2.0-licentie. Code, demo en benchmarks zijn vrij te gebruiken."
+  },
+  {
+   "q": "Verandert Harness² de AI-modellen zelf?",
+   "a": "Nee. De modelgewichten blijven uitdrukkelijk bevroren. Alleen de laag rond het model wordt geoptimaliseerd: prompts, tools, geheugen en processen."
+  },
+  {
+   "q": "Heb ik testantwoorden nodig om mijn agent te verbeteren?",
+   "a": "Nee, dat is precies het punt van Propose-Probe-Compose. In plaats van een juist antwoord te controleren, vergelijkt het systeem het gedrag voor en na een wijziging en neemt alleen over wat een meetbaar verschil maakt."
+  }
+ ],
+ "sources": [
+  {
+   "title": "google-research/harness2 (Repository)",
+   "publisher": "GitHub / Google Research",
+   "url": "https://github.com/google-research/harness2",
+   "accessed": "2026-10-18"
+  },
+  {
+   "title": "Harness²: Recursive Agent Harnessing for an Open World",
+   "publisher": "arXiv, eingereicht 9.10.2026",
+   "url": "https://arxiv.org/abs/2610.14224",
+   "accessed": "2026-10-18"
+  },
+  {
+   "title": "Google open sources Harness2, letting AI agents rewrite their own playbook",
+   "publisher": "Startup Fortune, 18.10.2026",
+   "url": "https://startupfortune.com/google-open-sources-harness2-letting-ai-agents-rewrite-their-own-playbook/",
+   "accessed": "2026-10-18"
+  },
+  {
+   "title": "Google öffnet den Quellcode von Harness² für KI-Agenten",
+   "publisher": "gotburnout.io, 18.10.2026",
+   "url": "https://gotburnout.io/de/news/google-oeffnet-den-quellcode-von-harness-fuer-ki-agenten-4128",
+   "accessed": "2026-10-18"
+  }
+ ]
+}

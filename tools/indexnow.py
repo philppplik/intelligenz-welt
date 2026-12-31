@@ -81,7 +81,7 @@ def read_state(path=STATE):
 def candidates(out, state, now=None):
     now = now or datetime.now(timezone.utc)
     result = {}
-    for sitemap in ('sitemap.xml', 'en/sitemap.xml'):
+    for sitemap in ('sitemap.xml', 'en/sitemap.xml', 'es/sitemap.xml', 'nl/sitemap.xml'):
         source = out / sitemap
         if not source.is_file():
             continue

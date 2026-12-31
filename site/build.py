@@ -232,6 +232,9 @@ from iw_search_focus import add as add_search_focus
 add_search_focus(OUT, ai, NOW, src_mark)
 from iw_platform import build_platform
 build_platform(page, OUT, BASE)
+# KI-Glossar (/glossar/): Begriffsseiten mit Kurzantwort, FAQ-Schema und Quellen (tools/iw_glossar.py).
+from iw_glossar import emit as emit_glossar
+emit_glossar(page, OUT, BASE)
 # Search index: last step of the build, so it also indexes pages created by the passes above.
 
 # Curated versioned portraits, after editorial pages and the local search index.
@@ -244,6 +247,9 @@ subprocess.check_call([sys.executable,'../tools/en_pilot.py',OUT])
 
 # Reciprocal hreflang between the German and English hubs (idempotent post-pass).
 subprocess.check_call([sys.executable,'../tools/iw_hreflang.py',OUT])
+
+# Weitere Sprachausgaben (/es/, /nl/): Seiten, eigene Sitemaps und Feeds, hreflang-Gruppen.
+subprocess.check_call([sys.executable,'../tools/iw_i18n.py',OUT])
 
 # Author page (Philipp Paulik): built here so the route check sees it, idempotent.
 subprocess.check_call([sys.executable,'../authorpage/authorpage.py','iw',OUT,'--assets','../authorpage/assets'])

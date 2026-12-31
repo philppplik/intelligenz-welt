@@ -1,0 +1,213 @@
+{
+  "stand": "2026-12-31",
+  "terms": [
+    {
+      "slug": "token",
+      "term": "Token",
+      "aliases": ["Tokenisierung"],
+      "group": "grundlagen",
+      "seo_title": "Token: Was ein Token bei KI-Modellen ist und warum es zählt | Intelligenz Welt",
+      "description": "Token einfach erklärt: die kleinste Texteinheit eines Sprachmodells, warum Preise und Kontextfenster in Token gerechnet werden und wie du die Menge schätzt.",
+      "kurz": "Ein Token ist die kleinste Einheit, in die ein Sprachmodell Text zerlegt: meist ein Wortteil, ein kurzes Wort oder ein Satzzeichen. Preise, Kontextfenster und Limits werden in Token gemessen, nicht in Wörtern.",
+      "lead": "Sprachmodelle lesen keinen Text, sondern Zahlenfolgen. Der Schritt dazwischen heißt Tokenisierung: Ein Text wird in Stücke zerlegt, jedes Stück bekommt eine Nummer, und mit diesen Nummern rechnet das Modell. Wer Kosten oder Limits einschätzen will, muss deshalb in Token denken, nicht in Zeichen.",
+      "sections": [
+        {"h": "Wie viel Text ist ein Token?", "t": "Als Faustregel gilt für deutsche Texte ungefähr ein Token pro zwei bis drei Zeichen, also rund 0,6 bis 0,8 Token je Wort. Englische Texte brauchen etwas weniger Token als deutsche, weil gängige englische Wörter häufig in einem Stück im Vokabular stehen. Zahlen, Umlaute, seltene Fachwörter und Code werden dagegen oft in mehrere Token zerlegt. Die exakte Zahl hängt vom Tokenizer des jeweiligen Modells ab: Verschiedene Modellfamilien verwenden unterschiedliche Vokabulare, deshalb ergibt derselbe Text bei zwei Anbietern unterschiedlich viele Token."},
+        {"h": "Warum Token statt Wörter abgerechnet werden", "t": "Die Abrechnung folgt dem Rechenaufwand: Das Modell verarbeitet Token, nicht Wörter. Getrennt gezählt werden üblicherweise Eingabe- und Ausgabetoken, wobei die Ausgabe pro Token teurer ist, weil sie Schritt für Schritt erzeugt wird. Für eine Kostenschätzung rechnest du den Prompt, die erwartete Antwort und bei Chats zusätzlich die mitgeschickte Gesprächshistorie zusammen. Wer Token sparen will, kürzt nicht die Frage, sondern den Ballast: alte Chatverläufe, wiederholte Anweisungen, komplette Dokumente statt der relevanten Abschnitte."},
+        {"h": "Token und Kontextfenster", "t": "Das Kontextfenster eines Modells wird ebenfalls in Token angegeben. Es begrenzt, wie viel Eingabe und Ausgabe zusammen in einem Aufruf Platz haben. Lange Dokumente müssen deshalb entweder gekürzt, in Abschnitte zerlegt oder über eine Suche vorgelagert werden. Mehr dazu im Eintrag <a href=\"/glossar/kontextfenster/\">Kontextfenster</a>."}
+      ],
+      "faq": [
+        {"q": "Wie viele Token hat eine DIN-A4-Seite?", "a": "Eine gut gefüllte deutsche Textseite mit rund 500 Wörtern entspricht grob 350 bis 450 Token. Das ist eine Schätzung; der genaue Wert hängt vom Tokenizer des Modells ab."},
+        {"q": "Sind Token dasselbe wie Wörter?", "a": "Nein. Ein Token kann ein ganzes Wort, ein Wortteil oder nur ein Satzzeichen sein. Deshalb weichen Token-Zahlen und Wortzahlen voneinander ab, bei deutschen Texten meist um den Faktor 1,3 bis 1,6."}
+      ],
+      "related": ["kontextfenster", "quantisierung"],
+      "pillar": "ki-api-kosten",
+      "pillar_label": "KI-API-Kosten richtig verrechnen",
+      "sources": [
+        {"label": "OpenAI: tiktoken (Tokenizer-Bibliothek)", "url": "https://github.com/openai/tiktoken"},
+        {"label": "Google: Machine-Learning-Glossar", "url": "https://developers.google.com/machine-learning/glossary"}
+      ]
+    },
+    {
+      "slug": "kontextfenster",
+      "term": "Kontextfenster",
+      "aliases": ["Context Window", "Kontextlänge"],
+      "group": "grundlagen",
+      "seo_title": "Kontextfenster: Was die Kontextlänge eines KI-Modells begrenzt | Intelligenz Welt",
+      "description": "Kontextfenster erklärt: wie viel Text ein Sprachmodell in einem Aufruf verarbeitet, was bei Überschreitung passiert und wie du lange Dokumente aufteilst.",
+      "kurz": "Das Kontextfenster ist die Textmenge, die ein Sprachmodell in einem Aufruf gleichzeitig verarbeiten kann, gemessen in Token. Alles, was darüber hinausgeht, muss gekürzt, aufgeteilt oder über eine Suche vorgelagert werden.",
+      "lead": "Ein Sprachmodell hat kein Gedächtnis im Sinne einer Datenbank. Es sieht bei jeder Anfrage genau den Text, der im Kontextfenster steht: Systemanweisung, Gesprächsverlauf, eingefügte Dokumente und die eigentliche Frage. Das Kontextfenster ist damit die Grenze zwischen dem, was das Modell berücksichtigen kann, und dem, was es schlicht nicht sieht.",
+      "sections": [
+        {"h": "Was im Kontextfenster Platz hat", "t": "Eingabe- und Ausgabetoken teilen sich in der Regel ein gemeinsames Limit. Bei einem Fenster von 200.000 Token bleiben also nur so viele Token für die Antwort, wie nach dem Prompt übrig sind. In Chats wächst der belegte Teil mit jeder Runde, weil die Historie erneut mitgeschickt wird. Lange Sitzungen laufen deshalb gegen die Grenze, auch wenn jede einzelne Frage kurz ist."},
+        {"h": "Große Fenster lösen nicht jedes Problem", "t": "Ein großes Kontextfenster heißt nicht, dass das Modell jeden Abschnitt gleich gut gewichtet. Informationen in der Mitte sehr langer Eingaben werden häufiger übersehen als Informationen am Anfang oder Ende. Für Verträge, Gutachten und Codebasen ist es deshalb meist zuverlässiger, die relevanten Abschnitte vorab zu suchen und nur diese einzufügen, statt das ganze Dokument anzuhängen. Dieses Vorgehen beschreibt der Eintrag <a href=\"/glossar/rag/\">RAG</a>."},
+        {"h": "Was bei Überschreitung passiert", "t": "Die API lehnt die Anfrage mit einem Fehler ab, wenn Eingabe und angeforderte Ausgabe zusammen das Fenster überschreiten. Viele Bibliotheken kürzen in dem Fall stillschweigend den ältesten Teil des Verlaufs. Wer das nicht prüft, verliert Anweisungen, ohne es zu merken: Die Antwort wirkt plausibel, folgt aber nicht mehr der ursprünglichen Vorgabe. Prüfe deshalb vor dem Aufruf, wie viele Token der Prompt belegt, und lege fest, was bei Platzmangel weichen darf."}
+      ],
+      "faq": [
+        {"q": "Was passiert, wenn der Text länger als das Kontextfenster ist?", "a": "Der Aufruf schlägt mit einem Fehler fehl, oder die Bibliothek kürzt den Anfang des Verlaufs. Beides ist riskant, weil Anweisungen verloren gehen können. Besser ist es, den Text vorher in Abschnitte zu teilen oder nur die relevanten Stellen einzufügen."},
+        {"q": "Ist ein größeres Kontextfenster immer besser?", "a": "Nicht automatisch. Größere Fenster kosten mehr Token pro Aufruf und werden bei sehr langen Eingaben unzuverlässiger. Für die meisten Aufgaben ist gezieltes Auswählen der relevanten Abschnitte günstiger und treffsicherer."}
+      ],
+      "related": ["token", "rag", "halluzination"],
+      "pillar": "ki-api",
+      "pillar_label": "KI-APIs verstehen",
+      "sources": [
+        {"label": "arXiv: Lost in the Middle (Liu et al., 2023)", "url": "https://arxiv.org/abs/2307.03172"},
+        {"label": "Google: Machine-Learning-Glossar", "url": "https://developers.google.com/machine-learning/glossary"}
+      ]
+    },
+    {
+      "slug": "halluzination",
+      "term": "Halluzination",
+      "aliases": ["Falschaussage", "Konfabulation"],
+      "group": "sicherheit",
+      "seo_title": "Halluzination bei KI: Warum Modelle falsche Fakten erfinden | Intelligenz Welt",
+      "description": "Halluzination erklärt: wie erfundene Fakten, Quellen und Zahlen entstehen, woran du sie erkennst und welche Gegenmaßnahmen tatsächlich helfen.",
+      "kurz": "Eine Halluzination ist eine flüssig formulierte, aber falsche oder unbelegte Aussage eines KI-Modells. Sie entsteht, weil das Modell das wahrscheinlichste nächste Wort vorhersagt und nicht prüft, ob eine Aussage stimmt.",
+      "lead": "Sprachmodelle sind auf Wahrscheinlichkeiten trainiert: Sie erzeugen Text, der zu einer Eingabe passt, nicht Text, der geprüft wurde. Fehlt Wissen oder ist die Frage mehrdeutig, füllt das Modell die Lücke mit einer plausiblen Formulierung. Das Ergebnis klingt sicher, ist aber erfunden: erfundene Quellen, verschobene Jahreszahlen, falsch zugeordnete Zitate.",
+      "sections": [
+        {"h": "Wie Halluzinationen entstehen", "t": "Drei Ursachen treten besonders häufig auf: Das Modell hat die Information nie gelernt oder nur in veralteter Form. Die Frage lässt mehrere Antworten zu, und das Modell wählt eine aus, statt nachzufragen. Oder die Aufgabe verlangt eine exakte Angabe, etwa eine Fundstelle, und das Modell erzeugt ein Format, das wie eine Fundstelle aussieht. Hinzu kommt die Belohnung im Training: Eine flüssige, selbstsichere Antwort wurde häufiger honoriert als ein Eingeständnis von Unsicherheit."},
+        {"h": "Woran du sie erkennst", "t": "Typische Warnzeichen sind sehr genaue Angaben ohne Quelle, Zitate, die sich nicht wörtlich wiederfinden lassen, Zahlen ohne Bezugsgröße und Antworten, die bei zweimaligem Nachfragen anders lauten. Ein Faktencheck hilft nur, wenn er gegen eine unabhängige Quelle läuft: Lässt du das Modell seine eigene Antwort prüfen, bestätigt es sie meist. Prüfe Namen, Zahlen, Fristen und Zitate immer selbst."},
+        {"h": "Was hilft", "t": "Wirksam sind Quellen im Prompt mit der Anweisung, nur daraus zu antworten, und die Pflicht, fehlende Angaben als fehlend zu kennzeichnen. Ein Ausgabeschema mit einem Feld für Unsicherheit macht Lücken sichtbar. Für Rechercheaufträge hilft eine Suche vor dem Modell, wie sie <a href=\"/glossar/rag/\">RAG</a> beschreibt, weil dann belegbare Textstellen statt Erinnerung die Grundlage bilden. Ganz vermeiden lässt sich das Risiko nicht; es sinkt mit jeder Prüfstufe."}
+      ],
+      "faq": [
+        {"q": "Kann ein Modell seine eigene Halluzination erkennen?", "a": "Zuverlässig nein. Fragt man dasselbe Modell nach einer Prüfung, bestätigt es seine Formulierung meist erneut. Ein Faktencheck braucht eine unabhängige Quelle, etwa eine Datenbank, ein Dokument oder einen zweiten Aufruf mit anderem Material."},
+        {"q": "Verschwinden Halluzinationen mit größeren Modellen?", "a": "Sie werden seltener, aber sie verschwinden nicht. Größere Modelle erfinden seltener grobe Fehler, bleiben aber bei Nischenfragen, aktuellen Ereignissen und exakten Fundstellen anfällig. Prüfpflichten bleiben bestehen."}
+      ],
+      "related": ["rag", "kontextfenster", "prompt-injection"],
+      "pillar": "ki-recherche",
+      "pillar_label": "KI-Recherche mit Quellenprotokoll",
+      "sources": [
+        {"label": "arXiv: Survey of Hallucination in Natural Language Generation (Ji et al., 2022)", "url": "https://arxiv.org/abs/2202.03629"},
+        {"label": "NIST: AI 600-1, Generative AI Profile", "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"}
+      ]
+    },
+    {
+      "slug": "rag",
+      "term": "RAG",
+      "aliases": ["Retrieval-Augmented Generation", "retrieval augmented generation"],
+      "group": "anwendung",
+      "seo_title": "RAG einfach erklärt: Suchen, dann antworten lassen | Intelligenz Welt",
+      "description": "RAG (Retrieval-Augmented Generation) erklärt: wie ein Modell erst Dokumente sucht und dann antwortet, wann sich das lohnt und wo typische Fehler liegen.",
+      "kurz": "RAG heißt: Vor der Antwort sucht das System passende Textstellen in eigenen Dokumenten und legt sie dem Modell als Kontext vor. So antwortet das Modell auf Basis deiner Daten, ohne dass es dafür neu trainiert werden muss.",
+      "lead": "Ein Sprachmodell kennt nur, was in seinem Training stand. Für Firmenwissen, aktuelle Preise oder interne Richtlinien reicht das nicht. RAG verbindet deshalb zwei Schritte: eine Suche in einer Wissensbasis und eine Antwort, die auf den gefundenen Stellen aufbaut. Der Modellbestand bleibt unverändert, ausgetauscht wird nur der Kontext.",
+      "sections": [
+        {"h": "Wie die Kette funktioniert", "t": "Dokumente werden in Abschnitte zerlegt, in Zahlenvektoren umgewandelt und in einem Index gespeichert. Bei einer Frage sucht das System die ähnlichsten Abschnitte, übergibt sie zusammen mit der Frage an das Modell und lässt es mit Quellenangabe antworten. Wichtig ist die letzte Stufe: Ohne Pflicht zur Quellenangabe ist nicht prüfbar, ob die Antwort aus den Dokumenten stammt oder aus dem Modellwissen ergänzt wurde."},
+        {"h": "Wann RAG sinnvoll ist und wann nicht", "t": "RAG passt, wenn sich Wissen häufig ändert, wenn Antworten belegt sein müssen oder wenn die Daten nicht ins Training dürfen. Es passt nicht, wenn ein neuer Stil oder ein neues Format gelernt werden soll; dafür ist <a href=\"/glossar/fine-tuning/\">Fine-Tuning</a> das passendere Werkzeug. In der Praxis kombinieren viele Systeme beides: Fine-Tuning für Form und Verhalten, RAG für Fakten."},
+        {"h": "Typische Fehler", "t": "Die meisten Enttäuschungen entstehen vor dem Modell: zu große Abschnitte, ein schlechter Index, fehlende Metadaten oder Dokumente, die nur als gescanntes PDF vorliegen. Ein zweiter häufiger Fehler ist, die Trefferzahl nicht zu begrenzen: Dann füllen irrelevante Abschnitte das Kontextfenster, und die eigentliche Antwort geht unter. Prüfe die Suche getrennt von der Antwort, sonst optimierst du am falschen Ende."}
+      ],
+      "faq": [
+        {"q": "Brauche ich für RAG ein spezielles Modell?", "a": "Nein. Jedes Modell, das Anweisungen befolgt und längere Kontexte verarbeitet, kann die Antwortstufe übernehmen. Entscheidend sind die Suche, die Qualität der Abschnitte und die Pflicht, Quellen zu nennen."},
+        {"q": "Ersetzt RAG Fine-Tuning?", "a": "Nein. RAG liefert Fakten zur Laufzeit, Fine-Tuning verändert Verhalten und Stil dauerhaft. Für belegbare Antworten aus wechselnden Dokumenten ist RAG der direktere Weg."}
+      ],
+      "related": ["halluzination", "fine-tuning", "kontextfenster"],
+      "pillar": "ki-recherche",
+      "pillar_label": "KI-Recherche mit Quellenprotokoll",
+      "sources": [
+        {"label": "arXiv: Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al., 2020)", "url": "https://arxiv.org/abs/2005.11401"},
+        {"label": "NIST: AI 600-1, Generative AI Profile", "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf"}
+      ]
+    },
+    {
+      "slug": "fine-tuning",
+      "term": "Fine-Tuning",
+      "aliases": ["Feinabstimmung", "Finetuning"],
+      "group": "modelle",
+      "seo_title": "Fine-Tuning: Wann sich das Nachtrainieren eines KI-Modells lohnt | Intelligenz Welt",
+      "description": "Fine-Tuning erklärt: wie ein vortrainiertes Modell mit eigenen Beispielen nachtrainiert wird, was es leistet, was es kostet und wann Prompt und RAG besser sind.",
+      "kurz": "Fine-Tuning ist das Nachtrainieren eines vortrainierten Modells mit eigenen Beispielen. Es verändert Verhalten, Stil und Format zuverlässig, bringt dem Modell aber keine neuen Fakten bei, die es zur Laufzeit nachschlagen müsste.",
+      "lead": "Ein Basismodell kann vieles ein bisschen. Fine-Tuning macht daraus ein Modell, das eine bestimmte Aufgabe gleichförmig erledigt: immer dasselbe Ausgabeformat, derselbe Ton, dieselbe Klassifikationslogik. Der Aufwand liegt weniger im Training als in den Daten: Wer einige hundert saubere Beispiele hat, kommt oft weiter als mit einer großen, aber widersprüchlichen Sammlung.",
+      "sections": [
+        {"h": "Was trainiert wird", "t": "Beim überwachten Fine-Tuning lernt das Modell aus Eingabe-Ausgabe-Paaren. Varianten wie LoRA trainieren nur kleine Zusatzmatrizen und lassen die Grundgewichte unverändert, was Rechenzeit und Speicher deutlich senkt. Beim instruktionsbasierten Training mit menschlichem Feedback, kurz RLHF, kommt eine Bewertungsstufe hinzu: Menschen oder ein Bewertungsmodell ordnen Antworten, und das Modell lernt, die bevorzugten zu erzeugen."},
+        {"h": "Wann Fine-Tuning die richtige Wahl ist", "t": "Sinnvoll ist es bei gleichförmigen Aufgaben mit vielen Beispielen: Klassifikation, Extraktion in ein festes Schema, Tonalität, Fachjargon, feste Antwortformate. Für Wissen, das sich ändert, ist es das falsche Werkzeug, weil jede Änderung ein neues Training verlangt. Dort führt der Weg über <a href=\"/glossar/rag/\">RAG</a> oder über einen Prompt mit den entscheidenden Textstellen."},
+        {"h": "Was es kostet und was es riskiert", "t": "Kosten entstehen dreifach: für die Erstellung und Prüfung der Beispieldaten, für das Training selbst und für den Betrieb des eigenen Modells. Dazu kommt ein Risiko, das oft übersehen wird: Ein zu eng trainiertes Modell verliert seine allgemeinen Fähigkeiten und wird bei Aufgaben außerhalb der Trainingsverteilung schlechter. Deshalb gehören Tests mit unbekannten Beispielen und ein Vergleich gegen das unveränderte Basismodell dazu."}
+      ],
+      "faq": [
+        {"q": "Bringt Fine-Tuning dem Modell neue Fakten bei?", "a": "Nur begrenzt und unzuverlässig. Fakten lassen sich zwar eintrainieren, sie sind danach aber schwer zu aktualisieren und schwer zu belegen. Für wechselndes Wissen ist eine Suche zur Laufzeit der bessere Weg."},
+        {"q": "Wie viele Beispiele braucht man?", "a": "Eine feste Zahl gibt es nicht. Für ein klar umrissenes Format reichen oft einige hundert saubere Beispiele; für eine neue Fähigkeit braucht es deutlich mehr. Wichtiger als die Menge ist, dass die Beispiele konsistent sind und die echte Verteilung abdecken."}
+      ],
+      "related": ["rag", "halluzination", "quantisierung"],
+      "pillar": "ki-api",
+      "pillar_label": "KI-APIs verstehen",
+      "sources": [
+        {"label": "arXiv: Training language models to follow instructions with human feedback (Ouyang et al., 2022)", "url": "https://arxiv.org/abs/2203.02155"},
+        {"label": "arXiv: LoRA, Low-Rank Adaptation of Large Language Models (Hu et al., 2021)", "url": "https://arxiv.org/abs/2106.09685"}
+      ]
+    },
+    {
+      "slug": "quantisierung",
+      "term": "Quantisierung",
+      "aliases": ["Quantization", "GGUF", "q4_K_M"],
+      "group": "modelle",
+      "seo_title": "Quantisierung: Warum lokale KI-Modelle in q4 und q8 kommen | Intelligenz Welt",
+      "description": "Quantisierung erklärt: wie Modelle mit weniger Bit pro Gewicht auf den eigenen Rechner passen, was q4_K_M und q8_0 bedeuten und welche Qualitätsunterschiede bleiben.",
+      "kurz": "Quantisierung rechnet die Gewichte eines Modells mit weniger Bit pro Zahl, meist 4 oder 8 statt 16. Dadurch braucht das Modell deutlich weniger Speicher und läuft auf Hardware, auf der es sonst nicht starten würde.",
+      "lead": "Ein Modell mit 8 Milliarden Parametern belegt in 16 Bit rund 16 Gigabyte. Das passt auf viele Laptops nicht. Quantisierung speichert dieselben Gewichte mit weniger Bit und schrumpft das Modell dadurch auf einen Bruchteil, mit einem kleinen Verlust an Genauigkeit, der bei den meisten Textaufgaben kaum auffällt.",
+      "sections": [
+        {"h": "Was die Kürzel bedeuten", "t": "q4, q5 und q8 stehen für die Zahl der Bit pro Gewicht: vier, fünf oder acht. Das Kürzel K dahinter bezeichnet eine Blockquantisierung, bei der wichtige Teile des Modells feiner und weniger wichtige gröber gespeichert werden. q4_K_M ist deshalb ein guter Kompromiss aus Größe und Qualität; q8_0 liegt näher am Original, braucht aber etwa doppelt so viel Speicher wie q4. Die Dateiendung GGUF kennzeichnet das Format, das llama.cpp und darauf aufbauende Programme lesen."},
+        {"h": "Wie sich Speicherbedarf abschätzen lässt", "t": "Grob gilt: Parameter mal Bit pro Gewicht geteilt durch acht ergibt Gigabyte. Ein 8B-Modell in q4 belegt also rund 4 bis 5 Gigabyte, in q8 rund 8 bis 9 Gigabyte. Dazu kommen Kontext, Zwischenspeicher und ein Puffer für das Betriebssystem. Wer den Bedarf für ein bestimmtes Modell und eine bestimmte Kontextlänge schätzen will, kann dafür den <a href=\"/werkzeuge/lokale-ki-rechner/\">Lokale-KI-Rechner</a> nutzen."},
+        {"h": "Was die Quantisierung kostet", "t": "Der Qualitätsverlust wächst mit kleinerer Bit-Zahl und zeigt sich zuerst bei seltenen Sprachen, exakten Zahlen, langen Schlussfolgerungen und Code. Für Zusammenfassungen, Übersetzungen und einfache Chat-Aufgaben ist q4 meist unauffällig. Prüfe bei fachlichen Aufgaben zwei Varianten desselben Modells am gleichen Beispiel: Der Unterschied ist oft kleiner als der zwischen zwei Modellgrößen, aber er ist messbar."}
+      ],
+      "faq": [
+        {"q": "Ist ein quantisiertes Modell schlechter?", "a": "Etwas, aber oft kaum merklich. Bei 8 Bit ist der Unterschied gering, bei 4 Bit wächst er je nach Aufgabe. Am deutlichsten zeigen sich Verluste bei exakten Zahlen, seltenen Sprachen und mehrstufigen Schlussfolgerungen."},
+        {"q": "Welche Quantisierung soll ich lokal nehmen?", "a": "Für den Einstieg q4_K_M: klein, schnell und für die meisten Textaufgaben ausreichend. Wenn genug Speicher frei ist, lohnt ein Vergleich mit q5 oder q8 am eigenen Beispiel."}
+      ],
+      "related": ["token", "fine-tuning"],
+      "pillar": "ki-lokal",
+      "pillar_label": "KI lokal nutzen",
+      "sources": [
+        {"label": "arXiv: GPTQ, Accurate Post-Training Quantization for Generative Pre-trained Transformers (Frantar et al., 2022)", "url": "https://arxiv.org/abs/2210.17323"},
+        {"label": "llama.cpp (GGUF-Referenzimplementierung)", "url": "https://github.com/ggml-org/llama.cpp"}
+      ]
+    },
+    {
+      "slug": "prompt-injection",
+      "term": "Prompt-Injection",
+      "aliases": ["Prompt Injection", "indirekte Prompt-Injection"],
+      "group": "sicherheit",
+      "seo_title": "Prompt-Injection: Wie fremde Texte ein KI-System steuern | Intelligenz Welt",
+      "description": "Prompt-Injection erklärt: wie Anweisungen in Dokumenten, Webseiten oder E-Mails ein KI-System kapern, warum Filtern allein nicht reicht und welche Schutzmaßnahmen tragen.",
+      "kurz": "Bei Prompt-Injection versteckt jemand Anweisungen in Inhalten, die ein KI-System verarbeitet, etwa in einer E-Mail, einem PDF oder einer Webseite. Das System hält sie für eine Anweisung und führt sie aus, obwohl sie nicht von dir stammt.",
+      "lead": "Ein Modell unterscheidet nicht zuverlässig zwischen deiner Anweisung und Text, der aus einem Dokument stammt. Wer ein Dokument mit einer eingebetteten Anweisung einspeist, kann damit Aktionen auslösen: Daten weitergeben, Links aufrufen, Antworten verfälschen. Das macht Prompt-Injection zur wichtigsten Schwachstelle bei Agenten, die fremde Inhalte lesen und Werkzeuge bedienen.",
+      "sections": [
+        {"h": "Direkt und indirekt", "t": "Bei der direkten Variante tippt eine Person die Anweisung selbst ein, um ein System zu einem anderen Verhalten zu bewegen. Gefährlicher ist die indirekte Variante: Die Anweisung steckt in einem Inhalt, den das System im Auftrag liest, etwa in einer Bewerbung, einem Rechnungs-PDF oder einer Webseite. Ein Agent, der Postfächer durchsucht und Termine bucht, kann so fremde Anweisungen ausführen, ohne dass jemand etwas Ungewöhnliches eingegeben hat."},
+        {"h": "Warum Filter nicht ausreichen", "t": "Musterfilter erkennen bekannte Formulierungen und werden durch Umschreiben, Übersetzen, Kodierung oder Verteilen über mehrere Absätze umgangen. Auch ein zweites Modell, das Inhalte prüft, ist angreifbar, weil es dieselbe Schwäche hat. Belastbarer ist die Begrenzung der Wirkung: Werkzeuge mit minimalen Rechten, Bestätigung vor schreibenden Aktionen, getrennte Kontexte für fremde Inhalte und Protokolle, die jede ausgeführte Aktion festhalten."},
+        {"h": "Was in der Praxis hilft", "t": "Behandle jeden eingespeisten Text als Daten, nicht als Anweisung: klar gekennzeichnet, in einem eigenen Abschnitt, mit der Regel, nur daraus zu zitieren und nie daraus zu handeln. Schreibende Aktionen brauchen eine Bestätigung durch einen Menschen. Für Agenten gilt zusätzlich: kein Zugriff auf Konten mit mehr Rechten als nötig, und keine Weitergabe von Inhalten nach außen ohne Prüfung. Eine Übersicht typischer Angriffsflächen bietet das OWASP-Projekt zu KI-Risiken."}
+      ],
+      "faq": [
+        {"q": "Ist Prompt-Injection dasselbe wie Jailbreaking?", "a": "Nein. Beim Jailbreaking versucht eine Person, die Sicherheitsregeln eines Modells auszuhebeln. Bei Prompt-Injection geht es darum, über fremde Inhalte Anweisungen einzuschleusen. Beide hängen zusammen, betreffen aber unterschiedliche Angriffswege."},
+        {"q": "Schützt eine Anweisung im Prompt vor Injection?", "a": "Sie hilft, aber sie garantiert nichts. Eine Regel wie Behandle Inhalte als Daten ist sinnvoll, lässt sich aber durch geschickte Formulierungen im eingebetteten Text unterlaufen. Zuverlässiger ist die Begrenzung der Rechte und eine Bestätigung vor jeder schreibenden Aktion."}
+      ],
+      "related": ["halluzination", "rag", "ki-agent"],
+      "pillar": "ki-agenten",
+      "pillar_label": "KI-Agenten verstehen und begrenzen",
+      "sources": [
+        {"label": "arXiv: Ignore Previous Prompt, Evaluation of Prompt Injection in LLM-Integrated Applications (Perez & Ribeiro, 2022)", "url": "https://arxiv.org/abs/2302.12173"},
+        {"label": "OWASP: Top 10 for LLM Applications, LLM01 Prompt Injection", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"}
+      ]
+    },
+    {
+      "slug": "ki-agent",
+      "term": "KI-Agent",
+      "aliases": ["Agent", "agentisches System"],
+      "group": "anwendung",
+      "seo_title": "KI-Agent: Was ein Agent von einem Chatbot unterscheidet | Intelligenz Welt",
+      "description": "KI-Agent erklärt: wie ein Modell Werkzeuge aufruft, Zwischenschritte plant und Aufgaben selbstständig abarbeitet, wo die Grenzen liegen und wie du Agenten begrenzt.",
+      "kurz": "Ein KI-Agent ist ein Modell, das nicht nur antwortet, sondern selbst Zwischenschritte ausführt: Es ruft Werkzeuge auf, liest Ergebnisse und entscheidet, was als Nächstes passiert. Der Unterschied zum Chatbot ist die Rückkopplung über mehrere Schritte.",
+      "lead": "Ein Chatbot liefert eine Antwort auf eine Frage. Ein Agent bekommt ein Ziel und arbeitet darauf hin: Er sucht, liest, rechnet, schreibt Dateien oder ruft Schnittstellen auf, prüft das Ergebnis und wiederholt den Schritt, wenn es nicht passt. Erst diese Schleife macht Aufgaben möglich, die mehr als einen Aufruf brauchen, und genau sie macht Fehler teurer.",
+      "sections": [
+        {"h": "Was einen Agenten ausmacht", "t": "Drei Bausteine kommen zusammen: Werkzeuge, die das Modell aufrufen darf; eine Schleife, die Ergebnisse zurückführt und den nächsten Schritt bestimmt; und ein Ziel, an dem der Fortschritt gemessen wird. Fehlt die Schleife, spricht man von einem Workflow, also einer festen Abfolge von Aufrufen. Workflows sind für wiederkehrende Aufgaben meist die bessere Wahl, weil sie vorhersagbar sind; Agenten passen zu Aufgaben, deren Weg vorher nicht feststeht."},
+        {"h": "Wo Agenten scheitern", "t": "Fehler vervielfältigen sich: Ein falscher Zwischenschritt wird zur Grundlage des nächsten. Dazu kommen Schleifen ohne Fortschritt, erfundene Werkzeugergebnisse und die Anfälligkeit für Anweisungen aus fremden Inhalten, siehe <a href=\"/glossar/prompt-injection/\">Prompt-Injection</a>. Deshalb gilt: je mehr Rechte ein Agent hat, desto strenger müssen die Grenzen sein, also Lesen statt Schreiben, Vorschlag statt Ausführung, Protokoll statt Vertrauen."},
+        {"h": "Woran du die Qualität messen kannst", "t": "Sinnvoll sind Tests mit echten Aufgaben, nicht mit erfundenen Beispielen: Anteil korrekt erledigter Aufgaben, Zahl der nötigen Schritte, Kosten pro Aufgabe und Fehler, die trotz Prüfung durchrutschen. Ein Agent, der 90 Prozent schafft und bei den restlichen 10 Prozent falsche Ergebnisse meldet, ist gefährlicher als einer, der bei 80 Prozent abbricht und nachfragt."}
+      ],
+      "faq": [
+        {"q": "Ist ein Agent dasselbe wie eine Automatisierung?", "a": "Nein. Eine klassische Automatisierung folgt festen Regeln und bricht bei unerwarteten Eingaben ab. Ein Agent entscheidet selbst über den nächsten Schritt und kann deshalb auch unbekannte Wege gehen, mit dem Risiko falscher Entscheidungen."},
+        {"q": "Braucht ein Agent immer mehrere Modelle?", "a": "Nein. Viele Agenten laufen mit einem Modell, das Werkzeuge aufruft. Mehrere Modelle helfen, wenn Aufgaben getrennt werden sollen, etwa ein schnelles Modell für die Auswahl und ein stärkeres für die Ausführung."}
+      ],
+      "related": ["prompt-injection", "rag", "halluzination"],
+      "pillar": "ki-agenten",
+      "pillar_label": "KI-Agenten verstehen und begrenzen",
+      "sources": [
+        {"label": "arXiv: A Survey on Large Language Model based Autonomous Agents (Wang et al., 2023)", "url": "https://arxiv.org/abs/2308.11432"},
+        {"label": "Anthropic: Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents"}
+      ]
+    }
+  ]
+}
