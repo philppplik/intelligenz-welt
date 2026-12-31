@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "iw-ds41-news": {
+      "title": "DeepSeek: Introducing DeepSeek-V4.1-Flash",
+      "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
+      "accessed": "2026-12-31"
+    },
+    "iw-ds41-pricing": {
+      "title": "DeepSeek API: Models & Pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "accessed": "2026-12-31"
+    },
+    "iw-ds41-hf": {
+      "title": "DeepSeek-V4.1-Flash auf Hugging Face (MIT-Lizenz)",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
+      "accessed": "2026-12-31"
+    }
+  },
+  "models": [
+    {
+      "slug": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash",
+      "company": "deepseek",
+      "initials": "D4F",
+      "summary": "DeepSeek V4.1 Flash ist DeepSeeks günstiges Agenten- und Coding-Modell: 552 Mrd. Parameter im Mixture-of-Experts, nur 8 Mrd. davon aktiv pro Eingabe-Token, 1 Mio. Token Kontext und API-Preise ab 0,15 US-Dollar je Million Eingabe-Token.",
+      "detail": "DeepSeek V4.1 Flash ist am 10. September 2026 erschienen und ersetzt die Vorgänger V4-Flash und V4-Flash-Vision-Exp. Auffällig ist die Architektur: Statt eines üblichen Decoders arbeitet das Modell als Causal Encoder-Decoder mit je 20 Encoder- und Decoderschichten. Der KV-Cache des Decoders wird aus den Ausgaben des Encoders projiziert, deshalb sind beim Vorverarbeiten nur 8 Mrd. und beim Generieren 16 Mrd. Parameter pro Token aktiv, obwohl das Backbone 552 Mrd. Parameter hat. Laut DeepSeek schrumpft der dauerhaft gespeicherte KV-Cache auf rund ein Achtel des Vorgängers, der gesamte Cache auf 890 Byte pro Token. Das Modell verarbeitet Text und Bilder und gibt Text aus; trainiert wurde es auf einem multimodalen Korpus mit 45 Billionen Token. DeepSeek positioniert es ausdrücklich vor dem eigenen Flaggschiff V4-Pro, das schrittweise ausläuft.",
+      "access": "API über api.deepseek.com im OpenAI- und im Anthropic-Format. Der Modellname in der API ist deepseek-flash; ausgeliefert wird der Stand DeepSeek-V4.1-Flash-1214. Die alten Namen deepseek-v4-flash und deepseek-v4-flash-vision-exp werden weiter angenommen und zum Flash-Preis abgerechnet. Thinking-Modus ist standardmäßig aktiv, lässt sich aber abschalten. Die Gewichte stehen unter MIT-Lizenz auf Hugging Face, dazu gibt es ein Referenz-Encoding in Python und die Bibliothekssammlung deepseek-recipe für Prompt- und Antwortformat.",
+      "license": "MIT-Lizenz für Gewichte und Repository. Kommerzielle Nutzung, Veränderung und Weitergabe sind damit ohne zusätzliche Umsatzschwelle erlaubt; es gilt die übliche Haftungsfreistellung.",
+      "limits": "Peak-Zeiten sind werktags 01:00 bis 04:00 und 06:00 bis 10:00 UTC; außerhalb und an Wochenenden gilt der halbe Preis. Ein Jinja-Chat-Template liegt nicht bei, das Prompt-Format muss aus dem Referenz-Encoding oder deepseek-recipe übernommen werden. Die Benchmark-Vergleiche stammen von DeepSeek und sind keine unabhängigen Messungen. Ein Million Token Kontext ist keine Empfehlung, jede Anfrage so zu bauen.",
+      "sources": [
+        "iw-ds41-news",
+        "iw-ds41-pricing",
+        "iw-ds41-hf"
+      ],
+      "facts": [
+        {
+          "label": "Anbieter",
+          "value": "DeepSeek",
+          "source": "iw-ds41-news"
+        },
+        {
+          "label": "Modell-ID (API)",
+          "value": "deepseek-flash (Stand DeepSeek-V4.1-Flash-1214)",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "Veröffentlichung",
+          "value": "10.09.2026",
+          "source": "iw-ds41-news"
+        },
+        {
+          "label": "Architektur",
+          "value": "Mixture-of-Experts, 552 Mrd. Backbone-Parameter, Causal Encoder-Decoder mit 20 + 20 Schichten",
+          "source": "iw-ds41-hf"
+        },
+        {
+          "label": "Aktiv pro Token",
+          "value": "8 Mrd. beim Prefill, 16 Mrd. beim Decode",
+          "source": "iw-ds41-hf"
+        },
+        {
+          "label": "Experten",
+          "value": "1 Shared Expert plus 384 geroutete, 6 davon aktiv pro Token",
+          "source": "iw-ds41-hf"
+        },
+        {
+          "label": "Kontextfenster",
+          "value": "1.000.000 Token",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "Maximale Ausgabe",
+          "value": "384.000 Token",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "Eingabe → Ausgabe",
+          "value": "Text und Bilder → Text",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "Reasoning",
+          "value": "Thinking standardmäßig aktiv, abschaltbar",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "KV-Cache",
+          "value": "890 Byte pro Token, rund ein Viertel von V4-Flash; dauerhafter Cache rund ein Achtel",
+          "source": "iw-ds41-hf"
+        },
+        {
+          "label": "Vortraining",
+          "value": "45 Billionen Token, multimodal; Kontexterweiterung auf 1 Mio. Token ab 34 Billionen Token",
+          "source": "iw-ds41-hf"
+        },
+        {
+          "label": "Preis Peak (je 1 Mio. Token)",
+          "value": "0,30 USD Eingabe ohne Cache-Treffer, 0,006 USD Cache-Treffer, 1,20 USD Ausgabe",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "Preis Off-Peak (je 1 Mio. Token)",
+          "value": "0,15 USD Eingabe ohne Cache-Treffer, 0,003 USD Cache-Treffer, 0,60 USD Ausgabe",
+          "source": "iw-ds41-pricing"
+        },
+        {
+          "label": "Lizenz",
+          "value": "MIT",
+          "source": "iw-ds41-hf"
+        },
+        {
+          "label": "Offene Gewichte",
+          "value": "Hugging Face deepseek-ai/DeepSeek-V4.1-Flash",
+          "source": "iw-ds41-hf"
+        }
+      ],
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "rich_model": {
+        "source": "iw-ds41-pricing",
+        "url": "https://api-docs.deepseek.com/quick_start/pricing",
+        "name": "DeepSeek V4.1 Flash",
+        "api": "deepseek-flash",
+        "input": "Text und Bilder",
+        "output": "Text",
+        "context": 1000000,
+        "maxout": 384000,
+        "date": "10.09.2026",
+        "headline": "552 Milliarden Parameter, 8 Milliarden aktiv: DeepSeeks günstigstes Agentenmodell",
+        "answer": "DeepSeek V4.1 Flash ist ein multimodales Mixture-of-Experts-Modell von DeepSeek mit 552 Milliarden Backbone-Parametern, von denen pro Token nur 8 Milliarden (Eingabe) beziehungsweise 16 Milliarden (Ausgabe) aktiv sind. Es verarbeitet Text und Bilder, hat 1 Million Token Kontext, bis zu 384.000 Token Ausgabe und kostet in der API zwischen 0,15 und 0,30 US-Dollar je Million Eingabe-Token. Die Gewichte stehen unter MIT-Lizenz frei zur Verfügung.",
+        "practical": "Für Teams, die viele Agentenläufe mit langen Eingaben fahren, ist V4.1 Flash derzeit eine der günstigsten Optionen mit offenen Gewichten: Der kleine aktive Anteil und der komprimierte KV-Cache senken vor allem die Kosten für wiederholte, kontextlastige Anfragen. Wer Preisbudgets plant, sollte Peak und Off-Peak trennen - zwischen 01:00 und 10:00 UTC an Werktagen kostet dieselbe Anfrage doppelt so viel wie nachts und am Wochenende. Vor dem Umstieg lohnt ein Test mit dem eigenen Werkzeug- und Prompt-Format, weil kein Jinja-Template mitgeliefert wird.",
+        "technical": "V4.1 Flash nutzt eine Causal-Encoder-Decoder-Architektur mit 20 Encoder- und 20 Decoderschichten. Der globale KV-Cache des Decoders wird aus dem letzten Encoder-Zustand projiziert, statt in jeder Decoderschicht neu entstehen zu müssen - das ist die Grundlage für die geringe aktive Parametermenge. Die Aufmerksamkeit läuft über Compressed Sparse Attention 2 mit drei statischen Modi (Full, Reindex, Reuse), einem hierarchischen Sparse-Indexer im Decoder und FP4-Hauptcache (E2M1 mit einer E4M3-Skala je 16 Kanäle). Dazu kommen Engram als bedingt abgerufener Speicher mit 196 Milliarden Parametern und DSpark als spekulative Dekodierung. Von den 384 gerouteten Experten je MoE-Schicht werden sechs aktiviert.",
+        "sections": [
+          [
+            "Warum V4-Pro zurückgeht",
+            "DeepSeek schreibt selbst, dass Tests mehrerer Parteien V4.1 Flash beim Verhältnis aus Ergebnis, Kosten, Geschwindigkeit und Gesamtlaufzeit vor V4-Pro sehen. Seit dem 14. September 2026 werden Anfragen an deepseek-v4-pro auf V4.1 Flash zum Flash-Preis umgeleitet; das gilt bis zum Start von V4.1 Pro. Wer V4-Pro produktiv nutzt, sollte den Wechsel also nicht als freiwilliges Upgrade behandeln, sondern als anstehende Änderung am eigenen System prüfen."
+          ],
+          [
+            "Der komprimierte Cache als Kostentreiber",
+            "Cache-Treffer kosten bei V4.1 Flash nur 0,003 bis 0,006 US-Dollar je Million Token, also ein Fünfzigstel des normalen Eingabepreises. Bei Agenten, die denselben Systemprompt und dieselbe Werkzeugliste in jedem Schritt mitschicken, entscheidet deshalb vor allem die Cache-Trefferquote über die Rechnung. DeepSeek nennt als Zielgröße einen dauerhaften KV-Cache von rund einem Achtel des Vorgängers."
+          ],
+          [
+            "Was der Anbieter selbst nicht liefert",
+            "Ein Chat-Template im Jinja-Format gehört nicht zum Release. Stattdessen beschreibt ein Referenz-Encoding in Python das Prompt-Format, und deepseek-recipe übersetzt Nachrichten, Chat-Completions- und Responses-Anfragen in das Modellformat. Wer eigene Harnesses baut, muss diesen Schritt selbst übernehmen; fertige Client-Bibliotheken decken ihn nicht automatisch ab."
+          ]
+        ],
+        "price_table": {
+          "provider": "DeepSeek",
+          "source": "https://api-docs.deepseek.com/quick_start/pricing",
+          "limits_source": "https://api-docs.deepseek.com/quick_start/pricing",
+          "checked": "2026-12-31",
+          "rows": [
+            [
+              "Peak (Cache-Miss / Ausgabe)",
+              0.3,
+              1.2
+            ],
+            [
+              "Off-Peak (Cache-Miss / Ausgabe)",
+              0.15,
+              0.6
+            ]
+          ]
+        },
+        "faq": [
+          [
+            "Was ist DeepSeek V4.1 Flash?",
+            "Ein multimodales Mixture-of-Experts-Modell von DeepSeek mit 552 Milliarden Backbone-Parametern und 1 Million Token Kontext. Pro Token sind beim Prefill 8 Milliarden und beim Decode 16 Milliarden Parameter aktiv. Veröffentlicht am 10. September 2026, API-Name deepseek-flash."
+          ],
+          [
+            "Was kostet DeepSeek V4.1 Flash?",
+            "Je Million Token 0,30 US-Dollar Eingabe ohne Cache-Treffer und 1,20 US-Dollar Ausgabe zu Peak-Zeiten; off-peak die Hälfte, also 0,15 und 0,60 US-Dollar. Cache-Treffer kosten 0,006 (Peak) beziehungsweise 0,003 US-Dollar (Off-Peak). Stand: 31.12.2026."
+          ],
+          [
+            "Wie groß ist das Kontextfenster von V4.1 Flash?",
+            "Die API-Dokumentation nennt 1 Million Token Kontext und maximal 384.000 Token Ausgabe. Beides sind getrennte Grenzen; die Kontextlänge ist keine Empfehlung für jede Anfrage."
+          ],
+          [
+            "Ist DeepSeek V4.1 Flash Open Source?",
+            "Die Gewichte stehen unter MIT-Lizenz auf Hugging Face und dürfen kommerziell genutzt, verändert und weitergegeben werden. Ein Trainingscode-Release gehört nicht dazu, das ist bei Open-Weights-Modellen üblich."
+          ],
+          [
+            "Ersetzt V4.1 Flash das Modell V4-Pro?",
+            "DeepSeek leitet Anfragen an deepseek-v4-pro seit dem 14. September 2026 auf V4.1 Flash zum Flash-Preis um und nennt das eine Auslaufphase bis zum Start von V4.1 Pro. Eigene Benchmarks und Verträge mit Drittanbietern können davon abweichen."
+          ]
+        ],
+        "migration": [
+          "Modellnamen auf deepseek-flash setzen. Die alten IDs deepseek-v4-flash und deepseek-v4-flash-vision-exp funktionieren weiter, werden aber vom neuen Stand bedient und zum Flash-Preis abgerechnet.",
+          "Prompt-Format aus dem Referenz-Encoding oder aus deepseek-recipe übernehmen - ein Jinja-Chat-Template liegt nicht bei.",
+          "Batch- und Nachtläufe in die Off-Peak-Fenster legen: werktags vor 01:00 UTC, zwischen 04:00 und 06:00 UTC und nach 10:00 UTC sowie am Wochenende.",
+          "Bei langen Agentenläufen die Cache-Trefferquote messen, bevor ein Kostenvergleich mit anderen Anbietern gezogen wird."
+        ],
+        "checked": "2026-12-31",
+        "price_checked": "2026-12-31",
+        "pricing_note": "API: 0,30 USD Eingabe und 1,20 USD Ausgabe je 1 Mio. Token zu Peak-Zeiten, off-peak 0,15 und 0,60 USD. Cache-Treffer: 0,006 USD (Peak) und 0,003 USD (Off-Peak) je 1 Mio. Eingabe-Token. Peak ist werktags 01:00-04:00 und 06:00-10:00 UTC, sonst gilt der halbe Preis. Thinking und Vision ohne Zuschlag."
+      },
+      "seo_title": "DeepSeek V4.1 Flash: Preise, Kontext, API"
+    }
+  ]
+}

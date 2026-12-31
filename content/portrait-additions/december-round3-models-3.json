@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "iw-qwenputer-blog": {"title": "Divyansh Agrawal: Qwenputer - a fully functioning, deterministic RISC-V CPU inside Qwen3.5", "url": "https://divagr.com/blog/qwenputer", "accessed": "2026-12-31"},
+    "iw-qwenputer-hf": {"title": "Hugging Face: divagr1925/Qwen3.5-4B-Qwenputer", "url": "https://huggingface.co/divagr1925/Qwen3.5-4B-Qwenputer", "accessed": "2026-12-31"},
+    "iw-qwenputer-github": {"title": "GitHub: divagr18/qwenputer", "url": "https://github.com/divagr18/qwenputer/", "accessed": "2026-12-31"},
+    "iw-daisyrose-hf": {"title": "Hugging Face: RadixArk/DaisyRose-27B", "url": "https://huggingface.co/RadixArk/DaisyRose-27B", "accessed": "2026-12-31"},
+    "iw-daisyrose-gguf": {"title": "Hugging Face: RadixArk/DaisyRose-27B-GGUF", "url": "https://huggingface.co/RadixArk/DaisyRose-27B-GGUF", "accessed": "2026-12-31"},
+    "iw-daisyrose-sglang": {"title": "SGLang Cookbook: DaisyRose-27B", "url": "https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B", "accessed": "2026-12-31"},
+    "iw-lfm3-blog": {"title": "Liquid AI: Introducing LFM3", "url": "https://www.liquid.ai/blog/lfm3", "accessed": "2026-12-31"},
+    "iw-lfm3-hf-blog": {"title": "Hugging Face Blog: Build specialized multimodal models with LFM3", "url": "https://huggingface.co/blog/liquidai/lfm3", "accessed": "2026-12-31"},
+    "iw-glm53flash-docs": {"title": "Z.AI Docs: GLM-5.3-Flash/FlashX", "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash", "accessed": "2026-12-31"},
+    "iw-zai-pricing": {"title": "Z.AI: Pricing", "url": "https://docs.z.ai/guides/overview/pricing", "accessed": "2026-12-31"}
+  },
+  "companies": [
+    {
+      "slug": "divagr",
+      "name": "Divyansh Agrawal (divagr)",
+      "initials": "DA",
+      "summary": "Divyansh Agrawal ist Entwickler und Autor des Experiments Qwenputer: ein Sprachmodell, in dessen Gewichte eine vollständige RISC-V-CPU einkompiliert ist.",
+      "detail": "Agrawal veröffentlicht unter dem Kürzel divagr Experimente zu Sprachmodellen, die nicht auf neue Fähigkeiten zielen, sondern auf nachprüfbare Mechanik: kompilierte Gewichte, exakte Speicherzustände und Werkzeuge, die ein Modell nicht umgehen kann. Qwenputer ist das bekannteste dieser Projekte. Es ist Forschungsarbeit einer Einzelperson, kein Anbieter mit Support, SLA oder API-Vertrag.",
+      "limits": "Kein Unternehmen mit Support, keine API mit Verfügbarkeitszusage. Die Ergebnisse sind reproduzierbar dokumentiert, aber nicht unabhängig begutachtet. Wer Qwenputer produktiv einsetzen will, übernimmt Wartung und Prüfung selbst.",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "sources": ["iw-qwenputer-blog", "iw-qwenputer-github", "iw-qwenputer-hf"],
+      "facts": [
+        {"label": "Projekt", "value": "Qwenputer", "source": "iw-qwenputer-blog"},
+        {"label": "Veröffentlichung", "value": "22.10.2026 (Blogbeitrag)", "source": "iw-qwenputer-blog"},
+        {"label": "Code", "value": "GitHub divagr18/qwenputer", "source": "iw-qwenputer-github"},
+        {"label": "Gewichte", "value": "Hugging Face divagr1925/Qwen3.5-4B-Qwenputer und ModelScope", "source": "iw-qwenputer-hf"}
+      ]
+    },
+    {
+      "slug": "radixark",
+      "name": "RadixArk",
+      "initials": "RA",
+      "summary": "RadixArk ist ein Modellentwickler, dessen erstes Release DaisyRose-27B ist: ein auf Agentenaufgaben nachtrainiertes offenes Modell auf Basis von Qwen3.8-27B.",
+      "detail": "RadixArk trainiert keine eigene Grundarchitektur, sondern arbeitet auf bestehenden offenen Basismodellen weiter. Beim ersten Release DaisyRose-27B war der Ansatz bewusst eng: ausschließlich Reinforcement Learning auf etwa 1.200 kuratierten Agentenaufgaben, ohne überwachtes Feintuning und ohne Destillation. Das Ergebnis ist als drop-in-Ersatz zum Basismodell gedacht und behält dessen Tokenizer, Chat-Template und Bildverständnis.",
+      "limits": "Junger Anbieter mit einem einzigen veröffentlichten Modell. Es gibt keine unabhängige Prüfung der Trainingsangaben, und die Benchmark-Werte stammen aus dem eigenen Modellkart.",
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "sources": ["iw-daisyrose-hf", "iw-daisyrose-sglang"],
+      "facts": [
+        {"label": "Erstes Modell", "value": "DaisyRose-27B", "source": "iw-daisyrose-hf"},
+        {"label": "Basis", "value": "Qwen3.8-27B", "source": "iw-daisyrose-hf"},
+        {"label": "Training", "value": "Reinforcement Learning auf rund 1.200 Agentenaufgaben, 18 Tage auf 144 H200", "source": "iw-daisyrose-hf"}
+      ]
+    }
+  ],
+  "models": [
+    {
+      "slug": "qwenputer",
+      "name": "Qwenputer",
+      "company": "divagr",
+      "initials": "QP",
+      "summary": "Qwenputer ist ein Experiment: ein Qwen3.5-4B, in dessen Gewichte eine vollständige 32-Bit-RISC-V-CPU einkompiliert ist. Die CPU rechnet im Vorwärtspass des Modells, ihr Arbeitsspeicher sind die Gated-DeltaNet-Schichten.",
+      "detail": "Qwenputer beantwortet keine neue Modellgeneration, sondern eine Frage zur Mechanik von Sprachmodellen: Wie viel Rechnen lässt sich in Gewichte schreiben, ohne Training? Der Entwickler Divyansh Agrawal hat eine 32-Bit-RISC-V-CPU (RV32IM plus Zba-Erweiterung und eine Einheit für große Zahlen) als elf Transformer-Schichten vor die 32 Schichten von Qwen3.5-4B gesetzt. Jedes Gewicht dieser Schichten ist berechnet, nicht gelernt. Der Speicher der CPU sind die Gated-DeltaNet-Zustände des Modells: Mit Gate 1, Schreibstärke 1 und One-Hot-Schlüsseln wird jede Schreiboperation adressierbar und exakt. Laut Projektbericht besteht die CPU die offiziellen riscv-tests, ihre Programme stimmen mit qemu überein, und sie lief 18 Millionen Instruktionen im Freilauf ohne einen Fehler. Damit kann das Modell Rechenoperationen, C-Code und MicroPython ausführen, ohne Werkzeugaufruf oder Sandbox.",
+      "access": "Gewichte auf Hugging Face (divagr1925/Qwen3.5-4B-Qwenputer) und ModelScope, Code auf GitHub. Es gibt keine gehostete API; das Modell wird lokal geladen wie das Basismodell Qwen3.5-4B. Eine Variante mit CHIP-8-Computer liegt als eigenes Repository vor.",
+      "license": "Apache 2.0, wie das Basismodell Qwen3.5-4B.",
+      "limits": "Ein Experiment, kein Produkt: kein Support, keine SLA, keine unabhängige Begutachtung. Die CPU läuft nur so zuverlässig, wie das Modell seine Ausgabetokens einhält; Fehler in der Tokenfolge sind Fehler in der Ausführung. Wer das Modell produktiv einsetzt, übernimmt Wartung und Prüfung selbst. Die Rechenleistung ist winzig im Vergleich zu echter Hardware - es geht um Determinismus und Nachvollziehbarkeit, nicht um Tempo.",
+      "sources": ["iw-qwenputer-blog", "iw-qwenputer-hf", "iw-qwenputer-github"],
+      "facts": [
+        {"label": "Basis", "value": "Qwen3.5-4B (unverändert)", "source": "iw-qwenputer-hf"},
+        {"label": "CPU", "value": "32-Bit RISC-V, RV32IM plus Zba und Einheit für große Zahlen", "source": "iw-qwenputer-blog"},
+        {"label": "Aufbau", "value": "11 einkompilierte Schichten vor den 32 Schichten des Basismodells", "source": "iw-qwenputer-blog"},
+        {"label": "Arbeitsspeicher", "value": "Gated-DeltaNet-Zustände als exakter, adressierbarer RAM", "source": "iw-qwenputer-blog"},
+        {"label": "Prüfung", "value": "Besteht riscv-tests, Programme stimmen mit qemu überein, 18 Mio. Instruktionen im Freilauf fehlerfrei", "source": "iw-qwenputer-blog"},
+        {"label": "Fähigkeiten", "value": "Arithmetik, C- und MicroPython-Programme ohne externe Laufzeit", "source": "iw-qwenputer-blog"},
+        {"label": "Lizenz", "value": "Apache 2.0", "source": "iw-qwenputer-hf"},
+        {"label": "Veröffentlichung", "value": "22.10.2026", "source": "iw-qwenputer-blog"}
+      ],
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "rich_model": {
+        "source": "iw-qwenputer-blog",
+        "url": "https://divagr.com/blog/qwenputer",
+        "name": "Qwenputer",
+        "api": "divagr1925/Qwen3.5-4B-Qwenputer (Hugging Face)",
+        "input": "Text",
+        "output": "Text (mit CPU-Ausführung im Vorwärtspass)",
+        "date": "22.10.2026",
+        "headline": "Eine CPU, die im Sprachmodell rechnet - einkompiliert statt antrainiert",
+        "answer": "Qwenputer ist ein experimentelles Modell auf Basis von Qwen3.5-4B, in dessen Gewichte eine vollständige 32-Bit-RISC-V-CPU einkompiliert ist. Die CPU rechnet während des normalen Vorwärtspasses, ihr Arbeitsspeicher sind die Gated-DeltaNet-Zustände des Modells. Dadurch kann Qwenputer rechnen und C- oder MicroPython-Programme ausführen, ohne Werkzeugaufruf, Plugin oder Sandbox. Die Gewichte stehen unter Apache 2.0 auf Hugging Face.",
+        "practical": "Für die Praxis ist Qwenputer kein Modell, das man einem Chatbot unterschiebt. Interessant ist es als Baustein für Nachvollziehbarkeit: Weil die CPU-Gewichte berechnet und nicht gelernt sind, ist die Ausführung deterministisch prüfbar - ein Ansatz, mit dem sich Rechenwege in einem Modell festnageln lassen, statt sie nur zu beobachten. Wer es ausprobiert, sollte mit den bereitgestellten Beispielen anfangen und die Tokenfolge protokollieren: Ein Ausführungsfehler ist immer ein Tokenfehler.",
+        "technical": "Die Architektur nutzt eine Eigenschaft von Qwen3-Next und Qwen3.5: Drei von vier Aufmerksamkeitsschichten sind Gated DeltaNet, ein linearer RNN mit Zustandsmatrix je Kopf. Mit Gate 1 bleibt der Zustand unverändert, mit Schreibstärke 1 wird eine Zeile vollständig ersetzt, mit One-Hot-Schlüsseln ist jede Schreib- und Leseoperation adressierbar. Damit wird der RNN-Zustand zu exaktem RAM - deutlich billiger als Attention als Speicher, weil die Zustandsgröße unabhängig von der Gesprächslänge bleibt. Der Compiler übersetzt jede CPU-Instruktion in einen kurzen Tokenablauf (ADDR, VAL, STEP), der als Ausführungsspur dient.",
+        "sections": [
+          ["Warum das mehr ist als eine Spielerei", "Der Punkt ist nicht, dass ein 4B-Modell rechnen kann. Der Punkt ist, dass die Recheneinheit nicht antrainiert, sondern berechnet ist und deshalb nicht durch Prompting verschoben werden kann. Genau darin liegt der sicherheitsrelevante Teil: Eine so einkompilierte Einheit lässt sich als feste Prüfinstanz nutzen, die das Modell selbst nicht umgeht. Der Autor beschreibt in Folgebeiträgen, wie sich Denken in RNN-Zuständen verstecken lässt - und wie kompilierte Gewichte als Gegenmittel wirken können."],
+          ["Was es nicht ist", "Qwenputer ist kein Plugin, kein Werkzeug und keine Sandbox. Es gibt keine Isolationsgrenze, keine Rechteverwaltung und keine Verfügbarkeitszusage. Wer damit arbeitet, behandelt es wie Forschungscode: lokal, nachvollziehbar, ohne Produktionsanspruch."]
+        ],
+        "faq": [
+          ["Was ist Qwenputer?", "Ein experimentelles Modell auf Basis von Qwen3.5-4B, in dessen Gewichte eine 32-Bit-RISC-V-CPU einkompiliert ist. Die CPU rechnet im Vorwärtspass des Modells und nutzt dessen Gated-DeltaNet-Zustände als Arbeitsspeicher."],
+          ["Läuft Qwenputer mit Ollama oder llama.cpp?", "Das Projekt nennt keine fertigen Laufzeit-Pakete. Die Gewichte werden wie das Basismodell Qwen3.5-4B geladen; die CPU-Schichten sind Teil der Gewichte, nicht ein Zusatzmodul."],
+          ["Ist Qwenputer Open Source?", "Die Gewichte stehen unter Apache 2.0 auf Hugging Face, der Code liegt auf GitHub. Es ist Forschungsarbeit einer Einzelperson, kein Produkt mit Support."],
+          ["Kann Qwenputer wirklich Programme ausführen?", "Laut Projektbericht ja: Arithmetik, C-Code und MicroPython laufen im Vorwärtspass, ohne externe Laufzeit. Die CPU besteht die offiziellen riscv-tests und lief 18 Millionen Instruktionen im Freilauf fehlerfrei - Angaben des Autors, nicht unabhängig begutachtet."]
+        ],
+        "migration": [
+          "Gewichte von Hugging Face laden (divagr1925/Qwen3.5-4B-Qwenputer); Tokenizer und Chat-Template des Basismodells Qwen3.5-4B verwenden.",
+          "Mit den Beispielen aus dem Repository beginnen und die Ausgabetoken protokollieren - die CPU-Ausführung ist nur so korrekt wie die erzeugte Tokenfolge.",
+          "Nicht als Ersatz für Werkzeugaufrufe in Produktionsagenten einplanen: Es gibt keine Isolation, keine Rechteprüfung und keinen Support."
+        ],
+        "checked": "2026-12-31"
+      },
+      "seo_title": "Qwenputer: RISC-V-CPU in Qwen3.5"
+    },
+    {
+      "slug": "daisyrose-27b",
+      "name": "DaisyRose-27B",
+      "company": "radixark",
+      "initials": "DR",
+      "summary": "DaisyRose-27B ist ein offenes Agentenmodell von RadixArk auf Basis von Qwen3.8-27B, das ausschließlich mit Reinforcement Learning auf langen Agentenaufgaben trainiert wurde: 27,8 Mrd. Parameter, 262.144 Token Kontext, Apache 2.0.",
+      "detail": "DaisyRose-27B ist das erste Modell von RadixArk und ein bewusst enges Experiment: Statt überwachtes Feintuning und Destillation zu stapeln, wurde Qwen3.8-27B ausschließlich mit Reinforcement Learning auf rund 1.200 kuratierten Langzeit-Agentenaufgaben weitertrainiert, in Sitzungen von bis zu einer Million Token, 18 Tage lang auf 144 H200-GPUs. Das Modell behält Architektur, Tokenizer, Chat-Template und Bildverständnis des Basismodells und ist damit ein direkter Ersatz in bestehenden Stacks. Laut Modellkart steigt Terminal Bench 4.1 pass@1 von 5,6 auf 12,0, und das Modell verbessert sich auf den meisten Coding-, Reasoning- und Instruktions-Benchmarks. Gewichte gibt es in BF16, FP8, NVFP4 und als GGUF für llama.cpp, Ollama und LM Studio.",
+      "access": "Offene Gewichte auf Hugging Face (RadixArk/DaisyRose-27B in BF16, FP8 und NVFP4; separate GGUF-Repositories). Server-Deployment mit SGLang, lokal mit llama.cpp, Ollama oder LM Studio. Zusätzlich über Drittanbieter wie OpenRouter und DeepInfra. Thinking ist standardmäßig aktiv und lässt sich abschalten.",
+      "license": "Apache 2.0 für die Gewichte.",
+      "limits": "Das Modell ist auf Agenten- und Coding-Aufgaben spezialisiert; für allgemeine Wissensfragen bleibt das Basismodell die naheliegende Wahl. Die Trainingsangaben und Benchmark-Werte stammen vom Anbieter, eine unabhängige Prüfung liegt nicht vor. Für lokale Nutzung braucht die 4-Bit-Variante rund 17 GB Speicher, die 3-Bit-Variante rund 13 GB - das ist keine Garantie, dass es auf einer 16-GB-GPU flüssig läuft.",
+      "sources": ["iw-daisyrose-hf", "iw-daisyrose-gguf", "iw-daisyrose-sglang"],
+      "facts": [
+        {"label": "Anbieter", "value": "RadixArk", "source": "iw-daisyrose-hf"},
+        {"label": "Basismodell", "value": "Qwen3.8-27B", "source": "iw-daisyrose-hf"},
+        {"label": "Parameter", "value": "27,8 Mrd. gesamt, davon 0,46 Mrd. Vision-Encoder und 0,42 Mrd. Multi-Token-Vorhersagekopf", "source": "iw-daisyrose-hf"},
+        {"label": "Kontextfenster", "value": "262.144 Token", "source": "iw-daisyrose-hf"},
+        {"label": "Eingabe → Ausgabe", "value": "Text und Bilder → Text", "source": "iw-daisyrose-hf"},
+        {"label": "Training", "value": "Nur Reinforcement Learning auf rund 1.200 Langzeit-Agentenaufgaben, 18 Tage auf 144 H200", "source": "iw-daisyrose-hf"},
+        {"label": "Reasoning", "value": "Thinking standardmäßig aktiv, abschaltbar; Standard-Aufwand xhigh", "source": "iw-daisyrose-hf"},
+        {"label": "Terminal Bench 4.1 (Herstellerangabe)", "value": "pass@1 von 5,6 auf 12,0", "source": "iw-daisyrose-hf"},
+        {"label": "Lizenz", "value": "Apache 2.0", "source": "iw-daisyrose-hf"},
+        {"label": "Quantisierungen", "value": "BF16, FP8, NVFP4, GGUF (Q4_K_XL 17,7 GB, Q3_K_XL 13,2 GB)", "source": "iw-daisyrose-gguf"}
+      ],
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "rich_model": {
+        "source": "iw-daisyrose-hf",
+        "url": "https://huggingface.co/RadixArk/DaisyRose-27B",
+        "name": "DaisyRose-27B",
+        "api": "radixark/daisyrose-27b (OpenRouter), RadixArk/DaisyRose-27B (Hugging Face)",
+        "input": "Text und Bilder",
+        "output": "Text",
+        "context": 262144,
+        "date": "2026",
+        "headline": "Nur Reinforcement Learning, kein Feintuning: 27B-Agentenmodell mit offenen Gewichten",
+        "answer": "DaisyRose-27B ist ein offenes multimodales Agentenmodell von RadixArk auf Basis von Qwen3.8-27B. Es hat 27,8 Milliarden Parameter, 262.144 Token Kontext, versteht Text und Bilder und wurde ausschließlich mit Reinforcement Learning auf rund 1.200 langen Agentenaufgaben trainiert. Die Gewichte stehen unter Apache 2.0, auch als GGUF für lokale Laufzeiten.",
+        "practical": "Interessant ist DaisyRose für Teams, die ein 27B-Modell mit eigenem Server betreiben und Agentenaufgaben rechnen: Es ersetzt Qwen3.8-27B ohne Änderung an Tokenizer oder Chat-Template, ist aber auf mehrschrittige Werkzeug- und Coding-Aufgaben nachtrainiert. Für Laptops gibt es 4-Bit- und 3-Bit-GGUF-Dateien; realistisch ist das für Workstations und einzelne Consumer-GPUs, nicht für kleine Geräte. Vor dem Umstieg lohnt ein Vergleich auf den eigenen Agentenaufgaben, weil der Trainingsansatz sehr schmal ist.",
+        "technical": "Das Modell behält die Architektur von Qwen3.8-27B: 27,8 Milliarden Parameter insgesamt, davon 0,46 Milliarden im Vision-Encoder und 0,42 Milliarden im Multi-Token-Vorhersagekopf. Trainiert wurde 18 Tage auf 144 H200 mit Sitzungen bis einer Million Token; das Training umfasste ausschließlich Reinforcement Learning, ohne überwachtes Feintuning und ohne Destillation. Empfohlene Einstellungen sind Temperatur 1,0, top_p 0,95, top_k 20 und Aufwand xhigh bei aktivem Thinking. Für Server-Deployments nennt das SGLang-Cookbook dieselben Rezepte wie für Qwen3.8-27B, weil Architektur und Tensorformen identisch sind.",
+        "sections": [
+          ["Warum der Ansatz auffällt", "Die meisten offenen Agentenmodelle entstehen durch Destillation von größeren Modellen oder durch überwachtes Feintuning auf synthetischen Aufgaben. DaisyRose-27B macht beides nicht: Nur Belohnungssignale auf echten Langzeitaufgaben sollen die Fähigkeiten geformt haben. Wenn das trägt, ist es ein günstiger Weg zu Agentenfähigkeiten ohne große Lehrer-Modelle - ein Datenpunkt, der sich erst mit weiteren Modellen bestätigt."],
+          ["Was die Zahlen sagen und was nicht", "Terminal Bench 4.1 steigt laut Modellkart von 5,6 auf 12,0 pass@1, weitere Coding- und Reasoning-Werte verbessern sich ebenfalls. Das sind Herstellerangaben mit dem Thinking-Standard des Basismodells. Für die eigene Entscheidung zählt nur ein Vergleich auf den eigenen Aufgaben, mit denselben Werkzeugen und derselben Aufwandsstufe."]
+        ],
+        "faq": [
+          ["Was ist DaisyRose-27B?", "Ein offenes multimodales Agentenmodell von RadixArk auf Basis von Qwen3.8-27B, trainiert ausschließlich mit Reinforcement Learning auf rund 1.200 langen Agentenaufgaben. 27,8 Milliarden Parameter, 262.144 Token Kontext, Apache 2.0."],
+          ["Läuft DaisyRose-27B lokal?", "Ja, es gibt GGUF-Quantisierungen für llama.cpp, Ollama und LM Studio. Die 4-Bit-Variante Q4_K_XL belegt 17,7 GB, Q3_K_XL 13,2 GB. Für Server-Deployments sind BF16-, FP8- und NVFP4-Gewichte mit SGLang vorgesehen."],
+          ["Ist DaisyRose-27B Open Source?", "Die Gewichte stehen unter Apache 2.0, inklusive kommerzieller Nutzung. Trainingscode und -daten sind nicht Teil des Releases."],
+          ["Was unterscheidet DaisyRose-27B von Qwen3.8-27B?", "Beide teilen Architektur, Tokenizer und Chat-Template; DaisyRose ist auf mehrschrittige Agenten- und Coding-Aufgaben nachtrainiert. Laut Modellkart steigt Terminal Bench 4.1 pass@1 von 5,6 auf 12,0."]
+        ],
+        "migration": [
+          "Tokenizer und Chat-Template von Qwen3.8-27B unverändert übernehmen - DaisyRose ist als drop-in-Ersatz gebaut.",
+          "Thinking-Aufwand auf xhigh setzen, wie im Modellkart empfohlen; bei aktivem Thinking Temperatur 1,0, top_p 0,95, top_k 20.",
+          "Auf dem eigenen Server die SGLang-Rezepte von Qwen3.8-27B nutzen; für Workstations die GGUF-Variante mit mindestens 16 GB Speicher einplanen."
+        ],
+        "checked": "2026-12-31"
+      },
+      "seo_title": "DaisyRose-27B: Agentenmodell, Apache 2.0"
+    },
+    {
+      "slug": "lfm3",
+      "name": "LFM3",
+      "company": "liquid-ai",
+      "initials": "L3",
+      "summary": "LFM3 ist die dritte Generation der Liquid Foundation Models: sechs 2B-Modelle für Text, Bild, Audio, Omni und Entscheidungen auf einer gemeinsamen Basis, mit 256K Kontext und offenen Gewichten.",
+      "detail": "Liquid AI hat LFM3 am 27. Oktober 2026 vorgestellt. Die Familie folgt einer anderen Idee als große Universalmodellen: Statt ein Modell für alles zu betreiben, gibt es sechs rund 2 Milliarden große Varianten auf demselben Backbone LFM3-1.7B-Base - Text, Vision, Audio, Omni und zwei Entscheidungsmodelle -, die jeweils auf ein Gerät und eine Aufgabe zugeschnitten sind. Das Textmodell hat 256.000 Token Kontext und passt in 4-Bit-Quantisierung in etwa 1 GB Speicher. Die Architektur ist ein Tri-Hybrid aus gated short convolutions, Sliding-Window-Attention und globaler Attention; das Basismodell wurde auf 22 Billionen Token trainiert, davon die letzten 3,5 Billionen in einer Midtraining-Phase mit mehr Agentenspuren und Werkzeugaufrufen. Jedes Modell lässt sich laut Liquid auf einer einzelnen GPU feintunen.",
+      "access": "Offene Gewichte auf Hugging Face, dazu Liquid AI API und Playground. Lokal über die üblichen Laufzeiten; die Modelle sind für Agenten-Harnesses wie Hermes Agent, Pi und OpenClaw nachtrainiert. Fine-Tuning auf einer GPU ist vorgesehen.",
+      "license": "Offene Gewichte laut Liquid AI. Die genauen Lizenzbedingungen stehen im jeweiligen Modellkart auf Hugging Face und sind je Variante zu prüfen.",
+      "limits": "2B-Modelle ersetzen kein Frontier-Modell: Die Benchmark-Tabelle zeigt Stärken bei Werkzeugnutzung und lokalen Agenten, aber deutliche Abstände bei schweren Coding- und Wissensaufgaben. Wer LFM3 einsetzt, sollte die Variante nach Modalität wählen und die Grenzen der jeweiligen Modellkarte lesen. Die Benchmark-Vergleiche stammen von Liquid AI.",
+      "sources": ["iw-lfm3-blog", "iw-lfm3-hf-blog"],
+      "facts": [
+        {"label": "Anbieter", "value": "Liquid AI", "source": "iw-lfm3-blog"},
+        {"label": "Veröffentlichung", "value": "27.10.2026", "source": "iw-lfm3-blog"},
+        {"label": "Familie", "value": "Sechs Modelle auf Basis LFM3-1.7B-Base: Text, Vision, Audio, Omni und zwei Entscheidungsmodelle", "source": "iw-lfm3-blog"},
+        {"label": "Parametergröße", "value": "rund 2 Mrd. je Variante", "source": "iw-lfm3-blog"},
+        {"label": "Kontextfenster (Textmodell)", "value": "256.000 Token", "source": "iw-lfm3-blog"},
+        {"label": "Architektur", "value": "Tri-Hybrid: 13 gated short convolutions, 5 Sliding-Window-Attention-Schichten (Fenster 256), 6 globale Attention-Schichten von 24", "source": "iw-lfm3-blog"},
+        {"label": "Vortraining", "value": "22 Billionen Token, davon 3,5 Billionen Midtraining mit Agentenspuren", "source": "iw-lfm3-blog"},
+        {"label": "Speicherbedarf (Textmodell)", "value": "etwa 1 GB in 4-Bit-Quantisierung", "source": "iw-lfm3-blog"},
+        {"label": "Zugang", "value": "Offene Gewichte auf Hugging Face, Liquid AI API und Playground", "source": "iw-lfm3-blog"}
+      ],
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "rich_model": {
+        "source": "iw-lfm3-blog",
+        "url": "https://www.liquid.ai/blog/lfm3",
+        "name": "LFM3",
+        "api": "Liquid AI API und Hugging Face (LiquidAI/LFM3-*)",
+        "input": "Text, Bilder, Audio (je nach Variante)",
+        "output": "Text",
+        "context": 256000,
+        "date": "27.10.2026",
+        "headline": "Sechs 2B-Modelle auf einer Basis: spezialisierte Intelligenz für Geräte statt ein Universalmodell",
+        "answer": "LFM3 ist die dritte Generation der Liquid Foundation Models von Liquid AI, veröffentlicht am 27. Oktober 2026. Die Familie umfasst sechs Modelle mit rund 2 Milliarden Parametern auf dem gemeinsamen Backbone LFM3-1.7B-Base: Text, Vision, Audio, Omni und zwei Entscheidungsmodelle. Das Textmodell hat 256.000 Token Kontext, braucht in 4-Bit-Quantisierung etwa 1 GB Speicher und ist für lokale Agenten ausgelegt.",
+        "practical": "LFM3 ist die richtige Familie, wenn ein Modell auf dem Gerät laufen soll: in einer App, auf einem Laptop, in einer Werkstatt-Anwendung ohne Cloud. Der Nutzen kommt nicht aus roher Leistung, sondern daraus, dass eine kleine Variante auf die eigene Aufgabe feingetunt werden kann und dann lokal bleibt. Wer dagegen komplexe Coding-Aufgaben oder breites Fachwissen braucht, ist mit einem größeren Modell besser bedient - die Abstände in der Benchmark-Tabelle sind deutlich.",
+        "technical": "Das Textmodell LFM3-1.7B nutzt 24 Schichten: 13 gated short convolutions mit Kernelgröße 7, fünf Sliding-Window-Attention-Schichten mit 256-Token-Fenster und sechs globale Attention-Schichten. Dazu kommen head-wise gated attention, partielles RoPE in den globalen Schichten und Sandwich-Normalisierung. Das Basismodell wurde auf 22 Billionen Token trainiert, mit einer Midtraining-Phase von 3,5 Billionen Token, die unter anderem das Kontextfenster auf 256.000 Token erweitert. Das Vokabular umfasst 128.000 Einträge wie bei LFM2.5-8B-A1B. Die Architektur wurde über einen Hardware-in-the-Loop-Suchlauf auf 14 Geräte- und Backend-Kombinationen abgestimmt.",
+        "sections": [
+          ["Was die Familie unterscheidet", "Liquid AI betreibt keinen einzigen großen Alleskönner, sondern sechs Varianten mit derselben Basis: Text, Vision, Audio, Omni sowie zwei Entscheidungsmodelle, die aus dem Vision- und dem Omni-Modell abgeleitet sind. Der Vorteil liegt im Deployment: Man wählt die kleinste Variante, die die Eingabe versteht, und kann sie auf einer GPU an die eigene Aufgabe anpassen. Der Nachteil ist die Auswahl - wer mehrere Modalitäten braucht, betreibt mehrere Modelle."],
+          ["Wo die Grenzen liegen", "In der veröffentlichten Tabelle liegt LFM3-1.7B bei Werkzeugnutzung und lokalen Agentenaufgaben vorn, etwa bei AutomationBench oder WebArena-Verified, bleibt bei schweren Coding-Aufgaben aber hinter größeren Modellen. Das ist der erwartbare Kompromiss eines 2B-Modells und der Grund, warum Liquid von spezialisierter statt allgemeiner Intelligenz spricht."]
+        ],
+        "faq": [
+          ["Was ist LFM3?", "Die dritte Generation der Liquid Foundation Models von Liquid AI, vorgestellt am 27. Oktober 2026. Sechs Modelle mit rund 2 Milliarden Parametern auf einer gemeinsamen Basis: Text, Vision, Audio, Omni und zwei Entscheidungsmodelle."],
+          ["Wie groß ist das Kontextfenster von LFM3?", "Das Textmodell LFM3-1.7B hat 256.000 Token Kontext. Die anderen Varianten haben eigene Werte, die in ihren Modellkarten stehen."],
+          ["Läuft LFM3 auf einem Laptop?", "Ja. Das Textmodell belegt in 4-Bit-Quantisierung etwa 1 GB und ist für Geräte ausgelegt; Liquid AI nennt unter anderem Samsung Galaxy S26 Ultra, OnePlus 15, Raspberry Pi 5, Apple M4 Max und AMD Ryzen AI als Zielplattformen."],
+          ["Sind die LFM3-Gewichte offen?", "Ja, die Basis- und nachtrainierten Modelle stehen als offene Gewichte auf Hugging Face. Die genauen Lizenzbedingungen stehen im jeweiligen Modellkart und können je Variante abweichen."]
+        ],
+        "migration": [
+          "Variante nach Eingabe wählen: Text, Vision, Audio, Omni oder eines der Entscheidungsmodelle - nicht mehrere Modelle gleichzeitig betreiben, wenn eine Variante reicht.",
+          "Für Agenten-Harnesses die vom Anbieter genannten Umgebungen (Hermes Agent, Pi, OpenClaw) prüfen und das Chat-Template der Variante übernehmen.",
+          "Feintuning auf einer GPU einplanen, wenn Domänensprache oder Werkzeuge abweichen; die Rohleistung eines 2B-Modells reicht sonst schnell nicht."
+        ],
+        "checked": "2026-12-31"
+      },
+      "seo_title": "LFM3 von Liquid AI: 6 Modelle, 256K"
+    },
+    {
+      "slug": "glm-5-3-flashx",
+      "name": "GLM-5.3-FlashX",
+      "company": "z-ai",
+      "initials": "FX",
+      "summary": "GLM-5.3-FlashX ist die schnelle Variante von GLM-5.3-Flash: gleiche multimodale Fähigkeiten, 200 Token pro Sekunde Ausgabe und 0,37 US-Dollar Eingabe je Million Token. Dazu gibt es eine Legal-Variante.",
+      "detail": "Z.ai führt GLM-5.3-Flash und GLM-5.3-FlashX unter einer Dokumentation, aber mit getrennten Modell-IDs. FlashX liefert laut Anbieter 200 Token pro Sekunde und kostet dafür mehr als Flash: 0,37 statt 0,15 US-Dollar je Million Eingabe-Token. Beide Modelle haben 320 Milliarden Parameter, von denen 18 Milliarden pro Token aktiv sind, ein Kontextfenster von einer Million Token und native multimodale Eingaben (Bild, Video, Text, Datei). Die Architektur kombiniert sparse und lineare Attention und senkt laut Z.ai Aufmerksamkeitsrechnung und KV-Cache gegenüber GLM-5.3 um Faktor 3,0 beziehungsweise 4,4. Für juristische Arbeit gibt es GLM-5.3-FlashX-Legal mit eigenen MCP-Anbindungen für Rechtsprechung, Vertragsprüfung und Dokumentenerstellung.",
+      "access": "API über api.z.ai mit den Modell-IDs glm-5.3-flashx und glm-5.3-flashx-legal. Thinking lässt sich nicht abschalten, nur über reasoning_effort steuern. FlashX ist nicht im GLM Coding Plan enthalten; dort läuft weiterhin GLM-5.3-Flash mit dreifacher Quote gegenüber GLM-5.3.",
+      "license": "Für GLM-5.3-Flash nennt Z.ai eine eigene Open-Weights-Lizenz (MIT-artig mit Prüfklausel für große MaaS-Anbieter). Ob die FlashX-Gewichte separat veröffentlicht sind, geht aus der Dokumentation nicht hervor - dort ist nur die API beschrieben.",
+      "limits": "FlashX ist teurer als Flash, ohne dass Z.ai einen Qualitätsunterschied dokumentiert - der Unterschied ist die Ausgabegeschwindigkeit. Wer Kosten optimiert, prüft zuerst Flash. Die 200 Token pro Sekunde sind eine Anbieterangabe und keine Zusage für jede Region oder Lastsituation. Für die Legal-Variante gilt zusätzlich: Sie ersetzt keine Rechtsberatung, und die MCP-Anbindungen müssen selbst betrieben werden.",
+      "sources": ["iw-glm53flash-docs", "iw-zai-pricing"],
+      "facts": [
+        {"label": "Anbieter", "value": "Z.ai", "source": "iw-glm53flash-docs"},
+        {"label": "Modell-IDs", "value": "glm-5.3-flashx, glm-5.3-flashx-legal", "source": "iw-glm53flash-docs"},
+        {"label": "Architektur", "value": "Mixture-of-Experts, 320 Mrd. Parameter gesamt, 18 Mrd. aktiv pro Token", "source": "iw-glm53flash-docs"},
+        {"label": "Kontextfenster", "value": "1.000.000 Token", "source": "iw-glm53flash-docs"},
+        {"label": "Maximale Ausgabe", "value": "128.000 Token", "source": "iw-glm53flash-docs"},
+        {"label": "Eingabe → Ausgabe", "value": "Bild, Video, Text, Datei → Text", "source": "iw-glm53flash-docs"},
+        {"label": "Geschwindigkeit", "value": "200 Token pro Sekunde (Anbieterangabe)", "source": "iw-glm53flash-docs"},
+        {"label": "Preis (je 1 Mio. Token)", "value": "0,37 USD Eingabe, 0,075 USD gecachte Eingabe, 1,25 USD Ausgabe", "source": "iw-zai-pricing"},
+        {"label": "Preis Flash zum Vergleich", "value": "0,15 USD Eingabe, 0,03 USD gecachte Eingabe, 0,50 USD Ausgabe", "source": "iw-zai-pricing"},
+        {"label": "Coding Plan", "value": "FlashX nicht enthalten; Flash mit dreifacher Quote gegenüber GLM-5.3", "source": "iw-glm53flash-docs"}
+      ],
+      "published": "2026-12-31",
+      "checked": "2026-12-31",
+      "rich_model": {
+        "source": "iw-glm53flash-docs",
+        "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+        "name": "GLM-5.3-FlashX",
+        "api": "glm-5.3-flashx",
+        "input": "Bild, Video, Text, Datei",
+        "output": "Text",
+        "context": 1000000,
+        "maxout": 128000,
+        "date": "2026",
+        "headline": "Gleiche Fähigkeiten, doppelter Preis: FlashX ist die Geschwindigkeitsvariante",
+        "answer": "GLM-5.3-FlashX ist die schnellere Ausführung von GLM-5.3-Flash mit 200 Token pro Sekunde Ausgabe, 1 Million Token Kontext und nativer multimodaler Eingabe. Sie kostet 0,37 US-Dollar je Million Eingabe- und 1,25 US-Dollar je Million Ausgabe-Token - mehr als das Doppelte von Flash. Dazu gibt es mit GLM-5.3-FlashX-Legal eine Variante für juristische Dokumentarbeit.",
+        "practical": "FlashX ist für Anwendungen gedacht, in denen die Antwortzeit vor den Kosten steht: Coding-Assistenten mit sichtbarem Streaming, mehrstufige Agenten mit vielen kurzen Schritten, Echtzeit-Dialoge. Wo Durchsatz und Preis zählen, bleibt Flash die günstigere Wahl. Für Kanzleien und Rechtsabteilungen ist die Legal-Variante interessant, weil sie zusammen mit MCP-Diensten für Rechtsprechung und Vertragsprüfung gedacht ist - der Betrieb dieser Dienste bleibt aber eigene Arbeit.",
+        "technical": "FlashX teilt die Architektur mit GLM-5.3-Flash: 320 Milliarden Parameter im Mixture-of-Experts, 18 Milliarden aktiv pro Token, 45 Schichten, hybride Aufmerksamkeit aus linearer und sparse Attention mit IndexPool, Manifold-Constrained Hyper-Connections und ein multimodales Vortraining über 30 Billionen Token. Der Unterschied liegt in der Bedienung: höhere Ausgabegeschwindigkeit, höherer Preis, nicht im GLM Coding Plan enthalten. Thinking ist immer aktiv (thinking.type nur enabled), Empfehlungen sind Temperatur 1, top_p 0,95 und reasoning_effort max.",
+        "sections": [
+          ["Legal-Variante: was sie ist und was nicht", "GLM-5.3-FlashX-Legal ist auf Dokumentverständnis, juristisches Reasoning und Vertragsprüfung ausgerichtet und für den Betrieb mit MCP-Diensten gedacht, die Rechtsprechung, Gesetze und Firmendaten liefern. Z.ai beschreibt zusätzlich einen AutoClaw Legal Assistant. Die Variante ersetzt keine Rechtsberatung, und die Datenquellen müssen selbst angebunden und geprüft werden."],
+          ["Warum die Preisdifferenz zählt", "Bei 0,37 statt 0,15 US-Dollar je Million Eingabe-Token kostet derselbe Agentenlauf mit FlashX mehr als das Doppelte. Wer nur gelegentlich schnelle Antworten braucht, kann beide IDs mischen: FlashX für interaktive Schritte, Flash für Hintergrundarbeit. Die Modell-IDs sind getrennt, ein Wechsel ist eine Parameteränderung."]
+        ],
+        "price_table": {
+          "provider": "Z.ai",
+          "source": "https://docs.z.ai/guides/overview/pricing",
+          "limits_source": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
+          "checked": "2026-12-31",
+          "rows": [
+            ["GLM-5.3-FlashX", 0.37, 1.25],
+            ["GLM-5.3-Flash (Vergleich)", 0.15, 0.5]
+          ]
+        },
+        "pricing_note": "Gecachte Eingabe 0,075 USD (FlashX) beziehungsweise 0,03 USD (Flash) je 1 Mio. Token; Cache-Schreiben ist laut Preisliste derzeit kostenfrei. Alle Preise in US-Dollar, Stand 31.12.2026.",
+        "faq": [
+          ["Was ist GLM-5.3-FlashX?", "Die schnellere Variante von GLM-5.3-Flash mit 200 Token pro Sekunde Ausgabe, 1 Million Token Kontext und multimodaler Eingabe. Modell-ID: glm-5.3-flashx. Sie kostet 0,37/1,25 US-Dollar je Million Token statt 0,15/0,50 bei Flash."],
+          ["Was kostet GLM-5.3-FlashX?", "0,37 US-Dollar je Million Eingabe-Token, 0,075 US-Dollar für gecachte Eingabe und 1,25 US-Dollar je Million Ausgabe-Token. Das ist mehr als das Doppelte von GLM-5.3-Flash. Stand: 31.12.2026."],
+          ["Was ist GLM-5.3-FlashX-Legal?", "Eine auf juristische Arbeit spezialisierte Variante (Modell-ID glm-5.3-flashx-legal) für Dokumentverständnis, Rechtsrecherche und Vertragsprüfung, gedacht für den Betrieb mit MCP-Diensten für Gesetze, Rechtsprechung und Firmendaten. Sie ersetzt keine Rechtsberatung."],
+          ["Ist GLM-5.3-FlashX im GLM Coding Plan enthalten?", "Nein. Laut Dokumentation läuft im Coding Plan GLM-5.3-Flash mit dreifacher Quote gegenüber GLM-5.3; FlashX ist nur über die API erhältlich."],
+          ["Wie groß ist GLM-5.3-FlashX?", "320 Milliarden Parameter insgesamt, davon 18 Milliarden aktiv pro Token - dieselbe Größe wie GLM-5.3-Flash. Der Unterschied zwischen beiden ist die Ausgabegeschwindigkeit und der Preis, nicht die Architektur."]
+        ],
+        "migration": [
+          "Modell-ID von glm-5.3-flash auf glm-5.3-flashx ändern, wenn Antwortzeit wichtiger ist als Preis; die übrigen Parameter bleiben gleich.",
+          "thinking.type nur auf enabled setzen (andere Werte werden nicht unterstützt) und reasoning_effort passend wählen, empfohlen ist max.",
+          "Bei gemischtem Betrieb beide IDs bewusst einsetzen: FlashX für interaktive Schritte, Flash für Hintergrund- und Batcharbeit."
+        ],
+        "checked": "2026-12-31",
+        "price_checked": "2026-12-31"
+      },
+      "seo_title": "GLM-5.3-FlashX: Preis, Legal, 1M Kontext"
+    }
+  ]
+}
