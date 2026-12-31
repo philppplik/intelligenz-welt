@@ -1,0 +1,125 @@
+{
+  "slug": "skycua-27b-real-time-computer-use-agent-one-pass-clicks",
+  "lang": "en",
+  "type": "news",
+  "title": "SkyCUA-27B Clicks in One Pass, Thinks Only When Needed",
+  "dek": "SkyCUA-27B and its training data landed on Hugging Face on 31 December 2026: a dual-speed computer-use agent that predicts routine GUI actions in one forward pass and reserves explicit reasoning for hard steps.",
+  "published": "2026-12-31T17:57:11+01:00",
+  "modified": "2026-12-31T17:57:11+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SkyCUA",
+    "SkyCUA-27B",
+    "computer-use agent",
+    "GUI agent",
+    "Accio",
+    "Qwen3.8-27B",
+    "OSWorld",
+    "WebArena",
+    "open source"
+  ],
+  "key_takeaways": [
+    "SkyCUA-27B and the SkyCUA-Data set became available on Hugging Face on 31 December 2026, a day after the paper appeared on arXiv. [2][3]",
+    "The design is dual-speed on one shared frozen backbone: learned thinking slots and structured heads let a fast policy predict clicks in a single forward pass, while a slow path reasons explicitly on difficult steps and hands a short plan back. [1]",
+    "In the authors' own table, SkyCUA-27B reaches 65.62 percent on OSWorld-50 and 62.77 percent on WebArena-282, with model time per task falling to 75.9 and 32.8 seconds. [3]",
+    "Speed is not free everywhere: on WebGames-22 the 27B model scores 54.55 percent against 63.64 percent for native reasoning, even though it runs 4.53 times faster. [3]",
+    "The downloadable bundle combines the Qwen3.8-27B backbone, tokenizer, image processor, fast policy and action heads, and needs the SkyCUA runtime on Linux with Python 3.12 and a CUDA toolchain. [2]",
+    "The code is Apache 2.0; the backbone carries its own licence file inside the bundle, so commercial users should check that file rather than assume the code licence covers the weights. [2][3]"
+  ],
+  "hero": {
+    "alt": "An oversized blue trackball mouse with chunky click buttons on a worn wooden workbench in an electronics workshop, with coiled cables, tools and component shelves in evening window light",
+    "caption": "One fast click, then think: SkyCUA-27B predicts routine GUI actions in a single forward pass. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Computer-use agents usually think before they click, and that thinking costs time on every single step. SkyCUA, introduced in an arXiv paper submitted on 30 December 2026, attacks exactly that delay: it learns direct action prediction while preserving explicit reasoning on a shared frozen vision-language backbone. [1] On 31 December 2026 the SkyCUA-27B weights and the SkyCUA-Data set became available on Hugging Face, and the training, inference and evaluation code went live on GitHub. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Two speeds on one frozen backbone"
+    },
+    {
+      "t": "p",
+      "x": "The framework has three moving parts. First, learned thinking slots and structured heads let a fast policy predict clicks in one forward pass, without generating a reasoning trace. [1] Second, the pre-action hidden state of a slow teacher is distilled into the fast action slot, so the fast policy can act without writing out a rationale. [1] Third, fast-slow collaboration routes difficult steps to the frozen model, which acts and leaves a short plan for the fast steps that follow. [1] The model card puts it plainly: routine GUI actions in a single forward pass, explicit reasoning only for difficult steps. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "What the authors' numbers show, and where they dip"
+    },
+    {
+      "t": "p",
+      "x": "All figures below come from the project repository and are the authors' own measurements against native reasoning on the same backbone. On OSWorld-50, SkyCUA-27B scores 65.62 percent against 57.62 percent, with model time per task falling from 307.1 to 75.9 seconds, a 4.04 times speedup. [3] On WebArena-282 it reaches 62.77 percent against 54.26 percent, with time down from 134.0 to 32.8 seconds. [3] On ScaleWoB-162 it reaches 84.57 percent against 77.78 percent in 8.23 instead of 35.74 seconds. [3] The reactive tests point the same way: 262 clicks per minute on the 16 by 16 Click Grid and 315.3 milliseconds on Aim Trainer. [3]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "OSWorld-50: 65.62 percent, 75.9 seconds model time per task, 4.04 times faster than native reasoning. [3]",
+        "WebArena-282: 62.77 percent, 32.8 seconds, 4.09 times faster. [3]",
+        "ScaleWoB-162: 84.57 percent, 8.23 seconds, 4.34 times faster. [3]",
+        "WebGames-22: 54.55 percent against 63.64 percent for native reasoning, despite a 4.53 times speedup. [3]",
+        "Click Grid 16 by 16: 262 clicks per minute; Aim Trainer: 315.3 milliseconds. [3]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "The WebGames-22 line matters because it shows the trade-off honestly: where a task rewards deliberation over reflexes, skipping the reasoning trace still costs points, and the short-plan handoff does not fully close the gap. [3] The paper's own summary is measured in the same way, claiming reduced inference time across desktop, web and mobile web tasks and wins over native reasoning on most, not all, multi-step benchmarks. [1] These are author-reported results on named benchmark subsets, not an independent reproduction."
+    },
+    {
+      "t": "h2",
+      "x": "Running it yourself"
+    },
+    {
+      "t": "p",
+      "x": "The Hugging Face bundle is not a hosted endpoint. It packages the Qwen3.8-27B backbone with its tokenizer and image processor, the fast policy and the action heads, including 18 backbone weight shards, and it is meant to be used as a whole directory with the SkyCUA runtime. [2] The documented setup is Linux with Python 3.12, uv and a CUDA build toolchain, serving through the project's vLLM engine; the client then sends a screenshot and a task, receives a proposed action, executes it and supplies the next screenshot. [2][3] The card also carries a sensible warning: run unfamiliar tasks in an isolated environment and confirm actions that change external state. [2] Licensing needs one careful look before commercial use: the code is Apache 2.0, while the backbone ships with its own licence file inside the bundle. [2][3] For teams building desktop or web agents, SkyCUA is a concrete, downloadable test of an idea many agent stacks still handle by brute force: think hard only when the step deserves it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is SkyCUA-27B?",
+      "a": "A dual-speed computer-use agent on a Qwen3.8-27B backbone. A fast policy predicts routine GUI actions in one forward pass, and a slow path reasons explicitly on difficult steps. [1][2]"
+    },
+    {
+      "q": "When was it released?",
+      "a": "The paper was submitted to arXiv on 30 December 2026. The SkyCUA-27B weights, the SkyCUA-Data set and the GitHub code followed on 31 December 2026. [1][3]"
+    },
+    {
+      "q": "How fast and accurate is it in the authors' tests?",
+      "a": "65.62 percent on OSWorld-50 in 75.9 seconds model time per task and 62.77 percent on WebArena-282 in 32.8 seconds, each about four times faster than native reasoning on the same backbone. [3]"
+    },
+    {
+      "q": "Where does it lose?",
+      "a": "On WebGames-22 it scores 54.55 percent against 63.64 percent for native reasoning, so deliberation-heavy tasks still favour thinking before acting. [3]"
+    },
+    {
+      "q": "What do I need to run it?",
+      "a": "Linux with Python 3.12, uv and a CUDA build toolchain, plus the SkyCUA runtime serving the full downloaded bundle through its vLLM engine. Your client executes the proposed actions and returns the next screenshot. [2][3]"
+    },
+    {
+      "q": "Under which licence is it released?",
+      "a": "The code is Apache 2.0. The backbone carries its own licence file inside the model bundle, which commercial users should check separately. [2][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.48821v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Accio-Lab/SkyCUA-27B model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/Accio-Lab/SkyCUA-27B",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Accio-org/SkyCUA repository",
+      "publisher": "GitHub",
+      "url": "https://github.com/Accio-org/SkyCUA",
+      "accessed": "2026-12-31"
+    }
+  ]
+}
