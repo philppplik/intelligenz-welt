@@ -238,6 +238,9 @@ build_anthropic_pages(page, OUT, BASE)
 # KI-Glossar (/glossar/): Begriffsseiten mit Kurzantwort, FAQ-Schema und Quellen (tools/iw_glossar.py).
 from iw_glossar import emit as emit_glossar
 emit_glossar(page, OUT, BASE)
+# Schwerpunkt ChatGPT fuer Unternehmen: /chatgpt-business/ + /chatgpt-unternehmensprofil/ (tools/iw_chatgpt_business.py).
+from iw_chatgpt_business import emit as emit_chatgpt_business
+emit_chatgpt_business(page, OUT, BASE)
 # Search index: last step of the build, so it also indexes pages created by the passes above.
 
 # Curated versioned portraits, after editorial pages and the local search index.

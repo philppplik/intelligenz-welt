@@ -125,6 +125,7 @@ def hub_body(terms, base):
             'abweicht, steht das im Eintrag ausdrücklich da.</p></section>'
             '<nav class="iwl-more" aria-label="Weiterlesen"><h2>Weiterlesen</h2><ul>'
             '<li><a href="/wissen/">KI-Wissen</a>: Ratgeber mit Praxisbeispielen und Quellen</li>'
+            '<li><a href="/chatgpt-business/">ChatGPT Business</a>: Pläne, Preise und Grenzen für Unternehmen</li>'
             '<li><a href="/ki-modelle/">KI-Modell-Portraits</a>: Steckbriefe mit Preisen und Messwerten</li>'
             '<li><a href="/ki-plattformen/">KI-Plattformen</a>: Dienste im Porträt</li>'
             '</ul></nav></article></main>'
