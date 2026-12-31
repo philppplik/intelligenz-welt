@@ -1,0 +1,130 @@
+{
+ "slug": "agnes-3-1-pro-flash-open-weights",
+ "lang": "en",
+ "type": "news",
+ "title": "Agnes 3.1 Pro and Flash: open, but not the same",
+ "dek": "Agnes AI releases two multimodal MoE models: Pro with 198 billion parameters under a Qwen licence, Flash with 64 billion under Apache 2.0.",
+ "published": "2026-12-31T13:20:00+01:00",
+ "modified": "2026-12-31T13:20:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Agnes 3.1",
+  "Agnes AI",
+  "Open weights",
+  "Multimodal"
+ ],
+ "key_takeaways": [
+  "Agnes AI published two open models on 31 December: Agnes 3.1 Pro with about 198 billion parameters and Agnes 3.1 Flash with about 64 billion, neither gated. [1][2]",
+  "Pro ships under the Qwen Community License 1.0, Flash under Apache 2.0, so the two models carry different terms. [3][4]",
+  "Both accept text, images and video frames, name a context of about one million tokens and load through custom Transformers code with a vLLM plugin. [1][2]"
+ ],
+ "short_answer": "Agnes AI released two multimodal MoE models openly. Pro has about 147 billion language parameters, 8.3 billion active, plus a 51 billion n-gram table and a vision encoder, roughly 198 billion in all. Flash comes to about 64 billion. Pro ships under the Qwen Community License, Flash under Apache 2.0.",
+ "hero": {
+  "alt": "Two steel cylinders of different size on a shared base plate",
+  "caption": "Two steel cylinders of different size on one base plate, the smaller one carrying a different mark.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Agnes AI put two models on Hugging Face on 31 December, neither gated: Agnes 3.1 Pro and Agnes 3.1 Flash. Both are multimodal mixtures of experts, both accept images and video frames alongside text, both name a context of about one million tokens. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "The two models in numbers"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Pro: about 147 billion language parameters, 8.3 billion active per token, plus a 51 billion parameter n-gram table and a 0.45 billion vision encoder, about 198 billion in all",
+    "Flash: about 42 billion language parameters, 4.4 billion active, plus 20 billion n-gram, 0.9 billion for multi-token prediction and 0.45 billion vision, about 64 billion in all",
+    "Weights: 396 GB for Pro in 139 files, 127 GB for Flash in 37 files, both BF16",
+    "Context: one million tokens for Pro, 1,048,576 for Flash"
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Why the n-gram table matters"
+  },
+  {
+   "t": "p",
+   "x": "Both models carry a table of two and three word sequences that sits in the server's host memory rather than on the graphics card. For Pro that is 20 million entries and 51 billion parameters, for Flash 10 million entries and 20 billion. The table feeds an early layer and is meant to lift quality without costing compute per token. The price is memory: about 100 GB for Pro, about 41 GB for Flash. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Who is behind it"
+  },
+  {
+   "t": "p",
+   "x": "Agnes AI is not a new address. Eleven models sit under the same organisation name since January 2026, among them Agnes 3.0 Flash from 11 September and Agnes 3.0 Qwen from 10 October. The 3.1 releases are the next step in an existing line, not a first appearance. [5]"
+  },
+  {
+   "t": "h2",
+   "x": "Where the two part ways"
+  },
+  {
+   "t": "p",
+   "x": "The most important difference is not in the architecture but in the licence. Pro arrives with the Qwen Community License 1.0, whose licence file carries Qwen's copyright notice. Flash sits under Apache 2.0. For anyone deploying them that means two legal regimes from one vendor on one day. [3][4]"
+  },
+  {
+   "t": "h2",
+   "x": "What the figures do not prove"
+  },
+  {
+   "t": "p",
+   "x": "Every benchmark value in both cards is a run by the vendor; the comparison numbers come from other vendors' releases and leaderboards. The cards say so themselves and note that tooling, token budgets and judges differ between sources. No independent rerun exists for either model. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "Two models in one day, one of them at a size that fills eight accelerators: that is a release aimed at attention. The interesting part is less the comparison with the industry's largest models than the construction: an n-gram table in host memory, hybrid attention and a loop in the depth. Checking it takes hardware and time, not just the table. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Agnes-AI/Agnes-3.1-Pro, model card on Hugging Face",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-AI/Agnes-3.1-Flash, model card on Hugging Face",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-3.1-Pro, LICENSE file with the Qwen Community License 1.0",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-3.1-Flash, LICENSE file with the Apache License 2.0",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-AI, organisation on Hugging Face with all models",
+   "url": "https://huggingface.co/Agnes-AI",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Are Agnes 3.1 Pro and Flash really open?",
+   "a": "Yes, both repositories download without a gate. Pro is under the Qwen Community License 1.0, Flash under Apache 2.0. [3][4]"
+  },
+  {
+   "q": "What does serving them cost?",
+   "a": "Neither card names a price or a hosting provider. Pro needs about 345 GB of GPU memory and 100 GB of RAM, Flash about 84 GB of GPU memory and 41 GB of RAM. [1][2]"
+  }
+ ]
+}

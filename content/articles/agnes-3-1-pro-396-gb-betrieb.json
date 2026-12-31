@@ -1,0 +1,148 @@
+{
+ "slug": "agnes-3-1-pro-396-gb-betrieb",
+ "lang": "de",
+ "type": "explainer",
+ "section": "praxis",
+ "rubric_id": 1,
+ "title": "Agnes 3.1 Pro lokal: 396 GB und 100 GB im RAM",
+ "dek": "Die Gewichte brauchen 345 GB Grafikspeicher, die N-Gramm-Tabelle rund 100 GB Arbeitsspeicher. Flash kommt mit 84 GB und Apache 2.0 billiger.",
+ "meta": "Die Gewichte brauchen 345 GB Grafikspeicher, die N-Gramm-Tabelle rund 100 GB Arbeitsspeicher. Flash kommt mit 84 GB und Apache 2.0 billiger.",
+ "published": "2026-12-31T13:20:00+01:00",
+ "modified": "2026-12-31T13:20:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Agnes 3.1",
+  "Betrieb",
+  "vLLM",
+  "Hardware"
+ ],
+ "key_takeaways": [
+  "Für Agnes 3.1 Pro nennt die Karte 345 GB Grafikspeicher vor dem Cache, acht Karten mit 80 GB oder vier mit 180 GB, dazu rund 100 GB Arbeitsspeicher für die N-Gramm-Tabelle und mindestens 400 GB Plattenplatz. [1]",
+  "Flash braucht rund 84 GB Grafikspeicher, 41 GB Arbeitsspeicher und 130 GB Plattenplatz und passt damit auf eine Karte mit 180 GB oder zwei mit 80 GB. [2]",
+  "Beide Modelle laufen über ein mitgeliefertes vLLM-Plugin und verlangen eigenen Transformers-Code, also die Erlaubnis, Code aus dem Repository auszuführen. [1][2]"
+ ],
+ "short_answer": "Agnes 3.1 Pro braucht in BF16 rund 345 GB Grafikspeicher, verteilt auf acht Karten mit 80 GB oder vier mit 180 GB, dazu etwa 100 GB Arbeitsspeicher für die N-Gramm-Tabelle. Flash kommt mit rund 84 GB Grafikspeicher und 41 GB Arbeitsspeicher aus. Beide brauchen ein vLLM-Plugin und eigenen Transformers-Code.",
+ "hero": {
+  "alt": "Zwei Stapel unterschiedlich schwerer Metallplatten, der obere auf einem eigenen Träger",
+  "caption": "Ein Stapel schwerer Platten, darüber ein zweiter, dünnerer Stapel auf einem eigenen Träger: Speicher, der auf zwei Orte verteilt ist.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Beide Agnes-Modelle sind für den Eigenbetrieb gedacht: Die Karten liefern ein vLLM-Plugin, eine Transformers-Implementierung und Beispielbefehle. Der Preis dafür steht in den Hardware-Anforderungen, und der ist bei Pro deutlich höher als bei Flash. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Pro: vier Speicherorte auf einmal"
+  },
+  {
+   "t": "p",
+   "x": "Die Gewichte von Pro belegen in BF16 rund 345 GB Grafikspeicher, bevor der Cache für Zwischenzustände dazukommt. Die Karte nennt acht Karten mit 80 GB als Referenzaufbau und vier Karten mit 180 GB als Alternative. Dazu kommt die N-Gramm-Tabelle: rund 100 GB im Arbeitsspeicher des Servers. Und mindestens 400 GB Plattenplatz für eine lokale Kopie, verteilt auf 139 Dateien. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Flash: eine Karte reicht"
+  },
+  {
+   "t": "p",
+   "x": "Bei Flash sind es rund 84 GB Grafikspeicher, eine Karte mit 180 GB oder zwei mit 80 GB, dazu 41 GB Arbeitsspeicher für die N-Gramm-Tabelle und 130 GB Plattenplatz in 37 Dateien. Das ist der Unterschied zwischen einem Modell für ein Rechenzentrum und einem für eine gut ausgestattete Workstation. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Wie man sie startet"
+  },
+  {
+   "t": "p",
+   "x": "Pro verlangt vLLM 0.32 oder neuer mit dem mitgelieferten Plugin, das den Modelltyp registriert; die Karte zeigt den Aufruf mit acht Karten und einem ersten Kontext von 8192 Token. Flash verlangt einen vLLM-Build ab 0.36 und startet mit zwei Karten. In beiden Fällen muss das Plugin-Verzeichnis im Suchpfad liegen, und beide verlangen die Erlaubnis, eigenen Code aus dem Repository auszuführen. Das Laden dauert bei Pro nach Angabe der Karte zehn bis fünfzehn Minuten. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Einstellungen"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Denkstufe: xhigh als Standard, medium und low wählbar, bei Flash genauso",
+    "Denken lässt sich abschalten, bei Pro über ein Feld im Chat-Template",
+    "Vorgaben: Temperatur 1,0, top_p 0,95, top_k 20 bei Pro",
+    "Bilder und Videos gehen als übliche Inhaltsteile in die Anfrage",
+    "Schnittstelle ist OpenAI-kompatibel"
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "Was fehlt"
+  },
+  {
+   "t": "p",
+   "x": "Keine der beiden Karten nennt einen Preis, einen Hosting-Anbieter oder eine gehostete Schnittstelle. Wer die Modelle nutzen will, braucht eigene Hardware. Wer sie nur ausprobieren will, hat keinen Weg über eine API. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "Die N-Gramm-Tabelle verschiebt einen Teil des Speicherbedarfs von der Grafikkarte in den Arbeitsspeicher. Das ist bei Beschaffung und Betrieb ein eigener Posten, den viele Anleitungen übersehen: Ein Server mit acht Karten und 100 GB Arbeitsspeicher ist eine andere Maschine als einer mit acht Karten und 256 GB. Wer Pro plant, sollte beides zusammen rechnen. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Agnes-AI/Agnes-3.1-Pro, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-AI/Agnes-3.1-Flash, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-3.1-Pro, LICENSE-Datei mit der Qwen Community License 1.0",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Agnes-3.1-Flash, LICENSE-Datei mit Apache License 2.0",
+   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie viel Hardware braucht Agnes 3.1 Pro?",
+   "a": "Rund 345 GB Grafikspeicher, also acht Karten mit 80 GB oder vier mit 180 GB, dazu etwa 100 GB Arbeitsspeicher für die N-Gramm-Tabelle und mindestens 400 GB Plattenplatz. [1]"
+  },
+  {
+   "q": "Reicht eine Karte für Agnes 3.1 Flash?",
+   "a": "Ja, eine Karte mit 180 GB oder zwei mit 80 GB. Dazu kommen 41 GB Arbeitsspeicher und 130 GB Plattenplatz. [2]"
+  },
+  {
+   "q": "Gibt es eine API?",
+   "a": "Die Karten nennen keine gehostete Schnittstelle und keinen Preis. Beide Modelle sind für den Eigenbetrieb beschrieben. [1][2]"
+  }
+ ],
+ "related": [
+  "agnes-3-1-pro-flash-offene-gewichte",
+  "agnes-3-1-pro-architektur-looped-depth",
+  "agnes-3-1-benchmarks-einordnung",
+  "xing4-1-flash-572-gb-betrieb"
+ ],
+ "internal_link_proposals": [
+  "agnes-3-1-pro-flash-offene-gewichte",
+  "agnes-3-1-pro-architektur-looped-depth",
+  "agnes-3-1-benchmarks-einordnung",
+  "xing4-1-flash-572-gb-betrieb"
+ ],
+ "backlink_proposals": [
+  "agnes-3-1-pro-flash-offene-gewichte",
+  "xing4-1-flash-572-gb-betrieb"
+ ]
+}
