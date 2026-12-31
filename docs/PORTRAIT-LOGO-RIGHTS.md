@@ -103,3 +103,21 @@ Nicht eingebaut: OrcaRouter (nur eine Maskottchen-Grafik, keine Wortmarke), XPen
 | general-reasoning | https://gr.inc/ | Offizielle Bildmarke der Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
 | glint-lab | https://www.deepglint.com/glintlab | Bildmarke aus dem Markenbereich von deepglint.com (Glint Lab), unverändert | Markenrechtliche Schutzschwelle prüfen |
 | taichu-ai | https://taichu-ai.github.io/ZDTaichu5.1-4B | Offizielles Projektlogo der Taichu-AI-Seite, unverändert | Markenrechtliche Schutzschwelle prüfen |
+
+### Nachtrag Unternehmens-Porträts, 31.12.2026 (sechste Runde, HuggingFace-Organisationen)
+
+Für Anbieter ohne eigene Website ist die offizielle HuggingFace-Organisation die einzige Eigentümerquelle. Übernommen wurde jeweils das von der Organisation selbst gesetzte Profilbild, unverändert, ohne Umfärbung. Quelle ist durchgehend 200 px, also die kleinste Auflösung im Bestand.
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| syzygyresearch | https://huggingface.co/SyzygyResearch | Profilbild der Organisation, unverändert | Markenrechtliche Schutzschwelle prüfen; Quelle nur 200 px |
+| pramallc | https://huggingface.co/PramaLLC | Profilbild der Organisation, unverändert | dito |
+| aq-medai | https://huggingface.co/AQ-MedAI | Profilbild der Organisation, unverändert | dito |
+| rlinf | https://huggingface.co/RLinf | Profilbild der Organisation, unverändert | dito |
+| dexmal | https://huggingface.co/Dexmal | Profilbild der Organisation, unverändert | dito |
+| everworld | https://huggingface.co/EverWorld | Profilbild der Organisation, unverändert | dito |
+| dots-studio | https://huggingface.co/dots-studio | Profilbild der Organisation, unverändert | dito |
+| edgeinstant | https://huggingface.co/EdgeInstant | Profilbild der Organisation, unverändert | dito |
+| runninghub | https://huggingface.co/RunningHub-Official | Profilbild der Organisation, unverändert | dito |
+| sand-ai | https://huggingface.co/sand-ai | Profilbild der Organisation, unverändert | dito |
+| agnes-ai | https://huggingface.co/Agnes-AI | Profilbild der Organisation, unverändert | dito |
