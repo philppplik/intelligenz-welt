@@ -95,3 +95,11 @@ Nicht eingebaut: OrcaRouter (nur eine Maskottchen-Grafik, keine Wortmarke), XPen
 | apus | https://apusapps.com/ | Offizielles Logo der Website, unverändert, weiße Fassung auf dunkler Fläche | Markenrechtliche Schutzschwelle prüfen |
 | tensorplay | https://tensorplay.ai/ | Offizielle Bildmarke der Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
 | openmoss | https://openmoss.github.io/ | Offizielles Teamlogo der Projektseite, unverändert | Markenrechtliche Schutzschwelle prüfen |
+
+### Nachtrag Unternehmens-Porträts, 31.12.2026 (fünfte Runde)
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| general-reasoning | https://gr.inc/ | Offizielle Bildmarke der Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| glint-lab | https://www.deepglint.com/glintlab | Bildmarke aus dem Markenbereich von deepglint.com (Glint Lab), unverändert | Markenrechtliche Schutzschwelle prüfen |
+| taichu-ai | https://taichu-ai.github.io/ZDTaichu5.1-4B | Offizielles Projektlogo der Taichu-AI-Seite, unverändert | Markenrechtliche Schutzschwelle prüfen |
