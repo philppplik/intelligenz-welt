@@ -1,6 +1,6 @@
 # Portrait-Logos: Quellen und Rechtehinweise
 
-Stand: 19.10.2026. Keine Rechtsberatung oder abschließende Freigabe. Lokal gehostete, unveränderte Assets. Markenrechte bleiben bei den Inhabern. Quellenangaben auf Detailseiten. Keine Partnerschaft suggerieren.
+Stand: 31.12.2026. Keine Rechtsberatung oder abschließende Freigabe. Lokal gehostete, unveränderte Assets. Markenrechte bleiben bei den Inhabern. Quellenangaben auf Detailseiten. Keine Partnerschaft suggerieren.
 
 | Asset | Quelle | Status / Bedingungen | Restliches Risiko |
 |---|---|---|---|
@@ -130,49 +130,32 @@ Für Anbieter ohne eigene Website ist die offizielle HuggingFace-Organisation di
 | cas-institute-theoretical-physics | https://itp.cas.cn/ | Offizielles Institutslogo, unverändert | Markenrechtliche Schutzschwelle prüfen |
 | maincode | https://maincode.com/ | Offizielle Bildmarke der Website (Favicon-Vektor), unverändert | Markenrechtliche Schutzschwelle prüfen |
 
-### Abschluss des Logo-Sweeps, 31.12.2026: geprüft, aber ohne Logo belassen
+### Restliche Porträts nach Nachprüfung am 31.12.2026
 
-Diese Anbieter wurden geprüft; ein Logo wurde bewusst nicht eingebaut. Monogramm bleibt stehen.
+Diese neun Porträts bleiben ohne Logo; der Monogramm-Fallback bleibt stehen.
 
 | Anbieter | Grund |
 |---|---|
-| amazon-far | Projektseite ohne Logo-Datei |
 | apple | Markenrichtlinie erlaubt keine Verwendung |
-| adobe | keine Markenseite erreichbar, Richtlinie restriktiv |
-| aurorua-forschungsteam | nur Institutionslogos (NTU, MMLab) |
+| adobe | keine geeignete offizielle Logo-Datei gefunden; Richtlinie restriktiv |
 | zgcagi | Profilbild ist eine Illustration, kein Logo |
-| inclusionai | Profilbild ist eine Fotomontage, kein Logo |
-| kandinskylab | Website liefert nur einen leeren Stub |
-| internlm | Profilbild ist eine Comic-Figur |
-| unsloth | Bot-Schutz, kein Zugriff |
-| openbmb | TLS-Fehler, kein Zugriff |
-| ideogram | Bot-Schutz, kein Zugriff |
-| picsart | Bot-Schutz, kein Zugriff |
-| third-intelligence | Seite ohne Logo-Datei |
-| feagine | Wortmarke nur als Seitentext |
-| xpeng-robotics | Profilbild ist ein Charakterporträt |
-| swallow-llm | Projektseite ohne Logo-Datei |
-| thinking-machines-lab | kein Logo-Asset auf der Seite |
-| typesafe-ai | Seite ohne Logo-Datei |
-| meituan | nur Maskottchen |
-| loyal-ai | nur Maskottchen-Icon, keine Logo-Datei |
-| mindlab | nur Fremddokumentation, keine eigene Quelle |
-| kunlun-tech | nur ein 80-px-Produkticon |
-| beierlab | nur ein Konto einer Einzelperson |
-| logos-intelligence-team | nur ein Konto einer Einzelperson |
-| zhan-cheng-rehearse | nur ein Konto einer Einzelperson |
-| seedyai | nur ein Konto einer Einzelperson |
-| toandev | nur ein Konto einer Einzelperson |
-| roboforcing-forschungsteam | nur ein Repository einer Einzelperson |
-| phancy | Seite ohne Logo-Datei |
-| nus-show-lab | Projektseite ohne Logo-Datei |
-| shanghai-ai-laboratory | keine erreichbare eigene Seite |
-| valendra-tech | keine eigene Website, nur arXiv und Hugging Face |
-| hku-cvmi | die Logo-Datei der Seite ist kein Bild |
-| stepfun | Seite ohne auslesbares Asset |
-| polyu-vclab | nur das Universitätslogo, kein Lab-Logo |
-| tazo-labs | Website liefert eine leere Antwort |
-| orcarouter | nur Maskottchen |
-| voyager | nur das Firmenlogo von GoGaShare |
-| worldverse-forschungsteam | Projektseite ohne Logo-Datei |
-| xingchen-agi | nur ein Konto ohne Logo |
+| logos-intelligence-team | nur ein Konto einer Einzelperson, kein Organisationslogo |
+| zhan-cheng-rehearse | nur ein Konto einer Einzelperson, kein Projektlogo |
+| roboforcing-forschungsteam | nur ein Repository einer Einzelperson, kein eigenständiges Teamlogo |
+| seedyai | nur ein Konto einer Einzelperson, kein Organisationslogo |
+| toandev | nur ein Konto einer Einzelperson, kein Organisationslogo |
+| worldverse-forschungsteam | offizielle Projektseite zeigt nur die Logos von CASIA und Tencent Hunyuan, kein eigenes Projektlogo |
+
+### Nachträge nach Live-Deploy, 31.12.2026
+
+Fünf offizielle Owner-Assets wurden nach erneutem Quellencheck ergänzt. Alle Dateien wurden unverändert gespeichert; die Herkunft, der Abrufpfad und SHA256 stehen im Manifest.
+
+| Porträt | Quelle und Asset | Ergebnis |
+|---|---|---|
+| amazon-far | [Amazon FAR](https://far.amazon/) · [Apple-Touch-Icon](https://far.amazon/apple-touch-icon.png) | Eigenes Amazon-FAR-Wortbildzeichen der offiziellen FAR-Seite |
+| aurorua-forschungsteam | [AuroRUA-Projektseite](https://auro-rua.github.io/) · [Projektmarke](https://auro-rua.github.io/mark.svg?v=43) | Unveränderte Projektmarke, passend zum als Projektgruppe geführten Porträt |
+| phancy | [Phancy-Unternehmensseite](https://phancy.ai/about/) und [englischer Unternehmensauftritt](https://en.phancy.ai/) · [Logo](https://phancy.ai/logos/phancy-logo-color.svg) | Offizielle Phancy-Marke; die Unternehmensseite und der englische Auftritt ordnen die Marke dem Unternehmen zu |
+| hku-cvmi | [CVMI-Teamseite](https://cvmi.hku.hk/wp-content/uploads/cvmi/team.html) · [Logo](https://cvmi.hku.hk/wp-content/uploads/cvmi/logo.png) | Eigenes CVMI-Lab-Logo, direkt im offiziellen Teamseiten-Header verwendet |
+| polyu-vclab | [PolyU VCLab](https://polyu-vclab.github.io/) · [Lab-Logo](https://polyu-vclab.github.io/assets/images/vclab-logo.jpg) | Eigenes, vom Lab als solches bezeichnetes VCLab-Logo; kein allgemeines Universitätslogo |
+
+Die verbleibenden neun Porträts bleiben ohne Logo: Apple und Adobe wegen der bereits notierten restriktiven Markennutzung; ZGCAGI, da das aktuelle Profilbild eine Katzen-Illustration statt eines Logos ist; Logos Intelligence Team, Zhan Cheng/Rehearse, Seedyai und toandev, da nur einzelne Personen-Konten bzw. kein Organisationslogo auffindbar sind; RoboForcing, da die auffindbare Projektpräsenz ein Repository einer Einzelperson ohne eigenständiges Teamlogo ist; WorldVerse, da die offizielle Projektseite nur CASIA- und Tencent-Hunyuan-Logos der beteiligten Institutionen zeigt.
