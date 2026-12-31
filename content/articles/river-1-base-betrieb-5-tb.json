@@ -1,0 +1,126 @@
+{
+ "slug": "river-1-base-betrieb-5-tb",
+ "lang": "de",
+ "type": "explainer",
+ "section": "praxis",
+ "rubric_id": 1,
+ "title": "River-1 Base lokal: 5,32 TB und ein Gedächtnis im RAM",
+ "dek": "254 Dateien mit 5,32 TB, zwei Tabellen mit 437 GiB im Arbeitsspeicher und ein Betrieb, für den es bisher nur eine Referenzimplementierung gibt.",
+ "meta": "254 Dateien mit 5,32 TB, zwei Tabellen mit 437 GiB im Arbeitsspeicher und ein Betrieb, für den es bisher nur eine Referenzimplementierung gibt.",
+ "published": "2026-12-31T20:39:00+01:00",
+ "modified": "2026-12-31T20:39:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "River-1 Base",
+  "Betrieb",
+  "Hardware",
+  "vLLM"
+ ],
+ "key_takeaways": [
+  "Die Gewichte umfassen 5,32 TB in 254 Dateien; die beiden Engram-Tabellen belegen allein 437 GiB und sollen im Arbeitsspeicher des Servers liegen. [1]",
+  "Für den Betrieb nennt die Karte rund 1,71 TiB in vier und acht Bit gepackt über 16 Expertengruppen, dazu einen eigenen Zwischenspeicher für das schrittweise Erzeugen. [1]",
+  "Ein fertiger Dienstweg fehlt: Das Repository enthält eine Referenzimplementierung in PyTorch, aber keinen Hinweis auf eine Unterstützung durch vLLM oder SGLang. [1]"
+ ],
+ "short_answer": "River-1 Base belegt 5,32 TB in 254 Dateien. Die Engram-Tabellen mit 437 GiB gehören in den Arbeitsspeicher, der Rest in rund 1,71 TiB gepackter Form auf die Beschleuniger. Das Repository liefert eine Referenzimplementierung in PyTorch; eine Unterstützung durch gängige Auslieferungssysteme nennt die Karte nicht.",
+ "hero": {
+  "alt": "Ein hoher Turm aus Metallstapeln mit einem abgesetzten Block auf eigenem Träger",
+  "caption": "Ein hoher Turm aus Stapeln, oben ein abgesetzter Block auf eigenem Träger, verbunden über eine schmale Brücke.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "River-1 Base ist kein Modell, das man nebenbei startet. Die Karte beschreibt den Betrieb ausführlich, und die Zahlen sind eine eigene Kategorie. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Die Größe"
+  },
+  {
+   "t": "p",
+   "x": "254 Dateien mit zusammen 5,32 TB in BF16, davon zwei einzelne Dateien für die Engram-Tabellen mit zusammen 437,1 GiB. Die Karte empfiehlt ausdrücklich, diese beiden Tabellen im Arbeitsspeicher des Servers zu halten und nur den Rest auf die Beschleuniger zu legen. Wer sie mitlädt, sprengt jede einzelne Maschine. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was auf die Beschleuniger kommt"
+  },
+  {
+   "t": "p",
+   "x": "Für die Beschleuniger nennt die Karte rund 1,71 TiB in gepackter Form mit vier und acht Bit, davon etwa 1,69 TiB für die Experten und rund 25 GB für alles andere, verteilt über 16 Expertengruppen. Das ist keine Standardeinstellung, sondern eine Verteilung, die eingerichtet werden muss. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Der Zwischenspeicher"
+  },
+  {
+   "t": "p",
+   "x": "Beim schrittweisen Erzeugen müssen drei Dinge mitgeführt werden: die Zwischenzustände der Aufmerksamkeit, bei den lokalen Schichten auf 2048 Token begrenzt und bei den globalen über den ganzen Kontext, die letzten drei Token für die kurzen Faltungen, und die letzten drei Kennungen für den Nachschlag in den Engram-Tabellen. Die Karte beschreibt das als eigene Klasse in der Referenzimplementierung. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Wie man es startet"
+  },
+  {
+   "t": "p",
+   "x": "Das Repository enthält eine Referenzimplementierung in PyTorch mit eigenen Modellklassen und einer Genauigkeitsvorschrift: Ein Teil der Schichten rechnet in vier Bit, ein anderer in acht, der Rest in BF16 oder 32 Bit. Diese Vorschrift lässt sich abschalten, dann rechnet alles in BF16 und braucht entsprechend mehr Speicher. Der Beispielaufruf setzt das Anfangstoken ausdrücklich, weil der Tokenizer es nicht selbst setzt. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was fehlt"
+  },
+  {
+   "t": "p",
+   "x": "Die Karte nennt weder vLLM noch SGLang noch ein anderes Auslieferungssystem. Es gibt also keinen erprobten Weg, das Modell als Dienst zu betreiben, sondern eine Referenzimplementierung zum Lesen und Anpassen. Wer das Modell produktiv einsetzen will, baut die Auslieferung selbst. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "5,32 TB sind keine Größe für eine Werkstatt, sondern für ein Rechenzentrum, und die Verteilung über 16 Expertengruppen macht daraus eine eigene Ingenieursaufgabe. Für die Forschung an Architektur und für Anbieter, die eigene Nachschulung planen, ist das Modell trotzdem erreichbar: Die Gewichte liegen offen, die Referenz ist lesbar, und der Speicherbedarf ist bekannt, bevor jemand anfängt. [1]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "riverai-org/River-1-Base, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "River-1 Open Model License Agreement, LICENSE-Datei im Modell-Repository",
+   "url": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie groß ist der Speicherbedarf?",
+   "a": "5,32 TB Gewichte auf der Platte, davon 437,1 GiB in zwei Engram-Tabellen, die in den Arbeitsspeicher gehören. Für die Beschleuniger nennt die Karte rund 1,71 TiB gepackt über 16 Expertengruppen. [1]"
+  },
+  {
+   "q": "Läuft River-1 Base in vLLM?",
+   "a": "Die Karte nennt kein Auslieferungssystem. Im Repository liegt eine Referenzimplementierung in PyTorch. [1]"
+  }
+ ],
+ "related": [
+  "river-1-base-offene-gewichte-2660-milliarden",
+  "river-1-base-architektur-engram",
+  "river-1-base-effizienz-mfu",
+  "agnes-3-1-pro-396-gb-betrieb"
+ ],
+ "internal_link_proposals": [
+  "river-1-base-offene-gewichte-2660-milliarden",
+  "river-1-base-architektur-engram",
+  "agnes-3-1-pro-396-gb-betrieb",
+  "xing4-1-flash-572-gb-betrieb"
+ ],
+ "backlink_proposals": [
+  "river-1-base-offene-gewichte-2660-milliarden",
+  "agnes-3-1-pro-396-gb-betrieb"
+ ]
+}

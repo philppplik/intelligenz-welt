@@ -1,0 +1,126 @@
+{
+ "slug": "river-1-base-architektur-engram",
+ "lang": "de",
+ "type": "analysis",
+ "section": "analyse",
+ "rubric_id": 1,
+ "title": "1536 Experten und ein Gedächtnis im Arbeitsspeicher",
+ "dek": "River-1 Base setzt auf 50-fache Verdünnung, hybride Aufmerksamkeit und zwei Speichertabellen mit 235 Milliarden Parametern, die im Server-RAM liegen.",
+ "meta": "River-1 Base setzt auf 50-fache Verdünnung, hybride Aufmerksamkeit und zwei Speichertabellen mit 235 Milliarden Parametern, die im Server-RAM liegen.",
+ "published": "2026-12-31T20:39:00+01:00",
+ "modified": "2026-12-31T20:39:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "River-1 Base",
+  "Architektur",
+  "MoE",
+  "Engram"
+ ],
+ "key_takeaways": [
+  "Alle 62 Schichten sind gleich gebaut: 1536 Experten, von denen 16 pro Token aktiv werden, dazu zwei geteilte Experten und eine Engstelle auf 4096 Dimensionen. [1]",
+  "Die Aufmerksamkeit wechselt im Verhältnis 3 zu 1: drei lokale Schichten mit 2048 Token Fenster, dann eine globale Schicht mit projizierter latenter Aufmerksamkeit und 576 Byte Zwischenspeicher pro Token. [1]",
+  "Zwei Engram-Tabellen mit zusammen 235 Milliarden Parametern liegen in den Schichten 1 und 30 und werden aus dem Arbeitsspeicher nachgeladen. [1][2]"
+ ],
+ "short_answer": "River-1 Base baut alle 62 Schichten gleich: 1536 Experten mit Top-16-Auswahl, zwei geteilte Experten, eine Engstelle auf 4096 Dimensionen. Dazu kommen lokale und globale Aufmerksamkeit im Verhältnis 3 zu 1 und zwei Engram-Tabellen mit 235 Milliarden Parametern, die im Arbeitsspeicher des Servers liegen.",
+ "hero": {
+  "alt": "Ein dichtes Raster kleiner Metallquader mit wenigen hervorgehobenen Stücken",
+  "caption": "Ein Raster aus sehr vielen kleinen Quadern, von denen nur wenige hervortreten, dazu zwei große Blöcke am Rand.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "River-1 Base hat keine dichten Schichten. Alle 62 Blöcke sind gleich aufgebaut, vom Eingang bis zum Ausgang. Das ist bei einem Modell dieser Größe ungewöhnlich und der Kern der Konstruktion. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Der Block"
+  },
+  {
+   "t": "p",
+   "x": "Jeder Block führt das Token durch einen Router, der aus 1536 Experten 16 auswählt. Die Experten rechnen nicht auf der vollen Breite von 8192 Dimensionen, sondern auf einer Engstelle von 4096, was den Austausch zwischen den Beschleunigern halbiert. Zwei geteilte Experten laufen immer mit, mit voller Breite. Auslastung wird ohne Hilfsverlust gesteuert: Die Auswahlneigung der Experten wird nach jedem Schritt aus einer globalen Lastverteilung nachgezogen. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Aufmerksamkeit im Verhältnis 3 zu 1"
+  },
+  {
+   "t": "p",
+   "x": "Drei lokale Schichten mit einem Fenster von 2048 Token wechseln sich mit einer globalen Schicht ab, dazu die letzte Schicht, macht 16 globale von 62. Die globalen Schichten projizieren die Zwischenzustände auf einen gemeinsamen latenten Vektor von 512 Dimensionen; im Betrieb mit acht Bit belegt jede davon nur 576 Byte pro Token. Die lokalen Schichten begrenzen Rechenzeit und Speicher, die globalen tragen den Zustand über die ganze Sequenz. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Eine Million Token ohne Frequenzverzerrung"
+  },
+  {
+   "t": "p",
+   "x": "Die globalen Schichten verzichten auf Positionsrotation und skalieren die Anfragewerte stattdessen mit der Länge, über eine Funktion, die bis 4096 Token konstant bleibt und danach weich ansteigt. Damit erreicht das Modell eine Million Token, ohne die übliche nachträgliche Streckung der Frequenzen. Jede Aufmerksamkeitsschicht zieht außerdem den eigenen Wertvektor jedes Kopfes ab, damit die Köpfe abrufen statt abschreiben. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Engram: ein Gedächtnis im Arbeitsspeicher"
+  },
+  {
+   "t": "p",
+   "x": "In den Schichten 1 und 30 sitzen Tabellen mit Zwei-, Drei- und Vier-Wort-Folgen, zusammen 235 Milliarden Parameter, die über einen Hashwert nachgeschlagen und mit dem versteckten Zustand verrechnet werden. Sie liegen nicht auf der Grafikkarte, sondern im Arbeitsspeicher des Servers und wandern über die direkte Verbindung zum Beschleuniger. Pro Token werden 24 Zeilen gelesen, der Rechenaufwand dafür liegt bei 0,31 Milliarden Parametern. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Vier Residuenströme"
+  },
+  {
+   "t": "p",
+   "x": "Statt eines einzelnen Pfades führt das Modell vier parallele Residuenströme, deren Mischung über 20 Schritte eines Sinkhorn-Verfahrens in 32 Bit normalisiert wird. Das soll verhindern, dass tiefe Schichten gemeinsame Merkmale überschreiben, ohne dass die Ströme bei dieser Tiefe auseinanderlaufen. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "Die Kombination ist auf Verdünnung gebaut: sehr viele Experten, sehr wenige aktiv, dazu ein Gedächtnis, das Platz im Arbeitsspeicher statt Rechenzeit kostet. Ob das trägt, zeigt die Ankündigung nur über Verlustwerte auf einem eigenen Prüfsatz. Ein Vergleich auf Aufgaben fehlt, und ein Grundcheckpoint kann ihn auch nicht liefern. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "riverai-org/River-1-Base, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Introducing River-1-Base: Beyond Frontier Efficiency, Ankündigung von River AI",
+   "url": "https://river.ai/river-1-base",
+   "publisher": "River AI",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist ein Engram in diesem Modell?",
+   "a": "Zwei Tabellen mit Zwei-, Drei- und Vier-Wort-Folgen in den Schichten 1 und 30, zusammen 235 Milliarden Parameter. Sie werden über einen Hashwert nachgeschlagen und im Arbeitsspeicher des Servers gehalten. [1]"
+  },
+  {
+   "q": "Warum sind alle Schichten gleich?",
+   "a": "Weil das Modell ohne dichte Schichten auskommt und dadurch über die ganze Tiefe denselben Block verwendet. Das vereinfacht die Verteilung über viele Beschleuniger. [1]"
+  }
+ ],
+ "related": [
+  "river-1-base-offene-gewichte-2660-milliarden",
+  "river-1-base-betrieb-5-tb",
+  "river-1-base-effizienz-mfu",
+  "agnes-3-1-pro-architektur-looped-depth"
+ ],
+ "internal_link_proposals": [
+  "river-1-base-offene-gewichte-2660-milliarden",
+  "river-1-base-betrieb-5-tb",
+  "river-1-base-effizienz-mfu",
+  "agnes-3-1-pro-architektur-looped-depth"
+ ],
+ "backlink_proposals": [
+  "river-1-base-offene-gewichte-2660-milliarden",
+  "agnes-3-1-pro-architektur-looped-depth"
+ ]
+}

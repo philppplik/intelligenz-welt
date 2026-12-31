@@ -1,0 +1,107 @@
+{
+ "slug": "river-1-base-mfu-efficiency",
+ "lang": "en",
+ "type": "analysis",
+ "title": "57 percent utilisation: how River-1 Base was trained",
+ "dek": "2,304 accelerators, 15.42 trillion tokens, 1.38 million GPU hours and about 7.5 million dollars: the figures behind the run.",
+ "published": "2026-12-31T20:39:00+01:00",
+ "modified": "2026-12-31T20:39:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "River-1 Base",
+  "Training",
+  "Efficiency",
+  "Hardware"
+ ],
+ "key_takeaways": [
+  "River AI claims 57.3 percent average utilisation and 97.7 percent uptime over 24 hours on 2,304 GB300 accelerators, both vendor figures. [2]",
+  "Training ran over 15.42 trillion tokens in three stages: 14.05 trillion at 16K context, 1.19 trillion at 262K and a 178 billion token finish at one million. [2]",
+  "The announcement puts the run at about 1.38 million GPU hours and roughly 7.5 million dollars at an example rate of 5.45 dollars per hour. [2]"
+ ],
+ "short_answer": "River AI trained River-1 Base on 2,304 GB300 accelerators over 15.42 trillion tokens and claims 57.3 percent utilisation with 97.7 percent uptime. The run covers about 1.38 million GPU hours and roughly 7.5 million dollars. Every figure comes from the vendor and none has been checked independently.",
+ "hero": {
+  "alt": "A long row of identical machines with a measuring scale above",
+  "caption": "A steadily running row of machines with a fine measuring scale above them: even utilisation over a long time.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "With a model of 2.66 trillion parameters the question is not whether it can be trained but what it costs. River AI supplies a set of figures in the announcement. All of them come from the vendor. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Utilisation"
+  },
+  {
+   "t": "p",
+   "x": "River AI claims 57.3 percent average utilisation across the run in BF16 equivalent, and a peak of 57.7 percent at 262K context. Uptime over a rolling 24-hour window averages 97.7 percent, and 89.7 percent across all stages including rebuilds. For comparison the announcement cites 20 to 35 percent for earlier open runs on Blackwell racks. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "The compute"
+  },
+  {
+   "t": "p",
+   "x": "The run covers 15.42 trillion tokens and 4.88 times 10 to the 24 floating point operations. Training went in three stages: 14.05 trillion tokens at 16K context, 1.19 trillion at 262K from code, science and books, and a 178 billion token finish at one million tokens of context. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "What it is said to cost"
+  },
+  {
+   "t": "p",
+   "x": "The announcement counts 1.38 million GB300 hours and derives about 7.5 million dollars at an example rate of 5.45 dollars per hour, or about 6 million at steady speed. An hourly rate is an assumption, not a purchase price; anyone citing the figure should label it as the vendor's arithmetic. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Where the utilisation comes from"
+  },
+  {
+   "t": "p",
+   "x": "River describes five building blocks: a training stack in Rust that compiles the whole step into a static compute graph, its own communication library that caps transfers to a few compute blocks, a persistent kernel for expert compute with dynamic distribution of hot experts, reduced precision in four and eight bit for part of the layers, and memory snapshots on a second rack that allow a restart in about 500 milliseconds. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "One detail with consequences"
+  },
+  {
+   "t": "p",
+   "x": "During the run, by the vendor's account, 18 percent of the compute units inside the experts were inactive because their weights drifted toward zero. In four waves 269.6 billion parameters were revived through exact splits, leaving 8.8 percent inactive at the end. That is a training figure, not a property of the finished model, and it explains why the run got through at all. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "The efficiency numbers are the actual claim of this release: not the largest model, but the largest that can be trained at reasonable cost. Whether 57 percent utilisation is true cannot be checked from outside. What can be checked is that the model exists, and that is measured on the weights. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing River-1-Base: Beyond Frontier Efficiency, announcement by River AI",
+   "url": "https://river.ai/river-1-base",
+   "publisher": "River AI",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "riverai-org/River-1-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "What did the training cost?",
+   "a": "By the vendor's arithmetic about 7.5 million dollars at 1.38 million GPU hours and an example rate of 5.45 dollars per hour. That is an assumption, not a documented purchase price. [2]"
+  },
+  {
+   "q": "Is the utilisation independently verified?",
+   "a": "No. Every efficiency figure comes from River AI's announcement. [2]"
+  }
+ ]
+}

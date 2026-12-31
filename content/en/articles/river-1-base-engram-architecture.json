@@ -1,0 +1,107 @@
+{
+ "slug": "river-1-base-engram-architecture",
+ "lang": "en",
+ "type": "analysis",
+ "title": "1,536 experts and a memory in host RAM",
+ "dek": "River-1 Base relies on 50-fold sparsity, hybrid attention and two memory tables with 235 billion parameters that live in the server's RAM.",
+ "published": "2026-12-31T20:39:00+01:00",
+ "modified": "2026-12-31T20:39:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "River-1 Base",
+  "Architecture",
+  "MoE",
+  "Engram"
+ ],
+ "key_takeaways": [
+  "All 62 layers are built the same way: 1,536 experts, 16 of them active per token, plus two shared experts and a bottleneck at 4,096 dimensions. [1]",
+  "Attention alternates 3 to 1: three local layers with a 2,048 token window, then one global layer with projected latent attention and 576 bytes of cache per token. [1]",
+  "Two Engram tables with 235 billion parameters in total sit in layers 1 and 30 and are streamed from host memory. [1][2]"
+ ],
+ "short_answer": "River-1 Base builds all 62 layers alike: 1,536 experts with top-16 routing, two shared experts and a bottleneck at 4,096 dimensions. Local and global attention alternate 3 to 1, and two Engram tables with 235 billion parameters live in the server's RAM.",
+ "hero": {
+  "alt": "A dense grid of small metal blocks with a few highlighted pieces",
+  "caption": "A grid of very many small blocks with only a few standing out, plus two large blocks at the edge.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "River-1 Base has no dense layers. All 62 blocks are built the same way, from input to output. That is unusual at this size and is the core of the design. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "The block"
+  },
+  {
+   "t": "p",
+   "x": "Each block sends the token through a router that picks 16 of 1,536 experts. The experts do not compute at the full width of 8,192 dimensions but on a bottleneck of 4,096, which halves traffic between accelerators. Two shared experts always run at full width. Load is balanced without an auxiliary loss: expert selection biases are updated after each step from a global load histogram. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Attention at 3 to 1"
+  },
+  {
+   "t": "p",
+   "x": "Three local layers with a 2,048 token window alternate with one global layer, plus the final layer, making 16 global of 62. The global layers project intermediate states onto a shared 512-dimension latent vector; at eight bit each of them caches only 576 bytes per token. Local layers bound compute and memory, global layers carry state across the whole sequence. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "One million tokens without frequency warping"
+  },
+  {
+   "t": "p",
+   "x": "The global layers drop positional rotation and scale query logits with length instead, through a function that stays flat to 4,096 tokens and rises smoothly after that. That reaches one million tokens without the usual retrospective stretching of frequencies. Every attention layer also subtracts each head's own value vector, so heads retrieve rather than copy. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Engram: a memory in host RAM"
+  },
+  {
+   "t": "p",
+   "x": "Layers 1 and 30 hold tables of two, three and four word sequences, 235 billion parameters in all, looked up by hash and mixed with the hidden state. They do not sit on the graphics card but in the server's RAM, streaming over the direct link. Each token reads 24 rows; the compute cost is 0.31 billion parameters. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Four residual streams"
+  },
+  {
+   "t": "p",
+   "x": "Instead of a single path the model carries four parallel residual streams whose mixing is normalised over 20 Sinkhorn steps in 32 bit. The aim is to stop deep layers from overwriting shared features without letting the streams diverge at this depth. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "The combination is built for sparsity: very many experts, very few active, plus a memory that costs host memory rather than compute. Whether it carries is shown by the announcement only through loss values on its own evaluation set. A task comparison is missing, and a base checkpoint cannot supply one. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "riverai-org/River-1-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Introducing River-1-Base: Beyond Frontier Efficiency, announcement by River AI",
+   "url": "https://river.ai/river-1-base",
+   "publisher": "River AI",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is an Engram in this model?",
+   "a": "Two tables of two, three and four word sequences in layers 1 and 30, 235 billion parameters in all. They are looked up by hash and kept in the server's RAM. [1]"
+  },
+  {
+   "q": "Why are all layers the same?",
+   "a": "Because the model has no dense layers and uses the same block through its whole depth, which simplifies distribution across many accelerators. [1]"
+  }
+ ]
+}

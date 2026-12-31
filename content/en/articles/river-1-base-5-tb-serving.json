@@ -1,0 +1,107 @@
+{
+ "slug": "river-1-base-5-tb-serving",
+ "lang": "en",
+ "type": "explainer",
+ "title": "River-1 Base locally: 5.32 TB and a memory in RAM",
+ "dek": "254 files with 5.32 TB, two tables of 437 GiB in host memory, and a deployment for which only a reference implementation exists so far.",
+ "published": "2026-12-31T20:39:00+01:00",
+ "modified": "2026-12-31T20:39:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "River-1 Base",
+  "Serving",
+  "Hardware",
+  "vLLM"
+ ],
+ "key_takeaways": [
+  "The weights come to 5.32 TB in 254 files; the two Engram tables alone take 437 GiB and are meant to live in host memory. [1]",
+  "For serving the card names about 1.71 TiB packed in four and eight bit across 16 expert groups, plus dedicated state for incremental decoding. [1]",
+  "A ready serving route is missing: the repository ships a PyTorch reference implementation and the card names no support from vLLM or SGLang. [1]"
+ ],
+ "short_answer": "River-1 Base occupies 5.32 TB in 254 files. The Engram tables at 437 GiB belong in host memory, the rest goes onto accelerators in about 1.71 TiB of packed form. The repository ships a PyTorch reference implementation; the card names no support from common serving systems.",
+ "hero": {
+  "alt": "A tall tower of metal stacks with a separate block on its own carrier",
+  "caption": "A tall tower of stacked plates with a separate block on its own carrier above, joined by a narrow bridge.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "River-1 Base is not a model anyone starts on the side. The card describes serving in detail, and the figures are a category of their own. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "The size"
+  },
+  {
+   "t": "p",
+   "x": "254 files totalling 5.32 TB in BF16, including two single files for the Engram tables at 437.1 GiB together. The card explicitly recommends keeping those two tables in host memory and putting only the rest on the accelerators. Loading them too would exceed any single machine. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "What goes on the accelerators"
+  },
+  {
+   "t": "p",
+   "x": "For the accelerators the card names about 1.71 TiB in packed four and eight bit form, roughly 1.69 TiB of it for the experts and about 25 GB for everything else, spread across 16 expert groups. That is not a default setting but a distribution someone has to arrange. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "The decoding state"
+  },
+  {
+   "t": "p",
+   "x": "Incremental decoding has to carry three things: the attention state, bounded to 2,048 tokens in the local layers and full context in the global ones, the last three tokens for the short convolutions, and the last three ids for the Engram lookup. The card describes this as a class of its own in the reference implementation. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "How to start it"
+  },
+  {
+   "t": "p",
+   "x": "The repository contains a PyTorch reference implementation with custom model classes and a precision contract: some layers compute in four bit, others in eight, the rest in BF16 or 32 bit. That contract can be switched off, after which everything runs in BF16 and needs correspondingly more memory. The example call sets the beginning token explicitly, because the tokenizer does not. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "What is missing"
+  },
+  {
+   "t": "p",
+   "x": "The card names neither vLLM nor SGLang nor any other serving system. There is no tried route to run the model as a service, but a reference implementation to read and adapt. Anyone deploying it builds the serving layer themselves. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "5.32 TB is not a workshop size but a data-centre size, and spreading it over 16 expert groups turns it into an engineering task of its own. For architecture research and for vendors planning their own fine-tuning the model is reachable all the same: the weights are open, the reference is readable, and the memory bill is known before anyone starts. [1]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "riverai-org/River-1-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "River-1 Open Model License Agreement, LICENSE file in the model repository",
+   "url": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How much memory does it need?",
+   "a": "5.32 TB of weights on disk, 437.1 GiB of that in two Engram tables meant for host memory. For the accelerators the card names about 1.71 TiB packed across 16 expert groups. [1]"
+  },
+  {
+   "q": "Does River-1 Base run in vLLM?",
+   "a": "The card names no serving system. The repository ships a PyTorch reference implementation. [1]"
+  }
+ ]
+}

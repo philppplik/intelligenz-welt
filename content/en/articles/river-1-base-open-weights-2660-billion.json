@@ -1,0 +1,111 @@
+{
+ "slug": "river-1-base-open-weights-2660-billion",
+ "lang": "en",
+ "type": "news",
+ "title": "River-1 Base: 2.66 trillion parameters, open",
+ "dek": "River AI releases an open base checkpoint with 2.66 trillion parameters, 52.8 billion of them active per token. It is not a chat model.",
+ "published": "2026-12-31T20:39:00+01:00",
+ "modified": "2026-12-31T20:39:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "River-1 Base",
+  "River AI",
+  "Open weights",
+  "MoE"
+ ],
+ "key_takeaways": [
+  "River-1 Base has 2.66 trillion parameters, 52.8 billion of them active per token, a ratio of 50.4 to 1. [1]",
+  "It is a pure base checkpoint without instruction or chat tuning, trained on 15.42 trillion tokens with a native context beyond one million tokens. [1][2]",
+  "The weights come to 5.32 TB in 254 files under a licence of its own that requires the prefix River-1 on derivative models. [1][3]"
+ ],
+ "short_answer": "River-1 Base is an open base checkpoint with 2.66 trillion parameters, 52.8 billion of them active per token. It was trained on 15.42 trillion tokens with a one million token context, and the weights come to 5.32 TB. It is not a chat model but a starting point for further training.",
+ "hero": {
+  "alt": "A wide flat steel plate carrying a narrow beam",
+  "caption": "A very wide, flat steel plate with a narrow beam on top: plenty of capacity, little work per step.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "River AI released River-1 Base on 31 December. The model has 2.66 trillion parameters, 52.8 billion of them active per token. The weights sit openly on Hugging Face; the repository was created at 03:52 Central European Time. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "What is there"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "2.66 trillion parameters in total, 52.8 billion active per token, a ratio of 50.4 to 1",
+    "62 layers, no dense layer, 1,536 experts per layer",
+    "Native context of 1,048,576 tokens, reached without frequency warping",
+    "Weights: 5.32 TB in 254 files, BF16",
+    "Vocabulary: 128,256 tokens, beginning-of-sequence id 128000"
+   ]
+  },
+  {
+   "t": "h2",
+   "x": "A base checkpoint, not a chat model"
+  },
+  {
+   "t": "p",
+   "x": "The card says it in the first paragraph: River-1 Base is a pretrained checkpoint, not a model tuned for instructions or dialogue. Anyone trying it has to work with raw document or code openings and set the beginning token themselves. Assistant behaviour is not part of the package. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Who is behind it"
+  },
+  {
+   "t": "p",
+   "x": "River AI is a new vendor from the United States. By its own account a team of four trained the model in about 60 days on 2,304 GB300 accelerators and wrote its own training stack in Rust and CUDA. Those figures sit in the announcement, not in the model card, and have not been checked independently. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "What the announcement shows and what it does not"
+  },
+  {
+   "t": "p",
+   "x": "There is no table of the usual task benchmarks. The announcement compares models through loss values on its own evaluation set of 2,000 files published after each model's cutoff, measured in bits per byte. For a base checkpoint that is a sensible measure, because there is no answering behaviour yet. It is not evidence of how well the model solves tasks. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "2.66 trillion open parameters are an order of magnitude no open vendor has shipped before, and 5.32 TB of weights is a number most people read rather than download. The interesting part is the construction: very many experts, very few per token, plus a memory table that lives in the server's RAM. Checking it takes a data centre. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "riverai-org/River-1-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/riverai-org/River-1-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "Introducing River-1-Base: Beyond Frontier Efficiency, announcement by River AI",
+   "url": "https://river.ai/river-1-base",
+   "publisher": "River AI",
+   "accessed": "2026-12-31"
+  },
+  {
+   "title": "River-1 Open Model License Agreement, LICENSE file in the model repository",
+   "url": "https://huggingface.co/riverai-org/River-1-Base/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2026-12-31"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can I use River-1 Base as a chat model?",
+   "a": "Only to a limited degree. It is a base checkpoint without instruction tuning; the card recommends raw document or code prompts and an explicit beginning token. [1]"
+  },
+  {
+   "q": "How large is the download?",
+   "a": "5.32 TB across 254 files, stored in BF16. [1]"
+  }
+ ]
+}
