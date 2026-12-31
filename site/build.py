@@ -327,4 +327,8 @@ write_widgets(OUT, BASE)
 from iw_workbooks import protect_confirmation
 protect_confirmation(OUT)
 
+# AEO-Nachruestung: Antwortbloecke, FAQ-Schema, Brotkrume, Querverweise (tools/iw_aeo.py).
+# Laeuft vor dem Suchindex, damit die neuen Abschnitte mitindexiert werden.
+subprocess.check_call([sys.executable,'../tools/iw_aeo.py',OUT])
+
 subprocess.check_call([sys.executable,'../tools/search.py',OUT])
