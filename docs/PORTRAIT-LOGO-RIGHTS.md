@@ -121,3 +121,11 @@ Für Anbieter ohne eigene Website ist die offizielle HuggingFace-Organisation di
 | runninghub | https://huggingface.co/RunningHub-Official | Profilbild der Organisation, unverändert | dito |
 | sand-ai | https://huggingface.co/sand-ai | Profilbild der Organisation, unverändert | dito |
 | agnes-ai | https://huggingface.co/Agnes-AI | Profilbild der Organisation, unverändert | dito |
+
+### Nachtrag 31.12.2026 (siebte Runde)
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| sabi | https://sabi.com/ | Offizielles Wortmarken-Logo der Website (dunkle Fassung), unverändert | Markenrechtliche Schutzschwelle prüfen |
+| cas-institute-theoretical-physics | https://itp.cas.cn/ | Offizielles Institutslogo, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| maincode | https://maincode.com/ | Offizielle Bildmarke der Website (Favicon-Vektor), unverändert | Markenrechtliche Schutzschwelle prüfen |
