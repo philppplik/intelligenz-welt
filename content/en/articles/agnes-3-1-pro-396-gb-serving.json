@@ -1,125 +1,125 @@
 {
- "slug": "agnes-3-1-pro-396-gb-serving",
- "lang": "en",
- "type": "explainer",
- "title": "Agnes 3.1 Pro locally: 396 GB and 100 GB of RAM",
- "dek": "The weights need 345 GB of GPU memory and the n-gram table about 100 GB of RAM. Flash gets away with 84 GB and Apache 2.0 at a lower price.",
- "published": "2026-12-31T13:20:00+01:00",
- "modified": "2026-12-31T13:20:00+01:00",
- "author": "philipp-paulik",
- "tags": [
-  "Agnes 3.1",
-  "Serving",
-  "vLLM",
-  "Hardware"
- ],
- "key_takeaways": [
-  "For Agnes 3.1 Pro the card names 345 GB of GPU memory before cache, eight 80 GB cards or four 180 GB cards, about 100 GB of RAM for the n-gram table and at least 400 GB of disk. [1]",
-  "Flash needs about 84 GB of GPU memory, 41 GB of RAM and 130 GB of disk, so one 180 GB card or two 80 GB cards suffice. [2]",
-  "Both run through a bundled vLLM plugin and require custom Transformers code, which means allowing code from the repository to execute. [1][2]"
- ],
- "short_answer": "In BF16 Agnes 3.1 Pro needs about 345 GB of GPU memory, spread over eight 80 GB cards or four 180 GB cards, plus about 100 GB of RAM for the n-gram table. Flash gets by with about 84 GB of GPU memory and 41 GB of RAM. Both require a vLLM plugin and custom Transformers code.",
- "hero": {
-  "alt": "Two stacks of metal plates of different weight, the upper one on its own carrier",
-  "caption": "A stack of heavy plates with a second, thinner stack above it on its own carrier: memory split across two places.",
-  "ai_generated": true,
-  "illustrative": true,
-  "credit": "Illustration: Intelligenz Welt"
- },
- "body": [
-  {
-   "t": "p",
-   "x": "Both Agnes models are built for self-hosting: the cards ship a vLLM plugin, a Transformers implementation and example commands. The price for that sits in the hardware requirements, and it is far higher for Pro than for Flash. [1][2]"
+  "slug": "agnes-3-1-pro-396-gb-serving",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Agnes 3.1 Pro locally: 396 GB and 100 GB of RAM",
+  "dek": "The weights need 345 GB of GPU memory and the n-gram table about 100 GB of RAM. Flash gets away with 84 GB and Apache 2.0 at a lower price.",
+  "published": "2026-12-31T13:20:00+01:00",
+  "modified": "2026-12-31T13:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agnes 3.1",
+    "Serving",
+    "vLLM",
+    "Hardware"
+  ],
+  "key_takeaways": [
+    "For Agnes 3.1 Pro the card names 345 GB of GPU memory before cache, eight 80 GB cards or four 180 GB cards, about 100 GB of RAM for the n-gram table and at least 400 GB of disk. [1]",
+    "Flash needs about 84 GB of GPU memory, 41 GB of RAM and 130 GB of disk, so one 180 GB card or two 80 GB cards suffice. [2]",
+    "Both run through a bundled vLLM plugin and require custom Transformers code, which means allowing code from the repository to execute. [1][2]"
+  ],
+  "short_answer": "In BF16 Agnes 3.1 Pro needs about 345 GB of GPU memory, spread over eight 80 GB cards or four 180 GB cards, plus about 100 GB of RAM for the n-gram table. Flash gets by with about 84 GB of GPU memory and 41 GB of RAM. Both require a vLLM plugin and custom Transformers code.",
+  "hero": {
+    "alt": "Two stacks of metal plates of different weight, the upper one on its own carrier",
+    "caption": "A stack of heavy plates with a second, thinner stack above it on its own carrier: memory split across two places.",
+    "ai_generated": false,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
   },
-  {
-   "t": "h2",
-   "x": "Pro: four memory locations at once"
-  },
-  {
-   "t": "p",
-   "x": "In BF16 the Pro weights occupy about 345 GB of GPU memory before any cache for intermediate state. The card names eight 80 GB cards as the reference layout and four 180 GB cards as an alternative. On top of that comes the n-gram table at about 100 GB in the server's RAM. And at least 400 GB of disk for a local copy across 139 files. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Flash: one card is enough"
-  },
-  {
-   "t": "p",
-   "x": "Flash needs about 84 GB of GPU memory, one 180 GB card or two 80 GB cards, plus 41 GB of RAM for the n-gram table and 130 GB of disk across 37 files. That is the difference between a data-centre model and one for a well equipped workstation. [2]"
-  },
-  {
-   "t": "h2",
-   "x": "How to start them"
-  },
-  {
-   "t": "p",
-   "x": "Pro requires vLLM 0.32 or later with the bundled plugin that registers the model type; the card shows the call with eight cards and a first context of 8,192 tokens. Flash requires a vLLM build from 0.36 and starts on two cards. In both cases the plugin directory has to be on the search path, and both require permission to run custom code from the repository. Loading takes ten to fifteen minutes for Pro, per the card. [1][2]"
-  },
-  {
-   "t": "h2",
-   "x": "Settings"
-  },
-  {
-   "t": "ul",
-   "items": [
-    "Thinking effort: xhigh by default, medium and low selectable, the same for Flash",
-    "Thinking can be switched off, for Pro through a chat template field",
-    "Defaults: temperature 1.0, top_p 0.95, top_k 20 for Pro",
-    "Images and video go in as the usual content parts of a request",
-    "The interface is OpenAI compatible"
-   ]
-  },
-  {
-   "t": "h2",
-   "x": "What is missing"
-  },
-  {
-   "t": "p",
-   "x": "Neither card names a price, a hosting provider or a hosted endpoint. Anyone who wants to use the models needs their own hardware. Anyone who only wants to try them has no route through an API. [1][2]"
-  },
-  {
-   "t": "h2",
-   "x": "Reading"
-  },
-  {
-   "t": "p",
-   "x": "The n-gram table moves part of the memory bill from the graphics card into system RAM. That is a line item in procurement and operations that many guides miss: a server with eight cards and 100 GB of RAM is a different machine from one with eight cards and 256 GB. Anyone planning for Pro should cost both together. [1][2]"
-  }
- ],
- "sources": [
-  {
-   "title": "Agnes-AI/Agnes-3.1-Pro, model card on Hugging Face",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  },
-  {
-   "title": "Agnes-AI/Agnes-3.1-Flash, model card on Hugging Face",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  },
-  {
-   "title": "Agnes-3.1-Pro, LICENSE file with the Qwen Community License 1.0",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/blob/main/LICENSE",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  },
-  {
-   "title": "Agnes-3.1-Flash, LICENSE file with the Apache License 2.0",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash/blob/main/LICENSE",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  }
- ],
- "faq": [
-  {
-   "q": "How much hardware does Agnes 3.1 Pro need?",
-   "a": "About 345 GB of GPU memory, so eight 80 GB cards or four 180 GB cards, plus about 100 GB of RAM for the n-gram table and at least 400 GB of disk. [1]"
-  },
-  {
-   "q": "Is one card enough for Agnes 3.1 Flash?",
-   "a": "Yes, one 180 GB card or two 80 GB cards. Add 41 GB of RAM and 130 GB of disk. [2]"
-  }
- ]
+  "body": [
+    {
+      "t": "p",
+      "x": "Both Agnes models are built for self-hosting: the cards ship a vLLM plugin, a Transformers implementation and example commands. The price for that sits in the hardware requirements, and it is far higher for Pro than for Flash. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Pro: four memory locations at once"
+    },
+    {
+      "t": "p",
+      "x": "In BF16 the Pro weights occupy about 345 GB of GPU memory before any cache for intermediate state. The card names eight 80 GB cards as the reference layout and four 180 GB cards as an alternative. On top of that comes the n-gram table at about 100 GB in the server's RAM. And at least 400 GB of disk for a local copy across 139 files. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Flash: one card is enough"
+    },
+    {
+      "t": "p",
+      "x": "Flash needs about 84 GB of GPU memory, one 180 GB card or two 80 GB cards, plus 41 GB of RAM for the n-gram table and 130 GB of disk across 37 files. That is the difference between a data-centre model and one for a well equipped workstation. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "How to start them"
+    },
+    {
+      "t": "p",
+      "x": "Pro requires vLLM 0.32 or later with the bundled plugin that registers the model type; the card shows the call with eight cards and a first context of 8,192 tokens. Flash requires a vLLM build from 0.36 and starts on two cards. In both cases the plugin directory has to be on the search path, and both require permission to run custom code from the repository. Loading takes ten to fifteen minutes for Pro, per the card. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Settings"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Thinking effort: xhigh by default, medium and low selectable, the same for Flash",
+        "Thinking can be switched off, for Pro through a chat template field",
+        "Defaults: temperature 1.0, top_p 0.95, top_k 20 for Pro",
+        "Images and video go in as the usual content parts of a request",
+        "The interface is OpenAI compatible"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What is missing"
+    },
+    {
+      "t": "p",
+      "x": "Neither card names a price, a hosting provider or a hosted endpoint. Anyone who wants to use the models needs their own hardware. Anyone who only wants to try them has no route through an API. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The n-gram table moves part of the memory bill from the graphics card into system RAM. That is a line item in procurement and operations that many guides miss: a server with eight cards and 100 GB of RAM is a different machine from one with eight cards and 256 GB. Anyone planning for Pro should cost both together. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agnes-AI/Agnes-3.1-Pro, model card on Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Agnes-AI/Agnes-3.1-Flash, model card on Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Agnes-3.1-Pro, LICENSE file with the Qwen Community License 1.0",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro/blob/main/LICENSE",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Agnes-3.1-Flash, LICENSE file with the Apache License 2.0",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash/blob/main/LICENSE",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much hardware does Agnes 3.1 Pro need?",
+      "a": "About 345 GB of GPU memory, so eight 80 GB cards or four 180 GB cards, plus about 100 GB of RAM for the n-gram table and at least 400 GB of disk. [1]"
+    },
+    {
+      "q": "Is one card enough for Agnes 3.1 Flash?",
+      "a": "Yes, one 180 GB card or two 80 GB cards. Add 41 GB of RAM and 130 GB of disk. [2]"
+    }
+  ]
 }

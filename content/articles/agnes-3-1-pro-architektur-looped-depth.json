@@ -1,126 +1,126 @@
 {
- "slug": "agnes-3-1-pro-architektur-looped-depth",
- "lang": "de",
- "type": "analysis",
- "section": "analyse",
- "rubric_id": 1,
- "title": "Looped Depth: Agnes 3.1 Pro rechnet Blöcke mehrfach",
- "dek": "56 Schichten, aber mittlere Blöcke laufen mehrfach: Agnes 3.1 Pro kombiniert Schleifentiefe, hybride Aufmerksamkeit und eine 51-Milliarden-Tabelle.",
- "meta": "56 Schichten, aber mittlere Blöcke laufen mehrfach: Agnes 3.1 Pro kombiniert Schleifentiefe, hybride Aufmerksamkeit und eine 51-Milliarden-Tabelle.",
- "published": "2026-12-31T13:20:00+01:00",
- "modified": "2026-12-31T13:20:00+01:00",
- "author": "philipp-paulik",
- "tags": [
-  "Agnes 3.1 Pro",
-  "Architektur",
-  "MoE",
-  "Schleifentiefe"
- ],
- "key_takeaways": [
-  "Agnes 3.1 Pro hat 56 Textschichten, wendet einen Teil davon aber mehrfach pro Token an, mit gedämpftem Residuum; die Schleife steckt im Checkpoint und braucht keine eigene Laufzeit. [1]",
-  "Die Aufmerksamkeit ist hybrid: Auf drei lineare Schichten mit konstantem Zustand folgt eine sparse Schicht, deren Indexer pro Anfrage 2048 Token auswählt. [1]",
-  "Jeder Block führt Token zu 10 von 512 Experten plus einem geteilten Experten; dazu kommt eine N-Gramm-Tabelle mit 51 Milliarden Parametern im Arbeitsspeicher. [1]"
- ],
- "short_answer": "Agnes 3.1 Pro kombiniert vier Kunstgriffe: eine Schleife, die mittlere Schichten mehrfach durchläuft, hybride Aufmerksamkeit aus linearen und sparse Schichten, 512 Experten mit Top-10-Auswahl und eine N-Gramm-Tabelle mit 51 Milliarden Parametern im Arbeitsspeicher. Die Schleife ist im Checkpoint verbaut, nicht in der Laufzeit.",
- "hero": {
-  "alt": "Ein mehrfach gewundener Stahlring, der über einer Reihe von Platten liegt",
-  "caption": "Ein mehrfach gewundener Stahlring über einer Reihe von Platten: dieselbe Schicht, mehrfach durchlaufen.",
-  "ai_generated": true,
-  "illustrative": true,
-  "credit": "Illustration: Intelligenz Welt"
- },
- "body": [
-  {
-   "t": "p",
-   "x": "Agnes 3.1 Pro ist kein Modell, das nur aus vielen Schichten besteht. Ein Teil der Tiefe entsteht durch Wiederholung: Eine Gruppe mittlerer Schichten wird pro Token mehrfach angewendet, mit einem gedämpften Residuum. Die Karte nennt das Looped Depth. [1]"
+  "slug": "agnes-3-1-pro-architektur-looped-depth",
+  "lang": "de",
+  "type": "analysis",
+  "section": "analyse",
+  "rubric_id": 1,
+  "title": "Looped Depth: Agnes 3.1 Pro rechnet Blöcke mehrfach",
+  "dek": "56 Schichten, aber mittlere Blöcke laufen mehrfach: Agnes 3.1 Pro kombiniert Schleifentiefe, hybride Aufmerksamkeit und eine 51-Milliarden-Tabelle.",
+  "meta": "56 Schichten, aber mittlere Blöcke laufen mehrfach: Agnes 3.1 Pro kombiniert Schleifentiefe, hybride Aufmerksamkeit und eine 51-Milliarden-Tabelle.",
+  "published": "2026-12-31T13:20:00+01:00",
+  "modified": "2026-12-31T13:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agnes 3.1 Pro",
+    "Architektur",
+    "MoE",
+    "Schleifentiefe"
+  ],
+  "key_takeaways": [
+    "Agnes 3.1 Pro hat 56 Textschichten, wendet einen Teil davon aber mehrfach pro Token an, mit gedämpftem Residuum; die Schleife steckt im Checkpoint und braucht keine eigene Laufzeit. [1]",
+    "Die Aufmerksamkeit ist hybrid: Auf drei lineare Schichten mit konstantem Zustand folgt eine sparse Schicht, deren Indexer pro Anfrage 2048 Token auswählt. [1]",
+    "Jeder Block führt Token zu 10 von 512 Experten plus einem geteilten Experten; dazu kommt eine N-Gramm-Tabelle mit 51 Milliarden Parametern im Arbeitsspeicher. [1]"
+  ],
+  "short_answer": "Agnes 3.1 Pro kombiniert vier Kunstgriffe: eine Schleife, die mittlere Schichten mehrfach durchläuft, hybride Aufmerksamkeit aus linearen und sparse Schichten, 512 Experten mit Top-10-Auswahl und eine N-Gramm-Tabelle mit 51 Milliarden Parametern im Arbeitsspeicher. Die Schleife ist im Checkpoint verbaut, nicht in der Laufzeit.",
+  "hero": {
+    "alt": "Ein mehrfach gewundener Stahlring, der über einer Reihe von Platten liegt",
+    "caption": "Ein mehrfach gewundener Stahlring über einer Reihe von Platten: dieselbe Schicht, mehrfach durchlaufen.",
+    "ai_generated": false,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
   },
-  {
-   "t": "h2",
-   "x": "Die Schleife in der Tiefe"
-  },
-  {
-   "t": "p",
-   "x": "Der Checkpoint registriert 56 Textschichten. Ein mittlerer Block läuft mehrfach, und jeder Durchlauf mischt sein Ergebnis gedämpft in den Residuenstrom, statt ihn zu ersetzen. Weil die Schleife im Checkpoint steckt, lädt jede Laufzeit, die das Modell unterstützt, unverändert 56 Schichten und rechnet sie unverändert ab. Jeder Durchlauf behält seinen eigenen Cache-Zustand. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Hybride Aufmerksamkeit"
-  },
-  {
-   "t": "p",
-   "x": "Die Schichten wechseln im Vierergruppen: drei lineare Aufmerksamkeitsschichten mit konstant großem recurrentem Zustand, dann eine sparse Schicht mit einem Indexer, der pro Anfrage ein Budget von 2048 Token auswählt. Der Speicher für Zwischenzustände wächst damit nicht mit der Kontextlänge, was den Betrieb bei einer Million Token erst möglich macht. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Experten und Residuenstrom"
-  },
-  {
-   "t": "p",
-   "x": "Jeder Block führt ein Token zu zehn von 512 Experten und zusätzlich zu einem immer aktiven geteilten Experten. Der Residuenstrom ist vierfach geführt, mit gelernten Mischgewichten statt eines einzelnen Pfades. Von den 198 Milliarden Parametern werden pro Token rund 8,3 Milliarden gerechnet. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Die N-Gramm-Tabelle"
-  },
-  {
-   "t": "p",
-   "x": "Eine Tabelle mit 20 Millionen Zwei- und Drei-Wort-Folgen speist eine frühe Schicht des Modells. Sie hat 51 Milliarden Parameter und liegt bei der Auslieferung im Arbeitsspeicher des Servers, nicht auf der Grafikkarte. Der Gedanke: Häufige Folgen kosten dann keine Rechenzeit im Netz, nur einen Nachschlag im Speicher. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Was im Checkpoint fehlt"
-  },
-  {
-   "t": "p",
-   "x": "Die Konfiguration sieht eine Schicht für Multi-Token-Vorhersage vor, die beim Beschleunigen des Ausgebens hilft. Diese Gewichte liegen laut Karte nicht im Checkpoint; vLLM betreibt das Modell ohne spekulative Dekodierung. Flash bringt die Schicht dagegen mit. [1][2]"
-  },
-  {
-   "t": "h2",
-   "x": "Einordnung"
-  },
-  {
-   "t": "p",
-   "x": "Die Kombination ist bemerkenswert, weil sie an drei Stellen gleichzeitig spart: Tiefe durch Wiederholung statt durch mehr Parameter, Kontext durch lineare Schichten statt durch wachsenden Speicher, Rechenzeit durch Expertenauswahl. Ob das die Werte trägt, die in der Karte stehen, muss von außen gemessen werden. [1]"
-  }
- ],
- "sources": [
-  {
-   "title": "Agnes-AI/Agnes-3.1-Pro, Modellkarte auf Hugging Face",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  },
-  {
-   "title": "Agnes-AI/Agnes-3.1-Flash, Modellkarte auf Hugging Face",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  }
- ],
- "faq": [
-  {
-   "q": "Was bedeutet Looped Depth?",
-   "a": "Ein mittlerer Block des Modells wird pro Token mehrfach angewendet, mit gedämpftem Residuum. Die Wiederholung ist im Checkpoint verbaut, nicht in der Laufzeit. [1]"
-  },
-  {
-   "q": "Wie groß ist der Kontext wirklich?",
-   "a": "Eine Million Token sind ein Konfigurationswert, erreicht über YaRN mit Faktor 4 aus einem Basisfenster von 262.144 Token. Die Karte weist ausdrücklich darauf hin, dass nicht jede Länge und jede Kombination von Eingaben gemessen wurde. [1]"
-  }
- ],
- "related": [
-  "agnes-3-1-pro-flash-offene-gewichte",
-  "agnes-3-1-qwen-lizenz-herkunft",
-  "agnes-3-1-pro-396-gb-betrieb",
-  "xing4-1-flash-indexshare-architektur"
- ],
- "internal_link_proposals": [
-  "agnes-3-1-pro-flash-offene-gewichte",
-  "agnes-3-1-pro-396-gb-betrieb",
-  "agnes-3-1-qwen-lizenz-herkunft",
-  "xing4-1-flash-indexshare-architektur"
- ],
- "backlink_proposals": [
-  "agnes-3-1-pro-flash-offene-gewichte",
-  "xing4-1-flash-indexshare-architektur"
- ]
+  "body": [
+    {
+      "t": "p",
+      "x": "Agnes 3.1 Pro ist kein Modell, das nur aus vielen Schichten besteht. Ein Teil der Tiefe entsteht durch Wiederholung: Eine Gruppe mittlerer Schichten wird pro Token mehrfach angewendet, mit einem gedämpften Residuum. Die Karte nennt das Looped Depth. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Schleife in der Tiefe"
+    },
+    {
+      "t": "p",
+      "x": "Der Checkpoint registriert 56 Textschichten. Ein mittlerer Block läuft mehrfach, und jeder Durchlauf mischt sein Ergebnis gedämpft in den Residuenstrom, statt ihn zu ersetzen. Weil die Schleife im Checkpoint steckt, lädt jede Laufzeit, die das Modell unterstützt, unverändert 56 Schichten und rechnet sie unverändert ab. Jeder Durchlauf behält seinen eigenen Cache-Zustand. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Hybride Aufmerksamkeit"
+    },
+    {
+      "t": "p",
+      "x": "Die Schichten wechseln im Vierergruppen: drei lineare Aufmerksamkeitsschichten mit konstant großem recurrentem Zustand, dann eine sparse Schicht mit einem Indexer, der pro Anfrage ein Budget von 2048 Token auswählt. Der Speicher für Zwischenzustände wächst damit nicht mit der Kontextlänge, was den Betrieb bei einer Million Token erst möglich macht. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Experten und Residuenstrom"
+    },
+    {
+      "t": "p",
+      "x": "Jeder Block führt ein Token zu zehn von 512 Experten und zusätzlich zu einem immer aktiven geteilten Experten. Der Residuenstrom ist vierfach geführt, mit gelernten Mischgewichten statt eines einzelnen Pfades. Von den 198 Milliarden Parametern werden pro Token rund 8,3 Milliarden gerechnet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Die N-Gramm-Tabelle"
+    },
+    {
+      "t": "p",
+      "x": "Eine Tabelle mit 20 Millionen Zwei- und Drei-Wort-Folgen speist eine frühe Schicht des Modells. Sie hat 51 Milliarden Parameter und liegt bei der Auslieferung im Arbeitsspeicher des Servers, nicht auf der Grafikkarte. Der Gedanke: Häufige Folgen kosten dann keine Rechenzeit im Netz, nur einen Nachschlag im Speicher. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was im Checkpoint fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Die Konfiguration sieht eine Schicht für Multi-Token-Vorhersage vor, die beim Beschleunigen des Ausgebens hilft. Diese Gewichte liegen laut Karte nicht im Checkpoint; vLLM betreibt das Modell ohne spekulative Dekodierung. Flash bringt die Schicht dagegen mit. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Die Kombination ist bemerkenswert, weil sie an drei Stellen gleichzeitig spart: Tiefe durch Wiederholung statt durch mehr Parameter, Kontext durch lineare Schichten statt durch wachsenden Speicher, Rechenzeit durch Expertenauswahl. Ob das die Werte trägt, die in der Karte stehen, muss von außen gemessen werden. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agnes-AI/Agnes-3.1-Pro, Modellkarte auf Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Agnes-AI/Agnes-3.1-Flash, Modellkarte auf Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was bedeutet Looped Depth?",
+      "a": "Ein mittlerer Block des Modells wird pro Token mehrfach angewendet, mit gedämpftem Residuum. Die Wiederholung ist im Checkpoint verbaut, nicht in der Laufzeit. [1]"
+    },
+    {
+      "q": "Wie groß ist der Kontext wirklich?",
+      "a": "Eine Million Token sind ein Konfigurationswert, erreicht über YaRN mit Faktor 4 aus einem Basisfenster von 262.144 Token. Die Karte weist ausdrücklich darauf hin, dass nicht jede Länge und jede Kombination von Eingaben gemessen wurde. [1]"
+    }
+  ],
+  "related": [
+    "agnes-3-1-pro-flash-offene-gewichte",
+    "agnes-3-1-qwen-lizenz-herkunft",
+    "agnes-3-1-pro-396-gb-betrieb",
+    "xing4-1-flash-indexshare-architektur"
+  ],
+  "internal_link_proposals": [
+    "agnes-3-1-pro-flash-offene-gewichte",
+    "agnes-3-1-pro-396-gb-betrieb",
+    "agnes-3-1-qwen-lizenz-herkunft",
+    "xing4-1-flash-indexshare-architektur"
+  ],
+  "backlink_proposals": [
+    "agnes-3-1-pro-flash-offene-gewichte",
+    "xing4-1-flash-indexshare-architektur"
+  ]
 }

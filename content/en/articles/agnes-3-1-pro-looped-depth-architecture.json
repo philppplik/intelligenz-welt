@@ -1,107 +1,107 @@
 {
- "slug": "agnes-3-1-pro-looped-depth-architecture",
- "lang": "en",
- "type": "analysis",
- "title": "Looped depth: Agnes 3.1 Pro runs blocks twice",
- "dek": "56 layers, but middle blocks run more than once: Agnes 3.1 Pro combines looped depth, hybrid attention and a 51 billion parameter table.",
- "published": "2026-12-31T13:20:00+01:00",
- "modified": "2026-12-31T13:20:00+01:00",
- "author": "philipp-paulik",
- "tags": [
-  "Agnes 3.1 Pro",
-  "Architecture",
-  "MoE",
-  "Looped depth"
- ],
- "key_takeaways": [
-  "Agnes 3.1 Pro registers 56 text layers but applies some of them more than once per token with a damped residual; the loop sits in the checkpoint, so no special runtime is needed. [1]",
-  "Attention is hybrid: three linear layers with a constant-size state are followed by one sparse layer whose indexer selects a 2,048-token budget per query. [1]",
-  "Each block routes tokens to 10 of 512 experts plus one shared expert, and a 51 billion parameter n-gram table lives in host memory. [1]"
- ],
- "short_answer": "Agnes 3.1 Pro combines four devices: a loop that runs middle layers more than once, hybrid attention made of linear and sparse layers, 512 experts with top-10 routing, and a 51 billion parameter n-gram table in host memory. The loop is built into the checkpoint, not into the runtime.",
- "hero": {
-  "alt": "A steel ring wound several times, lying over a row of plates",
-  "caption": "A steel ring wound several times over a row of plates: the same layer, run again.",
-  "ai_generated": true,
-  "illustrative": true,
-  "credit": "Illustration: Intelligenz Welt"
- },
- "body": [
-  {
-   "t": "p",
-   "x": "Agnes 3.1 Pro is not a model that consists only of many layers. Part of its depth comes from repetition: a group of middle layers is applied more than once per token, with a damped residual. The card calls it looped depth. [1]"
+  "slug": "agnes-3-1-pro-looped-depth-architecture",
+  "lang": "en",
+  "type": "analysis",
+  "title": "Looped depth: Agnes 3.1 Pro runs blocks twice",
+  "dek": "56 layers, but middle blocks run more than once: Agnes 3.1 Pro combines looped depth, hybrid attention and a 51 billion parameter table.",
+  "published": "2026-12-31T13:20:00+01:00",
+  "modified": "2026-12-31T13:20:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Agnes 3.1 Pro",
+    "Architecture",
+    "MoE",
+    "Looped depth"
+  ],
+  "key_takeaways": [
+    "Agnes 3.1 Pro registers 56 text layers but applies some of them more than once per token with a damped residual; the loop sits in the checkpoint, so no special runtime is needed. [1]",
+    "Attention is hybrid: three linear layers with a constant-size state are followed by one sparse layer whose indexer selects a 2,048-token budget per query. [1]",
+    "Each block routes tokens to 10 of 512 experts plus one shared expert, and a 51 billion parameter n-gram table lives in host memory. [1]"
+  ],
+  "short_answer": "Agnes 3.1 Pro combines four devices: a loop that runs middle layers more than once, hybrid attention made of linear and sparse layers, 512 experts with top-10 routing, and a 51 billion parameter n-gram table in host memory. The loop is built into the checkpoint, not into the runtime.",
+  "hero": {
+    "alt": "A steel ring wound several times, lying over a row of plates",
+    "caption": "A steel ring wound several times over a row of plates: the same layer, run again.",
+    "ai_generated": false,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
   },
-  {
-   "t": "h2",
-   "x": "The loop in the depth"
-  },
-  {
-   "t": "p",
-   "x": "The checkpoint registers 56 text layers. A middle block runs more than once and each pass mixes its result into the residual stream with a damping factor instead of replacing it. Because the loop sits in the checkpoint, any runtime that supports the model loads 56 layers and runs them unchanged, and every pass keeps its own cache state. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Hybrid attention"
-  },
-  {
-   "t": "p",
-   "x": "The layers alternate in groups of four: three linear attention layers with a constant-size recurrent state, then one sparse layer whose indexer selects a 2,048-token budget per query. Intermediate state therefore does not grow with context length, which is what makes a one million token context servable at all. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "Experts and residual stream"
-  },
-  {
-   "t": "p",
-   "x": "Each block routes a token to ten of 512 experts and always to one shared expert. The residual stream runs four wide, with learned mixing weights instead of a single path. Of the 198 billion parameters, about 8.3 billion are computed per token. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "The n-gram table"
-  },
-  {
-   "t": "p",
-   "x": "A table of 20 million two and three word sequences feeds an early layer. It holds 51 billion parameters and sits in the server's host memory rather than on the graphics card. The idea: frequent sequences cost no compute in the network, only a lookup in memory. [1]"
-  },
-  {
-   "t": "h2",
-   "x": "What is missing from the checkpoint"
-  },
-  {
-   "t": "p",
-   "x": "The configuration declares one multi-token prediction layer, which helps speed up generation. Those weights are not in the checkpoint, per the card; vLLM serves the model without speculative decoding. Flash does ship the layer. [1][2]"
-  },
-  {
-   "t": "h2",
-   "x": "Reading"
-  },
-  {
-   "t": "p",
-   "x": "The combination is notable because it saves in three places at once: depth through repetition rather than more parameters, context through linear layers rather than growing memory, compute through expert selection. Whether it carries the figures in the card has to be measured from outside. [1]"
-  }
- ],
- "sources": [
-  {
-   "title": "Agnes-AI/Agnes-3.1-Pro, model card on Hugging Face",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  },
-  {
-   "title": "Agnes-AI/Agnes-3.1-Flash, model card on Hugging Face",
-   "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
-   "publisher": "Hugging Face",
-   "accessed": "2026-12-31"
-  }
- ],
- "faq": [
-  {
-   "q": "What does looped depth mean?",
-   "a": "A middle block of the model is applied more than once per token with a damped residual. The repetition sits in the checkpoint, not in the runtime. [1]"
-  },
-  {
-   "q": "How real is the one million token context?",
-   "a": "It is a configuration limit, reached through YaRN with factor 4 from a 262,144 token base window. The card explicitly notes that not every length and input combination was benchmarked. [1]"
-  }
- ]
+  "body": [
+    {
+      "t": "p",
+      "x": "Agnes 3.1 Pro is not a model that consists only of many layers. Part of its depth comes from repetition: a group of middle layers is applied more than once per token, with a damped residual. The card calls it looped depth. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The loop in the depth"
+    },
+    {
+      "t": "p",
+      "x": "The checkpoint registers 56 text layers. A middle block runs more than once and each pass mixes its result into the residual stream with a damping factor instead of replacing it. Because the loop sits in the checkpoint, any runtime that supports the model loads 56 layers and runs them unchanged, and every pass keeps its own cache state. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Hybrid attention"
+    },
+    {
+      "t": "p",
+      "x": "The layers alternate in groups of four: three linear attention layers with a constant-size recurrent state, then one sparse layer whose indexer selects a 2,048-token budget per query. Intermediate state therefore does not grow with context length, which is what makes a one million token context servable at all. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Experts and residual stream"
+    },
+    {
+      "t": "p",
+      "x": "Each block routes a token to ten of 512 experts and always to one shared expert. The residual stream runs four wide, with learned mixing weights instead of a single path. Of the 198 billion parameters, about 8.3 billion are computed per token. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The n-gram table"
+    },
+    {
+      "t": "p",
+      "x": "A table of 20 million two and three word sequences feeds an early layer. It holds 51 billion parameters and sits in the server's host memory rather than on the graphics card. The idea: frequent sequences cost no compute in the network, only a lookup in memory. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What is missing from the checkpoint"
+    },
+    {
+      "t": "p",
+      "x": "The configuration declares one multi-token prediction layer, which helps speed up generation. Those weights are not in the checkpoint, per the card; vLLM serves the model without speculative decoding. Flash does ship the layer. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "The combination is notable because it saves in three places at once: depth through repetition rather than more parameters, context through linear layers rather than growing memory, compute through expert selection. Whether it carries the figures in the card has to be measured from outside. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Agnes-AI/Agnes-3.1-Pro, model card on Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Pro",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "Agnes-AI/Agnes-3.1-Flash, model card on Hugging Face",
+      "url": "https://huggingface.co/Agnes-AI/Agnes-3.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does looped depth mean?",
+      "a": "A middle block of the model is applied more than once per token with a damped residual. The repetition sits in the checkpoint, not in the runtime. [1]"
+    },
+    {
+      "q": "How real is the one million token context?",
+      "a": "It is a configuration limit, reached through YaRN with factor 4 from a 262,144 token base window. The card explicitly notes that not every length and input combination was benchmarked. [1]"
+    }
+  ]
 }
