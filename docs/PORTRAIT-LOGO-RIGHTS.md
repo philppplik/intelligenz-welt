@@ -32,3 +32,35 @@ Dateiherkunft, Abrufdatum und SHA256 stehen in content/portrait-logos/manifest.j
 - Nemotron nutzt das bereits geprüfte NVIDIA-Anbieterlogo; Muse Spark das bereits geprüfte Meta-Anbieterlogo, jeweils ausdrücklich kein eigenes Modelllogo.
 - Neue Claude- und Gemini-Modelle nutzen die bestehenden Familienlogos. Neue Mistral-Modelle nutzen das bestehende unveränderte Mistral-Anbieterlogo, keine fremden Modellmotive. Mistral ist nur über Brand-Guidelines dokumentiert, nicht als frei lizenziert behauptet.
 - Alle 28 Modellporträts besitzen nun ein lokal gehostetes zugeordnetes Familien-, Anbieter- oder Modelllogo. Der Monogramm-Fallback bleibt für künftige unbekannte Assets bestehen. Rechtliche Beurteilung der Markennutzung bleibt beim Herausgeber.
+
+## Unternehmens-Porträts, Logo-Sweep 31.12.2026
+
+Alle Motive stammen von der Eigentümerseite oder dem offiziellen Brand-/Presskit des Anbieters und wurden unverändert übernommen (nur transparente Ränder beschnitten, WebP nach PNG konvertiert). Wo nur eine weiße Fassung angeboten wird, steht sie auf dunkler Fläche (Manifest-Feld `dark: true`), das Asset selbst bleibt unverändert. Keine Partnerschaft suggerieren; Quellenangabe auf der Detailseite.
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| google | https://about.google/brand-resource-center/ | Google Brand Resource Center; Logo unverändert, keine Umgestaltung | Markenrechte bei Google; redaktionelle Kennzeichnung, keine Partnerschaft suggerieren |
+| amd | https://www.amd.com/en/legal/trademarks.html | AMD-Trademark-Hinweise, Markenattribution erforderlich; offizielle weiße Wortmarke | Weiße Wortmarke auf dunkler Fläche; keine Umfärbung |
+| ai21-labs | https://www.ai21.com/newsroom/ | Offizielles Logo von ai21.com, keine Brand-Guidelines veröffentlicht | Markenrechtliche Schutzschwelle prüfen; keine Partnerschaft implizieren |
+| liquid-ai | https://www.liquid.ai/ | Offizielles Logo aus dem Logo-Ordner von liquid.ai | Markenrechtliche Schutzschwelle prüfen; keine Partnerschaft implizieren |
+| kyutai | https://kyutai.org/ | Offizielles Logo, weiße Fassung der Website | Weiße Fassung auf dunkler Fläche; keine Umfärbung |
+| laion | https://laion.ai/ | Offizielles Logo von laion.ai, unverändert | Weiße Bildmarke auf dunkler Fläche |
+| prime-intellect | https://www.primeintellect.ai/ | Offizielles Logo; nur `preserveAspectRatio` auf `meet` gesetzt | Weiße Wortmarke auf dunkler Fläche |
+| sambanova | https://sambanova.ai/press | Offizielles Presse-Logo | Markenrechtliche Schutzschwelle prüfen |
+| sensetime | https://www.sensetime.com/ | Offizielles Website-Logo | Markenrechtliche Schutzschwelle prüfen |
+| pixverse | https://pixverse.ai/ | Offizielles App-Icon | Icon statt Wortmarke; keine Partnerschaft implizieren |
+| neuphonic | https://neuphonic.com/ | Offizielles Logo | Markenrechtliche Schutzschwelle prüfen |
+| pangram-labs | https://pangram.com/ | Offizielle Wortmarke aus dem Brand-Ordner | Markenrechtliche Schutzschwelle prüfen |
+| vapi | https://vapi.ai/ | Offizielles Logo, weiße Fassung | Weiße Wortmarke auf dunkler Fläche |
+| sakana-ai | https://sakana.ai/ | Offizielles Website-Logo, WebP nach PNG konvertiert | Markenrechtliche Schutzschwelle prüfen |
+| telegram | https://telegram.org/press | Offizielles Pressematerial ("If you need Telegram logos, take these") | Nur unverändert verwenden |
+| reka-ai | https://www.reka.ai/ | Inline-SVG der offiziellen Website, Farbe auf Weiß, Form unverändert | Weiße Fassung auf dunkler Fläche |
+| groq | https://groq.com/ | Inline-SVG der offiziellen Website, Farbe auf Markenschwarz, Form unverändert | Markenrechtliche Schutzschwelle prüfen |
+| luma-ai | https://lumalabs.ai/press | Offizielle Bildmarke aus dem Brand-Ordner | Weiße Bildmarke auf dunkler Fläche |
+| langchain | https://www.langchain.com/ | Inline-SVG der offiziellen Website, Farbe auf Schwarz, Form unverändert | Markenrechtliche Schutzschwelle prüfen |
+| fish-audio | https://fish.audio/ | Offizielles Logo | Icon statt Wortmarke; keine Partnerschaft implizieren |
+| horizon-robotics | https://horizon.cc/ | Offizielles Logo, weiße Fassung | Weiße Fassung auf dunkler Fläche |
+
+Nicht eingebaut, weil keine belastbare Quelle: Apple (Logo-Nutzung nur mit Lizenz), Adobe (Brand-Seite nicht erreichbar), Ideogram, Unsloth, Picsart (Bot-Sperren), OpenBMB (Verbindungsabbrüche), StepFun (Seite ohne abrufbares Logo), Shanghai AI Lab (Domain nicht erreichbar), Meituan (nur Maskottchen auffindbar), Kunlun Tech/Skywork (nur 80-px-Icon eines anderen Produkts).
+
+Technischer Hinweis: Für weiße Logos liest `tools/portraits.py` das Manifest-Feld `dark` und rendert die Kachel auf `#161616` (`.p-logo-dark`); die Assets selbst werden nicht umgefärbt. Dateiherkunft, Abrufdatum und SHA256 stehen in `content/portrait-logos/manifest.json`.
