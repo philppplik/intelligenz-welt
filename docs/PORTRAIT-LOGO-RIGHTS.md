@@ -75,3 +75,14 @@ Technischer Hinweis: Für weiße Logos liest `tools/portraits.py` das Manifest-F
 | llm-jp | https://llm-jp.nii.ac.jp/ | Offizielle Bildmarke des LLM-jp-Zentrums (llmc.nii.ac.jp); die Wortmarke der Datei ist weiß und auf hellem Grund nicht sichtbar, daher nur die Bildmarke | Markenrechtliche Schutzschwelle prüfen |
 
 Nicht eingebaut in dieser Runde: Feagine (Wortmarke steht nur als Fließtext im Seiten-Code, kein Bild-Asset), Thinking Machines und Third Intelligence (kein Logo-Asset auf der Eigentümerseite, nur Text-Wortmarke). Zyphra und Gradium haben im selben Lauf bereits ein Logo aus paralleler Arbeit erhalten und blieben hier unangetastet.
+
+### Nachtrag Unternehmens-Porträts, 31.12.2026 (dritte Runde)
+
+| Asset | Quelle | Status / Bedingungen | Restliches Risiko |
+|---|---|---|---|
+| ai2-robotics | https://ai2robotics.com/ | Offizielle Bildmarke der Website, unverändert | Markenrechtliche Schutzschwelle prüfen; keine Partnerschaft implizieren |
+| pulse-labs | https://runpulse.com/ | Offizielles Logo aus dem Build der Website, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| vllm-semantic-router | https://vllm.ai/ | Offizielles Projektlogo, unverändert | Markenrechtliche Schutzschwelle prüfen |
+| opendrivelab | https://opendrivelab.com/ | Offizielle Bildmarke der Website, unverändert (128 px) | Markenrechtliche Schutzschwelle prüfen; Auflösung ist knapp |
+
+Nicht eingebaut: OrcaRouter (nur eine Maskottchen-Grafik, keine Wortmarke), XPeng Robotics (nur das Konzernlogo von XPeng, kein eigenes Team-Logo), RunningHub, Sand AI und Dexmal (Seiten liefern ohne JavaScript kein Logo-Asset).
