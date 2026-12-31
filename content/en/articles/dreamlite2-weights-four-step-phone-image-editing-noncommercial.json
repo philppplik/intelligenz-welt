@@ -1,0 +1,124 @@
+{
+  "slug": "dreamlite2-weights-four-step-phone-image-editing-noncommercial",
+  "lang": "en",
+  "type": "news",
+  "title": "DreamLite2 Weights Are Out: Four-Step Phone Image Editing, Non-Commercial Only",
+  "dek": "ByteDance released DreamLite2 Base and Mobile weights plus inference code: a 0.39B diffusion transformer for text-to-image and instruction editing on phones, with Mobile at four steps and weights under CC BY-NC 4.0.",
+  "published": "2026-12-31T09:58:18+01:00",
+  "modified": "2026-12-31T09:58:18+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "DreamLite2",
+    "ByteDance",
+    "on-device AI",
+    "image generation",
+    "image editing",
+    "mobile AI",
+    "open weights",
+    "diffusion transformer",
+    "CC BY-NC"
+  ],
+  "key_takeaways": [
+    "ByteDance released DreamLite2 inference code and model weights, the project repository states, with Base and Mobile checkpoints on Hugging Face. [1][2]",
+    "DreamLite2 is a 0.39B-parameter Diffusion Transformer that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. [1][3]",
+    "Base runs 20 steps by default with classifier-free guidance, while the distilled Mobile variant runs four denoising steps without it. [1][2]",
+    "The makers report 1.926 seconds for 1024 x 1024 text-to-image and 2.782 seconds for a single-image edit on an iPhone 17 Pro, averaged over four seeds and excluding loading and file writing. [2]",
+    "Composing four input images is where phones split: 5.333 seconds on the iPhone 17 Pro against 44.975 seconds on a Xiaomi 15 Pro in the makers' table. [2]",
+    "The code is Apache 2.0, but the model weights are CC BY-NC 4.0, so commercial use is not permitted. [1][2]"
+  ],
+  "hero": {
+    "alt": "A smartphone showing a blue coastal landscape lying on a wooden photo-lab table among printed coastal photographs, a magnifying loupe and a film strip in evening window light",
+    "caption": "One compact model for generating and editing images on the phone itself, now downloadable in Base and Mobile variants. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "DreamLite2 has moved from paper to download. ByteDance says it officially released the inference code and model weights, and the Hugging Face repository provides two variants, DreamLite2 Base and DreamLite2 Mobile. [1][2] The model is a compact 0.39B-parameter Diffusion Transformer built to unify text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Base for guidance, Mobile for four steps"
+    },
+    {
+      "t": "p",
+      "x": "The two checkpoints are not just sizes of the same thing. Base uses standard classifier-free guidance for text-to-image generation and three-branch guidance for editing, with 20 inference steps in the model card example. [1] Mobile is the distilled four-step model for generation, single-image editing and ordered multi-reference composition, using a single conditional branch and no classifier-free guidance. [1] Each checkpoint bundles the transformer, a Qwen3.5 text encoder, tokenizer, TAEF2 autoencoder and scheduler configuration, and the code requires transformers 5.16.1 or later for Qwen3.5 support. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Base: 20 steps by default, classifier-free guidance, DreamLite2Pipeline. [1][2]",
+        "Mobile: four denoising steps, CFG-free, DreamLite2MobilePipeline. [1][2]",
+        "Download: hf download ByteDance/DreamLite2 with the DreamLite2-base or DreamLite2-mobile include pattern. [2]",
+        "Also available: a Gradio demo on Hugging Face Spaces that runs in the browser. [2]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What the phone timings actually cover"
+    },
+    {
+      "t": "p",
+      "x": "The headline numbers come from the makers' own on-device table, and its scope is stated: four denoising steps at 1024 x 1024, each latency averaged over four seeds, measured from prompt processing through in-memory PNG encoding, excluding model loading, compilation, warmup and file writing. [2] Within that scope, text-to-image took 1.926 seconds on an iPhone 17 Pro and 2.069 seconds on a Xiaomi 15 Pro, and editing one input image took 2.782 seconds against 6.866 seconds. [2] Multi-image composition widens the gap sharply: four inputs took 5.333 seconds on the iPhone and 44.975 seconds on the Xiaomi. [2] Model size is 1485.55 MiB on the iPhone and 1245.25 MiB on the Xiaomi, with peak memory up to 2859.0 MiB in the four-input iPhone row. [2] These are manufacturer measurements, not an independent rerun."
+    },
+    {
+      "t": "h2",
+      "x": "How it stays small, and where the licence bites"
+    },
+    {
+      "t": "p",
+      "x": "The paper, submitted to arXiv on 8 December 2026, describes a hybrid DiT backbone combining linear and full attention, plus a lightweight module that downsamples VAE latents for an overall spatial downsampling factor of 32 relative to the input image. [3] The repository spells that out as a 1024 x 1024 image becoming a 32 x 32 grid of visual tokens, with full attention in the first two and last two blocks and linear attention in the 16 middle blocks. [2] A two-stage step-distillation pipeline is what enables the four-step mode. [3]"
+    },
+    {
+      "t": "p",
+      "x": "The licence split decides who can build on this. The DreamLite2 code is Apache 2.0 and the TAESD implementation is MIT, but the model weights are CC BY-NC 4.0, and the model card states plainly that commercial use is not permitted. [1][2] So researchers and hobbyists can now download, run and compare both checkpoints, while a commercial app would need a different arrangement. The practical test from here is whether outside testers reproduce the phone timings, especially the multi-image rows where the two phones already disagree by a factor of eight."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is DreamLite2?",
+      "a": "A 0.39B-parameter Diffusion Transformer from ByteDance that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. [1][3]"
+    },
+    {
+      "q": "What was released?",
+      "a": "Inference code on GitHub and Base and Mobile model weights on Hugging Face, plus a Gradio demo on Hugging Face Spaces. [1][2]"
+    },
+    {
+      "q": "How do Base and Mobile differ?",
+      "a": "Base runs 20 steps with classifier-free guidance. Mobile is distilled to four denoising steps without classifier-free guidance and supports ordered multi-reference composition. [1]"
+    },
+    {
+      "q": "How fast is it on a phone?",
+      "a": "The makers report 1.926 seconds for 1024 x 1024 text-to-image and 2.782 seconds for a single-image edit on an iPhone 17 Pro at four steps, averaged over four seeds and excluding loading and file writing. [2]"
+    },
+    {
+      "q": "Can you use DreamLite2 commercially?",
+      "a": "Not under the published weights licence: the code is Apache 2.0, but the weights are CC BY-NC 4.0 and commercial use is not permitted. [1][2]"
+    },
+    {
+      "q": "When was the paper published?",
+      "a": "It was submitted to arXiv on 8 December 2026 as arXiv:2612.12225 and last revised on 10 December 2026. [3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "ByteDance/DreamLite2 model card",
+      "publisher": "ByteDance on Hugging Face",
+      "url": "https://huggingface.co/ByteDance/DreamLite2",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "bytedance/DreamLite2 repository and README",
+      "publisher": "ByteDance on GitHub",
+      "url": "https://github.com/bytedance/DreamLite2",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.12225",
+      "accessed": "2026-12-31"
+    }
+  ]
+}
