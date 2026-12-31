@@ -690,6 +690,22 @@ def main(out, now=None):
             if pg.get('de_path'):
                 set_alternates(out / pg['de_path'].strip('/') / 'index.html', fam)
             rendered += 1
+    # Uebersetzte Einzelseiten (content/<lang>/pages/) in die jeweilige Sitemap aufnehmen.
+    try:
+        for lang in PAGE_LANGS:
+            paths = [pg['path'] for pg in load_pages(lang)]
+            sm = Path(out) / lang / 'sitemap.xml'
+            if not paths or not sm.exists():
+                continue
+            xml = sm.read_text(encoding='utf-8')
+            add = ''.join('<url><loc>%s%s</loc></url>' % (BASE, q)
+                          for q in paths if ('<loc>%s%s</loc>' % (BASE, q)) not in xml)
+            if add:
+                sm.write_text(xml.replace('</urlset>', add + '</urlset>'), encoding='utf-8')
+                print('i18n: %s sitemap um %d Einzelseiten ergaenzt' % (lang, add.count('<url>')))
+    except Exception as _e:  # noqa: BLE001
+        print('i18n: Sitemap-Ergaenzung fuer Einzelseiten uebersprungen:', _e)
+
     # hreflang auf allen Mitgliedern der Gruppe (deutsch, englisch, uebersetzt)
     linked = 0
     for source, fam in families_by_source.items():
