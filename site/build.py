@@ -233,8 +233,8 @@ add_search_focus(OUT, ai, NOW, src_mark)
 from iw_platform import build_platform
 build_platform(page, OUT, BASE)
 # Anthropic-Schwerpunkt (/anthropic/): Hub, IPO, Modelle, FAQ (tools/iw_anthropic.py).
-from iw_anthropic import build_anthropic
-build_anthropic(page, OUT, BASE)
+from iw_anthropic import build as build_anthropic_pages
+build_anthropic_pages(page, OUT, BASE)
 # KI-Glossar (/glossar/): Begriffsseiten mit Kurzantwort, FAQ-Schema und Quellen (tools/iw_glossar.py).
 from iw_glossar import emit as emit_glossar
 emit_glossar(page, OUT, BASE)
