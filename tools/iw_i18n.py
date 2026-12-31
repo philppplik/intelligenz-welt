@@ -98,6 +98,35 @@ LANGS = {
     },
 }
 
+LANGS['en'] = {
+    'name': 'English',
+    'html_lang': 'en',
+    'home': '/en/',
+    'list': '/en/articles/',
+    'home_title': 'AI news, companies and models in English',
+    'home_desc': 'English edition of Intelligenz Welt: AI news, company and model portraits with primary sources.',
+    'h1': 'AI news in English',
+    'list_h1': 'AI articles in English',
+    'list_title': 'AI articles in English',
+    'list_desc': 'English articles from Intelligenz Welt with linked sources.',
+    'labels': {
+        'key': 'Key points', 'faq': 'Frequently asked questions', 'sources': 'Sources',
+        'by': 'By', 'edition': 'English edition', 'articles': 'Articles', 'home': 'Home',
+        'published': 'Published', 'updated': 'Updated', 'readmore': 'More articles',
+        'back': 'Back to the English edition', 'note': ('Editorial summary with AI assistance, translated from the German original '
+                                                       'and edited under the responsibility of Philipp Paulik. Figures come from the '
+                                                       'linked sources.'),
+        'other': 'This page is also available in', 'lead': 'Latest', 'noscript': 'No English articles yet.',
+        'langlink': 'Deutsch', 'german': 'German original',
+    },
+    'date': lambda d: '%s %d, %d' % (['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                                      'September', 'October', 'November', 'December'][d.month - 1], d.day, d.year),
+    'og_locale': 'en_US',
+}
+
+EDITIONS = ('es', 'nl')
+PAGE_LANGS = ('en', 'es', 'nl')
+
 CSS = '''<style>
 .iw-i18n .p-lead{font-size:1.12rem;color:var(--mut)}
 .iw-i18n-article{max-width:780px;margin:0 auto;padding:0 0 32px;overflow-wrap:anywhere}
@@ -355,6 +384,12 @@ def body_html(a):
             out.append('<%s>%s</%s>' % (t, ''.join('<li>%s</li>' % inline(x) for x in b['items']), t))
         elif t == 'callout':
             out.append('<aside class="iw-callout"><b>%s</b><p>%s</p></aside>' % (E(b.get('title') or 'Info'), inline(b['x'])))
+        elif t == 'table':
+            cap = '<caption>%s</caption>' % E(b['caption']) if b.get('caption') else ''
+            head = ''.join('<th scope="col">%s</th>' % inline(c) for c in b.get('head', []))
+            rows = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % inline(c) for c in r) for r in b['rows'])
+            out.append('<div class="tw"><table class="data">%s<thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>'
+                       % (cap, head, rows))
     return '\n'.join(out)
 
 
@@ -477,17 +512,32 @@ def static_page(pg, lang, out, head0, top, foot, fam):
     L = cfg['labels']
     path = pg['path'] if pg['path'].endswith('/') else pg['path'] + '/'
     url = BASE + path
+    faq = ''
+    if pg.get('faq'):
+        faq = ('<h2 id="faq">%s</h2>' % L['faq'] +
+               ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q['q']), inline(q['a'])) for q in pg['faq']))
+    src = ''
+    if pg.get('sources'):
+        src = ('<h2 id="sources">%s</h2><ol class="iw-src">%s</ol>'
+               % (L['sources'], ''.join('<li><a href="%s" rel="noopener" target="_blank">%s</a>%s</li>'
+                                        % (E(x['url']), E(x['title']),
+                                           (' · ' + E(x['publisher'])) if x.get('publisher') else '')
+                                        for x in pg['sources'])))
     inner = ('<article class="iw-i18n-article"><nav class="p-breadcrumb"><a href="%s">%s</a> / %s</nav>'
-             '<h1>%s</h1><p class="iw-dek">%s</p>%s%s<p class="iw-note">%s</p></article>'
+             '<h1>%s</h1><p class="iw-dek">%s</p>%s%s%s%s<p class="iw-note">%s</p></article>'
              % (cfg['home'], L['edition'], E(pg['title']), E(pg['title']), E(pg['dek']),
                 switch(lang, [(code, LANG_LABEL[code], fam.get(code)) for code in ('de', 'en', 'es', 'nl')]),
-                body_html(pg), L['note']))
+                body_html(pg), faq, src, L['note']))
     graph = {'@context': SCHEMA, '@type': 'WebPage', 'name': pg['title'], 'description': pg['dek'],
              'inLanguage': cfg['html_lang'], 'url': url}
     if pg.get('de_path'):
         graph['translationOfWork'] = {'@type': 'CreativeWork', 'url': BASE + pg['de_path']}
+    extra = ''
+    if pg.get('faq'):
+        extra = ld({'@context': SCHEMA, '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in pg['faq']]})
     h = head(head0, lang, pg.get('seo_title') or (pg['title'] + ' | Intelligenz Welt'),
-             pg.get('seo_desc') or pg['dek'], url, 'article', None, '', None, None, ld(graph) + alt_tags(fam))
+             pg.get('seo_desc') or pg['dek'], url, 'article', None, '', None, None, ld(graph) + extra + alt_tags(fam))
     dest = Path(out) / path.strip('/') / 'index.html'
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(h + top + '<main id="main"><div class="w iw-i18n">' + inner + '</div></main>' + foot, encoding='utf-8')
@@ -575,7 +625,7 @@ def patch_registries(out):
     rb = Path(out) / 'robots.txt'
     if rb.is_file():
         r = rb.read_text(encoding='utf-8')
-        for lang in LANGS:
+        for lang in EDITIONS:
             line = 'Sitemap: %s/%s/sitemap.xml' % (BASE, lang)
             if line not in r:
                 r = r.rstrip('\n') + '\n' + line + '\n'
@@ -584,7 +634,7 @@ def patch_registries(out):
     if lp.is_file():
         s = lp.read_text(encoding='utf-8')
         add = ''
-        for lang in LANGS:
+        for lang in EDITIONS:
             marker = '## %s edition' % LANGS[lang]['name']
             if marker in s:
                 continue
@@ -602,7 +652,7 @@ def main(out, now=None):
     head0, top, foot = shell(out)
     published_en = {Path(f).stem for f in glob.glob(str(ROOT / 'content' / 'en' / 'articles' / '*.json'))}
     all_arts, families, rendered = {}, [], 0
-    for lang in LANGS:
+    for lang in EDITIONS:
         arts = load(lang, now)
         all_arts[lang] = arts
         for a in arts:
@@ -622,7 +672,7 @@ def main(out, now=None):
             rendered += 1
         hub_page(lang, arts, out, head0, top, foot, fam_hub)
         list_page(lang, arts, out, head0, top, foot, fam_list)
-        for pg in load_pages(lang):
+        for pg in []:
             fam = {'de': (BASE + pg['de_path']) if pg.get('de_path') else None}
             fam[lang] = BASE + pg['path']
             static_page(pg, lang, out, head0, top, foot, fam)
@@ -630,6 +680,16 @@ def main(out, now=None):
                 set_alternates(out / pg['de_path'].strip('/') / 'index.html', fam)
             rendered += 1
         write_feeds(lang, arts, out)
+    for lang in PAGE_LANGS:
+        for pg in load_pages(lang):
+            fam = {'de': (BASE + pg['de_path']) if pg.get('de_path') else None}
+            fam[lang] = BASE + pg['path']
+            if lang == 'en' and pg.get('de_path'):
+                fam['de'] = BASE + pg['de_path']
+            static_page(pg, lang, out, head0, top, foot, fam)
+            if pg.get('de_path'):
+                set_alternates(out / pg['de_path'].strip('/') / 'index.html', fam)
+            rendered += 1
     # hreflang auf allen Mitgliedern der Gruppe (deutsch, englisch, uebersetzt)
     linked = 0
     for source, fam in families_by_source.items():
@@ -658,7 +718,7 @@ def main(out, now=None):
             pairs += 1
     patch_registries(out)
     print('i18n: %d pages in %s, hreflang on %d article pages + %d DE/EN pairs'
-          % (rendered, ', '.join('/%s/' % l for l in LANGS), linked, pairs))
+          % (rendered, ', '.join('/%s/' % l for l in EDITIONS), linked, pairs))
 
 
 families_by_source = {}
