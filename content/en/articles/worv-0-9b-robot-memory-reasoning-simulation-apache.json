@@ -1,0 +1,124 @@
+{
+  "slug": "worv-0-9b-robot-memory-reasoning-simulation-apache",
+  "lang": "en",
+  "type": "news",
+  "title": "WoRV-0: 9B Robot Model Remembers, Reasons and Acts in Simulation",
+  "dek": "WoRV-0 is a 9B vision-language robot model trained only in simulation that writes its memory, reasoning and gripper commands as text, now released with checkpoints, code and data under Apache 2.0.",
+  "published": "2026-12-31T13:59:25+01:00",
+  "modified": "2026-12-31T13:59:25+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "WoRV-0",
+    "robotics",
+    "vision-language model",
+    "Qwen3.5",
+    "RoboMME",
+    "LIBERO-PRO",
+    "simulation",
+    "open weights",
+    "Apache 2.0"
+  ],
+  "key_takeaways": [
+    "WoRV-0 is a compact 9B vision-language model trained in simulation to remember, reason and act, with weights, code and data released under Apache 2.0. [1][3]",
+    "It controls a robot through Adaptive Keypose, a text format that specifies gripper poses and when to request new feedback, with no separate action head. [1][2]",
+    "After 401 H200 GPU-hours of supervised robot training on 26K simulated demonstrations, one checkpoint reached 93.1% success on RoboMME in the authors' evaluation. [1][3]",
+    "The same checkpoint scored 33.8 overall on the Mind2Act World Clean validation split and 71.5% success on LIBERO-PRO, all in simulation. [1][3]",
+    "On 31 December 2026 the team added LIBERO and RoboMME demonstrations plus evaluation code, after releasing both checkpoints and inference code on 30 December. [3]",
+    "No physical robot results are reported: every headline number comes from simulated environments and awaits independent replication. [1][3]"
+  ],
+  "hero": {
+    "alt": "A white and deep blue tabletop robot arm lifting a plain cover on a worn workshop bench, revealing small blue and amber wooden cubes among other covers, shelves behind in evening window light",
+    "caption": "Remembering what sits under which cover is the core test: WoRV-0 writes memory, reasoning and motion as text. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "A robot that forgets what it just saw cannot finish a memory task. WoRV-0, a compact 9B vision-language model from MAUM.AI, Seoul National University, KAIST and ETH Zurich, is trained in simulation to remember, reason and act inside one text conversation. [1][2] The paper appeared on arXiv on 29 December 2026, both checkpoints and inference code followed on 30 December, and on 31 December the team added LIBERO and RoboMME demonstrations plus evaluation code, all under Apache 2.0. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "One conversation instead of an action head"
+    },
+    {
+      "t": "p",
+      "x": "WoRV-0 treats robot control as a multi-turn conversation. At each turn the Qwen3.5-9B decoder reads the instruction and all earlier observations, then writes its memory, reasoning and motion in one text response, with no separate action head. [2] Because commands are text, the model runs on vLLM like a chat model, according to the project page. [2] The authors motivate the design with a gap: on RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6% to 18.5% for the three open-weight robot control models they evaluate. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Memory: the model writes down facts that may matter later and returns to them when evidence is no longer visible. [2]",
+        "Adaptive Keypose: one response covers a path of gripper poses, finger motion at each pose and a deadline for the next observation. [2]",
+        "Executor: turns the written poses into joint commands and returns control when an event occurs or a deadline passes. [3]",
+        "Release: WoRV-0-9B for robot control and WoRV-0-9B-Base, built on Qwen3.5-9B, for embodied reasoning. [3]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Training data that records decisions, not just motion"
+    },
+    {
+      "t": "p",
+      "x": "Training runs in two supervised stages. The first builds embodied reasoning on images and video, turning Qwen3.5-9B into WoRV-0-Base. [2][3] For the second, a data engine records what simulated experts observe, remember and decide as they act, across LIBERO, RoboMME and Mind2Act World, alongside reasoning examples. [2] That second stage took 401 H200 GPU-hours on 26K simulated demonstrations, and the authors report about 1/82 of the robot training GPU-hours and 1/84 of the model time per LIBERO-PRO episode reported for PEAR. [1] The released datasets cover two of the three environments: 24,902 expert demonstrations in total, split into 8,963 LIBERO demonstrations across 40 tasks and 15,939 RoboMME demonstrations across 16 tasks, while Mind2Act World demonstrations stay outside the release. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the simulated scores do and do not show"
+    },
+    {
+      "t": "p",
+      "x": "All results are author-reported and simulated. One checkpoint reached 93.1% success across 800 RoboMME test episodes, 33.8 overall with a 56.7 Mind score across 900 Mind2Act World Clean validation layouts, 89.8% across 2,000 LIBERO trials and 71.5% across 8,000 perturbed LIBERO-PRO trials. [3] On the same 60 LIBERO-PRO trials, model inference averaged 6.78 seconds per episode for WoRV-0 on one H100 against 143.5 seconds for PEAR-Go on two H100s, including failed trials. [3] The project page adds the honest qualifier: tasks that combine reasoning and manipulation remain the hardest, even where reasoning scores pull far ahead of other policies. [2]"
+    },
+    {
+      "t": "p",
+      "x": "The limits matter as much as the scores. The work is a preprint, the evaluations run in simulators, and no transfer to a physical robot is reported in the release material. [1][3] Running the RoboMME example locally needs Docker, an NVIDIA GPU with room for 18 GB of weights plus the KV cache, and the uv tool. [3] For robotics teams, the practical news is narrower and still useful: an Apache 2.0 checkpoint, its training demonstrations and its evaluation scripts are now public, so the memory claim can be rerun, inspected turn by turn, and tested against other simulated tasks before anyone trusts it near real hardware. [3]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is WoRV-0?",
+      "a": "A compact 9B vision-language model trained in simulation to remember, reason and act, controlling a robot through text. [1][2]"
+    },
+    {
+      "q": "What is Adaptive Keypose?",
+      "a": "A text action format covering a path of gripper poses, finger motion at each pose and a deadline for the next observation, executed into joint commands. [2][3]"
+    },
+    {
+      "q": "How was it trained?",
+      "a": "In two supervised stages: embodied reasoning first, then joint robot training on 26K simulated demonstrations for 401 H200 GPU-hours. [1][2]"
+    },
+    {
+      "q": "How did it score?",
+      "a": "Author-reported simulation results: 93.1% on RoboMME, 33.8 overall on Mind2Act World Clean validation, 89.8% on LIBERO and 71.5% on LIBERO-PRO. [1][3]"
+    },
+    {
+      "q": "What was released, and under which licence?",
+      "a": "Both checkpoints, inference and evaluation code, and 24,902 LIBERO and RoboMME demonstrations, under Apache 2.0. Mind2Act World demonstrations are not included. [3]"
+    },
+    {
+      "q": "Has it run on a real robot?",
+      "a": "No physical robot results are reported in the paper or release material; every headline number comes from simulation. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2612.47164v1",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "WoRV-0 project page",
+      "publisher": "WoRV Research",
+      "url": "https://worv-ai.github.io/worv-0/",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "worv-ai/WoRV-0 repository",
+      "publisher": "GitHub",
+      "url": "https://github.com/worv-ai/WoRV-0",
+      "accessed": "2026-12-31"
+    }
+  ]
+}
