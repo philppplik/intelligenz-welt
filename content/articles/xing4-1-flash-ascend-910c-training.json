@@ -1,0 +1,140 @@
+{
+  "slug": "xing4-1-flash-ascend-910c-training",
+  "lang": "de",
+  "type": "analysis",
+  "section": "analyse",
+  "rubric_id": 1,
+  "title": "8192 Ascend 910C: worauf Xing4.1-Flash lief",
+  "dek": "Trainiert auf 8192 Ascend-910C-Chips mit MindSpore: Der Bericht nennt 14,5 Prozent mehr Durchsatz als mit Pipeline-Parallelität.",
+  "meta": "Trainiert auf 8192 Ascend-910C-Chips mit MindSpore: Der Bericht nennt 14,5 Prozent mehr Durchsatz als mit Pipeline-Parallelität.",
+  "published": "2026-12-31T05:42:00+01:00",
+  "modified": "2026-12-31T05:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "Ascend 910C",
+    "MindSpore",
+    "Training"
+  ],
+  "key_takeaways": [
+    "Xing4.1-Flash wurde nach Angabe des Anbieters auf 8192 Ascend-910C-Chips mit dem Framework MindSpore trainiert, also vollständig auf chinesischer Hardware und Software. [1]",
+    "Der Bericht zur Reihe nennt für 1024 NPUs bei festem globalen Batch rund 14,5 Prozent mehr Trainingsdurchsatz mit hybridem Sharding als mit Pipeline-Parallelität. [3]",
+    "Die Architektur folgt den Chipstärken: viel Matrixrechnung, wenig Vektorarbeit, dazu ein Optimierer, der die Orthogonalisierung pro Matrix einmal berechnet. [1][3]"
+  ],
+  "short_answer": "Xing4.1-Flash wurde laut Modellkarte auf 8192 Ascend-910C-Chips mit MindSpore trainiert. Der Bericht zur Reihe beschreibt, wie Architektur, Parallelität und Optimierer auf diese Chips zugeschnitten wurden, und nennt 14,5 Prozent mehr Durchsatz als mit Pipeline-Parallelität. Unabhängig geprüft ist davon nichts.",
+  "hero": {
+    "alt": "Tausende gleiche Kühlkörper in einem Raster, von oben beleuchtet",
+    "caption": "Ein Raster aus tausenden gleichen Kühlkörpern unter einer Stahlplatte: ein Cluster, das als eine Maschine arbeitet.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Hinter Xing4.1-Flash steht eine Trainingsanlage, die nicht aus handelsüblichen Grafikprozessoren besteht. Nach Angabe des Anbieters lief das Training auf 8192 Ascend-910C-Chips des Herstellers Huawei, mit MindSpore als Framework. Das ist der Punkt, an dem sich die Reihe von den meisten offenen Modellen unterscheidet. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Unterbau"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht zur Xing-4-Reihe beschreibt die Anlage als Superpod mit einheitlicher Speicheradressierung und hoher Bandbreite zwischen den Karten. Darauf aufbauend nennt er drei Ebenen: hybride Parallelität, einen eigenen Optimierer und eine Speicherverwaltung, die Auslagerung und Neuberechnung fein steuert. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was am Chip entlang gebaut wurde"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte begründet den flachen, breiten Aufbau mit den Rechenwerken: Matrixmultiplikationen laufen auf den Ascend-Chips schnell, Vektoroperationen langsamer. Mehr Breite und weniger Tiefe verschieben die Arbeit in den schnellen Teil. Das Modell wurde nach dieser Logik entworfen und nicht nachträglich portiert. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Optimierer, Speicher, Host"
+    },
+    {
+      "t": "p",
+      "x": "Der Optimierer arbeitet als Muon-Variante mit einem Besitzer-Gerät pro Matrix: Die Orthogonalisierung wird einmal berechnet und verteilt, statt auf jeder Karte erneut. Bei der Aktivierungsspeicherung wählt das Training Operatoren nach Laufzeit und Speicherbedarf aus, statt ganze Schichten neu zu rechnen. Auf der Hostseite bekommen Trainings-Threads feste Prozessorkerne, Systemdienste wandern in einen eigenen Kernpool. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Die Durchsatzzahl"
+    },
+    {
+      "t": "p",
+      "x": "Für 1024 NPUs bei festem globalen Batch nennt der Bericht rund 14,5 Prozent mehr Durchsatz mit hybridem Sharding als mit einer Pipeline-Parallelität nach dem 1F1B-Muster. Begründet wird das mit dem Wegfall der Pipeline-Blasen und mit überlappender Kommunikation. Die Zahl beschreibt den Aufbau der Reihe, nicht eine Messung an 4.1-Flash. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Nachtraining mit TeleGym"
+    },
+    {
+      "t": "p",
+      "x": "Das Nachtraining läuft über eine eigene Plattform namens TeleGym. Sie verbindet Aufgabenausführung, Bewertung, den Aufbau der Trainingsspuren und die Optimierung in einer Kette, erlaubt asynchrone Ausführung und lässt laufende Agentenaufgaben zu Ende laufen, während das Modell bereits aktualisiert wird. Das ist der Teil, der die Agentenwerte in der Benchmarktabelle erklären soll. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Was der Bericht nicht sagt"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht ist eine Beschreibung der Reihe. Als offenes Mitglied nennt er ein Modell mit 29 Milliarden Parametern und 4 Milliarden aktiven, die 285-Milliarden-Konfiguration dient als Beispiel für die Architekturentscheidungen. Messungen zu 4.1-Flash selbst enthält er nicht. Die Zahl der Chips und der Durchsatz sind Angaben des Anbieters, unabhängig nachgeprüft ist keine davon. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "Für die Frage, wie unabhängig chinesische Modellentwicklung von ausländischer Hardware ist, ist das der interessantere Teil des Launches als die Benchmarks. Ein Training dieser Größe auf 8192 eigenen Chips und einem eigenen Framework ist ein Infrastrukturbeleg, kein Qualitätsbeleg. Wer wissen will, was das Modell kann, muss die Aufgaben selbst laufen lassen. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Flash, Modellkarte auf Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview, Repository der Xing-4.1-Reihe",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks, arXiv 2611.22115, v3",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "publisher": "arXiv",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Auf welcher Hardware wurde Xing4.1-Flash trainiert?",
+      "a": "Nach Angabe des Anbieters auf 8192 Ascend-910C-Chips mit dem Framework MindSpore, also ohne Grafikprozessoren anderer Hersteller. [1]"
+    },
+    {
+      "q": "Gibt es dazu einen eigenen technischen Bericht?",
+      "a": "Nicht zu dieser Fassung. Die Karte zitiert den Bericht zur Xing-4-Reihe vom 29. November, der die Infrastruktur und die 285-Milliarden-Konfiguration beschreibt. [3]"
+    }
+  ],
+  "related": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "xing4-1-flash-indexshare-architektur",
+    "c2a-kernel-bench-cuda-ascend",
+    "xing4-1-flash-572-gb-betrieb"
+  ],
+  "internal_link_proposals": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "c2a-kernel-bench-cuda-ascend",
+    "xing4-1-flash-indexshare-architektur",
+    "xing4-1-flash-572-gb-betrieb"
+  ],
+  "backlink_proposals": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "c2a-kernel-bench-cuda-ascend"
+  ]
+}

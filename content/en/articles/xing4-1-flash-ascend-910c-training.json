@@ -1,0 +1,121 @@
+{
+  "slug": "xing4-1-flash-ascend-910c-training",
+  "lang": "en",
+  "type": "analysis",
+  "title": "8192 Ascend 910C: what Xing4.1-Flash ran on",
+  "dek": "Trained on 8192 Ascend 910C chips with MindSpore: the report claims 14.5 percent more throughput than with pipeline parallelism.",
+  "published": "2026-12-31T05:42:00+01:00",
+  "modified": "2026-12-31T05:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "Ascend 910C",
+    "MindSpore",
+    "Training"
+  ],
+  "key_takeaways": [
+    "Xing4.1-Flash was trained, per the vendor, on 8192 Ascend 910C chips with the MindSpore framework, entirely on Chinese hardware and software. [1]",
+    "The report on the line claims about 14.5 percent more training throughput at fixed global batch on 1024 NPUs with hybrid sharding than with pipeline parallelism. [3]",
+    "The architecture follows the chip: plenty of matrix compute, limited vector compute, plus an optimiser that orthogonalises each matrix once instead of on every device. [1][3]"
+  ],
+  "short_answer": "Xing4.1-Flash was trained, according to its model card, on 8192 Ascend 910C chips with MindSpore. The report on the series describes how architecture, parallelism and optimiser were fitted to those chips and claims 14.5 percent more throughput than with pipeline parallelism. None of it has been checked independently.",
+  "hero": {
+    "alt": "Thousands of identical heat sinks in a grid, lit from above",
+    "caption": "A grid of thousands of identical heat sinks under a steel plate: a cluster working as one machine.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Behind Xing4.1-Flash sits a training plant that does not consist of off-the-shelf graphics processors. According to the vendor, training ran on 8192 Ascend 910C chips from Huawei, with MindSpore as the framework. That is where the line differs from most open models. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "The base layer"
+    },
+    {
+      "t": "p",
+      "x": "The report on the Xing 4 line describes the cluster as a super-pod with unified memory addressing and high inter-card bandwidth. On top of that it names three levels: hybrid parallelism, an optimiser of its own, and memory management that steers offloading and recomputation in fine steps. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Built along the chip"
+    },
+    {
+      "t": "p",
+      "x": "The card justifies the shallow, wide build with the compute units: matrix multiplications run fast on Ascend chips, vector operations slower. More width and less depth shift work into the fast part. The model was designed along that logic rather than ported afterwards. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Optimiser, memory, host"
+    },
+    {
+      "t": "p",
+      "x": "The optimiser is a Muon variant with one owner device per matrix: the orthogonalisation is computed once and redistributed instead of repeated on every card. For activations the training picks operators by runtime and memory footprint rather than recomputing whole layers. On the host side training threads get pinned CPU cores and system services move to a separate core pool. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "The throughput figure"
+    },
+    {
+      "t": "p",
+      "x": "For 1024 NPUs at a fixed global batch the report claims about 14.5 percent more throughput with hybrid sharding than with 1F1B-style pipeline parallelism, citing the absence of pipeline bubbles and overlapped communication. The figure describes the infrastructure of the series, not a measurement on 4.1-Flash. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Post-training with TeleGym"
+    },
+    {
+      "t": "p",
+      "x": "Post-training runs through an in-house platform called TeleGym. It links task execution, evaluation, trajectory construction and optimisation into one pipeline, allows asynchronous execution and lets running agent tasks finish while the model is already updated. That is the part meant to explain the agent scores in the benchmark table. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "What the report does not say"
+    },
+    {
+      "t": "p",
+      "x": "The report describes the series. As its open member it names a 29 billion parameter model with 4 billion active; the 285 billion configuration serves as the example for the architectural decisions. It contains no measurements of 4.1-Flash itself. The chip count and the throughput are vendor claims, and neither has been checked independently. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "For the question of how independent Chinese model development is from foreign hardware, this is the more interesting part of the release than the benchmarks. Training at this scale on 8192 domestic chips and a domestic framework is evidence about infrastructure, not about quality. Anyone who wants to know what the model can do has to run their own tasks. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Flash, model card on Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview, repository of the Xing 4.1 line",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks, arXiv 2611.22115, v3",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "publisher": "arXiv",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which hardware trained Xing4.1-Flash?",
+      "a": "Per the vendor, 8192 Ascend 910C chips with the MindSpore framework, without graphics processors from other vendors. [1]"
+    },
+    {
+      "q": "Is there a dedicated technical report?",
+      "a": "Not for this release. The card cites the report on the Xing 4 line from 29 November, which covers the infrastructure and the 285 billion configuration. [3]"
+    }
+  ]
+}

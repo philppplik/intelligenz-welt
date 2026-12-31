@@ -1,0 +1,140 @@
+{
+  "slug": "xing4-1-flash-indexshare-architektur",
+  "lang": "de",
+  "type": "analysis",
+  "section": "analyse",
+  "rubric_id": 1,
+  "title": "IndexShare: wie Xing4.1-Flash Kontext spart",
+  "dek": "Vier Schichten teilen einen Satz Top-K-Indizes: Xing4.1-Flash verbindet MLA, DSA und IndexShare und spart laut Karte 75 Prozent der Indexer-Läufe.",
+  "meta": "Vier Schichten teilen einen Satz Top-K-Indizes: Xing4.1-Flash verbindet MLA, DSA und IndexShare und spart laut Karte 75 Prozent der Indexer-Läufe.",
+  "published": "2026-12-31T05:42:00+01:00",
+  "modified": "2026-12-31T05:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "Architektur",
+    "Sparse Attention",
+    "MoE"
+  ],
+  "key_takeaways": [
+    "Xing4.1-Flash kombiniert MLA, DSA und IndexShare; jede Gruppe von vier Schichten teilt sich einen Satz Top-K-Indizes, was die Indexer-Läufe um 75 Prozent senkt. [1]",
+    "Das Modell ist breit und flach gebaut: 45 Schichten, Hidden Size 4096, 18432 im dichten Feedforward-Teil, begründet mit der Auslastung der Ascend-Recheneinheiten. [1]",
+    "Der Bericht zur Reihe nennt für 256K Kontext das 4,68-fache an Prefill-Durchsatz gegenüber MLA allein, gemessen in Simulationen an der 285-Milliarden-Konfiguration. [3]"
+  ],
+  "short_answer": "Xing4.1-Flash spart Kontextkosten an drei Stellen: MLA komprimiert die Key-Value-Zustände, DSA wählt pro Token nur die wichtigsten Positionen, IndexShare lässt vier Schichten einen Satz Top-K-Indizes teilen. Dazu kommt ein auf Agenten und Code zugeschnittenes Vokabular und ein flacher, breiter Aufbau mit 45 Schichten.",
+  "hero": {
+    "alt": "Vier Reihen gleicher Module, die von einem gemeinsamen horizontalen Lichtbalken durchzogen werden",
+    "caption": "Vier gleiche Modulreihen, die sich an einer Stelle einen gemeinsamen Lichtbalken teilen: ein Index für vier Schichten.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Die Architektur von Xing4.1-Flash ist ein Kompromiss zwischen Kontextlänge und Rechenzeit. Das Modell kombiniert drei Aufmerksamkeitstechniken und ist bewusst breit und flach gebaut. Die Angaben stammen aus der Modellkarte und dem Bericht zur Reihe. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Drei Bausteine"
+    },
+    {
+      "t": "p",
+      "x": "MLA komprimiert die Key-Value-Zustände auf einen niedrigdimensionalen Latent-Vektor. DSA wählt pro Token nur die relevantesten Positionen aus, statt gegen alle zu rechnen. IndexShare setzt darüber: Jede vierte Schicht teilt sich mit den drei folgenden einen Satz Top-K-Indizes, den der Indexer einmal berechnet. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was IndexShare spart"
+    },
+    {
+      "t": "p",
+      "x": "Der Indexer wird mit wachsender Sequenz zum eigenen Kostenfaktor, weil er Relevanz bewertet und die Top-K auswählt. Teilt eine Gruppe von vier Schichten ein Ergebnis, laufen die Indexer-Aufrufe in dieser Gruppe laut Karte um 75 Prozent seltener. Die eigentliche Aufmerksamkeitsrechnung bleibt in jeder Schicht eigenständig, die Schichten teilen nur die Auswahl. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Breit statt tief"
+    },
+    {
+      "t": "p",
+      "x": "45 Schichten, Hidden Size 4096, 18432 im dichten Feedforward-Teil. Die Karte begründet das mit den Ascend-Chips: mehr Breite erhöht die Rechenintensität der Matrixmultiplikationen und die Wiederverwendung geladener Daten, weniger Tiefe senkt den Anteil, den Normalisierung, Aktivierung, Operatorschaltung und Datentransfer pro Schicht kosten. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Ein eigenes Vokabular"
+    },
+    {
+      "t": "p",
+      "x": "Das Vokabular wurde auf Agenten- und Codespuren zugeschnitten, mit Häufigkeits- und Mutual-Information-Statistiken über Werkzeugaufrufe, Agentenverläufe und Coderepositories. Bei gleicher Vokabelgröße komprimiert es Agentenkontexte nach Angabe der Karte 16 Prozent besser, Code 23 Prozent. Weniger Token pro Aufgabe heißt weniger Kontext und weniger Rechenzeit. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Was die Zahlen tragen"
+    },
+    {
+      "t": "p",
+      "x": "Der Bericht zur Reihe nennt für 256K Kontext das 4,68-fache an Prefill-Durchsatz gegenüber MLA allein. Diese Zahl stammt aus Simulationen und beschreibt die 285-Milliarden-Konfiguration der Reihe, nicht eine Messung an 4.1-Flash. Wer sie zitiert, sollte sie so einordnen. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Warum das für den Betrieb zählt"
+    },
+    {
+      "t": "p",
+      "x": "Ein Modell mit 285 Milliarden Parametern ist nur dann bezahlbar zu betreiben, wenn pro Token ein Bruchteil davon gerechnet wird. Hier sind es 17 Milliarden, also rund sechs Prozent. Der Aufwand verschiebt sich damit in die Aufmerksamkeit, und genau dort setzen die drei Techniken an. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "IndexShare ist keine neue Idee, sondern eine Sparmaßnahme an der Stelle, an der lange Kontexte teuer werden. Interessant ist die Kombination: ein flacher Aufbau, der zu den Rechenwerken der Ascend-Chips passt, ein Vokabular für Agentenaufgaben und geteilte Indizes für den Kontext. Ob das in der Praxis trägt, zeigt erst eine Messung von außen, und die fehlt. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Flash, Modellkarte auf Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks, arXiv 2611.22115, v3",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "publisher": "arXiv",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview, Repository der Xing-4.1-Reihe",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Was macht IndexShare genau?",
+      "a": "Jede Gruppe von vier Schichten berechnet die Top-K-Indizes nur einmal und verwendet sie gemeinsam. Die Aufmerksamkeitsrechnung selbst bleibt pro Schicht getrennt. Laut Karte sinken die Indexer-Läufe dadurch um 75 Prozent. [1]"
+    },
+    {
+      "q": "Warum ist das Modell flacher als üblich?",
+      "a": "Weil die Ascend-Chips bei Matrixmultiplikationen stark und bei Vektoroperationen schwächer sind. Breite erhöht den Matrixanteil, weniger Schichten senken den Anteil der Vektorarbeit. [1]"
+    }
+  ],
+  "related": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "xing4-1-flash-ascend-910c-training",
+    "xing4-1-flash-572-gb-betrieb",
+    "deepseek-v4-1-flash-1214-offene-gewichte-computer-use"
+  ],
+  "internal_link_proposals": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "xing4-1-flash-ascend-910c-training",
+    "xing4-1-flash-572-gb-betrieb",
+    "berrylm-os-rwb-moe-256k-kontext-apache"
+  ],
+  "backlink_proposals": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "berrylm-os-rwb-moe-256k-kontext-apache"
+  ]
+}

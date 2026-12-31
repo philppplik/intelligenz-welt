@@ -1,0 +1,117 @@
+{
+  "slug": "xing4-1-flash-indexshare-architecture",
+  "lang": "en",
+  "type": "analysis",
+  "title": "IndexShare: how Xing4.1-Flash saves context",
+  "dek": "Four layers share one set of top-k indices: Xing4.1-Flash combines MLA, DSA and IndexShare and, per the card, cuts indexer runs by 75 percent.",
+  "published": "2026-12-31T05:42:00+01:00",
+  "modified": "2026-12-31T05:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "Architecture",
+    "Sparse attention",
+    "MoE"
+  ],
+  "key_takeaways": [
+    "Xing4.1-Flash combines MLA, DSA and IndexShare; every group of four layers shares one set of top-k indices, which cuts indexer runs by 75 percent. [1]",
+    "The model is built wide and shallow: 45 layers, hidden size 4096, 18432 in the dense feedforward part, justified by Ascend matrix throughput. [1]",
+    "The report on the line claims 4.68 times the prefill throughput of MLA alone at 256K context, from simulations of the 285 billion configuration. [3]"
+  ],
+  "short_answer": "Xing4.1-Flash saves context cost in three places: MLA compresses key-value states, DSA picks only the most relevant positions per token, and IndexShare lets four layers share one set of top-k indices. A vocabulary tuned for agents and code plus a shallow, wide 45-layer build complete the picture.",
+  "hero": {
+    "alt": "Four rows of identical modules crossed by one shared horizontal bar of light",
+    "caption": "Four identical rows of modules sharing one lit bar: a single index for four layers.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "The architecture of Xing4.1-Flash is a compromise between context length and compute time. It combines three attention techniques and is deliberately built wide and shallow. The details come from the model card and the report on the line. [1][3]"
+    },
+    {
+      "t": "h2",
+      "x": "Three building blocks"
+    },
+    {
+      "t": "p",
+      "x": "MLA compresses key-value states into a low-dimensional latent vector. DSA lets each token attend only to the most relevant positions instead of all of them. IndexShare sits on top: every fourth layer shares one set of top-k indices with the three that follow, computed once by the indexer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What IndexShare saves"
+    },
+    {
+      "t": "p",
+      "x": "As sequences grow, the indexer becomes a cost of its own, because it scores relevance and selects the top-k. When a group of four layers shares one result, indexer runs in that group drop by 75 percent, per the card. The attention computation itself stays separate in every layer; only the selection is shared. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Wide instead of deep"
+    },
+    {
+      "t": "p",
+      "x": "45 layers, hidden size 4096, 18432 in the dense feedforward part. The card ties this to the Ascend chips: more width raises the arithmetic intensity of the matrix multiplications and the reuse of loaded data, while fewer layers reduce what normalisation, activation, operator scheduling and data movement cost per layer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "A vocabulary of its own"
+    },
+    {
+      "t": "p",
+      "x": "The vocabulary was tuned on agent and code traces, using frequency and mutual information statistics over tool calls, agent trajectories and code repositories. At the same vocabulary size it compresses agent contexts 16 percent better and code 23 percent better, according to the card. Fewer tokens per task means less context and less compute. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "What the numbers carry"
+    },
+    {
+      "t": "p",
+      "x": "The report on the line claims 4.68 times the prefill throughput of MLA alone at 256K context. That figure comes from simulations and describes the 285 billion configuration of the series, not a measurement on 4.1-Flash. Anyone citing it should say so. [3]"
+    },
+    {
+      "t": "h2",
+      "x": "Why it matters for serving"
+    },
+    {
+      "t": "p",
+      "x": "A 285 billion parameter model is only affordable to serve if a fraction of it is computed per token. Here that fraction is 17 billion, about six percent. The cost moves into attention, and that is exactly where the three techniques act. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "IndexShare is not a new idea but a saving at the point where long contexts get expensive. What is interesting is the combination: a shallow build that fits the Ascend compute units, a vocabulary for agent work, and shared indices for context. Whether it holds up in practice needs a measurement from outside, and that is missing. [1][3]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Flash, model card on Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks, arXiv 2611.22115, v3",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "publisher": "arXiv",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview, repository of the Xing 4.1 line",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What exactly does IndexShare do?",
+      "a": "Each group of four layers computes the top-k indices once and uses them together. The attention computation itself stays separate per layer. Per the card, indexer runs drop by 75 percent. [1]"
+    }
+  ]
+}

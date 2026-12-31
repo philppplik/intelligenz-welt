@@ -1,0 +1,131 @@
+{
+  "slug": "xing4-1-flash-572-gb-serving",
+  "lang": "en",
+  "type": "explainer",
+  "title": "Xing4.1-Flash locally: 572 GB and an open PR",
+  "dek": "In BF16 the weights need about eight 80 GB accelerators. SGLang supports the model only through an open pull request, vLLM through a plugin.",
+  "published": "2026-12-31T05:42:00+01:00",
+  "modified": "2026-12-31T05:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "Serving",
+    "vLLM",
+    "SGLang"
+  ],
+  "key_takeaways": [
+    "The weights of Xing4.1-Flash come to 572 GB in 46 safetensors files; in BF16 the card puts the model at about eight accelerators with 80 GB each. [1]",
+    "SGLang supports the model only through pull request 63234, opened on 30 December and not merged; for vLLM there is an out-of-tree plugin. [1][4][5]",
+    "A 1M token context does not fit the memory the card names for the weights; the context length has to match what the hardware can hold. [1]"
+  ],
+  "short_answer": "Xing4.1-Flash weighs 572 GB in BF16 and needs about eight 80 GB accelerators at tensor parallelism eight. The weights ship as a PyTorch build; the native format is MindSpore. SGLang knows the model only through an open pull request, vLLM through a plugin.",
+  "hero": {
+    "alt": "Eight heavy steel blocks in a row, each carrying a small analogue gauge",
+    "caption": "Eight heavy steel blocks in a row, each with a gauge running at its limit: memory that has to be split.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Anyone who wants to run Xing4.1-Flash themselves needs memory first. The weights come to 572 GB across 46 safetensors files, the largest at 14.4 GB. That is the converted PyTorch build; the native format on the training side is MindSpore. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The memory budget"
+    },
+    {
+      "t": "p",
+      "x": "The card does the arithmetic: in BF16 the weights need about eight accelerators with 80 GB each, so 640 GB, at tensor parallelism eight. That matches the file sizes: 285 billion parameters at two bytes come to about 570 GB, the rest is padding. Little room is left for context, and the card itself says longer contexts need proportionally more. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Two formats"
+    },
+    {
+      "t": "p",
+      "x": "The training side works in MindSpore, the repository ships a converted PyTorch build. According to the card, Transformers, SGLang and vLLM load those files directly without the training stack. Anyone who needs the native build has to go to the MindSpore repositories of the line. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "SGLang and vLLM"
+    },
+    {
+      "t": "p",
+      "x": "For SGLang the card points to pull request 63234 titled xing4.1-flash Add model support. It was opened on 30 December, covers 55 lines in three files and is still open, so serving means building from source. For vLLM there is an out-of-tree plugin that has existed since October and whose description still names the 29 billion member of the line. For Ascend hardware vLLM-Ascend comes on top. [1][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Recommended settings"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Agent and code: temperature 0.8, top_p 0.95, repetition_penalty 1.05",
+        "Reasoning: temperature 1.0, top_p 0.95, repetition_penalty 1.05",
+        "General: temperature 0.6, top_p 0.95, repetition_penalty 1.05",
+        "Thinking mode switches on and off; the card names no intermediate tiers",
+        "The API is OpenAI compatible, with structured output and tool calls"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "What is missing"
+    },
+    {
+      "t": "p",
+      "x": "The card names no price for a hosted endpoint, and Hugging Face lists no provider serving the model at the time of checking. Anyone who does not run it themselves has no route yet. Anyone who does needs eight accelerators and a day of patience for the download. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading"
+    },
+    {
+      "t": "p",
+      "x": "572 GB is normal for an open model of this class and too much for a home setup. Serving it today is data-centre work, and the two framework routes are unfinished: an open pull request at SGLang, a plugin at vLLM. Anyone planning production use should watch those two before ordering hardware. [1][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Flash, model card on Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview, repository of the Xing 4.1 line",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks, arXiv 2611.22115, v3",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "publisher": "arXiv",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "SGLang pull request 63234: xing4.1-flash Add model support",
+      "url": "https://github.com/sgl-project/sglang/pull/63234",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/xing4-vllm-plugin, vLLM plugin for the Xing 4 line",
+      "url": "https://github.com/XingChen-AGI/xing4-vllm-plugin",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much memory does Xing4.1-Flash need?",
+      "a": "About 640 GB in BF16, so eight accelerators with 80 GB each at tensor parallelism eight. The weight files alone come to 572 GB. [1]"
+    },
+    {
+      "q": "Does it run in SGLang yet?",
+      "a": "Only through pull request 63234, which is still open. Using SGLang means building from source with that patch. [1][4]"
+    }
+  ]
+}

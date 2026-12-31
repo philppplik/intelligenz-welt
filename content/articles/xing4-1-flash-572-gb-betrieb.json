@@ -1,0 +1,154 @@
+{
+  "slug": "xing4-1-flash-572-gb-betrieb",
+  "lang": "de",
+  "type": "explainer",
+  "section": "praxis",
+  "rubric_id": 1,
+  "title": "Xing4.1-Flash lokal: 572 GB und ein offener PR",
+  "dek": "In BF16 brauchen die Gewichte rund acht Beschleuniger mit 80 GB. SGLang unterstützt das Modell nur über einen offenen Pull Request, vLLM über ein Plugin.",
+  "meta": "In BF16 brauchen die Gewichte rund acht Beschleuniger mit 80 GB. SGLang unterstützt das Modell nur über einen offenen Pull Request, vLLM über ein Plugin.",
+  "published": "2026-12-31T05:42:00+01:00",
+  "modified": "2026-12-31T05:42:00+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Xing4.1-Flash",
+    "Betrieb",
+    "vLLM",
+    "SGLang"
+  ],
+  "key_takeaways": [
+    "Die Gewichte von Xing4.1-Flash umfassen 572 GB in 46 safetensors-Dateien; in BF16 braucht das Modell laut Karte rund acht Beschleuniger mit je 80 GB. [1]",
+    "SGLang unterstützt das Modell bisher nur über Pull Request 63234, der am 30. Dezember geöffnet und noch nicht übernommen ist; für vLLM gibt es ein Plugin außerhalb des Hauptzweigs. [1][4][5]",
+    "Für 1M Token Kontext reicht der Speicher nicht, den die Karte für die Gewichte nennt; die Kontextlänge muss auf das passen, was die Hardware hergibt. [1]"
+  ],
+  "short_answer": "Xing4.1-Flash wiegt in BF16 572 GB und braucht laut Modellkarte rund acht Beschleuniger mit 80 GB, betrieben mit Tensor-Parallelität acht. Die Gewichte liegen als PyTorch-Fassung vor, das native Format ist MindSpore. SGLang kennt das Modell erst über einen offenen Pull Request, vLLM über ein Plugin.",
+  "hero": {
+    "alt": "Acht schwere Stahlblöcke in einer Reihe, jeder mit einer kleinen analogen Anzeige",
+    "caption": "Acht schwere Stahlblöcke nebeneinander, jeder mit einer Anzeige, die an die Grenze läuft: Speicher, der aufgeteilt werden muss.",
+    "ai_generated": true,
+    "illustrative": true,
+    "credit": "Illustration: Intelligenz Welt"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Wer Xing4.1-Flash selbst betreiben will, braucht zuerst Speicher. Die Gewichte umfassen 572 GB, verteilt auf 46 safetensors-Dateien, die größte davon 14,4 GB. Das ist die konvertierte PyTorch-Fassung; das native Format der Trainingsseite ist MindSpore. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Der Speicherbedarf"
+    },
+    {
+      "t": "p",
+      "x": "Die Karte rechnet vor: In BF16 brauchen die Gewichte rund acht Beschleuniger mit je 80 GB, also 640 GB, bei Tensor-Parallelität acht. Das deckt sich mit der Größe der Dateien: 285 Milliarden Parameter zu zwei Byte ergeben rund 570 GB, der Rest sind Puffer. Für Kontext bleibt damit wenig Platz, und die Karte schreibt selbst, längere Kontexte brauchen entsprechend mehr. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Zwei Formate"
+    },
+    {
+      "t": "p",
+      "x": "Die Trainingsseite arbeitet mit MindSpore, das Repository liefert eine umgewandelte PyTorch-Fassung. Laut Karte laden Transformers, SGLang und vLLM diese Dateien direkt, ohne die Trainingsumgebung zu benötigen. Wer die native Fassung braucht, muss auf die MindSpore-Repositories der Reihe ausweichen. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "SGLang und vLLM"
+    },
+    {
+      "t": "p",
+      "x": "Für SGLang verweist die Karte auf Pull Request 63234 mit dem Titel xing4.1-flash Add model support. Er wurde am 30. Dezember geöffnet, umfasst 55 Zeilen in drei Dateien und ist noch offen; der Betrieb verlangt also einen Bau aus dem Quellcode. Für vLLM gibt es ein Plugin außerhalb des Hauptzweigs, das seit Oktober existiert und dessen Beschreibung weiterhin die 29-Milliarden-Fassung der Reihe nennt. Für Ascend-Hardware kommt vLLM-Ascend dazu. [1][4][5]"
+    },
+    {
+      "t": "h2",
+      "x": "Empfohlene Einstellungen"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Agenten und Code: Temperatur 0,8, top_p 0,95, repetition_penalty 1,05",
+        "Schlussfolgern: Temperatur 1,0, top_p 0,95, repetition_penalty 1,05",
+        "Allgemein: Temperatur 0,6, top_p 0,95, repetition_penalty 1,05",
+        "Denkmodus lässt sich ein- und ausschalten, Zwischenstufen nennt die Karte nicht",
+        "Schnittstelle ist OpenAI-kompatibel, mit strukturierter Ausgabe und Werkzeugaufrufen"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Was fehlt"
+    },
+    {
+      "t": "p",
+      "x": "Eine Preisangabe für eine gehostete Schnittstelle nennt die Karte nicht, und einen Anbieter, der das Modell bereits ausliefert, führt Hugging Face zum Zeitpunkt der Prüfung nicht. Wer das Modell nicht selbst betreibt, hat damit noch keinen Weg. Wer es selbst betreibt, braucht acht Beschleuniger und einen Tag Geduld für den Download. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Einordnung"
+    },
+    {
+      "t": "p",
+      "x": "572 GB sind für ein offenes Modell dieser Klasse normal, für den Heimgebrauch zu viel. Der Betrieb ist heute eine Aufgabe für Rechenzentren, und die beiden Framework-Wege sind noch nicht abgeschlossen: ein offener Pull Request bei SGLang, ein Plugin bei vLLM. Wer plant, das Modell produktiv einzusetzen, sollte diese beiden Baustellen im Blick behalten, bevor er Hardware bestellt. [1][4][5]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "XingChen-AGI/Xing4.1-Flash, Modellkarte auf Hugging Face",
+      "url": "https://huggingface.co/XingChen-AGI/Xing4.1-Flash",
+      "publisher": "Hugging Face",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/Xing4.1-Preview, Repository der Xing-4.1-Reihe",
+      "url": "https://github.com/XingChen-AGI/Xing4.1-Preview",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks, arXiv 2611.22115, v3",
+      "url": "https://arxiv.org/abs/2611.22115",
+      "publisher": "arXiv",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "SGLang Pull Request 63234: xing4.1-flash Add model support",
+      "url": "https://github.com/sgl-project/sglang/pull/63234",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    },
+    {
+      "title": "XingChen-AGI/xing4-vllm-plugin, vLLM-Plugin für die Xing-4-Reihe",
+      "url": "https://github.com/XingChen-AGI/xing4-vllm-plugin",
+      "publisher": "GitHub",
+      "accessed": "2026-12-31"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Wie viel Speicher braucht Xing4.1-Flash?",
+      "a": "In BF16 rund 640 GB, also acht Beschleuniger mit je 80 GB bei Tensor-Parallelität acht. Die Gewichtsdateien selbst umfassen 572 GB. [1]"
+    },
+    {
+      "q": "Läuft das Modell schon in SGLang?",
+      "a": "Nur über Pull Request 63234, der noch offen ist. Wer SGLang nutzen will, baut aus dem Quellcode mit diesem Patch. [1][4]"
+    },
+    {
+      "q": "Gibt es eine API mit Preis?",
+      "a": "Die Karte nennt eine OpenAI-kompatible Schnittstelle für den eigenen Betrieb, aber keinen Preis und keinen Anbieter, der das Modell hostet. [1]"
+    }
+  ],
+  "related": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "xing4-1-flash-indexshare-architektur",
+    "xing4-1-flash-benchmarks-einordnung",
+    "xing4-1-flash-ascend-910c-training"
+  ],
+  "internal_link_proposals": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "xing4-1-flash-indexshare-architektur",
+    "xing4-1-flash-benchmarks-einordnung",
+    "deepseek-v4-1-flash-1214-offene-gewichte-computer-use"
+  ],
+  "backlink_proposals": [
+    "xing4-1-flash-offene-gewichte-china-telecom",
+    "deepseek-v4-1-flash-1214-offene-gewichte-computer-use"
+  ]
+}
