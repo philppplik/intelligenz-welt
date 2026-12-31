@@ -129,3 +129,50 @@ Für Anbieter ohne eigene Website ist die offizielle HuggingFace-Organisation di
 | sabi | https://sabi.com/ | Offizielles Wortmarken-Logo der Website (dunkle Fassung), unverändert | Markenrechtliche Schutzschwelle prüfen |
 | cas-institute-theoretical-physics | https://itp.cas.cn/ | Offizielles Institutslogo, unverändert | Markenrechtliche Schutzschwelle prüfen |
 | maincode | https://maincode.com/ | Offizielle Bildmarke der Website (Favicon-Vektor), unverändert | Markenrechtliche Schutzschwelle prüfen |
+
+### Abschluss des Logo-Sweeps, 31.12.2026: geprüft, aber ohne Logo belassen
+
+Diese Anbieter wurden geprüft; ein Logo wurde bewusst nicht eingebaut. Monogramm bleibt stehen.
+
+| Anbieter | Grund |
+|---|---|
+| amazon-far | Projektseite ohne Logo-Datei |
+| apple | Markenrichtlinie erlaubt keine Verwendung |
+| adobe | keine Markenseite erreichbar, Richtlinie restriktiv |
+| aurorua-forschungsteam | nur Institutionslogos (NTU, MMLab) |
+| zgcagi | Profilbild ist eine Illustration, kein Logo |
+| inclusionai | Profilbild ist eine Fotomontage, kein Logo |
+| kandinskylab | Website liefert nur einen leeren Stub |
+| internlm | Profilbild ist eine Comic-Figur |
+| unsloth | Bot-Schutz, kein Zugriff |
+| openbmb | TLS-Fehler, kein Zugriff |
+| ideogram | Bot-Schutz, kein Zugriff |
+| picsart | Bot-Schutz, kein Zugriff |
+| third-intelligence | Seite ohne Logo-Datei |
+| feagine | Wortmarke nur als Seitentext |
+| xpeng-robotics | Profilbild ist ein Charakterporträt |
+| swallow-llm | Projektseite ohne Logo-Datei |
+| thinking-machines-lab | kein Logo-Asset auf der Seite |
+| typesafe-ai | Seite ohne Logo-Datei |
+| meituan | nur Maskottchen |
+| loyal-ai | nur Maskottchen-Icon, keine Logo-Datei |
+| mindlab | nur Fremddokumentation, keine eigene Quelle |
+| kunlun-tech | nur ein 80-px-Produkticon |
+| beierlab | nur ein Konto einer Einzelperson |
+| logos-intelligence-team | nur ein Konto einer Einzelperson |
+| zhan-cheng-rehearse | nur ein Konto einer Einzelperson |
+| seedyai | nur ein Konto einer Einzelperson |
+| toandev | nur ein Konto einer Einzelperson |
+| roboforcing-forschungsteam | nur ein Repository einer Einzelperson |
+| phancy | Seite ohne Logo-Datei |
+| nus-show-lab | Projektseite ohne Logo-Datei |
+| shanghai-ai-laboratory | keine erreichbare eigene Seite |
+| valendra-tech | keine eigene Website, nur arXiv und Hugging Face |
+| hku-cvmi | die Logo-Datei der Seite ist kein Bild |
+| stepfun | Seite ohne auslesbares Asset |
+| polyu-vclab | nur das Universitätslogo, kein Lab-Logo |
+| tazo-labs | Website liefert eine leere Antwort |
+| orcarouter | nur Maskottchen |
+| voyager | nur das Firmenlogo von GoGaShare |
+| worldverse-forschungsteam | Projektseite ohne Logo-Datei |
+| xingchen-agi | nur ein Konto ohne Logo |
