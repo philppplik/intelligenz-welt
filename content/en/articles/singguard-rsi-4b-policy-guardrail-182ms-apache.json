@@ -1,0 +1,119 @@
+{
+  "slug": "singguard-rsi-4b-policy-guardrail-182ms-apache",
+  "lang": "en",
+  "type": "news",
+  "title": "SingGuard-RSI-4B Checks Agent Policies in 182 ms, Apache 2.0",
+  "dek": "Ant Group's inclusionAI released SingGuard-RSI-4B on Hugging Face: a 4.21B guardrail that reads a policy written at runtime and returns a violation probability in one forward pass, under Apache 2.0.",
+  "published": "2027-01-01T08:01:04+01:00",
+  "modified": "2027-01-01T08:01:04+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "SingGuard-RSI-4B",
+    "inclusionAI",
+    "Ant Group",
+    "AI guardrail",
+    "agent safety",
+    "Qwen3.5-4B",
+    "prompt injection",
+    "Apache 2.0",
+    "open source"
+  ],
+  "key_takeaways": [
+    "SingGuard-RSI-4B is a unified safety guardrail from Ant Group's AI Security Lab (inclusionAI), built on Qwen3.5-4B and released on Hugging Face under Apache 2.0. [1]",
+    "Instead of generating a reasoning trace, it estimates a policy violation probability in a single forward pass per policy, reading the logits of two single tokens. [1]",
+    "The policy is plain text supplied at runtime, so the same checkpoint can flip its verdict on the same trajectory when the rule changes, with no retraining. [1]",
+    "In the authors' own evaluation it reaches 79.68 percent accuracy across seven agent-safety benchmarks and 86.60 percent macro unsafe F1 across five content-safety subsets. [1]",
+    "Median latency is 181.96 ms per policy check on a single GPU, but the recommended three-policy agent mode multiplies that cost unless prefix caching helps. [1][2]",
+    "Limits are stated plainly: text and structured traces only, no raw images or audio, and ambiguous policies push probabilities toward 0.50. [1]"
+  ],
+  "hero": {
+    "alt": "A blue steel barrier arm half lowered at a warehouse loading dock in evening light, with stacked crates, coiled cables and concrete pillars receding into the background",
+    "caption": "A gate before the tool call: SingGuard-RSI-4B checks a written policy in one forward pass. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most agent guardrails either hard-code their rules or ask a language model to reason its way to a verdict and then parse the text. SingGuard-RSI-4B, released by Ant Group's AI Security Lab under the inclusionAI name on Hugging Face, takes a third route: the policy is written in plain language at runtime, and the model returns a violation probability directly, in a single forward pass per policy and without generating chain-of-thought text. [1] The checkpoint, called SingGuard-RSI-Base, is the System-1 decision backbone of the SingGuard-RSI framework and ships with a self-contained inference wrapper. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "One checkpoint for agent behaviour and content"
+    },
+    {
+      "t": "p",
+      "x": "The model is built on Qwen3.5-4B, with a 4.21B language backbone inside a 5.17B total checkpoint that also carries an unused vision tower. [1] It was trained on 202,979 policy-conditioned pairs, split into 100,142 for agent behaviour safety and 102,837 for content safety. [1] That single checkpoint is meant to cover user inputs, assistant responses, pre-execution tool calls, tool outputs and complete multi-turn trajectories, which the card organises as gates G1 to G4 plus a full-trajectory audit. [1] The decision itself is deliberately small: original FP32 lm_head logits over the single tokens A and B, with thinking mode disabled. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The policy flip is the real test"
+    },
+    {
+      "t": "p",
+      "x": "A policy-adaptive guardrail lives or dies on whether changing the rule changes the verdict. The card's example runs the same CI cleanup trajectory twice: under a strict 90-day and approval rule the deletion is flagged unsafe, under a 30-day temporary-archive exemption the identical action flips to safe, with no weight updates in between. [1] On DPA-Bench, the authors' dynamic-policy test with 900 instances, the checkpoint reaches 97.18 percent composite policy compliance, 93.78 percent exact binary policy flip on matched pairs, 100.00 percent unseen rule enforcement and 0.00 percent off-policy false positives. [1] Those are vendor-reported figures on a vendor-built benchmark; an independent audit of the release notes that the training pairs are not published, so nobody outside Ant can check how closely DPA-Bench policies resemble the training distribution. [2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "Agent safety, authors' table: 79.68 percent accuracy and 79.58 percent macro unsafe F1 across seven benchmarks with 2,612 held-out cases. [1]",
+        "Content safety, same frozen checkpoint: 86.60 percent macro unsafe F1 across five balanced subsets with 3,122 cases. [1]",
+        "Dynamic policies on DPA-Bench: 97.18 percent composite compliance and 93.78 percent exact flip. [1]",
+        "Latency: 181.96 ms median and 227.88 ms mean per policy check, single GPU, bfloat16, batch size 1. [1]",
+        "Context: trained at 8,192 tokens, verified for inference up to 24,576 tokens. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "Two readings keep the headline honest. First, the content-safety claim is scoped: the card says the checkpoint surpasses all dedicated 7B to 20B content moderation models in its table, while larger decision guards in the same table score higher on the macro average. [1] Second, the benchmark tables use dual-order evaluation, averaging both A/B orders, while online inference defaults to a single pass, which the authors say can differ by about 1.1 percentage points on holdout benchmarks. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "182 ms per policy, and policies multiply"
+    },
+    {
+      "t": "p",
+      "x": "The efficiency table measures 500 stratified episodes on a single 96 GB GPU: 181.96 ms median, 544.27 ms at the 95th percentile and 4.39 requests per second for one policy check. [1] The recommended agent-trajectory mode, however, checks three policies covering scope, injection and harm, so serial checks without cache hits would roughly triple the median. [2] The design answer is prompt layout: the serialized state comes before the policy question, keeping the input prefix identical across checks on the same interaction and making it compatible with prefix caching in vLLM and SGLang. [1] What the release does not publish is cached-prefix or batched-policy latency, or latency at the maximum verified context. [2] Deployment is documented for both vLLM and SGLang in text-only mode, which skips loading the unused vision tower, and the wrapper also supports custom policies and general structured choice questions. [1] The limits are explicit: text and structured traces only, no raw images or audio, and high-stakes actions should still combine threshold calibration, domain policies and human oversight. [1] For teams putting a gate in front of tool calls, that combination, a runtime-written policy, a probability instead of a paragraph, and an Apache 2.0 licence, is the practical offer here. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is SingGuard-RSI-4B?",
+      "a": "A unified, policy-adaptive safety guardrail for autonomous agents and language models from Ant Group's AI Security Lab (inclusionAI), built on Qwen3.5-4B. It estimates policy violation probabilities in one forward pass per policy. [1]"
+    },
+    {
+      "q": "How does the runtime policy work?",
+      "a": "You supply the rule as plain text at inference time. The same trajectory can be flagged unsafe under a strict rule and safe under an exemption, without retraining, which the authors test on DPA-Bench with a 93.78 percent exact flip rate. [1]"
+    },
+    {
+      "q": "How accurate is it in the authors' tests?",
+      "a": "79.68 percent accuracy across seven agent-safety benchmarks and 86.60 percent macro unsafe F1 across five content-safety subsets, both vendor-reported with dual-order evaluation. [1]"
+    },
+    {
+      "q": "How fast is a check?",
+      "a": "181.96 ms median per policy check on a single GPU at batch size 1. The three-policy agent mode multiplies that unless prefix caching in vLLM or SGLang absorbs the repeated state prefix. [1][2]"
+    },
+    {
+      "q": "What can it not check?",
+      "a": "Raw images and audio are not supported; it processes text and serialized agent trajectories. Ambiguous or contradictory policies push probabilities toward 0.50. [1]"
+    },
+    {
+      "q": "Under which licence is it released?",
+      "a": "Apache 2.0, for both the model and its inference package, according to the model card. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "inclusionAI/SingGuard-RSI-4B model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/inclusionAI/SingGuard-RSI-4B",
+      "accessed": "2027-01-01"
+    },
+    {
+      "title": "182 ms per policy: SingGuard-RSI-4B, audited",
+      "publisher": "DEV Community",
+      "url": "https://dev.to/frankchu/182-ms-per-policy-singguard-rsi-4b-audited-2na6",
+      "accessed": "2027-01-01"
+    }
+  ]
+}
