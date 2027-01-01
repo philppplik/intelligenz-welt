@@ -1,0 +1,107 @@
+{
+ "slug": "grok-5-beta-context-and-limits",
+ "lang": "en",
+ "type": "explainer",
+ "title": "Grok 5 in practice: 576,000 tokens and a hard cap",
+ "dek": "The context covers input and output together, output is capped at 128,000 tokens, and the reasoning state has to be passed back encrypted.",
+ "published": "2027-01-01T02:41:00+01:00",
+ "modified": "2027-01-01T02:41:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Grok 5",
+  "Context",
+  "API",
+  "Technical"
+ ],
+ "key_takeaways": [
+  "The 576,000 token context covers input and output together; output is capped at 128,000 tokens by default, with reasoning and tool calls counting toward it. [2]",
+  "The API returns the reasoning state encrypted by default; it must be passed back unchanged on the next request or the model loses the thread. [2]",
+  "Four reasoning levels from low to max, tool calls, web search, X search and code execution; more than one answer per request is not possible. [2]"
+ ],
+ "short_answer": "Grok 5 has a 576,000 token context for input and output together and an output cap of 128,000 tokens that includes reasoning and tool calls. The reasoning state comes back encrypted and must be passed on unchanged. There are four reasoning levels and tools for search and code.",
+ "hero": {
+  "alt": "A long steel rail with regularly spaced clamps",
+  "caption": "A long steel rail with a row of clamps vanishing into the distance: state carried across an enormous length.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "The documentation for Grok 5 is short and precise, and it contains three decisions that matter more in operation than the benchmark table. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "The context and its limit"
+  },
+  {
+   "t": "p",
+   "x": "The model has a 576,000 token context, and that figure covers input and output together. A long input leaves correspondingly less room for the answer. Output is capped at 128,000 tokens by default, and that cap includes reasoning and tool calls, not just visible text. The documentation explicitly advises leaving headroom so the cap is not hit mid-reasoning. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "The reasoning state"
+  },
+  {
+   "t": "p",
+   "x": "Responses contain an encrypted field with the reasoning state by default. On a follow-up request that field has to be sent back unchanged, otherwise the model starts without the previous chain of thought. Anyone building an application has to store and forward that state, not just the visible text. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "The levels"
+  },
+  {
+   "t": "p",
+   "x": "Grok 5 has four reasoning levels: low, medium as the default, high and max. On top of that come function calling, web search, search on X and code execution. The interface is the Responses API, the newer call path, not the classic chat call. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "What does not work"
+  },
+  {
+   "t": "p",
+   "x": "More than one answer per request is not possible: requests with more than one result value are rejected with error 400. Anyone comparing variants has to send separate requests. For a model with reasoning levels and a long context that is a cost factor to plan for. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "What the documentation does not say"
+  },
+  {
+   "t": "p",
+   "x": "About the model's size, architecture, training data and parameter count there is nothing in the documentation, and no model card exists. Anyone wanting to know how the model is built will not learn it from these sources. For operation that is bearable; for assessment it is not. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "576,000 tokens is a lot, but the boundary between input and output and the hard cap on output turn handling it into a planning task. Anyone using Grok 5 for long documents should count on the 128,000 token output cap rather than the large context, and build the encrypted reasoning state into their own application. [2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Grok 5 Beta, developer documentation",
+   "url": "https://docs.grok.com/developers/grok-5-beta",
+   "publisher": "SpaceXSI Docs",
+   "accessed": "2027-01-01"
+  },
+  {
+   "title": "Introducing Grok 5, announcement by SpaceX Super Intelligence",
+   "url": "https://x.ai/news/grok-5",
+   "publisher": "SpaceX Super Intelligence",
+   "accessed": "2027-01-01"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How large is the Grok 5 context?",
+   "a": "576,000 tokens for input and output together, with an output cap of 128,000 tokens. [2]"
+  },
+  {
+   "q": "What do I need to know about the reasoning state?",
+   "a": "It comes back encrypted and must be sent back unchanged on the next request, otherwise the model lacks the previous chain of thought. [2]"
+  }
+ ]
+}

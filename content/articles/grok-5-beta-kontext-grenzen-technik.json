@@ -1,0 +1,126 @@
+{
+ "slug": "grok-5-beta-kontext-grenzen-technik",
+ "lang": "de",
+ "type": "explainer",
+ "section": "praxis",
+ "rubric_id": 1,
+ "title": "Grok 5 technisch: 576.000 Token und ein harter Deckel",
+ "dek": "Der Kontext umfasst Ein- und Ausgabe zusammen, die Ausgabe ist auf 128.000 Token begrenzt, und der Denkzustand muss verschlüsselt zurückgegeben werden.",
+ "meta": "Der Kontext umfasst Ein- und Ausgabe zusammen, die Ausgabe ist auf 128.000 Token begrenzt, und der Denkzustand muss verschlüsselt zurückgegeben werden.",
+ "published": "2027-01-01T02:41:00+01:00",
+ "modified": "2027-01-01T02:41:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Grok 5",
+  "Kontext",
+  "API",
+  "Technik"
+ ],
+ "key_takeaways": [
+  "Der Kontext von 576.000 Token umfasst Ein- und Ausgabe zusammen; die Ausgabe ist standardmäßig auf 128.000 Token begrenzt, Denken und Werkzeugaufrufe zählen mit. [2]",
+  "Die Schnittstelle gibt den Denkzustand standardmäßig verschlüsselt zurück; er muss bei der nächsten Anfrage unverändert mitgeschickt werden, sonst verliert das Modell den Faden. [2]",
+  "Vier Denkstufen von low bis max, Werkzeugaufrufe, Websuche, X-Suche und Codeausführung; mehrere Antworten je Anfrage sind nicht möglich. [2]"
+ ],
+ "short_answer": "Grok 5 hat 576.000 Token Kontext für Ein- und Ausgabe zusammen und eine Ausgabegrenze von 128.000 Token, in der Denken und Werkzeugaufrufe mitzählen. Der Denkzustand kommt verschlüsselt zurück und muss unverändert weitergegeben werden. Es gibt vier Denkstufen und Werkzeuge für Suche und Code.",
+ "hero": {
+  "alt": "Eine lange Stahlschiene mit regelmäßig gesetzten Klemmen",
+  "caption": "Eine lange Stahlschiene mit einer Reihe von Klemmen, die im Hintergrund verschwindet: Zustand, der über eine enorme Länge getragen wird.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Die Dokumentation zu Grok 5 ist kurz und präzise, und sie enthält drei Festlegungen, die im Betrieb mehr ausmachen als die Benchmarktabelle. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Der Kontext und seine Grenze"
+  },
+  {
+   "t": "p",
+   "x": "Das Modell hat 576.000 Token Kontext, und dieser Wert umfasst Ein- und Ausgabe zusammen. Wer eine lange Eingabe schickt, hat entsprechend weniger Platz für die Antwort. Die Ausgabe ist standardmäßig auf 128.000 Token begrenzt, und in dieser Grenze stecken Denken und Werkzeugaufrufe, nicht nur der sichtbare Text. Die Dokumentation rät ausdrücklich, Luft zu lassen, damit die Grenze nicht mitten im Denken erreicht wird. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Der Denkzustand"
+  },
+  {
+   "t": "p",
+   "x": "Antworten enthalten standardmäßig ein verschlüsseltes Feld mit dem Denkzustand. Bei einer Folgefrage muss dieses Feld unverändert zurückgeschickt werden, sonst beginnt das Modell ohne den vorherigen Gedankengang. Wer eine eigene Anwendung baut, muss den Zustand also speichern und weiterreichen, nicht nur den sichtbaren Text. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Die Stufen"
+  },
+  {
+   "t": "p",
+   "x": "Grok 5 kennt vier Denkstufen: niedrig, mittel als Vorgabe, hoch und maximal. Dazu kommen Werkzeugaufrufe, Websuche, Suche im Netzwerk X und Codeausführung. Die Schnittstelle ist die Responses-Schnittstelle, also der neuere Aufrufweg des Anbieters und nicht der klassische Chat-Aufruf. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was nicht geht"
+  },
+  {
+   "t": "p",
+   "x": "Mehrere Antworten in einer Anfrage sind nicht möglich: Anfragen mit mehr als einem Ergebniswert werden mit Fehler 400 abgewiesen. Wer Varianten vergleichen will, muss mehrere Anfragen schicken. Das ist bei einem Modell mit Denkstufen und langem Kontext ein Kostenfaktor, den man einplanen sollte. [2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was die Dokumentation nicht sagt"
+  },
+  {
+   "t": "p",
+   "x": "Zur Größe des Modells, zur Architektur, zu Trainingsdaten und zur Zahl der Parameter steht nichts in der Dokumentation, und eine Modellkarte gibt es nicht. Wer wissen will, wie das Modell gebaut ist, erfährt es aus diesen Quellen nicht. Für den Betrieb ist das verkraftbar, für die Einordnung nicht. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Einordnung"
+  },
+  {
+   "t": "p",
+   "x": "576.000 Token sind viel, aber die Grenze zwischen Ein- und Ausgabe und der harte Deckel bei der Ausgabe machen den Umgang damit zur Planungsaufgabe. Wer Grok 5 für lange Dokumente einsetzen will, sollte mit den 128.000 Token Ausgabe rechnen, nicht mit dem großen Kontext, und den verschlüsselten Denkzustand in die eigene Anwendung einbauen. [2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Grok 5 Beta, Entwicklerdokumentation",
+   "url": "https://docs.grok.com/developers/grok-5-beta",
+   "publisher": "SpaceXSI Docs",
+   "accessed": "2027-01-01"
+  },
+  {
+   "title": "Introducing Grok 5, Ankündigung von SpaceX Super Intelligence",
+   "url": "https://x.ai/news/grok-5",
+   "publisher": "SpaceX Super Intelligence",
+   "accessed": "2027-01-01"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Wie groß ist der Kontext von Grok 5?",
+   "a": "576.000 Token für Ein- und Ausgabe zusammen, bei einer Ausgabegrenze von 128.000 Token. [2]"
+  },
+  {
+   "q": "Was muss ich beim Denkzustand beachten?",
+   "a": "Er kommt verschlüsselt zurück und muss bei der nächsten Anfrage unverändert mitgeschickt werden, sonst fehlt dem Modell der vorherige Gedankengang. [2]"
+  }
+ ],
+ "related": [
+  "grok-5-beta-nur-ausgewaehlte-teams",
+  "grok-5-beta-zugang-api-bedingungen",
+  "grok-5-beta-preise-kosten-pro-aufgabe",
+  "grok-5-beta-benchmarks-einordnung"
+ ],
+ "internal_link_proposals": [
+  "grok-5-beta-nur-ausgewaehlte-teams",
+  "grok-5-beta-zugang-api-bedingungen",
+  "grok-5-beta-preise-kosten-pro-aufgabe",
+  "grok-4-8-1-8t-looped-model-beta-after-christmas"
+ ],
+ "backlink_proposals": [
+  "grok-5-beta-nur-ausgewaehlte-teams",
+  "grok-4-8-1-8t-looped-model-beta-after-christmas"
+ ]
+}
