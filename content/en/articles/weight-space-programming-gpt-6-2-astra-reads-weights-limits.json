@@ -1,0 +1,117 @@
+{
+  "slug": "weight-space-programming-gpt-6-2-astra-reads-weights-limits",
+  "lang": "en",
+  "type": "news",
+  "title": "GPT-6.2 Astra Reads Neural Weights, but Writing Them Still Loses to Training",
+  "dek": "A Tsinghua study let GPT-6.2 Astra read and write neural network weights directly. It recovered every CIFAR-10 label without a forward pass, yet written models still trailed backpropagation.",
+  "published": "2027-01-01T09:57:31+01:00",
+  "modified": "2027-01-01T09:57:31+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "weight-space programming",
+    "GPT-6.2 Astra",
+    "neural network weights",
+    "Tsinghua University",
+    "CIFAR-10",
+    "backpropagation",
+    "AI research",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "In a new Tsinghua study, GPT-6.2 Astra recovered all ten CIFAR-10 class labels from a CNN and a ViT by computing on their trained weights, without a single forward pass. [1]",
+    "Unaided inspection of the numbers was far weaker: four of ten labels for the CNN and two of ten for the ViT. [1]",
+    "Writing weights worked best when Astra could fit and calibrate them from training data, lifting CNN test accuracy to 66.62 percent, still below the 72.08 percent backpropagation baseline. [1]",
+    "On WikiText-103 the best written language model reached test perplexity 183.03 against 31.68 for backpropagation. [1]",
+    "Transferring behaviour from a 100M teacher to a 50M student using weights alone barely beat uniform prediction. [1]",
+    "The authors see the promise in interpreting representations and encoding domain knowledge, not in replacing gradient training. [1][2]"
+  ],
+  "hero": {
+    "alt": "A brass balance scale and polished steel calibration weights on a worn wooden workbench in a precision workshop, with shelves of tools and blue evening window light behind",
+    "caption": "Reading the weights, writing the weights: a Tsinghua study tests how far GPT-6.2 Astra gets without training. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Neural network weights are normally learned from data. Weight-space programming asks the opposite question: can a large language model read a trained network's weights like code, and write new weights directly, without gradient training? A study by Jiawen Dai and Yue Song at Tsinghua University's College of AI, posted as arXiv:2612.48142, tests both directions systematically with GPT-6.2 Astra as reader and writer across vision and language tasks. [1] The short answer is asymmetric: reading works surprisingly well with tools, writing still loses to training. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Reading weights: ten of ten, with Python"
+    },
+    {
+      "t": "p",
+      "x": "For the reading test, the authors trained a CNN and a vision transformer on CIFAR-10, each with about 26,000 parameters, then randomly permuted the ten classifier outputs. Astra received the architecture, the class names and the weight values, but no images, no feedback and no forward passes. [1] Inspecting the numbers unaided, it recovered four of ten labels for the CNN and two of ten for the ViT, though it placed most outputs in the correct animal or vehicle group. [1] With Python-assisted weight-only computation, such as multiplying matrices across layers, it recovered all ten labels in both architectures. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Writing weights: data access decides"
+    },
+    {
+      "t": "p",
+      "x": "The writing tests varied what Astra was allowed to see and use, across five permission levels from no examples at all to open computation on training data, with gradient training and automated parameter search banned throughout. [1] The pattern is consistent: the largest gain came only at the highest level, when Astra could fit and calibrate weights from the training set itself. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "CNN on CIFAR-10: 21.23 percent test accuracy with no examples, 30.96 percent with viewing and feedback, 66.62 percent with open computation, against 72.08 percent for backpropagation. [1]",
+        "ViT on CIFAR-10: 28.30 percent with no examples, 56.28 percent with open computation, against 74.94 percent for backpropagation. [1]",
+        "Language model on WikiText-103: best written test perplexity 183.03, against 31.68 for backpropagation, nearly six times higher. [1]",
+        "Refitting only the linear head on frozen written CNN filters lifted accuracy from 21.23 to 55.30 percent, so the written features were more useful than the written classifier. [1]"
+      ]
+    },
+    {
+      "t": "p",
+      "x": "That last result is the most constructive one. Without seeing a single image, Astra designed convolutional filters for brightness, colour contrast and edges, and those features beat randomly initialized backbones under the same refitting protocol. [1] But the strongest written models relied heavily on fitting weights to data, which is closer to a hand-built training procedure than to pure programming, and they still fell short of backpropagation in every architecture tested. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "Transfer and reuse are the weak points"
+    },
+    {
+      "t": "p",
+      "x": "Two further tests close the obvious escape routes. Asked to construct a 50M student from a pretrained 100M teacher on FineWeb-Edu using weights alone, Astra's blind submissions barely beat uniform prediction, with mean negative log-likelihood 11.50 against 11.76 for uniform, and only improved after seeing training text and feedback. [1] And written weights made poor starting points for later training: after four epochs of backpropagation, the written language model initializations ended at test perplexity 98.67 and 378.93, far worse than 31.68 from random initialization. [1] One genuine strength did appear: at matched perplexity, both written language models beat their trained counterparts on all five passage-based tasks, which the authors link to contextual retrieval of repeated phrases. [1] For builders, the practical reading is narrow but real: use an LLM to interpret weights and encode known computations, keep gradient training for discovering them. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is weight-space programming?",
+      "a": "Having a large language model read or write a neural network's numerical weights directly, instead of training them with gradients. The Tsinghua study tests both directions with GPT-6.2 Astra. [1]"
+    },
+    {
+      "q": "Could Astra really read a network without running it?",
+      "a": "Yes, with tools. It recovered all ten permuted CIFAR-10 labels for both a CNN and a ViT using Python weight-only computation, with no images and no forward passes. Unaided inspection managed only four and two of ten. [1]"
+    },
+    {
+      "q": "How good were the written models?",
+      "a": "Best case, with full data fitting allowed: 66.62 percent CNN test accuracy against 72.08 percent for backpropagation, and WikiText-103 perplexity 183.03 against 31.68. [1]"
+    },
+    {
+      "q": "Can it transfer knowledge between networks?",
+      "a": "Barely. A 50M student built from a 100M teacher's weights alone scored mean NLL 11.50 versus 11.76 for uniform prediction. [1]"
+    },
+    {
+      "q": "Where does the approach actually help?",
+      "a": "Interpreting learned representations, constructing useful features without data, encoding domain knowledge as explicit computation, and contextual retrieval, where written models beat trained ones on all five passage tasks at matched perplexity. [1]"
+    },
+    {
+      "q": "Is this peer reviewed?",
+      "a": "It is an arXiv preprint (2612.48142) with a public project page, so treat the numbers as the authors' reported results. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A Systematic Study into Weight-Space Programming (arXiv:2612.48142)",
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/html/2612.48142",
+      "accessed": "2027-01-01"
+    },
+    {
+      "title": "A Systematic Study into Weight-Space Programming, project page",
+      "publisher": "Tsinghua University authors",
+      "url": "https://jiawen-dai.github.io/Systematic-Study-WSP-Page/",
+      "accessed": "2027-01-01"
+    }
+  ]
+}
