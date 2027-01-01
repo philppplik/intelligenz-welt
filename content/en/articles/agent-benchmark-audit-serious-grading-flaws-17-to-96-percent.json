@@ -1,0 +1,134 @@
+{
+  "slug": "agent-benchmark-audit-serious-grading-flaws-17-to-96-percent",
+  "lang": "en",
+  "type": "news",
+  "title": "Agent Benchmark Audit Finds Serious Grading Flaws in 17 to 96 Percent of Tasks",
+  "dek": "A calibrated audit of 1,417 tasks across 15 agent benchmarks that AI labs cite in model releases found serious verifier flaws in 17 to 96 percent of tasks, depending on the benchmark.",
+  "published": "2027-01-01T12:00:23+01:00",
+  "modified": "2027-01-01T12:00:23+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "AI agent benchmarks",
+    "benchmark audit",
+    "Verifier2",
+    "SWE-bench Pro",
+    "DeepSWE",
+    "OSWorld",
+    "AI evaluation",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Researchers from Gradient Network and Lehigh University audited 1,417 tasks from 15 agent benchmarks that AI labs cite in model releases, and found an upheld serious grading flaw in 17 to 96 percent of tasks depending on the benchmark. [1][2]",
+    "Their auditor, Verifier2, uses GPT-6.2 Sol to report flaws and Opus 5.5 to uphold or reject each finding, with fixed rules assigning severity. [1]",
+    "Calibrated against documented flaws, Verifier2 found 70 percent of known flaws in the test split, against 51 percent for the same model with a one-sentence prompt. [1]",
+    "DeepSWE and OSWorld both sit at 93 percent of audited tasks with a serious flaw, SWE-bench Pro v1 at 90 percent, while SWE-sweep is lowest at 17 percent and FrontierSWE highest at 96 percent. [1]",
+    "Flipping outcomes that look misgraded would move average leaderboard scores by minus 5.0 to plus 9.7 points, but re-grading the same submissions on three boards changed only 0.7 to 4.4 percent of outcomes and did not confirm those shifts. [1]",
+    "The authors reproduced four flaws through the official graders, including a patch that made nothing faster yet passed all 28 required tests because the speed test never turned its timer on. [1][2]"
+  ],
+  "hero": {
+    "alt": "A photo-finish camera on a tripod beside a worn running track in an empty stadium at dusk, with a tipped-over cone on the lane and blue seats behind",
+    "caption": "Who grades the grader? An audit of 15 agent benchmarks finds serious verifier flaws in 17 to 96 percent of tasks. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "An agent benchmark score is only as good as the verifier that decides whether each task was solved. That is the starting point of Verifying the Verifiers, a preprint by Dingjie Song, Yaoyao Qian, Lichao Sun, Tianyu Shi and Eric Yang of Gradient Network and Lehigh University, posted on 31 December 2026 as arXiv:2612.50941. [1] Instead of auditing one benchmark with one ad hoc prompt, the team first calibrated its auditor against flaws that maintainers and reviewers had already documented, then pointed the same instrument at 15 benchmarks that AI labs cite in model releases. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How Verifier2 works, and how far to trust it"
+    },
+    {
+      "t": "p",
+      "x": "Verifier2 splits finding flaws from ruling on them. GPT-6.2 Sol in Codex reads a task statement, its tests or rubric, the reference solution where available and up to four agent runs, and reports possible grading flaws with file and line evidence. Opus 5.5 in Claude Code then upholds or rejects each finding, findings with the same fix are merged, and fixed rules rather than a model assign severity. [1] A flaw counts as serious only if it is upheld, specific to the task rather than shared grading code, rated Critical or High, and able to change the task outcome. [1][2]"
+    },
+    {
+      "t": "p",
+      "x": "The calibration set holds 1,778 documented flaws across 16 benchmark versions. On the test split, Verifier2 recovered 392 of 558 known flaws, or 70 percent, against 57 percent for the same instructions run by Opus 5.5 and 51 percent for GPT-6.2 Sol with a one-sentence prompt. [1] The trade-off is over-reporting: Verifier2 filed 14.7 findings per task and the judge rejected 40 percent of them, so the authors describe it as pointing to flaws worth checking while rarely clearing a task. [1] A hand review of 100 rulings, done with AI assistance, agreed that 63 of 70 upheld issues were correct, which the authors call a consistency check rather than an independent expert review. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "17 to 96 percent, and the extremes need care"
+    },
+    {
+      "t": "p",
+      "x": "Across the 15 benchmarks, the auditor reported 20,173 findings on 1,417 tasks. The judge upheld 9,474 of them, and after merging there were 8,368 upheld issues, of which 2,887 were serious flaws. [1] Counting any upheld issue at all would put every benchmark between 85 and 100 percent, which cannot tell benchmarks apart. The serious-flaw rate is the discriminating number, and it still spans a wide range. [1][2]"
+    },
+    {
+      "items": [
+        "FrontierSWE: 96 percent of audited tasks with a serious flaw, from 23 tasks audited from files alone. [1]",
+        "DeepSWE: 93 percent, audited with agent runs, and a serious flaw visible in a real run on 79 percent of tasks. [1]",
+        "OSWorld: 93 percent, audited with agent runs, with more flaws failing correct work than passing incorrect work. [1]",
+        "SWE-bench Pro v1: 90 percent across 200 audited tasks, against 55 percent for the repaired V2 across 150 tasks. [1]",
+        "SWE-sweep: 17 percent, the lowest rate, from 50 tasks audited from files alone, with many of its issues sitting in shared grading code that the task-level rate excludes. [1]"
+      ],
+      "t": "ul"
+    },
+    {
+      "t": "p",
+      "x": "Two cautions belong next to that list. Both extremes come from small samples audited from files alone, and run evidence can raise severity, so the authors warn against ranking benchmarks audited with agent runs against those audited from files only. [1] In ten of the 15 benchmarks, more serious flaws fail correct work than pass incorrect work, most often because the verifier checks requirements the statement never mentions or accepts only one form of a correct answer. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Four flaws, reproduced through the official graders"
+    },
+    {
+      "t": "p",
+      "x": "To show the findings are real and not just arguments about code, the authors built submissions for four flaws and ran them through the official graders, twice each with identical outcomes. [1] In a SWE-bench Pro performance task, a patch that added the new interface but kept the slow code passed all 28 required tests: it took 20 seconds for 8,000 entries against 0.019 seconds for the reference, because the official command runs the speed test with timing disabled. [1][2] In another task, moving one line of the reference solution so it did what the statement asks turned full credit into a fail, with 43 of 44 cases passing but one umbrella test deciding. [1] The upstream fix could also be extracted from git history inside the task image in five sampled tasks, passing all five, and in DeepSWE a correct solution failed on three of three tasks when the submitter's own test file sat on a hidden test's path and the grader deleted it. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Scores move, rankings are not settled"
+    },
+    {
+      "t": "p",
+      "x": "On eight leaderboards built from the seven benchmarks with public runs, flipping the outcomes that look misgraded moves average scores by minus 5.0 to plus 9.7 points: OSWorld rises 9.7 points, while the telecom board falls 5.0, MCPMark-Verified 3.3 and SWE-bench Pro 1.6. [1] But those are estimates that treat every upheld issue as correct. Re-grading the same submissions with a changed verifier on three boards altered 0.7 to 4.4 percent of outcomes and did not confirm the shifts, in two cases moving the mean the other way. [1]"
+    },
+    {
+      "t": "p",
+      "x": "Removing the flagged tasks, the robustness check labs often cite, reordered models no more than removing random tasks in the main analysis. The authors then show why that null result is weak evidence: in simulations the check reaches 80 percent power only once flaws cost half of the models about 9 to 16 points on average, and on three of the eight boards it never does. [1] Their practical advice is blunt. Treat neighbouring ranks as ties, expect absolute scores to carry directional error of several points, and state how the verifier was verified. Nobody is accused of cheating, and no single model is shown to be over- or underrated. [1][2] It is a preprint, not peer reviewed, and the headline rates rest on one model auditing and another judging, so the numbers are the authors' reported results. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "a": "1,417 tasks from 15 agent benchmarks that at least one of nine AI labs has reported in a model release, audited with the same auditor, judge and severity rules. [1]",
+      "q": "What did the audit examine?"
+    },
+    {
+      "a": "An upheld finding that is specific to the task, rated Critical or High by fixed rules, exploitable or able to cause a wrong grade, and able to change the task outcome. Flaws in shared grading code are counted separately. [1]",
+      "q": "What counts as a serious flaw?"
+    },
+    {
+      "a": "FrontierSWE is highest at 96 percent of audited tasks and SWE-sweep lowest at 17 percent, but both were small file-only audits. Among benchmarks audited with agent runs, DeepSWE and OSWorld sit at 93 percent and SWE-bench Pro v1 at 90 percent. [1]",
+      "q": "Which benchmarks scored worst and best?"
+    },
+    {
+      "a": "It recovered 70 percent of known flaws in the calibration test split, against 51 percent for a one-sentence prompt, but the judge rejected 40 percent of its findings, so it over-reports and rarely clears a task. [1]",
+      "q": "How accurate is the auditor itself?"
+    },
+    {
+      "a": "Not shown. Flipping misgraded outcomes would move average scores by minus 5.0 to plus 9.7 points, but re-grading on three boards changed only 0.7 to 4.4 percent of outcomes and did not confirm the shifts, and the removal check is too weak to settle rankings. [1]",
+      "q": "Do the flaws change model rankings?"
+    },
+    {
+      "a": "No. It is an arXiv preprint (2612.50941) posted on 31 December 2026, with an author blog post, so treat the rates as the authors' reported results. [1][2]",
+      "q": "Is this peer reviewed?"
+    }
+  ],
+  "sources": [
+    {
+      "accessed": "2027-01-01",
+      "publisher": "arXiv",
+      "title": "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks (arXiv:2612.50941)",
+      "url": "https://arxiv.org/html/2612.50941v1"
+    },
+    {
+      "accessed": "2027-01-01",
+      "publisher": "Gradient Network authors",
+      "title": "How Hackable Are the Agent Benchmarks Frontier Labs Report?",
+      "url": "https://bbsngg.github.io/blogs/hackable-agent-benchmarks/"
+    }
+  ]
+}
