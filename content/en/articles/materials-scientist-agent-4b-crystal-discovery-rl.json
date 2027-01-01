@@ -1,0 +1,137 @@
+{
+  "slug": "materials-scientist-agent-4b-crystal-discovery-rl",
+  "lang": "en",
+  "type": "news",
+  "title": "4B Materials Scientist Agent Nearly Doubles Stable Crystal Finds With RL",
+  "dek": "A Qwen3.5-4B agent trained with reinforcement learning finds stable, unique and novel crystals in about 20 percent of episodes, close to its Gemini 3.1 Pro teacher and ahead of GLM-5.3 Flash.",
+  "published": "2027-01-01T13:59:13+01:00",
+  "modified": "2027-01-01T13:59:13+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "Materials Scientist Agent",
+    "crystal discovery",
+    "AI for science",
+    "reinforcement learning",
+    "Qwen3.5-4B",
+    "MatRL",
+    "perovskites",
+    "arXiv"
+  ],
+  "key_takeaways": [
+    "Researchers from UC Santa Barbara, Georgia Tech and elsewhere trained Qwen3.5-4B as a tool-using Materials Scientist Agent that proposes crystals, checks novelty and evaluates stability over up to 10 turns. [1][2]",
+    "Reinforcement learning nearly doubles its stable, unique and novel rate at the metastable threshold, from 11.4 to 20.5 percent in-domain and 11.5 to 20.1 percent on unseen compositions. [1][2]",
+    "That puts the 4B agent close to Gemini 3.1 Pro, its teacher at 21.2 and 20.6 percent, and ahead of GLM-5.3 Flash at 11.2 and 10.2 percent under the same tool budget. [2]",
+    "For wide band-gap targets above 3 eV, it finds 25 stable, unique and novel materials per 1,000 submissions under a held-out judge, against 3 for a one-iteration PLaID++ baseline. [1]",
+    "Without a composition constraint it repeats itself: 3,237 stable structures reduce to 318 distinct ones, so its 3.0 percent discovery rate trails PLaID++ at 7.7 percent. [1]",
+    "Code is public under MIT and models and data are on Hugging Face, but the authors warn that structures are candidates to verify with DFT and experiment, not confirmed materials. [2]"
+  ],
+  "hero": {
+    "alt": "Blue-grey crystal samples and a small dark solar cell panel on a steel bench in a materials laboratory at dusk, with glass vials, a robot arm and a lit furnace behind",
+    "caption": "A 4B agent learns to search for stable new crystals with computational tools, then hunts for lead-free perovskites. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Discovering a new inorganic crystal is a search problem with an unhelpful scoreboard: a stability calculation tells you whether a candidate is promising, but not how to improve it or where to look next. The Materials Scientist Agent, a paper by Alfonso Amayuelas, Andy Xu, Shuyi Jia, Stephen D. Wilson and William Yang Wang posted on 31 December 2026 as arXiv:2612.50434, turns that loop into training data. [1] A Qwen3.5-4B model gets computational tools, proposes candidates in a compact Wyckoff text representation, checks novelty, evaluates stability and properties, and submits one structure, over episodes of at most 10 turns with up to 8 stability evaluations. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "How the agent is trained not to repeat itself"
+    },
+    {
+      "t": "p",
+      "x": "Training starts with imitation. The team collected 2,000 episodes from a teacher model, Gemini 3.1 Pro for the main agent, kept only episodes ending in a valid, novel submission with a stability check, and capped frequent task types to reach 1,123 supervised fine-tuning episodes. [1][2] Reinforcement learning then scores groups of 16 attempts at the same prompt together. The reward combines validity, constraint satisfaction, stability, novelty and diversity, splits credit between repeated structures, penalises repeats from a history of recent submissions, and gives a fixed bonus for candidates with no structural match in their group. [1]"
+    },
+    {
+      "t": "p",
+      "x": "That group scoring matters. In an ablation with plain reinforcement learning, where each episode is scored on its own without the diversity term, shared credit or history, the agent is stable in 80.6 percent of unconditional samples but its 8,057 stable structures reduce to only 158 distinct ones, for a discovery rate of 1.5 percent against 5.5 percent with the full reward. [1] The reward is designed to buy variety, not just stability."
+    },
+    {
+      "t": "h2",
+      "x": "Nearly double after RL, close to the teacher"
+    },
+    {
+      "t": "p",
+      "x": "The headline metric is the S.U.N. rate: the fraction of submissions that are stable, unique and novel, counting matching structures once, judged by two machine-learned interatomic potentials held out from training the main agent, Orb-v3 and eSEN, which must both agree. [1][2] At the metastable threshold, energy above the hull below 0.1 eV per atom, reinforcement learning lifts the agent from 11.4 to 20.5 percent on in-domain MP-20 compositions and from 11.5 to 20.1 percent on out-of-domain WBM compositions it never saw in training, across 800 episodes each. [1][2] At the stricter threshold of zero or below, the gain is smaller, from 2.0 to 2.8 percent in-domain and 3.6 to 5.4 percent out-of-domain. [2]"
+    },
+    {
+      "items": [
+        "Qwen3.5-4B after SFT plus RL: 20.5 percent in-domain and 20.1 percent out-of-domain at the metastable threshold, submitting in 99.4 and 99.8 percent of episodes. [2]",
+        "Gemini 3.1 Pro, the teacher, with the same tools: 21.2 and 20.6 percent, so the student is level at the metastable threshold while the teacher stays ahead at the strict one. [1][2]",
+        "GLM-5.3 Flash with the same tools: 11.2 and 10.2 percent, roughly half the trained 4B agent. [2]",
+        "With SFT data from the stronger Gemini 4 Argon, RL reaches 25.9 and 25.0 percent, above Gemini 3.1 Pro but still behind Argon itself at 37.5 and 30.4 percent, and one judge potential was part of that variant's reward. [1][2]"
+      ],
+      "t": "ul"
+    },
+    {
+      "t": "p",
+      "x": "Part of the RL gain is simply searching harder. After RL the agent makes about 27 tool calls per episode against 16 after SFT, and runs 6.8 stability evaluations instead of 2.8. Given the same evaluation budget through best-of-k selection, SFT matches the RL agent at the metastable threshold and does better at the strict one. The authors' reading is that RL teaches the agent to do in one episode what SFT needs several episodes and an external selection step for. [1] The agent also reacts to feedback more sharply after RL, submitting next in 64 percent of turns when it holds a stable candidate against 20 percent when all candidates are unstable. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Band gaps and lead-free perovskites"
+    },
+    {
+      "t": "p",
+      "x": "Property targets are where the search loop pays off most. Asked for materials with a band gap above 3 eV, the agent finds 25 stable, unique and novel materials per 1,000 submissions under MEGNet, a judge it never sees, against 3 for PLaID++ with one iteration and 0 without preference tuning. Above 1 eV the counts are 35 against 15. [1] The comparison is not budget-matched: the agent can check the band gap up to 8 times per episode while PLaID++ writes each structure in one pass, which the authors state plainly. [1]"
+    },
+    {
+      "t": "p",
+      "x": "As an application, the team asked for stable, novel, lead-free perovskites with a band gap within 0.2 eV of three lead compounds used in solar cells, running 512 episodes per target. Almost all submissions, 98.6 percent, were lead-free, and 24 episodes, 1.6 percent, satisfied every condition, giving 7 different materials. [1] Three of the seven fall in the region where halide perovskites usually form, one sits on its edge, and three are unlikely to form perovskites because the central cation is too small. Two compositions are new, and self-consistent DFT places both within 0.1 eV per atom of the hull. [1] That is a candidate list for follow-up, not a solar cell."
+    },
+    {
+      "t": "h2",
+      "x": "Where it still fails, and what is public"
+    },
+    {
+      "t": "p",
+      "x": "Remove the constraint and the agent collapses onto favourites. Over 10,000 unconditional samples its stability rate of 32.4 percent beats every baseline in the table, yet 3,237 stable structures reduce to 318 distinct ones and the discovery rate of 3.0 percent trails PLaID++ at 7.7 percent. [1] Diversity without a prompt pushing it elsewhere is the open problem the authors name. On the positive side, DFT recomputation supports the judged discoveries: 23 of 24 structures both held-out potentials call stable lie within 0.1 eV per atom of the hull in DFT. [1]"
+    },
+    {
+      "t": "p",
+      "x": "The release is unusually complete. The MatRL code is public on GitHub under the MIT licence, with the environment, training configs, evaluation protocol and analysis scripts, and the trained models, SFT datasets and generated structures are in a Hugging Face collection. [1][2] Running it needs a GPU, a free Materials Project API key and separate environments for the interatomic potentials, and a 9B variant exists in configs without released weights. [2] The repository limitation is the right summary of the whole result: stability is predicted by machine-learned potentials, so treat the structures as candidates to verify with DFT and experiment, not as confirmed materials. [2] It is a preprint, so the numbers are the authors' reported results, judged in simulation rather than by laboratory synthesis. [1]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the Materials Scientist Agent?",
+      "a": "A Qwen3.5-4B language model trained first on teacher episodes and then with reinforcement learning to search for inorganic crystals with computational tools, proposing structures as text, checking novelty and evaluating stability over up to 10 turns. [1][2]"
+    },
+    {
+      "q": "How much does reinforcement learning help?",
+      "a": "It nearly doubles the stable, unique and novel rate at the metastable threshold, from 11.4 to 20.5 percent in-domain and 11.5 to 20.1 percent on unseen compositions, with smaller gains at the strict stability threshold. [1][2]"
+    },
+    {
+      "q": "Does the 4B agent beat frontier models?",
+      "a": "It is close to Gemini 3.1 Pro, its teacher, at the metastable threshold and ahead of GLM-5.3 Flash under the same tools and turn budget, but Gemini 4 Argon is ahead of every other model tested. [1][2]"
+    },
+    {
+      "q": "What did it find for solar cells?",
+      "a": "In a lead-free perovskite search it produced 7 materials meeting all conditions, three of them in the region where halide perovskites usually form and two new compositions that DFT places within 0.1 eV per atom of the hull. None is a confirmed material yet. [1][2]"
+    },
+    {
+      "q": "What is its main weakness?",
+      "a": "Unconstrained diversity. Over 10,000 samples, 3,237 stable structures reduce to 318 distinct ones, so its 3.0 percent discovery rate trails PLaID++ at 7.7 percent despite higher stability. [1]"
+    },
+    {
+      "q": "Is the code and model public?",
+      "a": "Yes. MatRL code is on GitHub under MIT, and models, SFT data and generated structures are in a Hugging Face collection, though running it needs a GPU and a Materials Project API key. [2]"
+    }
+  ],
+  "sources": [
+    {
+      "accessed": "2027-01-01",
+      "publisher": "arXiv",
+      "title": "The Materials Scientist Agent: Reinforcement Learning for Crystal Discovery (arXiv:2612.50434)",
+      "url": "https://arxiv.org/html/2612.50434v1"
+    },
+    {
+      "accessed": "2027-01-01",
+      "publisher": "GitHub",
+      "title": "amayuelas/mat-rl: LLM agent for inorganic crystal discovery",
+      "url": "https://github.com/amayuelas/mat-rl"
+    }
+  ]
+}
