@@ -1,0 +1,122 @@
+{
+  "slug": "tinyasr-75-languages-38-mib-on-device-speech-recognition",
+  "lang": "en",
+  "type": "news",
+  "title": "TinyASR Puts Speech Recognition for 75 Languages in 38 MiB Packs",
+  "dek": "Telegram's TinyASR ships 38 INT4 language packs of about 30 to 38 MiB each for phones, desktops and the browser, under Apache 2.0. Its own table beats ML Kit widely and trails Apple Speech on English.",
+  "published": "2027-01-01T17:58:50+01:00",
+  "modified": "2027-01-01T17:58:50+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "TinyASR",
+    "Telegram",
+    "speech recognition",
+    "on-device AI",
+    "INT4",
+    "Zipformer",
+    "Apache 2.0",
+    "WebAssembly"
+  ],
+  "key_takeaways": [
+    "TinyASR is a lightweight speech recognition library plus quantized INT4 Zipformer models from TelegramMessenger on Hugging Face, covering 75 languages and script variants at about 30 to 38 MiB per model for mobile, desktop and browser via WebAssembly. [1][2]",
+    "Instead of one giant multilingual model, it ships 38 ASR language packs, plus tinylid spoken language identification for 78 languages at about 4 MiB, a 700 KB paragraph splitter and Silero VAD. [1]",
+    "The project reports about 48 times realtime on a Samsung Galaxy Z Fold7 and about 155 times realtime on Apple Silicon with an M5 Pro and 4 threads in full-context second-pass mode. These are the maker's figures. [2]",
+    "In the maker's own FLEURS table, English word error rate is 7.8 percent against 11.6 for ML Kit and 7.4 for Apple Speech, while Russian is 5.1 against 11.6 and 10.8 for Apple Dictation. [1][2]",
+    "Output includes punctuation, capitalization, word timestamps, paragraph splitting for text over 300 characters, voice activity detection and end-of-turn detection, with live streaming plus a higher-accuracy second pass. [1][2]",
+    "The library, quantized models and float32 checkpoints are under Apache 2.0, and models were trained primarily on YODAS v3, a CC BY 3.0 corpus of Creative Commons licensed YouTube audio. [1]"
+  ],
+  "hero": {
+    "alt": "A broadcast microphone on a boom arm in a small radio studio at dusk, headphones on a stand, acoustic panels, a wooden shelf with plain books and a reel-to-reel recorder, evening city lights through a tall window",
+    "caption": "Speech recognition that fits in a language pack: TinyASR covers 75 languages on the device. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Speech recognition usually means a cloud API or a model too large to bundle with an app. TinyASR takes the opposite route. Published by TelegramMessenger on Hugging Face, it is a lightweight library plus quantized INT4 Zipformer models of about 30 to 38 MiB each, covering 75 languages and script variants on mobile, desktop and in the browser through WebAssembly. [1][2] The code lives in the dkaraush/tinyasr GitHub repository as a multi-threaded Rust library with a C API and no external dependencies, according to the project. [1][2]"
+    },
+    {
+      "t": "h2",
+      "x": "38 packs instead of one giant model"
+    },
+    {
+      "t": "p",
+      "x": "The design decision that makes the size possible is splitting languages into packs. The repository ships 38 quantized ASR language packs, so an app downloads only the languages it needs, for example the en-ru-uk pack, instead of every language at once. [1] Around the recognizer sit three small companions: tinylid, a 4-bit Whisper-tiny encoder of about 4 MiB that identifies 78 spoken languages and only hears speech that Silero VAD finds, a 700 KB tinypar paragraph splitter for text over 300 characters, and the VAD itself. [1][2] Float32 checkpoints for all 40 models, tokenizers and training recipes are included for fine-tuning and re-export. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Streaming first, then a second pass"
+    },
+    {
+      "t": "p",
+      "x": "TinyASR streams live updates for the open sentence, then runs a higher-accuracy full-context pass over the finished recording. [1][2] The GitHub README reports about 48 times realtime on a Samsung Galaxy Z Fold7, about 155 times realtime on Apple Silicon with an M5 Pro and 4 threads, and about 65 times realtime in single-threaded WebAssembly, all in second-pass mode with beam 4. [2] Those are the maker's measurements on named hardware, not an independent test, and the Hugging Face card still lists lower speed figures and about 100 MiB of RAM where the repository now says around 120 MiB, so treat exact numbers as version dependent. [1][2] Output is ready to use rather than raw tokens: punctuation, capitalization, word timestamps, paragraph splitting, voice activity detection and end-of-turn detection are built in. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The accuracy table, read honestly"
+    },
+    {
+      "t": "p",
+      "x": "All scores below come from the maker's own table on FLEURS and Common Voice 17, comparing against ML Kit, Apple Speech and Apple Dictation. Word error rate is lower when better. [1][2]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "English, 31.9 MiB pack: 7.8 percent WER on FLEURS against 11.6 for ML Kit, 7.4 for Apple Speech and 12.1 for Apple Dictation. On Common Voice 17 it is 13.5 against 22.3, 11.7 and 20.4. [1]",
+        "Russian: 5.1 percent on FLEURS against 11.6 for ML Kit and 10.8 for Apple Dictation, and 7.6 on Common Voice 17 against 15.3 and 14.2. [1]",
+        "Hindi, 30.4 MiB pack: 10.4 percent on FLEURS against 26.5 for ML Kit, 26.1 for Apple Speech and 30.9 for Apple Dictation. [1]",
+        "German: 7.7 percent on FLEURS against 13.6 for ML Kit, 6.8 for Apple Speech and 13.7 for Apple Dictation, so Apple Speech stays ahead in several large European languages. [1]",
+        "Weak spots are visible too: Tamil is 25.0 percent on FLEURS, Telugu 21.2 and Kurdish Kurmanji 34.8, and some languages have no score in one of the two test sets at all. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "Licence, training data and what to check"
+    },
+    {
+      "t": "p",
+      "x": "The library, the quantized models and the float32 checkpoints are licensed under Apache 2.0, which allows commercial use with attribution. [1][2] Models were trained primarily on YODAS v3 from ESPnet, a CC BY 3.0 corpus of Creative Commons licensed YouTube audio, and voice activity detection uses Silero VAD under MIT. [1] For a real integration reference covering language identification, captioning and live dictation, the card points to Telegram-Android. [1] That is the practical test for TinyASR: not whether it beats Apple Speech everywhere, it does not, but whether a 30-something MiB pack that runs offline, in 75 languages, under a permissive licence is accurate enough for your app. On the maker's numbers, for many languages it now is. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is TinyASR?",
+      "a": "A lightweight speech recognition library plus quantized INT4 Zipformer models published by TelegramMessenger on Hugging Face, covering 75 languages and script variants at about 30 to 38 MiB per model for mobile, desktop and browser via WebAssembly. [1][2]"
+    },
+    {
+      "q": "How big is a language pack?",
+      "a": "About 30 to 38 MiB gzipped per pack, with 38 ASR packs in total so apps download only the languages they need. The repository says around 120 MiB of RAM in use, the model card about 100 MiB. [1][2]"
+    },
+    {
+      "q": "How accurate is it against Apple and Google options?",
+      "a": "In the maker's FLEURS table, English is 7.8 percent word error rate against 11.6 for ML Kit and 7.4 for Apple Speech. Russian is 5.1 and Hindi 10.4, both well ahead of the compared systems, while Apple Speech stays ahead on English, German, Spanish and several other large languages. [1]"
+    },
+    {
+      "q": "Does it work offline and in the browser?",
+      "a": "Yes, that is the point of the design: a multi-threaded Rust library with a C API and WebAssembly build, live streaming plus a full-context second pass, with punctuation, timestamps, voice activity detection and end-of-turn detection built in. [1][2]"
+    },
+    {
+      "q": "What licence and training data does it use?",
+      "a": "Apache 2.0 for the library, quantized models and float32 checkpoints. Models were trained primarily on YODAS v3, a CC BY 3.0 corpus of Creative Commons licensed YouTube audio, and VAD uses Silero VAD under MIT. [1]"
+    },
+    {
+      "q": "What is tinylid?",
+      "a": "A spoken language identification model included alongside the recognizer: 78 languages, a 4-bit Whisper-tiny encoder of about 4 MiB, with its own C API, hearing only the speech that Silero VAD finds. [1][2]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "TelegramMessenger/TinyASR model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/TelegramMessenger/TinyASR",
+      "accessed": "2027-01-01"
+    },
+    {
+      "title": "dkaraush/tinyasr repository",
+      "publisher": "GitHub",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "accessed": "2027-01-01"
+    }
+  ]
+}
