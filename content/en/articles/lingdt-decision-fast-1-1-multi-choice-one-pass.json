@@ -1,0 +1,121 @@
+{
+  "slug": "lingdt-decision-fast-1-1-multi-choice-one-pass",
+  "lang": "en",
+  "type": "news",
+  "title": "LingDT-Decision-Fast-1.1 Picks None, One or Many Options in One Pass",
+  "dek": "Ant Digital's 7.9B decision model predicts a whole answer set at once instead of voting option by option. The vendor reports first place on its ZeroToN test and 3.23 times the throughput.",
+  "published": "2027-01-01T15:59:38+01:00",
+  "modified": "2027-01-01T15:59:38+01:00",
+  "author": "philipp-paulik",
+  "tags": [
+    "LingDT-Decision-Fast-1.1",
+    "Ant Digital",
+    "decision model",
+    "multi-choice",
+    "ZeroToN",
+    "OpenRouter",
+    "information extraction",
+    "agent routing"
+  ],
+  "key_takeaways": [
+    "LingDT-Decision-Fast-1.1 is a non-autoregressive decision model from Ant Digital, built on Ling-3.0-Tiny, that supports native multi-choice and information extraction alongside single choice, yes-or-no probability and scoring. [1]",
+    "OpenRouter extended its System One decision protocol with a multi_choice question type for this capability, so candidates are submitted once and the model returns every applicable option, or none. [1]",
+    "On Ant Digital's ZeroToN test, native multi-choice reached 65.23 percent Micro SetEM, 13.86 percentage points above judging each option separately with the same weights, at 3.23 times the throughput, according to the vendor. [1]",
+    "The vendor also reports 71.39 percent macro SetEM across 13 established multi-choice benchmarks, first among 24 models, and 68.92 percent macro Typed F1 across 10 extraction benchmarks. [1]",
+    "The backbone has 7.9B parameters with about 1.3B active per token and a 64K-token production context window. [1][2]",
+    "Read the rankings with care: ZeroToN is Ant Digital's own benchmark, and its public dataset leaderboard lists different scores and a fifth place on MN Macro, so independent reruns are still missing. [1][2]"
+  ],
+  "hero": {
+    "alt": "A tall wooden pigeonhole sorting wall full of plain envelopes in a sorting office at dusk, a few envelopes pulled forward with blue tabs, a sorting table and brass lamp in front, evening light from tall windows",
+    "caption": "None, one or many: LingDT-Decision-Fast-1.1 selects a whole answer set in a single forward pass. Symbol image, AI-generated.",
+    "ai_generated": true,
+    "credit": "Intelligenz Welt (KI-generiert)"
+  },
+  "body": [
+    {
+      "t": "p",
+      "x": "Most agent plumbing is not chat. It is routing a request, assigning labels, scoring candidates and extracting fields, and the answer is often a set: none of the options, exactly one, or several at once. LingDT-Decision-Fast-1.1, a decision model from Ant Digital built on Ling-3.0-Tiny, is designed for exactly that shape of problem. Instead of generating text token by token, specialized heads predict structured outputs directly, and its native multi-choice mode predicts the full answer set in one forward pass. [1] OpenRouter has extended its System One decision protocol with a multi_choice question type to expose the capability through its Decisions API. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "Why picking the set at once beats voting per option"
+    },
+    {
+      "t": "p",
+      "x": "The comparison Ant Digital runs is the cleanest part of the release, because it uses the same weights in two modes. In per-option Noul mode, each candidate is judged separately and the results are combined. In native multi-choice mode, a pointer head scores the candidates and a Residual Set Pointer head selects the most probable answer set jointly. [1] On ZeroToN, the vendor's multi-select test, native mode improved Micro SetEM, exact match of the whole set, by 13.86 percentage points and delivered 3.23 times the throughput of per-option inference. [1] On one NVIDIA H20 at batch size 512, that was 95.007 questions per second against 29.459, with median latency falling from 9.05 to 3.25 seconds, according to the vendor. [1]"
+    },
+    {
+      "t": "h2",
+      "x": "The reported numbers, marked as vendor results"
+    },
+    {
+      "t": "p",
+      "x": "All headline scores below come from Ant Digital's own model card and evaluations, not from an independent rerun. [1]"
+    },
+    {
+      "t": "ul",
+      "items": [
+        "ZeroToN native multi-choice: 65.23 percent Micro SetEM and 83.69 percent Micro F1, 52.90 percent MN Macro SetEM and 53.81 percent Dom-Macro SetEM, reported first on all six quality metrics across 13 models and 14 inference configurations. [1]",
+        "Established multi-choice benchmarks: 71.39 percent macro SetEM across 13 benchmarks spanning reading comprehension, intent detection, emotion recognition and legal classification, reported first among 24 models by 25.77 percentage points. [1]",
+        "Information extraction: 68.92 percent macro Typed F1 across 10 benchmarks with 57,881 samples and 895,707 slot queries, 3.85 percentage points above a historical Qwen-27B result, though other models retain historical scores from possibly different settings. [1]",
+        "Single choice: 85.37 percent macro accuracy across 15 benchmarks, sixth among 16 models but ahead of all five 4B models evaluated, with the lowest median latency among 17 configurations at 1.99 seconds in System One serving. [1]"
+      ]
+    },
+    {
+      "t": "h2",
+      "x": "ZeroToN itself, and the caveat in its own leaderboard"
+    },
+    {
+      "t": "p",
+      "x": "ZeroToN contains 12,128 examples from 19 sources across six task families, each with 2 to 147 candidates and 0 to 28 correct answers, with the correct count hidden from the model. [1][2] Intent recognition and routing make up 52.75 percent of examples, and all 873 empty answer sets occur with 2 to 8 candidates, so the dataset cannot show how well a model recognizes that nothing applies in a long list. [2] There is also a discrepancy worth knowing before quoting the first place: the public ZeroToN dataset leaderboard lists LingDT-Decision-Fast-1.1 fifth on MN Macro at 59.80 percent, albeit with the highest Micro score in that table at 78.01 percent, while the model card reports first place in its own evaluation across 13 models. [1][2] The model card notes that the public leaderboard may include different runs and models. [1] Either way, the benchmark is the vendor's, its public sources may overlap with pretraining or fine-tuning data, and no independent reproduction is shown. [2]"
+    },
+    {
+      "t": "h2",
+      "x": "Specs, access and limits"
+    },
+    {
+      "t": "p",
+      "x": "The Ling-3.0-Tiny mixture-of-experts backbone has 7.9B parameters, about 1.3B active per token, hybrid attention alternating three KDA linear-attention layers with one Gated MLA layer, and a 64K-token production context window. [1] Local inference needs Linux, Python 3.11 and a CUDA GPU with BF16 support, and the reference implementation runs in BF16 on NVIDIA GPUs. [1] Ant Digital positions the model for bounded-option and field tasks such as routing, labeling, candidate scoring and document extraction, and warns that accuracy and calibration can vary with input length, domain and label wording. [1] For consequential actions such as freezing a card, it recommends verifying authorization and human review before execution. [1] That is the right frame: a fast set picker for agent plumbing, promising on its maker's numbers, still waiting for outside proof. [1][2]"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is LingDT-Decision-Fast-1.1?",
+      "a": "A non-autoregressive decision model from Ant Digital, built on Ling-3.0-Tiny, that predicts structured decisions directly instead of generating text. It supports native multi-choice, information extraction, single choice, yes-or-no probability and scoring. [1]"
+    },
+    {
+      "q": "What does native multi-choice mean?",
+      "a": "The model receives all candidates once and predicts the complete answer set, zero, one or many options, in a single forward pass, instead of judging each option separately. OpenRouter added a multi_choice question type to its Decisions API for this. [1]"
+    },
+    {
+      "q": "How much better is it than per-option judging?",
+      "a": "With the same weights on ZeroToN, Ant Digital reports 13.86 percentage points higher Micro SetEM and 3.23 times the throughput, 95.007 against 29.459 questions per second on one NVIDIA H20 at batch size 512. These are vendor-reported results. [1]"
+    },
+    {
+      "q": "What is ZeroToN?",
+      "a": "Ant Digital's multi-select benchmark with 12,128 examples from 19 sources, 2 to 147 candidates per question and 0 to 28 correct answers, with the correct count hidden. Empty answer sets only occur with 2 to 8 candidates, which limits what it can prove. [1][2]"
+    },
+    {
+      "q": "Why do the rankings differ between pages?",
+      "a": "The model card reports first place across 13 models in Ant Digital's evaluation, while the public ZeroToN dataset leaderboard lists the model fifth on MN Macro at 59.80 percent with a different Micro score. The model card says the public leaderboard may include different runs and models. [1][2]"
+    },
+    {
+      "q": "What hardware and context does it need?",
+      "a": "The 7.9B backbone activates about 1.3B parameters per token with a 64K-token production context. Local inference needs Linux, Python 3.11 and a BF16-capable CUDA GPU. [1]"
+    }
+  ],
+  "sources": [
+    {
+      "title": "antdigital-ai/LingDT-Decision-Fast-1.1 model card",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1",
+      "accessed": "2027-01-01"
+    },
+    {
+      "title": "antdigital-ai/ZeroToN dataset and leaderboard",
+      "publisher": "Hugging Face",
+      "url": "https://huggingface.co/datasets/antdigital-ai/ZeroToN",
+      "accessed": "2027-01-01"
+    }
+  ]
+}
