@@ -1,0 +1,54 @@
+name: Unpack tools (temporary)
+"on":
+  push:
+    branches: ["tools/intelligenz-tools"]
+    paths: ["tools.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: tools/intelligenz-tools
+          fetch-depth: 0
+      - name: Validate and unpack tools.zip
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/tools/intelligenz-tools"
+          python3 - <<'PY'
+          import sys, zipfile
+          from pathlib import PurePosixPath
+          z = zipfile.ZipFile('tools.zip')
+          names = [n for n in z.namelist() if not n.endswith('/')]
+          errors = []
+          if len(names) != len(set(names)): errors.append('duplicate entries')
+          for n in names:
+              p = PurePosixPath(n)
+              if p.is_absolute() or '..' in p.parts: errors.append(f'unsafe path: {n}')
+          jsons = [n for n in names if n.startswith('content/tools-pillars/') and n.endswith('.json')]
+          jpgs = [n for n in names if n.startswith('content/images/tools-pillars/') and n.lower().endswith('.jpg')]
+          rest = sorted(set(names) - set(jsons) - set(jpgs))
+          expected_rest = sorted(['tools/iw_tools.py','tools/articles.py','tools/iw_tools_hub.py','tools/ticker.py','site/build.py','docs/EDITORIAL-TOOLS.md'])
+          print(f'total={len(names)} json={len(jsons)} jpg={len(jpgs)} rest={rest}')
+          if len(names) != 156: errors.append(f'total {len(names)} != 156')
+          if len(jsons) != 8: errors.append(f'json {len(jsons)} != 8')
+          if len(jpgs) != 142: errors.append(f'jpg {len(jpgs)} != 142')
+          if rest != expected_rest: errors.append(f'rest mismatch: {rest}')
+          if errors:
+              print('\n'.join(errors)); sys.exit(1)
+          z.extractall('.')
+          print('validation ok, extracted')
+          PY
+          rm tools.zip .github/workflows/unpack-tools.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!.github/workflows/unpack-tools.yml'
+          git status --short
+          git commit -m "Intelligenz Tools: Silo mit sechs Rubriken, acht Pillars mit 71 Bildern, eigener Header und Footer"
+          git push origin HEAD:tools/intelligenz-tools
+          git add -A -- .github/workflows/unpack-tools.yml
+          git commit -m "Remove temporary unpack workflow" || true
+          git push origin HEAD:tools/intelligenz-tools || echo "workflow self-removal push rejected; manual removal required"
