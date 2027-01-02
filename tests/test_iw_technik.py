@@ -64,7 +64,9 @@ class TechnikEmitTests(unittest.TestCase):
                              '/presse/intelligenz-technik/'):
                 self.assertIn(expected, pages)
                 self.assertIn(expected, paths)
-            self.assertIn('ein Teil von Intelligenz Welt', pages['/technik/'][2])
+            self.assertIn('von Intelligenz Welt', iw_technik.technik_header('/technik/'))
+            self.assertIn('von Intelligenz Welt', iw_technik.technik_footer())
+            self.assertIn('ComputerWissen ohne Fachchinesisch', pages['/technik/'][2])
             self.assertIn('windows-update-haengt', pages['/technik/betriebssysteme/'][2])
             self.assertIn('Würfel', pages['/presse/intelligenz-technik/'][2])
             feed = (out / 'technik' / 'feed.xml').read_text(encoding='utf-8')

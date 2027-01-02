@@ -63,6 +63,15 @@ CSS = ('<style>.it-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
        '.it-acard .cb{padding:16px 18px 18px}.it-acard h3{margin:6px 0 6px;font-size:18px;line-height:1.3}'
        '.it-acard p{color:var(--mut);margin:0;font-size:14px;line-height:1.5}'
        '.it-tag{display:inline-block;font-size:12px;font-weight:700;color:#093A6A;background:#e3effb;padding:2px 9px;border-radius:999px}'
+       '.it-toc{background:#f2f8fe;border:1px solid rgba(15,35,55,.08);border-radius:16px;padding:18px 22px;margin:20px 0}'
+       '.it-toc ol{margin:8px 0 0;padding-left:22px;line-height:1.9}'
+       '.it-fig{margin:22px 0}.it-fig img{width:100%;height:auto;border-radius:16px;display:block}'
+       '.it-fig figcaption{color:var(--mut);font-size:13px;margin-top:8px}'
+       '.it-callout{background:#eef6fd;border-radius:14px;padding:16px 20px;margin:18px 0}'
+       '.it-take{background:#093A6A;color:#fff;border-radius:16px;padding:20px 24px;margin:20px 0}'
+       '.it-take ul{margin:8px 0 0;padding-left:20px;line-height:1.8}'
+       'table.it-tab{border-collapse:collapse;width:100%;margin:16px 0}table.it-tab th,table.it-tab td{border:1px solid rgba(15,35,55,.1);padding:9px 12px;text-align:left;vertical-align:top}'
+       'table.it-tab th{background:#eef6fd}'
        '@media(max-width:800px){.it-cards{grid-template-columns:1fr}.it-hero img{width:96px;height:96px}}</style>')
 
 
@@ -138,23 +147,22 @@ def rubric_cards():
         for _s, slug, label, desc, topics in RUBRICS) + '</div>'
 
 
-def hub_body(arts):
+def hub_body(arts, pillars=()):
     latest = article_list(arts[:12])
-    return (CSS + '<main class="w"><div class="hero it-hero">'
-            '<img src="/assets/branding/technik/signet-color.svg" alt="Signet von Intelligenz Technik" width="150" height="150">'
-            '<div><h1>Intelligenz Technik</h1><p class="it-sub">ein Teil von Intelligenz Welt</p>'
-            '<p>ComputerWissen ohne Fachchinesisch: Windows, Linux, Software, Sicherheit, Smartphones, Hardware und Heimnetz. '
-            'Anleitungen, Warnungen und Kaufberatungen mit Quellen und klaren Schritten.</p></div></div>'
-            + rubric_nav() +
+    return (CSS + '<main class="w"><div class="hero">'
+            '<h1>ComputerWissen ohne Fachchinesisch</h1>'
+            '<p>Windows, Linux, Software, Sicherheit, Smartphones, Hardware und Heimnetz. '
+            'Anleitungen, Warnungen und Kaufberatungen mit Quellen und klaren Schritten, acht neue Artikel am Tag.</p></div>'
             '<p class="it-answer"><strong>Kurz gesagt:</strong> Intelligenz Technik beantwortet die Fragen, die am PC, Handy und Router wirklich auftauchen, '
             'und verlinkt bei KI-Themen zurück auf <a href="/">Intelligenz Welt</a>.</p>'
             + rubric_cards() +
+            ('<h2>Ratgeber</h2>' + pillar_cards(list(pillars)) if pillars else '') +
             '<h2>Neueste Artikel</h2>' + latest +
             '<p><a href="/technik/feed.xml">RSS-Feed von Intelligenz Technik</a> · <a href="/presse/intelligenz-technik/">Pressekit</a> · '
             '<a href="/redaktion/">Redaktionelle Grundsätze</a></p></main>')
 
 
-def rubric_body(section, slug, label, desc, topics, arts):
+def rubric_body(section, slug, label, desc, topics, arts, pillars=()):
     faq = [
         ('Was finde ich in der Rubrik %s?' % label, desc),
         ('Wie oft erscheinen neue Artikel?', 'Intelligenz Technik veröffentlicht täglich acht Beiträge über alle fünf Rubriken. Jede Rubrik bekommt regelmäßig neue Anleitungen, Warnungen oder Kaufberatungen.'),
@@ -162,16 +170,20 @@ def rubric_body(section, slug, label, desc, topics, arts):
     ]
     faq_html = ''.join('<h3>%s</h3><p>%s</p>' % (E(q), E(a)) for q, a in faq)
     others = ''.join('<li><a href="/technik/%s/">%s</a></li>' % (s, E(l)) for _sec, s, l, _d, _t in RUBRICS if s != slug)
-    return (CSS + ('<main class="w"><nav aria-label="Brotkrumen"><a href="/technik/">Intelligenz Technik</a> / %s</nav>' % E(label)) + rubric_nav(slug) +
-            ('<div class="hero"><h1>%s</h1><p>%s</p></div>'
-            '<p class="it-answer"><strong>Kurz gesagt:</strong> %s</p>'
-            '<h2>Typische Themen</h2><ul>%s</ul>'
-            '<h2>Artikel</h2>%s'
-            '<h2>Häufige Fragen</h2>%s'
-            '<h2>Weitere Rubriken</h2><ul>%s</ul>'
-            '<p><a href="/technik/%s/feed.xml">RSS-Feed dieser Rubrik</a> · <a href="/technik/">Alle Rubriken</a></p></main>'
-            % (E(label), E(desc), E(desc),
-               ''.join('<li>%s</li>' % E(t) for t in topics), article_list(arts), faq_html, others, slug))), faq
+    pcards = pillar_cards(list(pillars), slug)
+    pillar_html = '<h2>Ratgeber</h2>' + pcards if pcards else ''
+    body = (CSS + '<main class="w"><nav aria-label="Brotkrumen"><a href="/technik/">Intelligenz Technik</a> / '
+            + E(label) + '</nav>'
+            + '<div class="hero"><h1>' + E(label) + '</h1><p>' + E(desc) + '</p></div>'
+            + '<p class="it-answer"><strong>Kurz gesagt:</strong> ' + E(desc) + '</p>'
+            + '<h2>Typische Themen</h2><ul>' + ''.join('<li>%s</li>' % E(t) for t in topics) + '</ul>'
+            + pillar_html
+            + '<h2>Artikel</h2>' + article_list(arts)
+            + '<h2>Häufige Fragen</h2>' + faq_html
+            + '<h2>Weitere Rubriken</h2><ul>' + others + '</ul>'
+            + '<p><a href="/technik/' + slug + '/feed.xml">RSS-Feed dieser Rubrik</a> · '
+              '<a href="/technik/">Alle Rubriken</a></p></main>')
+    return body, faq
 
 
 def press_hub_body():
@@ -237,6 +249,222 @@ def press_technik_body(base):
             '<a href="/redakteur/philipp-paulik/">Autorenprofil</a></p>'
             '<h2>Nutzung</h2><p>Logo nicht verzerren oder umfärben, Schutzraum einhalten, Unterzeile nicht entfernen. Zitate und Screenshots mit Quellenangabe Intelligenz Technik und Link auf die jeweilige Artikelseite.</p>'
             '<p><a href="/technik/">Zu Intelligenz Technik</a> · <a href="/presse/intelligenz-welt/">Pressekit Intelligenz Welt</a> · <a href="/kontakt/">Kontakt</a></p></main>')
+
+
+def load_pillars(root):
+    d = Path(root) / 'content' / 'technik-pillars'
+    out = []
+    if d.is_dir():
+        for f in sorted(d.glob('*.json')):
+            try:
+                out.append(json.loads(f.read_text(encoding='utf-8')))
+            except Exception as e:
+                print('iw_technik: pillar %s skipped: %s' % (f.name, e))
+    return out
+
+
+def pillar_cards(pillars, rubric_slug=None):
+    sel = [x for x in pillars if rubric_slug is None or x.get('rubric_slug') == rubric_slug]
+    if not sel:
+        return ''
+    cards = ''.join(
+        '<a class="it-acard" href="/technik/%s/"><img src="/assets/editorial/pillars/%s" width="800" height="450" alt="%s" loading="lazy" decoding="async">'
+        '<div class="cb"><span class="it-tag">Ratgeber</span><h3>%s</h3><p>%s</p></div></a>'
+        % (x['slug'], E(x['sections'][0]['image']['file'].replace('.jpg', '-800.jpg')),
+           E(x['sections'][0]['image']['alt']), E(x['title']), E(x['dek'])) for x in sel)
+    return '<div class="it-cards">%s</div>' % cards
+
+
+def render_blocks(blocks):
+    html = ''
+    for b in blocks:
+        t = b.get('type')
+        if t == 'p':
+            html += '<p>%s</p>' % E(b['text'])
+        elif t in ('ul', 'ol'):
+            html += '<%s>%s</%s>' % (t, ''.join('<li>%s</li>' % E(i) for i in b['items']), t)
+        elif t == 'table':
+            html += ('<table class="it-tab"><tr>%s</tr>%s</table>'
+                     % (''.join('<th>%s</th>' % E(h) for h in b['headers']),
+                        ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % E(c) for c in row) for row in b['rows'])))
+        elif t == 'callout':
+            html += '<div class="it-callout"><strong>%s</strong><p>%s</p></div>' % (E(b.get('title', 'Wichtig')), E(b['text']))
+    return html
+
+
+def pillar_body(x, arts_by_slug, pillars):
+    toc = ''.join('<li><a href="#%s">%s</a></li>' % (E(sec['id']), E(sec['heading'])) for sec in x['sections'])
+    secs = ''
+    for i, sec in enumerate(x['sections']):
+        img = sec['image']
+        loading = 'eager' if i == 0 else 'lazy'
+        secs += ('<section id="%s"><h2>%s</h2>'
+                 '<figure class="it-fig"><img src="/assets/editorial/pillars/%s" srcset="/assets/editorial/pillars/%s 800w, /assets/editorial/pillars/%s 1600w" '
+                 'sizes="(max-width:800px) 100vw, 900px" width="1600" height="900" alt="%s" loading="%s" decoding="async">'
+                 '<figcaption>%s · Intelligenz Technik (KI-generiert)</figcaption></figure>%s</section>'
+                 % (E(sec['id']), E(sec['heading']), E(img['file']), E(img['file'].replace('.jpg', '-800.jpg')),
+                    E(img['file']), E(img['alt']), loading, E(img['caption']), render_blocks(sec['blocks'])))
+    faq_html = ''.join('<h3>%s</h3><p>%s</p>' % (E(q['question']), E(q['answer'])) for q in x['faq'])
+    rel = [arts_by_slug[s] for s in x.get('related_articles', []) if s in arts_by_slug]
+    others = [o for o in pillars if o['slug'] != x['slug']]
+    sources = ''.join('<li><a href="%s" rel="noopener">%s</a> (abgerufen %s)</li>'
+                      % (E(s['url']), E(s['title']), E(s.get('accessed', ''))) for s in x['sources'])
+    return (CSS + '<main class="w"><nav aria-label="Brotkrumen"><a href="/technik/">Intelligenz Technik</a> / '
+            '<a href="/technik/%s/">%s</a> / Ratgeber</nav>' % (E(x['rubric_slug']), E(RUBRIC_LABEL.get(x['section'], 'Ratgeber')))
+            + '<div class="hero"><h1>%s</h1><p>%s</p></div>'
+            '<p class="it-answer"><strong>Kurz gesagt:</strong> %s</p>'
+            '<div class="it-take"><strong>Das Wichtigste</strong><ul>%s</ul></div>'
+            '<nav class="it-toc" aria-label="Inhaltsverzeichnis"><strong>Inhalt</strong><ol>%s</ol></nav>'
+            '%s'
+            '<h2>Häufige Fragen</h2>%s'
+            % (E(x['title']), E(x['dek']), E(x['short_answer']),
+               ''.join('<li>%s</li>' % E(t) for t in x['key_takeaways']), toc, secs, faq_html)
+            + ('<h2>Passende Artikel</h2>' + article_list(rel) if rel else '')
+            + '<h2>Weitere Ratgeber</h2>' + pillar_cards(others)
+            + '<h2>Quellen</h2><ul>%s</ul>' % sources
+            + '<p class="it-meta">Redaktion Intelligenz Technik, ein Teil von <a href="/">Intelligenz Welt</a> · '
+              '<a href="/technik/feed.xml">RSS-Feed</a> · <a href="/redaktion/">Redaktionelle Grundsätze</a></p></main>')
+
+
+def copy_pillar_images(out, root):
+    src = Path(root) / 'content' / 'images' / 'pillars'
+    if src.is_dir():
+        dst = Path(out) / 'assets' / 'editorial' / 'pillars'
+        dst.mkdir(parents=True, exist_ok=True)
+        for f in src.iterdir():
+            if f.is_file():
+                shutil.copy(f, dst / f.name)
+
+
+def patch_sitemap_pillars(out, base, pillars):
+    sm = Path(out) / 'sitemap.xml'
+    if not sm.exists():
+        return
+    x = sm.read_text(encoding='utf-8')
+    if 'xmlns:image' not in x:
+        x = x.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ', 1)
+    add = ''
+    for pil in pillars:
+        url = '%s/technik/%s/' % (base, pil['slug'])
+        if '<loc>%s</loc>' % url in x:
+            continue
+        imgs = ''.join('<image:image><image:loc>%s/assets/editorial/pillars/%s</image:loc>'
+                       '<image:title>%s</image:title><image:caption>%s</image:caption></image:image>'
+                       % (base, E(sec['image']['file']), E(sec['image']['alt']), E(sec['image']['caption']))
+                       for sec in pil['sections'])
+        add += '<url><loc>%s</loc>%s</url>' % (url, imgs)
+    if add:
+        sm.write_text(x.replace('</urlset>', add + '</urlset>'), encoding='utf-8')
+    elif 'xmlns:image' in x:
+        sm.write_text(x, encoding='utf-8')
+
+
+CHROME_CSS = """<style>
+.it-head{background:rgba(255,255,255,.96);border-bottom:1px solid rgba(15,35,55,.08);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.it-head .top{display:flex;align-items:center;gap:16px;padding:14px 0 0}
+.it-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#0f2337}
+.it-brand img{width:58px;height:58px}
+.it-word{font-size:31px;font-weight:850;letter-spacing:-.03em;line-height:1}
+.it-word b{color:#3888d8}
+.it-from{font-size:13px;color:#5b7186;margin-top:3px}
+.it-head .sp{flex:1}
+.it-search{display:flex;align-items:center;gap:8px;border:1px solid rgba(15,35,55,.1);border-radius:999px;padding:8px 8px 8px 16px}
+.it-search input{border:0;outline:0;font:inherit;font-size:14px;min-width:210px;background:none;color:#0f2337}
+.it-search button{border:0;background:#093a6a;color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.it-iwlink{font-size:14px;font-weight:700;color:#093a6a;text-decoration:none;white-space:nowrap}
+.it-mainnav{display:flex;gap:4px;margin-top:12px;flex-wrap:wrap}
+.it-mainnav a{padding:9px 14px;font-size:15px;font-weight:600;color:#0f2337;text-decoration:none;border-radius:10px 10px 0 0}
+.it-mainnav a.on{background:#093a6a;color:#fff}
+.it-mainnav a:hover{background:#eef6fd}.it-mainnav a.on:hover{background:#093a6a}
+.it-foot{background:#0f2337;color:#b9cbdd;margin-top:80px;padding:44px 0 28px;font-size:14px}
+.it-foot a{color:#cbd5e1;text-decoration:none}.it-foot a:hover{color:#fff}
+.it-foot .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.it-foot .brand{display:flex;align-items:center;gap:14px}
+.it-foot .brand img{width:52px;height:52px}
+.it-foot .word{font-size:26px;font-weight:850;letter-spacing:-.03em;color:#fff;line-height:1}
+.it-foot .word b{color:#3888d8}
+.it-foot .from{font-size:13px;color:#8fb6d9;margin-top:3px}
+.it-foot h4{color:#fff;margin:4px 0 12px;font-size:15px}
+.it-foot .cols a{display:block;margin:7px 0}
+.it-foot .base{border-top:1px solid rgba(255,255,255,.09);margin-top:30px;padding-top:16px;font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.it-foot .iw-consent-open{background:none;border:0;padding:0;margin:7px 0;font:inherit;color:#cbd5e1;cursor:pointer;text-align:left;display:block}
+@media(max-width:900px){.it-foot .cols{grid-template-columns:1fr 1fr}.it-search{display:none}.it-word{font-size:24px}.it-brand img{width:46px;height:46px}}
+@media(max-width:560px){.it-foot .cols{grid-template-columns:1fr}.it-iwlink{display:none}}
+</style>"""
+
+
+def technik_header(current='/technik/'):
+    items = [('/technik/', 'Übersicht')] + [('/technik/%s/' % slug, label) for _s, slug, label, _d, _t in RUBRICS]
+    nav = ''.join('<a href="%s"%s>%s</a>' % (h, ' class="on" aria-current="page"' if current == h else '', E(t))
+                  for h, t in items)
+    return (CHROME_CSS + '<header class="it-head"><div class="w"><div class="top">'
+            '<a class="it-brand" href="/technik/" aria-label="Intelligenz Technik, von Intelligenz Welt">'
+            '<img src="/assets/branding/technik/signet-color.svg" alt="" width="58" height="58">'
+            '<span><span class="it-word">Intelligenz <b>Technik</b></span>'
+            '<span class="it-from" style="display:block">von Intelligenz Welt</span></span></a>'
+            '<span class="sp"></span>'
+            '<form class="it-search" action="/suche/" method="get" role="search">'
+            '<label class="sr" for="it-q">Intelligenz Technik durchsuchen</label>'
+            '<input id="it-q" name="q" type="search" placeholder="Suche: FRITZ!Box, Windows, WhatsApp …">'
+            '<button type="submit">Suchen</button></form>'
+            '<a class="it-iwlink" href="/">Zu Intelligenz Welt →</a></div>'
+            '<nav class="it-mainnav" aria-label="Rubriken von Intelligenz Technik">' + nav + '</nav>'
+            '</div></header>')
+
+
+def technik_footer(pillars=()):
+    import datetime
+    year = datetime.datetime.now().year
+    rubrics = ''.join('<a href="/technik/%s/">%s</a>' % (slug, E(label)) for _s, slug, label, _d, _t in RUBRICS)
+    guides = ''.join('<a href="/technik/%s/">%s</a>' % (x['slug'], E(x['title'].split(':')[0])) for x in pillars[:6])
+    return ('<footer class="it-foot"><div class="w"><div class="cols"><div>'
+            '<a class="brand" href="/technik/" aria-label="Intelligenz Technik, von Intelligenz Welt">'
+            '<img src="/assets/branding/technik/signet-color.svg" alt="" width="52" height="52">'
+            '<span><span class="word">Intelligenz <b>Technik</b></span>'
+            '<span class="from" style="display:block">von Intelligenz Welt</span></span></a>'
+            '<p style="line-height:1.6;max-width:340px">ComputerWissen-Sparte von Intelligenz Welt. '
+            'Acht deutsche Artikel am Tag zu Windows, Linux, Handy, Sicherheit und Heimnetz.</p></div>'
+            '<div><h4>Rubriken</h4>' + rubrics + '</div>'
+            '<div><h4>Ratgeber</h4>' + guides + '</div>'
+            '<div><h4>Mehr</h4><a href="/">Intelligenz Welt</a><a href="/technik/feed.xml">RSS-Feed</a>'
+            '<a href="/presse/intelligenz-technik/">Pressekit</a><a href="/redaktion/">Redaktion</a>'
+            '<a href="/kontakt/">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a>'
+            '<button type="button" class="iw-consent-open" data-iw-consent-open>Datenschutzeinstellungen</button>'
+            '<span id="iw-consent-status" class="sr" role="status"></span></div>'
+            '</div><div class="base"><span>© %d Intelligenz Technik · von Intelligenz Welt</span>'
+            '<span>Herausgeber: <a href="/redakteur/philipp-paulik/" rel="author">Philipp Paulik</a></span></div>'
+            '</div></footer>' % year)
+
+
+def apply_chrome(out, pillars):
+    """Eigener Header/Footer nur auf /technik/-Seiten, Rest der Site bleibt Intelligenz Welt."""
+    base_dir = Path(out) / 'technik'
+    if not base_dir.is_dir():
+        return 0
+    n = 0
+    for f in base_dir.rglob('*.html'):
+        rel = '/' + f.relative_to(out).as_posix().replace('index.html', '')
+        t = f.read_text(encoding='utf-8')
+        i = t.find('<header')
+        j = t.find('</header>', i)
+        if i < 0 or j < 0:
+            continue
+        current = '/technik/'
+        for _s, slug, _l, _d, _t in RUBRICS:
+            if rel.startswith('/technik/%s/' % slug):
+                current = '/technik/%s/' % slug
+        t = t[:i] + technik_header(current) + t[j + len('</header>'):]
+        k = t.rfind('<footer')
+        m = t.find('</footer>', k)
+        if k >= 0 and m >= 0:
+            t = t[:k] + technik_footer(pillars) + t[m + len('</footer>'):]
+        t = t.replace('<meta property="og:site_name" content="Intelligenz Welt">',
+                      '<meta property="og:site_name" content="Intelligenz Technik">', 1)
+        t = t.replace('<link rel="alternate" type="application/rss+xml" title="Intelligenz Welt" href="/feed.xml">',
+                      '<link rel="alternate" type="application/rss+xml" title="Intelligenz Technik" href="/technik/feed.xml">', 1)
+        f.write_text(t, encoding='utf-8')
+        n += 1
+    return n
 
 
 def feed_xml(base, title, path, arts):
@@ -316,7 +544,9 @@ def copy_branding(out):
 
 def emit(page, out, base, root=None):
     arts = load_tech_articles(root or ROOT)
+    pillars = load_pillars(root or ROOT)
     copy_branding(out)
+    copy_pillar_images(out, root or ROOT)
     paths = ['/technik/', '/presse/', '/presse/intelligenz-welt/', '/presse/intelligenz-technik/']
     hub_ld = [{'@context': 'https://schema.org', **tech_org(base)},
               {'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': base + '/technik/',
@@ -328,12 +558,12 @@ def emit(page, out, base, root=None):
               {'@context': 'https://schema.org', **breadcrumb(base, [('/technik/', 'Intelligenz Technik')])}]
     page('/technik/', 'Intelligenz Technik: ComputerWissen zu Windows, Handy und Heimnetz',
          'Intelligenz Technik, ein Teil von Intelligenz Welt: Anleitungen, Warnungen und Kaufberatungen zu Windows, Linux, Software, Sicherheit, Smartphones, Hardware und Heimnetz.',
-         hub_body(arts), hub_ld, act='/technik/')
+         hub_body(arts, pillars), hub_ld, act='/technik/')
     for section, slug, label, desc, topics in RUBRICS:
         path = '/technik/%s/' % slug
         paths.append(path)
         rubric_arts = [a for a in arts if a['section'] == section]
-        body, faq = rubric_body(section, slug, label, desc, topics, rubric_arts)
+        body, faq = rubric_body(section, slug, label, desc, topics, rubric_arts, pillars)
         ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': base + path,
                'name': '%s | Intelligenz Technik' % label, 'url': base + path, 'inLanguage': 'de-DE',
                'publisher': {'@id': base + '/technik/#org'},
@@ -369,8 +599,29 @@ def emit(page, out, base, root=None):
            'name': 'Pressekit Intelligenz Technik', 'url': base + '/presse/intelligenz-technik/'},
           {'@context': 'https://schema.org', **breadcrumb(base, [('/presse/', 'Presse'), ('/presse/intelligenz-technik/', 'Intelligenz Technik')])}],
          act='/presse/')
+    arts_by_slug = {a['slug']: a for a in arts}
+    for pil in pillars:
+        path = '/technik/%s/' % pil['slug']
+        ld = [{'@context': 'https://schema.org', '@type': 'Article', '@id': base + path,
+               'headline': pil['title'], 'description': pil['dek'], 'inLanguage': 'de-DE',
+               'url': base + path, 'publisher': {'@id': base + '/technik/#org'},
+               'author': {'@type': 'Person', '@id': 'https://philipp-paulik.de/#person', 'name': 'Philipp Paulik'},
+               'image': [{'@type': 'ImageObject', 'url': '%s/assets/editorial/pillars/%s' % (base, sec['image']['file']),
+                          'width': 1600, 'height': 900, 'caption': sec['image']['caption']} for sec in pil['sections']],
+               'citation': [s['url'] for s in pil['sources']]},
+              {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+                  {'@type': 'Question', 'name': q['question'],
+                   'acceptedAnswer': {'@type': 'Answer', 'text': q['answer']}} for q in pil['faq']]},
+              {'@context': 'https://schema.org', **breadcrumb(base, [('/technik/', 'Intelligenz Technik'),
+                  ('/technik/%s/' % pil['rubric_slug'], RUBRIC_LABEL.get(pil['section'], 'Rubrik')),
+                  (path, pil['title'])])}]
+        page(path, '%s | Intelligenz Technik' % pil['title'], pil['dek'],
+             pillar_body(pil, arts_by_slug, pillars), ld, act='/technik/')
     write_press_zips(out)
     patch_sitemap(out, base, paths)
+    patch_sitemap_pillars(out, base, pillars)
+    chrome_pages = apply_chrome(out, pillars)
+    print('iw_technik: chrome on %d technik pages' % chrome_pages)
     patch_llms(out, base)
-    print('iw_technik: %d pages, %d technik articles' % (len(paths), len(arts)))
+    print('iw_technik: %d pages, %d technik articles, %d pillars' % (len(paths) + len(pillars), len(arts), len(pillars)))
     return paths

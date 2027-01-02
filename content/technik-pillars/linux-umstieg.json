@@ -1,0 +1,424 @@
+{
+ "slug": "linux-umstieg",
+ "title": "Linux Umstieg nach Windows 10: Mint installieren, altes Laptop retten",
+ "dek": "Windows 10 Support Ende, Windows 11 nicht kompatibel? Linux Mint installieren, Daten sichern, Dual Boot und Programme: der ehrliche Umstieg für Anfänger.",
+ "keyword": "Linux Umstieg nach Windows 10",
+ "section": "technik-betriebssysteme",
+ "rubric_slug": "betriebssysteme",
+ "short_answer": "Der Support für Windows 10 endete laut Microsoft am 14. Oktober 2025, der PC läuft weiter, bekommt aber ohne ESU keine Sicherheitsupdates mehr. Ist Windows 11 wegen TPM 2.0, Secure Boot oder Prozessor nicht möglich, ist Linux Mint für viele alte Laptops der ruhigste Weg: Das Projekt nennt 2 GB RAM und 20 GB Speicher als Minimum, für bequemes Arbeiten sind 4 GB RAM und mehr Speicher sinnvoll. Erst Daten sichern, dann Linux vom USB-Stick live testen, erst danach installieren oder per Dual Boot neben Windows einrichten.",
+ "key_takeaways": [
+  "Windows 10 bekommt seit dem 14. Oktober 2025 keine regulären Sicherheitsupdates mehr, ESU für Privatanwender läuft laut Microsoft bis 12. Oktober 2027 und ist nur eine Brücke.",
+  "Windows 11 scheitert oft an TPM 2.0, Secure Boot, UEFI oder einem nicht unterstützten Prozessor, nicht an fehlender Rechenleistung im Alltag.",
+  "Linux Mint nennt 2 GB RAM und 20 GB Speicher als Minimum und Support bis 2031 für die aktuelle Langzeitversion, Ubuntu Desktop 26.04 LTS braucht laut Canonical mindestens 25 GB Speicherplatz.",
+  "Vor jedem Umstieg Daten auf ein externes Laufwerk sichern und die Sicherung öffnen und prüfen, der USB-Stick für die Installation wird gelöscht.",
+  "Dual Boot senkt das Risiko für Anfänger, ersetzt aber kein Backup, weil Partitionen und Bootloader beide Systeme betreffen."
+ ],
+ "sections": [
+  {
+   "id": "windows-10-support-ende",
+   "heading": "Windows 10 Support Ende: Was seit dem 14. Oktober 2025 gilt",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Microsoft sagt es ohne Umweg: Der Support für Windows 10 endete am 14. Oktober 2025. Seitdem gibt es für normale Windows-10-PCs keine Softwareupdates, keine Sicherheitskorrekturen und keine technische Hilfe mehr vom Hersteller. Der Computer geht nicht kaputt und startet weiter wie gewohnt, aber neu entdeckte Sicherheitslücken im Betriebssystem bleiben offen. Genau darin liegt das Risiko, nicht in einem plötzlichen Stillstand."
+    },
+    {
+     "type": "p",
+     "text": "Für Privatanwender bietet Microsoft Extended Security Updates, kurz ESU, als Übergang an. Eingeschriebene Geräte mit Windows 10 Version 22H2 erhalten laut Microsoft kritische und wichtige Sicherheitsupdates bis zum 12. Oktober 2027. ESU bringt keine neuen Funktionen und keinen normalen Support. Microsoft nennt drei Wege zur Anmeldung: ohne Zusatzkosten bei synchronisierten PC-Einstellungen, gegen 1000 Microsoft-Rewards-Punkte oder als einmaliger Kauf für 30 US-Dollar zuzüglich Steuer, wobei Bedingungen je Region abweichen können. Das ist eine Herstellerangabe und eine befristete Brücke, keine Dauerlösung."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Weg",
+      "Für wen",
+      "Grenze"
+     ],
+     "rows": [
+      [
+       "Windows 11 Upgrade",
+       "PC erfüllt alle Anforderungen",
+       "TPM 2.0, Secure Boot, UEFI und unterstützter Prozessor nötig"
+      ],
+      [
+       "ESU bis 12. Oktober 2027",
+       "Wer noch Zeit braucht",
+       "Nur Sicherheitsupdates, keine Funktionen, danach endet auch diese Brücke"
+      ],
+      [
+       "Linux Umstieg",
+       "Altes Laptop oder PC ohne Windows-11-Freigabe",
+       "Programme und Gewohnheiten ändern sich, Vorbereitung nötig"
+      ],
+      [
+       "Neuer PC",
+       "Defekte oder sehr schwache Hardware",
+       "Kosten und Elektroschrott, obwohl das Gerät oft noch arbeitet"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Nicht einfach weiterlaufen lassen",
+     "text": "Ein Virenscanner ersetzt keine Sicherheitsupdates des Betriebssystems. Wer Windows 10 ohne ESU weiter nutzt, sollte das Gerät nicht für Banking, wichtige Konten oder unbekannte Downloads verwenden und den Umstieg fest einplanen."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-hero.jpg",
+    "alt": "Linux Umstieg nach Windows 10: Weggabelung im Abendlicht als Symbol für den Neustart",
+    "caption": "Nach dem Windows 10 Support Ende führt der Weg weiter, nur eben mit einem anderen System. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "windows-11-nicht-kompatibel",
+   "heading": "Windows 11 nicht kompatibel: TPM 2.0 und Prozessor prüfen",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Viele Rechner wären für Browser, Office und Video noch schnell genug und scheitern trotzdem an der Windows-11-Prüfung. Microsoft nennt als Minimum einen Prozessor mit 1 GHz und mindestens zwei Kernen, 4 GB RAM, 64 GB Speicher, UEFI-Firmware mit Secure-Boot-Fähigkeit, TPM in Version 2.0, eine DirectX-12-Grafikkarte und ein Display über 9 Zoll mit mindestens 720p. Dazu kommt die Liste unterstützter Prozessoren, die in der Kurzform oft untergeht."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "PC-Integritätsprüfung von Microsoft öffnen und das genaue Ergebnis lesen, statt nur die Ablehnung zu sehen.",
+      "Prüfen, ob TPM 2.0 und Secure Boot im UEFI nur ausgeschaltet sind, viele Geräte bringen beides schon mit.",
+      "Prozessormodell notieren und mit Microsofts unterstützten Prozessoren abgleichen, Takt und Kernzahl allein reichen nicht.",
+      "Vor Firmwareänderungen den BitLocker-Wiederherstellungsschlüssel außerhalb des PCs sichern, falls Laufwerkverschlüsselung aktiv ist.",
+      "Wenn der Prozessor nicht unterstützt wird, keine Registry-Tricks als Dauerlösung einplanen, sondern Linux testen oder ESU als Brücke nutzen."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Der ehrliche Punkt: Ein erzwungenes Windows 11 auf nicht unterstützter Hardware kann laufen, Microsoft garantiert dafür aber keine Updates und keinen Support bei Kompatibilitätsproblemen. Für einen Rechner, der noch Jahre zuverlässig arbeiten soll, ist ein unterstütztes Linux meist die ruhigere Entscheidung als ein System, das bei jedem großen Update zur Zitterpartie wird."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-1.jpg",
+    "alt": "Windows 11 nicht kompatibel: verschlossene Tür mit zwei Schlössern im Abendlicht",
+    "caption": "TPM 2.0 und Prozessorliste entscheiden, ob Windows 11 überhaupt eine Option ist. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "linux-fuer-anfaenger",
+   "heading": "Linux für Anfänger: Welche Distribution passt zu Windows-Umsteigern?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Für den ersten Umstieg zählt nicht die längste Funktionsliste, sondern ein vertrauter Desktop, gute Dokumentation und eine lange Supportzeit. Linux Mint ist dafür der Klassiker: Die aktuelle Langzeitversion wird laut Projekt bis 2031 unterstützt, die Cinnamon-Oberfläche erinnert mit Menü, Taskleiste und Fensterknöpfen an gewohnte Windows-Abläufe, ohne Windows zu kopieren. Ubuntu Desktop ist die bekannteste Alternative mit großer Community, fühlt sich mit seiner Oberfläche aber deutlicher anders an."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "System",
+      "Minimum laut Projekt",
+      "Stärke",
+      "Eher nicht, wenn"
+     ],
+     "rows": [
+      [
+       "Linux Mint Cinnamon",
+       "2 GB RAM, 20 GB Speicher, 1024 mal 768 Auflösung",
+       "Vertrauter Desktop, ruhige Updates, Support bis 2031",
+       "Du die neueste Software sofort brauchst"
+      ],
+      [
+       "Ubuntu Desktop 26.04 LTS",
+       "Mindestens 25 GB Speicherplatz, USB-Stick ab 8 GB empfohlen",
+       "Große Community, viele Anleitungen, LTS-Basis",
+       "Das Laptop nur 4 GB RAM oder eine alte Festplatte hat"
+      ],
+      [
+       "Linux Mint Xfce",
+       "Gleiche Basis wie Mint, leichtere Oberfläche",
+       "Alte Hardware, schwache Grafik",
+       "Du viele Effekte und moderne Fensteranimationen willst"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Die Mindestwerte sind Hersteller- beziehungsweise Projektangaben und keine Komfortversprechen. Mit 2 GB RAM startet Mint, aber Browser mit vielen Tabs, Videotelefonie und Office gleichzeitig machen wenig Freude. Für bequemes Arbeiten sind 4 GB RAM die Untergrenze, 8 GB sind entspannter. Eine SSD verändert das Gefühl stärker als jede Distribution: Startzeiten, Updates und Programmstarts werden spürbar kürzer."
+    },
+    {
+     "type": "callout",
+     "title": "Unsere Empfehlung für den Anfang",
+     "text": "Linux Mint Cinnamon für die meisten Windows-Umsteiger, Mint Xfce für sehr alte Geräte, Ubuntu LTS für alle, die bewusst eine andere Oberfläche und die größte Anleitungssammlung wollen."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-2.jpg",
+    "alt": "Linux für Anfänger: kleine Brücke über einen Bach im warmen Abendlicht",
+    "caption": "Eine gute Distribution für Anfänger ist eine Brücke, kein Sprung ins kalte Wasser. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "altes-laptop-schneller",
+   "heading": "Altes Laptop schneller machen: Was Linux wirklich bringt",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Linux macht aus einem alten Laptop keinen neuen Rechner, aber es nimmt ihm Ballast. Weniger Hintergrunddienste, ein schlankerer Desktop und Updates ohne große Zwangspausen lassen sich im Alltag deutlich spüren, besonders auf Geräten mit 4 bis 8 GB RAM. Der größte Sprung kommt fast immer von einer SSD, falls noch eine rotierende Festplatte verbaut ist. Wer nur das System wechselt und die alte Festplatte behält, verschenkt einen Teil des Effekts."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "SSD statt Festplatte: größter einzelner Geschwindigkeitsschub bei Start und Programmstarts.",
+      "RAM prüfen: 4 GB gehen für Browser und Office, 8 GB machen Multitasking deutlich ruhiger.",
+      "Akku ehrlich bewerten: Linux repariert keinen verschlissenen Akku, Laufzeit bleibt hardwareabhängig.",
+      "Grafiktreiber im Live-Test prüfen: Auflösung, externe Monitore und Videowiedergabe vor der Installation testen.",
+      "WLAN, Bluetooth, Kamera, Mikrofon, Drucker und Scanner im Live-System einmal wirklich benutzen."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Grenzen gibt es auch: Spezialsoftware für Steuer, CAD, Musikproduktion oder bestimmte Spiele kann unter Linux fehlen oder nur mit Umwegen laufen. Deshalb gehört vor den Umstieg eine ehrliche Programmliste. Was täglich gebraucht wird, muss auf dem neuen System einen Platz haben, sonst wird aus dem geretteten Laptop ein Frustgerät."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-3.jpg",
+    "alt": "Altes Laptop schneller mit Linux: älteres Notebook auf einer Holzbank im Abendlicht",
+    "caption": "Alte Hardware bekommt mit schlankem System und SSD oft ein zweites Leben. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "daten-sichern",
+   "heading": "Daten sichern vor dem Umstieg: Backup, das wirklich zählt",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Der gefährlichste Moment beim Linux Umstieg ist nicht die Installation, sondern die falsche Partition oder der gelöschte USB-Stick mit den einzigen Fotos. Canonical weist in seiner Ubuntu-Anleitung ausdrücklich darauf hin, Dateien vorher auf ein anderes Laufwerk zu sichern und auch den USB-Stick zu leeren beziehungsweise dessen Daten zu sichern, weil er bei der Erstellung des Installationsmediums gelöscht wird. Diese Warnung gilt für jede Distribution."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Alle wichtigen Ordner auf eine externe Festplatte oder SSD kopieren: Dokumente, Bilder, Desktop, Downloads und versteckte Projektordner prüfen.",
+      "Browserdaten über das Browserkonto synchronisieren oder Lesezeichen und Passwörter sicher exportieren, Passwort-Manager vorher einrichten.",
+      "E-Mail, Kalender und Kontakte klären: Liegen sie in der Cloud oder nur lokal im alten Programm?",
+      "Installationsdateien und Lizenzschlüssel wichtiger Programme notieren, Zwei-Faktor-Codes und Wiederherstellungsschlüssel außerhalb des PCs sichern.",
+      "Die Sicherung an einem zweiten Gerät öffnen und stichprobenartig Dateien öffnen, ein ungeprüftes Backup ist nur eine Hoffnung.",
+      "Erst danach den USB-Stick für Linux erstellen und bei der Auswahl des Laufwerks zweimal hinsehen."
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Die Zwei-Kopien-Regel",
+     "text": "Wichtige Daten gehören vor dem Umstieg an zwei Orte, zum Beispiel externe SSD plus Cloud oder zweite Festplatte. Die interne Platte des Laptops zählt nicht mit, sie wird verändert."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-4.jpg",
+    "alt": "Daten sichern vor Linux Umstieg: externe Festplatte und Kabel auf Holz im Abendlicht",
+    "caption": "Erst sichern, dann installieren: Das Backup ist der wichtigste Schritt. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "linux-mint-installieren",
+   "heading": "Linux Mint installieren: Vom USB-Stick bis zum ersten Start",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Die Installation selbst ist heute der einfachste Teil. Entscheidend ist die Reihenfolge: ISO nur von der offiziellen Projektseite laden, Prüfsumme kontrollieren, USB-Stick erstellen, live testen, dann erst installieren. Das Live-System läuft vom Stick, ohne die interne Platte zu verändern, und zeigt ehrlich, ob WLAN, Ton, Grafik und Eingabegeräte funktionieren."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Linux Mint Cinnamon oder Xfce von der offiziellen Downloadseite laden und die SHA-256-Prüfsumme mit der veröffentlichten Summe vergleichen.",
+      "USB-Stick mit einem Image-Werkzeug wie balenaEtcher oder Rufus beschreiben, der Stick wird dabei vollständig gelöscht.",
+      "Vom USB-Stick starten, dafür beim Einschalten das Bootmenü öffnen, je nach Hersteller oft F12, Escape, F2 oder F10.",
+      "Live-System ausprobieren: WLAN verbinden, Video abspielen, Drucker suchen, externe Maus, Kamera und Mikrofon testen.",
+      "Installer starten, Sprache, Zeitzone und Tastatur wählen und die Installationsart bewusst entscheiden: daneben für Dual Boot oder ganze Platte für den reinen Linux-Rechner.",
+      "Benutzerkonto mit starkem Passwort anlegen, Festplattenverschlüsselung nur aktivieren, wenn die Passphrase sicher außerhalb des Geräts gespeichert ist.",
+      "Nach dem Neustart zuerst alle Updates einspielen, dann Treiberverwaltung öffnen und empfohlene Treiber prüfen."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Unser ausführlicher Einzelartikel [Windows 10 auf Linux wechseln](/technik/betriebssysteme/windows-10-auf-linux-wechseln/) ordnet den Umstieg noch einmal kompakt ein. Diese Pillar-Seite geht tiefer in Vorbereitung, Dual Boot und Programmwechsel, damit aus dem ersten Versuch ein System für Jahre wird."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-5.jpg",
+    "alt": "Linux Mint installieren: USB-Stick neben einem Wegweiser ohne Schrift im Abendlicht",
+    "caption": "Vom USB-Stick live testen, dann installieren: so bleibt der Umstieg kontrolliert. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "dual-boot",
+   "heading": "Dual Boot: Linux neben Windows installieren ohne kalten Sprung",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Dual Boot heißt: Windows und Linux teilen sich einen Rechner, beim Start wählst du das System. Für Anfänger ist das ein guter Übergang, weil vertraute Programme erreichbar bleiben, während der Alltag schon auf Linux läuft. Ubuntu beschreibt diese Option im Installer als Installation neben dem vorhandenen System, wobei vorhandene Dateien erhalten bleiben sollen. Trotzdem bleibt es ein Eingriff in Partitionen und Bootloader."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Vorher in Windows Speicher freigeben und die Windows-Partition aus Windows heraus verkleinern, nicht raten, wie viel Platz frei ist.",
+      "BitLocker-Status prüfen und Wiederherstellungsschlüssel sichern, verschlüsselte Windows-Partitionen können den Installer stoppen.",
+      "Schnellstart in Windows deaktivieren, damit Dateisysteme sauber geschlossen werden und Linux nicht auf halb offene Partitionen trifft.",
+      "Für Linux realistisch Platz einplanen: System, Updates, Programme und eigene Dateien brauchen mehr als das nackte Minimum.",
+      "Nach der Installation beide Systeme einmal starten und Updates in beiden einspielen, bevor der Alltag beginnt."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Dual Boot ist kein Dauerzustand für jeden. Wer nach einigen Wochen nur noch Linux startet, kann Windows später entfernen und den Platz freigeben. Wer ein Windows-Programm beruflich braucht, behält die Zweiteilung oder nutzt eine virtuelle Maschine. Wichtig ist nur, dass Windows 10 ohne ESU nicht aus Gewohnheit zum Hauptsystem fürs Netz wird."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-6.jpg",
+    "alt": "Dual Boot Linux neben Windows: zwei Wege, die sich an einer Brücke treffen",
+    "caption": "Dual Boot lässt beide Systeme auf einem Rechner, die Wahl fällt beim Start. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "programme-alternativen",
+   "heading": "Linux Programme und Alternativen: Office, Browser, Foto und Co.",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Der Umstieg gelingt selten an der Oberfläche und fast immer an den Programmen. Die gute Nachricht: Für die meisten Alltagsaufgaben gibt es ausgereifte Linux-Programme, oft kostenlos und ohne Konto. Die ehrliche Nachricht: Nicht jede Windows-Software hat einen gleichwertigen Ersatz, und Dateiformate aus dem Büro können in Details abweichen. Deshalb wird die Programmliste vor der Installation geschrieben, nicht danach."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Aufgabe",
+      "Windows-Gewohnheit",
+      "Linux-Weg",
+      "Achtung"
+     ],
+     "rows": [
+      [
+       "Office",
+       "Microsoft Office",
+       "LibreOffice",
+       "Komplexe Formatierungen und Makros vorher mit echten Dateien testen"
+      ],
+      [
+       "Browser",
+       "Edge oder Chrome",
+       "Firefox oder Chromium",
+       "Passwörter und Lesezeichen über Konto oder Export mitnehmen"
+      ],
+      [
+       "E-Mail",
+       "Outlook",
+       "Thunderbird oder Webmail",
+       "Lokale Archive exportieren, Kalender und Kontakte getrennt prüfen"
+      ],
+      [
+       "Foto",
+       "Photoshop oder Lightroom",
+       "GIMP, darktable, RawTherapee",
+       "Arbeitsablauf ändert sich, Presets sind nicht immer übertragbar"
+      ],
+      [
+       "Video",
+       "Premiere oder DaVinci Resolve",
+       "Kdenlive oder DaVinci Resolve für Linux",
+       "Grafiktreiber und Codec-Unterstützung im Live-Test prüfen"
+      ],
+      [
+       "Spiele",
+       "Steam unter Windows",
+       "Steam für Linux mit Proton",
+       "Nicht jedes Spiel läuft, Anti-Cheat kann blockieren"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Für Office lohnt sich unser eigener Blick auf [LibreOffice als kostenlose Office-Alternative](/technik/software-office/libreoffice-kostenlose-office-alternative/), bevor du dich festlegst. Entscheidend ist ein Test mit deinen echten Dokumenten: Tabellen mit Formeln, Präsentationen mit eigenen Schriften und PDFs, die exakt gleich aussehen müssen. Wer das vorher prüft, erlebt nach dem Umstieg keine bösen Überraschungen."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-7.jpg",
+    "alt": "Linux Programme Alternativen: Werkzeugkasten mit geordneten Werkzeugen im Abendlicht",
+    "caption": "Für fast jede Aufgabe gibt es ein passendes Werkzeug, man muss es nur vorher auswählen. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  },
+  {
+   "id": "erste-woche",
+   "heading": "Erste Woche mit Linux: Updates, Sicherheit und ruhiger Alltag",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nach der Installation zählt Routine statt Bastelei. Updates kommen bei Mint und Ubuntu zentral über die Aktualisierungsverwaltung, neue Programme über die Softwareverwaltung des Systems. Das ist sicherer als Downloads von beliebigen Webseiten und für Anfänger der wichtigste Unterschied zu alten Windows-Gewohnheiten. Ein Virenscanner ist für normale Desktop-Nutzung unter Linux nicht der Dreh- und Angelpunkt, regelmäßige Updates und ein waches Auge bei Anhängen und Downloads bleiben es trotzdem."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Alle Systemupdates einspielen und den Rechner danach einmal neu starten.",
+      "Automatische Sicherheitsupdates aktivieren, wo die Distribution sie anbietet, und die Aktualisierungsverwaltung wöchentlich öffnen.",
+      "Backup-Ziel einrichten, zum Beispiel externe SSD, und eine erste Sicherung des neuen Systems anlegen.",
+      "Drucker, Scanner, Bluetooth-Geräte und externe Monitore in Ruhe einrichten, nicht erst vor dem ersten Termin.",
+      "Passwort-Manager und Zwei-Faktor-Authentifizierung für wichtige Konten prüfen, dazu passt unser Artikel [Passwort-Manager einrichten und sicher nutzen](/technik/sicherheit-datenschutz/passwort-manager-einrichten-sicher-nutzen/).",
+      "Nach einer Woche ehrlich Bilanz ziehen: Was fehlt, was nervt, was läuft besser als unter Windows 10?"
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Wer so vorgeht, verwandelt ein angeblich zu altes Laptop in einen ruhigen, unterstützten Alltagsrechner. Der Linux Umstieg ist kein Glaubenswechsel, sondern eine praktische Antwort auf ein Supportende, das Microsoft selbst auf den 14. Oktober 2025 datiert hat. Mit Backup, Live-Test und Dual Boot als Sicherheitsnetz bleibt das Risiko klein und der Gewinn groß: ein Gerät, das weiterarbeitet, statt im Schrank zu landen."
+    }
+   ],
+   "image": {
+    "file": "linux-umstieg-8.jpg",
+    "alt": "Erste Woche mit Linux: ruhiger Sonnenaufgang über einem Weg mit Brücke",
+    "caption": "Nach dem Umstieg zählt Routine: Updates, Backup und ein ruhiger Alltag. Bild: Intelligenz Technik (KI-generiert)"
+   }
+  }
+ ],
+ "faq": [
+  {
+   "question": "Ist Windows 10 nach dem Support Ende noch sicher?",
+   "answer": "Ohne ESU bekommt Windows 10 seit dem 14. Oktober 2025 keine Sicherheitsupdates mehr. Der PC funktioniert weiter, neu entdeckte Lücken bleiben aber offen. Mit ESU erhalten eingeschriebene Privatanwender laut Microsoft kritische und wichtige Sicherheitsupdates bis zum 12. Oktober 2027."
+  },
+  {
+   "question": "Was ist das beste Linux für Anfänger nach Windows 10?",
+   "answer": "Für die meisten Umsteiger Linux Mint Cinnamon, weil die Oberfläche vertraut wirkt und die aktuelle Langzeitversion laut Projekt bis 2031 unterstützt wird. Für sehr alte Geräte ist Mint Xfce leichter, Ubuntu LTS passt, wenn du eine andere Oberfläche und die größte Anleitungssammlung willst."
+  },
+  {
+   "question": "Wie viel RAM braucht Linux Mint mindestens?",
+   "answer": "Das Projekt nennt 2 GB RAM und 20 GB Speicher als Minimum. Für bequemes Arbeiten mit Browser, Office und Videotelefonie sind 4 GB RAM die praktische Untergrenze, 8 GB sind entspannter. Eine SSD hilft zusätzlich deutlich."
+  },
+  {
+   "question": "Kann ich Linux neben Windows installieren?",
+   "answer": "Ja, als Dual Boot wählst du beim Start zwischen Windows und Linux. Vorher Daten sichern, BitLocker-Schlüssel notieren, Schnellstart deaktivieren und genug Platz freigeben. Dual Boot ersetzt kein Backup."
+  },
+  {
+   "question": "Bleiben meine Dateien beim Linux Umstieg erhalten?",
+   "answer": "Nur wenn du sie vorher sicherst oder bewusst eine Installation neben Windows wählst. Bei der Option ganze Platte löschen ist alles weg. Deshalb gehört ein geprüftes Backup auf ein externes Laufwerk vor jeden Umstieg."
+  },
+  {
+   "question": "Laufen meine Windows Programme unter Linux?",
+   "answer": "Viele Alltagsprogramme haben Linux-Versionen oder gute Alternativen wie LibreOffice, Firefox und Thunderbird. Spezialsoftware und manche Spiele laufen nicht oder nur mit Umwegen. Schreibe vor der Installation deine Programmliste und teste Alternativen mit echten Dateien."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Microsoft: End of support for Windows 10",
+   "url": "https://support.microsoft.com/help/917607",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Microsoft: Windows 11 Specs and System Requirements",
+   "url": "https://www.microsoft.com/windows/windows-11-specifications",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Linux Mint Blog: Linux Mint 27 Adrien, Systemanforderungen und Support bis 2031",
+   "url": "https://blog.linuxmint.com/?p=5120",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Ubuntu Desktop Dokumentation: Install Ubuntu Desktop",
+   "url": "https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "related_articles": [
+  "windows-10-auf-linux-wechseln",
+  "libreoffice-kostenlose-office-alternative",
+  "passwort-manager-einrichten-sicher-nutzen",
+  "windows-update-haengt-schlaegt-fehl"
+ ]
+}
