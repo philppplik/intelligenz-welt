@@ -53,7 +53,17 @@ CSS = ('<style>.it-hero{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
        '.it-answer{background:#eef6fd;border:1px solid rgba(15,35,55,.09);border-radius:12px;padding:16px 18px}'
        '.it-dl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.it-dl a{border:1px solid rgba(15,35,55,.14);border-radius:10px;padding:9px 14px;font-weight:600}'
        '.it-logo{max-width:520px;width:100%;height:auto}.it-dark{background:#093A6A;border-radius:14px;padding:22px}.it-dark img{max-width:520px;width:100%}'
-       'table.it-colors{border-collapse:collapse}table.it-colors td{padding:8px 14px 8px 0}.it-sw{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-5px;margin-right:8px}</style>')
+       'table.it-colors{border-collapse:collapse}table.it-colors td{padding:8px 14px 8px 0}.it-sw{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:-5px;margin-right:8px}'
+       '.it-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.it-nav a{font-size:14px;font-weight:600;padding:8px 15px;border:1px solid rgba(15,35,55,.1);border-radius:999px;background:#fff}'
+       '.it-nav a:hover{border-color:#3888D8;color:#093A6A}.it-nav a.on{background:#093A6A;color:#fff;border-color:#093A6A}'
+       '.it-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin:20px 0}'
+       '.it-acard{display:block;border:1px solid rgba(15,35,55,.09);border-radius:16px;overflow:hidden;background:#fff;transition:box-shadow .15s,transform .15s}'
+       '.it-acard:hover{box-shadow:0 10px 30px rgba(9,58,106,.14);transform:translateY(-2px)}'
+       '.it-acard img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eef6fd}'
+       '.it-acard .cb{padding:16px 18px 18px}.it-acard h3{margin:6px 0 6px;font-size:18px;line-height:1.3}'
+       '.it-acard p{color:var(--mut);margin:0;font-size:14px;line-height:1.5}'
+       '.it-tag{display:inline-block;font-size:12px;font-weight:700;color:#093A6A;background:#e3effb;padding:2px 9px;border-radius:999px}'
+       '@media(max-width:800px){.it-cards{grid-template-columns:1fr}.it-hero img{width:96px;height:96px}}</style>')
 
 
 def load_tech_articles(root=ROOT, now=None):
@@ -97,13 +107,28 @@ def tech_org(base):
             'publishingPrinciples': base + '/redaktion/', 'correctionsPolicy': base + '/korrekturen/'}
 
 
+RUBRIC_LABEL = {s: label for s, _slug, label, _d, _t in RUBRICS}
+
+
+def rubric_nav(current=None):
+    links = ['<a href="/technik/"%s>Übersicht</a>' % (' class="on" aria-current="page"' if current is None else '')]
+    for _s, slug, label, _d, _t in RUBRICS:
+        links.append('<a href="/technik/%s/"%s>%s</a>' % (
+            slug, ' class="on" aria-current="page"' if current == slug else '', E(label)))
+    return '<nav class="it-nav" aria-label="Rubriken von Intelligenz Technik">%s</nav>' % ''.join(links)
+
+
 def article_list(arts):
     if not arts:
         return '<p>Noch keine Artikel. Die ersten Beiträge erscheinen in Kürze.</p>'
-    items = ''.join(
-        '<li><a href="%s">%s</a><p>%s</p><span class="it-meta">%s · Philipp Paulik</span></li>'
-        % (article_path(a), E(a['title']), E(a['dek']), a['_pub'].strftime('%d.%m.%Y')) for a in arts)
-    return '<ul class="it-list">%s</ul>' % items
+    cards = ''.join(
+        '<a class="it-acard" href="%s"><img src="/assets/editorial/%s-800.jpg" width="800" height="450" alt="%s" loading="lazy" decoding="async">'
+        '<div class="cb"><span class="it-tag">%s</span><h3>%s</h3><p>%s</p>'
+        '<p class="it-meta" style="margin-top:8px">%s · Philipp Paulik</p></div></a>'
+        % (article_path(a), a['slug'], E((a.get('hero') or {}).get('alt') or a['title']),
+           E(RUBRIC_LABEL.get(a['section'], 'Intelligenz Technik')), E(a['title']), E(a['dek']),
+           a['_pub'].strftime('%d.%m.%Y')) for a in arts)
+    return '<div class="it-cards">%s</div>' % cards
 
 
 def rubric_cards():
@@ -120,6 +145,7 @@ def hub_body(arts):
             '<div><h1>Intelligenz Technik</h1><p class="it-sub">ein Teil von Intelligenz Welt</p>'
             '<p>ComputerWissen ohne Fachchinesisch: Windows, Linux, Software, Sicherheit, Smartphones, Hardware und Heimnetz. '
             'Anleitungen, Warnungen und Kaufberatungen mit Quellen und klaren Schritten.</p></div></div>'
+            + rubric_nav() +
             '<p class="it-answer"><strong>Kurz gesagt:</strong> Intelligenz Technik beantwortet die Fragen, die am PC, Handy und Router wirklich auftauchen, '
             'und verlinkt bei KI-Themen zurück auf <a href="/">Intelligenz Welt</a>.</p>'
             + rubric_cards() +
@@ -136,16 +162,16 @@ def rubric_body(section, slug, label, desc, topics, arts):
     ]
     faq_html = ''.join('<h3>%s</h3><p>%s</p>' % (E(q), E(a)) for q, a in faq)
     others = ''.join('<li><a href="/technik/%s/">%s</a></li>' % (s, E(l)) for _sec, s, l, _d, _t in RUBRICS if s != slug)
-    return (CSS + '<main class="w"><nav aria-label="Brotkrumen"><a href="/technik/">Intelligenz Technik</a> / %s</nav>'
-            '<div class="hero"><h1>%s</h1><p>%s</p></div>'
+    return (CSS + ('<main class="w"><nav aria-label="Brotkrumen"><a href="/technik/">Intelligenz Technik</a> / %s</nav>' % E(label)) + rubric_nav(slug) +
+            ('<div class="hero"><h1>%s</h1><p>%s</p></div>'
             '<p class="it-answer"><strong>Kurz gesagt:</strong> %s</p>'
             '<h2>Typische Themen</h2><ul>%s</ul>'
             '<h2>Artikel</h2>%s'
             '<h2>Häufige Fragen</h2>%s'
             '<h2>Weitere Rubriken</h2><ul>%s</ul>'
             '<p><a href="/technik/%s/feed.xml">RSS-Feed dieser Rubrik</a> · <a href="/technik/">Alle Rubriken</a></p></main>'
-            % (E(label), E(label), E(desc), E(desc),
-               ''.join('<li>%s</li>' % E(t) for t in topics), article_list(arts), faq_html, others, slug)), faq
+            % (E(label), E(desc), E(desc),
+               ''.join('<li>%s</li>' % E(t) for t in topics), article_list(arts), faq_html, others, slug))), faq
 
 
 def press_hub_body():
