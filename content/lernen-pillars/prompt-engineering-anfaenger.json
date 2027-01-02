@@ -1,0 +1,484 @@
+{
+ "slug": "prompt-engineering-anfaenger",
+ "title": "Prompt Engineering für Anfänger: Gute Prompts schreiben mit Formel und Beispielen",
+ "dek": "Prompt Engineering für Anfänger einfach erklärt: Mit der Formel aus Rolle, Aufgabe, Kontext und Format schreiben Sie bessere Prompts für ChatGPT und Co.",
+ "keyword": "Prompt Engineering für Anfänger",
+ "section": "lernen-prompting",
+ "rubric_slug": "prompting",
+ "short_answer": "Prompt Engineering bedeutet, einer KI klare Anweisungen zu geben, statt nur eine kurze Frage zu stellen. Für Anfänger reicht die Formel Rolle plus Aufgabe plus Kontext plus Format. Sagen Sie, als wer die KI antworten soll, was zu tun ist, welche Informationen und Grenzen gelten und wie die Antwort aussehen soll. Bei Bedarf kommen zwei bis drei Beispiele dazu. Danach prüfen Sie das Ergebnis und verbessern den Prompt in kleinen Schritten. Diese Grundidee empfehlen auch OpenAI, Anthropic und Google in ihren offiziellen Anleitungen.",
+ "key_takeaways": [
+  "Ein guter Prompt nennt Rolle, Aufgabe, Kontext und Format. Fehlt ein Teil, muss die KI raten.",
+  "Konkrete Angaben schlagen vage Wünsche: maximal 80 Wörter und drei Stichpunkte statt nur kurz.",
+  "Beispiele steuern Ton und Struktur am stärksten. Anthropic empfiehlt für Claude laut Herstellerangabe 3 bis 5 Beispiele.",
+  "Große Aufgaben teilen Sie in Schritte oder mehrere Prompts. So bleibt jede Antwort prüfbar.",
+  "Prompt Engineering ist ein Kreislauf aus Schreiben, Testen und Verbessern. Fakten prüfen Sie trotzdem selbst."
+ ],
+ "sections": [
+  {
+   "id": "was-ist-prompt-engineering",
+   "heading": "Was ist Prompt Engineering und warum lohnt es sich?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ein Prompt ist die Eingabe, mit der Sie einem Sprachmodell sagen, was es tun soll: eine Frage, eine Anweisung oder ein Arbeitsauftrag mit Material. Prompt Engineering ist das Handwerk, diese Eingabe so zu formulieren, dass das Ergebnis zu Ihren Anforderungen passt. OpenAI beschreibt es in seiner Anleitung sinngemäß als das Schreiben wirksamer Anweisungen, damit ein Modell Inhalte nach den eigenen Vorgaben erzeugt."
+    },
+    {
+     "type": "p",
+     "text": "Der Unterschied ist sofort sichtbar. Wer nur schreibt, schreib mir eine E-Mail, bekommt irgendeine E-Mail in irgendeinem Ton. Wer Empfänger, Anlass, Ton, Länge und die wichtigsten Punkte nennt, bekommt einen Entwurf, den er fast unverändert übernehmen kann. Die KI ist dieselbe, geändert hat sich nur die Anweisung."
+    },
+    {
+     "type": "p",
+     "text": "Ein Sprachmodell kennt Ihre Situation nicht, solange Sie sie nicht beschreiben. Es weiß nicht, für wen der Text ist und was auf keinen Fall passieren darf. Anthropic vergleicht Claude mit einem klugen neuen Kollegen, der die eigenen Abläufe noch nicht kennt. Je genauer Sie erklären, was Sie wollen, desto besser wird das Ergebnis. Diese Herstellerangabe gilt sinngemäß auch für ChatGPT und Gemini."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Prompt Engineering braucht keine Programmierung. Klare Sätze genügen.",
+      "Es funktioniert in ChatGPT, Claude und Gemini nach denselben Grundregeln.",
+      "Es ersetzt keine Prüfung. Auch ein guter Prompt kann eine falsche Zahl liefern.",
+      "Es spart Nacharbeit, weil Ton, Länge und Struktur von Anfang an stimmen."
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Merksatz für den Anfang",
+     "text": "Behandeln Sie die KI wie einen fähigen Kollegen am ersten Tag: Ziel nennen, Hintergrund geben, Ergebnisform zeigen, dann nachschärfen."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-hero.jpg",
+    "alt": "Prompt Engineering für Anfänger mit Bausteinen als Bild für die Prompt Formel",
+    "caption": "Gute Prompts entstehen aus klaren Bausteinen, nicht aus Zufall."
+   }
+  },
+  {
+   "id": "formel-rolle-aufgabe-kontext-format",
+   "heading": "Die Formel: Rolle, Aufgabe, Kontext, Format",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Fast jeder gute Prompt lässt sich aus vier Bausteinen bauen. Google beschreibt für Gemini ein ähnliches Gerüst aus Persona, Aufgabe, Kontext und Format. OpenAI empfiehlt für längere Anweisungen Identität, Anweisungen, Beispiele und Kontext. Die Namen unterscheiden sich, die Logik ist dieselbe."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Baustein",
+      "Frage dahinter",
+      "Beispiel"
+     ],
+     "rows": [
+      [
+       "Rolle",
+       "Als wer soll die KI antworten?",
+       "Du bist ein geduldiger Mathe Tutor für die 8. Klasse."
+      ],
+      [
+       "Aufgabe",
+       "Was genau ist zu tun?",
+       "Erkläre Prozentrechnung an einem Beispiel mit einem Rabatt."
+      ],
+      [
+       "Kontext",
+       "Was muss die KI wissen und beachten?",
+       "Ich lerne für eine Klassenarbeit und verwechsle Grundwert und Prozentwert."
+      ],
+      [
+       "Format",
+       "Wie soll die Antwort aussehen?",
+       "Maximal 150 Wörter, danach eine Übungsaufgabe ohne Lösung."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Nicht jeder Prompt braucht alle vier Teile in voller Länge. Bei einer einfachen Frage genügt oft die Aufgabe. Sobald Ton, Zielgruppe oder Struktur wichtig werden, zahlen sich Rolle und Format aus. Hängt die Antwort von Ihrer Lage ab, entscheidet der Kontext. Faustregel: Alles, was ein menschlicher Kollege wissen müsste, gehört in den Prompt."
+    },
+    {
+     "type": "callout",
+     "title": "Kopierbare Grundvorlage",
+     "text": "Du bist [Rolle]. Aufgabe: [genaue Aufgabe mit Verb]. Kontext: [Situation, Zielgruppe, Material, Grenzen]. Format: [Länge, Struktur, Ton]. Wenn Informationen fehlen, frage nach, statt zu raten."
+    },
+    {
+     "type": "p",
+     "text": "Der letzte Satz der Vorlage ist viel wert. Ohne ihn füllt die KI Lücken mit plausiblen Annahmen. Mit ihm meldet sie, welche Angabe fehlt. Das gilt besonders bei Namen, Terminen und Zahlen."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-1.jpg",
+    "alt": "Gute Prompts schreiben mit Rolle Aufgabe Kontext und Format als vier Bausteine",
+    "caption": "Vier Bausteine reichen für die meisten Prompts im Alltag und im Büro."
+   }
+  },
+  {
+   "id": "vorher-nachher",
+   "heading": "Vorher und nachher: derselbe Wunsch, zwei Prompts",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Angenommen, Sie müssen einen Termin verschieben. Der schwache Prompt lautet nur: Schreib eine E-Mail, dass ich den Termin verschieben muss. Die Antwort wird allgemein und erfindet vermutlich einen Grund und einen neuen Termin, die gar nicht stimmen."
+    },
+    {
+     "type": "callout",
+     "title": "Starker Prompt zum Kopieren",
+     "text": "Du bist ein Assistent für Geschäftskommunikation. Schreibe eine kurze E-Mail an Frau Berger: Unser Termin am Donnerstag um 10 Uhr muss verschoben werden, weil ein Kundentermin dazwischenkommt. Alternativen: Freitag 9 Uhr oder Montag 14 Uhr. Höflich, maximal 90 Wörter, mit Betreff. Erfinde keine weiteren Gründe."
+    },
+    {
+     "type": "p",
+     "text": "Der zweite Prompt ist nur wenig länger, nimmt der KI aber alle Raterei ab. Empfängerin, Anlass, Alternativen, Ton und Länge stehen fest. Sie liefern die Entscheidungen, die KI liefert die Formulierung. Darin liegt der Kern von Prompt Engineering für Anfänger."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Schwacher Prompt",
+      "Was fehlt",
+      "Starker Prompt"
+     ],
+     "rows": [
+      [
+       "Erkläre mir Fotosynthese.",
+       "Niveau, Länge, Zweck",
+       "Erkläre Fotosynthese für eine 6. Klasse in maximal 120 Wörtern, mit einem Alltagsvergleich und ohne Fachbegriffe ohne Erklärung."
+      ],
+      [
+       "Mach einen Reiseplan für Rom.",
+       "Dauer, Budget, Interessen",
+       "Plane 3 Tage Rom für zwei Erwachsene, Budget bis 600 Euro ohne Hotel, Schwerpunkt Geschichte, pro Tag maximal 3 Stationen als Tabelle."
+      ],
+      [
+       "Fasse den Text zusammen.",
+       "Länge, Schwerpunkt, Form",
+       "Fasse den folgenden Text in 5 Stichpunkten zusammen. Nenne nur Entscheidungen und Fristen, keine Meinungen."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Beachten Sie die Verben: erklären, planen, zusammenfassen. Ein klares Verb verhindert, dass die KI zwischen mehreren Tätigkeiten schwankt. Google empfiehlt ebenfalls, die Aufgabe mit einem Verb zu beschreiben. Wer nur ein Thema in den Chat wirft, bekommt oft einen Überblick statt der gewünschten Arbeit."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-2.jpg",
+    "alt": "Prompt Beispiele vorher und nachher mit Wollknäuel als Bild für Ordnung",
+    "caption": "Aus einem wirren Wunsch wird mit klaren Angaben ein brauchbares Ergebnis."
+   }
+  },
+  {
+   "id": "rolle-und-kontext",
+   "heading": "Rolle und Kontext richtig setzen",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Die Rolle stellt Ton, Wortschatz und Blickwinkel ein. Ein Steuerberater antwortet anders als ein Nachhilfelehrer, ein kritischer Lektor anders als ein Coach. Anthropic weist darauf hin, dass schon ein Satz zur Rolle Verhalten und Ton schärfen kann. Machen Sie die Rolle konkret: nicht einfach Experte, sondern erfahrene Grundschullehrerin, die schwierige Dinge einfach erklärt."
+    },
+    {
+     "type": "p",
+     "text": "Der Kontext ist der Teil, den Anfänger am häufigsten vergessen: Zielgruppe, Vorwissen, Material, Fristen, Verbote und das Ziel hinter der Aufgabe. Anthropic empfiehlt, auch den Grund für eine Regel zu nennen. So wendet die KI die Regel auch in neuen Situationen richtig an."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Zielgruppe nennen: für Kinder, für Kunden ohne Fachwissen, für die Geschäftsleitung.",
+      "Material mitgeben: Text oder Notizen direkt in den Prompt einfügen und abgrenzen.",
+      "Grenzen setzen: was nicht vorkommen darf und was unverändert bleiben muss.",
+      "Grund nennen: Der Text wird vorgelesen, deshalb keine Abkürzungen."
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Beispiel mit Rolle und Kontext",
+     "text": "Du bist eine erfahrene Bewerbungsberaterin. Ich bewerbe mich als Mediengestalter mit 2 Jahren Erfahrung. Formuliere aus meinen Stichpunkten einen Absatz für das Anschreiben, maximal 70 Wörter, selbstbewusst ohne Übertreibung. Stichpunkte: [hier einfügen]."
+    },
+    {
+     "type": "p",
+     "text": "Zu viel ungeordneter Kontext schadet aber. Trennen Sie Anweisung und Material mit Überschriften wie Aufgabe, Material und Format. OpenAI und Anthropic empfehlen dafür Markdown Überschriften oder XML Marken. Für Anfänger genügen klare Absätze mit Überschriften."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-3.jpg",
+    "alt": "Rolle und Kontext im Prompt mit leerer Bühne und Stühlen als Bild",
+    "caption": "Die Rolle stellt den Blickwinkel ein, der Kontext liefert die Lage."
+   }
+  },
+  {
+   "id": "few-shot-beispiele",
+   "heading": "Few-Shot Beispiele: zeigen statt nur beschreiben",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Manche Wünsche lassen sich schwer beschreiben, aber leicht zeigen. Beim Few-Shot Prompting geben Sie wenige Beispiele für Eingabe und gewünschte Ausgabe, und die KI übernimmt das Muster. OpenAI beschreibt das als Lernen aus Beispielen im Prompt statt durch Nachtraining. Anthropic nennt Beispiele laut Herstellerangabe einen der zuverlässigsten Wege, Format, Ton und Struktur zu steuern, und empfiehlt 3 bis 5 Beispiele."
+    },
+    {
+     "type": "callout",
+     "title": "Few-Shot Beispiel zum Kopieren",
+     "text": "Ordne jede Kundenstimme zu: positiv, neutral oder negativ. Antworte nur mit dem Urteil. Beispiel 1: Der Akku hält ewig, ich bin begeistert. Urteil: positiv. Beispiel 2: Lieferung pünktlich, Produkt wie beschrieben. Urteil: neutral. Beispiel 3: Nach zwei Tagen kaputt, Support antwortet nicht. Urteil: negativ. Jetzt du: Schöne Verarbeitung, aber der Preis ist hoch."
+    },
+    {
+     "type": "p",
+     "text": "Gute Beispiele sind abwechslungsreich und decken Grenzfälle ab. Sehen alle gleich aus, übernimmt die KI womöglich ein Muster, das Sie nicht gemeint haben. Anthropic rät zu relevanten und vielfältigen Beispielen. Zwei bis drei sorgfältige Beispiele schlagen zehn hastige."
+    },
+    {
+     "type": "p",
+     "text": "Few-Shot lohnt sich bei wiederkehrenden Aufgaben: Bewertungen einordnen, Beschreibungen im gleichen Stil schreiben, E-Mails nach festem Schema beantworten. Einmal gut gebaut, wird der Prompt zur Vorlage für Ihre eigene Prompt Sammlung."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-4.jpg",
+    "alt": "Few-Shot Beispiele im Prompt mit Tassen in einer Reihe als Muster",
+    "caption": "Wenige gute Beispiele zeigen der KI das gewünschte Muster."
+   }
+  },
+  {
+   "id": "ausgabeformate-steuern",
+   "heading": "Ausgabeformate steuern: Länge, Tabelle, Liste, Ton",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Die beste Antwort nützt wenig in der falschen Form. Steuern Sie Länge, Struktur und Ton ausdrücklich. Statt kurz nennen Sie eine Zahl: maximal 100 Wörter, genau 5 Stichpunkte, Tabelle mit 3 Spalten. Google warnt vor vagen Angaben und empfiehlt messbare Grenzen, etwa höchstens 3 Sätze statt einer kurzen Zusammenfassung."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Gewünschte Form",
+      "So fordern Sie sie an",
+      "Typischer Einsatz"
+     ],
+     "rows": [
+      [
+       "Tabelle",
+       "Als Tabelle mit den Spalten Vorteil, Nachteil, Kosten.",
+       "Vergleiche"
+      ],
+      [
+       "Schrittliste",
+       "Als nummerierte Liste, ein Schritt pro Zeile.",
+       "Anleitungen"
+      ],
+      [
+       "Kurzantwort",
+       "Maximal 2 Sätze, ohne Einleitung.",
+       "Schnelle Fakten"
+      ],
+      [
+       "Varianten",
+       "3 Varianten: sachlich, freundlich, mutig. Je maximal 40 Wörter.",
+       "E-Mails, Überschriften"
+      ],
+      [
+       "Nur Ergebnis",
+       "Nur den fertigen Text, keine Erklärung.",
+       "Kopieren und Weiterverarbeiten"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Auch den Ton steuern Sie am besten mit einem Vergleich. Freundlich ist dehnbar. Freundlich wie eine Nachricht an eine gute Kollegin ist ein klares Bild. Noch besser wirkt ein kurzes Beispiel in Ihrem Stil, das die KI nachahmen soll."
+    },
+    {
+     "type": "p",
+     "text": "Ein Trick aus der Anthropic Anleitung: Sagen Sie, was die KI tun soll, statt nur, was sie lassen soll. Statt keine Aufzählungen schreiben Sie besser in fließenden Absätzen. Verbote bleiben für harte Grenzen sinnvoll, etwa keine erfundenen Zahlen."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-5.jpg",
+    "alt": "Ausgabeformate steuern mit Ausstechformen als Bild für feste Formen",
+    "caption": "Länge, Struktur und Ton gehören als Anweisung in den Prompt."
+   }
+  },
+  {
+   "id": "prompts-verbessern-und-fehler",
+   "heading": "Prompts verbessern und häufige Fehler vermeiden",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Der erste Prompt ist selten der beste. Alle drei Hersteller beschreiben Prompt Engineering als Kreislauf aus Schreiben, Testen und Verbessern. Google nennt es einen testgetriebenen, iterativen Prozess. Praktisch heißt das: Antwort ansehen, eine Schwäche benennen, eine Sache ändern, erneut testen."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Antwort prüfen: Was stimmt, was fehlt, was ist zu viel?",
+      "Schwäche in einen Satz fassen, zum Beispiel zu allgemein, falscher Ton, falsche Länge.",
+      "Eine Angabe im Prompt ergänzen oder schärfen und erneut senden.",
+      "Bei großen Aufgaben die Arbeit teilen: erst Gliederung, dann Entwurf, dann Feinschliff.",
+      "Gelungene Prompts mit einem Namen speichern, damit Sie sie wiederfinden."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Das Teilen großer Aufgaben heißt bei Anthropic Prompt Chaining: eine Kette aus Prompts, bei der jeder Schritt auf dem vorherigen aufbaut. Für lange Texte ist das der einfachste Weg: erst Ideen, dann Auswahl, dann Gliederung, dann Entwurf, dann Feinschliff. Jeder Zwischenschritt bleibt korrigierbar."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Zu vage: Mach das besser. Besser: Kürze auf 80 Wörter, ersetze Fachbegriffe durch einfache Worte.",
+      "Zu viel auf einmal: Recherche, Text und Tabelle in einem Prompt. Besser teilen.",
+      "Widersprüche: kurz und ausführlich zugleich. Entscheiden Sie sich.",
+      "Fehlendes Material: Der Text zum Zusammenfassen steht gar nicht im Prompt.",
+      "Emotionaler Druck statt klarer Angaben. Google weist darauf hin, dass Drohungen und Schmeichelei moderne Modelle nicht besser machen."
+     ]
+    },
+    {
+     "type": "callout",
+     "title": "Nachschärfen statt neu anfangen",
+     "text": "Folgesätze helfen: Gleicher Text, aber halb so lang. Oder: Behalte die Struktur, schreibe aber für Anfänger. Oder: Nenne zuerst, welche Angaben dir fehlen."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-6.jpg",
+    "alt": "Prompts verbessern mit Heckenschnitt als Bild für Feinschliff",
+    "caption": "Verbessern heißt eine Sache ändern, testen, dann die nächste."
+   }
+  },
+  {
+   "id": "vorlagen-alltag-buero",
+   "heading": "Prompt Vorlagen für Alltag und Büro zum Kopieren",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Vorlagen sind der schnellste Einstieg, weil die Formel schon eingebaut ist. Ersetzen Sie nur die Angaben in eckigen Klammern. Die Vorlagen funktionieren in ChatGPT, Claude und Gemini. Streichen Sie Sätze, die Sie nicht brauchen, solange die vier Bausteine bleiben."
+    },
+    {
+     "type": "callout",
+     "title": "Vorlage: Text einfacher machen",
+     "text": "Du bist ein erfahrener Redakteur für verständliche Sprache. Schreibe den folgenden Text so um, dass ihn auch Leser ohne Fachwissen verstehen. Maximal [120] Wörter, kurze Sätze, keine neuen Informationen hinzufügen. Text: [hier einfügen]."
+    },
+    {
+     "type": "callout",
+     "title": "Vorlage: Besprechung vorbereiten",
+     "text": "Du bist ein strukturierter Projektassistent. Ich habe ein Treffen zu [Thema] mit [Personen]. Ziel ist [Entscheidung oder Klärung]. Erstelle eine Tagesordnung mit maximal 5 Punkten, je Punkt eine Leitfrage und eine Zeitangabe. Gesamtdauer maximal [45] Minuten."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Lernen: Du bist ein geduldiger Tutor. Erkläre [Thema] einfach, stelle mir dann eine Frage und warte auf meine Antwort.",
+      "Entscheidung: Nenne je 3 Vor und Nachteile von [Option A] und [Option B] für meine Lage: [Kontext]. Schließe mit einer Empfehlung.",
+      "Wochenplan: Erstelle aus meinen Aufgaben [Liste] einen Wochenplan, maximal 3 große Aufgaben pro Tag, als Tabelle.",
+      "E-Mail kürzen: Kürze diese E-Mail auf maximal [80] Wörter, ohne Zusage oder Frist zu verändern: [hier einfügen]."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Legen Sie eine eigene Sammlung an, etwa eine Notizdatei mit Namen wie E-Mail verschieben oder Text vereinfachen. Google empfiehlt ebenfalls eine persönliche Prompt Bibliothek. Nach wenigen Wochen füllen Sie für Ihre häufigsten Aufgaben nur noch die Klammern."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-7.jpg",
+    "alt": "Prompt Vorlagen für Alltag und Büro mit Rezeptkarten in der Küche",
+    "caption": "Fertige Vorlagen machen aus der Formel eine Gewohnheit."
+   }
+  },
+  {
+   "id": "system-prompts-sprache-uebungen",
+   "heading": "System-Prompts, Sprache und Übungen zum Weiterlernen",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Neben dem normalen Prompt gibt es den System-Prompt, auch Systemanweisung genannt. Er gilt für den ganzen Verlauf und legt Rolle, Ton und Regeln fest, während Ihr Prompt die einzelne Aufgabe enthält. OpenAI beschreibt die Rangfolge so: Übergeordnete Anweisungen haben Vorrang vor Nutzernachrichten. Was immer gelten soll, gehört in die Systemanweisung, was nur für diese Aufgabe gilt, in den Prompt."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Anbieter",
+      "Was die Anleitung betont",
+      "Für Anfänger wichtig"
+     ],
+     "rows": [
+      [
+       "OpenAI für ChatGPT",
+       "Klare Anweisungen, Beispiele, Kontext, strukturierte Abschnitte.",
+       "Rolle und Format ausdrücklich nennen, Material abgrenzen."
+      ],
+      [
+       "Anthropic für Claude",
+       "Klar und direkt schreiben, Gründe nennen, Beispiele zeigen, XML Marken zur Gliederung.",
+       "3 bis 5 Beispiele laut Herstellerangabe, lange Texte vor die Frage stellen."
+      ],
+      [
+       "Google für Gemini",
+       "Persona, Aufgabe, Kontext, Format, messbare Grenzen, Beispiele.",
+       "Vage Angaben durch Zahlen ersetzen, Aufgaben teilen."
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Ob Deutsch oder Englisch ist meist eine Frage der Antwortsprache, nicht der Qualität. Schreiben Sie in der Sprache, in der Sie das Ergebnis brauchen, und nennen Sie die Zielsprache notfalls ausdrücklich. Entscheidend bleibt die Klarheit, nicht die Sprache. Im Zweifel testen Sie denselben Prompt in beiden Sprachen."
+    },
+    {
+     "type": "p",
+     "text": "Drei Übungen zum Schluss, zusammen unter einer halben Stunde. Erstens: Schreiben Sie einen enttäuschenden Prompt mit der Viererformel neu. Zweitens: Lassen Sie denselben Text als Tabelle, als Liste und in 2 Sätzen ausgeben. Drittens: Bauen Sie einen Few-Shot Prompt für eine wöchentliche Aufgabe. Danach haben Sie die wichtigsten Handgriffe selbst ausgeführt."
+    },
+    {
+     "type": "callout",
+     "title": "Grenzen ehrlich sehen",
+     "text": "Ein Prompt macht eine KI nicht wahrhaftig. Prüfen Sie Zahlen, Namen und Quellen selbst, geben Sie keine vertraulichen Daten unnötig weiter und täuschen Sie niemanden, etwa mit gefälschten Bewertungen."
+    }
+   ],
+   "image": {
+    "file": "prompt-engineering-anfaenger-8.jpg",
+    "alt": "System-Prompts und Übungen mit Wegweisern an einer Kreuzung",
+    "caption": "Systemanweisung für die Regeln, Prompt für die Aufgabe, Übung für die Sicherheit."
+   }
+  }
+ ],
+ "faq": [
+  {
+   "question": "Was ist Prompt Engineering in einfachen Worten?",
+   "answer": "Prompt Engineering heißt, einer KI so klare Anweisungen zu geben, dass sie das gewünschte Ergebnis liefert. Statt nur eine kurze Frage zu stellen, nennen Sie Rolle, Aufgabe, Kontext und Format. Programmieren müssen Sie dafür nicht können."
+  },
+  {
+   "question": "Wie sieht ein guter Prompt für Anfänger aus?",
+   "answer": "Ein guter Prompt nennt Rolle, genaue Aufgabe, Informationen und Grenzen sowie die gewünschte Form. Beispiel: Du bist ein geduldiger Tutor. Erkläre Prozentrechnung für die 8. Klasse in maximal 120 Wörtern und stelle danach eine Übungsaufgabe ohne Lösung."
+  },
+  {
+   "question": "Was ist der Unterschied zwischen ChatGPT, Claude und Gemini beim Prompten?",
+   "answer": "Die Grundregeln sind gleich: klar schreiben, Kontext geben, Format nennen, Beispiele zeigen. Anthropic betont für Claude Beispiele und XML Marken, Google für Gemini Persona, Aufgabe, Kontext und Format, OpenAI für ChatGPT klare Anweisungen mit Beispielen. Ein guter Prompt funktioniert in allen dreien."
+  },
+  {
+   "question": "Was sind Few-Shot Beispiele und wann brauche ich sie?",
+   "answer": "Sie geben der KI wenige Beispiele für Eingabe und gewünschte Ausgabe, damit sie das Muster übernimmt. Das hilft bei festen Formaten, Ton und Einordnungen. Anthropic empfiehlt laut Herstellerangabe 3 bis 5 Beispiele. Für einfache Fragen brauchen Sie keine."
+  },
+  {
+   "question": "Soll ich auf Deutsch oder auf Englisch prompten?",
+   "answer": "Prompten Sie in der Sprache, in der Sie das Ergebnis brauchen, und nennen Sie die Zielsprache notfalls ausdrücklich. Entscheidend ist die Klarheit der Anweisung, nicht die Sprache. Englische Fachbegriffe dürfen im deutschen Prompt stehen bleiben."
+  },
+  {
+   "question": "Warum erfindet die KI trotz gutem Prompt manchmal Fakten?",
+   "answer": "Sprachmodelle erzeugen plausible Texte und prüfen Aussagen nicht wie eine Datenbank. Mitgegebenes Material und die Anweisung, nur daraus zu antworten, senken das Risiko. Zahlen, Namen und Quellen prüfen Sie trotzdem selbst."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Prompt engineering (OpenAI API Dokumentation)",
+   "url": "https://developers.openai.com/api/docs/guides/prompt-engineering?site_locale=en",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Prompting best practices (Claude Platform Docs, Anthropic)",
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Prompt engineering overview (Anthropic Dokumentation)",
+   "url": "https://docs.anthropic.com/claude/docs/guide-to-anthropics-prompt-engineering-resources",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Prompt engineering for business performance (Anthropic)",
+   "url": "https://www.anthropic.com/news/prompt-engineering-for-business-performance",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Overview of prompting strategies (Google Cloud Dokumentation zu Gemini)",
+   "url": "https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "related_articles": [
+  "chatgpt-dots-einrichten-rechte-gedaechtnis-und-kosten",
+  "claude-apps-konnektoren-sheets-whiteboards-reset",
+  "gemini-agent-google-kollegen-unternehmen",
+  "gemini-notebook-lernfeatures-kurzvideo-quiz",
+  "ehrlichkeit-prompt-ki-berichte-studie"
+ ]
+}

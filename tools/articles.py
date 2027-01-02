@@ -17,7 +17,14 @@ SECTIONS = {'news': 'News', 'trends': 'Trends', 'tools': 'Tools', 'modelle': 'Mo
             'technik-hardware-heimnetz': 'Hardware und Heimnetz',
             'tools-chatbots-text': 'Chatbots und Text', 'tools-bild-design': 'Bild und Design',
             'tools-video-audio': 'Video und Audio', 'tools-arbeit-produktivitaet': 'Arbeit und Produktivität',
-            'tools-code-web': 'Code und Web', 'tools-kostenlos-open-source': 'Kostenlos und Open Source'}
+            'tools-code-web': 'Code und Web', 'tools-kostenlos-open-source': 'Kostenlos und Open Source',
+            'lernen-ki-grundlagen': 'KI-Grundlagen', 'lernen-prompting': 'Prompting',
+            'lernen-schule-studium': 'Schule und Studium', 'lernen-ausbildung-beruf': 'Ausbildung und Beruf',
+            'lernen-kreativ': 'Kreativ lernen', 'lernen-programmieren': 'Programmieren lernen',
+            'business-bueroalltag': 'KI im Büroalltag', 'business-automatisierung': 'Automatisierung und Workflows',
+            'business-marketing-vertrieb': 'Marketing und Vertrieb', 'business-agenturen-kreativ': 'Agenturen und Kreativteams',
+            'business-recht-datenschutz': 'Recht, Datenschutz und EU AI Act',
+            'business-strategie-einfuehrung': 'Strategie, Kosten und Einführung'}
 # Intelligenz Technik (ComputerWissen-Sparte): eigene Rubriken und Artikel-URLs unter /technik/.
 TECH_RUBRICS = {'technik-betriebssysteme': 'betriebssysteme', 'technik-software-office': 'software-office',
                 'technik-sicherheit-datenschutz': 'sicherheit-datenschutz', 'technik-smartphones-tablets': 'smartphones-tablets',
@@ -27,18 +34,37 @@ TOOLS_RUBRICS = {'tools-chatbots-text': 'chatbots-text', 'tools-bild-design': 'b
                  'tools-code-web': 'code-web', 'tools-kostenlos-open-source': 'kostenlos-open-source'}
 def is_tech(a): return a.get('section') in TECH_RUBRICS
 def is_tools(a): return a.get('section') in TOOLS_RUBRICS
+LERNEN_RUBRICS = {'lernen-ki-grundlagen': 'ki-grundlagen', 'lernen-prompting': 'prompting',
+                  'lernen-schule-studium': 'schule-studium', 'lernen-ausbildung-beruf': 'ausbildung-beruf',
+                  'lernen-kreativ': 'kreativ-lernen', 'lernen-programmieren': 'programmieren-lernen'}
+BUSINESS_RUBRICS = {'business-bueroalltag': 'bueroalltag', 'business-automatisierung': 'automatisierung',
+                    'business-marketing-vertrieb': 'marketing-vertrieb',
+                    'business-agenturen-kreativ': 'agenturen-kreativ',
+                    'business-recht-datenschutz': 'recht-datenschutz',
+                    'business-strategie-einfuehrung': 'strategie-einfuehrung'}
+SILO_RUBRICS = {'lernen': LERNEN_RUBRICS, 'business': BUSINESS_RUBRICS}
+def silo_of(a):
+    for key, rub in SILO_RUBRICS.items():
+        if a.get('section') in rub: return key
+    return None
 def article_path(a):
     if is_tech(a): return '/technik/%s/%s/' % (TECH_RUBRICS[a['section']], a['slug'])
     if is_tools(a): return '/tools/%s/%s/' % (TOOLS_RUBRICS[a['section']], a['slug'])
+    k = silo_of(a)
+    if k: return '/%s/%s/%s/' % (k, SILO_RUBRICS[k][a['section']], a['slug'])
     return '/artikel/%s/' % a['slug']
 def article_url(a): return BASE + article_path(a)
 def section_path(section):
     if section in TECH_RUBRICS: return '/technik/%s/' % TECH_RUBRICS[section]
     if section in TOOLS_RUBRICS: return '/tools/%s/' % TOOLS_RUBRICS[section]
+    for key, rub in SILO_RUBRICS.items():
+        if section in rub: return '/%s/%s/' % (key, rub[section])
     return '/thema/%s/' % section
 def brand_name(a):
     if is_tech(a): return 'Intelligenz Technik'
     if is_tools(a): return 'Intelligenz Tools'
+    k = silo_of(a)
+    if k: return 'Intelligenz ' + k.capitalize()
     return 'Intelligenz Welt'
 def tech_org():
     return {'@type': 'NewsMediaOrganization', '@id': BASE + '/technik/#org', 'name': 'Intelligenz Technik',
@@ -50,6 +76,11 @@ def tools_org():
             'url': BASE + '/tools/', 'parentOrganization': {'@id': BASE + '/#org'},
             'publishingPrinciples': BASE + '/redaktion/',
             'description': 'KI-Tool-Sparte von Intelligenz Welt: Vergleiche, Alternativen und Anleitungen mit Preisstand und Quellen.'}
+def silo_org(key):
+    name = 'Intelligenz ' + key.capitalize()
+    return {'@type': 'NewsMediaOrganization', '@id': BASE + '/' + key + '/#org', 'name': name,
+            'url': BASE + '/' + key + '/', 'parentOrganization': {'@id': BASE + '/#org'},
+            'publishingPrinciples': BASE + '/redaktion/'}
 TYPES = {'news': 'NewsArticle', 'analysis': 'NewsArticle', 'explainer': 'Article'}
 NEWS_TYPES = {'news', 'analysis'}
 REQ = ['slug', 'title', 'dek', 'section', 'type', 'published', 'modified', 'author', 'tags', 'key_takeaways', 'hero', 'body', 'sources']
@@ -297,7 +328,7 @@ def article_page(a, arts, head, foot):
         image_ld['copyrightNotice'] = '© %s %s' % (pc.get('date') or a['published'][:4], pc['author'])
     author = {'@type': 'Person', '@id': PID, 'name': 'Philipp Paulik', 'url': AUTHOR_URL, 'sameAs': ['https://philipp-paulik.de/']}
     graph = [{'@type': TYPES[a['type']], '@id': url + '#article', 'headline': a['title'], 'description': a['dek'], 'image': [image_ld], 'datePublished': a['published'], 'dateModified': a['modified'],
-              'author': author, 'publisher': tech_org() if is_tech(a) else (tools_org() if is_tools(a) else ORG), 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
+              'author': author, 'publisher': tech_org() if is_tech(a) else (tools_org() if is_tools(a) else (silo_org(silo_of(a)) if silo_of(a) else ORG)), 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
               'wordCount': words(a), 'isAccessibleForFree': True,
               'citation': [{'@type': 'CreativeWork', 'name': x['title'], 'url': x['url'], 'publisher': {'@type': 'Organization', 'name': x['publisher']}} for x in a['sources']]},
              {'@type': 'BreadcrumbList', 'itemListElement': (
@@ -351,6 +382,8 @@ def article_page(a, arts, head, foot):
         crumb = '<a href="/technik/">Intelligenz Technik</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])
     elif is_tools(a):
         crumb = '<a href="/tools/">Intelligenz Tools</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])
+    elif silo_of(a):
+        crumb = '<a href="/%s/">%s</a> / <a href="%s">%s</a>' % (silo_of(a), brand_name(a), section_path(a['section']), SECTIONS[a['section']])
     else:
         crumb = '<a href="/">Intelligenz Welt</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])
     body = ('<article class="art ed"><nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
@@ -600,7 +633,7 @@ def patch_home(out, arts):
     from iw_home_rails import HOME_RAILS_CSS
     f = os.path.join(out, 'index.html')
     if not arts or not os.path.exists(f): return
-    arts = sorted([a for a in arts if not is_tech(a) and not is_tools(a)], key=lambda a: a['_pub'], reverse=True)
+    arts = sorted([a for a in arts if not is_tech(a) and not is_tools(a) and not silo_of(a)], key=lambda a: a['_pub'], reverse=True)
     if not arts: return
     rest = arts[HOME_FEATURED:]
     chunks = [rest[i:i+HOME_PAGE_SIZE] for i in range(0, len(rest), HOME_PAGE_SIZE)] or [[]]

@@ -1,0 +1,427 @@
+{
+ "slug": "was-ist-ein-llm",
+ "title": "Was ist ein LLM einfach erklärt: großes Sprachmodell, Tokens und Grenzen",
+ "dek": "Was ist ein LLM einfach erklärt: wie große Sprachmodelle trainiert werden, was Tokens und Kontextfenster bedeuten und warum sie halluzinieren.",
+ "keyword": "Was ist ein LLM einfach erklärt",
+ "section": "lernen-ki-grundlagen",
+ "rubric_slug": "ki-grundlagen",
+ "short_answer": "Ein LLM (Large Language Model, auf Deutsch großes Sprachmodell) ist ein KI-Modell, das aus sehr großen Textmengen Muster der Sprache gelernt hat und damit berechnet, welches Textstück als Nächstes am wahrscheinlichsten passt. Es schlägt Antworten nicht wie ein Lexikon nach, sondern erzeugt sie Stück für Stück neu. Darum kann ein LLM flüssig schreiben, zusammenfassen und übersetzen, aber auch überzeugend klingende Fehler erfinden. Wer das Prinzip kennt, nutzt Chatbots wie ChatGPT, Claude oder Gemini deutlich sicherer.",
+ "key_takeaways": [
+  "Ein LLM sagt das nächste Textstück voraus, statt Fakten in einer Datenbank nachzuschlagen.",
+  "Training heißt: Milliarden von Beispielen lesen, Fehler korrigieren und die inneren Gewichte des Modells fein einstellen.",
+  "Tokens sind die Bausteine, in die ein Modell Text zerlegt. Kontextfenster und Kosten werden in Tokens gemessen.",
+  "Halluzinationen entstehen aus dem Verfahren selbst: Wahrscheinlich klingender Text ist nicht automatisch wahrer Text.",
+  "Gute Ergebnisse brauchen klare Eingaben, mitgegebenes Material und eine eigene Prüfung wichtiger Aussagen."
+ ],
+ "sections": [
+  {
+   "id": "definition",
+   "heading": "Was ist ein LLM? Die Definition ohne Fachjargon",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "LLM steht für Large Language Model, auf Deutsch großes Sprachmodell. Groß bezieht sich auf zwei Dinge: die Menge der Trainingsdaten und die Zahl der Parameter, also der inneren Stellschrauben des Modells. Das BSI beschreibt große KI-Sprachmodelle als neuronale Netze, die auf umfangreichen Textsammlungen trainiert werden und Text verarbeiten wie erzeugen. Google definiert ein Sprachmodell als System, das die Wahrscheinlichkeit eines Tokens oder einer Tokenfolge innerhalb einer längeren Folge abschätzt."
+    },
+    {
+     "type": "p",
+     "text": "Der wichtigste Satz zum Merken lautet: Ein LLM berechnet, wie ein Text am wahrscheinlichsten weitergeht. Aus dieser einen Fähigkeit entstehen fast alle Anwendungen, die man im Alltag sieht. Wer eine Frage stellt, bekommt keine nachgeschlagene Antwort aus einer Tabelle, sondern eine neu zusammengesetzte Fortsetzung, die zur Frage passt. Zusammenfassen, Übersetzen, Umformulieren und Programmcode schreiben sind Varianten derselben Vorhersage."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Begriff",
+      "Einfach gesagt",
+      "Beispiel im Alltag"
+     ],
+     "rows": [
+      [
+       "LLM",
+       "Das Modell selbst, also das trainierte Rechenwerk",
+       "Das Sprachmodell hinter einem Chatbot"
+      ],
+      [
+       "Chatbot",
+       "Die Anwendung mit Eingabefeld, Verlauf und Zusatzfunktionen",
+       "ChatGPT, Claude oder Gemini im Browser"
+      ],
+      [
+       "Prompt",
+       "Ihre Eingabe an das Modell, also Frage oder Arbeitsauftrag",
+       "Fasse diesen Text in drei Sätzen zusammen"
+      ],
+      [
+       "Parameter",
+       "Innere Zahlenwerte, die im Training eingestellt wurden",
+       "Sie speichern Muster, keine Textkopien"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Wenn ein Chatbot im Web sucht, Dateien liest oder Bilder erzeugt, sind das Zusatzfunktionen der Anwendung. Das LLM allein kennt nur sein Training plus das, was gerade in seinem Kontextfenster steht."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-hero.jpg",
+    "alt": "Was ist ein LLM einfach erklärt: endlose Bücherregale einer alten Bibliothek im Abendlicht als Bild für große Sprachmodelle",
+    "caption": "Wie in einer riesigen Bibliothek stecken in einem LLM Muster aus sehr vielen Texten, aber kein aufgeschlagenes Lexikon. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "training",
+   "heading": "Wie wird ein Sprachmodell trainiert?",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Das Training läuft in groben Phasen. Zuerst kommt das Vortraining: Das Modell liest sehr große Textmengen und übt dabei ständig, verdeckte oder folgende Textstücke vorherzusagen. OpenAI beschreibt das am Beispiel eines Satzes, dessen Ende fehlt. Am Anfang rät das Modell fast zufällig, nach Millionen von Sätzen wird seine Vorhersage immer genauer. Jeder Fehler verschiebt die inneren Gewichte ein winziges Stück in die richtige Richtung."
+    },
+    {
+     "type": "p",
+     "text": "Woher die Texte kommen, unterscheidet sich je nach Anbieter. OpenAI nennt nach eigenen Angaben öffentlich zugängliche Internetinhalte, Daten aus Partnerschaften sowie Beiträge von Nutzerinnen, Nutzern, Trainerinnen, Trainern und Forschenden, dazu synthetische Trainingsbeispiele. Andere Anbieter veröffentlichen weniger Details, solche Angaben bleiben Herstellerangaben."
+    },
+    {
+     "type": "p",
+     "text": "Nach dem Vortraining folgt das Nachtraining. Ein Modell, das nur Text fortsetzt, ist noch kein guter Gesprächspartner. Deshalb lernen moderne Modelle mit Beispielantworten und menschlichen Bewertungen, Anweisungen zu folgen, höflich zu antworten und bestimmte Inhalte abzulehnen. OpenAI nennt diese Phasen Pre-Training und Post-Training, dazu laufende Auswertung nach der Bereitstellung. Das Ergebnis ist ein Assistent, der sich wie ein Gegenüber anfühlt, im Kern aber Vorhersage bleibt."
+    },
+    {
+     "type": "callout",
+     "title": "Wichtig für den Alltag",
+     "text": "Das Wissen aus dem Training hat einen Stichtag. Was danach passiert ist, kennt das Modell nur, wenn die Anwendung zusätzlich sucht oder Sie das Material selbst mitgeben."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-1.jpg",
+    "alt": "Wie Sprachmodelle trainiert werden: Webstuhl mit vielen blauen und grauen Fäden als Bild für das Training eines LLM",
+    "caption": "Viele einzelne Fäden ergeben ein Muster. So ähnlich stellen sich im Training die Gewichte eines Sprachmodells ein. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "tokens",
+   "heading": "Tokens erklärt: die Bausteine, in denen ein LLM liest",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Ein LLM liest keine Wörter wie ein Mensch, sondern Tokens. Ein Token kann ein ganzes Wort sein, ein Wortteil oder ein Satzzeichen. Häufige Wörter bleiben meist ein Stück, seltene oder lange Wörter werden zerlegt. Vorsilben und Endungen können eigene Tokens sein. Google nennt Tokens die kleinste Einheit der Sprachmodellierung und erklärt, dass die meisten modernen Modelle Text in bedeutungstragende Stücke zerlegen."
+    },
+    {
+     "type": "p",
+     "text": "Für Englisch gibt es eine Faustregel: Ein Token entspricht nach Angaben von Google und OpenAI etwa vier Zeichen oder rund drei Vierteln eines Wortes, 100 Tokens ergeben also ungefähr 75 englische Wörter. Für Deutsch gilt das nur eingeschränkt, weil zusammengesetzte Wörter und Umlaute anders zerlegt werden und die Zählung vom jeweiligen Modell abhängt. Wer es genau wissen will, nutzt den Tokenizer des Anbieters, etwa die offene Testseite von OpenAI."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Tokens erklären, warum Modelle beim Buchstabieren und Zählen von Buchstaben stolpern: Sie sehen Stücke, keine einzelnen Zeichen.",
+      "Tokens sind die Maßeinheit für Limits und Preise: Eingabe und Ausgabe werden in Tokens gezählt.",
+      "Anthropic weist darauf hin, dass Claude Text in Tokens sieht, nicht in Wörtern, und Fragen nach der Wortzahl deshalb schwerfallen."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Ein langer Text ist für das Modell also nicht lang in Seiten, sondern in Tokens. Ist das Budget aufgebraucht, muss die Anwendung kürzen oder ältere Teile fallen lassen."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-2.jpg",
+    "alt": "Tokens erklärt: bunte Mosaiksteine auf einer Steinplatte als Bild für die Textbausteine eines Sprachmodells",
+    "caption": "Aus vielen kleinen Steinen entsteht das Bild, aus vielen Tokens entsteht der Text eines LLM. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "kontextfenster",
+   "heading": "Kontextfenster: das Kurzzeitgedächtnis des Modells",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Das Kontextfenster ist die Menge an Text, die ein Modell bei einer Antwort gleichzeitig berücksichtigen kann, gemessen in Tokens. Darin stecken Ihre Eingabe, der bisherige Chatverlauf, hochgeladene Dateien, Anweisungen der Anwendung und auch die entstehende Antwort selbst. Alles außerhalb dieses Fensters ist für das Modell in diesem Moment unsichtbar, egal wie wichtig es Ihnen erscheint."
+    },
+    {
+     "type": "p",
+     "text": "Ein anschauliches Bild ist ein Schreibtisch, auf dem nur eine begrenzte Zahl von Blättern Platz hat. Neue Blätter kommen dazu, alte rutschen irgendwann herunter. In langen Chats kann das Modell deshalb Anweisungen vom Anfang vergessen oder sich widersprechen. Die Gegenmaßnahme ist einfach: Wichtige Vorgaben bei Bedarf wiederholen und für ein neues Thema einen neuen Chat beginnen, statt alles in einen Verlauf zu packen."
+    },
+    {
+     "type": "p",
+     "text": "Mehr Platz bedeutet nicht automatisch besseres Erinnern. Anthropic zeigte in einem eigenen Test mit einem älteren Claude-Modell, dass die Position einer Information im Kontext die Trefferquote beeinflusst und Beispiele sowie vorab herausgezogene Zitate helfen können. Das ist eine Herstellerstudie, keine allgemeine Garantie."
+    },
+    {
+     "type": "callout",
+     "title": "Merksatz",
+     "text": "Das Kontextfenster ist kein Langzeitgedächtnis. Was nicht im Fenster steht und nicht im Training steckte, weiß das Modell nicht."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-3.jpg",
+    "alt": "Kontextfenster eines LLM: viele Fenster eines Gewächshauses im Morgenlicht als Bild für den sichtbaren Textausschnitt",
+    "caption": "Nur was im Fenster steht, kann das Modell sehen. Der Rest des Gartens bleibt draußen. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "antwort-und-zufall",
+   "heading": "Wie entsteht eine Antwort? Wahrscheinlichkeit und Temperatur",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Bei jeder Antwort rechnet das Modell für das nächste Token eine Wahrscheinlichkeitsverteilung aus: Viele Fortsetzungen sind möglich, manche sehr wahrscheinlich, andere kaum. Dann wird ein Token ausgewählt, angehängt, und die Rechnung beginnt von vorne. So wächst der Text Stück für Stück. Die Architektur dahinter heißt bei fast allen modernen Modellen Transformer. Ihr Kernmechanismus, die Self-Attention, gewichtet für jedes Token, welche anderen Tokens im Kontext für seine Bedeutung wichtig sind, wie Google in seinem Lernkurs beschreibt."
+    },
+    {
+     "type": "p",
+     "text": "Weil es fast immer mehrere plausible Fortsetzungen gibt, steckt in den Antworten ein Zufallsanteil. OpenAI weist ausdrücklich darauf hin, dass dieselbe Frage bei unterschiedlichen Abfragen zu verschiedenen Antworten führen kann. In vielen Werkzeugen lässt sich dieser Zufall über die Temperatur steuern: Niedrige Werte machen die Auswahl strenger und die Antworten gleichförmiger, hohe Werte lassen auch unwahrscheinlichere Fortsetzungen zu und wirken kreativer, aber auch fehleranfälliger. Die Skala und die Voreinstellung hängen vom Anbieter ab, und in normalen Chat-Apps ist der Regler oft gar nicht sichtbar."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Einstellung",
+      "Wirkung auf die Antwort",
+      "Sinnvoll für"
+     ],
+     "rows": [
+      [
+       "Niedrige Temperatur",
+       "Vorhersehbarer, näher an der wahrscheinlichsten Fortsetzung",
+       "Fakten, Formulare, Code, Zusammenfassungen"
+      ],
+      [
+       "Hohe Temperatur",
+       "Abwechslungsreicher, mehr unerwartete Wendungen",
+       "Ideenfindung, Entwürfe, Brainstorming"
+      ],
+      [
+       "Gleiche Frage zweimal",
+       "Zwei verschiedene, beide plausible Antworten",
+       "Kein Fehler, sondern Bauart des Verfahrens"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Eine einzelne Antwort ist also eine Stichprobe, kein Urteil. Bei wichtigen Fragen lohnt es sich, Alternativen oder Gegenargumente zu verlangen."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-4.jpg",
+    "alt": "Temperatur und Zufall bei einem LLM: Wetterfahne und Wolken über einer ruhigen Landschaft im Abendlicht",
+    "caption": "Wie das Wetter ist auch die Antwort eines Sprachmodells wahrscheinlich, aber nie vollständig festgelegt. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "halluzinationen",
+   "heading": "Halluzinationen: warum ein LLM selbstbewusst irren kann",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Halluzination nennt man Ausgaben, in denen das Modell Inhalte erfindet, die weder in der Eingabe noch in den Trainingsdaten standen. Das BSI beschreibt genau das und warnt, dass solche Ausgaben meist glaubhaft erscheinen, bis hin zu Verweisen auf wissenschaftliche Publikationen oder andere Referenzen, die selbst frei erfunden sein können. Auch das BSI-Verbraucherangebot nennt Sprachmodelle, die sich auf frei erfundene Quellen stützen, als Alltagsrisiko."
+    },
+    {
+     "type": "p",
+     "text": "Der Grund liegt im Verfahren. Das Modell optimiert, wie ein Text wahrscheinlich weitergeht, nicht, ob eine Aussage wahr ist. Eine erfundene Quellenangabe sieht aus wie eine echte, weil sie dem Muster echter Quellenangaben folgt. Tonfall und Sicherheit der Formulierung sind deshalb kein Beleg für Richtigkeit. Besonders anfällig sind genaue Zahlen, Daten, Namen, Zitate und Links, also Stellen, an denen ein plausibles Detail leicht an die Stelle des richtigen rutscht."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Quellen öffnen statt glauben: Existiert die genannte Studie, Seite oder Vorschrift wirklich und sagt sie das Behauptete?",
+      "Zahlen und Daten gegen eine zweite, unabhängige Quelle prüfen, bevor sie in einen Text wandern.",
+      "Material mitgeben: Wer den Quelltext in den Chat legt und Antworten nur daraus verlangt, senkt das Erfindungsrisiko.",
+      "Unsicherheit einfordern: Bitten Sie das Modell ausdrücklich, fehlendes Wissen zu benennen statt zu raten."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Halluzinationen lassen sich verringern, aber nicht vollständig abschalten. Google nennt sie neben Rechenkosten und Verzerrungen als grundlegendes Problem von LLMs. Die Prüfung gehört deshalb als fester Arbeitsschritt dazu."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-5.jpg",
+    "alt": "Halluzinationen bei Sprachmodellen: beschlagene Glasscheibe mit verschwommenem Licht dahinter als Bild für erfundene Inhalte",
+    "caption": "Durch beschlagenes Glas wirkt alles vertraut, aber die Details stimmen nicht. So fühlen sich Halluzinationen an. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "grenzen",
+   "heading": "Grenzen eines LLM: Wissen, Rechnen und blinde Flecken",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Die erste Grenze ist die Aktualität. Das Training endet an einem Stichtag, danach kennt das Modell neue Ereignisse, Preise oder Regeln nur über Zusatzfunktionen wie Websuche oder über Material, das Sie mitgeben. Die zweite Grenze ist die Herkunft der Daten: Was in den Trainingsdaten häufig, einseitig oder falsch war, kann sich in Antworten wiederholen. Google nennt solche Verzerrungen, im Fachwort Bias, ausdrücklich als Problem von LLMs."
+    },
+    {
+     "type": "p",
+     "text": "Die dritte Grenze betrifft exaktes Arbeiten. Ein LLM ist kein Taschenrechner und keine Datenbank. Es kann Rechenwege erklären und oft richtig rechnen, aber lange Zahlenkolonnen, exakte Zählungen und feine Unterschiede in Verträgen gehören in spezialisierte Werkzeuge oder in menschliche Prüfung. Viele Anwendungen verbinden das Modell deshalb mit Rechnern, Suche und Datenbanken. Dann ist die Antwort ein Gemeinschaftsprodukt, und es lohnt sich zu fragen, welcher Teil davon belegt ist."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "Kein Bewusstsein und kein Verständnis wie bei Menschen: Das Modell verarbeitet Muster, es erlebt nichts.",
+      "Keine Verantwortung: Für veröffentlichte Texte, Verträge und Entscheidungen bleibt der Mensch verantwortlich.",
+      "Datenschutz beachten: Das BSI rät, Passwörter, Kreditkarten und andere sensible Daten nicht unüberlegt in Eingabefelder von Sprachmodellen zu geben.",
+      "Sprache ist nicht überall gleich stark: Für Deutsch und kleinere Sprachen ist die Trainingsbasis oft dünner als für Englisch."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Diese Grenzen machen LLMs nicht nutzlos, sie bestimmen nur den richtigen Einsatz. Als Entwurfsmaschine, Erklärhilfe und Strukturgeber sind sie stark. Als alleinige Quelle für Tatsachen, Recht, Medizin oder Finanzen sind sie es nicht."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-6.jpg",
+    "alt": "Grenzen eines LLM: geschlossene Gartentür und Wegweiser ohne Beschriftung im Nebel als Bild für blinde Flecken",
+    "caption": "Jedes Sprachmodell hat Stellen, an denen der Weg endet. Gut ist, wer sie kennt, statt dagegen zu laufen. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "modellarten",
+   "heading": "Modellarten im Überblick: multimodal, offen, klein und groß",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Nicht jedes LLM ist gleich gebaut. Multimodale Modelle verarbeiten neben Text auch Bilder, Audio oder Video. Das BSI spricht von multimodalen Modellen, sobald mindestens zwei Formate verarbeitet werden. OpenAI beschreibt für seine Modelle nach eigenen Angaben, dass sie Muster aus Text, Bildern, Audio und Video lernen. Für Nutzerinnen und Nutzer heißt das: Ein Foto einer handschriftlichen Notiz kann genauso Eingabe sein wie ein getippter Satz."
+    },
+    {
+     "type": "p",
+     "text": "Daneben unterscheiden sich Modelle in Größe und Offenheit. Kleine Modelle laufen schneller und günstiger, teils sogar auf dem eigenen Gerät, und reichen für Zusammenfassungen oder einfache Texte oft aus. Große Modelle sind bei schwierigen Aufgaben meist stärker, kosten aber mehr Rechenleistung. Offen verfügbare Modelle lassen sich selbst betreiben und anpassen, geschlossene Modelle nutzt man über die Anwendung des Anbieters. Welche Variante passt, hängt von Aufgabe, Datenschutz und Budget ab, nicht nur von der größten Zahl im Namen."
+    },
+    {
+     "type": "table",
+     "headers": [
+      "Begriff",
+      "Was er bedeutet",
+      "Nicht verwechseln mit"
+     ],
+     "rows": [
+      [
+       "RAG",
+       "Das System sucht passende Dokumente und legt sie dem Modell in den Kontext",
+       "Neuem Training des Modells"
+      ],
+      [
+       "Fine-Tuning",
+       "Weiteres Training mit eigenen Beispielen für Stil oder Aufgabe",
+       "Einer einfachen Anweisung im Prompt"
+      ],
+      [
+       "Benchmark",
+       "Standardisierte Testaufgaben zum Vergleich von Modellen",
+       "Einer Garantie für Ihre konkrete Aufgabe"
+      ],
+      [
+       "Open Source",
+       "Modell oder Code offen verfügbar, je nach Lizenz nutzbar",
+       "Automatisch kostenlos und ohne Bedingungen"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "RAG eignet sich für wechselnde Fakten wie ein Handbuch, Fine-Tuning eher für gleichbleibenden Stil. Für die meisten Alltagsfragen reicht der einfachste Weg: das Material direkt in den Chat legen."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-7.jpg",
+    "alt": "Multimodale und offene Sprachmodelle: alte Waage mit unterschiedlich großen Steinen im Fensterlicht",
+    "caption": "Klein oder groß, offen oder geschlossen: Die Wahl des Modells ist eine Abwägung, keine Rangliste. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  },
+  {
+   "id": "sinnvoll-nutzen",
+   "heading": "Ein LLM sinnvoll nutzen: die kurze Arbeitsregel",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Wer das Prinzip verstanden hat, arbeitet anders mit Chatbots. Statt eine knappe Frage in ein leeres Feld zu werfen, geben Sie Ziel, Material und gewünschte Form mit. Das Modell kann nur mit dem arbeiten, was in seinem Kontext steht und was es im Training gelernt hat. Je genauer die Vorlage, desto weniger muss es raten, und desto seltener erfindet es Details dazu."
+    },
+    {
+     "type": "ol",
+     "items": [
+      "Aufgabe klar benennen: Was soll entstehen, für wen, in welcher Länge und welchem Ton?",
+      "Material mitgeben: Quelltext, Zahlen oder Beispiele in den Chat legen statt Wissen vorauszusetzen.",
+      "Form vorgeben: Gliederung, Tabelle oder Stichpunkte verlangen, wenn Sie das Ergebnis weiterverarbeiten wollen.",
+      "Prüfen und nachfragen: Wichtige Aussagen gegen Quellen halten und das Modell um Begründung oder Alternativen bitten."
+     ]
+    },
+    {
+     "type": "p",
+     "text": "Das LLM liefert Entwürfe und Varianten in Sekunden, Auswahl, Prüfung und Verantwortung bleiben bei Ihnen. So wird aus einer plausiblen Formulierung keine falsche Tatsache."
+    },
+    {
+     "type": "callout",
+     "title": "Die Ein-Satz-Regel",
+     "text": "Behandeln Sie jede Antwort als gut formulierten Entwurf eines sehr belesenen, aber manchmal erfindungsfreudigen Helfers, und prüfen Sie, was zählt."
+    }
+   ],
+   "image": {
+    "file": "was-ist-ein-llm-8.jpg",
+    "alt": "LLM sinnvoll nutzen: Lupe über leerem Papier und Bleistift im Abendlicht als Bild für das Prüfen von Antworten",
+    "caption": "Der letzte Schritt bleibt menschlich: hinschauen, prüfen, dann erst übernehmen. Bild: Intelligenz Lernen (KI-generiert)"
+   }
+  }
+ ],
+ "faq": [
+  {
+   "question": "Was ist ein LLM in einem Satz?",
+   "answer": "Ein LLM ist ein großes Sprachmodell, das aus sehr großen Textmengen Muster der Sprache gelernt hat und damit berechnet, welches Textstück als Nächstes am wahrscheinlichsten passt. Es erzeugt Antworten neu, statt sie in einer Datenbank nachzuschlagen."
+  },
+  {
+   "question": "Wofür steht die Abkürzung LLM?",
+   "answer": "LLM steht für Large Language Model, auf Deutsch großes Sprachmodell. Groß bezieht sich auf die Menge der Trainingsdaten und die Zahl der Parameter. Das BSI verwendet dafür den Begriff große KI-Sprachmodelle."
+  },
+  {
+   "question": "Ist ChatGPT ein LLM?",
+   "answer": "ChatGPT ist die Anwendung, also Chatoberfläche mit Verlauf und Zusatzfunktionen wie Suche oder Dateiupload. Darunter arbeitet ein Sprachmodell von OpenAI. Dieselbe Unterscheidung gilt für Claude von Anthropic und Gemini von Google: Produkt und Modell sind zwei verschiedene Dinge."
+  },
+  {
+   "question": "Warum erfindet ein LLM manchmal Fakten?",
+   "answer": "Weil es Wahrscheinlichkeiten für Textfortsetzungen berechnet und keine Wahrheitsprüfung eingebaut hat. Eine erfundene Quelle folgt dem Muster echter Quellen und klingt deshalb glaubhaft. Das BSI nennt dieses Halluzinieren ein zentrales Risiko und empfiehlt, Ausgaben kritisch zu hinterfragen und Quellen zu öffnen."
+  },
+  {
+   "question": "Was ist der Unterschied zwischen Token und Wort?",
+   "answer": "Ein Token ist das Textstück, in das ein Modell Eingaben zerlegt. Es kann ein Wort, ein Wortteil oder ein Satzzeichen sein. Für Englisch entspricht ein Token nach Angaben von Google und OpenAI etwa vier Zeichen, für Deutsch hängt die Zerlegung stärker vom Modell ab."
+  },
+  {
+   "question": "Kann ein LLM sich an frühere Chats erinnern?",
+   "answer": "Von sich aus nicht. Das Modell sieht nur, was im aktuellen Kontextfenster steht. Wenn eine Anwendung sich an frühere Gespräche erinnert, speichert sie diese Informationen außerhalb des Modells und legt sie bei Bedarf wieder in den Kontext. Was davon gespeichert wird, steht in den Einstellungen und Datenschutzangaben des Anbieters."
+  }
+ ],
+ "sources": [
+  {
+   "title": "OpenAI: Wie ChatGPT und unsere Foundation-Modelle entwickelt werden",
+   "url": "https://help.openai.com/de-de/articles/7842364-how-chatgpt-and-our-foundation-models-are-developed",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "OpenAI: Tokenizer",
+   "url": "https://platform.openai.com/tokenizer",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Google for Developers: Introduction to Large Language Models",
+   "url": "https://developers.google.com/machine-learning/crash-course/llm",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Google for Developers: LLMs, What's a large language model?",
+   "url": "https://developers.google.com/machine-learning/crash-course/llm/transformers",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "Anthropic: Prompting Claude's long context window",
+   "url": "https://www.anthropic.com/news/prompting-long-context",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "BSI: Generative KI-Modelle, Chancen und Risiken für Industrie und Behörden",
+   "url": "https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/KI/Generative_KI-Modelle.pdf?__blob=publicationFile&v=5&WAN=519531%2F%2F",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "BSI: Künstliche Intelligenz im Alltag",
+   "url": "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2025/250127_KI-im-Alltag.html",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "related_articles": [
+  "agent-harness-erklaert-warum-das-geruest-zahlt",
+  "ehrlichkeit-prompt-ki-berichte-studie",
+  "sprachmodelle-eigene-gewichte-umschreiben",
+  "prompt-injection-modellkarten-anweisungen",
+  "token-anxiety-nutzungslimits-studie",
+  "eigener-llm-proxy-kontrolle-kosten-logs"
+ ]
+}
