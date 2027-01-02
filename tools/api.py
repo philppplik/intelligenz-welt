@@ -16,7 +16,7 @@ def entry(a):
     return {
         'id': '%s:%s' % (IDP, s),
         'title': a['title'],
-        'url': '%s/artikel/%s/' % (A.BASE, s),
+        'url': A.article_url(a),
         'published': a['published'],
         'updated': a['modified'],
         'category': a['section'],
