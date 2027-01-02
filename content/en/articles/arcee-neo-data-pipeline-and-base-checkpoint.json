@@ -1,0 +1,120 @@
+{
+ "slug": "arcee-neo-data-pipeline-and-base-checkpoint",
+ "lang": "en",
+ "type": "explainer",
+ "title": "Arcee Neo: how the training data was built and what is missing",
+ "dek": "Arcee breaks sources into claims first and rewrites them afterwards. The piece explains the pipeline and why a base model is not yet an assistant.",
+ "published": "2027-01-02T07:36:00+01:00",
+ "modified": "2027-01-02T07:36:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Arcee AI",
+  "Neo",
+  "training data",
+  "base model",
+  "synthetic data"
+ ],
+ "key_takeaways": [
+  "Arcee generates synthetic rewrites from a ledger of claims taken from the source text, and the model audits faithfulness itself while the document sits in its cache. [1]",
+  "For code, Arcee packs repositories several ways and attaches explanations, tutorials, question-answer sets and proposed tests, with the original code placed before the additions. [1]",
+  "Neo-Lite-Base saw 65 trillion tokens, which Arcee calls the largest publicly reported token budget for an open model to its knowledge. That is a vendor statement, not a verified record. [1][3]"
+ ],
+ "short_answer": "Arcee describes a data pipeline for Neo that breaks sources into claims, builds audited rewrites from them and enriches code repositories with explanations and tests. Neo-Lite-Base saw 65 trillion tokens. Both models are base checkpoints without an instruct version and need post-training before they work as assistants.",
+ "hero": {
+  "alt": "A stack of identical paper sheets in vermilion, one written on and the rest blank",
+  "caption": "One original, many versions: Arcee produces several audited variants of a text and checks them in the same pass.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "The Neo models are above all a training result, and Arcee describes the data work in more detail than usual. The core question is the one every lab with synthetic data wrestles with: how do you produce many variants of a text without smuggling errors in? [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Claims instead of paraphrases"
+  },
+  {
+   "t": "p",
+   "x": "Arcee first builds a ledger of the statements in the source text and their dependencies. Several versions grow out of that ledger in different styles, from textbook explanation to courtroom cross-examination. In the same pass the model checks whether the version still matches the claims. Because source and variants already sit in the model's cache, that check is comparatively cheap. [1]"
+  },
+  {
+   "t": "p",
+   "x": "For long context Arcee combines several versions into what it calls megadocuments. Depending on selection and order, the same collection yields different training examples. Rewriting prompt, reasoning trace and result are also concatenated, so the model sees the process itself as an example. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Code with context"
+  },
+  {
+   "t": "p",
+   "x": "For code Arcee starts from several different packings of the same repositories, each with a different starting file and order. On top come additions anchored in the original code: documentation, tutorials, question-answer sets and proposed tests with explanations. The original code sits before the additions so the model learns to work across files. About 40 percent of Neo-Flash's training tokens were code. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "65 trillion tokens"
+  },
+  {
+   "t": "p",
+   "x": "Neo-Lite-Base saw 65 trillion tokens, nearly four times as many as Trinity Large. Arcee calls that the largest publicly reported token budget for an open language model to its knowledge. The classification comes from the vendor and has not been checked; the chart in the blog compares token counts from different labs that follow different counting rules. [1][3]"
+  },
+  {
+   "t": "h2",
+   "x": "What a base model cannot do"
+  },
+  {
+   "t": "p",
+   "x": "A base model continues text. It does not answer instructions and it carries no role or tool template. Anyone who needs Neo-Flash as an assistant has to post-train it or wait: Arcee has announced post-trained Neo models and a technical report. Running it is work of its own, 852 gigabytes in BF16 for Flash plus custom implementations in the Transformers package, because the looped architecture is not in the standard library. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Who this is for"
+  },
+  {
+   "t": "p",
+   "x": "Anyone fine-tuning their own models gets a freely licensed starting point with long context and an unusual architecture. Anyone building a product should wait for the post-trained version or work out what post-training would cost. Both are reasonable, they are just not the same thing. [1][4]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing Neo-Flash-Base & Neo-Lite-Base, Arcee AI blog post",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "publisher": "Arcee AI",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Flash-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Lite-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "OpenMDW License Agreement, version 1.1, LICENSE file of Neo-Flash-Base",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is unusual about the training data?",
+   "a": "Arcee breaks sources into a ledger of claims and builds several audited rewrites from it. For code it adds documentation, tutorials and tests anchored in the original. [1]"
+  },
+  {
+   "q": "Can I use Neo-Flash-Base as a chatbot right away?",
+   "a": "No. It is a base model without an instruct version. Arcee has announced post-trained models but has not published them. [1][2]"
+  },
+  {
+   "q": "How many tokens did Neo-Lite see?",
+   "a": "65 trillion. By Arcee's knowledge that is the largest publicly reported token budget for an open language model, and it has not been verified. [1][3]"
+  }
+ ]
+}

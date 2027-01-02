@@ -1,0 +1,104 @@
+{
+ "slug": "arcee-neo-training-run-gb300",
+ "lang": "en",
+ "type": "news",
+ "title": "Arcee Neo: 18 trillion tokens in 19 days on 2,016 GB300s",
+ "dek": "Training Neo-Flash-Base took 19 days with an average of seven outages a day. An in-house agent repaired 92 percent of them without a human.",
+ "published": "2027-01-02T07:36:00+01:00",
+ "modified": "2027-01-02T07:36:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Arcee AI",
+  "Neo-Flash",
+  "training run",
+  "GB300",
+  "data centre"
+ ],
+ "key_takeaways": [
+  "Neo-Flash-Base ran on 2,016 GB300 accelerators in 28 rack units, processed 18 trillion tokens in under 19 days and stretched the context from 64,000 to 512,000 tokens in the second half. [1]",
+  "Training outages averaged seven a day. An agent called Astromech repaired 252 of 274 cases without intervention, by Arcee's account, and cut mean time to recovery from 15 to 2 minutes. [1]",
+  "Switching on looping after 10.5 trillion tokens kept 94 percent of median throughput; extending the context from 15 trillion tokens kept 89 percent of the looped 64,000 token rate. [1]"
+ ],
+ "short_answer": "Arcee trained Neo-Flash-Base on 2,016 GB300 accelerators in 28 rack units, 18 trillion tokens in under 19 days. The first 15 trillion ran at a 64,000 token context, the last three at 512,000. Outages averaged seven a day, and an in-house agent repaired 92 percent of them on its own.",
+ "hero": {
+  "alt": "A single server chassis in petrol with fine cooling fins, one of them bent",
+  "caption": "2,016 accelerators, seven outages a day: the Neo-Flash-Base run was also a repair operation.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Arcee described the training run of Neo-Flash-Base in unusual detail. The figures are vendor numbers, but they are concrete enough to read. Training ran on 2,016 Nvidia GB300 accelerators spread over 28 NVL72 rack units, where 72 accelerators share a rack and a fast interconnect. The model itself has 426 billion parameters and a context of 524,288 tokens. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "The schedule"
+  },
+  {
+   "t": "p",
+   "x": "18 trillion tokens in under 19 days. The first 15 trillion ran at a 64,000 token context; then the window grew eightfold and another three trillion tokens went through at 512,000 tokens. The loop through the middle layers was active for the final 7.5 trillion tokens, that is after about 10.5 trillion. The long-context mid-training ran entirely with looping. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Counting the accelerators gives an order of magnitude of about 920,000 accelerator hours for the run. That is our own arithmetic from 2,016 cards, 19 days and 24 hours, not a figure from Arcee. The lab does not say what the run cost. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "What the rebuilds cost in throughput"
+  },
+  {
+   "t": "p",
+   "x": "Two interventions mid-run are documented. When looping came on after 10.5 trillion tokens, training kept 94 percent of its median per-card throughput. When the context grew to 512,000 tokens from 15 trillion, it kept 89 percent of the rate the looped run had reached at 64,000. The rebuilds were expensive but not ruinous. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Seven outages a day"
+  },
+  {
+   "t": "p",
+   "x": "The part announcements usually leave out: training outages averaged seven a day, caused by thermal events, uncorrectable memory errors and damaged network hardware. Arcee built an agent called Astromech that repairs or escalates them. 252 of 274 restarts ran without a human, which is 92 percent. Mean time to recovery fell from 15 minutes to 2. [1]"
+  },
+  {
+   "t": "p",
+   "x": "On top of that come custom kernels for low-precision expert compute in MXFP8 and NVFP4, experts spread over 72 paths, and memory management with preplanned lifetimes, selective recomputation and offloading to the Grace processors. That is why a model of this size completes in three weeks on a cluster of this size at all. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Reading"
+  },
+  {
+   "t": "p",
+   "x": "For a lab this size the run is notable, and the outage statistics are more honest than what large vendors usually publish. They also show where the limit sits: almost a quarter of restarts needed a human. Whether 19 days is good or normal for a 426 billion parameter model cannot be judged without comparison figures from other labs, and nobody publishes them in this form. [1]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing Neo-Flash-Base & Neo-Lite-Base, Arcee AI blog post",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "publisher": "Arcee AI",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Flash-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "faq": [
+  {
+   "q": "How long did training take?",
+   "a": "By Arcee's account, under 19 days for 18 trillion tokens on 2,016 GB300 accelerators. [1]"
+  },
+  {
+   "q": "What is Astromech?",
+   "a": "An agent Arcee built that repairs or escalates training outages. It handled 252 of 274 restarts without intervention. [1]"
+  },
+  {
+   "q": "How often did training fail?",
+   "a": "Seven times a day on average, mostly from thermal events, memory errors and damaged network hardware. [1]"
+  }
+ ]
+}

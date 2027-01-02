@@ -1,0 +1,119 @@
+{
+ "slug": "arcee-neo-schleifen-architektur",
+ "lang": "de",
+ "type": "analysis",
+ "section": "analyse",
+ "rubric_id": 1,
+ "title": "Arcee Neo: dreimal durch die Mitte, doppelte Tiefe",
+ "dek": "Neo-Flash schickt jeden Token dreimal durch seine mittleren 24 Schichten und kommt so auf 96 effektive Schichten. Arcee zeigt, was das bringt und was nicht.",
+ "meta": "Neo-Flash schickt jeden Token dreimal durch seine mittleren 24 Schichten und kommt so auf 96 effektive Schichten. Arcee zeigt, was das bringt und was nicht.",
+ "published": "2027-01-02T07:36:00+01:00",
+ "modified": "2027-01-02T07:36:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Arcee AI",
+  "Neo-Flash",
+  "Layer Looping",
+  "Architektur",
+  "MoE"
+ ],
+ "key_takeaways": [
+  "Neo-Flash-Base hat 48 Schichten: die ersten 12 laufen einmal, die mittleren 24 dreimal mit denselben Gewichten, die letzten 12 einmal. Die effektive Tiefe verdoppelt sich damit auf 96 Schichten. [1][2]",
+  "Über fünf Größen seiner Skalierungsleiter misst Arcee durch die Schleife 2,0 bis 4,7 Punkte mehr auf seiner eigenen Sammlung von 69 Aufgaben, in jeder Kategorie. Alle Werte sind Anbieterangaben. [1]",
+  "Ein Tor mischt pro Token und Durchlauf Eingang und Ausgang der Schleife. Arcee übernimmt die Idee von GLM-5.4 und initialisiert das Tor so, dass es zunächst die Hälfte durchlässt, was den Sprung im Trainingsverlust klein hält. [1]"
+ ],
+ "short_answer": "Neo-Flash-Base durchläuft mit den mittleren 24 seiner 48 Schichten drei Runden und verdoppelt so die effektive Tiefe auf 96. Arcee misst dafür 2,0 bis 4,7 Punkte mehr auf einer eigenen Sammlung von 69 Aufgaben. Ein gelerntes Tor mischt pro Token die Durchläufe. Unabhängige Messungen gibt es nicht.",
+ "hero": {
+  "alt": "Drei identische Stahlwalzen hintereinander in Indigo, durch die ein Band dreimal läuft",
+  "caption": "Dieselben Gewichte, dreimal angewandt: die mittleren 24 Schichten von Neo-Flash laufen in drei Runden durch.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Schleifen sind der auffälligste Teil der Neo-Architektur. Statt für mehr Tiefe einfach mehr Schichten zu trainieren, lässt Arcee einen Teil des Netzes mehrfach laufen und teilt sich dabei die Gewichte. Neo-Flash-Base macht das in der Mitte: Die ersten 12 der 48 Schichten laufen einmal, die mittleren 24 dreimal, die letzten 12 einmal. Aus 48 Schichten werden so 96 Rechenschritte. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Wie die Schleife funktioniert"
+  },
+  {
+   "t": "p",
+   "x": "Jeder Token durchläuft die mittleren Schichten dreimal hintereinander, jedes Mal mit denselben Gewichten. Zwischen den Runden mischt ein gelerntes Tor den bisherigen Zustand des Tokens mit dem Ergebnis der Runde. In der Konfiguration des Modells steht dafür der Wert glm, eine Anspielung auf das Schreibtor, das Z.ai beim Start von GLM-5.4 beschrieben hat. Arcee hat mehrere Varianten dieses Tors ausprobiert und sich für eine Fassung entschieden, die pro Token entscheidet. Die Parameter starten bei null, sodass das Tor anfangs die Hälfte durchlässt. Dadurch fällt der Sprung im Trainingsverlust beim Einschalten der Schleife kleiner aus als ohne Tor. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Was die Schleife bringt"
+  },
+  {
+   "t": "p",
+   "x": "Arcee hat die Schleife auf fünf Stufen einer eigenen Skalierungsleiter getestet, jeweils mit und ohne. Auf einer Sammlung von 69 Aufgaben für Basismodelle, die an den Eval Gauntlet von MosaicML angelehnt ist, gewinnt das Modell mit Schleife 2,0 bis 4,7 Punkte. Jede der vier Kategorien verbessert sich auf jeder Stufe, am deutlichsten Mathematik und Schlussfolgern bei den größeren Modellen. Zusätzlich hat Arcee bis zu neun Durchläufe pro Vorwärtspass getestet: mehr Runden, bessere Werte, und größere Modelle profitieren stärker. Für Neo-Flash blieb es bei drei Runden, eingeschaltet nach etwa 70 Prozent des Trainings. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Bemerkenswert ist, dass die Schleife nach Arcees Angaben nicht instabil wird. In der Literatur gilt wiederholtes Anwenden derselben Schichten oft als heikel, hier stieg der Trainingsverlust beim Einschalten kurz an und fiel dann unter den Wert des Modells ohne Schleife. Auch ein zusätzliches Aufwärmen der Lernrate war nicht nötig. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Schleifen zur Laufzeit"
+  },
+  {
+   "t": "p",
+   "x": "Ein Modell, das mit fester Rundenzahl trainiert wurde, ist bei genau dieser Zahl am besten und fällt bei anderen Werten deutlich ab. Trainiert man dagegen mit zufällig gezogener Rundenzahl, lässt sich das Modell später bei vielen Werten auswerten und reicht sogar über das Trainierte hinaus. Arcee sieht darin Potenzial, räumt aber ein, dass die fest trainierten Checkpoints in den eigenen Messungen besser abschnitten. Für Neo-Flash heißt das: Die Rundenzahl ist keine Stellschraube, an der Nutzer drehen können. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Was offen bleibt"
+  },
+  {
+   "t": "p",
+   "x": "Alle Werte stammen aus Arcees eigener Aufgaben-Sammlung, und die Vergleiche laufen gegen die eigenen früheren Modelle. Es fehlen unabhängige Läufe, ein Vergleich mit fremden Basismodellen derselben Größe und eine Zerlegung, wie viel des Gewinns aus der Schleife und wie viel aus den Daten kommt. Bis das vorliegt, ist die Schleife ein sauber dokumentierter Bauentscheid, kein belegter Vorsprung. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing Neo-Flash-Base & Neo-Lite-Base, Blogbeitrag von Arcee AI",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "publisher": "Arcee AI",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Flash-Base, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist Layer Looping?",
+   "a": "Mehrere Schichten eines Netzes werden mehrfach hintereinander ausgeführt, mit denselben Gewichten. Neo-Flash lässt die mittleren 24 von 48 Schichten dreimal laufen und kommt so auf 96 effektive Schichten. [1][2]"
+  },
+  {
+   "q": "Bringt die Schleife wirklich mehr Leistung?",
+   "a": "Nach Arcees eigener Messung 2,0 bis 4,7 Punkte auf 69 eigenen Aufgaben. Unabhängige Messungen gibt es nicht. [1]"
+  },
+  {
+   "q": "Kann ich die Rundenzahl beim Ausführen ändern?",
+   "a": "Neo-Flash wurde mit fester Rundenzahl trainiert und ist bei drei Durchläufen am besten. Andere Werte verschlechtern die Ergebnisse. [1]"
+  }
+ ],
+ "related": [
+  "arcee-neo-flash-base-start",
+  "arcee-neo-recheneffizienz-pareto",
+  "arcee-neo-trainingslauf-gb300",
+  "arcee-neo-daten-pipeline-base-modell"
+ ],
+ "internal_link_proposals": [
+  "glm-5-4-loop-transformer-z-ai",
+  "agnes-3-1-pro-architektur-looped-depth",
+  "sensenova-loop-9b-preview-open-source",
+  "arcee-neo-flash-base-start"
+ ],
+ "backlink_proposals": [
+  "grok-4-8-1-8t-looped-model-beta-after-christmas",
+  "inkling-2-mini-thinking-machines-loop-moe"
+ ]
+}

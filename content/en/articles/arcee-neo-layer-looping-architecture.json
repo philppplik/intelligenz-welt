@@ -1,0 +1,100 @@
+{
+ "slug": "arcee-neo-layer-looping-architecture",
+ "lang": "en",
+ "type": "analysis",
+ "title": "Arcee Neo: three passes through the middle, double the depth",
+ "dek": "Neo-Flash sends every token through its middle 24 layers three times, reaching 96 effective layers. Arcee shows what that buys and what it does not.",
+ "published": "2027-01-02T07:36:00+01:00",
+ "modified": "2027-01-02T07:36:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Arcee AI",
+  "Neo-Flash",
+  "layer looping",
+  "architecture",
+  "MoE"
+ ],
+ "key_takeaways": [
+  "Neo-Flash-Base has 48 layers: the first 12 run once, the middle 24 run three times with shared weights, the last 12 run once. Effective depth doubles to 96 layers. [1][2]",
+  "Across five sizes of its scaling ladder Arcee measures 2.0 to 4.7 points more on its own 69-task suite, in every category. All of it is vendor data. [1]",
+  "A learned gate blends input and output of each pass per token. Arcee borrows the idea from GLM-5.4 and initialises the gate to pass half through at first, which keeps the jump in training loss small. [1]"
+ ],
+ "short_answer": "Neo-Flash-Base runs the middle 24 of its 48 layers three times and doubles effective depth to 96. Arcee measures 2.0 to 4.7 points more on its own suite of 69 tasks, with a learned gate blending the passes per token. There are no independent measurements.",
+ "hero": {
+  "alt": "Three identical steel rollers in a row in indigo, with a belt running through them three times",
+  "caption": "Same weights, three times over: the middle 24 layers of Neo-Flash run in three passes.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Looping is the most conspicuous part of the Neo architecture. Instead of training more layers for more depth, Arcee lets part of the network run several times and shares the weights. Neo-Flash-Base does this in the middle: the first 12 of 48 layers run once, the middle 24 run three times, the last 12 run once. That turns 48 layers into 96 compute steps. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "How the loop works"
+  },
+  {
+   "t": "p",
+   "x": "Each token passes through the middle layers three times in a row, with the same weights every time. Between passes a learned gate blends the token's current state with the result of the pass. The model config carries the value glm for this gate, a nod to the write gate Z.ai described at the GLM-5.4 launch. Arcee tried several versions and settled on one that decides per token. Its parameters start at zero, so the gate lets half through at first; that makes the jump in training loss smaller than it is without a gate. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "What the loop buys"
+  },
+  {
+   "t": "p",
+   "x": "Arcee tested looping on five rungs of its own scaling ladder, with and without. On a set of 69 base-model tasks modelled on MosaicML's Eval Gauntlet, looping adds 2.0 to 4.7 points. Each of the four categories improves at every rung, most visibly maths and reasoning on the larger models. Arcee also tested up to nine passes per forward pass: more passes, better scores, and larger models gain more. Neo-Flash kept three passes, switched on about 70 percent of the way through training. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Notably, the loop does not destabilise training by Arcee's account. Repeated layers are often treated as fragile in the literature; here the loss rose briefly at the switch and then fell below the run without looping. An extra learning-rate warm-up was not needed. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Loops at inference"
+  },
+  {
+   "t": "p",
+   "x": "A model trained with a fixed number of passes is best at exactly that number and drops sharply at others. Trained with a randomly sampled pass count, it can be evaluated at many counts and even extrapolate beyond what it saw. Arcee sees potential there but concedes that the fixed-pass checkpoints scored better in its own measurements. For Neo-Flash that means the pass count is not a dial users can turn. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "What stays open"
+  },
+  {
+   "t": "p",
+   "x": "Every figure comes from Arcee's own task suite, and the comparisons run against the lab's earlier models. What is missing is independent testing, a comparison with outside base models of the same size, and a breakdown of how much of the gain comes from the loop and how much from the data. Until then the loop is a cleanly documented design decision, not a proven lead. [1][2]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing Neo-Flash-Base & Neo-Lite-Base, Arcee AI blog post",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "publisher": "Arcee AI",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Flash-Base, model card on Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is layer looping?",
+   "a": "Several layers of a network run in sequence more than once with the same weights. Neo-Flash runs the middle 24 of its 48 layers three times, reaching 96 effective layers. [1][2]"
+  },
+  {
+   "q": "Does looping actually improve the model?",
+   "a": "By Arcee's own measurement, 2.0 to 4.7 points on 69 of its own tasks. There are no independent measurements. [1]"
+  },
+  {
+   "q": "Can I change the pass count at inference?",
+   "a": "Neo-Flash was trained with a fixed pass count and is best at three passes. Other values make results worse. [1]"
+  }
+ ]
+}

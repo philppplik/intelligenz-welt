@@ -1,0 +1,139 @@
+{
+ "slug": "arcee-neo-daten-pipeline-base-modell",
+ "lang": "de",
+ "type": "explainer",
+ "section": "praxis",
+ "rubric_id": 1,
+ "title": "Arcee Neo: wie die Trainingsdaten entstanden und was fehlt",
+ "dek": "Arcee zerlegt Quellen erst in Behauptungen und formuliert sie dann neu. Der Artikel erklärt die Pipeline und warum ein Basismodell noch kein Assistent ist.",
+ "meta": "Arcee zerlegt Quellen erst in Behauptungen und formuliert sie dann neu. Der Artikel erklärt die Pipeline und warum ein Basismodell noch kein Assistent ist.",
+ "published": "2027-01-02T07:36:00+01:00",
+ "modified": "2027-01-02T07:36:00+01:00",
+ "author": "philipp-paulik",
+ "tags": [
+  "Arcee AI",
+  "Neo",
+  "Trainingsdaten",
+  "Basismodell",
+  "Synthetische Daten"
+ ],
+ "key_takeaways": [
+  "Arcee erzeugt synthetische Umformulierungen über ein Register von Behauptungen aus dem Ausgangstext, das Modell prüft die Treue selbst und nutzt dabei den bereits gefüllten Zwischenspeicher. [1]",
+  "Für Code packt Arcee Repositories mehrfach unterschiedlich und hängt Erklärungen, Tutorials, Frage-Antwort-Sätze und vorgeschlagene Tests an. Der Originalcode steht dabei vor den Ergänzungen, damit das Modell über Dateien hinweg arbeiten lernt. [1]",
+  "Neo-Lite-Base hat 65 Billionen Token gesehen, nach Arcees Kenntnis der größte öffentlich berichtete Tokenhaushalt für ein offenes Modell. Das ist eine Anbieterangabe, kein geprüfter Rekord. [1][3]"
+ ],
+ "short_answer": "Arcee beschreibt für Neo eine Datenpipeline, die Quellen in Behauptungen zerlegt, daraus geprüfte Umformulierungen baut und für Code Repositories mit Erklärungen und Tests anreichert. Neo-Lite-Base sah dabei 65 Billionen Token. Beide Modelle sind Basismodelle ohne Instruct-Fassung und brauchen eine eigene Nachbearbeitung.",
+ "hero": {
+  "alt": "Stapel gleicher Papierbögen in Zinnober, von denen einer beschrieben und die übrigen leer sind",
+  "caption": "Ein Original, viele Fassungen: Arcee erzeugt aus einem Text mehrere geprüfte Varianten und prüft sie im selben Durchlauf.",
+  "ai_generated": true,
+  "illustrative": true,
+  "credit": "Illustration: Intelligenz Welt"
+ },
+ "body": [
+  {
+   "t": "p",
+   "x": "Die Neo-Modelle sind vor allem ein Trainingsergebnis, und Arcee beschreibt die Datenarbeit ausführlicher als üblich. Der Kern ist eine Frage, die jedes Labor mit synthetischen Daten umtreibt: Wie erzeugt man viele Varianten eines Textes, ohne dass sich Fehler einschleichen? [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Behauptungen statt Umformulierungen"
+  },
+  {
+   "t": "p",
+   "x": "Arcee baut zuerst ein Register der Aussagen im Ausgangstext samt ihrer Abhängigkeiten. Aus diesem Register entstehen mehrere Fassungen, in unterschiedlichen Stilen, von der Lehrbucherklärung bis zum Kreuzverhör. Das Modell prüft im selben Durchlauf, ob die Fassung noch zu den Aussagen passt. Weil Ausgangstext und Fassungen ohnehin im Zwischenspeicher des Modells liegen, kostet diese Prüfung vergleichsweise wenig. [1]"
+  },
+  {
+   "t": "p",
+   "x": "Für langen Kontext kombiniert Arcee mehrere Fassungen zu sogenannten Megadokumenten. Je nach Auswahl und Reihenfolge entstehen aus derselben Sammlung verschiedene Trainingsbeispiele. Zusätzlich werden Umformulierungsauftrag, Denkspur und Ergebnis aneinandergehängt, damit das Modell den Prozess selbst als Beispiel sieht. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "Code mit Kontext"
+  },
+  {
+   "t": "p",
+   "x": "Bei Code beginnt Arcee mit mehreren unterschiedlichen Packungen derselben Repositories, jeweils mit anderer Startdatei und Reihenfolge. Dazu kommen Ergänzungen, die im Originalcode verankert sind: Dokumentation, Tutorials, Frage-Antwort-Sätze und vorgeschlagene Tests mit Erklärung. Der Originalcode steht vor den Ergänzungen, damit das Modell lernt, über mehrere Dateien hinweg zu arbeiten. Rund 40 Prozent der Trainings-Token von Neo-Flash waren Code. [1]"
+  },
+  {
+   "t": "h2",
+   "x": "65 Billionen Token"
+  },
+  {
+   "t": "p",
+   "x": "Neo-Lite-Base hat 65 Billionen Token gesehen, fast viermal so viele wie Trinity Large. Arcee nennt das nach eigener Kenntnis den größten öffentlich berichteten Tokenhaushalt für ein offenes Sprachmodell. Diese Einordnung stammt vom Anbieter und ist nicht gegengeprüft; die Grafik im Blogbeitrag vergleicht Tokenzahlen verschiedener Labore, die nach unterschiedlichen Regeln gezählt werden. [1][3]"
+  },
+  {
+   "t": "h2",
+   "x": "Was ein Basismodell nicht kann"
+  },
+  {
+   "t": "p",
+   "x": "Ein Basismodell setzt Text fort. Es antwortet nicht auf Anweisungen und es bringt keine Rollen- oder Werkzeugvorlage mit. Wer Neo-Flash für einen Assistenten braucht, muss post-trainieren oder warten: Arcee hat post-trainierte Neo-Modelle und einen technischen Bericht angekündigt. Dazu kommt der Aufwand beim Betrieb, 852 Gigabyte in BF16 für Flash und eigene Implementierungen im Transformers-Paket, weil die Schleifenarchitektur nicht in der Standardbibliothek steckt. [1][2]"
+  },
+  {
+   "t": "h2",
+   "x": "Für wen das interessant ist"
+  },
+  {
+   "t": "p",
+   "x": "Wer eigene Modelle feinabstimmt, findet hier einen frei lizenzierten Ausgangspunkt mit langem Kontext und ungewöhnlicher Architektur. Wer ein Produkt bauen will, sollte auf die post-trainierte Fassung warten oder selbst rechnen, was die Nachbearbeitung kostet. Beides ist legitim, nur nicht dasselbe. [1][4]"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Introducing Neo-Flash-Base & Neo-Lite-Base, Blogbeitrag von Arcee AI",
+   "url": "https://www.arcee.ai/blog/introducing-neo-flash-base-and-neo-lite-base",
+   "publisher": "Arcee AI",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Flash-Base, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "arcee-ai/Neo-Lite-Base, Modellkarte auf Hugging Face",
+   "url": "https://huggingface.co/arcee-ai/Neo-Lite-Base",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  },
+  {
+   "title": "OpenMDW License Agreement, version 1.1, LICENSE-Datei von Neo-Flash-Base",
+   "url": "https://huggingface.co/arcee-ai/Neo-Flash-Base/blob/main/LICENSE",
+   "publisher": "Hugging Face",
+   "accessed": "2027-01-02"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Was ist an den Trainingsdaten besonders?",
+   "a": "Arcee zerlegt Quellen in ein Register von Behauptungen und erzeugt daraus mehrere geprüfte Umformulierungen. Bei Code kommen Dokumentation, Tutorials und Tests hinzu, die im Original verankert sind. [1]"
+  },
+  {
+   "q": "Kann ich Neo-Flash-Base direkt als Chatbot nutzen?",
+   "a": "Nein. Es ist ein Basismodell ohne Instruct-Fassung. Arcee hat post-trainierte Modelle angekündigt, aber noch nicht veröffentlicht. [1][2]"
+  },
+  {
+   "q": "Wie viele Token hat Neo-Lite gesehen?",
+   "a": "65 Billionen. Nach Arcees Kenntnis ist das der größte öffentlich berichtete Tokenhaushalt für ein offenes Sprachmodell, geprüft ist das nicht. [1][3]"
+  }
+ ],
+ "related": [
+  "arcee-neo-flash-base-start",
+  "arcee-neo-schleifen-architektur",
+  "arcee-neo-recheneffizienz-pareto",
+  "arcee-neo-trainingslauf-gb300"
+ ],
+ "internal_link_proposals": [
+  "arcee-neo-flash-base-start",
+  "arcee-neo-schleifen-architektur",
+  "compass-1-lizenz-cc-openmdw",
+  "nemotron-3-5-decision-openmdw-weitergabe"
+ ],
+ "backlink_proposals": [
+  "river-1-base-lizenz-pflichten",
+  "mistral-5-preview-lizenz"
+ ]
+}
