@@ -244,6 +244,10 @@ emit_technik(page, OUT, BASE)
 # Intelligenz Tools (/tools/): KI-Tool-Sparte (tools/iw_tools.py), nach dem Portrait-Hub.
 from iw_tools import emit as emit_tools
 emit_tools(page, OUT, BASE)
+# Intelligenz Lernen und Intelligenz Business (tools/iw_silo.py).
+from iw_silo import LERNEN, BUSINESS, emit as emit_silo
+emit_silo(LERNEN, page, OUT, BASE)
+emit_silo(BUSINESS, page, OUT, BASE)
 # Schwerpunkt ChatGPT fuer Unternehmen: /chatgpt-business/ + /chatgpt-unternehmensprofil/ (tools/iw_chatgpt_business.py).
 from iw_chatgpt_business import emit as emit_chatgpt_business
 emit_chatgpt_business(page, OUT, BASE)

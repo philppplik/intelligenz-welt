@@ -1,0 +1,392 @@
+{
+ "dek": "Workflows automatisieren ohne Copy und Paste: Make, n8n und Zapier im Vergleich, mit erstem Workflow, Kosten pro Durchlauf und menschlicher Freigabe.",
+ "faq": [
+  {
+   "answer": "Make zählt Credits pro Schritt und läuft in der Cloud, mit einem visuellen Baukasten für Szenarien. n8n zählt Executions pro komplettem Durchlauf und kann laut Hersteller in der Cloud oder auf dem eigenen Server laufen, inklusive kostenloser Community Edition. Make passt eher zu Teams, die visuell bauen, n8n eher zu technischen Teams mit eigenen Daten- und Code-Anforderungen. Alle Angaben sind Herstellerangaben, abgerufen am 2027-01-02.",
+   "question": "Was ist der Unterschied zwischen Make und n8n?"
+  },
+  {
+   "answer": "Für einen einfachen linearen Ablauf ist Zapier oft der schnellste Einstieg. Der Gratis-Tarif enthält laut Hersteller 100 Tasks im Monat und nur zweistufige Zaps, Professional startet bei 19,99 US-Dollar im Monat bei Jahreszahlung für 750 Tasks. Sobald ein Ablauf viele Aktionen oder Listen verarbeitet, wird die Zählung pro Task zum Kostenfaktor. Dann lohnt der Vergleich mit Make pro Schritt und n8n pro Durchlauf.",
+   "question": "Ist Zapier besser als Make und n8n?"
+  },
+  {
+   "answer": "Das hängt von der Zählweise ab. Bei Make kostet ein Durchlauf grob so viele Credits, wie er Modulaktionen hat. Bei Zapier kostet er so viele Tasks, wie er erfolgreiche Aktionen ausführt. Bei n8n ist ein kompletter Durchlauf eine Execution, unabhängig von den Schritten. Rechne Schritte mal Durchläufe im Monat und vergleiche das Ergebnis mit den Kontingenten der Tarife, statt nur den Monatspreis anzusehen.",
+   "question": "Was kostet ein automatisierter Workflow pro Durchlauf?"
+  },
+  {
+   "answer": "Ja, für viele Abläufe reicht der visuelle Baukasten, besonders bei Make und Zapier. Du brauchst aber ein klares Bild des Ablaufs: Auslöser, Schritte, Zielsystem und Fehlerfälle. Code wird erst nötig, wenn Daten umständlich umgeformt oder eigene Systeme angebunden werden müssen. Dort hat n8n mit Code-Knoten einen Schwerpunkt, während Make eine Code-App in bezahlten Tarifen nennt.",
+   "question": "Kann ich Workflows ohne Programmierkenntnisse automatisieren?"
+  },
+  {
+   "answer": "Der Workflow bereitet den Vorgang vor und legt ihn mit einem Status wie wartend ab, zum Beispiel in einer Tabelle oder Aufgabe. Erst wenn eine Person freigibt, startet der nächste Schritt wie der Versand. Lege Frist, Vertretung und eine Betragsgrenze fest und halte fest, wer wann freigegeben hat. Eine Ablehnung sollte den Vorgang mit Grund zurück in die Prüfung schicken statt ihn zu löschen.",
+   "question": "Wie baue ich eine menschliche Freigabe in einen Workflow ein?"
+  },
+  {
+   "answer": "Mit einem häufigen, gleichförmigen Ablauf mit prüfbaren Daten, zum Beispiel Kundenanfragen sortieren oder eine neue Formular-Anfrage in Tabelle und Teamchat übertragen. Ein Auslöser und zwei bis vier Schritte reichen für den Start. Baue Fehlerbehandlung und Freigabe gleich mit ein, teste einen kaputten Datensatz und miss die Kosten an echten Läufen, bevor der zweite Workflow dazukommt.",
+   "question": "Womit sollte ein Team beim Automatisieren anfangen?"
+  }
+ ],
+ "key_takeaways": [
+  "Make rechnet in Credits pro Schritt, n8n in Executions pro komplettem Durchlauf und Zapier in Tasks pro erfolgreicher Aktion. Das ist der wichtigste Kostenunterschied.",
+  "Make Free enthält laut Hersteller 1.000 Credits im Monat und zwei aktive Szenarien. Zapier Free enthält 100 Tasks im Monat und nur zweistufige Zaps. n8n Cloud hat keinen dauerhaften Gratis-Tarif, die selbst gehostete Community Edition ist laut n8n kostenlos.",
+  "Der erste Workflow sollte klein sein: ein Auslöser, zwei bis vier Schritte, ein klares Ergebnis und ein Test mit echten, aber unkritischen Daten.",
+  "Fehlerbehandlung und menschliche Freigabe gehören von Anfang an dazu, besonders bei Kundenanfragen, Rechnungen und allem, was nach außen geht.",
+  "Kosten pro Durchlauf rechnest du aus Schritten mal Durchläufen, nicht aus dem Monatspreis allein. Schleifen und Listen sind die größten Kostentreiber."
+ ],
+ "keyword": "Workflows automatisieren",
+ "related_articles": [
+  "n8n-nod-lokaler-open-source-agent",
+  "lukas-huettis-ki-workflows-portraet"
+ ],
+ "rubric_slug": "automatisierung",
+ "section": "business-automatisierung",
+ "sections": [
+  {
+   "blocks": [
+    {
+     "text": "In fast jedem Team gibt es Abläufe, die immer gleich laufen: Eine Kundenanfrage kommt per Formular herein, jemand trägt sie in eine Tabelle ein, schreibt eine Nachricht in den Teamchat und legt eine Aufgabe an. Oder eine Rechnung landet im Postfach, wird abgelegt, erfasst und an die Buchhaltung weitergereicht. Genau solche Ketten lassen sich automatisieren. Ein Workflow besteht aus einem Auslöser, zum Beispiel einer neuen E-Mail oder einer neuen Tabellenzeile, und mehreren Schritten, die Daten prüfen, umformen und in andere Tools schreiben.",
+     "type": "p"
+    },
+    {
+     "text": "Make, n8n und Zapier lösen dieselbe Aufgabe mit unterschiedlichem Schwerpunkt. Make beschreibt seine Plattform als visuellen Baukasten, in dem Szenarien aus Modulen zusammengesetzt werden, und nennt laut Hersteller mehr als 3.500 Apps. n8n setzt auf einen Knoten-Editor, Code-Schritte und die Wahl zwischen Cloud und eigenem Server. Zapier nennt mehr als 10.000 Apps und beschreibt einen Zap als Auslöser plus eine oder mehrere Aktionen. Diese App-Zahlen sind Herstellerangaben und sagen wenig über die eine Integration aus, die dein Team wirklich braucht. Prüfe deshalb zuerst, ob deine konkreten Tools unterstützt werden, und erst danach alles andere.",
+     "type": "p"
+    },
+    {
+     "headers": [
+      "Frage",
+      "Make",
+      "n8n",
+      "Zapier"
+     ],
+     "rows": [
+      [
+       "Abrechnung",
+       "Credits pro Schritt",
+       "Executions pro Durchlauf",
+       "Tasks pro Aktion"
+      ],
+      [
+       "Kostenloser Einstieg",
+       "1.000 Credits im Monat, zwei aktive Szenarien",
+       "Community Edition selbst gehostet, Cloud nur Testphase",
+       "100 Tasks im Monat, zweistufige Zaps"
+      ],
+      [
+       "Bezahlter Einstieg laut Hersteller",
+       "Core ab 9 US-Dollar im Monat für 10.000 Credits",
+       "Starter 20 Euro im Monat für 2.500 Executions",
+       "Professional ab 19,99 US-Dollar im Monat bei Jahreszahlung für 750 Tasks"
+      ],
+      [
+       "Betrieb",
+       "Cloud",
+       "Cloud oder eigener Server",
+       "Cloud"
+      ],
+      [
+       "Stärke",
+       "Visuelles Bauen mit Verzweigungen",
+       "Kontrolle, Code und Selbst-Hosting",
+       "Einfacher linearer Einstieg"
+      ]
+     ],
+     "type": "table"
+    },
+    {
+     "text": "Alle Angaben in der Tabelle sind Herstellerangaben, abgerufen am 2027-01-02. Bei Make stammt der Core-Preis von der offiziellen Vergleichsseite, weil die Preisseite im Textabruf keine Beträge zeigte. Maßgeblich ist der Preis im Checkout deines Kontos.",
+     "type": "callout"
+    }
+   ],
+   "heading": "Workflows automatisieren: Was Make, n8n und Zapier jeweils tun",
+   "id": "workflows-automatisieren-ueberblick",
+   "image": {
+    "alt": "Workflows automatisieren mit Make und n8n: Sortieranlage mit Paketen auf mehreren Bahnen als Symbol für automatisierte Abläufe im Team",
+    "caption": "Ein Auslöser, mehrere Wege, ein Ergebnis. So sieht ein automatisierter Workflow im Kern aus.",
+    "file": "workflows-automatisieren-make-n8n-hero.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Die ehrliche Kurzform lautet: Zapier für den schnellsten einfachen Ablauf, Make für visuelle Abläufe mit Verzweigungen und Filtern, n8n für technische Teams und alle, die Daten auf dem eigenen Server halten wollen. Das ist keine Rangliste nach Qualität, sondern eine Zuordnung nach Arbeitsweise. Ein Team ohne technische Rolle kommt mit einem Editor, der Code und JSON in den Vordergrund stellt, oft langsamer voran. Ein Team mit Entwicklern stößt umgekehrt bei einem rein linearen Baukasten früher an Grenzen, wenn Bedingungen, Schleifen und eigene Logik nötig werden.",
+     "type": "p"
+    },
+    {
+     "text": "Drei Fragen entscheiden in der Praxis. Erstens: Wo dürfen die Daten liegen? n8n bietet laut Hersteller eine selbst gehostete Community Edition und eine Cloud, deren Hardware in Frankfurt steht. Make und Zapier laufen in der Cloud des Anbieters, Make nennt als Hosting AWS in der EU oder in Nordamerika. Zweitens: Wie komplex sind die Abläufe? Sobald ein Ablauf je nach Inhalt unterschiedliche Wege nimmt, zählen Verzweigungen und Fehlerpfade mehr als die Zahl der Apps. Drittens: Wer pflegt das Ganze in sechs Monaten? Ein Workflow, den nur eine Person versteht, ist ein Risiko, egal auf welcher Plattform er läuft.",
+     "type": "p"
+    },
+    {
+     "items": [
+      "Wähle Zapier, wenn der Ablauf linear ist, schnell stehen muss und wenige Aktionen pro Durchlauf hat.",
+      "Wähle Make, wenn du Verzweigungen, Filter und viele Schritte visuell sehen und pro Schritt zahlen willst.",
+      "Wähle n8n, wenn du selbst hosten, Code einbauen oder pro komplettem Durchlauf statt pro Schritt zahlen willst.",
+      "Prüfe in jedem Fall die konkrete Integration mit einem echten Testdatensatz, bevor du dich festlegst."
+     ],
+     "type": "ul"
+    }
+   ],
+   "heading": "Make gegen n8n gegen Zapier: die Entscheidung für Teams",
+   "id": "make-n8n-zapier-vergleich",
+   "image": {
+    "alt": "Make gegen n8n gegen Zapier: drei Gleise an einer Weiche als Symbol für die Toolwahl beim Workflows automatisieren",
+    "caption": "Drei Tools, drei Schwerpunkte. Entscheidend sind Datenort, Komplexität und Pflege im Team.",
+    "file": "workflows-automatisieren-make-n8n-1.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Der häufigste Fehler am Anfang ist ein zu großer erster Workflow. Wer gleich Kundenanfragen sortieren, ins CRM schreiben, eine Antwort entwerfen und eine Aufgabe mit Frist anlegen will, baut vier Fehlerquellen auf einmal und weiß bei einem Problem nicht, welcher Schritt es war. Besser ist ein Ablauf, der heute schon wehtut, oft vorkommt und ein klar prüfbares Ergebnis hat. Ein gutes erstes Beispiel: Neue Formular-Anfrage landet in einer Tabelle und löst eine Nachricht an das Team aus. Das sind ein Auslöser und zwei Schritte, und jeder im Team sieht sofort, ob es funktioniert.",
+     "type": "p"
+    },
+    {
+     "items": [
+      "Ablauf in einem Satz beschreiben: Wenn X passiert, soll Y geschehen, damit Z erreicht wird.",
+      "Auslöser festlegen und mit einem echten Beispiel auslösen, damit du die echten Feldnamen siehst.",
+      "Nur die nötigsten Schritte bauen und jeden Schritt einzeln mit Testdaten prüfen.",
+      "Ergebnis kontrollieren: Stimmt der Inhalt in Tabelle, Chat oder CRM exakt, auch bei Umlauten und leeren Feldern?",
+      "Fehlerfall testen, zum Beispiel mit einer Anfrage ohne Telefonnummer oder mit doppelter E-Mail-Adresse.",
+      "Erst dann aktiv schalten, eine verantwortliche Person benennen und den Ablauf kurz dokumentieren."
+     ],
+     "type": "ol"
+    },
+    {
+     "text": "Dokumentation klingt nach Bürokratie, spart aber später Stunden. Ein kurzer Vermerk mit Zweck, Auslöser, Zielsystemen und Ansprechperson reicht. Dazu gehört auch, welche Konten und Zugänge der Workflow nutzt. Wenn die Person, deren Konto verbunden ist, das Team verlässt, darf der Ablauf nicht still stehen bleiben. Lege deshalb, wo möglich, ein neutrales Teamkonto für Verbindungen an und halte fest, wo die Zugangsdaten verwaltet werden.",
+     "type": "p"
+    }
+   ],
+   "heading": "Der erste Workflow Schritt für Schritt: klein starten, sauber testen",
+   "id": "erster-workflow-schritt-fuer-schritt",
+   "image": {
+    "alt": "Ersten Workflow automatisieren Schritt für Schritt: Steintreppe im Morgenlicht als Symbol für den kleinen Start",
+    "caption": "Klein starten heißt: ein Auslöser, wenige Schritte, ein prüfbares Ergebnis.",
+    "file": "workflows-automatisieren-make-n8n-2.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Der Monatspreis allein sagt fast nichts, weil jedes Tool anders zählt. Make zählt Credits: Laut Hersteller verbraucht jede Modulaktion in der Regel einen Credit, manche KI-Funktionen mehr, Router und Fehler-Handler dagegen keine. n8n zählt Executions: Ein kompletter Durchlauf von Anfang bis Ende ist eine Execution, unabhängig von der Zahl der Schritte. Zapier zählt Tasks: Jede erfolgreich abgeschlossene Aktion ist ein Task, der Auslöser und das bloße Prüfen auf neue Daten zählen laut Hersteller nicht, eingebaute Werkzeuge wie Filter und Formatter ebenfalls nicht.",
+     "type": "p"
+    },
+    {
+     "text": "Daraus folgt die Rechnung für deinen Fall. Zähle zuerst, wie viele abrechenbare Schritte ein Durchlauf hat und wie oft er im Monat läuft. Ein Ablauf mit fünf Aktionen, der 200-mal im Monat läuft, erzeugt bei Make und Zapier grob 1.000 Einheiten, bei n8n dagegen 200 Executions. Das ist ein Rechenbeispiel mit den Zählregeln der Hersteller, keine Preisgarantie. Entscheidend ist die Größenordnung: Viele Schritte und Listen sprechen für die Zählung pro Durchlauf, wenige Schritte und seltene Läufe machen den Unterschied klein. Schleifen sind der klassische Kostentreiber, weil jeder Listeneintrag die folgenden Schritte erneut auslöst.",
+     "type": "p"
+    },
+    {
+     "headers": [
+      "Zählweise",
+      "Was ein Durchlauf mit fünf Aktionen kostet",
+      "Worauf du achten musst"
+     ],
+     "rows": [
+      [
+       "Make Credits",
+       "Etwa fünf Credits, Ausnahmen bei KI-Modulen möglich",
+       "Listen und Schleifen vervielfachen die Schritte"
+      ],
+      [
+       "n8n Executions",
+       "Eine Execution für den ganzen Durchlauf",
+       "Zeitgesteuerte Läufe zählen auch ohne neue Daten als Durchlauf"
+      ],
+      [
+       "Zapier Tasks",
+       "Fünf Tasks für fünf erfolgreiche Aktionen",
+       "Jeder Listeneintrag kann eigene Tasks erzeugen"
+      ]
+     ],
+     "type": "table"
+    },
+    {
+     "text": "Ehrliche Lücke: Die geöffneten Preisseiten von Make und n8n zeigten im Textabruf nicht alle Beträge und Abrechnungszeiträume. Genannt werden deshalb nur die oben belegten Einstiegspreise der Hersteller mit Stand 2027-01-02. Prüfe vor dem Kauf den Endpreis inklusive Steuern im Checkout.",
+     "type": "callout"
+    }
+   ],
+   "heading": "Kosten pro Durchlauf: Credits, Executions und Tasks richtig rechnen",
+   "id": "kosten-pro-durchlauf",
+   "image": {
+    "alt": "Kosten beim Workflows automatisieren: Wasserzähler und Rohre als Symbol für Credits, Executions und Tasks",
+    "caption": "Nicht der Monatspreis entscheidet, sondern was ein einzelner Durchlauf in der Zählweise des Tools kostet.",
+    "file": "workflows-automatisieren-make-n8n-3.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Jeder Workflow trifft irgendwann auf fehlende Felder, ein nicht erreichbares Tool oder eine doppelte E-Mail-Adresse. Die Frage ist nicht ob, sondern was dann passiert. Ohne Fehlerbehandlung stoppt der Ablauf, und im schlimmsten Fall merkt es niemand, bis ein Kunde nachfragt. Deshalb gehört zu jedem produktiven Workflow ein Fehlerpfad: Was wird wiederholt, was wird übersprungen, was landet zur Prüfung bei einem Menschen und wer wird benachrichtigt?",
+     "type": "p"
+    },
+    {
+     "text": "Make bietet laut Hersteller mehrere Fehler-Handler, darunter Resume mit einem Ersatzwert, Skip zum Überspringen eines Datensatzes, Retry für spätere Wiederholung sowie Commit und Rollback zum Sichern oder Zurücknehmen von Änderungen. n8n beschreibt in seinem Vergleich eine anpassbare Fehlerbehandlung auf Workflow-Ebene und Wiederholungs-Einstellungen an den meisten Knoten. Zapier nennt dort ein Autoreplay für vorübergehende Fehler und eigene Zweige für die Fehlerbehandlung. Diese Angaben stammen von den Herstellern beziehungsweise aus dem Vergleich eines Herstellers und ersetzen keinen eigenen Test mit einem absichtlich kaputten Datensatz.",
+     "type": "p"
+    },
+    {
+     "items": [
+      "Vorübergehende Fehler wie Zeitüberschreitungen automatisch wiederholen, aber mit begrenzter Zahl an Versuchen.",
+      "Fehlerhafte Datensätze nicht löschen, sondern in eine Prüfliste schreiben, damit nichts verloren geht.",
+      "Bei jedem endgültigen Fehler eine Nachricht an einen Kanal senden, den wirklich jemand liest.",
+      "Wiederholungen so bauen, dass sie keine doppelten Einträge, Rechnungen oder E-Mails erzeugen."
+     ],
+     "type": "ul"
+    }
+   ],
+   "heading": "Fehlerbehandlung: Damit ein kaputter Schritt nicht alles stoppt",
+   "id": "fehlerbehandlung",
+   "image": {
+    "alt": "Fehlerbehandlung beim Workflows automatisieren: Schleuse an einem Kanal als Symbol für kontrollierte Fehlerpfade",
+    "caption": "Ein guter Fehlerpfad hält den Rest des Ablaufs am Laufen und legt Problemfälle zur Prüfung ab.",
+    "file": "workflows-automatisieren-make-n8n-4.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Nicht alles, was automatisierbar ist, sollte ohne Blick eines Menschen rausgehen. Eine Eingangsbestätigung an Kunden, eine Rechnung oder eine Absage sind Nachrichten mit Wirkung. Die bewährte Bauform ist eine Freigabe-Stufe: Der Workflow bereitet alles vor, legt den Entwurf an einem festen Ort ab und wartet, bis eine Person freigibt oder ablehnt. Erst nach der Freigabe sendet der nächste Schritt. So bleibt die Zeitersparnis erhalten, weil niemand mehr Daten zusammensuchen muss, aber die Verantwortung bleibt bei einem Menschen.",
+     "type": "p"
+    },
+    {
+     "text": "Praktisch geht das über eine Status-Spalte in einer Tabelle, eine Aufgabe mit zwei Schaltflächen oder eine Nachricht im Teamchat, auf die mit Freigabe oder Ablehnung reagiert wird. Wichtig sind drei Details. Erstens braucht jede Freigabe eine Frist und eine Vertretung, sonst wartet der Ablauf auf eine Person im Urlaub. Zweitens muss sichtbar sein, wer freigegeben hat und wann. Drittens sollte eine Ablehnung den Datensatz nicht löschen, sondern mit einem Grund zurück in die Prüfung schicken. Für Beträge lohnt sich eine Schwelle: Kleine, wiederkehrende Fälle laufen durch, alles über einer festgelegten Grenze braucht eine Freigabe.",
+     "type": "p"
+    },
+    {
+     "text": "Faustregel: Alles, was Geld bewegt, Verträge berührt oder im Namen deines Teams an Kunden geht, bekommt eine menschliche Freigabe. Alles rein Interne und Umkehrbare darf ohne Bremse laufen.",
+     "type": "callout"
+    }
+   ],
+   "heading": "Menschliche Freigabe einbauen: Automatik mit Bremse",
+   "id": "menschliche-freigabe",
+   "image": {
+    "alt": "Menschliche Freigabe beim Workflows automatisieren: geschlossene Schranke an einem Feldweg als Symbol für die Kontrollstufe",
+    "caption": "Die Automatik bereitet vor, ein Mensch gibt frei. Diese Bremse gehört vor alles, was nach außen geht.",
+    "file": "workflows-automatisieren-make-n8n-5.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Kundenanfragen sind der Klassiker, weil sie oft kommen, ähnlich aussehen und trotzdem von Hand sortiert werden. Ein sinnvoller Ablauf nimmt die Anfrage aus Formular oder Postfach entgegen, prüft die Pflichtfelder, ordnet sie nach Thema oder Region einer verantwortlichen Person zu, legt einen Eintrag im CRM oder in einer Tabelle an und meldet sich im Teamchat. Die Antwort an den Kunden bleibt dabei ein Entwurf zur Freigabe, keine automatische Zusage.",
+     "type": "p"
+    },
+    {
+     "text": "Die Sortierung selbst sollte mit einfachen, nachvollziehbaren Regeln beginnen: ausgewähltes Thema im Formular, bekannte Absender-Domain oder Stichworte im Betreff. Eine KI-Klassifizierung kann später ergänzen, was Regeln nicht abdecken, sie sollte aber ihre Unsicherheit zeigen dürfen. Landet eine Anfrage in keiner Kategorie, gehört sie in eine allgemeine Prüfliste statt in irgendein Postfach. Miss außerdem die Zeit bis zur ersten Antwort vor und nach der Automatisierung. Nur dann weißt du, ob der Workflow wirklich hilft oder nur Arbeit verschiebt.",
+     "type": "p"
+    },
+    {
+     "items": [
+      "Jede Anfrage bekommt eine eindeutige Nummer, damit Rückfragen zuordenbar bleiben.",
+      "Doppelte Anfragen derselben Person werden erkannt und zusammengeführt statt doppelt beantwortet.",
+      "Dringende Themen bekommen eine eigene Meldung, normale Anfragen eine gesammelte Übersicht.",
+      "Unklare Fälle landen in der Prüfliste, nicht im Nirgendwo."
+     ],
+     "type": "ul"
+    }
+   ],
+   "heading": "Kundenanfragen sortieren: vom Formular zur richtigen Person",
+   "id": "kundenanfragen-sortieren",
+   "image": {
+    "alt": "Kundenanfragen automatisiert sortieren: Reihen von Briefkästen an einer Wand als Symbol für zugeordnete Anfragen",
+    "caption": "Sortieren heißt zuordnen: Jede Anfrage bekommt eine Nummer, eine Kategorie und eine verantwortliche Person.",
+    "file": "workflows-automatisieren-make-n8n-6.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Rechnungen zeigen, wo Automatisierung und Sorgfalt zusammenkommen. Ein Workflow kann eine eingehende Rechnung als Datei ablegen, Absender, Datum, Betrag und Rechnungsnummer auslesen und die Werte in eine Tabelle oder ein Buchhaltungs-Tool übertragen. Der kritische Punkt ist die Prüfung: Ausgelesene Beträge können falsch sein, und eine doppelt erfasste Rechnung kostet echtes Geld. Deshalb gehört vor die endgültige Buchung eine Freigabe, bei der ein Mensch Betrag und Empfänger mit dem Original vergleicht.",
+     "type": "p"
+    },
+    {
+     "text": "Dasselbe Muster gilt für alle Daten, die zwischen Tools wandern, ob Kontakte, Bestellungen oder Termine. Lege fest, welches System die führende Quelle ist, und lasse den Workflow nur in eine Richtung schreiben, solange du keine Konfliktregeln hast. Prüfe vor dem Schreiben, ob der Datensatz schon existiert, etwa über E-Mail-Adresse oder Bestellnummer. Und halte die Felder klein: Wer zwanzig Felder überträgt, pflegt zwanzig mögliche Fehlerquellen. Fünf Felder, die stimmen, schlagen zwanzig, die es nicht tun.",
+     "type": "p"
+    },
+    {
+     "headers": [
+      "Ablauf",
+      "Automatisiert",
+      "Bleibt beim Menschen"
+     ],
+     "rows": [
+      [
+       "Rechnung erfassen",
+       "Ablegen, Werte auslesen, Entwurf anlegen",
+       "Betrag und Empfänger prüfen, Buchung freigeben"
+      ],
+      [
+       "Kundenanfrage",
+       "Sortieren, zuordnen, Entwurf vorbereiten",
+       "Antwort lesen und senden"
+      ],
+      [
+       "Kontakt übertragen",
+       "Felder kopieren, Dublette prüfen",
+       "Zusammenführen bei Konflikten entscheiden"
+      ],
+      [
+       "Bericht erstellen",
+       "Zahlen sammeln und formatieren",
+       "Einordnung und Versand an Kunden"
+      ]
+     ],
+     "type": "table"
+    }
+   ],
+   "heading": "Rechnungen erfassen und Daten zwischen Tools bewegen",
+   "id": "rechnungen-erfassen",
+   "image": {
+    "alt": "Rechnungen automatisiert erfassen: geordnete Aktenordner in einem Regal als Symbol für geprüfte Ablage ohne Copy und Paste",
+    "caption": "Der Workflow legt ab und liest aus, der Mensch prüft Betrag und Empfänger vor der Buchung.",
+    "file": "workflows-automatisieren-make-n8n-7.jpg"
+   }
+  },
+  {
+   "blocks": [
+    {
+     "text": "Workflows automatisieren ist kein Technikprojekt, sondern eine Arbeitsentscheidung. Der Gewinn entsteht dort, wo ein Ablauf oft, gleichförmig und mit prüfbaren Daten läuft: Kundenanfragen sortieren, Rechnungen erfassen, Daten zwischen Tools bewegen, ohne Copy und Paste. Make, n8n und Zapier können das alle. Sie unterscheiden sich in der Zählweise der Kosten, im Betriebsort der Daten und darin, wie viel technische Tiefe dein Team will und pflegen kann.",
+     "type": "p"
+    },
+    {
+     "text": "Starte mit einem Ablauf, baue Fehlerbehandlung und Freigabe gleich mit ein und miss die Kosten pro Durchlauf an echten Läufen statt an der Preisseite. Wenn der erste Workflow eine Woche ruhig läuft, kommt der zweite dazu. So wächst Automatisierung aus bewährten kleinen Schritten. Alle Preise und Limits auf dieser Seite sind Herstellerangaben mit Stand 2027-01-02 und können sich ändern.",
+     "type": "p"
+    }
+   ],
+   "heading": "Fazit: Workflows automatisieren lohnt sich ab dem zweiten gleichen Ablauf",
+   "id": "fazit-workflows-automatisieren",
+   "image": {
+    "alt": "Workflows automatisieren Fazit: ruhiger Fluss mit mehreren Zuflüssen am Morgen als Symbol für zusammengeführte Abläufe",
+    "caption": "Kleine bewährte Abläufe zuerst. So wächst Automatisierung, ohne dass das Team die Kontrolle verliert.",
+    "file": "workflows-automatisieren-make-n8n-8.jpg"
+   }
+  }
+ ],
+ "short_answer": "Workflows automatisieren heißt: Ein Auslöser in einem Tool startet feste Schritte in anderen Tools, ohne dass jemand Daten per Copy und Paste überträgt. Make eignet sich für Teams, die visuell bauen und pro Schritt zahlen wollen. n8n eignet sich für Teams, die pro komplettem Durchlauf zahlen oder selbst hosten wollen. Zapier ist der einfachste Einstieg für lineare Abläufe, wird bei vielen Schritten aber schnell teurer. Alle Preise und Limits auf dieser Seite sind Herstellerangaben, abgerufen am 2027-01-02. Starte mit einem kleinen, häufigen Ablauf, baue Fehlerbehandlung und eine menschliche Freigabe ein und miss erst dann die Kosten im echten Betrieb.",
+ "slug": "workflows-automatisieren-make-n8n",
+ "sources": [
+  {
+   "accessed": "2027-01-02",
+   "title": "Make: Preise und Abonnements",
+   "url": "https://www.make.com/pricing"
+  },
+  {
+   "accessed": "2027-01-02",
+   "title": "Make: Make gegen n8n, Funktionen und Preise",
+   "url": "https://www.make.com/compare/make-vs-n8n"
+  },
+  {
+   "accessed": "2027-01-02",
+   "title": "n8n: Pläne und Preise",
+   "url": "https://n8n.io/pricing/"
+  },
+  {
+   "accessed": "2027-01-02",
+   "title": "n8n: n8n gegen Zapier",
+   "url": "https://n8n.io/vs/zapier/"
+  },
+  {
+   "accessed": "2027-01-02",
+   "title": "Zapier: Pläne und Preise",
+   "url": "https://zapier.com/pricing"
+  }
+ ],
+ "title": "Workflows automatisieren mit Make und n8n: Anleitung für Teams"
+}
