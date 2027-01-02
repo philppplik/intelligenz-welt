@@ -11,7 +11,26 @@ import sys, os, re, json, glob, html, shutil, struct, datetime, email.utils
 from iw_entity import BASE, PERSON_ID as PID, AUTHOR_URL, organization
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 E = lambda s: html.escape(s or '', quote=True)
-SECTIONS = {'news': 'News', 'trends': 'Trends', 'tools': 'Tools', 'modelle': 'Modelle', 'analyse': 'Analyse', 'praxis': 'Praxis', 'ueberblick': 'Überblick'}
+SECTIONS = {'news': 'News', 'trends': 'Trends', 'tools': 'Tools', 'modelle': 'Modelle', 'analyse': 'Analyse', 'praxis': 'Praxis', 'ueberblick': 'Überblick',
+            'technik-betriebssysteme': 'Betriebssysteme', 'technik-software-office': 'Software und Office',
+            'technik-sicherheit-datenschutz': 'Sicherheit und Datenschutz', 'technik-smartphones-tablets': 'Smartphones und Tablets',
+            'technik-hardware-heimnetz': 'Hardware und Heimnetz'}
+# Intelligenz Technik (ComputerWissen-Sparte): eigene Rubriken und Artikel-URLs unter /technik/.
+TECH_RUBRICS = {'technik-betriebssysteme': 'betriebssysteme', 'technik-software-office': 'software-office',
+                'technik-sicherheit-datenschutz': 'sicherheit-datenschutz', 'technik-smartphones-tablets': 'smartphones-tablets',
+                'technik-hardware-heimnetz': 'hardware-heimnetz'}
+def is_tech(a): return a.get('section') in TECH_RUBRICS
+def article_path(a):
+    return '/technik/%s/%s/' % (TECH_RUBRICS[a['section']], a['slug']) if is_tech(a) else '/artikel/%s/' % a['slug']
+def article_url(a): return BASE + article_path(a)
+def section_path(section):
+    return '/technik/%s/' % TECH_RUBRICS[section] if section in TECH_RUBRICS else '/thema/%s/' % section
+def brand_name(a): return 'Intelligenz Technik' if is_tech(a) else 'Intelligenz Welt'
+def tech_org():
+    return {'@type': 'NewsMediaOrganization', '@id': BASE + '/technik/#org', 'name': 'Intelligenz Technik',
+            'url': BASE + '/technik/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/branding/technik/signet-color-512.png', 'width': 512, 'height': 512},
+            'parentOrganization': {'@id': BASE + '/#org'}, 'publishingPrinciples': BASE + '/redaktion/',
+            'description': 'ComputerWissen-Sparte von Intelligenz Welt: Windows, Linux, Software, Sicherheit, Smartphones, Hardware und Heimnetz.'}
 TYPES = {'news': 'NewsArticle', 'analysis': 'NewsArticle', 'explainer': 'Article'}
 NEWS_TYPES = {'news', 'analysis'}
 REQ = ['slug', 'title', 'dek', 'section', 'type', 'published', 'modified', 'author', 'tags', 'key_takeaways', 'hero', 'body', 'sources']
@@ -242,12 +261,12 @@ def head_for(head, title, desc, url, og_type, img=None, alt='', pub=None, mod=No
 def article_page(a, arts, head, foot):
     NSRC[0] = len(a['sources'])
     s, h = a['slug'], a['hero']
-    url = '%s/artikel/%s/' % (BASE, s)
+    url = article_url(a)
     img_abs = '%s/assets/editorial/%s.jpg' % (BASE, s); img_rel = '/assets/editorial/%s.jpg' % s
     has800 = os.path.exists(os.path.join(ROOT, 'content/images/%s-800.jpg' % s))
-    credit = h.get('credit') or ('KI-generiert (Intelligenz Welt)' if h.get('ai_generated') else '')
+    credit = h.get('credit') or ('KI-generiert (%s)' % brand_name(a) if h.get('ai_generated') else '')
     image_ld = {'@type': 'ImageObject', '@id': url + '#image', 'url': img_abs, 'contentUrl': img_abs, 'width': 1600, 'height': 900, 'caption': h['caption'], 'description': h['alt'],
-                'creditText': credit, 'creator': {'@type': 'Organization', 'name': 'Intelligenz Welt'}, 'copyrightNotice': '© %s Intelligenz Welt' % a['published'][:4], 'license': BASE + '/redaktion/#bilder', 'acquireLicensePage': BASE + '/kontakt/'}
+                'creditText': credit, 'creator': {'@type': 'Organization', 'name': brand_name(a)}, 'copyrightNotice': '© %s %s' % (a['published'][:4], brand_name(a)), 'license': BASE + '/redaktion/#bilder', 'acquireLicensePage': BASE + '/kontakt/'}
     if not h.get('ai_generated') and credit.startswith('Foto: '): image_ld['creator'] = {'@type': 'Person', 'name': credit[6:]}; image_ld['copyrightNotice'] = '© %s %s' % (a['published'][:4], credit[6:])
     if h.get('ai_generated'): image_ld['digitalSourceType'] = 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'
     pc = photo_credit(h)
@@ -259,13 +278,16 @@ def article_page(a, arts, head, foot):
         image_ld['copyrightNotice'] = '© %s %s' % (pc.get('date') or a['published'][:4], pc['author'])
     author = {'@type': 'Person', '@id': PID, 'name': 'Philipp Paulik', 'url': AUTHOR_URL, 'sameAs': ['https://philipp-paulik.de/']}
     graph = [{'@type': TYPES[a['type']], '@id': url + '#article', 'headline': a['title'], 'description': a['dek'], 'image': [image_ld], 'datePublished': a['published'], 'dateModified': a['modified'],
-              'author': author, 'publisher': ORG, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
+              'author': author, 'publisher': tech_org() if is_tech(a) else ORG, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
               'wordCount': words(a), 'isAccessibleForFree': True,
               'citation': [{'@type': 'CreativeWork', 'name': x['title'], 'url': x['url'], 'publisher': {'@type': 'Organization', 'name': x['publisher']}} for x in a['sources']]},
-             {'@type': 'BreadcrumbList', 'itemListElement': [
-                 {'@type': 'ListItem', 'position': 1, 'name': 'Intelligenz Welt', 'item': BASE + '/'},
-                 {'@type': 'ListItem', 'position': 2, 'name': SECTIONS[a['section']], 'item': '%s/thema/%s/' % (BASE, a['section'])},
-                 {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}]}]
+             {'@type': 'BreadcrumbList', 'itemListElement': (
+                 [{'@type': 'ListItem', 'position': 1, 'name': 'Intelligenz Technik', 'item': BASE + '/technik/'},
+                  {'@type': 'ListItem', 'position': 2, 'name': SECTIONS[a['section']], 'item': BASE + section_path(a['section'])},
+                  {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}] if is_tech(a) else
+                 [{'@type': 'ListItem', 'position': 1, 'name': 'Intelligenz Welt', 'item': BASE + '/'},
+                  {'@type': 'ListItem', 'position': 2, 'name': SECTIONS[a['section']], 'item': BASE + section_path(a['section'])},
+                  {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}])}]
     xf = os.path.join(ROOT, 'content/jsonld', s + '.jsonld')
     if os.path.exists(xf):
         for n in json.load(open(xf, encoding='utf-8')).get('@graph', []):
@@ -273,13 +295,13 @@ def article_page(a, arts, head, foot):
             graph.append(n)
     if a.get('faq'):
         graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}} for q in a['faq']]})
-    hh = head_for(head, '%s | Intelligenz Welt' % (a.get('seo_title') or a['title']), (a.get('seo_desc') or meta_trunc(a['dek'])), url, 'article', img_abs, h['alt'], a['published'], a['modified'], ld_script({'@context': 'https://schema.org', '@graph': graph}) + ''.join('<meta property="article:tag" content="%s">' % E(t) for t in a['tags']) + '<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">')
+    hh = head_for(head, '%s | %s' % ((a.get('seo_title') or a['title']), brand_name(a)), (a.get('seo_desc') or meta_trunc(a['dek'])), url, 'article', img_abs, h['alt'], a['published'], a['modified'], ld_script({'@context': 'https://schema.org', '@graph': graph}) + ''.join('<meta property="article:tag" content="%s">' % E(t) for t in a['tags']) + '<link rel="alternate" type="application/json" title="Alle Artikel als JSON (API v1)" href="/api/v1/articles.json">')
     rel = [x for x in arts if x['slug'] in a.get('related', [])] or [x for x in arts if x['slug'] != s][:4]
     faq = ('<h2 id="haeufige-fragen">Häufige Fragen</h2>' + ''.join('<details><summary>%s</summary><p>%s</p></details>' % (E(q['q']), inline(q['a'])) for q in a['faq'])) if a.get('faq') else ''
     src = ''.join('<li id="q%d"><a href="%s" rel="noopener" target="_blank">%s</a> (%s%s)@@BK%d@@</li>' % (i + 1, E(x['url']), E(x['title']), E(x['publisher']), (', abgerufen %s' % E(x['accessed'])) if x.get('accessed') else '', i + 1) for i, x in enumerate(a['sources']))
     xr = a.get('external_reading')
     xr = ('<p class="note xr-ext">Weiterlesen (extern): <a href="%s" rel="noopener" target="_blank">%s</a> \u2013 %s</p>' % (E(xr['url']), E(xr['label']), E(xr['note']))) if xr else ''
-    more = ('<h2>Weitere Artikel</h2><ul class="more">' + ''.join('<li><a href="/artikel/%s/">%s</a></li>' % (x['slug'], E(x['title'])) for x in rel) + '</ul>') if rel else ''
+    more = ('<h2>Weitere Artikel</h2><ul class="more">' + ''.join('<li><a href="%s">%s</a></li>' % (article_path(x), E(x['title'])) for x in rel) + '</ul>') if rel else ''
     hero_cap = E(h['caption']) + (credit_html(photo_credit(h)) if photo_credit(h) else (' · ' + E(h['credit']) if h.get('credit') and not ai_labeled(h) else (' · Illustration: KI-generiert' if ai_labeled(h) and 'KI-generiert' not in h['caption'] else '')))
     mins = max(2, round(words(a) / 200))
     modtxt = (' · aktualisiert <time datetime="%s">%s</time>' % (a['modified'], de_date(a['_mod']))) if a['_mod'] != a['_pub'] else ''
@@ -300,18 +322,19 @@ def article_page(a, arts, head, foot):
     topic = E((a.get('tags') or [''])[0]) if a.get('tags') else ''
     cue = ('<p class="iwd-cue"><span class="cap">%s</span><span class="topic">%s</span></p>'
            % (E(SECTIONS[a['section']]), topic)) if topic else ('<p class="iwd-cue"><span class="cap">%s</span></p>' % E(SECTIONS[a['section']]))
-    nxt = ('<a class="iwd-next" href="/artikel/%s/"><span class="cap">Nächste Geschichte</span><strong>%s</strong></a>'
-           % (rel[0]['slug'], E(rel[0]['title']))) if rel else ''
+    nxt = ('<a class="iwd-next" href="%s"><span class="cap">Nächste Geschichte</span><strong>%s</strong></a>'
+           % (article_path(rel[0]), E(rel[0]['title']))) if rel else ''
     share_top = share_block(url, a['title'], 'iw', True)
-    body = ('<article class="art ed"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Intelligenz Welt</a> / <a href="/thema/%s/">%s</a></nav>'
+    crumb = ('<a href="/technik/">Intelligenz Technik</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])) if is_tech(a) else ('<a href="/">Intelligenz Welt</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']]))
+    body = ('<article class="art ed"><nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
             '%s<h1>%s</h1><p class="iwd-dek">%s</p>'
-            '<p class="byline">Von <a rel="author" href="%s">Philipp Paulik</a>, Redaktion Intelligenz Welt · mit KI-Unterstützung erstellt, redaktionell verantwortet (<a href="/transparenz/">so arbeiten wir</a>) · <time datetime="%s">%s</time>%s · %d Min. Lesezeit</p>'
+            '<p class="byline">Von <a rel="author" href="%s">Philipp Paulik</a>, Redaktion %s · mit KI-Unterstützung erstellt, redaktionell verantwortet (<a href="/transparenz/">so arbeiten wir</a>) · <time datetime="%s">%s</time>%s · %d Min. Lesezeit</p>'
             '%s<div class="iwd-cols"><aside class="iwd-contents" aria-label="Inhalt"><b>Inhalt</b>%s</aside><div class="iwd-main">'
             '<figure><img src="%s"%s width="1600" height="900" alt="%s" fetchpriority="high" decoding="async"><figcaption>%s</figcaption></figure>'
             '<div class="facts"><h2>Die wichtigsten Fakten</h2><ul>%s</ul></div><div class="body">%s%s</div>%s'
             '<h2 id="quellen">Quellen</h2><ol class="src">%s</ol>%s%s%s%s<p class="note">%s</p>'
             '</div></div></article>') % (
-        a['section'], SECTIONS[a['section']], cue, E(a['title']), E(a['dek']), AUTHOR_URL, a['published'], de_date(a['_pub']), modtxt, mins,
+        crumb, cue, E(a['title']), E(a['dek']), AUTHOR_URL, brand_name(a), a['published'], de_date(a['_pub']), modtxt, mins,
         share_top, toc_html,
         img_rel, srcset, E(h['alt']), hero_cap, facts, bodyhtml, method, faq, src, xr, nxt, more, share_block(url, a['title'], 'iw'), disclosure(h))
     if a.get('sponsored'):
@@ -345,12 +368,12 @@ def meta_trunc(t, n=160):
     return c.rsplit(' ', 1)[0].rstrip(' ,;:.') + '…'
 
 def card(a):
-    return ('<a class="card" href="/artikel/%s/"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></a>' % (a['slug'], ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
+    return ('<a class="card" href="%s"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></a>' % (article_path(a), ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
 
 def card_img(a, first=False):
     th = '/assets/editorial/%s-800.jpg' % a['slug'] if os.path.exists(os.path.join(ROOT, 'content/images/%s-800.jpg' % a['slug'])) else '/assets/editorial/%s.jpg' % a['slug']
-    return ('<a class="card cardi" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" %s decoding="async"><div class="cb"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></div></a>'
-            % (a['slug'], th, E(a['title']), '' if first else 'loading="lazy"', ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
+    return ('<a class="card cardi" href="%s"><img src="%s" width="800" height="450" alt="%s" %s decoding="async"><div class="cb"><span class="tag">%s</span><h3>%s</h3><p>%s</p><div class="meta">%s · Philipp Paulik</div></div></a>'
+            % (article_path(a), th, E(a['title']), '' if first else 'loading="lazy"', ('Anzeige · ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]), E(a['title']), E(a['dek']), de_date(a['_pub'], False)))
 
 LIST_CSS = ('<style>.w.pl{max-width:1180px;margin:0 auto;padding:0 20px}.pl .tag{align-self:flex-start;width:fit-content}.pl .hero{margin-bottom:0}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.chips a{font-size:13px;font-weight:600;padding:6px 13px;border:1px solid var(--line);border-radius:99px;color:var(--fg);background:#fff}.chips a:hover,.chips a.on{background:var(--ac);border-color:var(--ac);color:#fff}'
  '.pl .lead{margin-top:20px}.pl .lead-main h2{font-size:32px}.pl .lead-main .tag,.pl .th .tag,.pl .lead-side .tag{margin-top:2px}'
@@ -362,26 +385,26 @@ LIST_CSS = ('<style>.w.pl{max-width:1180px;margin:0 auto;padding:0 20px}.pl .tag
 
 def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
     ld = ld_script({'@context': 'https://schema.org', '@type': 'CollectionPage', '@id': url, 'name': title, 'url': url, 'inLanguage': 'de-DE', 'publisher': ORG,
-                    'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': '%s/artikel/%s/' % (BASE, a['slug'])} for i, a in enumerate(arts)]}})
+                    'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': article_url(a)} for i, a in enumerate(arts)]}})
     hh = head_for(head, title, desc, url, 'website', extra=ld)
     def tag(a): return '<span class="tag">%s</span>' % (('Anzeige \u00b7 ' if a.get('sponsored') else '') + E(SECTIONS[a['section']]))
     arts = sorted(arts, key=lambda a: a['_pub'], reverse=True)
     secs = sorted({a['section'] for a in arts}, key=lambda k: -sum(1 for a in arts if a['section'] == k))
     cur = url.rstrip('/').rsplit('/', 1)[-1]
-    chips = '<nav class="chips" aria-label="Themen"><a href="/artikel/"%s>Alle</a>%s</nav>' % (' class="on"' if cur == 'artikel' else '', ''.join('<a href="/thema/%s/"%s>%s</a>' % (k, ' class="on"' if cur == k else '', E(SECTIONS[k])) for k in secs))
+    chips = '<nav class="chips" aria-label="Themen"><a href="/artikel/"%s>Alle</a>%s</nav>' % (' class="on"' if cur == 'artikel' else '', ''.join('<a href="%s"%s>%s</a>' % (section_path(k), ' class="on"' if cur == k or cur == TECH_RUBRICS.get(k) else '', E(SECTIONS[k])) for k in secs))
     h = '<div class="w ed pl"><div class="hero"><h1>%s</h1>%s</div>%s' % (h1, ('<p>%s</p>' % intro) if intro else '', chips)
     top, grid, rest = arts[:5], arts[5:14], arts[14:]
     if top:
         l = top[0]
         h += ('<section class="lead" aria-label="Top-Story"><a class="lead-main" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">%s<h2>%s</h2><p>%s</p><div class="meta">%s</div></a><div class="lead-side">'
-              % (l['slug'], thumb(l), E(l['hero']['alt']), tag(l), E(l['title']), E(l['dek']), fmt_t(l)))
+              % (article_path(l), thumb(l), E(l['hero']['alt']), tag(l), E(l['title']), E(l['dek']), fmt_t(l)))
         for a in top[1:]:
-            h += '<a href="/artikel/%s/"><img src="%s" width="104" height="70" alt="%s" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), E(a['title']), tag(a), E(a['title']), fmt_t(a))
+            h += '<a href="%s"><img src="%s" width="104" height="70" alt="%s" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (article_path(a), thumb(a), E(a['title']), tag(a), E(a['title']), fmt_t(a))
         h += '</div></section>'
     if grid:
         h += '<div class="tgrid f">'
         for a in grid:
-            h += '<a class="th" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" loading="lazy" decoding="async">%s<h3>%s</h3>%s<div class="meta">%s</div></a>' % (a['slug'], thumb(a), E(a['title']), tag(a), E(a['title']), ('<p class="dek">%s</p>' % E(trunc_dek(a['dek']))) if trunc_dek(a['dek']) else '', fmt_t(a))
+            h += '<a class="th" href="%s"><img src="%s" width="800" height="450" alt="%s" loading="lazy" decoding="async">%s<h3>%s</h3>%s<div class="meta">%s</div></a>' % (article_path(a), thumb(a), E(a['title']), tag(a), E(a['title']), ('<p class="dek">%s</p>' % E(trunc_dek(a['dek']))) if trunc_dek(a['dek']) else '', fmt_t(a))
         h += '</div>'
     day = None
     for a in rest:
@@ -390,7 +413,7 @@ def list_page(title, desc, url, h1, intro, arts, head, foot, crumb=None):
             if day is not None: h += '</div>'
             day = d
             h += '<h2 class="dh">%s</h2><div class="dl">' % d
-        h += '<a href="/artikel/%s/"><img src="%s" width="132" height="74" alt="%s" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (a['slug'], thumb(a), E(a['title']), tag(a), E(a['title']), a['_pub'].strftime('%H:%M') + ' Uhr')
+        h += '<a href="%s"><img src="%s" width="132" height="74" alt="%s" loading="lazy" decoding="async"><div>%s<h3>%s</h3><div class="meta">%s</div></div></a>' % (article_path(a), thumb(a), E(a['title']), tag(a), E(a['title']), a['_pub'].strftime('%H:%M') + ' Uhr')
     if day is not None: h += '</div>'
     return hh + LIST_CSS + h + '</div>' + foot
 
@@ -436,10 +459,10 @@ def patch_sitemaps(out, arts, sections, now):
     x = x.replace('http://www.google.com/schemas/image/1.1', 'http://www.google.com/schemas/sitemap-image/1.1')
     if 'xmlns:image=' not in x: x = x.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ', 1)
     entries = [(BASE + '/artikel/', None, '')] + [('%s/%s/' % (BASE, k), None, '') for k in LEGAL]
-    for k in sections: entries.append(('%s/thema/%s/' % (BASE, k), max(a['modified'] for a in arts if a['section'] == k)[:10], ''))
+    for k in sections: entries.append((BASE + section_path(k), max(a['modified'] for a in arts if a['section'] == k)[:10], ''))
     for a in arts:
         im = '<image:image><image:loc>%s/assets/editorial/%s.jpg</image:loc><image:title>%s</image:title><image:caption>%s</image:caption></image:image>' % (BASE, a['slug'], E(a['title']), E(a['hero']['alt']))
-        entries.append(('%s/artikel/%s/' % (BASE, a['slug']), a['modified'], im))
+        entries.append((article_url(a), a['modified'], im))
     add = ''
     for u, lm, im in entries:
         x = re.sub(r'<url><loc>' + re.escape(u) + r'</loc>.*?</url>', '', x, flags=re.S)
@@ -449,8 +472,8 @@ def patch_sitemaps(out, arts, sections, now):
     items = ''
     for a in arts:
         if a['type'] in NEWS_TYPES and now - a['_pub'] <= datetime.timedelta(hours=48):
-            items += ('<url><loc>%s/artikel/%s/</loc><news:news><news:publication><news:name>Intelligenz Welt</news:name><news:language>de</news:language></news:publication>'
-                      '<news:publication_date>%s</news:publication_date><news:title>%s</news:title></news:news><image:image><image:loc>%s/assets/editorial/%s.jpg</image:loc></image:image></url>') % (BASE, a['slug'], a['published'], E(a['title']), BASE, a['slug'])
+            items += ('<url><loc>%s</loc><news:news><news:publication><news:name>%s</news:name><news:language>de</news:language></news:publication>'
+                      '<news:publication_date>%s</news:publication_date><news:title>%s</news:title></news:news><image:image><image:loc>%s/assets/editorial/%s.jpg</image:loc></image:image></url>') % (article_url(a), brand_name(a), a['published'], E(a['title']), BASE, a['slug'])
     open(os.path.join(out, 'news-sitemap.xml'), 'w', encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' + items + '</urlset>')
     return items.count('<url>')
 
@@ -459,7 +482,7 @@ def patch_feed(out, arts):
     if not os.path.exists(p): return
     x = open(p, encoding='utf-8').read(); items = ''
     for a in arts:
-        u = '%s/artikel/%s/' % (BASE, a['slug'])
+        u = article_url(a)
         if '<guid>%s</guid>' % u in x:
             def add_image(m):
                 item = m.group(0)
@@ -488,10 +511,10 @@ def write_llms(out, arts, sections):
          '- [Suche](%s/suche/): Volltextsuche über alle Inhalte' % BASE, '',
          '## Themen', '']
     for k in sections:
-        L.append('- [%s](%s/thema/%s/): Artikel zum Thema %s' % (SECTIONS[k], BASE, k, SECTIONS[k]))
+        L.append('- [%s](%s%s): Artikel zum Thema %s' % (SECTIONS[k], BASE, section_path(k), SECTIONS[k]))
     L += ['', '## Artikel', '']
     for a in arts:
-        L.append('- [%s](%s/artikel/%s/): %s' % (a['title'].replace('[', '(').replace(']', ')'), BASE, a['slug'], a.get('dek', '').replace('\n', ' ')))
+        L.append('- [%s](%s): %s' % (a['title'].replace('[', '(').replace(']', ')'), article_url(a), a.get('dek', '').replace('\n', ' ')))
     open(os.path.join(out, 'llms.txt'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
 
 def thumb(a): return '/assets/editorial/%s-800.jpg' % a['slug'] if os.path.exists(os.path.join(ROOT, 'content/images/%s-800.jpg' % a['slug'])) else '/assets/editorial/%s.jpg' % a['slug']
@@ -504,7 +527,7 @@ HOME_CSS = '<link rel="stylesheet" href="/assets/iw-home.css">'
 def home_grid(rows):
     cards = []
     for a in rows:
-        url = '/artikel/%s/' % a['slug']
+        url = article_path(a)
         dek = a['dek'] if len(a['dek']) <= 150 else a['dek'][:150].rsplit(' ', 1)[0].rstrip(' ,;:.') + '\u2026'
         cards.append(f'<a class="hp-card" href="{url}"><img src="{thumb(a)}" alt="{E(a["title"])}" width="800" height="450" loading="lazy" decoding="async">'
                      f'<div><div class="iwd-cardtop"><span class="tag">{E(SECTIONS[a["section"]])}</span><span class="meta">{fmt_t(a)}</span></div>'
@@ -535,13 +558,13 @@ def home_news(arts, rows, total):
          '<p>KI-Nachrichten, Modell-Radar und praktische Ratgeber auf Deutsch</p></div>'
          '<section class="hp-feature" aria-label="Aufmacher und aktuelle Meldungen">'
          '<a class="hp-lead" href="/artikel/%s/"><img src="%s" width="800" height="450" alt="%s" fetchpriority="high" decoding="async">'
-         '<div class="hp-lead-copy">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (lead['slug'], thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
+         '<div class="hp-lead-copy">%s<h2>%s</h2><p>%s</p><div class="meta">Von Philipp Paulik · %s</div></div></a>') % (article_path(lead), thumb(lead), E(lead['hero']['alt']), tag(lead), E(lead['title']), E(lead['dek']), fmt_t(lead))
     if side:
         h += '<aside class="iw-rail-right" aria-label="Auch aktuell"><div class="iw-rail-panel"><div class="hp-brief"><p class="hp-kicker">Auch aktuell</p>'
         for a in side:
-            h += '<a href="/artikel/%s/"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="%s" loading="lazy" decoding="async"></a>' % (a['slug'], tag(a), E(a['title']), fmt_t(a), thumb(a), E(a['title']))
+            h += '<a href="%s"><div>%s<h3>%s</h3><div class="meta">%s</div></div><img src="%s" width="104" height="59" alt="%s" loading="lazy" decoding="async"></a>' % (article_path(a), tag(a), E(a['title']), fmt_t(a), thumb(a), E(a['title']))
         h += '</div></div></aside>'
-    items = [{'@type': 'ListItem', 'position': i+1, 'url': f'{BASE}/artikel/{a["slug"]}/', 'name': a['title']} for i, a in enumerate((arts[:HOME_FEATURED] + rows)[:10])]
+    items = [{'@type': 'ListItem', 'position': i+1, 'url': article_url(a), 'name': a['title']} for i, a in enumerate((arts[:HOME_FEATURED] + rows)[:10])]
     return h + '</section><!--iwd-ad-top-->' + home_archive(rows, 1, total, first=True) + '<div id="iwd-media-slot"></div></div>' + ld_script({'@context': 'https://schema.org', '@type': 'ItemList', 'itemListElement': items})
 
 
@@ -550,7 +573,8 @@ def patch_home(out, arts):
     from iw_home_rails import HOME_RAILS_CSS
     f = os.path.join(out, 'index.html')
     if not arts or not os.path.exists(f): return
-    arts = sorted(arts, key=lambda a: a['_pub'], reverse=True)
+    arts = sorted([a for a in arts if not is_tech(a)], key=lambda a: a['_pub'], reverse=True)
+    if not arts: return
     rest = arts[HOME_FEATURED:]
     chunks = [rest[i:i+HOME_PAGE_SIZE] for i in range(0, len(rest), HOME_PAGE_SIZE)] or [[]]
     t = open(f, encoding='utf-8').read()
@@ -611,13 +635,13 @@ def main():
         for fn in [s + '.jpg', s + '-800.jpg'] + [b['file'] for b in a['body'] if b['t'] == 'figure']:
             src = os.path.join(ROOT, 'content/images', fn)
             if os.path.exists(src): shutil.copy(src, os.path.join(ad, fn))
-        d = os.path.join(out, 'artikel', s); os.makedirs(d, exist_ok=True)
+        d = os.path.join(out, article_path(a).strip('/')); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(article_page(a, arts, head, foot))
     sections = sorted({a['section'] for a in arts})
     if arts:
         os.makedirs(os.path.join(out, 'artikel'), exist_ok=True)
         open(os.path.join(out, 'artikel', 'index.html'), 'w', encoding='utf-8').write(list_page('Artikel: KI-Einordnung von Philipp Paulik | Intelligenz Welt', 'News, Modelle, Tools und Köpfe der KI-Szene mit Quellen und Einordnung: die redaktionellen Artikel von Intelligenz Welt, geprüft von Philipp Paulik.', BASE + '/artikel/', 'Artikel', '', arts, head, foot))
-        for k in sections:
+        for k in [k for k in sections if k not in TECH_RUBRICS]:
             d = os.path.join(out, 'thema', k); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(list_page('%s | Intelligenz Welt' % SECTIONS[k], 'KI-Artikel zum Thema %s auf Intelligenz Welt.' % SECTIONS[k], '%s/thema/%s/' % (BASE, k), SECTIONS[k], 'Artikel zum Thema %s.' % SECTIONS[k], [a for a in arts if a['section'] == k], head, foot))
     LEGAL[:] = legal_pages(out, head, foot)
@@ -644,8 +668,11 @@ def branding(out):
     if not os.path.isdir(bd): return
     dst = os.path.join(out, 'assets', 'branding'); os.makedirs(dst, exist_ok=True)
     for f in os.listdir(bd):
-        shutil.copy(os.path.join(bd, f), dst)
-        if f in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png'): shutil.copy(os.path.join(bd, f), os.path.join(out, f))
+        src = os.path.join(bd, f)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(dst, f), dirs_exist_ok=True); continue
+        shutil.copy(src, dst)
+        if f in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png'): shutil.copy(src, os.path.join(out, f))
 
 def og_fallback(out):
     src = os.path.join(ROOT, 'content/images/og-default.jpg')

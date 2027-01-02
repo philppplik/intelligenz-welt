@@ -15,7 +15,7 @@ CSS = ('<style id="iw-nav-css">.menu{gap:24px}.menu .dd{position:relative}.menu 
 PORTRAITS = [('/artikel/ki-personen-alle-portraets/', 'Experten und Kreatoren', 'Alle Personen-Porträts'), ('/unternehmen/', 'Unternehmen', 'Anbieter im Profil'), ('/ki-modelle/', 'KI-Modelle', 'Steckbriefe und Portraits'),
              ('/ki-plattformen/', 'KI-Plattformen', 'Dienste im Porträt'), ('/ki-benchmarks/', 'KI-Analysen & Benchmarks', 'Messwerte einordnen')]
 MEHR = [('/wissen/', 'Wissen', 'Grundlagen erklaert'), ('/glossar/', 'Glossar', 'KI-Begriffe von A bis Z'), ('/berichte/', 'Tagesausgabe (PDF)', 'Kostenlos, jeden Tag'), ('/rubriken/', 'Rubriken', 'Alle Themen'),
-        ('/ueber-uns/', 'Über uns', 'Wer macht das hier'), ('/redaktion/', 'Redaktion', 'Grundsätze und KI-Einsatz')]
+        ('/ueber-uns/', 'Über uns', 'Wer macht das hier'), ('/redaktion/', 'Redaktion', 'Grundsätze und KI-Einsatz'), ('/presse/', 'Presse', 'Pressekits und Logos')]
 
 def build(path, has_tools, existing):
     def act(h): return path == h or (h != '/' and path.startswith(h))
@@ -25,7 +25,7 @@ def build(path, has_tools, existing):
     def dd(label, items):
         on = any(act(h) for h, _, _ in items)
         return '<div class="dd%s"><button type="button" aria-haspopup="true">%s</button><div class="sub">%s</div></div>' % (' act' if on else '', label, ''.join('<a href="%s"%s>%s<small>%s</small></a>' % (h, ' aria-current="page"' if path == h else '', html.escape(t), html.escape(s)) for h, t, s in items if h in existing))
-    parts = [a('/news/', 'KI-News'), a('/artikel/', 'Artikel'), a('/modelle/', 'Modell-Radar'), dd('Portraits', PORTRAITS)]
+    parts = [a('/news/', 'KI-News'), a('/artikel/', 'Artikel'), a('/technik/', 'Technik'), a('/modelle/', 'Modell-Radar'), dd('Portraits', PORTRAITS)]
     if has_tools: parts.append(a('/tools/', 'Tools'))
     parts += [dd('Mehr', MEHR), '<a class="l" href="/suche/">Suche</a>']
     return '<nav class="menu" id="menu" aria-label="Hauptnavigation">' + ''.join(parts) + '</nav>'
