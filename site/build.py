@@ -238,6 +238,9 @@ build_anthropic_pages(page, OUT, BASE)
 # KI-Glossar (/glossar/): Begriffsseiten mit Kurzantwort, FAQ-Schema und Quellen (tools/iw_glossar.py).
 from iw_glossar import emit as emit_glossar
 emit_glossar(page, OUT, BASE)
+# Intelligenz Technik (/technik/ + /presse/): ComputerWissen-Sparte (tools/iw_technik.py).
+from iw_technik import emit as emit_technik
+emit_technik(page, OUT, BASE)
 # Schwerpunkt ChatGPT fuer Unternehmen: /chatgpt-business/ + /chatgpt-unternehmensprofil/ (tools/iw_chatgpt_business.py).
 from iw_chatgpt_business import emit as emit_chatgpt_business
 emit_chatgpt_business(page, OUT, BASE)
