@@ -46,13 +46,13 @@ def emit(page, out, base):
             'Die vollständige Liste steht unter <a href="/ki-plattformen/">KI-Plattformen</a>, Messwerte unter <a href="/ki-benchmarks/">Analysen und Benchmarks</a>.</p></main>' % format_date(latest))
     from iw_local_fit import PATH as fit_path
     body = body.replace('<nav class="iwt-chips"', '<p><a href="'+fit_path+'">Welche KI läuft lokal? RAM- und VRAM-Rechner</a></p><nav class="iwt-chips"',1)
-    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', '@id': base + '/tools/#collection', 'name': 'KI-Tools', 'description': desc, 'url': base + '/tools/', 'inLanguage': 'de', 'dateModified': latest,
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', '@id': base + '/tools/verzeichnis/#collection', 'name': 'KI-Tools', 'description': desc, 'url': base + '/tools/verzeichnis/', 'inLanguage': 'de', 'dateModified': latest,
           'mainEntity': {'@type': 'ItemList', 'numberOfItems': len(items), 'itemListElement': items}}]}
     css_name = 'tools-hub-%s.css' % hashlib.sha256(HUB_CSS.encode()).hexdigest()[:12]
     (out / 'assets').mkdir(exist_ok=True); (out / 'assets' / css_name).write_text(HUB_CSS, encoding='utf-8')
     dircss = next((p.name for p in (out / 'assets').glob('directory-*.css')), None)
-    url = page('/tools/', 'KI-Tools nach Einsatzbereich | Intelligenz Welt', desc, body, ld)
-    f = out / 'tools' / 'index.html'
+    url = page('/tools/verzeichnis/', 'KI-Tools nach Einsatzbereich | Intelligenz Welt', desc, body, ld)
+    f = out / 'tools' / 'verzeichnis' / 'index.html'
     links = ('<link rel="stylesheet" href="/assets/%s">' % dircss if dircss else '') + '<link rel="stylesheet" href="/assets/%s">' % css_name
     f.write_text(f.read_text(encoding='utf-8').replace('</head>', links + '</head>', 1), encoding='utf-8')
     sm = out / 'sitemap.xml'

@@ -14,23 +14,42 @@ E = lambda s: html.escape(s or '', quote=True)
 SECTIONS = {'news': 'News', 'trends': 'Trends', 'tools': 'Tools', 'modelle': 'Modelle', 'analyse': 'Analyse', 'praxis': 'Praxis', 'ueberblick': 'Überblick',
             'technik-betriebssysteme': 'Betriebssysteme', 'technik-software-office': 'Software und Office',
             'technik-sicherheit-datenschutz': 'Sicherheit und Datenschutz', 'technik-smartphones-tablets': 'Smartphones und Tablets',
-            'technik-hardware-heimnetz': 'Hardware und Heimnetz'}
+            'technik-hardware-heimnetz': 'Hardware und Heimnetz',
+            'tools-chatbots-text': 'Chatbots und Text', 'tools-bild-design': 'Bild und Design',
+            'tools-video-audio': 'Video und Audio', 'tools-arbeit-produktivitaet': 'Arbeit und Produktivität',
+            'tools-code-web': 'Code und Web', 'tools-kostenlos-open-source': 'Kostenlos und Open Source'}
 # Intelligenz Technik (ComputerWissen-Sparte): eigene Rubriken und Artikel-URLs unter /technik/.
 TECH_RUBRICS = {'technik-betriebssysteme': 'betriebssysteme', 'technik-software-office': 'software-office',
                 'technik-sicherheit-datenschutz': 'sicherheit-datenschutz', 'technik-smartphones-tablets': 'smartphones-tablets',
                 'technik-hardware-heimnetz': 'hardware-heimnetz'}
+TOOLS_RUBRICS = {'tools-chatbots-text': 'chatbots-text', 'tools-bild-design': 'bild-design',
+                 'tools-video-audio': 'video-audio', 'tools-arbeit-produktivitaet': 'arbeit-produktivitaet',
+                 'tools-code-web': 'code-web', 'tools-kostenlos-open-source': 'kostenlos-open-source'}
 def is_tech(a): return a.get('section') in TECH_RUBRICS
+def is_tools(a): return a.get('section') in TOOLS_RUBRICS
 def article_path(a):
-    return '/technik/%s/%s/' % (TECH_RUBRICS[a['section']], a['slug']) if is_tech(a) else '/artikel/%s/' % a['slug']
+    if is_tech(a): return '/technik/%s/%s/' % (TECH_RUBRICS[a['section']], a['slug'])
+    if is_tools(a): return '/tools/%s/%s/' % (TOOLS_RUBRICS[a['section']], a['slug'])
+    return '/artikel/%s/' % a['slug']
 def article_url(a): return BASE + article_path(a)
 def section_path(section):
-    return '/technik/%s/' % TECH_RUBRICS[section] if section in TECH_RUBRICS else '/thema/%s/' % section
-def brand_name(a): return 'Intelligenz Technik' if is_tech(a) else 'Intelligenz Welt'
+    if section in TECH_RUBRICS: return '/technik/%s/' % TECH_RUBRICS[section]
+    if section in TOOLS_RUBRICS: return '/tools/%s/' % TOOLS_RUBRICS[section]
+    return '/thema/%s/' % section
+def brand_name(a):
+    if is_tech(a): return 'Intelligenz Technik'
+    if is_tools(a): return 'Intelligenz Tools'
+    return 'Intelligenz Welt'
 def tech_org():
     return {'@type': 'NewsMediaOrganization', '@id': BASE + '/technik/#org', 'name': 'Intelligenz Technik',
             'url': BASE + '/technik/', 'logo': {'@type': 'ImageObject', 'url': BASE + '/assets/branding/technik/signet-color-512.png', 'width': 512, 'height': 512},
             'parentOrganization': {'@id': BASE + '/#org'}, 'publishingPrinciples': BASE + '/redaktion/',
             'description': 'ComputerWissen-Sparte von Intelligenz Welt: Windows, Linux, Software, Sicherheit, Smartphones, Hardware und Heimnetz.'}
+def tools_org():
+    return {'@type': 'NewsMediaOrganization', '@id': BASE + '/tools/#org', 'name': 'Intelligenz Tools',
+            'url': BASE + '/tools/', 'parentOrganization': {'@id': BASE + '/#org'},
+            'publishingPrinciples': BASE + '/redaktion/',
+            'description': 'KI-Tool-Sparte von Intelligenz Welt: Vergleiche, Alternativen und Anleitungen mit Preisstand und Quellen.'}
 TYPES = {'news': 'NewsArticle', 'analysis': 'NewsArticle', 'explainer': 'Article'}
 NEWS_TYPES = {'news', 'analysis'}
 REQ = ['slug', 'title', 'dek', 'section', 'type', 'published', 'modified', 'author', 'tags', 'key_takeaways', 'hero', 'body', 'sources']
@@ -278,13 +297,16 @@ def article_page(a, arts, head, foot):
         image_ld['copyrightNotice'] = '© %s %s' % (pc.get('date') or a['published'][:4], pc['author'])
     author = {'@type': 'Person', '@id': PID, 'name': 'Philipp Paulik', 'url': AUTHOR_URL, 'sameAs': ['https://philipp-paulik.de/']}
     graph = [{'@type': TYPES[a['type']], '@id': url + '#article', 'headline': a['title'], 'description': a['dek'], 'image': [image_ld], 'datePublished': a['published'], 'dateModified': a['modified'],
-              'author': author, 'publisher': tech_org() if is_tech(a) else ORG, 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
+              'author': author, 'publisher': tech_org() if is_tech(a) else (tools_org() if is_tools(a) else ORG), 'mainEntityOfPage': {'@type': 'WebPage', '@id': url}, 'inLanguage': 'de-DE', 'articleSection': SECTIONS[a['section']], 'keywords': ', '.join(a['tags']),
               'wordCount': words(a), 'isAccessibleForFree': True,
               'citation': [{'@type': 'CreativeWork', 'name': x['title'], 'url': x['url'], 'publisher': {'@type': 'Organization', 'name': x['publisher']}} for x in a['sources']]},
              {'@type': 'BreadcrumbList', 'itemListElement': (
                  [{'@type': 'ListItem', 'position': 1, 'name': 'Intelligenz Technik', 'item': BASE + '/technik/'},
                   {'@type': 'ListItem', 'position': 2, 'name': SECTIONS[a['section']], 'item': BASE + section_path(a['section'])},
                   {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}] if is_tech(a) else
+                 [{'@type': 'ListItem', 'position': 1, 'name': 'Intelligenz Tools', 'item': BASE + '/tools/'},
+                  {'@type': 'ListItem', 'position': 2, 'name': SECTIONS[a['section']], 'item': BASE + section_path(a['section'])},
+                  {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}] if is_tools(a) else
                  [{'@type': 'ListItem', 'position': 1, 'name': 'Intelligenz Welt', 'item': BASE + '/'},
                   {'@type': 'ListItem', 'position': 2, 'name': SECTIONS[a['section']], 'item': BASE + section_path(a['section'])},
                   {'@type': 'ListItem', 'position': 3, 'name': a['title'], 'item': url}])}]
@@ -325,7 +347,12 @@ def article_page(a, arts, head, foot):
     nxt = ('<a class="iwd-next" href="%s"><span class="cap">Nächste Geschichte</span><strong>%s</strong></a>'
            % (article_path(rel[0]), E(rel[0]['title']))) if rel else ''
     share_top = share_block(url, a['title'], 'iw', True)
-    crumb = ('<a href="/technik/">Intelligenz Technik</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])) if is_tech(a) else ('<a href="/">Intelligenz Welt</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']]))
+    if is_tech(a):
+        crumb = '<a href="/technik/">Intelligenz Technik</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])
+    elif is_tools(a):
+        crumb = '<a href="/tools/">Intelligenz Tools</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])
+    else:
+        crumb = '<a href="/">Intelligenz Welt</a> / <a href="%s">%s</a>' % (section_path(a['section']), SECTIONS[a['section']])
     body = ('<article class="art ed"><nav class="crumbs" aria-label="Breadcrumb">%s</nav>'
             '%s<h1>%s</h1><p class="iwd-dek">%s</p>'
             '<p class="byline">Von <a rel="author" href="%s">Philipp Paulik</a>, Redaktion %s · mit KI-Unterstützung erstellt, redaktionell verantwortet (<a href="/transparenz/">so arbeiten wir</a>) · <time datetime="%s">%s</time>%s · %d Min. Lesezeit</p>'
@@ -573,7 +600,7 @@ def patch_home(out, arts):
     from iw_home_rails import HOME_RAILS_CSS
     f = os.path.join(out, 'index.html')
     if not arts or not os.path.exists(f): return
-    arts = sorted([a for a in arts if not is_tech(a)], key=lambda a: a['_pub'], reverse=True)
+    arts = sorted([a for a in arts if not is_tech(a) and not is_tools(a)], key=lambda a: a['_pub'], reverse=True)
     if not arts: return
     rest = arts[HOME_FEATURED:]
     chunks = [rest[i:i+HOME_PAGE_SIZE] for i in range(0, len(rest), HOME_PAGE_SIZE)] or [[]]

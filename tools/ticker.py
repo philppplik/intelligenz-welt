@@ -68,7 +68,7 @@ def main(out):
     frag = build(out)
     n = 0
     for f in out.rglob('*.html'):
-        if f.relative_to(out).parts[0] == 'technik':
+        if f.relative_to(out).parts[0] in ('technik', 'tools'):
             continue  # Intelligenz Technik hat eigene Navigation, kein KI-Pulse-Ticker
         t = f.read_text(encoding='utf-8')
         if 'class="iwt"' in t or '</header>' not in t: continue
